@@ -104,12 +104,18 @@ class _OTOLClient(JSONServiceClient):
     def _query_to_node_ids(self, query: FLEX_QUERY) -> list[str]:
         """Convert mixed user query values to OTOL node-id strings."""
         items = self._to_list(query)
+        if not items:
+            raise ToytreeError("empty query is not allowed.")
         out: list[str] = [""] * len(items)
         name_positions: list[int] = []
         names: list[str] = []
 
         for idx, item in enumerate(items):
             if isinstance(item, int):
+                if isinstance(item, bool) or item <= 0:
+                    raise ToytreeError(
+                        "OTT IDs must be positive integers, not booleans."
+                    )
                 out[idx] = f"ott{item}"
                 continue
             text = str(item).strip()
@@ -123,6 +129,10 @@ class _OTOLClient(JSONServiceClient):
 
         if names:
             results = self.fetch_json_match_names(names)
+            if len(results) != len(names):
+                raise ToytreeError(
+                    "TNRS response count does not match the queried names."
+                )
             for idx, rec in zip(name_positions, results):
                 matches = list(rec.get("matches", []))
                 if not matches:
@@ -154,7 +164,7 @@ class _OTOLClient(JSONServiceClient):
             return {"ott_id": int(node_id[3:])}
 
         records = self.fetch_json_node_info(node_id, include_lineage=False)
-        taxon = records[0].get("taxon", {}) if records else {}
+        taxon = (records[0].get("taxon") or {}) if records else {}
         if "ott_id" not in taxon:
             raise ToytreeError(f"could not resolve taxon query: {query!r}")
         return {"ott_id": int(taxon["ott_id"])}
@@ -671,6 +681,48 @@ class _OTOLClient(JSONServiceClient):
             )
         return labels
 
+    def _get_tree_ncbi_ids(
+        self,
+        tree: ToyTree,
+        resolved: pd.DataFrame,
+        records: list[dict[str, Any]],
+    ) -> dict[int, Any]:
+        """Reuse lineage cross-references and fetch previously unseen taxa once."""
+        ncbi_by_ott: dict[int, Any] = {}
+        for record in records:
+            for taxon in [*record.get("lineage", []), record]:
+                ott = int(taxon["ott_id"])
+                ncbi = self._extract_ncbi_id_from_taxon(taxon)
+                if ncbi is not None:
+                    ncbi_by_ott[ott] = ncbi
+                else:
+                    ncbi_by_ott.setdefault(ott, pd.NA)
+
+        # A synthesis taxon need not occur on a queried tip's taxonomy path.
+        # Do not request synthetic MRCA nodes or re-request known unmapped taxa.
+        missing = sorted(
+            {
+                int(node.ott_id)
+                for node in tree
+                if pd.notna(getattr(node, "ott_id", pd.NA))
+                and int(node.ott_id) not in ncbi_by_ott
+            }
+        )
+        if missing:
+            extra = induced_tree._records_by_ott(
+                self.fetch_json_taxon_info(missing), missing
+            )
+            for ott, taxon in extra.items():
+                ncbi = self._extract_ncbi_id_from_taxon(taxon)
+                ncbi_by_ott[ott] = ncbi if ncbi is not None else pd.NA
+
+        # Explicit user cross-references take precedence; missing entries may
+        # be filled from taxonomy without mutating the resolution DataFrame.
+        for row in resolved.to_dict("records"):
+            if pd.notna(row["ncbi_id"]):
+                ncbi_by_ott[int(row["ott_id"])] = int(row["ncbi_id"])
+        return ncbi_by_ott
+
     def fetch_tree_from_taxonomy(
         self,
         resolved: pd.DataFrame,
@@ -692,9 +744,7 @@ class _OTOLClient(JSONServiceClient):
             ott_ids,
             force_as_tips=force_as_tips,
         )
-        ncbi_by_ott = {
-            int(row["ott_id"]): row["ncbi_id"] for row in resolved.to_dict("records")
-        }
+        ncbi_by_ott = self._get_tree_ncbi_ids(tree, resolved, records)
         for node in tree:
             ott = getattr(node, "ott_id", pd.NA)
             if pd.isna(ott):
@@ -751,25 +801,21 @@ class _OTOLClient(JSONServiceClient):
                 for node in list(tree[tree.ntips :]):
                     ott = induced_tree._parse_ott_id_from_label(str(node.name))
                     if ott in labels and ott not in present_set:
+                        node.ott_id = ott
                         node.name = ""
                         child = toytree.Node(name=f"ott{ott}", dist=1.0)
                         child.ott_id = ott
                         node._add_child(child)
                 tree._update()
 
-        ncbi_by_ott = {
-            int(row["ott_id"]): row["ncbi_id"] for row in resolved.to_dict("records")
-        }
         for node in tree:
             existing = getattr(node, "ott_id", pd.NA)
             if pd.notna(existing):
                 ott = int(existing)
             else:
-                parsed = induced_tree._parse_ott_id_from_label(str(node.name))
-                # Synthetic internal labels such as ``mrcaott2ott3`` are node
-                # identifiers, not taxon identities. Only query tips receive
-                # taxon metadata from a parsed label.
-                ott = parsed if node.is_leaf() and parsed in labels else None
+                # Named taxonomic internals have real OTT identities. The
+                # strict parser excludes synthetic ``mrcaott...`` node IDs.
+                ott = induced_tree._parse_ott_id_from_label(str(node.name))
             if ott is None:
                 if not hasattr(node, "ott_id"):
                     node.ott_id = pd.NA
@@ -777,9 +823,12 @@ class _OTOLClient(JSONServiceClient):
                     node.ncbi_id = pd.NA
                 continue
             node.ott_id = ott
-            node.ncbi_id = ncbi_by_ott.get(ott, pd.NA)
             if node.is_leaf() and ott in labels:
                 node.name = labels[ott]
+        ncbi_by_ott = self._get_tree_ncbi_ids(tree, resolved, records)
+        for node in tree:
+            ott = getattr(node, "ott_id", pd.NA)
+            node.ncbi_id = ncbi_by_ott.get(int(ott), pd.NA) if pd.notna(ott) else pd.NA
         tree.mod.edges_extend_tips_to_align(inplace=True)
         tree.mod.ladderize(inplace=True)
         return tree
@@ -919,7 +968,8 @@ def configure_client(
         Maximum cache age in seconds. Set to ``None`` to retain entries
         indefinitely or zero to force revalidation on every request.
     session : requests.Session or None, default=None
-        Optional user-provided session.
+        Optional caller-owned session; ToyTree does not close it on reset.
+        Otherwise a session with retry adapters is created lazily.
 
     Returns
     -------
@@ -928,7 +978,9 @@ def configure_client(
     Raises
     ------
     ToytreeError
-        Raised later by network methods if configuration is invalid.
+        Raised by later requests for transport or service failures.
+    ValueError or TypeError
+        If timeout, retry count, cache lifetime, or base URL is invalid.
 
     Examples
     --------
@@ -1033,7 +1085,10 @@ def fetch_json_node_info(
     Parameters
     ----------
     query : FLEX_QUERY
-        Name(s), OTT ID(s), node ID(s), or mixtures of these.
+        A name (e.g. "Homo sapiens"), integer OTT ID, "ott"-prefixed
+        string, synthetic node ID (e.g. "mrcaott1ott2"), or a sequence
+        mixing these. Bare integers are OTT IDs, never NCBI IDs.
+        Name queries must resolve unambiguously.
     include_lineage : bool, default=False
         If True, include lineage metadata in returned records when available.
 
@@ -1067,7 +1122,9 @@ def fetch_json_mrca(query: FLEX_QUERY) -> dict[str, Any]:
     Parameters
     ----------
     query : FLEX_QUERY
-        Name(s), OTT ID(s), node ID(s), or mixtures of these.
+        At least two names, integer OTT IDs, "ott"-prefixed strings,
+        or synthetic node IDs. Bare integers are OTT IDs, not NCBI IDs.
+        Names must resolve unambiguously; resolve and review them first.
 
     Returns
     -------
@@ -1104,7 +1161,8 @@ def fetch_json_taxon_info(
         One query or sequence of queries as names, OTT IDs, or source-id dicts
         (for example ``{"ncbi": 9606}``).
     include_lineage : bool, default=False
-        If True, include lineage info in each returned record.
+        Include ancestors ordered from immediate parent toward taxonomy root.
+        These are taxonomic ancestors, not dated speciation events.
     include_children : bool, default=False
         If True, include immediate child-taxa metadata.
     include_terminal_descendants : bool, default=False
@@ -1175,7 +1233,10 @@ def fetch_json_subtree(
     query : int or str
         Taxon name, OTT ID, or node ID used as subtree root.
     extra_params : dict[str, Any] or None, default=None
-        Optional extra endpoint parameters merged into request payload.
+        Endpoint options, for example {"height_limit": 2, "label_format":
+        "name_and_id"}. These override matching payload keys. Keep
+        "format" as "newick": this wrapper requires a Newick response.
+        Bound large-clade requests to avoid the service's subtree size limit.
 
     Returns
     -------
@@ -1212,7 +1273,9 @@ def fetch_json_induced_subtree(
     query : Sequence[int | str]
         Names, OTT IDs, node IDs, or mixed sequence used to induce a subtree.
     label_format : str, default="name_and_id"
-        OTOL label format for tips in the returned Newick.
+        One of "name", "id", or "name_and_id". Use "name_and_id"
+        to retain OTT identifiers in labels. Internal synthetic node IDs
+        are not necessarily taxonomy IDs.
 
     Returns
     -------
@@ -1247,7 +1310,9 @@ def fetch_json_studies_by_author(
     Parameters
     ----------
     query : str or Sequence[str]
-        One author-like text query or many queries.
+        One text query or a sequence searched against the publication
+        reference field ("ot:studyPublicationReference"). This is a text
+        search, not a unique author-identity lookup.
     verbose : bool, default=True
         Forwarded to OTOL studies endpoint verbosity option.
 
@@ -1283,7 +1348,10 @@ def fetch_json_studies_by_taxa(
     Parameters
     ----------
     query : str or Sequence[str]
-        One clade/taxon text query or many queries.
+        One text query or a sequence searched against the annotated focal
+        clade name ("ot:focalCladeOTTTaxonName"). This does not search every
+        sampled tip in every published tree; an empty result need not mean
+        that no studies include a taxon.
     verbose : bool, default=True
         Forwarded to OTOL studies endpoint verbosity option.
 
@@ -1371,9 +1439,14 @@ def resolve_taxonomic_names(
     on_unresolved : {"raise", "warn", "ignore"}, default="ignore"
         Behavior when unmatched or ambiguous rows remain.
     on_ambiguous : {"ignore", "first", "raise"}, default="first"
-        Behavior when a query has multiple TNRS matches.
+        "ignore" retains an ambiguous row with no selected taxon; "first"
+        selects the first returned candidate, which is not biological
+        validation; "raise" rejects ambiguity immediately. Inspect raw
+        matches and narrow context before accepting a candidate.
     on_duplicate : {"ignore", "warn", "raise"}, default="warn"
-        Behavior when multiple matched queries resolve to the same OTT id.
+        "warn" reports collisions, "ignore" keeps them silently, and
+        "raise" rejects them. None of these modes deduplicates the table.
+        Tree builders require one row per OTT ID.
     return_unresolved : bool, default=False
         If True, return only rows whose status is not ``"matched"``.
 
@@ -1386,7 +1459,29 @@ def resolve_taxonomic_names(
         leave taxon-specific fields missing. Duplicate matched OTT ids are
         handled according to ``on_duplicate``. For sequence input, ``key``
         values are missing. If ``return_unresolved=True``, only unresolved
-        rows are returned.
+        rows are returned. A matched OTT taxon may still lack an NCBI ID
+        or be absent from the synthesis tree.
+
+    Raises
+    ------
+    ToytreeError
+        If inputs or options are invalid, the service fails, or a selected
+        "raise" policy is triggered.
+
+    Examples
+    --------
+    >>> resolved = toytree.otol.resolve_taxonomic_names(
+    ...     {"human": "Homo sapiens", "chimp": "Pan troglodytes"},
+    ...     on_ambiguous="raise", on_unresolved="raise",
+    ...     on_duplicate="raise",
+    ... )
+    >>> resolved[["key", "taxon_name", "ott_id", "ncbi_id"]]
+
+    Notes
+    -----
+    Rows preserve query order. "warn" policies print to stderr. For manual
+    review, use on_ambiguous="ignore" and on_unresolved="ignore" together;
+    otherwise on_unresolved="raise" also rejects retained ambiguous rows.
     """
     return _get_default_client().resolve_taxonomic_names(
         query=query,
@@ -1437,7 +1532,23 @@ def fetch_tree_from_taxonomy(
     Notes
     -----
     The topology is built by merging ancestor identities into a lineage trie;
-    taxonomic ranks are never converted into pseudo-distances.
+    taxonomic ranks are never converted into pseudo-distances. Full lineage
+    paths can include unary nodes above and within the sampled clade.
+    For a tree of sampled branching events, call tree.mod.remove_unary_nodes()
+    before obtaining node-indexed ages or other downstream data. This removes
+    annotations associated with the collapsed nodes.
+
+    NCBI IDs for queried taxa and ancestors are taken from the returned taxonomy
+    records and lineages. Non-missing IDs in the resolution table take precedence.
+    Missing cross-references remain ``pd.NA``; OTT IDs are never used as NCBI IDs.
+    Disconnected lineage components are joined by an artificial taxonomy_root.
+
+    Examples
+    --------
+    >>> resolved = toytree.otol.resolve_taxonomic_names(
+    ...     ["Homo sapiens", "Pan troglodytes"], on_unresolved="raise")
+    >>> tree = toytree.otol.fetch_tree_from_taxonomy(resolved)
+    >>> tree = tree.mod.remove_unary_nodes()
     """
     return _get_default_client().fetch_tree_from_taxonomy(
         resolved,
@@ -1467,10 +1578,15 @@ def fetch_tree_from_synthesis(
         If True, taxonomy clades are hard constraints and compatible synthesis
         clades refine their polytomies. If False, use the synthetic induced
         tree directly and attach taxa reported as broken under their supplied
-        synthesis anchor.
+        synthesis anchor, falling back to the root if that anchor is absent.
+        Constraints can preserve polytomies or reject incompatible synthesis
+        groupings; they do not resolve disagreements by estimating a new tree.
     force_as_tips : bool, default=True
         If True, queried ancestors are represented by terminal children so all
-        queries occur as tips. If False, ancestor queries may remain internal.
+        queries can occur as tips when represented in the service response.
+        These added tips represent taxon queries, not newly inferred species.
+        If False, ancestor queries may remain internal; API-reported broken
+        taxa are still attached as terminal placeholders in unconstrained mode.
 
     Returns
     -------
@@ -1483,6 +1599,38 @@ def fetch_tree_from_synthesis(
     ------
     ToytreeError
         If resolution rows, labels, API payloads, or lineage data are invalid.
+        Taxa recognized by taxonomy can still cause synthesis requests to fail.
+
+    Notes
+    -----
+    Both modes fetch taxonomy records. The constrained mode starts with full
+    taxonomy paths, then refines compatible polytomies using synthesis; missing
+    descendants or conflicting clades can prevent a refinement. Unconstrained
+    mode follows synthesis, including its response's "broken" attachments.
+    There is no general automatic repair for unknown or nonmonophyletic taxa.
+    Inspect the raw induced-subtree payload and compare requested and returned
+    OTT IDs when coverage matters.
+
+    Placeholder edges are extended to align tips, so an ultrametric-looking
+    output is not a dated tree. Unary lineage nodes may remain in either mode.
+    Remove them before obtaining node-indexed TimeTree ages if only sampled
+    branching events are needed. Synthetic "mrcaott..." names are identifiers,
+    not support values or direct taxonomic annotations.
+
+    Named internal taxa retain their OTT IDs. NCBI cross-references are reused
+    from taxonomy records and lineages; named synthesis taxa absent from those
+    paths require additional taxonomy lookups. Lookup failures propagate as
+    errors, while a valid record without an NCBI mapping leaves ``ncbi_id``
+    missing. Non-missing resolution-table IDs take precedence. Synthetic MRCA
+    nodes and newly inserted refinement nodes have no inferred OTT or NCBI ID.
+
+    Examples
+    --------
+    >>> resolved = toytree.otol.resolve_taxonomic_names(
+    ...     ["Homo sapiens", "Pan troglodytes"], on_unresolved="raise")
+    >>> tree = toytree.otol.fetch_tree_from_synthesis(
+    ...     resolved, constrain_by_taxonomy=False)
+    >>> tree = tree.mod.remove_unary_nodes()
     """
     return _get_default_client().fetch_tree_from_synthesis(
         resolved,
@@ -1560,9 +1708,7 @@ def fetch_newick_induced_tree_otol(
         OTOL taxon.
     label_template : str, default="{matched_name}"
         Python format string applied to each resolved row to generate final
-        output tip labels. If output includes additional OTT IDs not present in
-        ``resolved`` (for example from broken-node insertion), those labels are
-        filled from taxonomy names as ``{name}_ott{ott_id}``. Available fields
+        output tip labels for resolved queries. Available fields
         include ``key``, ``query``, ``matched_name``, ``ott_id``, ``ncbi_id``,
         ``query_id``, and ``ncbi_suffix``.
     constrain_by_taxonomy : bool, default=True

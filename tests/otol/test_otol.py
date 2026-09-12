@@ -11,7 +11,7 @@ import pytest
 
 import toytree
 from toytree.core import ToyTree
-from toytree.otol.src import otol
+from toytree.otol.src import induced_tree, otol
 from toytree.otol.src._transport import JSONServiceClient
 from toytree.utils import ToytreeError
 
@@ -288,6 +288,112 @@ def test_synthesis_builder_can_lock_taxonomy_clades(monkeypatch):
     assert set(alpha.get_leaf_names()) == {"Alpha_one_ott1", "Alpha_two_ott2"}
 
 
+@pytest.mark.parametrize(
+    "label_template", ["{matched_name}_ott{ott_id}", "{matched_name}", "{key}"]
+)
+def test_synthesis_refines_taxonomy_polytomy_by_ott_identity(
+    monkeypatch, label_template
+):
+    """Synthesis resolves a named taxonomy polytomy under any output labels."""
+    client = otol._OTOLClient(cache=False)
+    records = _lineages()
+    # Three ingroup species share a taxonomy parent; species 4 is outside it.
+    for record in records:
+        record["lineage"] = record["lineage"][1:]
+        if record["ott_id"] != 4:
+            record["lineage"].insert(
+                0, {"ott_id": 11, "name": "Ingroup", "rank": "family"}
+            )
+    monkeypatch.setattr(
+        client, "fetch_json_taxon_info", lambda *args, **kwargs: records
+    )
+    monkeypatch.setattr(
+        client,
+        "fetch_json_induced_subtree",
+        lambda *args, **kwargs: {
+            "newick": (
+                "(((Species_one_ott1,Species_two_ott2),"
+                "Species_three_ott3),Species_four_ott4);"
+            ),
+            "broken": {},
+        },
+    )
+    resolved = _resolved()
+    before = resolved.copy(deep=True)
+    tree = client.fetch_tree_from_synthesis(resolved, label_template=label_template)
+    tips = {int(tip.ott_id): tip for tip in tree[: tree.ntips]}
+    assert set(tips) == {1, 2, 3, 4}
+    assert {
+        int(t.ott_id) for t in tree.get_mrca_node(tips[1], tips[2]).iter_leaves()
+    } == {1, 2}
+    ingroup = tree.get_mrca_node(tips[1], tips[2], tips[3])
+    assert {int(t.ott_id) for t in ingroup.iter_leaves()} == {1, 2, 3}
+    assert ingroup.ott_id == 11
+    assert ingroup.taxonomic_rank == "family"
+    assert all(tip.ncbi_id == 100 + ott for ott, tip in tips.items())
+    expected = client._coerce_resolved_taxa(resolved, label_template)
+    assert {ott: tip.name for ott, tip in tips.items()} == expected
+    assert tree.treenode.is_root()
+    assert all(child.up is node for node in tree for child in node.children)
+    pd.testing.assert_frame_equal(resolved, before)
+
+
+@pytest.mark.parametrize("compatible", [True, False])
+def test_synthesis_refinement_preserves_multitip_taxonomy_children(
+    monkeypatch, compatible
+):
+    """Refinement groups whole taxonomy children, never splits a locked clade."""
+    client = otol._OTOLClient(cache=False)
+    records = _lineages()
+    for record in records[2:]:
+        record["lineage"] = record["lineage"][1:]
+    monkeypatch.setattr(
+        client, "fetch_json_taxon_info", lambda *args, **kwargs: records
+    )
+    newick = (
+        "(((ott1,ott2),ott3),ott4);" if compatible else "(((ott1,ott3),ott2),ott4);"
+    )
+    monkeypatch.setattr(
+        client,
+        "fetch_json_induced_subtree",
+        lambda *args, **kwargs: {
+            "newick": newick,
+            "broken": {},
+        },
+    )
+    tree = client.fetch_tree_from_synthesis(_resolved())
+    tips = {int(tip.ott_id): tip for tip in tree[: tree.ntips]}
+    alpha = tree.get_mrca_node(tips[1], tips[2])
+    assert {int(t.ott_id) for t in alpha.iter_leaves()} == {1, 2}
+    assert alpha.ott_id == 11
+    combined = tree.get_mrca_node(tips[1], tips[2], tips[3])
+    expected = {1, 2, 3} if compatible else {1, 2, 3, 4}
+    assert {int(t.ott_id) for t in combined.iter_leaves()} == expected
+
+
+def test_synthesis_refinement_retains_taxa_missing_from_synthesis(monkeypatch):
+    """Incomplete synthesis must not delete taxonomy children to gain resolution."""
+    client = otol._OTOLClient(cache=False)
+    records = _lineages()
+    for record in records:
+        record["lineage"] = record["lineage"][1:]
+    monkeypatch.setattr(
+        client, "fetch_json_taxon_info", lambda *args, **kwargs: records
+    )
+    monkeypatch.setattr(
+        client,
+        "fetch_json_induced_subtree",
+        lambda *args, **kwargs: {
+            "newick": "((ott1,ott2),ott3);",
+            "broken": {"ott4": "ott40"},
+        },
+    )
+    tree = client.fetch_tree_from_synthesis(_resolved())
+    assert {int(tip.ott_id) for tip in tree[: tree.ntips]} == {1, 2, 3, 4}
+    family = next(n for n in tree if n.ott_id == 40)
+    assert len(family.children) == 4
+
+
 def test_deprecated_newick_wrappers_return_roundtrippable_strings(monkeypatch):
     client = otol._OTOLClient(cache=False)
     monkeypatch.setattr(
@@ -311,6 +417,164 @@ def test_deprecated_newick_wrappers_return_roundtrippable_strings(monkeypatch):
     assert type(synthesis_newick) is str
     assert toytree.tree(taxonomy_newick).ntips == 4
     assert toytree.tree(synthesis_newick).ntips == 4
+
+
+@pytest.mark.parametrize(
+    "label, expected",
+    [
+        ("ott312031", 312031),
+        ("Homininae_ott312031", 312031),
+        ("'Homininae ott312031'", 312031),
+        ("OTT312031", 312031),
+        ("mrcaott83926ott84217", None),
+        ("mrcaott83926ott770295", None),
+        ("some_ott12_extra", None),
+        ("root", None),
+        ("", None),
+    ],
+)
+def test_taxonomic_label_parser_excludes_synthetic_node_ids(label, expected):
+    assert induced_tree._parse_ott_id_from_label(label) == expected
+
+
+@pytest.mark.parametrize("builder", ["taxonomy", "synthesis"])
+def test_tree_builders_reuse_lineage_ncbi_mappings(monkeypatch, builder):
+    client = otol._OTOLClient(cache=False)
+    records = _lineages()
+    for record in records:
+        record["tax_sources"] = ["ncbi:{}".format(200 + record["ott_id"])]
+        for taxon in record["lineage"]:
+            taxon["tax_sources"] = ["ncbi:5011"] if taxon["ott_id"] == 11 else []
+    calls = []
+
+    def taxon_info(query, **kwargs):
+        calls.append((query, kwargs))
+        assert query == [1, 2, 3, 4]
+        return records
+
+    monkeypatch.setattr(client, "fetch_json_taxon_info", taxon_info)
+    monkeypatch.setattr(
+        client,
+        "fetch_json_induced_subtree",
+        lambda *a, **k: {
+            "newick": "((ott1,ott2)Alpha_ott11,(ott3,ott4)Beta_ott12)Family_ott40;",
+        },
+    )
+    resolved = _resolved()
+    resolved.loc[1, "ncbi_id"] = pd.NA
+    before = resolved.copy(deep=True)
+    if builder == "taxonomy":
+        tree = client.fetch_tree_from_taxonomy(resolved)
+    else:
+        tree = client.fetch_tree_from_synthesis(resolved, constrain_by_taxonomy=False)
+    by_ott = {n.ott_id: n for n in tree}
+    assert by_ott[11].ncbi_id == 5011
+    assert pd.isna(by_ott[12].ncbi_id)
+    assert by_ott[1].ncbi_id == 101  # explicit resolution-table value wins
+    assert by_ott[2].ncbi_id == 202  # missing entry filled from taxonomy
+    assert len(calls) == 1
+    pd.testing.assert_frame_equal(resolved, before)
+
+
+def test_synthesis_fetches_unseen_taxa_once_and_leaves_mrca_unmapped(monkeypatch):
+    client = otol._OTOLClient(cache=False)
+    calls = []
+
+    def taxon_info(query, **kwargs):
+        calls.append(query)
+        if kwargs.get("include_lineage"):
+            return _lineages()
+        assert query == [55, 77]
+        return [
+            {"ott_id": 55, "tax_sources": ["ncbi:555"]},
+            {"ott_id": 77, "tax_sources": ["gbif:777"]},
+        ]
+
+    monkeypatch.setattr(client, "fetch_json_taxon_info", taxon_info)
+    monkeypatch.setattr(
+        client,
+        "fetch_json_induced_subtree",
+        lambda *a, **k: {
+            "newick": (
+                "((((ott1,ott2)Novel_ott55)Novel_ott55,ott3)"
+                "Other_ott77,ott4)mrcaott1ott4;"
+            ),
+        },
+    )
+    tree = client.fetch_tree_from_synthesis(_resolved(), constrain_by_taxonomy=False)
+    novel = [n for n in tree if n.name == "Novel_ott55"]
+    assert len(novel) == 2
+    assert all(n.ott_id == 55 and n.ncbi_id == 555 for n in novel)
+    other = tree.get_nodes("Other_ott77")[0]
+    assert other.ott_id == 77 and pd.isna(other.ncbi_id)
+    assert pd.isna(tree.treenode.ott_id)
+    assert pd.isna(tree.treenode.ncbi_id)
+    assert tree.treenode.name == "mrcaott1ott4"
+    assert calls == [[1, 2, 3, 4], [55, 77]]
+
+
+def test_synthetic_mrca_does_not_create_a_false_queried_ancestor_tip(monkeypatch):
+    client = otol._OTOLClient(cache=False)
+    monkeypatch.setattr(client, "fetch_json_taxon_info", lambda *a, **k: _lineages())
+    monkeypatch.setattr(
+        client,
+        "fetch_json_induced_subtree",
+        lambda *a, **k: {
+            "newick": "(ott1,ott2)mrcaott3ott4;",
+        },
+    )
+    tree = client.fetch_tree_from_synthesis(_resolved(), constrain_by_taxonomy=False)
+    assert {n.ott_id for n in tree[: tree.ntips]} == {1, 2}
+    assert tree.treenode.name == "mrcaott3ott4"
+    assert pd.isna(tree.treenode.ott_id)
+    assert pd.isna(tree.treenode.ncbi_id)
+
+
+@pytest.mark.parametrize("force_as_tips", [True, False])
+def test_queried_synthesis_ancestor_retains_identity(monkeypatch, force_as_tips):
+    client = otol._OTOLClient(cache=False)
+    resolved = _resolved((1, 2))
+    resolved.loc[len(resolved)] = ["ancestor", "Alpha", "matched", "Alpha", 11, 511]
+    records = _lineages((1, 2))
+    records.append(
+        {"ott_id": 11, "name": "Alpha", "lineage": [], "tax_sources": ["ncbi:5011"]}
+    )
+    monkeypatch.setattr(client, "fetch_json_taxon_info", lambda *a, **k: records)
+    monkeypatch.setattr(
+        client,
+        "fetch_json_induced_subtree",
+        lambda *a, **k: {
+            "newick": "(ott1,ott2)Alpha_ott11;",
+        },
+    )
+    tree = client.fetch_tree_from_synthesis(
+        resolved,
+        constrain_by_taxonomy=False,
+        force_as_tips=force_as_tips,
+    )
+    assert tree.treenode.ott_id == 11
+    assert tree.treenode.ncbi_id == 511
+    assert tree.ntips == 2 + force_as_tips
+
+
+def test_synthesis_extra_metadata_lookup_failure_is_not_silenced(monkeypatch):
+    client = otol._OTOLClient(cache=False)
+
+    def taxon_info(query, **kwargs):
+        if kwargs.get("include_lineage"):
+            return _lineages()
+        raise ToytreeError("taxonomy lookup failed")
+
+    monkeypatch.setattr(client, "fetch_json_taxon_info", taxon_info)
+    monkeypatch.setattr(
+        client,
+        "fetch_json_induced_subtree",
+        lambda *a, **k: {
+            "newick": "(ott1,ott2,ott3,ott4)Novel_ott55;",
+        },
+    )
+    with pytest.raises(ToytreeError, match="taxonomy lookup failed"):
+        client.fetch_tree_from_synthesis(_resolved(), constrain_by_taxonomy=False)
 
 
 class _Response:

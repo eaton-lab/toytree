@@ -38,7 +38,7 @@ def test_live_fetch_json_induced_subtree_smoke():
 
 def test_live_toytree_builders_smoke():
     """Build taxonomy and synthesis trees through the ToyTree-first API."""
-    resolved = otol.resolve_names(["Homo sapiens", "Pan troglodytes"])
+    resolved = otol.resolve_taxonomic_names(["Homo sapiens", "Pan troglodytes"])
     taxonomy = otol.fetch_tree_from_taxonomy(resolved)
     synthesis = otol.fetch_tree_from_synthesis(resolved)
     assert isinstance(taxonomy, toytree.ToyTree)
@@ -50,10 +50,7 @@ def test_live_toytree_builders_smoke():
 def test_live_timetree_pairwise_smoke():
     """Parse the current TimeTree pairwise response shape."""
     client = timetree._TimeTreeClient(cache=False)
-    payload = client.request_json(
-        "pairwise",
-        {"taxon_a": "Homo sapiens", "taxon_b": "Pan troglodytes"},
-    )
+    payload = client.fetch_json_timetree_pairwise(9606, 9598)
     parsed = client._extract_age_data(payload)
     assert parsed is not None
     assert parsed["age"] > 0

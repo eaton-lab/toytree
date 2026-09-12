@@ -11,9 +11,11 @@ from toytree.utils import ToytreeError
 
 
 def _parse_ott_id_from_label(label: str) -> int | None:
-    """Extract the final ``ott<digits>`` identifier from a node label."""
-    matches = re.findall(r"ott(\d+)", str(label), flags=re.IGNORECASE)
-    return int(matches[-1]) if matches else None
+    """Parse a taxonomic label, never a synthetic ``mrcaott...`` node ID."""
+    match = re.fullmatch(
+        r"(?:.+[_ ])?ott(\d+)", str(label).strip().strip("'\""), flags=re.IGNORECASE
+    )
+    return int(match.group(1)) if match else None
 
 
 def _parse_ott_id_token(token: str | int) -> int:
@@ -161,25 +163,25 @@ def _normalize_induced_tips_to_ott(induced: Any) -> tuple[Any, list[int]]:
 
 
 def _refine_scaffold_with_induced(scaffold: Any, induced: Any) -> Any:
-    """Resolve compatible taxonomy polytomies using synthesis relationships."""
+    """Refine taxonomy polytomies by OTT identity, preserving display labels."""
     import toytree
 
+    # Synthesis tips are canonical ``ott<ID>`` tokens, whereas the scaffold
+    # retains taxon names. Match identities, never these different labels.
+    induced_by_ott = {
+        _parse_ott_id_from_label(str(tip.name)): tip for tip in induced[: induced.ntips]
+    }
     for node in list(scaffold[scaffold.ntips :]):
         if len(node.children) <= 2:
             continue
-        groups: list[tuple[Any, set[str]]] = []
+        groups: list[tuple[Any, set[int]]] = []
         for child in node.children:
-            tips = {
-                str(tip.name)
-                for tip in child.iter_leaves()
-                if _parse_ott_id_from_label(str(tip.name)) is not None
-            }
+            tips = {int(tip.ott_id) for tip in child.iter_leaves()}
             if tips:
                 groups.append((child, tips))
         if len(groups) <= 2:
             continue
-        induced_tip_names = set(induced.get_tip_labels())
-        if any(not tips.issubset(induced_tip_names) for _, tips in groups):
+        if any(not tips.issubset(induced_by_ott) for _, tips in groups):
             continue
 
         # Existing multi-tip taxonomy children must remain monophyletic in the
@@ -187,14 +189,20 @@ def _refine_scaffold_with_induced(scaffold: Any, induced: Any) -> Any:
         compatible = True
         for _, tips in groups:
             if len(tips) > 1:
-                mrca = induced.get_mrca_node(*sorted(tips))
-                if set(mrca.get_leaf_names()) != tips:
+                mrca = induced.get_mrca_node(
+                    *(induced_by_ott[ott] for ott in sorted(tips))
+                )
+                descendants = {
+                    _parse_ott_id_from_label(str(tip.name))
+                    for tip in mrca.iter_leaves()
+                }
+                if descendants != tips:
                     compatible = False
                     break
         if not compatible:
             continue
 
-        representatives = [sorted(tips)[0] for _, tips in groups]
+        representatives = [str(induced_by_ott[min(tips)].name) for _, tips in groups]
         reduced = induced.mod.prune(*representatives, require_root=False)
         copies = {
             representative: child.copy(detach=True)

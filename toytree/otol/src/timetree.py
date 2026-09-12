@@ -10,9 +10,13 @@ for internal nodes on a ``ToyTree``.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
+import warnings
 from collections import defaultdict
 from itertools import combinations, product
+from numbers import Integral, Real
 from pathlib import Path
 from typing import Any, Literal, Sequence
 
@@ -34,7 +38,187 @@ __all__ = [
     "fetch_json_timetree_pairwise",
     "fetch_json_timetree_mrca",
     "get_timetree_node_ages",
+    "apply_timetree_node_ages",
 ]
+
+
+def _timetree_tree_signature(tree: ToyTree) -> str:
+    """Identify indexed topology and tip identities, independent of lengths."""
+    nodes = []
+    for node in tree:
+        identities = []
+        if node.is_leaf():
+            identities.append(str(node.name))
+            for feature in ("ott_id", "ncbi_id"):
+                value = getattr(node, feature, None)
+                identities.append(None if pd.isna(value) else str(value))
+        nodes.append([node.idx, None if node.is_root() else node.up.idx, identities])
+    encoded = json.dumps(nodes, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def _stamp_timetree_table(tree: ToyTree, table: pd.DataFrame) -> pd.DataFrame:
+    """Record versioned correspondence metadata without changing age columns."""
+    table.attrs["toytree_timetree"] = {
+        "version": 1,
+        "tree_signature": _timetree_tree_signature(tree),
+        "age_units": "Ma",
+    }
+    return table
+
+
+def apply_timetree_node_ages(
+    tree: ToyTree,
+    ages: pd.DataFrame,
+    *,
+    inplace: bool = False,
+) -> ToyTree:
+    """Apply a complete TimeTree age table to an extant-tip tree.
+
+    This is a local operation: it makes no network requests, estimates no
+    missing ages, and never adjusts conflicting dates.
+
+    Parameters
+    ----------
+    tree : ToyTree
+        The tree used to retrieve the age table, or a copy with the same indexed
+        topology and tip identities. At least two tips are required. The current
+        root is treated as the biological root, including when multifurcating;
+        this function does not infer rooting. Unary nodes are supported if their
+        ages are supplied. Every tip is treated as extant at age zero, regardless
+        of its original height. Fossil/heterochronous tip ages are not supported.
+    ages : pandas.DataFrame
+        Table returned by :func:`get_timetree_node_ages`, optionally reviewed
+        and edited. The final `age` column must contain finite, nonnegative real
+        numbers in Ma (millions of years). The root age must be positive.
+        Unique integer index labels must cover exactly the internal nodes;
+        row order is irrelevant. Boolean and string ages/indices are rejected.
+        Each parent must be at least as old as every child. Equal dates and
+        zero-length branches are allowed. Valid imputed/adjusted values are
+        accepted regardless of their original retrieval status.
+
+        Newly retrieved tables carry versioned indexed-topology and tip-identity
+        metadata in `attrs["toytree_timetree"]`. Mismatches are rejected. Older
+        tables or CSV-restored tables without these attributes are accepted with
+        a warning: indices and dates can be checked, but correspondence to the
+        original tree cannot be verified. Keep the original tree and metadata
+        alongside saved tables; do not remove metadata to bypass a mismatch.
+    inplace : bool, default=False
+        Return a deep copy by default. If True, modify and return the original
+        tree, only after all input validation has succeeded.
+
+    Returns
+    -------
+    ToyTree
+        Tree with tip heights zero, internal heights from `age`, and each
+        branch length equal to parent minus child age, in millions of years.
+        The root's parent-edge length is zero. Topology, indices, labels, and
+        other node metadata are preserved. The age table is never modified;
+        retain it separately to preserve raw estimates and provenance.
+
+    Raises
+    ------
+    ToytreeError
+        If inputs, table correspondence, index coverage, or chronology are
+        invalid. Validation errors leave the input tree and table unchanged,
+        including with `inplace=True`.
+
+    Warns
+    -----
+    UserWarning
+        If the table lacks the metadata needed to verify tree correspondence.
+
+    Examples
+    --------
+    >>> ages = toytree.otol.get_timetree_node_ages(tree)
+    >>> dated = toytree.otol.apply_timetree_node_ages(tree, ages)
+
+    Notes
+    -----
+    Original branch lengths are replaced, not rescaled. No units are converted.
+    This applies published estimates; it is not a clock fit or an uncertainty
+    calculation. Resolve missing dates and conflicts explicitly before applying
+    a table. Retrieve a new table after topology or node-index changes.
+    """
+    if not isinstance(tree, ToyTree) or tree.ntips < 2:
+        raise ToytreeError("tree must be a ToyTree with at least two tips.")
+    if not isinstance(inplace, bool):
+        raise ToytreeError("inplace must be a bool.")
+    if not isinstance(ages, pd.DataFrame) or list(ages.columns).count("age") != 1:
+        raise ToytreeError("ages must be a DataFrame with exactly one 'age' column.")
+    if not ages.index.is_unique or any(
+        isinstance(idx, (bool, np.bool_)) or not isinstance(idx, Integral)
+        for idx in ages.index
+    ):
+        raise ToytreeError("Age rows require unique integer internal-node indices.")
+    expected = set(range(tree.ntips, tree.nnodes))
+    observed = set(ages.index)
+    if observed != expected:
+        raise ToytreeError(
+            f"Age indices do not match this tree: missing {sorted(expected - observed)}, "
+            f"extra {sorted(observed - expected)}. Supply all internal ages, including "
+            "the root; retrieve a new table if the topology changed."
+        )
+
+    metadata = ages.attrs.get("toytree_timetree")
+    if "toytree_timetree" in ages.attrs:
+        if (
+            not isinstance(metadata, dict)
+            or metadata.get("version") != 1
+            or metadata.get("age_units") != "Ma"
+            or not isinstance(metadata.get("tree_signature"), str)
+        ):
+            raise ToytreeError(
+                "Invalid or unsupported TimeTree table metadata; retrieve a new table."
+            )
+        if metadata["tree_signature"] != _timetree_tree_signature(tree):
+            raise ToytreeError(
+                "Age table does not match this tree's indexed topology or tip identities. "
+                "Use the original tree or retrieve a new table."
+            )
+
+    heights = {idx: 0.0 for idx in range(tree.ntips)}
+    invalid = []
+    for idx, value in ages["age"].items():
+        if isinstance(value, (bool, np.bool_)) or not isinstance(value, Real):
+            invalid.append(int(idx))
+            continue
+        try:
+            height = float(value)
+        except (ValueError, OverflowError):
+            invalid.append(int(idx))
+            continue
+        if not np.isfinite(height) or height < 0:
+            invalid.append(int(idx))
+        else:
+            heights[int(idx)] = height
+    if invalid:
+        raise ToytreeError(
+            f"Invalid or missing ages at nodes {sorted(invalid)}. "
+            "Resolve missing estimates and supply finite nonnegative numeric ages."
+        )
+    if heights[tree.treenode.idx] <= 0:
+        raise ToytreeError(f"Root node {tree.treenode.idx} must have a positive age.")
+    conflicts = [
+        (node.up.idx, node.idx)
+        for node in tree
+        if not node.is_root() and heights[node.up.idx] < heights[node.idx]
+    ]
+    if conflicts:
+        raise ToytreeError(
+            f"Parent ages are younger than child ages at edges {conflicts}. "
+            "Resolve chronology conflicts before applying the table."
+        )
+    if metadata is None:
+        warnings.warn(
+            "Age table lacks tree-identity metadata; original topology correspondence "
+            "cannot be verified. Confirm that these indices refer to the original tree.",
+            UserWarning,
+            stacklevel=2,
+        )
+    result = tree.mod.edges_set_node_heights(heights, inplace=inplace)
+    result.treenode._dist = 0.0
+    return result
 
 
 class _TimeTreeClient(JSONServiceClient):
@@ -79,18 +263,13 @@ class _TimeTreeClient(JSONServiceClient):
             cache_namespace=cache_namespace,
         )
 
-    @staticmethod
-    def _coerce_ncbi_ids(ncbi_ids: Sequence[int], min_items: int = 2) -> list[int]:
+    @classmethod
+    def _coerce_ncbi_ids(cls, ncbi_ids: Sequence[int], min_items: int = 2) -> list[int]:
         """Return ordered unique NCBI IDs validated as positive integers."""
         seen: set[int] = set()
         out: list[int] = []
         for raw in ncbi_ids:
-            try:
-                val = int(raw)
-            except Exception as exc:
-                raise ToytreeError(f"invalid NCBI ID value: {raw!r}") from exc
-            if val <= 0:
-                raise ToytreeError(f"NCBI IDs must be positive integers, got {val!r}.")
+            val = cls._coerce_ncbi_id(raw, "NCBI ID")
             if val in seen:
                 continue
             seen.add(val)
@@ -125,17 +304,14 @@ class _TimeTreeClient(JSONServiceClient):
 
     @staticmethod
     def _as_float(value: Any) -> float:
-        """Return value cast to float or NaN if conversion fails."""
-        if value is None or pd.isna(value):
+        """Return a finite numeric response field, otherwise NaN."""
+        if value is None or isinstance(value, (bool, np.bool_)):
             return float("nan")
-        if isinstance(value, str):
-            value = value.strip()
-            if not value:
-                return float("nan")
         try:
-            return float(value)
-        except Exception:
+            result = float(value)
+        except (TypeError, ValueError, OverflowError):
             return float("nan")
+        return result if np.isfinite(result) else float("nan")
 
     @staticmethod
     def _as_int(value: Any) -> int | pd.NA:
@@ -214,6 +390,14 @@ class _TimeTreeClient(JSONServiceClient):
     @staticmethod
     def _coerce_ncbi_id(value: Any, context: str) -> int:
         """Return one positive integer NCBI ID or raise ToytreeError."""
+        if isinstance(value, (bool, np.bool_)) or (
+            isinstance(value, Real)
+            and not isinstance(value, Integral)
+            and (not np.isfinite(value) or not float(value).is_integer())
+        ):
+            raise ToytreeError(
+                f"{context} has invalid ncbi_id: {value!r}; expected a positive integer."
+            )
         if value is None or pd.isna(value):
             raise ToytreeError(f"{context} has missing ncbi_id.")
         try:
@@ -254,12 +438,13 @@ class _TimeTreeClient(JSONServiceClient):
 
         out: dict[int, int] = {}
         for raw_idx, value in data.items():
-            try:
-                nidx = int(raw_idx)
-            except Exception as exc:
+            if isinstance(raw_idx, (bool, np.bool_)) or not isinstance(
+                raw_idx, Integral
+            ):
                 raise ToytreeError(
                     f"data Series index must contain integer node idx labels, got {raw_idx!r}."
-                ) from exc
+                )
+            nidx = int(raw_idx)
             if nidx < 0 or nidx >= tree.nnodes:
                 raise ToytreeError(
                     f"data Series index contains out-of-range node idx: {nidx!r}."
@@ -384,6 +569,7 @@ class _TimeTreeClient(JSONServiceClient):
 
         success_pairs: list[tuple[int, int]] = []
         success_ages: list[float] = []
+        success_sources: list[str] = []
         success_lows: list[float] = []
         success_highs: list[float] = []
         success_all_total: list[int] = []
@@ -405,6 +591,7 @@ class _TimeTreeClient(JSONServiceClient):
 
                 success_pairs.append(pair)
                 success_ages.append(float(age))
+                success_sources.append(parsed["age_source"])
                 if not pd.isna(parsed["ci_low"]):
                     success_lows.append(float(parsed["ci_low"]))
                 if not pd.isna(parsed["ci_high"]):
@@ -423,7 +610,8 @@ class _TimeTreeClient(JSONServiceClient):
                 continue
 
         if not success_ages:
-            row["reason"] = "missing_age"
+            if row["status"] != "error":
+                row["reason"] = "missing_age"
             return row
 
         row["status"] = "ok"
@@ -432,7 +620,10 @@ class _TimeTreeClient(JSONServiceClient):
         row["query_pairs_used"] = tuple(success_pairs)
         row["pairwise_ages"] = tuple(success_ages)
         row["age"] = float(np.median(np.asarray(success_ages, dtype=float)))
-        row["age_source"] = age_source
+        row["age_source"] = (
+            success_sources[0] if len(set(success_sources)) == 1 else "mixed"
+        )
+        row["pairwise_age_sources"] = tuple(success_sources)
         if success_precomputed:
             row["precomputed_age"] = float(np.median(success_precomputed))
         if success_adjusted:
@@ -694,7 +885,7 @@ class _TimeTreeClient(JSONServiceClient):
             ``endpoint``, ``query_ncbi_ids``, ``n_query_ids``,
             ``all_total``, ``taxon_id``, ``mrca_ttid``,
             ``n_pairs_attempted``, ``n_pairs_success``,
-            ``query_pairs_used``, and ``pairwise_ages``.
+            ``query_pairs_used``, ``pairwise_ages``, and ``pairwise_age_sources``.
             Rows preserve TimeTree provenance and the original input-tree node
             order. Ages are not altered or imputed by default.
 
@@ -707,8 +898,12 @@ class _TimeTreeClient(JSONServiceClient):
             raise ToytreeError("tree must be a ToyTree instance.")
         if endpoint not in ("mrca", "pairwise"):
             raise ToytreeError(f"invalid endpoint option: {endpoint!r}")
-        if max_pairs < 1:
-            raise ToytreeError("max_pairs must be >= 1.")
+        if (
+            isinstance(max_pairs, (bool, np.bool_))
+            or not isinstance(max_pairs, Integral)
+            or max_pairs < 1
+        ):
+            raise ToytreeError("max_pairs must be a positive integer.")
         if age_source not in ("adjusted", "precomputed"):
             raise ToytreeError(f"invalid age_source option: {age_source!r}")
         if on_conflict not in ("warn", "adjust", "raise"):
@@ -747,7 +942,7 @@ class _TimeTreeClient(JSONServiceClient):
 
         table = pd.DataFrame(rows)
         if table.empty:
-            return pd.DataFrame(
+            empty = pd.DataFrame(
                 columns=[
                     "age",
                     "precomputed_age",
@@ -769,10 +964,18 @@ class _TimeTreeClient(JSONServiceClient):
                     "n_pairs_success",
                     "query_pairs_used",
                     "pairwise_ages",
+                    "pairwise_age_sources",
                 ]
             )
+            return _stamp_timetree_table(tree, empty)
 
         table = table.set_index("node_idx")
+        if "pairwise_age_sources" not in table:
+            table["pairwise_age_sources"] = [tuple()] * len(table)
+        else:
+            table["pairwise_age_sources"] = table["pairwise_age_sources"].map(
+                lambda value: value if isinstance(value, tuple) else tuple()
+            )
         self._initialize_age_columns(table)
         conflicts = self._find_conflicting_ages(tree, table)
         if conflicts and on_conflict == "raise":
@@ -793,6 +996,19 @@ class _TimeTreeClient(JSONServiceClient):
             self._impute_missing_internal_ages(tree=tree, table=table)
             if on_conflict == "adjust":
                 self._resolve_conflicting_ages(tree=tree, table=table)
+            else:
+                new_conflicts = set(self._find_conflicting_ages(tree, table)) - set(
+                    conflicts
+                )
+                if new_conflicts and on_conflict == "raise":
+                    raise ToytreeError(
+                        f"TimeTree ages contain {len(new_conflicts)} parent-child conflicts after imputation."
+                    )
+                if new_conflicts and on_conflict == "warn":
+                    print(
+                        f"WARNING: preserving {len(new_conflicts)} TimeTree parent-child age conflicts after imputation.",
+                        file=sys.stderr,
+                    )
         n_non_ok = int((table["status"] != "ok").sum())
         if n_non_ok and on_error == "warn":
             n_unresolved = int((table["status"] == "unresolved").sum())
@@ -802,7 +1018,7 @@ class _TimeTreeClient(JSONServiceClient):
                 f"{n_non_ok} total ({n_unresolved} unresolved, {n_error} errors).",
                 file=sys.stderr,
             )
-        return table
+        return _stamp_timetree_table(tree, table)
 
 
 _DEFAULT_CLIENT: _TimeTreeClient | None = None
@@ -964,41 +1180,112 @@ def get_timetree_node_ages(
     impute_missing: bool = False,
     on_error: Literal["warn", "raise", "ignore"] = "warn",
 ) -> pd.DataFrame:
-    """Return reconciled TimeTree divergence ages for internal nodes on a tree.
+    """Retrieve TimeTree divergence ages and provenance for internal nodes.
+
+    This annotates branching events using an external synthesis of published
+    dates; it does not fit a molecular clock or mutate the input tree.
+    Ages and confidence bounds are in millions of years before present (Ma).
 
     Parameters
     ----------
     tree : ToyTree
-        Tree object with ``ncbi_id`` saved as node feature data.
+        Rooted tree with "ncbi_id" node data (positive NCBI taxonomy IDs,
+        not OTT IDs). Missing IDs are allowed. A child node's own ID is
+        preferred; otherwise breadth-first descendants supply candidates.
+        Remove unary lineage nodes before querying if only sampled branching
+        events are needed: a unary node has no cross-child comparison.
     endpoint : {"pairwise", "mrca"}, default="pairwise"
-        TimeTree query strategy for each internal node.
+        "pairwise" queries deterministic cross-child pairs, taking the median
+        of successful ages. "mrca" makes one request per eligible node using
+        the first representative from each available child clade. Neither
+        strategy guarantees that the queried TimeTree MRCA equals a focal
+        clade when the input topology disagrees with TimeTree.
     data : pandas.Series or None, default=None
-        Optional Series override of NCBI IDs with node idx as index.
+        Call-specific overrides indexed by current integer node indices.
+        The tree must already have an "ncbi_id" feature. Missing Series
+        values are ignored, so they do not clear existing IDs. Tree features
+        and the supplied Series are not mutated.
     max_pairs : int, default=3
-        Maximum number of pairwise queries attempted per internal node.
+        Positive integer bounding attempted pairs per node (failures count).
+        Child-clade pairs are visited round-robin, not randomly sampled.
+        For "mrca", it limits descendant candidate collection; only the first
+        candidate per child is used. More pairs are not independent replicates.
     age_source : {"adjusted", "precomputed"}, default="adjusted"
-        Preferred TimeTree age field. Both fields and the selected source are
-        retained in the output.
+        Preferred field; a missing, nonfinite, or nonpositive value falls back
+        to the alternative finite positive estimate. Original finite fields
+        are retained. "age_source" records the actual source, or "mixed" if
+        successful pairs used different sources. "pairwise_age_sources"
+        records the source for each successful pair in corresponding order.
     on_conflict : {"warn", "adjust", "raise"}, default="warn"
-        Preserve and warn about conflicting ages, adjust child ages, or raise.
+        "warn" preserves reported ages and prints adjacent parent-child
+        conflicts to stderr. "raise" rejects detected conflicts. "adjust"
+        clips children below parents, within reported CI bounds when feasible,
+        otherwise by a forced clip. This is deterministic reconciliation,
+        not a statistical re-estimation. Equal ages are allowed. Missing
+        intermediate nodes can hide conflicts between more distant ancestors.
     impute_missing : bool, default=False
-        Whether to interpolate unsupported internal-node ages. Missing values
-        are retained by default.
+        If True, interpolate missing ages using equal spacing along paths
+        between known ages, with extant tips treated as age zero. Multiple
+        path estimates are combined by their median. No missing root age is
+        extrapolated. Retrieval status remains unchanged; age_set_method
+        identifies imputation. Revalidate all edges after imputation.
     on_error : {"warn", "raise", "ignore"}, default="warn"
-        Whether request failures are summarized, immediately raised, or only
-        represented in result rows.
+        "raise" stops on a request exception; it does not reject a successful
+        response lacking an age. "warn" prints a summary of final non-ok rows;
+        "ignore" suppresses that summary. Partial pairwise success yields an
+        ok row even if another attempted pair failed.
 
     Returns
     -------
     pandas.DataFrame
-        Internal-node age table indexed by ``node_idx``.
-        Includes raw adjusted and precomputed values, confidence bounds, study
-        counts, query provenance, and any requested reconciliation method.
+        One row per internal node, indexed by the input tree's node_idx.
+        "age" is the value after any requested adjustment/imputation;
+        "age_raw" is the aggregated value before those operations.
+        "precomputed_age" and "adjusted_age" retain source estimates (medians
+        across successful pairs), while "status", "reason", and
+        "age_set_method" distinguish retrieval from subsequent modification.
+
+        "query_pairs_used" and "pairwise_ages" record successful comparisons;
+        "pairwise_age_sources" records the actual source used for each success.
+        "age_source" is the common selected source, or "mixed" when successful
+        pairs used different sources; it is not merely the requested preference.
+        n_pairs_attempted and n_pairs_success count attempts and successes.
+        Pairwise ci_low/ci_high span the minimum lower and maximum upper
+        reported limits, not a newly estimated confidence interval.
+        all_total sums reported study counts across pairs and may double-count
+        studies. taxon_id and mrca_ttid are populated when the MRCA response
+        supplies them. query_ncbi_ids is the first attempted pair in pairwise
+        mode, or the representatives in MRCA mode.
+
+        Internal-node indices become stale after topology changes or
+        reordering. Retain the input topology alongside the table.
+        Versioned tree-identity and Ma-unit metadata are retained in
+        `table.attrs["toytree_timetree"]` for validation when applying ages.
+        Plain CSV export does not preserve these attributes.
 
     Raises
     ------
     ToytreeError
-        If required ``ncbi_id`` data are missing or malformed.
+        If required IDs, options, or overrides are invalid, or
+        on_conflict="raise" detects conflicting adjacent ages. Transport
+        exceptions propagate when on_error="raise".
+
+    Examples
+    --------
+    >>> tree = toytree.tree("((human,chimp),gorilla);")
+    >>> tree = tree.set_node_data(
+    ...     "ncbi_id", {"human": 9606, "chimp": 9598, "gorilla": 9593})
+    >>> ages = toytree.otol.get_timetree_node_ages(
+    ...     tree, on_conflict="raise", on_error="raise")
+    >>> ages[["age", "status", "age_set_method"]]
+
+    Notes
+    -----
+    Apply a reviewed table with :func:`apply_timetree_node_ages`. It validates
+    complete finite ages, parent-child chronology, and recorded tree identity
+    before setting extant tips to zero and replacing branch lengths.
+    A retrieved TimeTree estimate is not an independent calibration, and
+    overlapping pairs or nodes may reuse the same published studies.
     """
     return _get_default_client().get_timetree_node_ages(
         tree=tree,

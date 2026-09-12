@@ -508,6 +508,7 @@ def test_public_signatures():
             "session",
         ],
         "reset_timetree_client": [],
+        "apply_timetree_node_ages": ["tree", "ages", "inplace"],
         "fetch_json_timetree_pairwise": [
             "taxon_a_id",
             "taxon_b_id",
@@ -529,9 +530,15 @@ def test_public_signatures():
         ],
     }
     for name, params in expected.items():
+        assert name in timetree.__all__
+        assert getattr(toytree.otol, name) is getattr(timetree, name)
         fn = getattr(timetree, name)
         sig = inspect.signature(fn)
         assert list(sig.parameters) == params
         for par in sig.parameters.values():
             assert par.kind is not inspect.Parameter.VAR_POSITIONAL
             assert par.kind is not inspect.Parameter.VAR_KEYWORD
+    assert (
+        inspect.signature(timetree.apply_timetree_node_ages).parameters["inplace"].kind
+        is inspect.Parameter.KEYWORD_ONLY
+    )

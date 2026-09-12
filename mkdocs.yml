@@ -138,6 +138,13 @@ nav:
           - parse networks: ...
           - draw networks: ...
 
+      - '[otol]':
+          - overview: otol.md
+          - check and resolve names: otol-names.md
+          - OpenTree API reference: otol-api.md
+          - taxonomy and synthesis trees: otol-trees.md
+          - TimeTree ages: otol-timetree.md
+
   - 'Command Line': command-line.md
 
     # - Species/Demographic Trees: ...

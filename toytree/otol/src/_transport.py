@@ -8,6 +8,7 @@ import math
 import os
 import tempfile
 import time
+import warnings
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import urljoin
@@ -42,7 +43,11 @@ class JSONServiceClient:
             raise ValueError("base_url must start with 'https://' or 'http://'.")
         if not base_url.endswith("/"):
             base_url += "/"
-        if not isinstance(timeout, (int, float)) or not math.isfinite(timeout):
+        if (
+            isinstance(timeout, bool)
+            or not isinstance(timeout, (int, float))
+            or not math.isfinite(timeout)
+        ):
             raise ValueError("timeout must be a finite positive number.")
         if timeout <= 0:
             raise ValueError("timeout must be greater than zero.")
@@ -50,11 +55,23 @@ class JSONServiceClient:
             raise TypeError("max_retries must be a non-negative integer.")
         if max_retries < 0:
             raise ValueError("max_retries must be non-negative.")
-        if not isinstance(backoff_factor, (int, float)) or backoff_factor < 0:
-            raise ValueError("backoff_factor must be a non-negative number.")
+        if (
+            isinstance(backoff_factor, bool)
+            or not isinstance(backoff_factor, (int, float))
+            or not math.isfinite(backoff_factor)
+            or backoff_factor < 0
+        ):
+            raise ValueError("backoff_factor must be a finite non-negative number.")
         if cache_ttl is not None:
-            if not isinstance(cache_ttl, (int, float)) or cache_ttl < 0:
-                raise ValueError("cache_ttl must be None or a non-negative number.")
+            if (
+                isinstance(cache_ttl, bool)
+                or not isinstance(cache_ttl, (int, float))
+                or not math.isfinite(cache_ttl)
+                or cache_ttl < 0
+            ):
+                raise ValueError(
+                    "cache_ttl must be None or a finite non-negative number."
+                )
 
         self.base_url = base_url
         self.timeout = float(timeout)
@@ -129,11 +146,15 @@ class JSONServiceClient:
         return self.cache_dir / namespace / f"{self._hash_metadata(key)}.json"
 
     def _cache_read(self, path: Path) -> Any | None:
-        if not self.cache or not path.exists():
+        if not self.cache:
             return None
         try:
+            if not path.exists():
+                return None
             envelope = json.loads(path.read_text(encoding="utf-8"))
             created = float(envelope["created_at"])
+            if not math.isfinite(created):
+                return None
             if self.cache_ttl is not None and time.time() - created > self.cache_ttl:
                 return None
             return envelope["data"]
@@ -198,7 +219,15 @@ class JSONServiceClient:
             response.raise_for_status()
             data = response.json()
             if use_cache:
-                self._cache_write(path, data)
+                try:
+                    self._cache_write(path, data)
+                except OSError as exc:
+                    warnings.warn(
+                        f"{self.service_name} response received but cache write "
+                        f"failed: {exc}",
+                        RuntimeWarning,
+                        stacklevel=2,
+                    )
             return data
         except Exception as exc:
             raise self._error_from_response(endpoint, exc, response) from exc
