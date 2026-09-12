@@ -249,3 +249,24 @@ run, push, or deployment was initiated.
 The local dependency versions used for all recorded checks are preserved in
 [environment.json](environment.json), including Patsy and statsmodels versions
 used by regression fitting.
+
+## Didactic notebook revision (2026-09-12)
+
+The eight canonical inference notebooks retain their notebook format and now
+explain the purpose, assumptions, options, and interpretation of each method.
+The examples include trait-on-tree plots before fitting, a three-state ER model
+comparison, an irreversible no-regain model motivated by Dollo’s law, CTMC rate
+and waiting-time interpretation, and ancestral probability/uncertainty plots.
+Each notebook ends with a method-specific validation section and cited references.
+R agreement is restricted to the stored, matched comparisons; no unsupported
+optimizer, coverage, or runtime superiority is claimed.
+
+All 88 code cells executed successfully and produced 26 figures across the eight
+notebooks. Their paired Markdown pages and SVG figure outputs were regenerated, and
+the documentation build passed with the same three unrelated existing link
+issues. The 64 independent hardening checks, including stored R fixtures, passed.
+This revision changes documentation only; the numerical study caches and results
+were reused. The two user working notebooks remain untouched.
+
+Figures use HTML/SVG display explicitly: the default PNG export backend drops
+ancestral pie wedges, so publishing that fallback would hide uncertainty.
