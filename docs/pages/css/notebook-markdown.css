@@ -65,6 +65,17 @@ the frame stays tight to the cell instead of wrapping the whole highlight box.
 }
 
 /*
+Pandas outputs have their own HTML div and bypass the theme's Markdown-table
+scroll wrapper. Constrain that output, keeping the native table layout inside
+it: max-width on the table alone cannot shrink its columns' intrinsic widths.
+*/
+.md-typeset div:has(> table.dataframe) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/*
 Match pandas HTML tables on markdown pages to the compact Jupyter-style
 dataframe rendering instead of leaving them with browser default table chrome.
 Target only `.dataframe` tables so ordinary docs tables keep the site theme.
