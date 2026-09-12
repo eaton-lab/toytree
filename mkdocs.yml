@@ -117,7 +117,13 @@ nav:
           - duplication loss coalescence: infer-dlc.md
 
       - '[pcm]':
-          - simulate traits: pcm-simulate-traits.md
+          - simulate traits:
+              - overview: pcm-simulate-traits.md
+              - continuous traits: pcm-simulate-continuous.md
+              - discrete traits: pcm-simulate-discrete.md
+              - multivariate continuous traits: pcm-simulate-multivariate.md
+              - PGLS responses: pcm-simulate-pgls.md
+              - PGLM responses: pcm-simulate-pglm.md
           - fit discrete CTMC: pcm-fit-discrete.md
           - fit continuous ML: pcm-fit-continuous.md
           - fit pgls (Gaussian): pgls.md

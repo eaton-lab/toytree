@@ -5,7 +5,7 @@
 This notebook demonstrates fitting univariate continuous-trait models on a
 phylogeny with `toytree.pcm.fit_continuous_ml()`. It focuses on model fitting
 and comparison using AIC or AICc, then connects the selected model to ancestral
-reconstruction. For simulation details, see [simulate traits](pcm-simulate-traits.md).
+reconstruction. For simulation details, see [simulate continuous traits](pcm-simulate-continuous.md).
 
 A continuous trait might be body size, a physiological measurement, or a
 transformed ecological quantity. Related species tend to share part of their

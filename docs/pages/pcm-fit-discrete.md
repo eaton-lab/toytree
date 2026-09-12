@@ -20,7 +20,7 @@ fitted parameters—not just the winning model—and work through an irreversibl
 example motivated by Dollo's law. Smaller examples explain root priors, fixed
 rates, missing observations, and fossil constraints.
 
-For more about generating characters, see [simulate traits](pcm-simulate-traits.md).
+For more about generating characters, see [simulate discrete traits](pcm-simulate-discrete.md).
 For marginal ancestral probabilities and their visualization, see
 [ancestral state reconstruction](pcm-ancestral-state-reconstruction.md).
 
