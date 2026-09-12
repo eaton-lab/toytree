@@ -12,7 +12,11 @@ from unittest.mock import Mock, patch
 import pytest
 
 import toytree
-from toytree.io.src.save import _canvas_has_toytree_linear_gradients, save
+from toytree.io.src.save import (
+    _canvas_has_toytree_linear_gradients,
+    _get_reportlab_unsupported_svg_features,
+    save,
+)
 
 
 def _make_svg_root(*, path_fill: bool = False, gradient: bool = False) -> xml.Element:
@@ -161,6 +165,8 @@ def test_save_pdf_reportlab_warns_on_filled_paths(
 
     err = capsys.readouterr().err
     assert "filled paths" in err
+    assert "elliptical arcs" in err
+    assert "SVG or HTML" in err
     assert "backend='cairosvg'" in err
     mock_render.assert_called_once_with(canvas, "tmp-output.pdf")
 
@@ -239,3 +245,81 @@ def test_save_raises_type_error_on_non_canvas_input() -> None:
     """Invalid canvas-like inputs raise a clear TypeError."""
     with pytest.raises(TypeError, match="Canvas-like object"):
         save(canvas={}, path="tmp-output.svg")
+
+
+@pytest.mark.parametrize("command", ["A", "a"])
+@pytest.mark.parametrize("suffix", [".png", ".pdf"])
+@pytest.mark.parametrize("backend", ["auto", "reportlab"])
+def test_save_warns_on_unfilled_arcs(command, suffix, backend, capsys) -> None:
+    """Arc strokes require a warning even when there are no filled paths."""
+    canvas, _, _ = toytree.rtree.unittree(4, seed=1).draw()
+    root = _make_svg_root()
+    xml.SubElement(
+        root,
+        "path",
+        d=f"M0,0{command}5,5,0,0,1,10,0",
+        style="fill:none;stroke:black",
+    )
+    renderer = Mock()
+    with (
+        patch("toytree.io.src.save._import_cairosvg", return_value=None),
+        patch("toytree.io.src.save._render_svg_root", return_value=root),
+        patch("toytree.io.src.save._get_renderer_for_suffix", return_value=renderer),
+    ):
+        save(canvas, f"arcs{suffix}", backend=backend)
+    err = capsys.readouterr().err
+    assert "elliptical arcs" in err
+    assert "filled paths" not in err
+    assert "SVG or HTML" in err
+    assert "cairosvg" in err
+    renderer.assert_called_once_with(canvas, f"arcs{suffix}")
+
+
+def test_reportlab_detection_collects_arcs_after_filled_paths() -> None:
+    """An earlier filled path must not hide arcs on subsequent SVG elements."""
+    root = xml.fromstring(
+        '<svg xmlns="http://www.w3.org/2000/svg">'
+        '<defs><linearGradient id="gradient"/></defs>'
+        '<g style="fill:red"><path d="M0 0L1 0L1 1Z"/></g>'
+        '<path d="M0 0A1 1 0 0 1 2 0" fill="none"/>'
+        '<path d="M0 0a1 1 0 0 1 2 0" fill="none"/>'
+        "</svg>"
+    )
+    assert _get_reportlab_unsupported_svg_features(root) == [
+        "linear gradients",
+        "filled paths",
+        "elliptical arcs",
+    ]
+
+
+def test_reportlab_detection_ignores_supported_line_and_cubic_paths() -> None:
+    """Names, colors, and exponent notation must not be mistaken for arc commands."""
+    root = _make_svg_root()
+    xml.SubElement(
+        root,
+        "path",
+        id="Arc",
+        d="M1e-3 0L1 1C2 2 3 3 4 4Z",
+        style="fill:none;stroke:salmon",
+    )
+    assert _get_reportlab_unsupported_svg_features(root) == []
+
+
+@pytest.mark.parametrize("suffix", [".png", ".pdf"])
+def test_auto_cairosvg_preserves_arc_svg_and_does_not_warn(suffix, capsys) -> None:
+    """Available CairoSVG receives intact arcs without invoking ReportLab."""
+    canvas, _, _ = toytree.rtree.unittree(4, seed=1).draw()
+    root = _make_svg_root(path_fill=True)
+    xml.SubElement(root, "path", d="M0 0A1 1 0 0 1 2 0", fill="none")
+    cairo = SimpleNamespace(svg2png=Mock(), svg2pdf=Mock())
+    with (
+        patch("toytree.io.src.save._import_cairosvg", return_value=cairo),
+        patch("toytree.io.src.save._render_svg_root", return_value=root),
+        patch("toytree.io.src.save._get_renderer_for_suffix") as legacy,
+    ):
+        save(canvas, f"arcs{suffix}")
+    selected = cairo.svg2png if suffix == ".png" else cairo.svg2pdf
+    selected.assert_called_once()
+    assert b"M0 0A1 1 0 0 1 2 0" in selected.call_args.kwargs["bytestring"]
+    legacy.assert_not_called()
+    assert not capsys.readouterr().err

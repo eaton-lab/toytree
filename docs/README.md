@@ -69,3 +69,9 @@ Marks where helpful. Explicit IPython display imports/calls or a final `canvas`
 expression are unnecessary. Prefer labeled trait tiles and quantitative bars
 with their own data scale when they make the observations easier to interpret.
 Keep the curated source notebooks intact when using them as style references.
+
+To execute notebooks that export PNG or PDF (including `rendering.ipynb`),
+install `.[docs,export]` into the environment used by the notebook kernel.
+Check `sys.executable` and `import cairosvg` there when an unexpected ReportLab
+fallback occurs. Running `nbconvert` from a different environment does not
+guarantee that the notebook’s selected kernel uses the same interpreter.

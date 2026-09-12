@@ -4,11 +4,15 @@
 
 from __future__ import annotations
 
+import re
+import shutil
+import subprocess
 from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
 import pytest
+import toyplot.svg
 
 import toytree
 
@@ -77,34 +81,86 @@ def test_save_png_respects_output_width_and_background_override(
     assert white["corner"][3] == 255
 
 
-def test_save_pdf_png_pie_markers_render_filled_exports(tmp_path: Path) -> None:
-    """Pie-marker exports render nonblank PDF and PNG outputs."""
-    tree = toytree.rtree.coalescent_tree(50, seed=123)
-    trait = tree.pcm.simulate_discrete_trait(
-        nstates=3,
-        model="ER",
-        seed=1234,
-        tips_only=True,
-        relative_rates=3 / tree.treenode.height,
+@pytest.mark.parametrize("backend", ["auto", "cairosvg"])
+@pytest.mark.parametrize("suffix", [".png", ".pdf"])
+def test_save_pie_wedges_preserve_each_state_color(
+    tmp_path: Path,
+    backend: str,
+    suffix: str,
+    capsys,
+) -> None:
+    """Mixed wedges, not just solid controls, survive CairoSVG PNG and PDF export."""
+    if suffix == ".pdf":
+        pdftoppm = shutil.which("pdftoppm")
+        if pdftoppm is None:
+            pytest.skip("PDF pixel checks require Poppler pdftoppm")
+
+    tree = toytree.tree("((a:1,b:1):1,(c:1,d:1):1);")
+    probabilities = np.array(
+        [
+            [1.0, 0.0, 0.0],  # Solid controls alone cannot detect dropped paths.
+            [0.0, 1.0, 0.0],
+            [0.7, 0.3, 0.0],  # Large arc and a zero-probability state.
+            [0.2, 0.3, 0.5],
+            [0.2, 0.3, 0.5],
+            [0.2, 0.3, 0.5],
+            [0.2, 0.3, 0.5],
+        ]
     )
-    fit = tree.pcm.infer_ancestral_states_discrete_ctmc(trait, nstates=3, model="ER")
-    canvas, axes, _ = tree.draw(layout="d", scale_bar=True, width=700)
+    canvas, axes, _ = tree.draw(width=400, height=360, tip_labels=False)
     tree.annotate.add_node_pie_markers(
         axes,
-        fit["data"]["X_anc_posterior"],
-        colors="Set2",
-        istroke_width=1,
+        probabilities,
+        mask=False,
+        size=18,
+        colors=[toytree.color.ToyColor(value) for value in ["red", "lime", "blue"]],
     )
+    root = toyplot.svg.render(canvas)
+    centers = {}
+    for element in root.iter():
+        pie_id = element.get("id", "")
+        if re.fullmatch(r"pie-\d+", pie_id):
+            match = re.search(
+                r"translate\(([^,]+),([^\)]+)\)", element.get("transform")
+            )
+            centers[int(pie_id.split("-")[1])] = tuple(float(i) for i in match.groups())
+    assert len(centers) == len(probabilities)
 
-    pdf_path = tmp_path / "pies.pdf"
-    png_path = tmp_path / "pies.png"
-    toytree.save(canvas, pdf_path, backend="cairosvg")
-    toytree.save(canvas, png_path, backend="cairosvg")
-
-    _assert_pdf_written(pdf_path)
-    stats = _png_stats(png_path)
-    assert stats["alpha_max"] == 255
-    assert stats["unique_colors"] >= 4
+    output = tmp_path / f"pies{suffix}"
+    toytree.save(canvas, output, backend=backend, background_color="white")
+    assert not capsys.readouterr().err
+    if suffix == ".pdf":
+        _assert_pdf_written(output)
+        raster_stem = tmp_path / "pdf-raster"
+        subprocess.run(
+            [
+                pdftoppm,
+                "-png",
+                "-r",
+                "96",
+                "-singlefile",
+                str(output),
+                str(raster_stem),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        output = raster_stem.with_suffix(".png")
+    with Image.open(output) as image:
+        pixels = np.asarray(image.convert("RGB"))
+    assert pixels.shape[:2] == (360, 400)
+    for index, (xpos, ypos) in centers.items():
+        x, y = round(xpos), round(ypos)
+        interior = pixels[y - 10 : y + 11, x - 10 : x + 11]
+        for channel, probability in enumerate(probabilities[index]):
+            colored = (interior[..., channel] > 200) & np.all(
+                np.delete(interior, channel, axis=2) < 50,
+                axis=2,
+            )
+            if probability:
+                assert colored.sum() > 12, (suffix, backend, index, channel)
+            else:
+                assert colored.sum() == 0, (suffix, backend, index, channel)
 
 
 def test_save_pdf_png_gradient_edges_render_nonblank(

@@ -69,13 +69,15 @@ def save(
     -----
     SVG is treated as the canonical vector representation for PDF and PNG
     export. When CairoSVG is available it is used to convert SVG output
-    into PDF and PNG, which gives better support for filled paths,
+    into PDF and PNG, which gives better support for elliptical arcs, filled paths,
     gradients, clipping, and transforms than the legacy ReportLab path.
 
     The ``reportlab`` backend remains available as a fallback for simple
     figures or environments without CairoSVG, but it may not render all
     SVG features correctly. A warning is printed to stderr when known
-    unsupported features are detected.
+    unsupported features are detected, including the arcs and filled paths
+    used by pie wedges. Save SVG or HTML to preserve these features when
+    CairoSVG is unavailable.
 
     Example
     -------
@@ -319,13 +321,23 @@ def _get_reportlab_unsupported_svg_features(root: xml.Element) -> list[str]:
     if any(_element_tag_name(elem) == "linearGradient" for elem in root.iter()):
         features.append("linear gradients")
 
+    has_filled_paths = False
+    has_arcs = False
     for element, style in _iter_svg_elements_with_style(root):
         if _element_tag_name(element) != "path":
             continue
         fill = style.get("fill")
         if fill and fill != "none":
-            features.append("filled paths")
-            break
+            has_filled_paths = True
+        # SVG path data contains command letters and numeric coordinates;
+        # both absolute A and relative a denote elliptical arcs.
+        path_data = element.get("d", "")
+        if "A" in path_data or "a" in path_data:
+            has_arcs = True
+    if has_filled_paths:
+        features.append("filled paths")
+    if has_arcs:
+        features.append("elliptical arcs")
     return features
 
 
@@ -344,7 +356,7 @@ def _warn_reportlab_fallback(suffix: str, unsupported: list[str]) -> None:
     if unsupported:
         message += (
             " This figure contains SVG features reportlab may not fully render: "
-            f"{', '.join(unsupported)}. Saving to SVG is the safest fallback."
+            f"{', '.join(unsupported)}. Save SVG or HTML to preserve these features."
         )
     print(message, file=sys.stderr)
 
@@ -356,7 +368,7 @@ def _warn_reportlab_unsupported_features(suffix: str, unsupported: list[str]) ->
     message = (
         f"warning: legacy reportlab {suffix[1:].upper()} export may not fully "
         f"render this figure because it contains {', '.join(unsupported)}. "
-        "Use backend='cairosvg' or save SVG for the most reliable output."
+        "Use backend='cairosvg' or save SVG or HTML to preserve these features."
     )
     print(message, file=sys.stderr)
 
