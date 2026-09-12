@@ -130,7 +130,7 @@ nav:
           - fit pglm (non-Gaussian): pcm-pglm.md
           - ancestral state reconstruction: pcm-ancestral-state-reconstruction.md
           - stochastic map: pcm-stochastic-mapping.md
-          - phylogenetic anova: ...
+          - phylogenetic anova: pcm-anova.md
           - phylogenetic signal: phylogenetic_signal.md
           - vcv matrix: pcm-covariance.md
           - independent contrasts: pcm-pic.md

@@ -273,3 +273,110 @@ drawing and tip-annotation notebooks. Labeled trait tiles and count bars with
 a separate data scale connect observations to tips. Notebook execution checks
 that all figures render once, at readable dimensions, without explicit display
 calls or PNG fallbacks that could omit ancestral pie wedges.
+
+## Phylogenetic ANOVA validation
+
+`pgls_anova` adds adjusted additive-term tests and explicit nested-model
+comparisons to Gaussian PGLS. Fixed lambda without observation error uses the
+exact Gaussian F reference. Estimated lambda or absolute observation error uses
+a fitted-null parametric bootstrap of the ML likelihood ratio. It does not
+implement Garland's OLS simulation ANOVA, RRPP, PGLM tests, post-hoc contrasts,
+or automatic interaction ANOVA conventions.
+
+The new exact tests in `tests/pcm/test_pgls_anova.py` use independent path
+covariance and dense Cholesky/QR calculations. They cover group blocks,
+covariates, nested interactions, common missing-row filtering, categorical
+coding, branch-unit and observation-order invariance, invalid designs, zero
+branches, bootstrap moments, ML variance scaling, finite-simulation p-values,
+and failure retention. A matched fixed-covariance bootstrap is checked against
+the analytic F tail within predeclared Monte Carlo tolerance.
+
+Two numerical prerequisites were reproduced before correction: a singular
+lambda endpoint could be selected with nonfinite coefficient SEs; and a single
+bounded search could miss a second profile-likelihood maximum. PGLS now rejects
+numerically singular pruning variances and invalid coefficient information,
+uses a profile grid and local searches including boundary neighborhoods, and
+ANOVA also evaluates competing models' fitted lambdas as additional candidates.
+The stored `pgls_multimodal` fixture is the first failing draw from the original
+quick `anova/estimated_null/5` bootstrap at seed 20260912, before the search
+correction. It is a regression case, not a selected favorable recovery example.
+
+### Matched R calculations
+
+```bash
+Rscript validation/pcm_inference/generate_r_anova_references.R
+python -m pytest tests/pcm/test_pgls_anova.py -q
+```
+
+The separate `r_anova_*` fixtures record R/package versions, trees, data, and
+72 values from ape/nlme. There are balanced, non-ultrametric, and multifurcating
+trees; lambda is fixed at 0, 0.6, or 1. R's `corSymm` plus `varFixed` specifies
+exactly the same covariance, including non-ultrametric tip variances. The
+marginal F comparison uses a REML fit and `adjustSigma=FALSE` to match residual
+degrees-of-freedom scaling without version-dependent ML adjustment behavior.
+Separate ML full/reduced fits provide likelihood ratios. No R installation is
+needed to consume these fixtures. These checks establish numerical agreement
+under matched conventions, not estimated-lambda optimizer parity, bootstrap
+parity, or statistical/runtime superiority to R.
+
+### Replicated study
+
+```bash
+# Run in the toytree-dev environment, or an equivalent documented environment.
+python validation/pcm_inference/run_validation.py --suite anova --mode quick \
+    --stage all --ncores 8 --output validation/pcm_inference/results-anova-quick.json
+python validation/pcm_inference/run_validation.py --suite anova --mode confirmation \
+    --stage fit --ncores 8
+python validation/pcm_inference/run_validation.py --suite anova --mode confirmation \
+    --stage score --output validation/pcm_inference/results-anova-confirmation.json
+```
+
+The eight paths combine null/nonzero group effects with fixed-covariance F,
+fixed-covariance bootstrap, estimated-lambda bootstrap, and estimated-lambda
+bootstrap with known observation SEs. Each path has 8 datasets at 24 tips in
+quick mode, or 64 at 64 tips in confirmation mode. Bootstrap tests use 99 and
+499 draws respectively. Each tests `y ~ C(group) + x` against `y ~ x`.
+
+The generator is independent of `simulate_pgls_trait`: it constructs Gaussian
+covariance from root-to-node path incidence. Lambda cycles through 0, 0.5, and
+1, tree shapes and branch units follow the existing runner, and grouping
+alternates between dispersed labels and contiguous clade-associated tip
+blocks. The nonzero group effects are +0.7 and -0.5, the covariate coefficient
+is 0.3, and normalized process variance is 0.7. Observation SEs range from 0.1
+to 0.4 on error paths. Every task has deterministic independent random streams.
+
+The fit stage caches each dataset's p-value, statistic, fitted lambdas,
+convergence, boundary status, runtime, bootstrap failure messages, and Monte
+Carlo SE. The score stage reuses those fits without rerunning a test. Reports
+keep unavailable tests in their denominators and separately report rejection
+rates among available tests with exact binomial 95% intervals. Null rejection
+and nonzero-effect power are empirical diagnostics, not favorable-recovery
+release gates. Subgroups are small and designs are heterogeneous; pooled
+fractions cannot guarantee calibrated inference in every setting. The public
+result retains individual bootstrap statistics; bulky study caches remain
+untracked while scored evidence stays compact.
+
+### Integration checks
+
+The final ANOVA-focused tests and regenerated R fixtures pass. Both the new
+ANOVA notebook and the linked PGLS notebook execute with saved HTML figures.
+An isolated Zensical build succeeds; isolation avoids a concurrent writer to
+the workspace's shared `site` output directory.
+
+The final integration run after batching passed **1,856 tests with six skips**.
+An earlier run encountered the existing intermittent network-parser test
+`tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge`:
+it expected gamma 0.51 while the parser returned 0.49. That same result was
+reproduced from pre-ANOVA revision `5fa210f` in an isolated source extraction.
+Network implementation/tests remain unchanged; the final integration run
+passed that test as well.
+
+The confirmation workload also motivated batching the PGLS design-column
+bilinear products into one pruning traversal. This uses the same scalar
+message equations and retains a separate direct residual-RSS calculation to
+avoid subtracting large Gram terms. Nine additional tests compare every batch
+entry with both the original scalar recursion and independent dense matrices.
+A local 64-tip, 19-draw benchmark took 5.42 seconds before batching and 1.89
+seconds afterwards, with the same observed LR and p-value (one run; not a
+cross-language performance claim). Both study modes use this numerical revision; cache provenance separates
+their fits from earlier implementations.
