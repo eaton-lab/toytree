@@ -520,6 +520,56 @@ class PhyloPruningEngine:
             raise np.linalg.LinAlgError("Non-finite pruning result.")
         return float(quad), float(logdet)
 
+    def gram_and_logdet(self, values, lambda_):
+        """Return all column bilinear products in one pruning traversal.
+
+        The rank-one message updates are the scalar bilinear recursion applied
+        simultaneously to every column pair. This preserves O(n p^2) work and
+        O(n p) message storage without constructing a dense tip covariance.
+        """
+        values = np.asarray(values, dtype=float)
+        if values.ndim != 2 or values.shape[0] != self.ntips:
+            raise ToytreeError("Pruning matrix must have one row per tip.")
+        ncols = values.shape[1]
+        variance = np.zeros(self.nnodes)
+        messages = np.zeros((self.nnodes, ncols))
+        messages[: self.ntips] = values
+        gram = np.zeros((ncols, ncols))
+        logdet = 0.0
+        nugget = self._leaf_nugget(lambda_)
+        for idx in self.postorder:
+            children = self.children[idx]
+            if idx < self.ntips:
+                variance[idx] = nugget[idx]
+                continue
+            first = children[0]
+            weight = variance[first] + lambda_ * self.dist_by_child[first]
+            if weight <= self.variance_tolerance or not np.isfinite(weight):
+                raise np.linalg.LinAlgError("Non-positive pruning variance.")
+            message = messages[first].copy()
+            for child in children[1:]:
+                other = variance[child] + lambda_ * self.dist_by_child[child]
+                if other <= self.variance_tolerance or not np.isfinite(other):
+                    raise np.linalg.LinAlgError("Non-positive pruning variance.")
+                denominator = weight + other
+                difference = message - messages[child]
+                gram += np.outer(difference, difference) / denominator
+                logdet += np.log(denominator)
+                message = (message * other + messages[child] * weight) / denominator
+                weight = weight * other / denominator
+            variance[idx] = weight
+            messages[idx] = message
+        root_variance = variance[self.root_idx]
+        if root_variance <= self.variance_tolerance or not np.isfinite(root_variance):
+            raise np.linalg.LinAlgError("Invalid root pruning variance.")
+        gram += (
+            np.outer(messages[self.root_idx], messages[self.root_idx]) / root_variance
+        )
+        logdet += np.log(root_variance)
+        if not np.isfinite(gram).all() or not np.isfinite(logdet):
+            raise np.linalg.LinAlgError("Non-finite pruning result.")
+        return gram, float(logdet)
+
 
 class PCMPGLSPruningModel:
     """Gaussian PGLS fitted using pruning-based linear algebra."""
@@ -549,31 +599,11 @@ class PCMPGLSPruningModel:
         """Return profiled Gaussian statistics at a fixed lambda."""
         if self._y_obs_var is not None and np.any(self._y_obs_var):
             return self._profile_stats_with_error(lambda_)
-        xt_vinv_x = np.zeros((self.ncoef, self.ncoef), dtype=float)
-        xt_vinv_y = np.zeros(self.ncoef, dtype=float)
-        logdet = None
-
-        for i in range(self.ncoef):
-            for j in range(i, self.ncoef):
-                quad, ldet = self.engine.bilinear_and_logdet(
-                    self._X[:, i],
-                    self._X[:, j],
-                    lambda_,
-                    obs_var=self._y_obs_var,
-                )
-                xt_vinv_x[i, j] = quad
-                xt_vinv_x[j, i] = quad
-                if logdet is None:
-                    logdet = ldet
-
-        for i in range(self.ncoef):
-            quad, _ = self.engine.bilinear_and_logdet(
-                self._X[:, i],
-                self._y,
-                lambda_,
-                obs_var=self._y_obs_var,
-            )
-            xt_vinv_y[i] = quad
+        gram, logdet = self.engine.gram_and_logdet(
+            np.column_stack((self._X, self._y)), lambda_
+        )
+        xt_vinv_x = gram[:-1, :-1]
+        xt_vinv_y = gram[:-1, -1]
 
         try:
             beta = np.linalg.solve(xt_vinv_x, xt_vinv_y)
@@ -581,14 +611,13 @@ class PCMPGLSPruningModel:
             beta = np.linalg.lstsq(xt_vinv_x, xt_vinv_y, rcond=None)[0]
 
         resid = self._y - self._X.dot(beta)
-        rss, ldet2 = self.engine.bilinear_and_logdet(
+        # Compute residual RSS directly, avoiding subtraction of large Gram terms.
+        rss, _ = self.engine.bilinear_and_logdet(
             resid,
             resid,
             lambda_,
             obs_var=self._y_obs_var,
         )
-        if logdet is None:
-            logdet = ldet2
         n = float(self.nobs)
         if rss <= 0 or not np.isfinite(rss):
             raise np.linalg.LinAlgError("Invalid residual sum of squares.")
@@ -833,8 +862,8 @@ def pgls(
         covariance and coefficient uncertainty conditions on this estimate.
         Without errors, reported sigma2 uses residual degrees of freedom.
     epsilon : float, default=1e-12
-        Positive floor used to clamp zero or negative branch lengths during the
-        pruning recursion for numerical stability.
+        Positive floor used for zero branch paths during the pruning recursion.
+        This is a numerical approximation; negative branches are rejected.
 
     Returns
     -------

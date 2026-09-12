@@ -391,3 +391,34 @@ def test_comparison_uses_null_lambda_as_full_model_search_candidate(
     assert result.full_fit.lambda_optimized
     assert "comparison-model" in result.full_fit.optimizer_message
     assert any(p == 4 and lam is not None for p, lam in calls)
+
+
+@pytest.mark.parametrize(
+    "newick",
+    [
+        "((a:1,b:2):1,(c:2,d:1):2,e:3,f:4);",
+        "(a:1,b:2,c:3,d:2,e:1,f:4);",
+        "((a:0,b:1):1,c:2,d:3,e:1,f:2);",
+    ],
+)
+@pytest.mark.parametrize("lambda_", [0.0, 0.6, 1.0])
+def test_batched_pruning_matches_scalar_recursion_and_dense_matrix(newick, lambda_):
+    from toytree.pcm.src.phylolinalg.pgls import PhyloPruningEngine
+
+    tree = toytree.tree(newick)
+    engine = PhyloPruningEngine(tree)
+    values = np.random.default_rng(182).normal(size=(6, 4))
+    gram, logdet = engine.gram_and_logdet(values, lambda_)
+    for i in range(4):
+        for j in range(4):
+            scalar, scalar_logdet = engine.bilinear_and_logdet(
+                values[:, i], values[:, j], lambda_
+            )
+            assert gram[i, j] == pytest.approx(scalar, rel=1e-11, abs=1e-11)
+            assert logdet == pytest.approx(scalar_logdet)
+    C = path_covariance(tree)
+    C = lambda_ * C + (1 - lambda_) * np.diag(np.diag(C))
+    np.testing.assert_allclose(
+        gram, values.T @ np.linalg.solve(C, values), rtol=1e-9, atol=1e-9
+    )
+    assert logdet == pytest.approx(np.linalg.slogdet(C)[1], abs=1e-10)
