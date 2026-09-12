@@ -25,11 +25,14 @@ from typing import TYPE_CHECKING, Sequence, Union
 
 import numpy as np
 from scipy.linalg import LinAlgError, cho_factor, cho_solve
-from scipy.optimize import minimize, minimize_scalar
+from scipy.optimize import minimize, minimize_scalar, OptimizeResult
 from scipy.stats import chi2
 
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
 from toytree.pcm.src.utils import _validate_features
+from toytree.pcm.src._inference_utils import tip_values, validate_tree
+from toytree.pcm.src.sim._utils import validate_positive_int
+from toytree.utils import ToytreeError
 from toytree.pcm.src.vcv import get_vcv_matrix_from_tree
 
 if TYPE_CHECKING:
@@ -50,6 +53,21 @@ def phylogenetic_signal_lambda(
     intervals: int = 25,
 ) -> dict[str, float]:
     """Return Pagel's lambda measurement of phylogenetic signal.
+
+    This is Pagel's covariance lambda, not penalized-likelihood smoothing
+    lambda. Data and standard errors must be complete finite tip vectors;
+    Series/single-column DataFrames align by exact node identity, whereas
+    arrays are positional in tip order. Duplicate identities are rejected.
+    Standard errors are nonnegative and in trait units. Branch durations must
+    be finite and nonnegative. With error, C = sig2 V_lambda + diag(error**2)
+    and the known error variance is not rescaled. Mean/root state is profiled
+    by GLS. Without error, the diffusion scale is also profiled. Constant
+    traits are rejected; singular parameter values have infinite negative
+    log likelihood. intervals is an integer >= 2 controlling optimization
+    starts/subintervals. Permissible lambda boundaries are evaluated; results
+    add converged, optimizer_message and boundary. The LR p-value uses the
+    conventional chi-square(1) reference and is not a calibrated boundary or
+    small-sample test. Weak signal can leave lambda poorly identified.
 
     The lambda statistic is estimated by ML on a transformed
     variance-covariance matrix. By default the search bounds are
@@ -83,21 +101,18 @@ def phylogenetic_signal_lambda(
     >>> phylogenetic_signal_lambda(tree, traits.X1, traits.X2)
     >>> # {'lambda': 1.095589, 'sig2': 0.004051, ...}
     """
-    # [optional] get data as features from the tree
-    if isinstance(data, str):
-        data = tree.get_node_data(data)[: tree.ntips]
-    if isinstance(error, str):
-        error = tree.get_node_data(error)[: tree.ntips]
-
-    # validate proper trait format returned as float array
-    x = _validate_features(data, max_dim=1, size=tree.ntips)
-    if error is not None:
-        e = _validate_features(error, max_dim=1, size=tree.ntips)
-
+    intervals = validate_positive_int(intervals, "intervals")
+    if intervals < 2:
+        raise ToytreeError("intervals must be at least 2.")
+    x = tip_values(tree, data)
+    if x.size < 2 or np.ptp(x) == 0:
+        raise ToytreeError(
+            "Lambda is undefined for constant traits or fewer than two tips."
+        )
     if error is None:
         return _phylogenetic_signal_λ(tree, x, intervals)
-    else:
-        return _phylogenetic_signal_λ_w_se(tree, x, e, intervals)
+    e = tip_values(tree, error, name="error", nonnegative=True)
+    return _phylogenetic_signal_λ_w_se(tree, x, e, intervals)
 
 
 def _phylogenetic_signal_λ(
@@ -129,6 +144,9 @@ def _phylogenetic_signal_λ(
     # return as a dict
     return {
         "lambda": λ,
+        "converged": bool(res.success and np.isfinite(λ_nll)),
+        "optimizer_message": str(res.message),
+        "boundary": bool(λ == 0 or λ == maxλ),
         "P-value": pval,
         "LR_test": lr_stat,
         "log-likelihood_λ": λ_loglik,
@@ -174,6 +192,9 @@ def _phylogenetic_signal_λ_w_se(
     # return as a dict
     return {
         "lambda": λ,
+        "converged": bool(res.success and np.isfinite(λ_nll)),
+        "optimizer_message": str(res.message),
+        "boundary": bool(λ == 0 or λ == maxλ),
         "P-value": pval,
         "LR_test": lr_stat,
         "log-likelihood_λ": λ_loglik,
@@ -227,23 +248,25 @@ def _likelihood_λ_w_se(
         The trait data in idx order.
     """
     theta, sigma = params
-    if not np.isfinite(sigma) or sigma <= 0:
+    if not np.isfinite(sigma) or sigma < 0:
         return np.inf
     C = sigma * _λ_transform(V, theta) + E
-    return _profiled_gaussian_nll(y, C)
+    return _profiled_gaussian_nll(y, C, profile_scale=False)
 
 
 def _likelihood_sigma2_given_λ(
     sigma: float, λ: float, V: np.ndarray, y: np.ndarray, E: np.ndarray
 ) -> float:
     """Return NLL with λ fixed and sigma2 free."""
-    if not np.isfinite(sigma) or sigma <= 0:
+    if not np.isfinite(sigma) or sigma < 0:
         return np.inf
     C = sigma * _λ_transform(V, λ) + E
-    return _profiled_gaussian_nll(y, C)
+    return _profiled_gaussian_nll(y, C, profile_scale=False)
 
 
-def _profiled_gaussian_nll(y: np.ndarray, C: np.ndarray) -> float:
+def _profiled_gaussian_nll(
+    y: np.ndarray, C: np.ndarray, *, profile_scale=True
+) -> float:
     """Return profiled Gaussian NLL with GLS mean and sigma2 MLE."""
     y = np.asarray(y, dtype=float)
     C = np.asarray(C, dtype=float)
@@ -251,19 +274,11 @@ def _profiled_gaussian_nll(y: np.ndarray, C: np.ndarray) -> float:
     if C.shape != (n, n):
         return np.inf
 
-    sigma2_min = 1e-12
-    jitter = 0.0
-    for _ in range(6):
-        try:
-            if jitter:
-                Cj = C + np.eye(n) * jitter
-            else:
-                Cj = C
-            cho, lower = cho_factor(Cj, lower=True, check_finite=False)
-            break
-        except (LinAlgError, ValueError):
-            jitter = 1e-12 if jitter == 0.0 else jitter * 10.0
-    else:
+    if not np.isfinite(C).all() or not np.isfinite(y).all():
+        return np.inf
+    try:
+        cho, lower = cho_factor(C, lower=True, check_finite=False)
+    except (LinAlgError, ValueError):
         return np.inf
 
     ones = np.ones(n, dtype=float)
@@ -279,12 +294,16 @@ def _profiled_gaussian_nll(y: np.ndarray, C: np.ndarray) -> float:
     if (not np.isfinite(quad)) or quad < 0:
         return np.inf
 
-    sigma2_hat = max(quad / n, sigma2_min)
+    if profile_scale and quad <= 0:
+        return np.inf
+    sigma2_hat = quad / n if profile_scale else 1.0
     logdet = 2.0 * np.sum(np.log(np.diag(cho)))
     if not np.isfinite(logdet):
         return np.inf
     # Profiled NLL includes n*log(sigma2_hat), unlike the old implementation.
-    return 0.5 * (n * np.log(2.0 * np.pi) + logdet + n * np.log(sigma2_hat) + n)
+    return 0.5 * (
+        n * np.log(2.0 * np.pi) + logdet + n * np.log(sigma2_hat) + quad / sigma2_hat
+    )
 
 
 def _estimate_λ(x: np.ndarray, V: np.ndarray, maxλ: float, intervals: int) -> float:
@@ -293,10 +312,14 @@ def _estimate_λ(x: np.ndarray, V: np.ndarray, maxλ: float, intervals: int) -> 
     ivals = np.linspace(0, maxλ, intervals)
 
     # get max λ in each interval
-    lim = 1e-12
-    fits = []
+    fits = [
+        OptimizeResult(
+            x=v, fun=_likelihood_λ(v, V, x), success=True, message="boundary"
+        )
+        for v in (0.0, maxλ)
+    ]
     for i, _ in enumerate(ivals[:-1]):
-        start, stop = ivals[i] + lim, ivals[i + 1] - lim
+        start, stop = ivals[i], ivals[i + 1]
         fit = minimize_scalar(
             _likelihood_λ,
             args=(V, x),
@@ -315,41 +338,48 @@ def _estimate_λ_and_e(
     x: np.ndarray, V: np.ndarray, E: np.ndarray, maxλ: float, intervals: int
 ) -> float:
     """Return best fitting λ estimated in intervals by ML."""
-    # get intervals between 0-max(λ)
-    ivals = np.linspace(0, maxλ, intervals)
+    # Optimize dimensionless rate to avoid sensitivity to branch time units.
+    scale = max(float(np.var(x)) / float(np.mean(np.diag(V))), np.finfo(float).tiny)
 
-    # get max λ in each interval
-    lim = 1e-12
-    sigma0 = max(float(np.var(x)), 1e-6)
+    def objective(params):
+        return _likelihood_λ_w_se((params[0], params[1] * scale), V, x, E)
+
     fits = []
-    for i, _ in enumerate(ivals[:-1]):
-        midλ = ivals[i : i + 1].mean()
+    for lam in np.linspace(0, maxλ, intervals):
         fit = minimize(
-            fun=_likelihood_λ_w_se,
-            x0=np.array([midλ, sigma0]),
-            args=(V, x, E),
-            bounds=[(lim, maxλ - lim), (lim, np.inf)],
-            method="L-BFGS-B",
+            objective, [lam, 1.0], bounds=[(0, maxλ), (0, None)], method="L-BFGS-B"
         )
+        fit.x[1] *= scale
         fits.append(fit)
-
-    # return fit for interval with max loglik
-    logliks = [i.fun for i in fits]
-    lidx = logliks.index(min(logliks))
-    return fits[lidx]
+    for lam in (0.0, maxλ):
+        rate_fit = _estimate_sigma2_given_λ(x, V, E, lam)
+        fits.append(
+            OptimizeResult(
+                x=np.array([lam, rate_fit.x]),
+                fun=rate_fit.fun,
+                success=rate_fit.success,
+                message="lambda boundary",
+            )
+        )
+    return min(fits, key=lambda fit: fit.fun)
 
 
 def _estimate_sigma2_given_λ(
     x: np.ndarray, V: np.ndarray, E: np.ndarray, λ: float
 ) -> float:
     """Return best fitting sigma2 with λ fixed."""
-    upper = max(float(np.var(x)) * 1e4, 1.0)
-    return minimize_scalar(
-        _likelihood_sigma2_given_λ,
-        args=(λ, V, x, E),
-        bounds=(1e-12, upper),
-        method="bounded",
-    )
+    scale = max(float(np.var(x)) / float(np.mean(np.diag(V))), np.finfo(float).tiny)
+    objective = lambda rate: _likelihood_sigma2_given_λ(rate * scale, λ, V, x, E)
+    upper = 1.0
+    while upper < 1e8 and objective(upper * 2) < objective(upper):
+        upper *= 2
+    fit = minimize_scalar(objective, bounds=(0.0, upper * 2), method="bounded")
+    if objective(0.0) <= fit.fun:
+        fit = OptimizeResult(
+            x=0.0, fun=objective(0.0), success=True, message="zero process variance"
+        )
+    fit.x *= scale
+    return fit
 
 
 ####################################################################
@@ -360,9 +390,18 @@ def max_λ(tree: ToyTree) -> float:
     node dists contain a dist value that leaves no room for a tip
     (untransformed) edge to still be positive, creating a neg. edge.
     """
-    root_to_tip_dists = tree.distance.get_node_distance_matrix()[-1]
-    internal_dists = root_to_tip_dists[tree.ntips :]
-    return tree.treenode.height / max(internal_dists)
+    validate_tree(tree)
+    times = np.zeros(tree.nnodes)
+    for node in tree.traverse("preorder"):
+        if node.up is not None:
+            times[node.idx] = times[node.up.idx] + node.dist
+    ratios = [
+        times[node.idx] / times[node.up.idx]
+        for node in tree[: tree.ntips]
+        if times[node.up.idx] > 0
+    ]
+    # On a star, every covariance lambda gives the same covariance.
+    return float(min(ratios)) if ratios else 1.0
 
 
 def edges_transform_lambda(tree: ToyTree, λ: float, inplace: bool = False) -> ToyTree:

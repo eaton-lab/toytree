@@ -3,9 +3,9 @@
 """Metrics to calculate phylogenetic signal in trait values.
 
 Blomberg's K is used to quantify phylogenetic signal in trait evolution
-relative to a Brownian motion model. Values of K>1 indicate samples
-are less similar than expected, whereas K<1 indicates that they are
-more similar than expected. Permutations can be used to perform
+relative to a Brownian motion model. Values of K>1 indicate relatives
+are more similar than expected, whereas K<1 indicates that they are
+less similar than expected. Permutations can be used to perform
 a significance test.
 
 Example
@@ -47,11 +47,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Sequence, Union
 
 import numpy as np
-from loguru import logger
 from scipy.optimize import minimize_scalar
 
+from toytree.utils import ToytreeError
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
-from toytree.pcm.src.utils import _validate_features
+from toytree.pcm.src._inference_utils import tip_values, cholesky
+from toytree.pcm.src.sim._utils import get_rng, RNGSeed
 from toytree.pcm.src.vcv import get_vcv_matrix_from_tree
 
 if TYPE_CHECKING:
@@ -67,6 +68,8 @@ def phylogenetic_signal_k(
     data: Union[str, Sequence[float]],
     error: Union[str, Sequence[float]] = None,
     nsims: int = 1000,
+    *,
+    seed: RNGSeed = None,
 ) -> dict[str, float]:
     """Return Blomberg's K measurement of phylogenetic signal.
 
@@ -81,11 +84,19 @@ def phylogenetic_signal_k(
     tree: ToyTree
         A tree with edge lengths.
     data: str | Sequence[float]
-        Continuous trait values.
+        Complete finite tip traits. Series or single-column DataFrames align by
+        exact node name/index; unlabeled sequences follow tree tip order.
+        Duplicate identities and constant traits are rejected.
     error: str | Sequence[float]
-        Optional standard errors measured on trait values.
+        Optional finite nonnegative standard errors, in trait units, aligned
+        like data. The error-aware K uses a fitted process variance and the
+        established n/(n-1) rate correction; it is not a model-parameter CI.
     nsims: int
-        Number of permutations to perform to calculate significance.
+        Non-negative number of permutations; 0 skips the test. P-values use
+        (exceedances + 1)/(nsims + 1). Trait/error pairs are permuted together.
+    seed : int, numpy.random.Generator, numpy.random.SeedSequence or None
+        Keyword-only random stream, using the simulation RNG contract. A
+        Generator advances in place; integer seeds reproduce permutations.
 
     Returns
     -------
@@ -101,26 +112,24 @@ def phylogenetic_signal_k(
     >>> tree.pcm.phylogenetic_signal_k(tree, data)
     >>> # {"K": ..., "P-value": ..., ...}
     """
-    # [optional] get data as features from the tree
-    if isinstance(data, str):
-        data = tree.get_node_data(data)[: tree.ntips]
-    if isinstance(error, str):
-        error = tree.get_node_data(error)[: tree.ntips]
-
-    # validate proper trait format returned as float array
-    x = _validate_features(data, max_dim=1, size=tree.ntips)
-    if error is not None:
-        e = _validate_features(error, max_dim=1, size=tree.ntips)
-
-    # run func
+    if (
+        isinstance(nsims, (bool, np.bool_))
+        or not isinstance(nsims, (int, np.integer))
+        or nsims < 0
+    ):
+        raise ValueError("nsims must be a non-negative integer.")
+    rng = get_rng(seed)
+    x = tip_values(tree, data)
+    if x.size < 2 or np.ptp(x) == 0:
+        raise ValueError("K is undefined for constant traits or fewer than two tips.")
     if error is None:
-        return _phylogenetic_signal_k(tree, x, nsims)
-    else:
-        return _phylogenetic_signal_k_with_se(tree, x, e, nsims)
+        return _phylogenetic_signal_k(tree, x, nsims, rng)
+    e = tip_values(tree, error, name="error", nonnegative=True)
+    return _phylogenetic_signal_k_with_se(tree, x, e, nsims, rng)
 
 
 def _phylogenetic_signal_k(
-    tree: ToyTree, x: np.ndarray, nsims: int
+    tree: ToyTree, x: np.ndarray, nsims: int, rng=None
 ) -> dict[str, float]:
     """Return Blomberg's K measurement of phylogenetic signal.
 
@@ -128,13 +137,14 @@ def _phylogenetic_signal_k(
     """
     # get variance-covariance matrix from tree
     V = get_vcv_matrix_from_tree(tree)
+    cholesky(V)
 
     # calculate K statistic
     kstat = _calculate_k(x, V)
 
     # [optional] permutation test
     if nsims:
-        pval = _permutation_test_k(nsims, x, V, kstat)
+        pval = _permutation_test_k(nsims, x, V, kstat, rng)
 
     # return as a dict
     return {
@@ -145,7 +155,7 @@ def _phylogenetic_signal_k(
 
 
 def _phylogenetic_signal_k_with_se(
-    tree: ToyTree, x: np.ndarray, e: np.ndarray, nsims: int
+    tree: ToyTree, x: np.ndarray, e: np.ndarray, nsims: int, rng=None
 ) -> dict[str, float]:
     """Calculate phylogenetic signal (K) with measurement error.
 
@@ -153,16 +163,16 @@ def _phylogenetic_signal_k_with_se(
     """
     # get variance-covariance matrix from tree
     V = get_vcv_matrix_from_tree(tree)
+    cholesky(V)
 
     # calculate K stat w/ error
     IV = np.linalg.inv(V)
     E = np.diag(e**2)
     kstat, sig2, loglik, conv = _calculate_k_with_se(x, V, IV, E)
-    loglik = _likelihood_k(sig2, V, E, x)
 
     # [optional] permutation test statistic
     if nsims:
-        pval = _permutation_test_k_with_se(nsims, x, V, IV, e, kstat)
+        pval = _permutation_test_k_with_se(nsims, x, V, IV, e, kstat, rng)
 
     # return as a dict
     return {
@@ -202,9 +212,8 @@ def _calculate_k_with_se(
 
     # maximum likelihood model fitting
     res = minimize_scalar(
-        _likelihood_k,
-        args=(V, E, x),
-        bounds=(0, max_sig2),
+        lambda fraction: _likelihood_k(fraction * max_sig2, V, E, x),
+        bounds=(0, 1),
         method="bounded",
         # options=dict(maxiter=1000, xatol=1e-10, disp=0),
     )
@@ -212,7 +221,11 @@ def _calculate_k_with_se(
     # logger.debug(f"\n{pd.Series(model_fit)}")
 
     # get rate parameter
-    sig2 = res.x * (n / (n - 1))
+    fraction = min(
+        [0.0, 1.0, res.x], key=lambda f: _likelihood_k(f * max_sig2, V, E, x)
+    )
+    rate_ml = fraction * max_sig2
+    sig2 = rate_ml * (n / (n - 1))
 
     # get VCV w/ rate scalar
     Ve = sig2 * V + E
@@ -222,27 +235,33 @@ def _calculate_k_with_se(
     a = np.sum(IVe @ x) / np.sum(IVe)
     num = (x - a).T @ (x - a) / ((x - a).T @ IVe @ (x - a))
     dnm = (np.sum(Ve.diagonal()) - n / np.sum(IVe)) / (n - 1)
-    return num / dnm, sig2, res.fun, res.success
+    return num / dnm, sig2, _likelihood_k(rate_ml, V, E, x), res.success
 
 
-def _permutation_test_k(size: int, x: np.ndarray, V: np.ndarray, k: float):
+def _permutation_test_k(size: int, x: np.ndarray, V: np.ndarray, k: float, rng=None):
     """Return p-value from permutations as a test statistic."""
     kstats = np.zeros(size)
-    rng = np.random.default_rng()
+    rng = get_rng(rng)
     for i in range(size):
         _x = rng.choice(x, size=x.size, replace=False)
         kstats[i] = _calculate_k(_x, V)
 
     # the proportion of permutations w/ k_ > k
-    return np.sum(kstats >= k) / kstats.size
+    return (np.sum(kstats >= k) + 1) / (kstats.size + 1)
 
 
 def _permutation_test_k_with_se(
-    size: int, x: np.ndarray, V: np.ndarray, IV: np.ndarray, error: np.ndarray, k: float
+    size: int,
+    x: np.ndarray,
+    V: np.ndarray,
+    IV: np.ndarray,
+    error: np.ndarray,
+    k: float,
+    rng=None,
 ):
     """Return p-value from permutations as a test statistic."""
     kstats = np.zeros(size)
-    rng = np.random.default_rng()
+    rng = get_rng(rng)
     for i in range(size):
         order = rng.choice(range(x.size), size=x.size, replace=False)
         _x = x[order]
@@ -251,7 +270,7 @@ def _permutation_test_k_with_se(
         kstats[i], _, _, _ = _calculate_k_with_se(_x, V, IV, _E)
 
     # the proportion of permutations w/ k_ > k
-    return np.sum(kstats >= k) / kstats.size
+    return (np.sum(kstats >= k) + 1) / (kstats.size + 1)
 
 
 def _likelihood_k(theta: float, V: np.ndarray, E: np.ndarray, y: np.ndarray) -> float:
@@ -260,7 +279,11 @@ def _likelihood_k(theta: float, V: np.ndarray, E: np.ndarray, y: np.ndarray) -> 
     C = theta * V + E
 
     # get pgls mean
-    IC = np.linalg.inv(C)
+    try:
+        cholesky(C)
+        IC = np.linalg.inv(C)
+    except (ToytreeError, ValueError, np.linalg.LinAlgError):
+        return np.inf
     n = y.size
     a = np.sum(IC @ y) / np.sum(IC)
 
@@ -293,14 +316,14 @@ if __name__ == "__main__":
 
     #
     k = phylogenetic_signal_k(tree=tree, data=trait, nsims=1000)
-    logger.info(k)
+    print(k)
 
     k = phylogenetic_signal_k(tree=tree, data=trait, error=error, nsims=1000)
-    logger.info(k)
+    print(k)
 
     #
     k = phylogenetic_signal_k(tree=tree, data=error, nsims=1000)
-    logger.info(k)
+    print(k)
 
     k = phylogenetic_signal_k(tree=tree, data=error, error=error, nsims=1000)
-    logger.info(k)
+    print(k)

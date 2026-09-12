@@ -155,3 +155,106 @@ def test_ancestral_lambda_covariance_matches_transformed_tree():
         )
         np.testing.assert_allclose(actual, expected)
         assert np.linalg.eigvalsh(actual).min() >= -1e-12
+
+
+
+def test_k_reordered_labeled_observations():
+    """Trait identities, including integer node indices, determine alignment."""
+    tree = toytree.tree("((a:1,b:2):1,(c:1,d:3):2);")
+    values = pd.Series([0.2, 0.3, 2.0, -1.0], index=tree.get_tip_labels())
+    expected = tree.pcm.phylogenetic_signal_k(values, nsims=0)["K"]
+    assert tree.pcm.phylogenetic_signal_k(values.iloc[[2, 0, 3, 1]], nsims=0)[
+        "K"
+    ] == pytest.approx(expected)
+    values.index = range(tree.ntips)
+    assert tree.pcm.phylogenetic_signal_k(values.iloc[[2, 0, 3, 1]], nsims=0)[
+        "K"
+    ] == pytest.approx(expected)
+
+
+
+def test_k_seed_and_finite_permutation_correction():
+    tree = toytree.tree("((a:1,b:1):3,(c:1,d:1):3);")
+    y = pd.Series([0.0, 0.01, 10.0, 10.01])
+    one = tree.pcm.phylogenetic_signal_k(y, nsims=1, seed=3)
+    assert one["P-value"] in [0.5, 1.0]
+    a = tree.pcm.phylogenetic_signal_k(y, nsims=31, seed=22)
+    b = tree.pcm.phylogenetic_signal_k(y.iloc[::-1], nsims=31, seed=22)
+    assert a == b
+    for invalid in [-1, True, 1.2]:
+        with pytest.raises((ToytreeError, ValueError)):
+            tree.pcm.phylogenetic_signal_k(y, nsims=invalid)
+
+
+
+def test_signal_error_is_absolute_gaussian_covariance():
+    tree = toytree.tree("((a:1,b:2):1,(c:1,d:3):2);")
+    y = np.array([0.2, 0.3, 2.0, -1.0])
+    error = np.array([0.1, 0.5, 0.2, 0.8])
+    V = path_covariance(tree)
+    lam = 0.7
+    rate = 0.4
+    C = rate * (lam * V + (1 - lam) * np.diag(np.diag(V))) + np.diag(error**2)
+    ref = gaussian(y, C, profile_scale=False)
+    assert psl._likelihood_λ_w_se(
+        (lam, rate), V, y, np.diag(error**2)
+    ) == pytest.approx(-ref["loglik"])
+    labeled = pd.Series(y, index=tree.get_tip_labels())
+    se = pd.Series(error, index=tree.get_tip_labels())
+    a = tree.pcm.phylogenetic_signal_lambda(labeled, error=se, intervals=4)
+    b = tree.pcm.phylogenetic_signal_lambda(
+        labeled.iloc[::-1], error=se.iloc[::-1], intervals=4
+    )
+    assert a == b
+
+
+
+def test_stored_r_references():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2] / "validation/pcm_inference/fixtures"
+    refs = pd.read_csv(root / "r_reference_values.csv")
+    for row in pd.read_csv(root / "r_trees.csv").itertuples():
+        tree = toytree.tree(row.newick)
+        y = pd.Series([0.2, 0.3, 2.0, -1.0])
+        se = np.array([0.1, 0.2, 0.3, 0.4])
+        f = PCMContinuousMLModelFit(tree, y)
+        V = path_covariance(tree)
+        pic = tree.pcm.get_phylogenetic_independent_contrasts(y)
+        sq = np.sort(pic["contrast"].to_numpy() ** 2)
+        K = tree.pcm.phylogenetic_signal_k(y, nsims=0)
+        Kse = tree.pcm.phylogenetic_signal_k(y, error=se, nsims=0)
+        for ref in refs.loc[refs.tree == row.name].itertuples():
+            tol = 1e-9
+            if ref.method == "ape_pic":
+                got = sq[int(ref.stat.split("_")[1]) - 1]
+            elif ref.method == "phytools_K":
+                got = K["K"]
+            elif ref.method == "phytools_K_se":
+                got = Kse[{"logL": "log-likelihood"}.get(ref.stat, ref.stat)]
+                tol = 1e-4
+            elif ref.method.startswith("phytools_lambda"):
+                lam = float(ref.stat.split("_")[1])
+                got = (
+                    -psl._likelihood_λ_w_se((lam, 0.7), V, y, np.diag(se**2))
+                    if ref.method.endswith("_se")
+                    else -psl._likelihood_λ(lam, V, y)
+                )
+            else:
+                model = ref.method.split("_")[1]
+                C = {
+                    "BM": V,
+                    "OU": f._kernel_ou(V, f.t_tips, 0.4),
+                    "EB": f._kernel_eb(V, -0.2),
+                }[model] * 0.7
+                residual = y.to_numpy() - 0.3
+                got = -0.5 * (
+                    len(y) * np.log(2 * np.pi)
+                    + np.linalg.slogdet(C)[1]
+                    + residual @ np.linalg.solve(C, residual)
+                )
+            assert got == pytest.approx(ref.value, abs=tol), (
+                row.name,
+                ref.method,
+                ref.stat,
+            )
