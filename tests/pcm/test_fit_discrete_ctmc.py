@@ -389,7 +389,8 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             fixed_rates=fixed_rates,
             root_prior=[1.0, 0.0],
         )
-        self.assertTrue(np.isfinite(fit.log_likelihood))
+        self.assertTrue(np.isneginf(fit.log_likelihood))
+        self.assertFalse(fit.converged)
 
         err = io.StringIO()
         with warnings.catch_warnings(record=True) as caught:

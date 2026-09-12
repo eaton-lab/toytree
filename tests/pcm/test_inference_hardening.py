@@ -258,3 +258,73 @@ def test_stored_r_references():
                 ref.method,
                 ref.stat,
             )
+
+
+
+def test_ctmc_large_star_has_unclipped_log_likelihood():
+    """A 1200-tip star has an analytic likelihood below floating-point range."""
+    n = 1200
+    tree = toytree.tree("(" + ",".join(f"t{i}:1" for i in range(n)) + ");")
+    data = pd.Series(np.arange(n) % 2)
+    fitter = DiscreteMarkovModelFit(
+        tree, data, 2, "ER", fixed_rates=np.array([[0.0, 1.0], [1.0, 0.0]])
+    )
+    same = (1 + np.exp(-2)) / 2
+    diff = (1 - np.exp(-2)) / 2
+    expected = n / 2 * (np.log(same) + np.log(diff))
+    assert -fitter._neg_log_likelihood(np.empty(0)) == pytest.approx(expected)
+
+
+
+@pytest.mark.parametrize("model", ["ER", "SYM", "ARD"])
+@pytest.mark.parametrize(
+    "missing,internal", [(False, False), (True, False), (True, True)]
+)
+def test_ctmc_enumeration(model, missing, internal):
+    tree = toytree.tree("((a:.2,b:.7):.4,c:1);")
+    rates = np.array([[0.0, 0.3], [0.9 if model == "ARD" else 0.3, 0.0]])
+    observations = {0: 0, 1: 1, 2: 1}
+    if missing:
+        observations.pop(1)
+    if internal:
+        observations[3] = 0
+    fitter = DiscreteMarkovModelFit(
+        tree,
+        pd.Series(observations),
+        2,
+        model,
+        fixed_rates=rates,
+        root_prior=[0.8, 0.2],
+        state_names=[0, 1],
+    )
+    fit = fitter.fit()
+    expected, post = enumerate_ctmc(tree, fit.qmatrix, [0.8, 0.2], observations)
+    assert fit.log_likelihood == pytest.approx(expected, abs=1e-12)
+    got, _ = fitter._compute_node_posteriors(fit.qmatrix, fit.root_prior)
+    np.testing.assert_allclose(got, post, atol=1e-12)
+
+
+
+def test_large_star_posteriors_and_impossibility():
+    n = 1200
+    tree = toytree.tree("(" + ",".join(f"t{i}:1" for i in range(n)) + ");")
+    fitter = DiscreteMarkovModelFit(
+        tree,
+        pd.Series(np.arange(n) % 2),
+        2,
+        "ER",
+        fixed_rates=np.array([[0.0, 1.0], [1.0, 0.0]]),
+    )
+    fit = fitter.fit()
+    prob, _ = fitter._compute_node_posteriors(fit.qmatrix, fit.root_prior)
+    np.testing.assert_allclose(prob.sum(axis=1), 1)
+    np.testing.assert_allclose(prob.iloc[-1], [0.5, 0.5])
+    impossible = DiscreteMarkovModelFit(
+        toytree.tree("(a:0,b:0);"),
+        pd.Series([0, 1]),
+        2,
+        "ER",
+        fixed_rates=np.zeros((2, 2)),
+    )
+    fit = impossible.fit()
+    assert fit.log_likelihood == -np.inf and not fit.converged

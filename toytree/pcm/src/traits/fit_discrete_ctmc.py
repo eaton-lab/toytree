@@ -17,10 +17,11 @@ import numpy as np
 import pandas as pd
 from scipy.linalg import expm
 from scipy.optimize import minimize
+from scipy.special import logsumexp
 
 # from loguru import logger
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
-from toytree.data._src.expand_node_mapping import expand_node_mapping
+from toytree.pcm.src._inference_utils import align_series, validate_tree
 from toytree.pcm.src.sim._utils import validate_positive_int, validate_state_labels
 from toytree.pcm.src.sim.sim_discrete import MarkovModel
 from toytree.pcm.src.traits.aic_table import PCMModelResult
@@ -72,6 +73,12 @@ class PCMDiscreteCTMCFitResult(PCMModelResult):
     log_likelihood: float
     nparams: int
     fixed_rates: Optional[np.ndarray] = None
+    converged: bool = True
+    optimizer_message: str = ""
+    optimizer_nit: int = 0
+    optimizer_nfev: int = 0
+    boundary: bool = False
+    nobs: int = 0
 
     def __repr__(self) -> str:
         """Return a concise model-fit summary."""
@@ -143,7 +150,7 @@ class DiscreteMarkovModelFit:
         rate_scalar: float = 1.0,
         state_names: Optional[Sequence[Any]] = None,
     ) -> None:
-        self.tree = tree
+        self.tree = validate_tree(tree)
         self.nstates = validate_positive_int(nstates, "nstates")
         if self.nstates < 2:
             raise ToytreeError("nstates must be at least 2.")
@@ -176,21 +183,7 @@ class DiscreteMarkovModelFit:
 
     def _coerce_data(self, data: Union[str, pd.Series]) -> pd.Series:
         """Ensure data are a single-trait Series in node index order."""
-        if isinstance(data, str):
-            series = self.tree.get_node_data(data, missing=float("nan"))
-        elif isinstance(data, pd.Series):
-            series = data.copy()
-        else:
-            raise ToytreeError("data must be a feature name (str) or pandas Series")
-
-        # Accept all-node or tip-only series and expand to all nodes.
-        mapping = dict(series.dropna())
-        mapping = expand_node_mapping(self.tree, mapping)
-        arr = np.full(self.tree.nnodes, np.nan, dtype=object)
-        for node, value in mapping.items():
-            arr[node._idx] = value
-        name = series.name if series.name is not None else "trait"
-        return pd.Series(arr, index=range(self.tree.nnodes), name=name)
+        return align_series(self.tree, data)
 
     def _build_state_map(self) -> Tuple[List[object], Dict[object, int]]:
         """Build a map from observed categorical states to integer indices."""
@@ -388,103 +381,107 @@ class DiscreteMarkovModelFit:
         )
         return model.qmatrix, rates, model.state_frequencies, model.root_prior
 
-    def _compute_conditional_likelihoods(
-        self, qmatrix: np.ndarray
-    ) -> Dict[object, np.ndarray]:
-        """Compute conditional likelihoods at every node."""
-        likelihoods: Dict[object, np.ndarray] = {}
-        nstates = self.nstates
-        node_states = self.tip_states
-
-        for node in self.tree.treenode.traverse("postorder"):
-            node_lik = np.ones(nstates)
-            if not node.is_leaf():
-                for child in node.children:
-                    prob = expm(qmatrix * child.dist)
-                    child_lik = prob @ likelihoods[child]
-                    node_lik *= child_lik
-
-            state = node_states[node._idx]
-            if not np.isnan(state):
-                mask = np.zeros(nstates)
-                mask[int(state)] = 1.0
-                node_lik *= mask
-            likelihoods[node] = node_lik
-        return likelihoods
-
-    def _pruning_likelihood(self, qmatrix: np.ndarray, root_prior: np.ndarray) -> float:
-        """Compute likelihood with pruning algorithm."""
-        likelihoods = self._compute_conditional_likelihoods(qmatrix)
-
-        root = self.tree.treenode
-        root_lik = likelihoods[root]
-        return float((root_lik * root_prior).sum())
-
-    def _compute_node_posteriors(
-        self, qmatrix: np.ndarray, root_prior: np.ndarray
-    ) -> Tuple[pd.DataFrame, pd.DataFrame]:
-        """Return posterior state probabilities and inferred states per node."""
-        likelihoods = self._compute_conditional_likelihoods(qmatrix)
-        nstates = self.nstates
-
-        up: Dict[object, np.ndarray] = {}
-        up[self.tree.treenode] = root_prior.copy()
-
-        for node in self.tree.treenode.traverse("preorder"):
-            if node.is_leaf():
-                continue
+    def _log_messages(self, qmatrix):
+        """Return log subtree likelihoods, child messages and transitions."""
+        likelihoods, messages, transitions = {}, {}, {}
+        # Branches with identical durations share their transition matrix.
+        by_length = {}
+        for node in self.tree.traverse("postorder"):
+            loglik = self._observation_log_mask(node)
             for child in node.children:
-                sibling_product = np.ones(nstates)
-                for sibling in node.children:
-                    if sibling is child:
-                        continue
-                    prob_sib = expm(qmatrix * sibling.dist)
-                    sib_lik = prob_sib @ likelihoods[sibling]
-                    sibling_product *= sib_lik
-                prob_child = expm(qmatrix * child.dist)
-                parent_weight = up[node] * sibling_product
-                up[child] = parent_weight @ prob_child
-
-        nnodes = self.tree.nnodes
-        posterior = np.zeros((nnodes, nstates))
-        for node in self.tree.treenode.traverse("preorder"):
-            node_idx = node._idx
-            node_post = up[node] * likelihoods[node]
-            total = float(node_post.sum())
-            # Zero-mass posteriors indicate incompatible CTMC constraints or
-            # an impossible reconstruction; normalizing would silently emit NaNs.
-            if (
-                (not np.all(np.isfinite(node_post)))
-                or (not np.isfinite(total))
-                or (total <= 0.0)
-            ):
-                raise ToytreeError(
-                    "Ancestral-state inference produced zero or invalid "
-                    f"posterior mass at node {node_idx}. This usually means "
-                    "the observed states are incompatible with the fitted "
-                    "CTMC constraints, such as internal-node observations, "
-                    "fixed_rates, or root_prior."
+                length = float(child.dist)
+                if length not in by_length:
+                    prob = expm(qmatrix * length)
+                    if not np.isfinite(prob).all() or np.min(prob) < -1e-12:
+                        raise ToytreeError("Invalid CTMC transition probabilities.")
+                    # Remove only signed roundoff, preserving exact impossible
+                    # transitions as -inf instead of assigning positive mass.
+                    with np.errstate(divide="ignore"):
+                        by_length[length] = np.log(np.maximum(prob, 0.0))
+                transitions[child] = by_length[length]
+                messages[child] = logsumexp(
+                    transitions[child] + likelihoods[child][None, :], axis=1
                 )
-            node_post /= total
-            posterior[node_idx] = node_post
+                loglik = loglik + messages[child]
+            likelihoods[node] = loglik
+        return likelihoods, messages, transitions
 
+    def _observation_log_mask(self, node):
+        """Return log emission constraints, including observed internal nodes."""
+        mask = np.zeros(self.nstates)
+        state = self.tip_states[node.idx]
+        if not np.isnan(state):
+            mask[:] = -np.inf
+            mask[int(state)] = 0.0
+        return mask
+
+    def _compute_conditional_likelihoods(self, qmatrix):
+        """Return scaled subtree likelihoods for conditional stochastic mapping.
+
+        Each node vector has maximum one; node-specific scales cancel in
+        conditional sampling. Fitting uses the original log messages instead.
+        """
+        likelihoods, _, _ = self._log_messages(qmatrix)
+        return {
+            node: np.exp(values - np.max(values))
+            if np.isfinite(values).any()
+            else np.zeros(self.nstates)
+            for node, values in likelihoods.items()
+        }
+
+    def _pruning_log_likelihood(self, qmatrix, root_prior):
+        """Return log likelihood, with -inf for impossible observations."""
+        likelihoods, _, _ = self._log_messages(qmatrix)
+        with np.errstate(divide="ignore"):
+            return float(
+                logsumexp(likelihoods[self.tree.treenode] + np.log(root_prior))
+            )
+
+    def _pruning_likelihood(self, qmatrix, root_prior):
+        """Return likelihood on its original scale (may underflow to zero)."""
+        return float(np.exp(self._pruning_log_likelihood(qmatrix, root_prior)))
+
+    def _compute_node_posteriors(self, qmatrix, root_prior):
+        """Return conditional posteriors using log-domain inside/outside passes."""
+        likelihoods, messages, transitions = self._log_messages(qmatrix)
+        with np.errstate(divide="ignore"):
+            up = {self.tree.treenode: np.log(root_prior)}
+        posterior = np.zeros((self.tree.nnodes, self.nstates))
+        for node in self.tree.traverse("preorder"):
+            joint = up[node] + likelihoods[node]
+            norm = logsumexp(joint)
+            if not np.isfinite(norm):
+                raise ToytreeError(
+                    "Ancestral-state inference produced zero or invalid posterior mass "
+                    f"at node {node.idx}. Check observations, fixed_rates and root_prior."
+                )
+            posterior[node.idx] = np.exp(joint - norm)
+            # Prefix/suffix sums avoid both O(degree**2) work and -inf subtraction.
+            children = node.children
+            suffix = [np.zeros(self.nstates) for _ in range(len(children) + 1)]
+            for i in range(len(children) - 1, -1, -1):
+                suffix[i] = suffix[i + 1] + messages[children[i]]
+            prefix = up[node] + self._observation_log_mask(node)
+            for i, child in enumerate(children):
+                parent_weight = prefix + suffix[i + 1]
+                up[child] = logsumexp(
+                    parent_weight[:, None] + transitions[child], axis=0
+                )
+                prefix = prefix + messages[child]
         prob_df = pd.DataFrame(
-            posterior,
-            index=range(nnodes),
-            columns=self.state_names,
+            posterior, index=range(self.tree.nnodes), columns=self.state_names
         )
         state_df = pd.DataFrame(
             np.array(self.state_names, dtype=object)[posterior.argmax(axis=1)],
-            index=range(nnodes),
+            index=range(self.tree.nnodes),
             columns=["state"],
         )
         return prob_df, state_df
 
-    def _neg_log_likelihood(self, params: np.ndarray) -> float:
-        """Negative log-likelihood for optimizer."""
+    def _neg_log_likelihood(self, params):
+        """Negative log likelihood without probability-floor clipping."""
         qmatrix, _, _, root_prior = self._build_qmatrix(params)
-        lik = np.clip(self._pruning_likelihood(qmatrix, root_prior), 1e-300, None)
-        return -float(np.log(lik))
+        return -self._pruning_log_likelihood(qmatrix, root_prior)
 
     def fit(self, compute_posteriors: bool = False) -> PCMDiscreteCTMCFitResult:
         """Fit the model parameters with ML and return a result object.
@@ -512,10 +509,27 @@ class DiscreteMarkovModelFit:
                 log_likelihood=log_likelihood,
                 fixed_rates=self.fixed_rates,
                 nparams=0,
+                converged=bool(np.isfinite(log_likelihood)),
+                optimizer_message="fixed rates"
+                if np.isfinite(log_likelihood)
+                else "impossible observations",
+                nobs=int(self.data.notna().sum()),
             )
 
-        start = np.zeros(nparams)
-        result = minimize(self._neg_log_likelihood, start, method="L-BFGS-B")
+        positive_edges = [node.dist for node in self.tree[:-1] if node.dist > 0]
+        scale = 1.0 / np.mean(positive_edges) if positive_edges else 1.0
+        center = float(np.log(scale))
+        bounds = [(center - 20.0, center + 10.0)] * nparams
+        starts = [np.full(nparams, center + offset) for offset in (-2.0, 0.0, 2.0)]
+        results = [
+            minimize(self._neg_log_likelihood, start, method="L-BFGS-B", bounds=bounds)
+            for start in starts
+        ]
+        valid = [res for res in results if res.success and np.isfinite(res.fun)]
+        result = min(
+            valid or results,
+            key=lambda res: res.fun if np.isfinite(res.fun) else np.inf,
+        )
         qmatrix, rates, freqs, root_prior = self._build_qmatrix(result.x)
 
         return PCMDiscreteCTMCFitResult(
@@ -529,6 +543,15 @@ class DiscreteMarkovModelFit:
             log_likelihood=-result.fun,
             fixed_rates=self.fixed_rates,
             nparams=nparams,
+            converged=bool(result.success and np.isfinite(result.fun)),
+            optimizer_message=str(result.message),
+            optimizer_nit=int(result.nit),
+            optimizer_nfev=sum(int(res.nfev) for res in results),
+            boundary=bool(
+                np.any(np.isclose(result.x, center - 20.0))
+                or np.any(np.isclose(result.x, center + 10.0))
+            ),
+            nobs=int(self.data.notna().sum()),
         )
 
 
@@ -543,6 +566,20 @@ def fit_discrete_ctmc(
     state_names: Optional[Sequence[Any]] = None,
 ) -> PCMDiscreteCTMCFitResult:
     """Fit an ER, SYM, or ARD continuous-time Markov model to one trait.
+
+    Series align by exact node name/index; duplicate or overlapping identities
+    are errors. Missing observations are marginalized, including missing tips.
+    Entered internal states are fixed evidence. Branch durations must be finite
+    and nonnegative; a zero branch is an identity transition. Off-diagonal Q
+    entries are rates per branch-time unit, with no expected-rate normalization.
+    Root priors remain separate from stationary frequencies. The result adds
+    converged, optimizer_message, optimizer_nit, optimizer_nfev, boundary and
+    nobs diagnostics; an impossible observation has log_likelihood=-inf and
+    converged=False. Three deterministic starting rates are used. Free rates
+    are searched in log space within [log(1/mean_positive_edge)-20,
+    log(1/mean_positive_edge)+10]; boundary flags this numerical search limit.
+    Fixed zero rates are exact. A single character often cannot identify high
+    rates; convergence alone does not establish statistical precision.
 
     The likelihood is computed on the fixed input tree by Felsenstein pruning.
     Off-diagonal entries of Q are parameterized directly subject to the named
@@ -624,6 +661,15 @@ def infer_ancestral_states_discrete_ctmc(
     state_names: Optional[Sequence[Any]] = None,
 ) -> Dict[str, object]:
     """Infer ancestral discrete trait states under a CTMC model.
+
+    The CTMC, rate units and identity alignment are those of fit_discrete_ctmc.
+    Missing observations are marginalized; internal observations constrain
+    both downward and upward likelihood messages. Returned probability tuples
+    follow model_fit.state_labels (Q order), not alphabetical display order.
+    Probabilities condition on fitted rates and the supplied/resolved root
+    prior, excluding parameter uncertainty. Impossible observations raise an
+    actionable zero-posterior-mass error rather than being clipped positive.
+    Inspect model_fit convergence and boundary diagnostics before interpretation.
 
     This function fits a discrete-state CTMC model and computes posterior
     state probabilities for all nodes on a tree. Observations can be provided
@@ -708,13 +754,7 @@ def infer_ancestral_states_discrete_ctmc(
     """
 
     def _coerce_series_to_all_nodes(series: pd.Series) -> pd.Series:
-        mapping = dict(series)
-        mapping = expand_node_mapping(tree, mapping)
-        arr = np.full(tree.nnodes, np.nan, dtype=object)
-        for node, value in mapping.items():
-            arr[node._idx] = value
-        name = series.name if series.name is not None else "trait"
-        return pd.Series(arr, index=range(tree.nnodes), name=name)
+        return align_series(tree, series)
 
     trait_name = None
     if isinstance(data, str):

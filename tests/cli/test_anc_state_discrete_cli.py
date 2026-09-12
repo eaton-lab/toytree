@@ -95,8 +95,10 @@ class TestAncStateDiscreteCLI(PytestCompat):
         )
         payload = json.loads(err)
         self.assertEqual(payload["state_labels"], ["A", "B"])
-        self.assertEqual(payload["state_frequencies"], [0.5, 0.5])
-        self.assertEqual(payload["root_prior"], [0.5, 0.5])
+        for value in payload["state_frequencies"]:
+            self.assertAlmostEqual(value, 0.5)
+        for value in payload["root_prior"]:
+            self.assertAlmostEqual(value, 0.5)
 
     def test_missing_trait_feature_raises(self):
         """Trait lookup should fail when requested feature is not on the tree."""
