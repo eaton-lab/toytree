@@ -37,6 +37,16 @@ SUITES = {
     "gaussian": ["BM", "OU", "EB", "PGLS"],
     "signal": ["K", "lambda", "lambda_error"],
     "discrete": ["ER", "SYM", "ARD"],
+    "anova": [
+        "fixed_null",
+        "fixed_effect",
+        "bootstrap_null",
+        "bootstrap_effect",
+        "estimated_null",
+        "estimated_effect",
+        "error_null",
+        "error_effect",
+    ],
     "pglm": ["binomial", "poisson", "negative_binomial", "gamma", "beta"],
 }
 
@@ -62,7 +72,10 @@ def provenance():
     paths = (
         sorted((ROOT / "toytree").rglob("*.py"))
         + sorted(HERE.glob("*.py"))
-        + [ROOT / "tests/pcm/test_inference_hardening.py"]
+        + [
+            ROOT / "tests/pcm/test_inference_hardening.py",
+            ROOT / "tests/pcm/test_pgls_anova.py",
+        ]
     )
     for path in paths:
         try:
@@ -139,6 +152,7 @@ def fit_task(task):
                     "-m",
                     "pytest",
                     "tests/pcm/test_inference_hardening.py",
+                    "tests/pcm/test_pgls_anova.py",
                     "-q",
                 ],
                 cwd=ROOT,
@@ -275,6 +289,59 @@ def fit_task(task):
                 },
                 truth={"q01": 0.7, "q10": 1.1 if model == "ARD" else 0.7},
             )
+        elif suite == "anova":
+            # Independent path-incidence Gaussian generator, not simulate_pgls_trait.
+            V = path_covariance(tree)
+            V /= np.max(np.diag(V))
+            true_lambda = [0.0, 0.5, 1.0][(task["replicate"] // 4) % 3]
+            grouped = (task["replicate"] // 4) % 2 == 1
+            group = np.arange(n) * 3 // n
+            if not grouped:
+                group = rng.permutation(group)
+            x = rng.normal(size=n)
+            effect = model.endswith("_effect")
+            mu = 0.2 + 0.3 * x + (0.7 * (group == 1) - 0.5 * (group == 2)) * effect
+            se = np.linspace(0.1, 0.4, n) if model.startswith("error") else np.zeros(n)
+            C = 0.7 * (
+                true_lambda * V + (1 - true_lambda) * np.diag(np.diag(V))
+            ) + np.diag(se**2)
+            y = rng.multivariate_normal(mu, C)
+            data = pd.DataFrame(
+                dict(y=y, x=x, group=group.astype(str)), index=tree.get_tip_labels()
+            )
+            estimate_lambda = model.startswith(("estimated", "error"))
+            method = "f" if model.startswith("fixed") else "bootstrap"
+            nsims = 99 if n == 24 else 499
+            fit = tree.pcm.pgls_anova(
+                "y ~ C(group) + x",
+                data=data,
+                reduced_formula="y ~ x",
+                method=method,
+                lambda_=None if estimate_lambda else true_lambda,
+                y_stderr=pd.Series(se, index=data.index),
+                nsims=nsims,
+                seed=streams[2],
+            )
+            row = fit.table.iloc[0]
+            diag = fit.diagnostics.iloc[0]
+            record.update(
+                converged=row.status == "ok",
+                status=row.status,
+                grouping="clade_associated" if grouped else "dispersed",
+                null_hypothesis=not effect,
+                true_lambda=true_lambda,
+                boundary=fit.full_fit.lambda_ <= 1e-5
+                or fit.full_fit.lambda_ >= fit.full_fit.lambda_bounds[1] - 1e-5,
+                estimates={"pvalue": float(row.pvalue)},
+                statistic=float(row.statistic),
+                method=row.method,
+                lambda_full=fit.full_fit.lambda_,
+                lambda_null=float(diag.lambda_null),
+                nsims=int(diag.nsims),
+                bootstrap_failed=int(diag.failed),
+                mc_se=float(diag.mc_se),
+                bootstrap_failures=fit.bootstrap_failures.to_dict("records"),
+            )
         else:
             x = rng.normal(size=n)
             data = pd.DataFrame({"x": x}, index=tree.get_tip_labels())
@@ -378,6 +445,37 @@ def score(tasks, config, source):
                     metrics["wald_95_coverage"] = float(np.mean(covered))
                     metrics["coverage_n"] = len(covered)
             entry["parameters"][parameter] = metrics
+        if key.startswith("anova/"):
+            from scipy.stats import binomtest
+
+            entry["bootstrap_failed_total"] = sum(
+                r.get("bootstrap_failed", 0) for r in group
+            )
+            entry["bootstrap_failure_messages"] = sorted(
+                {f["message"] for r in group for f in r.get("bootstrap_failures", [])}
+            )
+            entry["calibration"] = {}
+            for grouping in ["all", "dispersed", "clade_associated"]:
+                subset = [
+                    r
+                    for r in group
+                    if grouping == "all" or r.get("grouping") == grouping
+                ]
+                valid = [r for r in subset if r["estimates"].get("pvalue") is not None]
+                rejected = sum(r["estimates"]["pvalue"] < 0.05 for r in valid)
+                values = dict(
+                    n=len(subset),
+                    n_available=len(valid),
+                    rejected=rejected,
+                    unavailable=len(subset) - len(valid),
+                )
+                if valid:
+                    ci = binomtest(rejected, len(valid)).proportion_ci()
+                    values.update(
+                        rejection_fraction=rejected / len(valid),
+                        interval_95=[ci.low, ci.high],
+                    )
+                entry["calibration"][grouping] = values
         entry["errors"] = sorted({r["error"] for r in group if "error" in r})
         output[key] = entry
     return dict(

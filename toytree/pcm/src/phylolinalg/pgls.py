@@ -26,13 +26,13 @@ from patsy import PatsyError, dmatrices
 from scipy.optimize import minimize_scalar
 from scipy.stats import norm
 
-from toytree.pcm.src._inference_utils import (
-    tip_dataframe,
-    validate_tree,
-    positive_float,
-    validate_design,
-)
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
+from toytree.pcm.src._inference_utils import (
+    positive_float,
+    tip_dataframe,
+    validate_design,
+    validate_tree,
+)
 from toytree.utils.src.exceptions import ToytreeError
 
 if TYPE_CHECKING:
@@ -605,6 +605,7 @@ class PCMPGLSPruningModel:
     def _profile_stats_with_error(self, lambda_):
         """Profile absolute error covariance C = sigma2 V_lambda + diag(SE**2)."""
         from scipy.linalg import cho_factor, cho_solve
+
         from toytree.pcm.src.vcv import get_vcv_matrix_from_tree
 
         if not hasattr(self, "_error_vcv"):
@@ -650,6 +651,7 @@ class PCMPGLSPruningModel:
         """Optimization objective: negative profiled log-likelihood."""
         try:
             stats = self._profile_stats(lambda_)
+            np.linalg.cholesky(stats.xt_vinv_x)
         except (np.linalg.LinAlgError, ValueError, ToytreeError, ZeroDivisionError):
             return np.inf
         return np.inf if not np.isfinite(stats.llf) else -float(stats.llf)
@@ -662,21 +664,46 @@ class PCMPGLSPruningModel:
         bounds = (0.0, upper)
 
         if lambda_ is None:
-            eps = 1e-12
-            opt = minimize_scalar(
-                self._neg_loglik,
-                bounds=(
-                    bounds[0] + eps,
-                    bounds[1] - eps if bounds[1] > eps else bounds[1],
-                ),
-                method="bounded",
-            )
-            if (not opt.success) or (not np.isfinite(float(opt.x))):
-                raise ToytreeError(f"Failed to optimize lambda for pgls: {opt.message}")
-            lambda_hat = float(min([0.0, upper, opt.x], key=self._neg_loglik))
+            # Profile likelihood need not be unimodal. A single bounded search
+            # can miss a narrow second maximum near a covariance boundary.
+            grid = np.linspace(*bounds, 17)
+            scores = np.array([self._neg_loglik(value) for value in grid])
+            intervals = [
+                (grid[i - 1], grid[i + 1])
+                for i in range(1, 16)
+                if scores[i] <= scores[i - 1]
+                and scores[i] <= scores[i + 1]
+                and (scores[i] < scores[i - 1] or scores[i] < scores[i + 1])
+                and np.isfinite(scores[i])
+            ]
+            # Refine both boundary neighborhoods even when the boundary itself
+            # is inadmissible and the coarse grid slopes toward another mode.
+            for edge in [(grid[0], grid[1]), (grid[-2], grid[-1])]:
+                if not any(lo <= edge[0] and hi >= edge[1] for lo, hi in intervals):
+                    intervals.append(edge)
+            if np.isfinite(scores).all() and np.ptp(scores) <= 1e-12 * max(
+                1.0, np.max(np.abs(scores))
+            ):
+                intervals = []  # e.g. star-tree covariance is independent of lambda.
+            candidates = [
+                (float(value), float(score))
+                for value, score in zip(grid, scores)
+                if np.isfinite(score)
+            ]
+            for interval in intervals:
+                opt = minimize_scalar(
+                    self._neg_loglik, bounds=interval, method="bounded"
+                )
+                if opt.success and np.isfinite(opt.fun):
+                    candidates.append((float(opt.x), float(opt.fun)))
+            if not candidates:
+                raise ToytreeError(
+                    "Failed to optimize lambda: no admissible Gaussian fit."
+                )
+            lambda_hat = min(candidates, key=lambda pair: pair[1])[0]
             lambda_optimized = True
-            optimizer_message = str(opt.message)
-            converged = bool(opt.success)
+            optimizer_message = "Profile grid and bounded local searches completed."
+            converged = True
         else:
             if not np.isfinite(float(lambda_)):
                 raise ToytreeError("lambda_ must be a finite float or None.")
@@ -700,6 +727,7 @@ class PCMPGLSPruningModel:
         # information. A pseudoinverse would conceal failed identification.
         try:
             from scipy.linalg import cho_factor, cho_solve
+
             factor = cho_factor(stats.xt_vinv_x, lower=True)
             xt_vinv_x_inv = cho_solve(factor, np.eye(self.ncoef))
         except np.linalg.LinAlgError as exc:
@@ -710,7 +738,9 @@ class PCMPGLSPruningModel:
             sigma2 * xt_vinv_x_inv if stats.process_variance is None else xt_vinv_x_inv
         )
         if not np.all(np.isfinite(vcov)) or np.any(np.diag(vcov) <= 0):
-            raise ToytreeError("PGLS covariance cannot provide finite positive uncertainty.")
+            raise ToytreeError(
+                "PGLS covariance cannot provide finite positive uncertainty."
+            )
         params = pd.Series(stats.beta, index=self.xmat.columns, name="coef")
         vcov_df = pd.DataFrame(vcov, index=self.xmat.columns, columns=self.xmat.columns)
         bse = pd.Series(np.sqrt(np.diag(vcov_df)), index=self.xmat.columns, name="bse")
