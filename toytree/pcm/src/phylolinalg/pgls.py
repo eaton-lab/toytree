@@ -394,6 +394,11 @@ class PhyloPruningEngine:
         self.postorder = []
         self.children = [[] for _ in range(self.nnodes)]
         self._build_topology_arrays()
+        # Positive roundoff at a singular lambda endpoint is not an admissible
+        # Gaussian covariance. Scale the tolerance to normalized branch units.
+        self.variance_tolerance = (
+            np.finfo(float).eps * self.ntips * np.max(self.tip_root_dists)
+        )
 
     def _build_topology_arrays(self) -> None:
         """Cache traversal and edge arrays used in pruning recursions."""
@@ -472,7 +477,7 @@ class PhyloPruningEngine:
             # variance on the branch entering that child.
             first = child_idxs[0]
             w = V[first] + lam * self.dist_by_child[first]
-            if w <= 0 or not np.isfinite(w):
+            if w <= self.variance_tolerance or not np.isfinite(w):
                 raise np.linalg.LinAlgError("Non-positive pruning variance.")
             za = Za[first]
             zb = Zb[first]
@@ -482,7 +487,7 @@ class PhyloPruningEngine:
             # keeps the recursion simple and linear in the number of children.
             for cidx in child_idxs[1:]:
                 w2 = V[cidx] + lam * self.dist_by_child[cidx]
-                if w2 <= 0 or not np.isfinite(w2):
+                if w2 <= self.variance_tolerance or not np.isfinite(w2):
                     raise np.linalg.LinAlgError("Non-positive pruning variance.")
                 z2a = Za[cidx]
                 z2b = Zb[cidx]
@@ -503,7 +508,7 @@ class PhyloPruningEngine:
             Zb[idx] = zb
 
         vroot = V[self.root_idx]
-        if vroot <= 0 or not np.isfinite(vroot):
+        if vroot <= self.variance_tolerance or not np.isfinite(vroot):
             raise np.linalg.LinAlgError("Invalid root pruning variance.")
 
         # The final root term closes the recursion and yields the full bilinear
@@ -691,10 +696,21 @@ class PCMPGLSPruningModel:
             if stats.process_variance is None
             else stats.process_variance
         )
-        xt_vinv_x_inv = np.linalg.pinv(stats.xt_vinv_x)
+        # Full-rank designs with admissible covariance have positive-definite
+        # information. A pseudoinverse would conceal failed identification.
+        try:
+            from scipy.linalg import cho_factor, cho_solve
+            factor = cho_factor(stats.xt_vinv_x, lower=True)
+            xt_vinv_x_inv = cho_solve(factor, np.eye(self.ncoef))
+        except np.linalg.LinAlgError as exc:
+            raise ToytreeError(
+                "Singular PGLS coefficient information; check the design and covariance."
+            ) from exc
         vcov = (
             sigma2 * xt_vinv_x_inv if stats.process_variance is None else xt_vinv_x_inv
         )
+        if not np.all(np.isfinite(vcov)) or np.any(np.diag(vcov) <= 0):
+            raise ToytreeError("PGLS covariance cannot provide finite positive uncertainty.")
         params = pd.Series(stats.beta, index=self.xmat.columns, name="coef")
         vcov_df = pd.DataFrame(vcov, index=self.xmat.columns, columns=self.xmat.columns)
         bse = pd.Series(np.sqrt(np.diag(vcov_df)), index=self.xmat.columns, name="bse")
