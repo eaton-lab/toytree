@@ -60,6 +60,9 @@ reviewable implementation, then explicitly push the study branch:
 ```bash
 git switch fix/pcm-inference-hardening
 git status --short
+git add -p  # Review and stage only study-related changes.
+git diff --cached
+git commit -m "Validate PCM inference study"
 git push -u origin fix/pcm-inference-hardening
 # On the remote checkout (with its own clean working tree):
 git fetch origin
@@ -72,7 +75,14 @@ python validation/pcm_inference/run_validation.py --mode confirmation --stage sc
 
 Record `git rev-parse HEAD` and runner provenance. Return compact result JSON
 and logs using scp/rsync into this directory; transfer caches separately only
-when needed. Inspect returned results before committing them locally. Do not
+when needed. For example, from the local checkout:
+
+```bash
+rsync -av remote-host:/path/to/toytree/validation/pcm_inference/results-confirmation.json validation/pcm_inference/
+git diff -- validation/pcm_inference/results-confirmation.json
+```
+
+Inspect returned results before committing them locally. Do not
 switch branches over uncommitted changes or sync over the protected notebooks.
 This protocol does not initiate a remote run or publish changes automatically.
 
@@ -80,3 +90,162 @@ This protocol does not initiate a remote run or publish changes automatically.
 
 - Baseline confirmed: 217 PCM tests pass.
 - Implementation and evidence are recorded below as milestones complete.
+
+## Running exact gates and recovery studies
+
+```bash
+# All exact numerical tests (no R installation needed):
+python -m pytest tests/pcm/test_inference_hardening.py -q
+# Select one or more suites: exact, gaussian, signal, discrete, pglm, all.
+python validation/pcm_inference/run_validation.py --suite all --mode quick --stage fit --ncores 4
+python validation/pcm_inference/run_validation.py --suite all --mode quick --stage score
+python validation/pcm_inference/run_validation.py --mode confirmation --stage fit --ncores 4
+python validation/pcm_inference/run_validation.py --mode confirmation --stage score
+```
+
+Quick mode has eight replicates per model at 24 tips; confirmation has 64 at 64
+tips. Each includes one cached exact-gate task. Shape cycles through balanced,
+pectinate, star, and non-ultrametric trees. Branch units cycle through 1, 0.01,
+and 100; reported continuous/CTMC rate errors convert back to common units.
+Gaussian data are generated independently from path-incidence covariance and
+analytic kernels. Signal studies include covariance lambda 0, 0.5 and 1.
+Discrete fits include a missing-observation scenario. PGLM uses all five
+implemented family/link paths with fixed lambda 0.6 and fixed family dispersion;
+zero and positive latent variances are summarized separately across all shapes.
+Dispersion optimization is exercised in the focused family regression tests.
+
+`--seed` sets the study stream; task identities deterministically derive separate
+SeedSequence children for data, trees, and simulations/permutations. Changing
+suite selection or worker count does not change any task. Every cached task
+stores its configuration, source hash, dependency versions, estimates, truth,
+standard errors, numerical diagnostics and elapsed time. Failed tasks are also
+cached and retained in the scored report. Recovery summaries use **all finite
+estimates**, including unconverged estimates, and report convergence separately;
+coverage is a Wald diagnostic over those same finite estimates, not a claim of
+calibrated intervals. K is descriptive and has no artificial recovery target
+of equality to the generating covariance lambda.
+
+The cache key hashes executable Python syntax after stripping docstrings, and
+excludes notebook/Markdown files. Scoring reads saved fits only, refuses missing
+tasks and never calls a fitter. Default caches match the repository's existing
+`validation/**/cache-v*/` ignore rule. Numerical gates are assertion-based tests;
+empirical summaries deliberately have no favorable-recovery pass threshold.
+
+## External references and matched conventions
+
+Run `Rscript validation/pcm_inference/generate_r_references.R` from the repository
+root to regenerate the compact CSV fixtures. The recorded versions are in
+[fixtures/r_versions.csv](fixtures/r_versions.csv); no R installation is needed
+to consume these stored fixtures in Python tests.
+
+- [ape PIC](https://rdrr.io/cran/ape/man/pic.html): named tip traits, original
+  branch units, scaled contrasts. Compare sorted squared contrasts because
+  internal-node numbering and child order differ.
+- [phytools phylosig](https://rdrr.io/cran/phytools/man/phylosig.html): compare K
+  with/without SE, preserving its n/(n−1) rate correction. Error-aware K's
+  reported log likelihood is the optimum **before** rate correction. Compare
+  lambda likelihoods at fixed lambda 0, 0.7 and 1, with and without absolute
+  measurement error. These fixed evaluations do not assert optimizer parity
+  across different bounds, tolerances or boundary conventions.
+- [geiger fitContinuous](https://rdrr.io/cran/geiger/man/fitContinuous.html):
+  evaluate BM/OU/EB at explicitly given root state 0.3 and diffusion 0.7, with
+  OU alpha 0.4 and EB `a=-0.2` (`r` in ToyTree). Both balanced and non-ultrametric
+  fixtures match the conditional-root ToyTree kernels. This comparison does
+  not use geiger's default search bounds to claim matching optimized fits.
+
+The stored references are generated by the external packages themselves.
+Gaussian dense equations and exhaustive CTMC assignments provide additional
+independent checks, including internal evidence, missing observations and root
+priors. The 1,200-tip polytomy regression checks a likelihood below ordinary
+floating-point probability range and normalized ancestral posteriors.
+
+## PGLM audit scope and findings
+
+The estimator is unchanged in kind: pruning-based weighted IRLS, an approximate
+phylogenetic Firth adjustment for binomial/Poisson, and a Beta quasi-score.
+Its observation log-density sum is not an integrated latent GLMM likelihood.
+The audit corrected candidate-dependent penalty evaluation, final-iterate
+information/uncertainty, Gamma dispersion in working variance, and the old
+practice of declaring a stalled update converged. Invalid iteration controls,
+nonfinite/rank-deficient designs, invalid branches and duplicate observations
+now produce explicit errors. Numerical family checks compare observation log
+densities to independent SciPy distributions and final information to dense
+calculations; existing tests exercise separation and dispersion optimization.
+
+The approximate score and objective can disagree on correlated observations.
+A line-search stall therefore remains possible and is reported as
+nonconvergence. This is an estimator limitation, not a reason to hide failed
+fits or alter the simulator. Recovery evidence keeps this behavior visible.
+Gamma inverse-link fitting remains unimplemented; no new inference family or
+replacement estimator was introduced.
+
+## Documentation
+
+Eight executed canonical notebooks and their published Markdown pages cover
+continuous fitting, discrete fitting, PGLS, PGLM, PIC, signal, covariance and
+ancestral reconstruction. The older canonical discrete-ASR notebook now points
+to the consolidated reconstruction page. Navigation placeholders for these
+methods have been replaced. The two user notebooks remain untouched.
+
+## Recorded evidence (2026-09-12)
+
+- The two initial regression tests failed on local main: K changed under
+  reordered labels, and CTMC returned −690.7755 instead of the analytic
+  −842.8679 for a 1,200-tip star. Both now pass.
+- Exact gates include independent BM likelihood/conditioning, PGLS coefficients
+  and standard errors with/without absolute error, near-BM kernels, endpoint
+  checks, valid joint ancestral lambda covariance, CTMC enumeration and
+  impossible/underflow cases, label/branch validation, corrected seeded K,
+  all implemented PGLM family densities and final information, and stored R
+  fixtures. The focused PCM suite increased from 217 to 281 tests.
+- [results-quick.json](results-quick.json) contains 121 tasks with no task errors.
+  [results-confirmation.json](results-confirmation.json) contains 961 tasks:
+  one exact-gate task plus 64 replicates for each of 15 model paths.
+- All Gaussian, signal and discrete confirmation fits converged. Weak designs
+  remain consequential: OU alpha and EB r have large upper tails, ER has a
+  median rate near its generating value but enormous mean/RMSE from saturation,
+  and PGLS conditional Wald coverage is below nominal in the pooled designs.
+  PGLS coefficient bias was 0.006 (intercept) and 0.009 (slope); its nominal
+  95% Wald coverage was 0.75 and 0.844. These are diagnostics, not a claim of
+  calibrated coverage or successful identification on every shape.
+- PGLM convergence fractions ranged from 0.25 to 0.531 across the family and
+  latent-variance groups. This reflects the newly honest stalled-step flag,
+  and is retained as an estimator limitation. One positive-latent-variance
+  Beta realization (`pglm/beta/53`) produced a floating-point endpoint response
+  rejected by the fitter's strict (0,1) policy. The task error is retained;
+  it was not squeezed or resimulated to improve the study outcome. Accordingly
+  confirmation scoring exits 1 to flag this recorded task error; exact gates
+  passed. The failed task's deterministic configuration remains in its cache.
+- Score-only execution was checked by comparing every cache file's modification
+  time before and after scoring: no task was changed or refitted.
+- Eight notebooks executed successfully and nine paired Markdown pages were
+  published (including the consolidated-ASR pointer). Zensical built
+  successfully with three existing unrelated documentation link/anchor issues.
+
+The recovery reports pool shapes and branch-unit designs. Individual cached
+records retain shape, units, seed and estimates for further stratified analysis.
+They are deliberately not used to conceal weak identification with medians or
+select only converged replicates. A new integrated PGLM estimator, covariance
+parameter uncertainty corrections, and more extensive calibration studies are
+separate work.
+
+## Completed milestones and integration
+
+| Milestone | Commit | Verification |
+| --- | --- | --- |
+| Shared/Gaussian foundation, BM, OU/EB, PIC, PGLS and ancestral conditioning | `7c00593` | Dense Gaussian equations, explicit branch transforms, focused simulator/regression tests, executed covariance/PIC/PGLS/continuous notebooks |
+| Signal alignment, corrected permutation RNG and error likelihoods | `39dea2c` | Seed/reordering checks, absolute Gaussian error equations, matched stored R fixtures, executed signal notebook |
+| CTMC fitting and reconstruction | `6640f4d` | Analytic underflow test, exhaustive enumeration, internal evidence, uniformization/rejection regressions, CLI tests, executed discrete/ASR notebooks |
+| Bounded PGLM audit | `3e9ec36` | Independent family densities/information, control/rank checks, family/separation/dispersion regressions, executed PGLM notebook |
+
+Final integration: **1,797 passed, 7 skipped**, with no failures. The skips are
+existing optional/live/performance paths. The CLI stationary-frequency assertion
+now uses numerical tolerance for the mathematically equivalent values 0.5 and
+0.5000000000000001. Static undefined-name checks and `git diff --check` pass.
+The documentation build succeeded; its three existing issues concern unrelated
+pages, not the new inference pages. Local study execution is complete; no remote
+run, push, or deployment was initiated.
+
+The local dependency versions used for all recorded checks are preserved in
+[environment.json](environment.json), including Patsy and statsmodels versions
+used by regression fitting.
