@@ -58,3 +58,14 @@ The GitHub Pages action builds Zensical from committed Markdown. It does not
 execute notebooks or regenerate paired pages: notebook execution can be slow,
 may require optional scientific dependencies, and should be reviewed as a
 normal source diff before publication.
+
+For inference notebook drawings, follow the manually curated examples in
+`docs/src/drawing-basics.ipynb`, `anno-add-tip-text.ipynb`,
+`anno-add-tip-tiles.ipynb`, `anno-add-tip-bars.ipynb`, and
+`anno-add-tip-paths.ipynb`. Capture the objects returned by `tree.draw()` when
+adding annotations, and let Toyplot’s default HTML autorendering display newly
+created canvases at the end of the cell. Use semicolons to suppress returned
+Marks where helpful. Explicit IPython display imports/calls or a final `canvas`
+expression are unnecessary. Prefer labeled trait tiles and quantitative bars
+with their own data scale when they make the observations easier to interpret.
+Keep the curated source notebooks intact when using them as style references.

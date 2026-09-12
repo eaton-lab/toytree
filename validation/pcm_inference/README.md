@@ -268,5 +268,8 @@ issues. The 64 independent hardening checks, including stored R fixtures, passed
 This revision changes documentation only; the numerical study caches and results
 were reused. The two user working notebooks remain untouched.
 
-Figures use HTML/SVG display explicitly: the default PNG export backend drops
-ancestral pie wedges, so publishing that fallback would hide uncertainty.
+Figures use Toyplot’s default HTML/SVG autorendering, following the curated
+drawing and tip-annotation notebooks. Labeled trait tiles and count bars with
+a separate data scale connect observations to tips. Notebook execution checks
+that all figures render once, at readable dimensions, without explicit display
+calls or PNG fallbacks that could omit ancestral pie wedges.
