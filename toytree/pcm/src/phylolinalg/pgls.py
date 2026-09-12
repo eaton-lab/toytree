@@ -26,8 +26,13 @@ from patsy import PatsyError, dmatrices
 from scipy.optimize import minimize_scalar
 from scipy.stats import norm
 
+from toytree.pcm.src._inference_utils import (
+    tip_dataframe,
+    validate_tree,
+    positive_float,
+    validate_design,
+)
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
-from toytree.data._src.expand_node_mapping import expand_node_mapping
 from toytree.utils.src.exceptions import ToytreeError
 
 if TYPE_CHECKING:
@@ -189,6 +194,7 @@ class _ProfileStats:
     rss: float
     logdet: float
     llf: float
+    process_variance: float | None = None
 
 
 def _coerce_tip_dataframe(
@@ -196,36 +202,7 @@ def _coerce_tip_dataframe(
     data: pd.DataFrame | None,
 ) -> pd.DataFrame:
     """Return a DataFrame aligned to tree tip order and indexed by tip names."""
-    tip_labels = tree.get_tip_labels()
-    tip_idx = list(range(tree.ntips))
-
-    if data is None:
-        return tree.get_tip_data().set_index("name")
-    if not isinstance(data, pd.DataFrame):
-        raise ToytreeError("data must be a pandas DataFrame or None")
-
-    frame = data.copy()
-    if not frame.index.is_unique:
-        raise ToytreeError("data index must be unique to align rows to tree tips")
-
-    if set(tip_labels).issubset(set(frame.index)):
-        frame = frame.loc[tip_labels].copy()
-        frame.index = tip_labels
-        return frame
-
-    is_int_index = isinstance(frame.index, pd.RangeIndex) or np.issubdtype(
-        frame.index.dtype,
-        np.integer,
-    )
-    if is_int_index and set(tip_idx).issubset(set(frame.index)):
-        frame = frame.loc[tip_idx].copy()
-        frame.index = tip_labels
-        return frame
-
-    raise ToytreeError(
-        "Could not align data rows to tree tips. Set DataFrame index to tip names "
-        "or node/tip idx labels."
-    )
+    return tip_dataframe(tree, data)
 
 
 def _build_design(
@@ -285,9 +262,9 @@ def _check_response_is_continuous(
 
 def _max_lambda(tree: ToyTree) -> float:
     """Return a tree-specific upper bound on Pagel's lambda."""
-    root_to_tip_dists = tree.distance.get_node_distance_matrix()[-1]
-    internal_dists = root_to_tip_dists[tree.ntips :]
-    return float(tree.treenode.height / max(internal_dists))
+    from toytree.pcm.src.traits.phylosignal_lambda import max_λ
+
+    return max_λ(tree)
 
 
 def _coerce_tip_stderr_series(
@@ -307,36 +284,17 @@ def _coerce_tip_stderr_series(
         if tip_data is not None and y_stderr in tip_data.columns:
             ser = tip_data[y_stderr].copy()
             ser.index = tip_labels
-            return pd.to_numeric(ser, errors="coerce")
+            return pd.to_numeric(ser, errors="raise")
         ser = tree.get_node_data(y_stderr, missing=np.nan).iloc[: tree.ntips].copy()
         ser.index = tip_labels
-        return pd.to_numeric(ser, errors="coerce")
-    if isinstance(y_stderr, pd.Series):
-        idx = y_stderr.index
-        if set(tip_labels).issubset(set(idx)):
-            ser = y_stderr.loc[tip_labels].copy()
-            ser.index = tip_labels
-            return pd.to_numeric(ser, errors="coerce")
-        is_int_index = isinstance(idx, pd.RangeIndex) or (
-            hasattr(idx, "dtype") and np.issubdtype(idx.dtype, np.integer)
-        )
-        if is_int_index and set(range(tree.ntips)).issubset(set(idx)):
-            ser = y_stderr.loc[list(range(tree.ntips))].copy()
-            ser.index = tip_labels
-            return pd.to_numeric(ser, errors="coerce")
-        mapping = y_stderr.to_dict()
-    elif isinstance(y_stderr, Mapping):
-        mapping = y_stderr
-    else:
-        raise ToytreeError("y_stderr must be a str, Mapping, pandas Series, or None.")
+        return pd.to_numeric(ser, errors="raise")
+    from toytree.pcm.src._inference_utils import align_series
 
-    # Query expansion supports idx labels, names, and regex queries. We keep
-    # only tip matches because PGLS fitting operates on observed tips.
-    emap = expand_node_mapping(tree, mapping)
-    for node, value in emap.items():
-        if node.idx < tree.ntips:
-            out.iloc[node.idx] = value
-    return pd.to_numeric(out, errors="coerce")
+    if isinstance(y_stderr, Mapping) and not isinstance(y_stderr, pd.Series):
+        y_stderr = pd.Series(y_stderr)
+    aligned = align_series(tree, y_stderr, numeric=True)
+    out.iloc[:] = aligned.iloc[: tree.ntips].to_numpy()
+    return out
 
 
 def _validate_stderr_to_variance(y_stderr: pd.Series) -> np.ndarray:
@@ -364,6 +322,10 @@ def _prepare_pgls_inputs(
         raise ToytreeError("formula must be a non-empty str")
 
     # Rescale and clamp the working tree before building pruning recursions.
+    validate_tree(tree)
+    epsilon = positive_float(epsilon, "epsilon")
+    if tree.treenode.height <= 0:
+        raise ToytreeError("Tree root height must be positive for normalization.")
     work_tree = tree.mod.edges_scale_to_root_height(1.0)
     for node in work_tree:
         if node._dist <= 0:
@@ -415,13 +377,13 @@ class PhyloPruningEngine:
     tree : ToyTree
         Rooted tree containing only the observed tips used in the model fit.
     epsilon : float, default=1e-12
-        Minimum positive edge length used to clamp zero / negative edge lengths
+        Minimum positive edge length used to clamp zero edge lengths
         for numerical stability.
     """
 
     def __init__(self, tree: ToyTree, epsilon: float = 1e-12):
-        self.tree = tree
-        self.epsilon = float(epsilon)
+        self.tree = validate_tree(tree)
+        self.epsilon = positive_float(epsilon, "epsilon")
         self.ntips = tree.ntips
         self.nnodes = tree.nnodes
         self.root_idx = tree.treenode.idx
@@ -576,9 +538,12 @@ class PCMPGLSPruningModel:
         self._X = xmat.to_numpy(dtype=float)
         self._y_obs_var = y_obs_var
         self.nobs, self.ncoef = self._X.shape
+        validate_design(self._X, self._y)
 
     def _profile_stats(self, lambda_: float) -> _ProfileStats:
         """Return profiled Gaussian statistics at a fixed lambda."""
+        if self._y_obs_var is not None and np.any(self._y_obs_var):
+            return self._profile_stats_with_error(lambda_)
         xt_vinv_x = np.zeros((self.ncoef, self.ncoef), dtype=float)
         xt_vinv_y = np.zeros(self.ncoef, dtype=float)
         logdet = None
@@ -632,6 +597,50 @@ class PCMPGLSPruningModel:
             llf=float(llf),
         )
 
+    def _profile_stats_with_error(self, lambda_):
+        """Profile absolute error covariance C = sigma2 V_lambda + diag(SE**2)."""
+        from scipy.linalg import cho_factor, cho_solve
+        from toytree.pcm.src.vcv import get_vcv_matrix_from_tree
+
+        if not hasattr(self, "_error_vcv"):
+            self._error_vcv = get_vcv_matrix_from_tree(self.tree)
+        V = self._error_vcv * lambda_
+        np.fill_diagonal(V, np.diag(self._error_vcv))
+        E = np.diag(self._y_obs_var)
+
+        def evaluate(rate):
+            C = rate * V + E
+            try:
+                cf = cho_factor(C, lower=True)
+                iX = cho_solve(cf, self._X)
+                info = self._X.T @ iX
+                beta = np.linalg.solve(info, self._X.T @ cho_solve(cf, self._y))
+                resid = self._y - self._X @ beta
+                quad = float(resid @ cho_solve(cf, resid))
+                logdet = float(2 * np.log(np.diag(cf[0])).sum())
+                llf = -0.5 * (self.nobs * np.log(2 * np.pi) + logdet + quad)
+                return _ProfileStats(beta, info, quad, logdet, llf, rate)
+            except np.linalg.LinAlgError:
+                return None
+
+        scale = max(float(np.var(self._y)), np.finfo(float).tiny)
+
+        def objective(unit_rate):
+            stats = evaluate(unit_rate * scale)
+            return -stats.llf if stats is not None else np.inf
+
+        upper = 1.0
+        while upper < 1e8 and objective(2 * upper) < objective(upper):
+            upper *= 2
+        opt = minimize_scalar(objective, bounds=(0, 2 * upper), method="bounded")
+        rate = min([0.0, float(opt.x)], key=objective) * scale
+        stats = evaluate(rate)
+        if not opt.success or stats is None or not np.isfinite(stats.llf):
+            raise np.linalg.LinAlgError(
+                "Failed to profile process variance with observation error."
+            )
+        return stats
+
     def _neg_loglik(self, lambda_: float) -> float:
         """Optimization objective: negative profiled log-likelihood."""
         try:
@@ -659,7 +668,7 @@ class PCMPGLSPruningModel:
             )
             if (not opt.success) or (not np.isfinite(float(opt.x))):
                 raise ToytreeError(f"Failed to optimize lambda for pgls: {opt.message}")
-            lambda_hat = float(opt.x)
+            lambda_hat = float(min([0.0, upper, opt.x], key=self._neg_loglik))
             lambda_optimized = True
             optimizer_message = str(opt.message)
             converged = bool(opt.success)
@@ -677,9 +686,15 @@ class PCMPGLSPruningModel:
 
         stats = self._profile_stats(lambda_hat)
         dof = max(self.nobs - self.ncoef, 1)
-        sigma2 = float(stats.rss / dof)
+        sigma2 = (
+            float(stats.rss / dof)
+            if stats.process_variance is None
+            else stats.process_variance
+        )
         xt_vinv_x_inv = np.linalg.pinv(stats.xt_vinv_x)
-        vcov = sigma2 * xt_vinv_x_inv
+        vcov = (
+            sigma2 * xt_vinv_x_inv if stats.process_variance is None else xt_vinv_x_inv
+        )
         params = pd.Series(stats.beta, index=self.xmat.columns, name="coef")
         vcov_df = pd.DataFrame(vcov, index=self.xmat.columns, columns=self.xmat.columns)
         bse = pd.Series(np.sqrt(np.diag(vcov_df)), index=self.xmat.columns, name="bse")
@@ -724,6 +739,17 @@ def pgls(
 ) -> PCMPGLSResult:
     """Fit a linear-time phylogenetic GLS model using pruning recursions.
 
+    Branches are validated as finite and nonnegative before root-height-one
+    normalization. epsilon is a finite positive approximation for zero paths;
+    negative lengths are errors. Labeled rows align by exact node identity
+    and duplicate aliases are rejected; Patsy drops rows missing formula
+    variables. Designs must have finite values and full column rank with
+    residual degrees of freedom. Pagel's covariance lambda is distinct from
+    penalized-likelihood smoothing lambda. Permissible endpoints are evaluated.
+    Coefficient units follow the response and predictor scales; sigma2 refers
+    to the normalized tree. Reported uncertainty conditions on covariance
+    parameters; converged and optimizer_message describe numerical fitting.
+
     This function fits a Gaussian phylogenetic linear model for a continuous
     response using a Ho and Ane (2014)-style pruning recursion to avoid
     constructing a dense tip-by-tip covariance matrix in the core likelihood
@@ -756,6 +782,10 @@ def pgls(
         Standard error (SE) for observed response values on tips. Values are
         aligned to fit tips and internally converted to observation variances
         as ``SE**2``. Missing values are treated as ``0`` (exact observation).
+        Error variances are absolute: C = sigma2 V_lambda + diag(SE**2).
+        With nonzero errors, sigma2 is profiled by ML using a dense tip
+        covariance and coefficient uncertainty conditions on this estimate.
+        Without errors, reported sigma2 uses residual degrees of freedom.
     epsilon : float, default=1e-12
         Positive floor used to clamp zero or negative branch lengths during the
         pruning recursion for numerical stability.

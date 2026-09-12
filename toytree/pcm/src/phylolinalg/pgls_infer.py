@@ -18,8 +18,8 @@ import numpy as np
 import pandas as pd
 from patsy import NAAction, PatsyError, build_design_matrices, dmatrices
 
+from toytree.pcm.src._inference_utils import validate_tree, positive_float, cholesky
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
-from toytree.data._src.expand_node_mapping import expand_node_mapping
 from toytree.pcm.src.phylolinalg.pgls import PCMPGLSPruningModel, _prepare_pgls_inputs
 from toytree.utils.src.exceptions import ToytreeError
 
@@ -31,6 +31,8 @@ __all__ = ["infer_node_states_pgls"]
 
 def _scale_and_clamp_tree(tree: ToyTree, epsilon: float) -> ToyTree:
     """Return a root-height-scaled copy with clamped non-positive branch lengths."""
+    validate_tree(tree)
+    epsilon = positive_float(epsilon, "epsilon")
     work_tree = tree.mod.edges_scale_to_root_height(1.0)
     for node in work_tree:
         if node._dist <= 0:
@@ -123,7 +125,7 @@ def _coerce_node_series_from_source(
         out.loc[vals.index] = vals.to_numpy(dtype=float)
         return out
     ser = tree.get_node_data(key, missing=np.nan)
-    ser = pd.to_numeric(ser, errors="coerce")
+    ser = pd.to_numeric(ser, errors="raise")
     ser.index = range(tree.nnodes)
     return ser
 
@@ -374,37 +376,19 @@ def _coerce_node_stderr_series(
                     f"Column '{y_stderr}' was requested as y_stderr but is not "
                     "present in the input data."
                 )
-            vals = pd.to_numeric(source_df[y_stderr], errors="coerce")
+            vals = pd.to_numeric(source_df[y_stderr], errors="raise")
             out.loc[vals.index] = vals.to_numpy(dtype=float)
             return out
         ser = tree.get_node_data(y_stderr, missing=np.nan)
-        ser = pd.to_numeric(ser, errors="coerce")
+        ser = pd.to_numeric(ser, errors="raise")
         ser.index = range(tree.nnodes)
         return ser
 
-    if isinstance(y_stderr, pd.Series):
-        idx = y_stderr.index
-        is_int_index = isinstance(idx, pd.RangeIndex) or (
-            hasattr(idx, "dtype") and np.issubdtype(idx.dtype, np.integer)
-        )
-        if is_int_index:
-            vals = pd.to_numeric(y_stderr, errors="coerce")
-            for k, v in vals.items():
-                ik = int(k)
-                if 0 <= ik < tree.nnodes:
-                    out.iloc[ik] = v
-            return out
-        mapping = y_stderr.to_dict()
-    elif isinstance(y_stderr, Mapping):
-        mapping = y_stderr
-    else:
-        raise ToytreeError("y_stderr must be a str, Mapping, pandas Series, or None.")
+    from toytree.pcm.src._inference_utils import align_series
 
-    # Query expansion allows idx labels, names, and regex queries.
-    emap = expand_node_mapping(tree, mapping)
-    for node, value in emap.items():
-        out.iloc[node.idx] = value
-    return pd.to_numeric(out, errors="coerce")
+    if isinstance(y_stderr, Mapping) and not isinstance(y_stderr, pd.Series):
+        y_stderr = pd.Series(y_stderr)
+    return align_series(tree, y_stderr, numeric=True)
 
 
 def _validate_stderr_to_variance_all(y_stderr: pd.Series) -> pd.Series:
@@ -429,11 +413,17 @@ def _all_node_bm_covariance(tree: ToyTree) -> np.ndarray:
     return np.clip(shared, 0.0, np.inf)
 
 
-def _lambda_transform_allnodes(vcv: np.ndarray, lambda_: float) -> np.ndarray:
-    """Apply Pagel's lambda to a full-node covariance shape matrix."""
-    out = np.array(vcv, copy=True, dtype=float)
-    mask = ~np.eye(out.shape[0], dtype=bool)
-    out[mask] *= float(lambda_)
+def _lambda_transform_allnodes(
+    vcv: np.ndarray, lambda_: float, ntips: int
+) -> np.ndarray:
+    """Scale shared/internal paths while preserving the original tip variances.
+
+    Internal variances scale with lambda as on the transformed tree. Leaving
+    them unchanged can make the joint covariance indefinite when lambda > 1.
+    """
+    out = np.asarray(vcv, dtype=float) * float(lambda_)
+    tips = np.arange(ntips)
+    out[tips, tips] = np.diag(vcv)[:ntips]
     return out
 
 
@@ -465,26 +455,12 @@ def _infer_with_dense_conditioning(
     K_all_o = K[:, obs_idx]
     delta = y[obs_idx] - mu0[obs_idx]
 
-    for jitter in (0.0, epsilon, epsilon * 10, epsilon * 100, 1e-8, 1e-6):
-        C_oo = C_oo_base.copy()
-        if jitter > 0:
-            C_oo.flat[:: C_oo.shape[0] + 1] += jitter
-        try:
-            L = np.linalg.cholesky(C_oo)
-        except np.linalg.LinAlgError:
-            continue
-
-        # Solve using Cholesky to avoid explicit matrix inversion in the
-        # conditional Gaussian equations.
-        alpha = np.linalg.solve(L.T, np.linalg.solve(L, delta))
-        mean = mu0 + K_all_o @ alpha
-        solved_cross_t = np.linalg.solve(L.T, np.linalg.solve(L, K_all_o.T))
-        var = np.diag(K - K_all_o @ solved_cross_t)
-        return mean, np.clip(var, 0.0, np.inf)
-
-    raise ToytreeError(
-        "Failed to condition node states: observed covariance block is singular."
-    )
+    L = cholesky(C_oo_base)
+    alpha = np.linalg.solve(L.T, np.linalg.solve(L, delta))
+    mean = mu0 + K_all_o @ alpha
+    solved_cross_t = np.linalg.solve(L.T, np.linalg.solve(L, K_all_o.T))
+    var = np.diag(K - K_all_o @ solved_cross_t)
+    return mean, np.clip(var, 0.0, np.inf)
 
 
 def _emit_missing_predictor_warning(count: int) -> None:
@@ -511,6 +487,16 @@ def infer_node_states_pgls(
     epsilon: float = 1e-12,
 ) -> dict[str, object]:
     """Fit Gaussian PGLS and infer response node states by Gaussian conditioning.
+
+    Uses a root-height-one working tree and the fitted Pagel covariance
+    lambda. Internal variances scale with lambda along internal branches;
+    terminal variances retain their original root-to-tip distances. Response
+    errors are absolute SE**2 in squared trait units. Conditional variances
+    exclude uncertainty in coefficients, sigma2 and lambda; the fitted root
+    is conditioned, not integrated. Invalid branches and duplicate identities
+    are rejected before transformation. Singular observed covariance raises
+    an error without adaptive diagonal jitter. The existing epsilon control
+    is a positive numerical approximation to zero paths.
 
     Parameters
     ----------
@@ -648,7 +634,7 @@ def infer_node_states_pgls(
     # Build latent Gaussian covariance on all nodes and condition on observed
     # response states with optional observation variances.
     vcv_all = _all_node_bm_covariance(infer_tree)
-    vcv_all = _lambda_transform_allnodes(vcv_all, fit.lambda_)
+    vcv_all = _lambda_transform_allnodes(vcv_all, fit.lambda_, infer_tree.ntips)
     latent_cov = float(fit.sigma2) * vcv_all
 
     obs_values = response_obs.to_numpy(dtype=float)

@@ -38,6 +38,7 @@ from typing import TYPE_CHECKING, Dict, List, Tuple, Union
 import numpy as np
 import pandas as pd
 
+from toytree.pcm.src._inference_utils import align_series, validate_tree, positive_float
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
 
 if TYPE_CHECKING:
@@ -58,6 +59,17 @@ def get_phylogenetic_independent_contrasts(
     epsilon: float = 1e-12,
 ) -> pd.DataFrame:
     """Return standardized PICs and ancestral estimates in long format.
+
+    Assumes Brownian evolution on finite nonnegative branch durations and
+    complete finite tip traits. Exact node names/indices align Series rows;
+    duplicate identities or ambiguous tip names are rejected. Raw contrasts
+    have trait units; contrast_var has branch-time units; standardized
+    contrasts have trait units divided by square-root time. epsilon must be
+    finite and positive and is an explicit approximation for zero variance
+    paths, not a repair for negative edges. Contrasts within polytomies use
+    sequential precision-weighted combinations; their signs/order depend on
+    child order. anc_var is a pruning variance contribution, not a confidence
+    interval incorporating estimated diffusion or model uncertainty.
 
     Independent contrasts are calculated for every internal node
     of a tree for a selected continuous feature (trait)
@@ -120,6 +132,12 @@ def get_ancestral_states_pic(
     epsilon: float = 1e-12,
 ) -> pd.Series:
     """Return trait with ancestral states inferred at internal nodes.
+
+    Uses the same complete-data alignment, Brownian assumptions, branch-time
+    units and explicit epsilon approximation as get_phylogenetic_independent_contrasts.
+    Reconstructed ancestral values have trait units and do not supply fitted
+    parameter uncertainty. For conditional variances under an explicit
+    Gaussian model, use infer_ancestral_states_continuous_ml.
 
     Trait must be continuous without missing value for tip nodes.
 
@@ -192,31 +210,12 @@ def _normalize_trait_to_tip_map(
     else:
         raise TypeError("trait must be a str feature name or pandas.Series")
 
-    tip_map: Dict[str, float] = {}
-    tip_names = tree.get_tip_labels()
-    for idx in range(tree.ntips):
-        node = tree[idx]
-        value = np.nan
-        if idx in series.index:
-            value = series.loc[idx]
-        elif node.name in series.index:
-            value = series.loc[node.name]
-        if pd.isna(value):
-            raise ValueError(f"missing trait value for tip '{node.name}' (idx={idx})")
-        try:
-            value = float(value)
-        except Exception as exc:
-            raise TypeError(
-                f"trait values must be numeric; failed at tip '{node.name}'"
-            ) from exc
-        if not np.isfinite(value):
-            raise ValueError(f"trait value for tip '{node.name}' is not finite")
-        tip_map[node.name] = value
-
-    # keep explicit check so error is clear if tip labels are weird / duplicated
-    if len(tip_map) != len(tip_names):
-        raise ValueError("could not map trait values to all unique tip names")
-    return trait_name, tip_map
+    validate_tree(tree)
+    aligned = align_series(tree, series, numeric=True, complete=True)
+    names = tree.get_tip_labels()
+    if len(set(names)) != len(names):
+        raise ValueError("PIC requires unique tip names.")
+    return trait_name, dict(zip(names, aligned.iloc[: tree.ntips]))
 
 
 def _safe_var(value: float, epsilon: float) -> float:
@@ -230,6 +229,7 @@ def _compute_pic(
     epsilon: float,
 ) -> Tuple[List[dict], Dict[int, float]]:
     """Compute PIC rows and ancestral states for all internal nodes."""
+    epsilon = positive_float(epsilon, "epsilon")
     rows: List[dict] = []
     anc_by_idx: Dict[int, float] = {}
 

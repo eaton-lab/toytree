@@ -43,53 +43,55 @@ def aic_table(
         Criterion used to sort rows and define generic `weight` and
         `evidence_ratio_vs_best` columns.
     """
+    from toytree.pcm.src.sim._utils import validate_positive_int
+
+    if rank_by not in {"AIC", "AICc"}:
+        raise ValueError("rank_by must be 'AIC' or 'AICc'.")
+    if rank_by == "AICc" and nobs is None:
+        raise ValueError("rank_by='AICc' requires nobs.")
+    if nobs is not None:
+        nobs = validate_positive_int(nobs, "nobs")
     rows = []
     for m in models:
-        name = m.model
+        k = m.nparams
+        if (
+            isinstance(k, (bool, np.bool_))
+            or not isinstance(k, (int, np.integer))
+            or k < 0
+        ):
+            raise ValueError("nparams must be a non-negative integer.")
         ll = float(m.log_likelihood)
-        k = int(m.nparams)
-        aic = 2 * k - 2 * ll
-        rows.append((name, ll, k, aic))
-
-    df = pd.DataFrame(rows, columns=["model", "loglik", "k", "AIC"])
-    df["dAIC"] = df["AIC"] - df["AIC"].min()
-    df["weight_AIC"] = np.exp(-0.5 * df["dAIC"])
-    denom_aic = float(df["weight_AIC"].sum())
-    if denom_aic > 0:
-        df["weight_AIC"] /= denom_aic
-    else:
-        df["weight_AIC"] = np.nan
-    best_w_aic = df["weight_AIC"].max()
-    df["evidence_ratio_vs_best_AIC"] = best_w_aic / df["weight_AIC"]
-
+        converged = bool(getattr(m, "converged", True))
+        rows.append((m.model, ll, k, 2 * k - 2 * ll, converged))
+    df = pd.DataFrame(rows, columns=["model", "loglik", "k", "AIC", "converged"])
     if nobs is not None:
-        n = int(nobs)
-        if n <= 0:
-            raise ValueError("nobs must be > 0.")
-        df["nobs"] = n
-        den = n - df["k"] - 1
-        corr = np.where(den > 0, (2.0 * df["k"] * (df["k"] + 1)) / den, np.inf)
-        df["AICc"] = df["AIC"] + corr
-        df["dAICc"] = df["AICc"] - df["AICc"].min()
-        df["weight_AICc"] = np.exp(-0.5 * df["dAICc"])
-        denom_aicc = float(df["weight_AICc"].sum())
-        if denom_aicc > 0:
-            df["weight_AICc"] /= denom_aicc
+        df["nobs"] = nobs
+        den = nobs - df["k"] - 1
+        df["AICc_defined"] = den > 0
+        df["AICc"] = np.inf
+        valid = den > 0
+        df.loc[valid, "AICc"] = df.loc[valid, "AIC"] + (
+            2 * df.loc[valid, "k"] * (df.loc[valid, "k"] + 1) / den[valid]
+        )
+    for criterion in ["AIC", "AICc"] if nobs is not None else ["AIC"]:
+        valid = df["converged"] & np.isfinite(df[criterion]) & np.isfinite(df["loglik"])
+        df[f"d{criterion}"] = np.nan
+        df[f"weight_{criterion}"] = 0.0
+        df[f"evidence_ratio_vs_best_{criterion}"] = np.nan
+        if valid.any():
+            delta = df.loc[valid, criterion] - df.loc[valid, criterion].min()
+            weights = np.exp(-0.5 * delta)
+            weights /= weights.sum()
+            df.loc[valid, f"d{criterion}"] = delta
+            df.loc[valid, f"weight_{criterion}"] = weights
+            df.loc[valid, f"evidence_ratio_vs_best_{criterion}"] = (
+                weights.max() / weights
+            )
         else:
-            df["weight_AICc"] = np.nan
-        best_w_aicc = df["weight_AICc"].max()
-        df["evidence_ratio_vs_best_AICc"] = best_w_aicc / df["weight_AICc"]
-
-    if rank_by == "AICc":
-        if nobs is None:
-            raise ValueError("rank_by='AICc' requires nobs.")
-        df = df.sort_values("AICc").reset_index(drop=True)
-        df["weight"] = df["weight_AICc"]
-        df["evidence_ratio_vs_best"] = df["evidence_ratio_vs_best_AICc"]
-    else:
-        df = df.sort_values("AIC").reset_index(drop=True)
-        df["weight"] = df["weight_AIC"]
-        df["evidence_ratio_vs_best"] = df["evidence_ratio_vs_best_AIC"]
+            df[f"weight_{criterion}"] = np.nan
+    df["weight"] = df[f"weight_{rank_by}"]
+    df["evidence_ratio_vs_best"] = df[f"evidence_ratio_vs_best_{rank_by}"]
     df["rank_by"] = rank_by
-
-    return df
+    return df.sort_values(["converged", rank_by], ascending=[False, True]).reset_index(
+        drop=True
+    )

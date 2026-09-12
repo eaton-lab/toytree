@@ -17,12 +17,12 @@ References
 
 from __future__ import annotations
 
-import itertools
 from typing import TYPE_CHECKING, Union
 
 import numpy as np
 import pandas as pd
 
+from toytree.pcm.src._inference_utils import validate_tree
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
 
 if TYPE_CHECKING:
@@ -47,6 +47,14 @@ def get_vcv_matrix_from_tree(
     df: bool = False,
 ) -> Union[np.ndarray, pd.DataFrame]:
     """Return the Brownian-motion variance-covariance matrix for tree tips.
+
+    Values are shared branch durations, corresponding to BM covariance at
+    diffusion rate one conditional on a fixed root. Multiply by a rate in
+    trait units squared per time unit for trait covariance. Actual non-root
+    branches must be finite and nonnegative; zero lengths are preserved.
+    No trait data or missing-data filtering is used. Arrays follow tip-index
+    order; df labels follow tip names. A valid covariance may be singular,
+    in which case downstream Gaussian fitting needs identifiable observations.
 
     The returned matrix is ``(ntips, ntips)`` and describes the expected
     covariance structure among tip values under Brownian motion on the input
@@ -80,20 +88,20 @@ def get_vcv_matrix_from_tree(
     >>> vcv.shape
     (5, 5)
     """
-    # get node distance matrix
-    dmat = tree.distance.get_node_distance_matrix()
-
-    # fill vcv array with shared dists (mrca to root)
+    validate_tree(tree)
+    # Accumulate each edge's contribution to its descendant tip block. This
+    # constructs only the requested tip covariance, without an all-node matrix.
     vcv = np.zeros((tree.ntips, tree.ntips))
-    for tip1, tip2 in itertools.combinations(range(tree.ntips), 2):
-        # get mrca node and its dist to root (co-variances)
-        mrca = tree.get_mrca_node(tip1, tip2)
-        vcv[tip1, tip2] = dmat[mrca.idx, tree.treenode.idx]
-        vcv[tip2, tip1] = vcv[tip1, tip2]
-
-    # fill diagonal with each tips dist from the root
-    for node in tree[: tree.ntips]:
-        vcv[node._idx, node._idx] = dmat[node._idx, -1]
+    descendants = {}
+    for node in tree.traverse("postorder"):
+        tips = (
+            [node.idx]
+            if node.is_leaf()
+            else [tip for child in node.children for tip in descendants[child.idx]]
+        )
+        descendants[node.idx] = tips
+        if node.up is not None:
+            vcv[np.ix_(tips, tips)] += node.dist
 
     # return as ndarray or dataframe
     if not df:

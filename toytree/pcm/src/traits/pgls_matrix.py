@@ -21,6 +21,11 @@ from scipy.optimize import minimize_scalar
 from statsmodels.api import GLS
 from statsmodels.regression.linear_model import RegressionResultsWrapper
 
+from toytree.pcm.src._inference_utils import (
+    tip_dataframe,
+    validate_tree,
+    validate_design,
+)
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
 from toytree.utils.src.exceptions import ToytreeError
 
@@ -35,46 +40,7 @@ def _coerce_tip_dataframe(
     data: pd.DataFrame | None,
 ) -> pd.DataFrame:
     """Return a DataFrame aligned to tree tip order and indexed by tip names."""
-    tip_labels = tree.get_tip_labels()
-    tip_idx = list(range(tree.ntips))
-
-    # extract features from the tree data itself when 'data' arg is empty
-    # and return as a dataframe of tip data only
-    if data is None:
-        data = tree.get_tip_data()
-        return data.set_index("name")
-
-    # data must be a dataframe
-    if not isinstance(data, pd.DataFrame):
-        raise ToytreeError("data must be a pandas DataFrame or None")
-
-    # cannot have duplicate labels in the index
-    frame = data.copy()
-    if not frame.index.is_unique:
-        raise ToytreeError("data index must be unique to align rows to tree tips")
-
-    # Preferred path: explicit tip-label index (robust to row order shuffling).
-    if set(tip_labels).issubset(set(frame.index)):
-        frame = frame.loc[tip_labels].copy()
-        frame.index = tip_labels
-        return frame
-
-    # Secondary path: integer-like node or tip idx labels, which are then
-    # subset/reordered to tree tip idx order and relabeled to tip names.
-    is_int_index = isinstance(frame.index, pd.RangeIndex) or np.issubdtype(
-        frame.index.dtype,
-        np.integer,
-    )
-    if is_int_index:
-        if set(tip_idx).issubset(set(frame.index)):
-            frame = frame.loc[tip_idx].copy()
-            frame.index = tip_labels
-            return frame
-
-    raise ToytreeError(
-        "Could not align data rows to tree tips. Set DataFrame index to tip names "
-        "or node/tip idx labels."
-    )
+    return tip_dataframe(tree, data)
 
 
 def _build_design_and_vcv(
@@ -107,11 +73,9 @@ def _lambda_transform_vcv(vcv: np.ndarray, lambda_: float) -> np.ndarray:
 
 def _max_lambda(tree: ToyTree) -> float:
     """Return the maximum valid Pagel's lambda for a tree."""
-    # This mirrors the bound used in the phylogenetic-signal lambda estimator,
-    # but is implemented locally to avoid a circular import through toytree.pcm.
-    root_to_tip_dists = tree.distance.get_node_distance_matrix()[-1]
-    internal_dists = root_to_tip_dists[tree.ntips :]
-    return float(tree.treenode.height / max(internal_dists))
+    from toytree.pcm.src.traits.phylosignal_lambda import max_λ
+
+    return max_λ(tree)
 
 
 def _fit_gls_for_lambda(
@@ -160,7 +124,11 @@ def _estimate_pgls_lambda(
     )
     if (not fit.success) or (not np.isfinite(float(fit.x))):
         raise ToytreeError(f"Failed to optimize lambda for pgls_matrix: {fit.message}")
-    return float(fit.x), bounds
+    candidates = [0.0, upper, float(fit.x)]
+    best = min(
+        candidates, key=lambda lam: _neg_loglik_pgls_lambda(lam, ymat, xmat, vcv_df)
+    )
+    return float(best), bounds
 
 
 def _check_response_is_continuous(
@@ -215,6 +183,15 @@ def pgls_matrix(
     lambda_: float | None = None,
 ) -> RegressionResultsWrapper:
     """Fit a Brownian-motion phylogenetic GLS regression model.
+
+    Uses the same formula-row alignment and root-height-one normalization as
+    pgls. Exact node identities and unique labels are required. Missing formula
+    variables are dropped by Patsy; nonfinite or rank-deficient designs are
+    rejected. Branches must be finite and nonnegative before normalization;
+    valid zero edges are retained and singular Gaussian models fail rather
+    than receive hidden jitter. Pagel's lambda scales covariance and is not a
+    smoothing penalty. The statsmodels return type and conditional coefficient
+    standard errors are retained; lambda endpoints are evaluated explicitly.
 
     This function fits a generalized least squares model using
     :class:`statsmodels.regression.linear_model.GLS` with a phylogenetic
@@ -292,11 +269,10 @@ def pgls_matrix(
 
     # rescale tree to max-height 1.0 to make comparisons across trees similar
     # and set the min dist value to 1e-12
+    validate_tree(tree)
+    if tree.treenode.height <= 0:
+        raise ToytreeError("Tree root height must be positive for normalization.")
     tree = tree.mod.edges_scale_to_root_height(1.0)
-    for node in tree:
-        if node._dist <= 0:
-            node._dist = 1e-12
-    tree._update()
 
     # get dataframe of tips only
     tip_data = _coerce_tip_dataframe(tree, data)
@@ -314,6 +290,8 @@ def pgls_matrix(
         raise ToytreeError(
             "No rows remain after applying formula and dropping missing values."
         )
+
+    validate_design(xmat.to_numpy(dtype=float), ymat.to_numpy(dtype=float))
 
     # Estimate lambda by ML unless the user provides a fixed override.
     if lambda_ is None:

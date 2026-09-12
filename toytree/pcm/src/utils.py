@@ -43,10 +43,10 @@ def _validate_features(x: feature, max_dim: int, size: int) -> np.ndarray:
     # force to array
     x = np.asarray(x)
     # check dimensions and size
-    assert (
-        x.ndim <= max_dim
-    ), f"feature ndim ({x.ndim}) exceeds max allowed ndim ({max_dim})."
-    assert x.shape[0] == size, "feature cannot exceed ntips"
+    if x.ndim == 0 or x.ndim > max_dim:
+        raise ValueError(f"feature ndim ({x.ndim}) exceeds allowed ndim ({max_dim}).")
+    if x.shape[0] != size:
+        raise ValueError(f"feature must contain exactly {size} observations.")
     return x
 
 

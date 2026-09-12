@@ -22,10 +22,16 @@ from typing import TYPE_CHECKING, Literal, Optional, Union
 
 import numpy as np
 import pandas as pd
+from functools import cached_property
 from scipy.optimize import minimize_scalar
 
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
-from toytree.data._src.expand_node_mapping import expand_node_mapping
+from toytree.pcm.src._inference_utils import (
+    align_series,
+    validate_tree,
+    validate_bounds,
+    cholesky,
+)
 from toytree.pcm.src.traits.aic_table import PCMModelResult, aic_table
 from toytree.utils.src.exceptions import ToytreeError
 
@@ -78,6 +84,7 @@ class PCMContinuousMLFitResult(PCMModelResult):
     r: Optional[float]
     converged: bool
     optimizer_message: str
+    boundary: bool = False
 
     def __repr__(self) -> str:
         """Return a concise text summary of one model fit."""
@@ -115,9 +122,11 @@ class PCMContinuousMLModelFit:
         bounds_alpha: tuple[float, float] = (1e-12, 20.0),
         bounds_r: tuple[float, float] = (-20.0, 20.0),
     ) -> None:
-        self.tree = tree
-        self.bounds_alpha = bounds_alpha
-        self.bounds_r = bounds_r
+        self.tree = validate_tree(tree)
+        self.bounds_alpha = validate_bounds(
+            bounds_alpha, "bounds_alpha", nonnegative=True
+        )
+        self.bounds_r = validate_bounds(bounds_r, "bounds_r")
 
         self.series = self._coerce_data(data)
         if isinstance(data, str):
@@ -130,15 +139,23 @@ class PCMContinuousMLModelFit:
 
         # Precompute times/shared-times once because every model kernel uses them.
         self.root_idx = int(self.tree.treenode.idx)
-        self.dmat = self.tree.distance.get_node_distance_matrix()
-        self.t_all = self.dmat[:, self.root_idx].astype(float)
+        self.t_all = np.zeros(self.tree.nnodes)
+        for node in self.tree.traverse("preorder"):
+            if node.up is not None:
+                self.t_all[node.idx] = self.t_all[node.up.idx] + node.dist
         self.t_tips = self.t_all[: self.tree.ntips]
         self.shared_tips = self._compute_shared_time_matrix(
             list(range(self.tree.ntips))
         )
-        self.shared_all = self._compute_shared_time_matrix(
-            list(range(self.tree.nnodes))
-        )
+        if self.nobs < 2 or np.ptp(self.tip_values) == 0:
+            raise ToytreeError(
+                "Constant traits have zero diffusion and no finite Gaussian ML optimum."
+            )
+
+    @cached_property
+    def shared_all(self):
+        """Construct all-node covariance only when ancestral conditioning needs it."""
+        return self._compute_shared_time_matrix(list(range(self.tree.nnodes)))
 
     def _coerce_model(self, model: Optional[Literal["BM", "OU", "EB"]]) -> str:
         """Validate and normalize a single model name."""
@@ -151,27 +168,7 @@ class PCMContinuousMLModelFit:
 
     def _coerce_data(self, data: Union[str, pd.Series]) -> pd.Series:
         """Coerce trait input to an all-node float Series indexed by node idx."""
-        if isinstance(data, str):
-            series = self.tree.get_node_data(data, missing=np.nan)
-        elif isinstance(data, pd.Series):
-            series = data.copy()
-        else:
-            raise ToytreeError("data must be a feature name (str) or pandas Series.")
-
-        # Expand mixed node queries (idx/name/regex) into canonical Node keys.
-        mapping = dict(series.dropna())
-        mapping = expand_node_mapping(self.tree, mapping)
-        arr = np.full(self.tree.nnodes, np.nan, dtype=float)
-        for node, value in mapping.items():
-            try:
-                arr[node._idx] = float(value)
-            except Exception as exc:
-                raise ToytreeError("continuous trait values must be numeric.") from exc
-
-        out = pd.Series(arr, index=range(self.tree.nnodes), name=series.name)
-        if out.iloc[: self.tree.ntips].isna().any():
-            raise ToytreeError("tip trait values cannot be missing for model fitting.")
-        return out
+        return align_series(self.tree, data, numeric=True, complete=True)
 
     def _compute_shared_time_matrix(self, node_indices: list[int]) -> np.ndarray:
         """Return root-to-MRCA shared-time matrix for selected node indices."""
@@ -183,7 +180,7 @@ class PCMContinuousMLModelFit:
             for j in range(i + 1, n):
                 nj = node_indices[j]
                 mrca = self.tree.get_mrca_node(ni, nj)
-                st = float(self.dmat[mrca.idx, self.root_idx])
+                st = float(self.t_all[mrca.idx])
                 shared[i, j] = st
                 shared[j, i] = st
         return shared
@@ -204,14 +201,14 @@ class PCMContinuousMLModelFit:
         ti = times[:, None]
         tj = times[None, :]
         return np.exp(-alpha * (ti + tj - 2.0 * shared)) * (
-            (1.0 - np.exp(-2.0 * alpha * shared)) / (2.0 * alpha)
+            (-np.expm1(-2.0 * alpha * shared)) / (2.0 * alpha)
         )
 
     def _kernel_eb(self, shared: np.ndarray, r: float) -> np.ndarray:
         """Return EB covariance shape kernel with scalar rate trend r."""
-        if np.isclose(r, 0.0):
+        if r == 0.0:
             return shared.copy()
-        return (np.exp(r * shared) - 1.0) / r
+        return np.expm1(r * shared) / r
 
     def _stable_profiled_fit(
         self,
@@ -243,20 +240,7 @@ class PCMContinuousMLModelFit:
         if np.any(~np.isfinite(base)):
             raise ToytreeError("covariance kernel contains non-finite values.")
 
-        # Add progressively larger diagonal jitter to stabilize near-singular
-        # kernels while preserving the intended covariance shape as much as possible.
-        L = None
-        for jitter in (0.0, 1e-12, 1e-10, 1e-8, 1e-6, 1e-4):
-            cov = base.copy()
-            if jitter > 0:
-                cov.flat[:: cov.shape[0] + 1] += jitter
-            try:
-                L = np.linalg.cholesky(cov)
-                break
-            except np.linalg.LinAlgError:
-                continue
-        if L is None:
-            raise ToytreeError("failed to factor covariance matrix (non-PD).")
+        L = cholesky(base)
 
         def solve(v: np.ndarray) -> np.ndarray:
             return np.linalg.solve(L.T, np.linalg.solve(L, v))
@@ -270,9 +254,11 @@ class PCMContinuousMLModelFit:
         mu = float((ones @ Rinv_y) / den)
         res = y - mu
         quad = float(res @ solve(res))
-        # Floor very small numerical negatives to keep sigma2/loglik finite.
-        quad = max(quad, 1e-15)
-        sigma2 = max(quad / n, 1e-15)
+        if not np.isfinite(quad) or quad <= 0:
+            raise ToytreeError(
+                "Zero residual variance has no finite Gaussian ML optimum."
+            )
+        sigma2 = quad / n
         logdet_r = float(2.0 * np.log(np.diag(L)).sum())
         loglik = -0.5 * (n * np.log(2.0 * np.pi) + n * np.log(sigma2) + logdet_r + n)
         return {"mu": mu, "sigma2": sigma2, "loglik": float(loglik)}
@@ -291,12 +277,12 @@ class PCMContinuousMLModelFit:
             try:
                 kernel = self._kernel_ou(self.shared_tips, self.t_tips, alpha)
                 return -self._stable_profiled_fit(self.tip_values, kernel)["loglik"]
-            except Exception:
+            except (ToytreeError, np.linalg.LinAlgError):
                 # Numerical failures at this alpha are treated as invalid space.
                 return np.inf
 
         res = minimize_scalar(objective, bounds=(lo, hi), method="bounded")
-        alpha_hat = float(res.x)
+        alpha_hat = float(min([lo, hi, res.x], key=objective))
         kernel = self._kernel_ou(self.shared_tips, self.t_tips, alpha_hat)
         fit = self._stable_profiled_fit(self.tip_values, kernel)
         return fit, bool(res.success), str(res.message), alpha_hat
@@ -309,12 +295,14 @@ class PCMContinuousMLModelFit:
             try:
                 kernel = self._kernel_eb(self.shared_tips, r)
                 return -self._stable_profiled_fit(self.tip_values, kernel)["loglik"]
-            except Exception:
+            except (ToytreeError, np.linalg.LinAlgError):
                 # Numerical failures at this r are treated as invalid space.
                 return np.inf
 
         res = minimize_scalar(objective, bounds=(lo, hi), method="bounded")
-        r_hat = float(res.x)
+        r_hat = float(
+            min([lo, hi, res.x] + ([0.0] if lo <= 0 <= hi else []), key=objective)
+        )
         kernel = self._kernel_eb(self.shared_tips, r_hat)
         fit = self._stable_profiled_fit(self.tip_values, kernel)
         return fit, bool(res.success), str(res.message), r_hat
@@ -341,6 +329,10 @@ class PCMContinuousMLModelFit:
             r=None if r is None else float(r),
             converged=bool(converged),
             optimizer_message=str(message),
+            boundary=bool(
+                (alpha is not None and alpha in self.bounds_alpha)
+                or (r is not None and r in self.bounds_r)
+            ),
         )
 
     def fit_one(self, model: Literal["BM", "OU", "EB"]) -> PCMContinuousMLFitResult:
@@ -367,7 +359,20 @@ class PCMContinuousMLModelFit:
 
     def fit_all(self) -> dict[str, PCMContinuousMLFitResult]:
         """Fit BM, OU, and EB and return results keyed by model name."""
-        return {m: self.fit_one(m) for m in ("BM", "OU", "EB")}
+        results = {}
+        for model in ("BM", "OU", "EB"):
+            try:
+                results[model] = self.fit_one(model)
+            except (ToytreeError, np.linalg.LinAlgError) as exc:
+                results[model] = self._build_model_result(
+                    model,
+                    {"mu": np.nan, "sigma2": np.nan, "loglik": -np.inf},
+                    False,
+                    str(exc),
+                    None,
+                    None,
+                )
+        return results
 
     def _infer_node_states(
         self,
@@ -405,23 +410,7 @@ class PCMContinuousMLModelFit:
         c_it = c_all[np.ix_(ints, tips)]
         c_ii = c_all[np.ix_(ints, ints)]
 
-        # Re-factor the tip block with diagonal jitter. This keeps conditioning
-        # numerically stable when c_tt is near-singular.
-        L = None
-        c_tt_base = np.array(c_tt, copy=True)
-        for jitter in (0.0, 1e-12, 1e-10, 1e-8, 1e-6, 1e-4):
-            c_work = c_tt_base.copy()
-            if jitter > 0:
-                c_work.flat[:: c_work.shape[0] + 1] += jitter
-            try:
-                L = np.linalg.cholesky(c_work)
-                break
-            except np.linalg.LinAlgError:
-                continue
-        if L is None:
-            raise ToytreeError(
-                "failed to condition node states: tip covariance is not PD."
-            )
+        L = cholesky(c_tt)
 
         def solve(v: np.ndarray) -> np.ndarray:
             return np.linalg.solve(L.T, np.linalg.solve(L, v))
@@ -461,6 +450,20 @@ def fit_continuous_ml(
     bounds_r: tuple[float, float] = (-20.0, 20.0),
 ) -> PCMContinuousMLFitResult | dict[str, object]:
     """Fit continuous-trait ML models and optionally perform model selection.
+
+    BM, OU and EB assume one complete finite continuous trait at the tips.
+    Series align by exact node names or integer node indices, independently
+    of row order; duplicate aliases are rejected. Branch durations must be
+    finite and nonnegative. Zero branches are allowed when the tip covariance
+    remains nonsingular; no hidden jitter or measurement error is added.
+    mu is in trait units and sigma2 in trait units squared per branch-time
+    unit. alpha and r have inverse-time units. OU conditions the root at its
+    fitted optimum mu; EB measures time from the root. Bounds must be finite
+    and ordered (alpha >= 0); valid endpoints are evaluated and boundary
+    marks an endpoint optimum. Constant traits have no finite Gaussian ML
+    optimum. converged and optimizer_message report numerical status;
+    boundary fits can be weakly identified. Failed fits remain in multi-model
+    output but have no model weight; undefined AICc is flagged explicitly.
 
     Parameters
     ----------
@@ -514,6 +517,15 @@ def infer_ancestral_states_continuous_ml(
     inplace: bool = False,
 ) -> dict[str, object]:
     """Infer ancestral continuous states under one ML-fitted model.
+
+    Alignment, branch validation, units and model assumptions are those of
+    fit_continuous_ml: complete finite tip observations, no measurement error,
+    fixed fitted root mean, and exact node identities. All-node covariance is
+    constructed only for reconstruction. Returned variances are in squared
+    trait units and condition on the estimated parameters; they exclude
+    uncertainty in mu, sigma2, alpha and r. The conditioned root and observed
+    tips have zero variance. Check model_fit.converged, boundary and
+    optimizer_message before interpreting reconstructed states.
 
     Parameters
     ----------
