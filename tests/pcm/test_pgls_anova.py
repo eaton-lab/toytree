@@ -364,3 +364,30 @@ def test_pgls_search_finds_boundary_mode_beyond_local_optimum():
     assert full.log_likelihood >= at_null.log_likelihood - 1e-4
     assert full.log_likelihood >= null.log_likelihood
     assert full.lambda_ > 1
+
+
+def test_comparison_uses_null_lambda_as_full_model_search_candidate(
+    example, monkeypatch
+):
+    """An inferior initial search gets a real refit at the competing lambda."""
+    from dataclasses import replace
+
+    tree, data = example
+    original = anova_module.PCMPGLSPruningModel.fit
+    calls = []
+
+    def imperfect(model, lambda_=None):
+        fit = original(model, lambda_)
+        calls.append((model.ncoef, lambda_))
+        if lambda_ is None and model.ncoef == 4:
+            return replace(fit, lambda_=0.123, log_likelihood=fit.log_likelihood - 100)
+        return fit
+
+    monkeypatch.setattr(anova_module.PCMPGLSPruningModel, "fit", imperfect)
+    result = tree.pcm.pgls_anova(
+        "y ~ C(group) + x", data, reduced_formula="y ~ x", nsims=2, seed=42
+    )
+    assert result.table.iloc[0].status == "ok"
+    assert result.full_fit.lambda_optimized
+    assert "comparison-model" in result.full_fit.optimizer_message
+    assert any(p == 4 and lam is not None for p, lam in calls)

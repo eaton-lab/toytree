@@ -126,13 +126,47 @@ def _likelihood_ratio(full, reduced):
     return max(0.0, value)
 
 
+def _comparison_candidate(model, fit, candidate):
+    """Use a competing model's lambda as an additional valid search candidate.
+
+    Comparing nested models gives useful starts that the scalar profile grid
+    may miss. Both objectives are evaluated, never the LR statistic clipped.
+    """
+    if candidate == fit.lambda_:
+        return fit
+    try:
+        alternative = _require_fit(model.fit(candidate))
+    except (ToytreeError, np.linalg.LinAlgError, ValueError):
+        return fit
+    if alternative.log_likelihood > fit.log_likelihood:
+        alternative.lambda_optimized = True
+        alternative.optimizer_message = (
+            fit.optimizer_message + " Improved at a comparison-model lambda candidate."
+        )
+        return alternative
+    return fit
+
+
+def _fit_models(full_model, reduced_models, lambda_):
+    """Fit common-data models, checking comparison-derived lambda candidates."""
+    full = _require_fit(full_model.fit(lambda_))
+    reduced = {
+        term: _require_fit(model.fit(lambda_)) for term, model in reduced_models.items()
+    }
+    if lambda_ is None:
+        for fit in reduced.values():
+            full = _comparison_candidate(full_model, full, fit.lambda_)
+        for term, model in reduced_models.items():
+            reduced[term] = _comparison_candidate(model, reduced[term], full.lambda_)
+    return full, reduced
+
+
 def _fit_pair(full_model, reduced_model, values, lambda_):
     """Refit both models to one bootstrap response without rebuilding designs."""
     full_model._y = np.asarray(values, dtype=float)
     reduced_model._y = np.asarray(values, dtype=float)
-    full = _require_fit(full_model.fit(lambda_))
-    reduced = _require_fit(reduced_model.fit(lambda_))
-    return _likelihood_ratio(full, reduced)
+    full, reduced = _fit_models(full_model, {"null": reduced_model}, lambda_)
+    return _likelihood_ratio(full, reduced["null"])
 
 
 def _prepare_comparisons(tree, formula, data, reduced_formula, y_stderr, epsilon):
@@ -336,8 +370,9 @@ def pgls_anova(
         )
 
     full_model = model(xmat)
-    full_fit = _require_fit(full_model.fit(lambda_))
-    reduced_fits, rows, diagnostics, failures = {}, [], [], []
+    reduced_models = {term: model(xr) for term, xr in designs.items()}
+    full_fit, reduced_fits = _fit_models(full_model, reduced_models, lambda_)
+    rows, diagnostics, failures = [], [], []
     nulls = pd.DataFrame(
         np.nan,
         index=pd.RangeIndex(1, nsims + 1, name="replicate"),
@@ -345,9 +380,8 @@ def pgls_anova(
     )
     covariance = get_vcv_matrix_from_tree(fit_tree) if nsims else None
     for term, xr in designs.items():
-        reduced_model = model(xr)
-        reduced_fit = _require_fit(reduced_model.fit(lambda_))
-        reduced_fits[term] = reduced_fit
+        reduced_model = reduced_models[term]
+        reduced_fit = reduced_fits[term]
         df, residual_df = xmat.shape[1] - xr.shape[1], len(ymat) - xmat.shape[1]
         stats_r = reduced_model._profile_stats(reduced_fit.lambda_)
         sigma_ml = (
