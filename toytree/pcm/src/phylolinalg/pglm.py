@@ -25,6 +25,12 @@ from patsy import PatsyError, dmatrix
 from scipy.optimize import minimize_scalar
 from scipy.stats import norm
 
+from toytree.pcm.src._inference_utils import (
+    tip_dataframe,
+    validate_tree,
+    positive_float,
+    validate_design,
+)
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
 from toytree.pcm.src.phylolinalg._glm_families import (
     GLMFamilySpec,
@@ -33,6 +39,7 @@ from toytree.pcm.src.phylolinalg._glm_families import (
 )
 from toytree.pcm.src.phylolinalg.pgls import PhyloPruningEngine, _max_lambda
 from toytree.utils.src.exceptions import ToytreeError
+from toytree.pcm.src.sim._utils import validate_positive_int
 
 if TYPE_CHECKING:
     from toytree.core import ToyTree
@@ -233,32 +240,7 @@ class _IRLSFit:
 
 def _coerce_tip_dataframe(tree: ToyTree, data: pd.DataFrame | None) -> pd.DataFrame:
     """Return a DataFrame aligned to tree tip order and indexed by tip names."""
-    tip_labels = tree.get_tip_labels()
-    tip_idx = list(range(tree.ntips))
-
-    if data is None:
-        return tree.get_tip_data().set_index("name")
-    if not isinstance(data, pd.DataFrame):
-        raise ToytreeError("data must be a pandas DataFrame or None")
-
-    frame = data.copy()
-    if not frame.index.is_unique:
-        raise ToytreeError("data index must be unique to align rows to tree tips")
-    if set(tip_labels).issubset(set(frame.index)):
-        frame = frame.loc[tip_labels].copy()
-        frame.index = tip_labels
-        return frame
-    is_int_index = isinstance(frame.index, pd.RangeIndex) or np.issubdtype(
-        frame.index.dtype, np.integer
-    )
-    if is_int_index and set(tip_idx).issubset(set(frame.index)):
-        frame = frame.loc[tip_idx].copy()
-        frame.index = tip_labels
-        return frame
-    raise ToytreeError(
-        "Could not align data rows to tree tips. Set DataFrame index to tip names "
-        "or node/tip idx labels."
-    )
+    return tip_dataframe(tree, data)
 
 
 def _parse_formula(formula: str) -> tuple[str, str]:
@@ -358,10 +340,11 @@ class PCMPGLMPruningModel:
         self.link = spec.link
         self.firth = bool(firth)
         self.epsilon = float(epsilon)
-        self.tol = float(tol)
-        self.max_iter = int(max_iter)
+        self.tol = positive_float(tol, "tol")
+        self.max_iter = validate_positive_int(max_iter, "max_iter")
         self.engine = PhyloPruningEngine(tree, epsilon=self.epsilon)
         self.nobs, self.ncoef = self.X.shape
+        validate_design(self.X, self.y)
         if self.y.shape != (self.nobs,):
             raise ToytreeError("Response length does not match design rows.")
         if self.firth and (not self.spec.supports_firth):
@@ -458,6 +441,22 @@ class PCMPGLMPruningModel:
             "Firth adjustment is not implemented for this family/link in pglm."
         )
 
+    def _working_weights(self, eta, mu, spec):
+        """Return IRLS weights including the Gamma observation dispersion."""
+        dmu = np.clip(spec.dmu_deta(eta, mu), 1e-12, None)
+        variance = spec.variance(mu)
+        if self.family == "gamma":
+            variance = variance * float(spec.family_params["dispersion"])
+        return np.clip(dmu**2 / np.clip(variance, 1e-12, None), 1e-12, None)
+
+    def _information_at(self, eta, spec, lambda_):
+        """Evaluate coefficient information at the actual candidate predictor."""
+        mu = spec.inv_link(eta)
+        spec.validate_mu(mu)
+        W = self._working_weights(eta, mu, spec)
+        xw = self.X * np.sqrt(W)[:, None]
+        return self._weighted_precision_system(xw, np.zeros(self.nobs), lambda_)[0]
+
     def _loglik(
         self,
         eta: np.ndarray,
@@ -512,7 +511,7 @@ class PCMPGLMPruningModel:
             # strict domain checks on the mean itself.
             dmu = np.clip(dmu, 1e-12, None)
             var_mu = np.clip(var_mu, 1e-12, None)
-            W = np.clip((dmu**2) / var_mu, 1e-12, None)
+            W = self._working_weights(eta, mu, active_spec)
             # Firth is currently only enabled for binomial-logit. Keeping the
             # adjustment isolated here makes family-specific extensions easier.
             adj = self._firth_adjustment(mu, W) if self.firth else 0.0
@@ -536,6 +535,7 @@ class PCMPGLMPruningModel:
             min_step = 1.0 / (2**20)
             beta_new = beta_prop
             saw_valid_step = False
+            stalled = False
             while step >= min_step:
                 eta_new = self.X @ beta_new
                 # Invalid mean values (e.g., future identity-link fits) are
@@ -549,7 +549,8 @@ class PCMPGLMPruningModel:
                     step *= 0.5
                     beta_new = beta + step * (beta_prop - beta)
                     continue
-                ll_new, pll_new = self._loglik(eta_new, M, active_spec)
+                candidate_M = self._information_at(eta_new, active_spec, lambda_)
+                ll_new, pll_new = self._loglik(eta_new, candidate_M, active_spec)
                 best_obj_new = pll_new if self.firth else ll_new
                 if np.isfinite(best_obj_new) and best_obj_new >= best_obj_old - 1e-10:
                     break
@@ -561,6 +562,8 @@ class PCMPGLMPruningModel:
                     # objective, treat this as a stalled IRLS step rather than
                     # an invalid-domain failure. Keeping the current beta lets
                     # the convergence criterion stop cleanly.
+                    message = "IRLS stalled: no improving step; approximate score and objective may disagree"
+                    stalled = True
                     beta_new = beta.copy()
                 else:
                     raise ToytreeError(
@@ -569,11 +572,13 @@ class PCMPGLMPruningModel:
                         "step-halving."
                     )
 
+            if stalled:
+                break
             eta = self.X @ beta_new
             mu = active_spec.inv_link(eta)
             active_spec.validate_mu(mu)
             ll, pll = self._loglik(eta, M, active_spec)
-            if np.max(np.abs(beta_new - beta)) < self.tol:
+            if np.max(np.abs(beta_prop - beta)) < self.tol:
                 beta = beta_new
                 converged = True
                 message = "IRLS converged"
@@ -586,8 +591,15 @@ class PCMPGLMPruningModel:
             ll, pll = self._loglik(eta, last_M, active_spec)
             message = "IRLS failed to converge"
 
+        # Report objective and uncertainty at the returned coefficients, not
+        # at the preceding IRLS iterate used to propose their update.
+        eta = self.X @ beta
+        mu = active_spec.inv_link(eta)
+        active_spec.validate_mu(mu)
+        last_M = self._information_at(eta, active_spec, lambda_)
+        ll, pll = self._loglik(eta, last_M, active_spec)
         try:
-            vcov = np.linalg.pinv(last_M)
+            vcov = np.linalg.inv(last_M)
         except np.linalg.LinAlgError:
             vcov = np.full((self.ncoef, self.ncoef), np.nan, dtype=float)
 
@@ -649,7 +661,7 @@ class PCMPGLMPruningModel:
         # Refit at the optimizer result when available so the returned fit and
         # optimizer message are synchronized with the chosen profile optimum.
         if opt.success and np.isfinite(float(opt.x)):
-            best_disp = float(opt.x)
+            best_disp = float(min([alo, ahi, opt.x], key=objective))
             best_fit = self.fit_fixed_lambda(lambda_, dispersion=best_disp)
         return best_fit, best_disp, bool(opt.success), str(opt.message)
 
@@ -701,7 +713,7 @@ class PCMPGLMPruningModel:
             )
             if (not opt.success) or (not np.isfinite(float(opt.x))):
                 raise ToytreeError(f"Failed to optimize lambda for pglm: {opt.message}")
-            lambda_hat = float(opt.x)
+            lambda_hat = float(min([0.0, upper, opt.x], key=objective))
             lambda_optimized = True
             optimizer_message = str(opt.message)
             converged = bool(opt.success)
@@ -790,7 +802,9 @@ class PCMPGLMPruningModel:
             response_name=self.response_name,
             design_columns=list(self.xmat.columns),
             converged=bool(fit.converged and converged),
-            optimizer_message=optimizer_message or fit.message,
+            optimizer_message="; ".join(
+                v for v in (optimizer_message, fit.message) if v
+            ),
             irls_iterations=int(fit.n_iter),
             firth=self.firth,
             family=self.family,
@@ -819,6 +833,20 @@ def pglm(
 ) -> PCMPGLMResult:
     """Fit a pruning-based phylogenetic generalized linear model.
 
+    Rows align by exact node names/indices; duplicate identities are rejected.
+    Formula-based missing-row filtering is retained; finite full-rank designs
+    and positive finite tol/epsilon and integer max_iter > 0 are required.
+    Branches must be finite and nonnegative before root-height-one scaling.
+    Pagel's covariance lambda is unrelated to smoothing-penalty lambda.
+    Coefficients live on the link scale. Gamma dispersion multiplies the
+    working variance; negative-binomial alpha and beta phi follow the stated
+    family parameterization. The Beta IRLS mean update is a quasi-score,
+    not the exact beta-likelihood score. The Firth score under phylogenetic
+    dependence is also approximate. Inspect converged, optimizer_message and
+    irls_iterations; finite estimates from a stalled iteration are not a
+    converged solution. Uncertainty uses final working information and
+    conditions on lambda/dispersion, with no exact GLMM coverage guarantee.
+
     This method uses pruning-based IRLS updates with Pagel's lambda to fit
     phylogenetic GLMs without constructing a dense VCV matrix in the core
     weighted least-squares solves. Current fitting support includes
@@ -828,7 +856,13 @@ def pglm(
     response/``family_params`` are validated, but fitting for that path is not
     implemented yet. This is the non-Gaussian response method in
     ``toytree.pcm``; see also ``pgls`` for Gaussian continuous-response
-    models.
+    models. This is an approximate IRLS estimator, not the integrated
+    likelihood of the latent Gaussian process used by simulate_pglm_trait.
+    Reported log_likelihood is the sum of observation-family log densities;
+    penalized_log_likelihood adds the implemented information determinant.
+    The phylogenetic Firth score is approximate. A stalled step is reported as
+    nonconvergence. Standard errors condition on lambda and dispersion and
+    use the final working information; they are not guaranteed GLMM coverage.
 
     Parameters
     ----------
@@ -853,7 +887,7 @@ def pglm(
         with ``link="inverse"`` is accepted for validation and will raise
         ``ToytreeError`` noting that fitting is not implemented yet.
     link : str, default="logit"
-        Link function for the selected family. Only canonical links are
+        Link function for the selected family. The following links are
         implemented in this phase (`logit` for binomial/beta, `log` for
         poisson/negative binomial/gamma, and `inverse` for gamma
         validation-only path).
@@ -879,7 +913,7 @@ def pglm(
     tol : float, default=1e-8
         Absolute coefficient convergence tolerance for IRLS.
     epsilon : float, default=1e-12
-        Positive floor used to clamp zero/negative branch lengths and protect
+        Positive floor used to clamp zero branch lengths and protect
         numerical calculations.
 
     Returns
@@ -922,6 +956,10 @@ def pglm(
     ('binomial', 'logit')
     """
     # Rescale and clamp the working tree before building pruning recursions.
+    validate_tree(tree)
+    epsilon = positive_float(epsilon, "epsilon")
+    if tree.treenode.height <= 0:
+        raise ToytreeError("Tree root height must be positive for normalization.")
     work_tree = tree.mod.edges_scale_to_root_height(1.0)
     for node in work_tree:
         if node._dist <= 0:
