@@ -258,7 +258,7 @@ adjusted.table
 
 `df` is the number of additional regression dimensions: two for the three habitat groups and one for temperature. `df_resid` is the number of retained species minus the number of coefficients in the full model. The analytic statistic compares the reduction in phylogenetically weighted residual variation with the remaining variation per residual degree of freedom:
 
-$$F = rac{(RSS_R-RSS_F)/(p_F-p_R)}{RSS_F/(n-p_F)}.$$
+$$F = \frac{(RSS_R-RSS_F)/(p_F-p_R)}{RSS_F/(n-p_F)}.$$
 
 The p-value is the upper-tail probability under the stated null and Gaussian covariance assumptions. It is not the probability that the null is true. A significant habitat row says that the adjusted group means are not all equal; it does not establish which pairs differ or imply that habitat caused the differences. Report the coefficients as well as the test. P-values across rows are unadjusted; post-hoc pairwise tests and multiplicity corrections are not supplied by this method.
 
