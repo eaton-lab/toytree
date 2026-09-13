@@ -75,6 +75,7 @@ def provenance():
         + [
             ROOT / "tests/pcm/test_inference_hardening.py",
             ROOT / "tests/pcm/test_pgls_anova.py",
+            ROOT / "tests/pcm/test_parsimony_indices.py",
         ]
     )
     for path in paths:
@@ -153,6 +154,7 @@ def fit_task(task):
                     "pytest",
                     "tests/pcm/test_inference_hardening.py",
                     "tests/pcm/test_pgls_anova.py",
+                    "tests/pcm/test_parsimony_indices.py",
                     "-q",
                 ],
                 cwd=ROOT,

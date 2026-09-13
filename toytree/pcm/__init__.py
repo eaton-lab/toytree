@@ -22,6 +22,7 @@ import importlib
 # Keep this mapping explicit so the package-level API remains stable while the
 # implementation stays lazy. This mirrors the existing eager import order.
 _MODULE_EXPORTS = {
+    "toytree.pcm.src.traits.parsimony": ["consistency_and_retention_indices"],
     "toytree.pcm.src.phylolinalg.pgls_anova": ["pgls_anova", "PCMPGLSAnovaResult"],
     "toytree.pcm.src.diversification.diversification": [
         "get_tip_level_diversification",

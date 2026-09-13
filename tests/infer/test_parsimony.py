@@ -136,13 +136,11 @@ def test_consistency_and_retention_indices_accepts_generator_rng() -> None:
     assert result.attrs["npermutations"] == 5
 
 
-def test_consistency_and_retention_indices_rejects_zero_permutations() -> None:
-    """Require at least one permutation for the null distribution."""
-    tree = _example_tree()
-
-    with pytest.raises(ValueError, match="npermutations must be >= 1"):
-        consistency_and_retention_indices(
-            tree,
-            _example_trait(),
-            npermutations=0,
+def test_consistency_and_retention_indices_zero_permutations_descriptive_only() -> None:
+    """The compatibility entry point forwards descriptive-only requests."""
+    with pytest.warns(DeprecationWarning):
+        result = consistency_and_retention_indices(
+            _example_tree(), _example_trait(), npermutations=0
         )
+    assert result.loc["CI", "observed"] == 1
+    assert result[["null_mean", "p_value_greater", "p_value_less"]].isna().all().all()
