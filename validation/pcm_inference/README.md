@@ -521,3 +521,37 @@ reports its lack of evidence against the permutation null rather than changing
 the simulation to obtain significance. Figures were inspected, the published
 Markdown was regenerated, and an isolated Zensical build verifies the page and
 PCM navigation. The two protected user notebooks remain untouched.
+
+
+## Additional character-model implementations
+
+The [character-model roadmap](character-model-roadmap.md) proposes fitting,
+ancestral reconstruction and paired simulation APIs for hidden-rate CTMCs,
+supplied continuous regimes, correlated discrete characters, multivariate
+BM/OU and ordered threshold traits. It specifies implementation order, root
+and identifiability conventions, independent numerical gates, matched R
+comparisons and recovery studies. These are proposals, not released methods.
+
+The revised ancestral-reconstruction notebook introduces its three current
+methods explicitly, compares ER/SYM/ARD node probabilities with a common
+uniform root prior, and compares BM/OU/EB conditional means and intervals on
+the same observations. It preserves the original tree and simulation seeds,
+truth and tip plots, internal-evidence example and PGLS demonstration. The
+validation discussion continues to distinguish exact conditional checks from
+parameter uncertainty and from direct R ASR comparisons that are not yet stored.
+
+
+Verification of this documentation revision: all 18 code cells execute, nine
+HTML/SVG figures are saved, and the new comparison figures were inspected.
+Notebook-specific checks confirm posterior normalization, fixed observed
+states (including internal evidence), nonnegative Gaussian variances and
+conditioned root values. The 136 focused fitting/reconstruction tests pass,
+local page links resolve, and an isolated Zensical build succeeds.
+
+Full integration reported **1,905 passed, six skipped, and one failure**:
+`TestMajorTreeParser.test_single_admixture_edge` again returned gamma 0.49
+where the test expects 0.51. This is the same intermittent network-parser
+failure previously reproduced from pre-ANOVA revision `5fa210f` and recorded
+above. This revision changes only documentation and the roadmap; numerical
+implementation and network tests are unchanged. The earlier 1,906-pass run
+remains historical evidence, not the result of this integration run.
