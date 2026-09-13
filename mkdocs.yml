@@ -124,6 +124,7 @@ nav:
               - PGLS responses: pcm-simulate-pgls.md
               - PGLM responses: pcm-simulate-pglm.md
           - fit discrete CTMC: pcm-fit-discrete.md
+          - hidden-rate discrete CTMC: pcm-fit-discrete-hidden.md
           - fit continuous ML: pcm-fit-continuous.md
           - fit pgls (Gaussian): pgls.md
           - fit pglm (non-Gaussian): pcm-pglm.md

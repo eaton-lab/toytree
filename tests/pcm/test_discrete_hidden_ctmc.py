@@ -541,3 +541,53 @@ def test_matched_corhmm_fixtures():
                 atol=1e-9,
                 err_msg=case.case,
             )
+
+
+@pytest.mark.parametrize("invalid_objective", [np.nan, np.inf, -np.inf])
+def test_nonfinite_start_cannot_hide_a_finite_fit(
+    tree, observations, invalid_objective
+):
+    """Optimizer failures never displace a later finite candidate."""
+    from scipy.optimize import OptimizeResult
+
+    calls = []
+
+    def optimizer(fun, x, **kwargs):
+        value = invalid_objective if not calls else fun(x)
+        calls.append(value)
+        return OptimizeResult(
+            x=x,
+            fun=value,
+            success=np.isfinite(value),
+            message="controlled optimizer output",
+            nit=1,
+            nfev=1,
+        )
+
+    with patch("toytree.pcm.src.traits._ctmc_fit.minimize", optimizer):
+        fit = tree.pcm.fit_discrete_hidden_ctmc(observations, 2, nstarts=2)
+    assert fit.converged
+    assert fit.log_likelihood == -calls[1]
+    assert not np.isfinite(fit.optimizer_starts.iloc[0].log_likelihood)
+
+
+def test_rate_search_endpoint_is_reported(tree, observations):
+    """The boundary diagnostic describes the actual numerical search bounds."""
+    from scipy.optimize import OptimizeResult
+
+    def optimizer(fun, x, **kwargs):
+        endpoint = np.full(len(x), np.log(0.5))
+        return OptimizeResult(
+            x=endpoint,
+            fun=fun(endpoint),
+            success=True,
+            message="controlled endpoint",
+            nit=1,
+            nfev=1,
+        )
+
+    with patch("toytree.pcm.src.traits._ctmc_fit.minimize", optimizer):
+        fit = tree.pcm.fit_discrete_hidden_ctmc(
+            observations, 2, nstarts=1, bounds_rates=(0.01, 0.5)
+        )
+    assert fit.boundary and fit.converged

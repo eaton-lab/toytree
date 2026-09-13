@@ -604,3 +604,56 @@ python validation/pcm_inference/run_validation.py --suite hidden --mode quick --
 python validation/pcm_inference/run_validation.py --suite hidden --mode confirmation --stage fit --ncores 4
 python validation/pcm_inference/run_validation.py --suite hidden --mode confirmation --stage score --output validation/pcm_inference/results-hidden-confirmation.json
 ```
+
+
+#### Completed hidden-rate study and documentation
+
+[Confirmation results](results-hidden-confirmation.json) contain all 256 binary
+64-tip datasets (64 per scenario), with no task errors and 254 converged fits.
+The two unconverged fits are retained in summaries. Lower probability scores
+and lower classification errors do not always coincide: under strong hidden
+heterogeneity, the hidden model improved pooled Brier score (0.1855 vs 0.1967)
+and log loss (0.2831 vs 0.3029), but classification error was slightly higher
+(14.38% vs 13.88%). The advantage is not universal; the misspecified model had
+poorer Brier/classification scores but better log loss than homogeneous ER.
+
+The report includes calibration bins and depth strata. Each scenario has
+3,040 internal-node predictions, but nodes from one tree are dependent; these
+pooled scores are descriptive. Fitted rate distributions have very large
+upper tails under saturation and weak identifiability, sometimes even when
+the generating process is homogeneous. Median rates alone conceal this;
+bias/RMSE and optimizer-start disagreement remain recorded. Boundary fractions
+range from 6.25% to 20.31%. There is no matched empirical superiority claim
+against R and no parameter-interval coverage claim.
+
+Confirmation was fitted/scored at numerical revision `7095951`. A subsequent
+failure-path regression reproduced a NaN first optimizer start hiding a valid
+later result. The selection rule now excludes nonfinite objectives when a
+finite candidate exists and retains unsuccessful starts in diagnostics.
+The [selection audit](results-hidden-selection-audit.json) replays that rule
+on all 2,560 saved starts: every score was finite and no selected likelihood
+or convergence status changed. This narrowly verifies the selection safeguard;
+it does not claim arbitrary numerical revisions preserve a historical study.
+Reproduce it with `python -m validation.pcm_inference.audit_hidden_selection`.
+The final quick study is rerun on the guarded implementation with its own
+numerical-source provenance; confirmation retains its original provenance.
+
+The dedicated `pcm-fit-discrete-hidden` notebook has 13 executed code cells
+and four HTML/SVG figures. It plots simulated character/regime truth and the
+observed tips before fitting; interprets the fitted Q, start diagnostics and
+AIC comparison; separates joint and marginal probabilities; and demonstrates
+missing observations, one-regime reduction and fixed-rate sensitivity. Its
+main realization is intentionally retained despite saturated fitted rates,
+with the weak-identification lesson explained rather than hidden by a new seed.
+The ASR and simulation outlines link to this page. Local links and figures
+were checked and an isolated Zensical build succeeds.
+
+
+Final hidden-milestone checks: the 57 hidden-model tests and eight shared
+compound-pruning checks pass after the nonfinite-start safeguard. The final
+32-task quick rerun has no task errors and all selected fits converge. The
+notebook executes on the final code and the documentation build passes. Full
+integration reports **1,970 passed, six skipped, and the same one pre-existing
+network-parser failure** (`test_single_admixture_edge`, gamma 0.49 vs 0.51).
+No new full-suite failure was introduced. Supplied-regime continuous models
+are the next implementation milestone.

@@ -153,6 +153,16 @@ class RateFit:
     starts: list
 
 
+def select_rate_start(starts):
+    """Select the best finite objective, or the first failure if none is finite."""
+    return max(
+        starts,
+        key=lambda item: item["log_likelihood"]
+        if np.isfinite(item["log_likelihood"])
+        else -np.inf,
+    )
+
+
 def fit_rates(engine, constraints, root, nstarts, max_iter, bounds_rates, seed):
     """Optimize direct rates in log space, exposing failures and local optima."""
     nstarts = validate_positive_int(nstarts, "nstarts")
@@ -256,7 +266,7 @@ def fit_rates(engine, constraints, root, nstarts, max_iter, bounds_rates, seed):
             )
     # Retain the best finite objective even if its optimizer did not converge.
     # A lower-likelihood converged start must not conceal a better failed one.
-    best = max(starts, key=lambda item: item["log_likelihood"])
+    best = select_rate_start(starts)
     values = np.array(best["log_rates"])
     q = constraints.qmatrix(values)
     prior = resolve_root(q, root)

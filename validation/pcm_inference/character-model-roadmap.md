@@ -1,8 +1,10 @@
 # Character-evolution models: implementation roadmap
 
-Status: proposed APIs and staged implementation, 2026-09-13. These methods are
-not yet available. The current work improves the ancestral-reconstruction
-notebook; this document specifies the subsequent numerical work for review.
+Status: implementation active, 2026-09-13. Hidden-rate CTMC simulation, fitting
+and reconstruction are implemented, with a completed confirmation study and
+a dedicated executed page. The other four model families remain proposals.
+See the [implementation record](README.md#character-model-implementation-progress)
+for current validation evidence and milestone status.
 Each stage should be implemented and validated separately before the next
 model family is started. Existing methods retain their names, signatures,
 return types, state ordering, and numerical conventions.
@@ -28,7 +30,8 @@ reconstruction. [Beaulieu et al. (2013); Boyko & Beaulieu (2021)](#references)
 
 ## Shared API and implementation decisions
 
-The signatures below are **proposed**, not executable examples. They show the
+The signatures below specify the implementation targets. Hidden-rate signatures
+are now implemented; the remaining signatures are **proposed**, not executable examples. They show the
 subpackage form `toytree.pcm.method(tree, ...)`; the same methods should be
 registered as `tree.pcm.method(...)`, omitting `tree`. New optional controls
 are keyword-only. Keep the existing vocabulary: `data`, `model`, `params`,

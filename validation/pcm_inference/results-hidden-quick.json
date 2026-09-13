@@ -9,14 +9,14 @@
     ]
   },
   "failed_tasks": [],
-  "git_commit": "c4218af11bfe9f142dd094680e429a836375a7d1",
+  "git_commit": "709595185e6a7dea53c63413e78ae25abc9a5c6d",
   "kind": "empirical diagnostics; not exact correctness gates",
   "provenance": {
     "numpy": "1.26.4",
     "pandas": "2.2.2",
     "python": "3.12.4",
     "scipy": "1.14.0",
-    "source_hash": "d0ddd46cd38526c350f697db7008f70085e9b155cb0643151e2abe7849fe3dc3",
+    "source_hash": "77f69015f44c9815e1636490be26049e6e12149c964b5afe5bd7df044a8f7bf2",
     "toytree": "3.1.0.dev1"
   },
   "summaries": {
@@ -321,7 +321,7 @@
           "rmse": 26.117016870560974
         }
       },
-      "seconds_total": 59.717333456734195
+      "seconds_total": 106.97667310503311
     },
     "hidden/misspecified": {
       "ancestral_probabilities": {
@@ -618,7 +618,7 @@
           "n_finite": 8
         }
       },
-      "seconds_total": 40.555978764779866
+      "seconds_total": 77.18041354301386
     },
     "hidden/strong": {
       "ancestral_probabilities": {
@@ -921,7 +921,7 @@
           "rmse": 113.45319432676776
         }
       },
-      "seconds_total": 49.09069624613039
+      "seconds_total": 57.27569844853133
     },
     "hidden/weak": {
       "ancestral_probabilities": {
@@ -1224,7 +1224,7 @@
           "rmse": 1.9768743017937909
         }
       },
-      "seconds_total": 79.77493682107888
+      "seconds_total": 105.51983919600025
     }
   }
 }
