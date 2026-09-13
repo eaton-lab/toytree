@@ -412,3 +412,26 @@ def test_eb_nonfinite_r_rejected(make_unittree):
     tree = make_unittree(ntips=8, treeheight=1.0, seed=123)
     with pytest.raises(ToytreeError, match="finite r"):
         tree.pcm.simulate_continuous_trait("eb", params=(1.0, np.inf))
+
+
+@pytest.mark.parametrize("alpha,root", [(0.0, 3.0), (1e-18, 0.0), (1e-15, 0.0)])
+def test_ou_tiny_attraction_large_optimum_preserves_drift(alpha, root):
+    """Check OU means against high-precision arithmetic near the BM boundary."""
+    from decimal import Decimal, localcontext
+
+    import toytree
+
+    tree = toytree.tree("(a:1,b:2);")
+    values = tree.pcm.simulate_continuous_trait(
+        "OU", params=(0.0, alpha), root_state=root, optimum=1e18, seed=1
+    )
+    expected = []
+    with localcontext() as context:
+        context.prec = 60
+        optimum = Decimal("1e18")
+        for node in tree[:-1]:
+            decay = (-Decimal(str(alpha)) * Decimal(str(node.dist))).exp()
+            expected.append(float(optimum + (Decimal(str(root)) - optimum) * decay))
+    np.testing.assert_allclose(
+        values.iloc[: tree.ntips], expected, rtol=2e-15, atol=1e-15
+    )

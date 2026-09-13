@@ -707,3 +707,41 @@ rates cannot change a PSD covariance sum's support; supported OU diffusion is
 shared. The 87 focused Gaussian, regime, existing-fit and simulator checks
 pass. The early confirmation run was stopped before modifying source; quick
 and confirmation studies are restarted against this guarded revision.
+
+#### Completed regime confirmation and stable simulator reuse
+
+Confirmation finished and was scored **before** the simulator correction, at
+commit `4a8303f` and numerical-source hash
+`c43efdcb16d01aa35eb874ddc1571b799036848513c14686d115751b8abd6262`.
+All 256 datasets produced converged selected fits and no task errors. For BM,
+OU, OU with known error, and weak OU with a rare regime, respectively, boundary
+fractions were 0%, 29.7%, 26.6%, and 43.8%. Nonroot conditional 95% coverage was
+92.8%, 90.7%, 94.6%, and 94.7%; oracle coverage at generating parameters was
+96.0%, 93.5%, 94.1%, and 94.3%. Each scenario pools 2,976 related ancestral
+nodes, not independent replicates. Star datasets still contribute to parameter
+and convergence summaries. Root RMSE is reported separately.
+
+The compact [confirmation results](results-regime-confirmation.json) preserve
+all scenarios, including extreme optimum estimates under weak attraction.
+BM diffusion medians were 0.150 and 1.147 against 0.15 and 1.2. OU attraction
+and diffusion have broad tails and boundary fits; rare-regime optima can exceed
+1e15 in magnitude. Small alpha with large optimum can preserve directional
+drift through their product. Do not interpret numerical convergence or a
+full-rank mean design as precise parameter recovery.
+
+Checking simulation from these extreme fits reproduced cancellation in the
+existing scalar OU mean formula, including loss of a nonzero parent at exact
+alpha=0 with a very large optimum. Three high-precision Decimal regressions
+failed before the correction. The stable affine expression uses expm1 for
+the optimum weight and now passes them, preserving RNG draw order. The 90
+focused Gaussian, regime, simulator and existing-fit checks pass. This simulator
+change does not affect the independent `regime_task` generator or any inference
+code; the completed confirmation retains its original source provenance.
+
+Full integration before that correction passed **2,017 tests, six skipped**.
+The isolated snapshot with the final simulator correction reported **2,018
+passed, seven skipped, and the existing intermittent network-parser failure**
+(`test_single_admixture_edge`, gamma 0.49 versus 0.51). The seventh skip was
+caused solely by the snapshot having no Git index; all six tests in its module
+pass in the actual checkout. Executable production Python was compared with
+the tested snapshot and matches. No new full-suite failure was introduced.

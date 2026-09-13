@@ -77,7 +77,9 @@ def _simulate_increment_univariate_params(
         var = sigma2 * t
     elif mtype == ContinuousModelType.OU:
         e = np.exp(-alpha * t)
-        mean = optimum + (float(parent_value) - optimum) * e
+        # Preserve a finite drift when alpha is tiny and the optimum is huge.
+        # This also preserves the parent exactly at alpha=0.
+        mean = float(parent_value) * e + optimum * (-np.expm1(-alpha * t))
         if alpha == 0.0:
             var = sigma2 * t
         else:
