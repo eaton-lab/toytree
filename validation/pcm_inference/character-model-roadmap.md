@@ -2,8 +2,8 @@
 
 Status: implementation active, 2026-09-13. Hidden-rate CTMC simulation, fitting
 and reconstruction are implemented, with a completed confirmation study and
-a dedicated executed page. Supplied-regime BM/OU implementation and exact
-Gaussian/R gates are complete; recovery and documentation are in progress.
+a dedicated executed page. Supplied-regime BM/OU implementation, Gaussian/R gates, recovery studies,
+and its dedicated executed page are also complete.
 The other three model families remain proposals.
 See the [implementation record](README.md#character-model-implementation-progress)
 for current validation evidence and milestone status.
@@ -596,8 +596,9 @@ Suggested commit-sized order: shared fixed-Q core → hidden simulation → hidd
 fit/ASR → hidden fixtures/study/docs → regime BM → regime OU → correlated
 simulation/fit/ASR → multivariate BM → multivariate OU → threshold simulation
 and independent integrals → threshold sampling/ASR. Each family receives its
-own evidence before proceeding. These signatures remain proposals for review;
-the present revision adds documentation and does not implement new estimators.
+own evidence before proceeding. The first two families are implemented for their documented structures.
+Signatures and implementation details for the remaining three families are
+still targets for their separate validation milestones.
 
 ## References
 

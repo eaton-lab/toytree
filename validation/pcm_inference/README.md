@@ -530,7 +530,7 @@ ancestral reconstruction and paired simulation APIs for hidden-rate CTMCs,
 supplied continuous regimes, correlated discrete characters, multivariate
 BM/OU and ordered threshold traits. It specifies implementation order, root
 and identifiability conventions, independent numerical gates, matched R
-comparisons and recovery studies. These are proposals, not released methods.
+comparisons and recovery studies. The roadmap records completed families and labels the remaining implementation proposals.
 
 The revised ancestral-reconstruction notebook introduces its three current
 methods explicitly, compares ER/SYM/ARD node probabilities with a common
@@ -696,8 +696,8 @@ It cycles four tree shapes and three branch-unit scales. It compares fitted
 conditional ancestral intervals with oracle intervals at generating parameters.
 Root RMSE is separate: a conditionally fixed root's zero variance cannot be
 interpreted as an interval for uncertainty in the estimated root. Nodes within
-a dataset are dependent, so pooled coverage is descriptive. Quick/confirmation
-execution, dedicated documentation and integration are pending for this family.
+a dataset are dependent, so pooled coverage is descriptive. The completed quick/confirmation studies, dedicated documentation and
+integration are recorded below.
 
 A notebook timing check exposed wasted optimization on structurally singular
 zero-diffusion faces. The fitter now rejects these faces after one covariance
@@ -745,3 +745,22 @@ passed, seven skipped, and the existing intermittent network-parser failure**
 caused solely by the snapshot having no Git index; all six tests in its module
 pass in the actual checkout. Executable production Python was compared with
 the tested snapshot and matches. No new full-suite failure was introduced.
+
+The final quick replay at commit `d004dc8` has 32 converged fits and zero task
+errors. Its selected likelihoods and convergence flags are exactly unchanged
+from the pre-simulator-correction quick run. Numerical source hash:
+`586aee486c7721a8528d9417f62fcafa95d1e75bccc4ea508b122495588e7bd8`.
+The confirmation remains linked to its actual earlier source; no saved fit
+was relabeled with a newer provenance or silently refitted during scoring.
+
+The dedicated `pcm-fit-continuous-regime` notebook executes all 15 code cells
+and contains five inspected tree/trait/interval figures. It teaches a main BM
+rate comparison, a separate OU-optimum demonstration and a known-error example,
+with observed trees drawn before fitting. Interpretation uses the actual
+seeded outcomes. References, options/units, root and regime conventions, and
+measured recovery limitations are explained. The continuous simulator and ASR
+overview link to the new page. Final Markdown publication, local-link/output
+checks and the isolated Zensical build pass. The protected working notebooks
+remain untouched. The supplied-regime family is complete for its documented
+BM and shared-diffusion/shared-attraction OU structures; correlated discrete
+characters are next in the roadmap.

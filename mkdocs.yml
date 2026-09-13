@@ -126,6 +126,7 @@ nav:
           - fit discrete CTMC: pcm-fit-discrete.md
           - hidden-rate discrete CTMC: pcm-fit-discrete-hidden.md
           - fit continuous ML: pcm-fit-continuous.md
+          - continuous evolutionary regimes: pcm-fit-continuous-regime.md
           - fit pgls (Gaussian): pgls.md
           - fit pglm (non-Gaussian): pcm-pglm.md
           - ancestral state reconstruction: pcm-ancestral-state-reconstruction.md
