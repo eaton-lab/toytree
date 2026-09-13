@@ -913,3 +913,35 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   --cache /home/deren/Documents/tools/toytree/validation/pcm_inference/cache-v1 \
   --output /home/deren/Documents/tools/toytree/validation/pcm_inference/results-correlated-confirmation.json
 ```
+
+A separate [postprocessing audit](analysis/audit_correlated.py) now checks the
+complete saved design against raw optimizer and bootstrap records. It verifies
+winning starts, likelihood-ratio and AIC calculations, generating-null
+fingerprints, all planned bootstrap indices, failed-draw bounds, and the set
+of ancestral nodes. It independently recomputes joint Brier scores and reports
+results by tree shape, including both node-weighted scores and equally weighted
+dataset contrasts. Failed comparisons stay in selection/calibration denominators;
+all available reconstructions remain in ancestral scoring, with that scope stated.
+
+Four additional focused tests verify false convergence labels, explicit null
+matrices and probability bounds, weighting differences, and runtime exclusions.
+The audit passes all 32 final-source quick datasets and **72 saved bootstrap
+comparisons**; [its compact report](results-correlated-quick-audit.json) is a
+pipeline check, not a calibration claim. It records its own source SHA256 and
+does not modify fit provenance or trigger refitting. The main fit-source hash
+remains `f7c8331a...` after adding this postprocessing module.
+
+Timing needs particular care after a checkpoint restart: a resumed task timer
+omits bootstrap work completed before that restart. The audit therefore reports
+complete nonbootstrap fit-plus-reconstruction task timings and makes no claim
+about total bootstrap CPU effort from those partial timers.
+
+After the frozen confirmation scores are available, run from the main checkout:
+
+```bash
+/home/deren/miniconda3/envs/toytree-dev/bin/python \
+  -m validation.pcm_inference.analysis.audit_correlated \
+  --scores validation/pcm_inference/results-correlated-confirmation.json \
+  --cache validation/pcm_inference/cache-v1 \
+  --output validation/pcm_inference/results-correlated-confirmation-audit.json
+```
