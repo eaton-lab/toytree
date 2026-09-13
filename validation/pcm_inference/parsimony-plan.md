@@ -104,6 +104,13 @@ Compare the trait with a frequency-preserving shuffle on the same tree. Add
 small exact clustered/interleaved examples, a hard-polytomy example, and
 constant/singleton examples explaining undefined ratios and zero permutations.
 
+In the four-tip AABB star example, the hard-polytomy score is 2, CI is 0.5,
+and RI is 0, but every count-preserving permutation has exactly the same score.
+Use this to distinguish descriptive homoplasy from evidence against the
+permutation null. Also explain why singleton-only characters can have CI=1
+without informative shared-state groupings. Minimum-change scores do not count
+unobserved reversals or repeated historical transitions.
+
 Keep a didactic visual style, automatic Toyplot HTML rendering, references
 cited throughout, and a near-end validation section with precisely scoped R
 agreement. Do not claim that RCI generally makes unrelated datasets comparable;
@@ -116,3 +123,32 @@ References include [Kluge & Farris (1969)](https://doi.org/10.1093/sysbio/18.1.1
 [phangorn CI/RI documentation](https://klausvigo.github.io/phangorn/reference/CI.html).
 No tree search, new cost models, ambiguity/missing-state inference, or ancestral
 reconstruction is included in this work.
+
+## Performance refinement from independent prototypes
+
+Precomputing topology alone still leaves substantial interpreter overhead at
+10,000 permutations. Use one private Sankoff scorer with an added batch axis,
+including batch size one for the observed trait. Generate each permutation
+separately, in replicate order, preserving Generator advancement. Retain one
+integer null-score vector and derive the index summaries from those scores.
+
+Choose an internal batch size no greater than 64 and adapt it to a 16 MiB
+DP-workspace target using `nnodes * nstates * sizeof(int32)` per replicate.
+This is a workspace target, not a total-process memory guarantee; at least one
+replicate must fit. Handle partial final batches. No new public control or
+parallelism is required. When `g == m`, all scores must equal `m`; skip DP
+allocation but retain one Generator.permutation call per requested replicate.
+
+The independent temporary prototype matched exhaustive ancestral assignments
+on four small topologies (268 permutation checks). Batch sizes 1, 16, 32, 64,
+and 128 produced identical scores and final Generator states over 1,003 draws.
+A high-state case (500 tips, 400 states) selected batch 10 and matched scalar
+scores and Generator state using about 16 MB of DP storage.
+
+Under the concurrent ANOVA workload, measured CPU time for 10,000 batched draws
+was 1.18–1.22 seconds at 100 tips and 5.55–5.68 seconds at 500 tips (two/four
+states). Scalar times extrapolated from 200 draws were roughly 50 and 255
+seconds respectively. These are prototype feasibility measurements, not
+performance claims for the final implementation. For 500 tips/four states,
+peak traced allocation was 1,531,528 bytes, including a 1,022,976-byte DP array.
+Repeat and record final implementation benchmarks after correctness checks.
