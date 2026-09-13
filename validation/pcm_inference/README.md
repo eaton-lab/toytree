@@ -825,3 +825,45 @@ The dedicated page, completed studies and full integration remain pending
 for this family. Earlier hidden/regime studies keep their historical source
 provenance; new shared-CTMC changes will receive current integration and a
 hidden quick regression study as well.
+
+The correlated quick pipeline at `7e79b68` completed **32 observed datasets,
+all converged, zero task errors**, and 72 bootstrap fit pairs. Three bootstrap
+pairs failed the conservative nesting check after retries (dependent likelihood
+below independent by about 1e-7 to 5e-7); their draws remain unresolved in p-value
+bounds, not silently discarded. The nine-draw resolution precludes rejection
+at 0.05, so its zero rejection count is not a calibration result.
+[Saved quick scores](results-correlated-quick.json) retain these denominators.
+
+Full integration at this source reports **2,056 passed, six skipped, and the
+previously documented intermittent network-parser failure** in
+`test_single_admixture_edge` (gamma 0.49 versus 0.51). There are no new failures.
+The current [hidden quick regression](results-hidden-correlated-core-quick.json)
+has 32 converged fits and zero task errors. Against the earlier stored hidden
+quick run, the maximum absolute likelihood difference is 0.000596 and the
+maximum scenario-level ancestral Brier difference is 0.000024. Two boundary
+flags change on nearly flat likelihood regions; the runs are not described
+as identical. Historical results retain their historical source hashes.
+Both new quick studies use numerical source hash
+`66af9d7e7312bcc65d7b06da1c66b5beb3b15a042538dabbf18e922bc6f9f2bb`.
+
+The 256-dataset correlated confirmation and its 64-dataset, 49-draw bootstrap
+pilot are running locally with eight task workers and single-threaded BLAS.
+Each bootstrap pair is checkpointed. The next model family's implementation
+will begin after this study has completed and been scored.
+
+An additional precision audit reproduced four failures with positive subnormal
+partial probabilities: they had not become zero, but had already lost enough
+relative precision to shift a log likelihood by about 1e-5 or more. The scaled
+engine now falls back before supported weights/messages/products/root masses
+enter the subnormal range. Zero support remains exact. Five additional cases
+cover this range, and assertions use zero relative tolerance for the targeted
+analytic log likelihoods. All **146 focused CTMC/study checks** pass after the
+correction.
+
+The ongoing confirmation was moved to the detached worktree
+`/tmp/toytree-correlated-7e79b68`, whose complete numerical/dependency provenance
+was verified identical to the original run. It resumed against the same cache,
+retaining completed bootstrap pairs. That confirmation remains a study of
+`7e79b68`, source hash `66af9d7e...`, and will be scored from that worktree.
+Final-source quick checks and integration will validate the subnormal correction
+separately. The earlier quick results above precede this correction.

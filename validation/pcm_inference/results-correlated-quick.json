@@ -1,0 +1,828 @@
+{
+  "config": {
+    "mode": "quick",
+    "ntips": 24,
+    "repetitions": 8,
+    "seed": 20260912,
+    "suites": [
+      "correlated"
+    ]
+  },
+  "failed_tasks": [],
+  "git_commit": "7e79b685d39b57fd6aaeead3dcdb610980f75f6a",
+  "kind": "empirical diagnostics; not exact correctness gates",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "66af9d7e7312bcc65d7b06da1c66b5beb3b15a042538dabbf18e922bc6f9f2bb",
+    "toytree": "3.1.0.dev1"
+  },
+  "summaries": {
+    "correlated/dependent": {
+      "boundary_fraction": 0.5,
+      "convergence_fraction": 1.0,
+      "correlated_diagnostics": {
+        "all": {
+          "dependent_X1": {
+            "brier_score": 0.08113811681239445,
+            "log_loss": 0.14728476025373716,
+            "misclassification": 0.04285714285714286,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.1800206307119065,
+            "log_loss": 0.3157361910780364,
+            "misclassification": 0.10714285714285714,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.19596029646224353,
+            "log_loss": 0.6865386185559739,
+            "misclassification": 0.10714285714285714,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.10553497223871611,
+            "log_loss": 0.28473865091914075,
+            "misclassification": 0.05,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.11298821770521641,
+            "log_loss": 0.19576620289413602,
+            "misclassification": 0.07857142857142857,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.19516966077131048,
+            "log_loss": 0.48050485381327673,
+            "misclassification": 0.1,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 140
+        },
+        "bootstrap_pilot": {
+          "bootstrap_draws": 18,
+          "complete_rejection_fraction": 0.0,
+          "complete_rejection_interval_95": [
+            0.0,
+            0.841886116991607
+          ],
+          "complete_rejections": 0,
+          "definite_rejections": 0,
+          "failed_draws": 0,
+          "missing_outer_results": 0,
+          "n_complete": 2,
+          "n_selected": 2,
+          "possible_rejections": 0
+        },
+        "datasets_with_ancestral_output": 8,
+        "deep": {
+          "dependent_X1": {
+            "brier_score": 0.12865172027835065,
+            "log_loss": 0.22213347221783442,
+            "misclassification": 0.07058823529411765,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.27150768615632476,
+            "log_loss": 0.4703047498673411,
+            "misclassification": 0.17647058823529413,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.3011549759273382,
+            "log_loss": 1.074103208858209,
+            "misclassification": 0.17647058823529413,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.13978353641256233,
+            "log_loss": 0.41386011144717627,
+            "misclassification": 0.058823529411764705,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.17839345056387812,
+            "log_loss": 0.29257452202478507,
+            "misclassification": 0.12941176470588237,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.2794908023374704,
+            "log_loss": 0.7064346334719616,
+            "misclassification": 0.1411764705882353,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 85
+        },
+        "recent": {
+          "dependent_X1": {
+            "brier_score": 0.007708002365007566,
+            "log_loss": 0.03160947812740514,
+            "misclassification": 0.0,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.03863154502507823,
+            "log_loss": 0.07685750931274708,
+            "misclassification": 0.0,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.03338670092527905,
+            "log_loss": 0.08757516081615623,
+            "misclassification": 0.0,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.0526053730609538,
+            "log_loss": 0.08518730283035833,
+            "misclassification": 0.03636363636363636,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.011907403287284714,
+            "log_loss": 0.046153346055860134,
+            "misclassification": 0.0,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.0648551692599724,
+            "log_loss": 0.13134064888621844,
+            "misclassification": 0.03636363636363636,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 55
+        }
+      },
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "dependent_delta_AIC": {
+          "median": 1.7220052857557384,
+          "n_finite": 8
+        },
+        "dependent_q01": {
+          "bias": 2.801549557998977,
+          "median": 0.2074627027087655,
+          "n_finite": 8,
+          "rmse": 5.89307833457847
+        },
+        "dependent_q02": {
+          "bias": 25.21190231352749,
+          "median": 0.49605441183032356,
+          "n_finite": 8,
+          "rmse": 69.2715935378312
+        },
+        "dependent_q10": {
+          "bias": 161.94757497373627,
+          "median": 6.986401071272758,
+          "n_finite": 8,
+          "rmse": 394.07800237306725
+        },
+        "dependent_q13": {
+          "bias": 11731.653993780268,
+          "median": 35.23081178920472,
+          "n_finite": 8,
+          "rmse": 28041.10587001937
+        },
+        "dependent_q20": {
+          "bias": 6579.888138383333,
+          "median": 8.357550099456432,
+          "n_finite": 8,
+          "rmse": 17266.364235938137
+        },
+        "dependent_q23": {
+          "bias": 10577.114089792947,
+          "median": 1116.30978293598,
+          "n_finite": 8,
+          "rmse": 27576.798148291593
+        },
+        "dependent_q31": {
+          "bias": 1984.15942017883,
+          "median": 2.9379925328028564,
+          "n_finite": 8,
+          "rmse": 3965.785565687161
+        },
+        "dependent_q32": {
+          "bias": 7158.681857543434,
+          "median": 6.0318518029341215,
+          "n_finite": 8,
+          "rmse": 19827.078160918754
+        },
+        "likelihood_ratio": {
+          "median": 6.277994714244262,
+          "n_finite": 8
+        }
+      },
+      "seconds_total": 294.37801817059517
+    },
+    "correlated/dependent_rare": {
+      "boundary_fraction": 0.625,
+      "convergence_fraction": 1.0,
+      "correlated_diagnostics": {
+        "all": {
+          "dependent_X1": {
+            "brier_score": 0.07402203250839753,
+            "log_loss": 0.35365237432682095,
+            "misclassification": 0.05,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.3319713152064429,
+            "log_loss": 1.341835289414202,
+            "misclassification": 0.20714285714285716,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.39121046308295243,
+            "log_loss": 2.242218009665429,
+            "misclassification": 0.25,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.04039656579333391,
+            "log_loss": 0.42114709441169734,
+            "misclassification": 0.02142857142857143,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.32120573777984607,
+            "log_loss": 0.8397972037721683,
+            "misclassification": 0.18571428571428572,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.33435375906857673,
+            "log_loss": 1.2609442981838657,
+            "misclassification": 0.19285714285714287,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 140
+        },
+        "bootstrap_pilot": {
+          "bootstrap_draws": 18,
+          "complete_rejection_fraction": 0.0,
+          "complete_rejection_interval_95": [
+            0.0,
+            0.975
+          ],
+          "complete_rejections": 0,
+          "definite_rejections": 0,
+          "failed_draws": 1,
+          "missing_outer_results": 0,
+          "n_complete": 1,
+          "n_selected": 2,
+          "possible_rejections": 0
+        },
+        "datasets_with_ancestral_output": 8,
+        "deep": {
+          "dependent_X1": {
+            "brier_score": 0.09691803129666887,
+            "log_loss": 0.5399092717134943,
+            "misclassification": 0.07058823529411765,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.43022498685712013,
+            "log_loss": 2.0427922300915875,
+            "misclassification": 0.25882352941176473,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.5006126696046223,
+            "log_loss": 3.4730001795810193,
+            "misclassification": 0.3176470588235294,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.0478507195376931,
+            "log_loss": 0.6646790337654023,
+            "misclassification": 0.023529411764705882,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.3831167125739925,
+            "log_loss": 1.16459397826176,
+            "misclassification": 0.21176470588235294,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.3876680524957436,
+            "log_loss": 1.829273012027163,
+            "misclassification": 0.21176470588235294,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 85
+        },
+        "recent": {
+          "dependent_X1": {
+            "brier_score": 0.03863730710834183,
+            "log_loss": 0.06580080563832594,
+            "misclassification": 0.01818181818181818,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.18012473174630544,
+            "log_loss": 0.258538199276424,
+            "misclassification": 0.12727272727272726,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.22213432573128106,
+            "log_loss": 0.3401001107049714,
+            "misclassification": 0.14545454545454545,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.028876510006596953,
+            "log_loss": 0.044779551774153374,
+            "misclassification": 0.01818181818181818,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.22552514037071084,
+            "log_loss": 0.33783855228825294,
+            "misclassification": 0.14545454545454545,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.25195894195386404,
+            "log_loss": 0.3826181040624064,
+            "misclassification": 0.16363636363636364,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 55
+        }
+      },
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "dependent_delta_AIC": {
+          "median": 3.894191495556882,
+          "n_finite": 8
+        },
+        "dependent_q01": {
+          "bias": 199.29567602894295,
+          "median": 5.496427074791326,
+          "n_finite": 8,
+          "rmse": 517.0911922905132
+        },
+        "dependent_q02": {
+          "bias": 1.1672131270693469,
+          "median": 0.8333555248247481,
+          "n_finite": 8,
+          "rmse": 1.762367922310773
+        },
+        "dependent_q10": {
+          "bias": 349.24082947753845,
+          "median": 7.966675556590307,
+          "n_finite": 8,
+          "rmse": 714.401213737091
+        },
+        "dependent_q13": {
+          "bias": 0.4259454615967788,
+          "median": 0.3028065674837974,
+          "n_finite": 8,
+          "rmse": 1.4568812586632385
+        },
+        "dependent_q20": {
+          "bias": 13889.746075738693,
+          "median": 64.28329150684957,
+          "n_finite": 8,
+          "rmse": 24746.402280337872
+        },
+        "dependent_q23": {
+          "bias": 26848.923128586262,
+          "median": 16232.825012213054,
+          "n_finite": 8,
+          "rmse": 40835.80964792079
+        },
+        "dependent_q31": {
+          "bias": 2.546889315521558,
+          "median": 0.2261712023833327,
+          "n_finite": 8,
+          "rmse": 4.68276736859463
+        },
+        "dependent_q32": {
+          "bias": 0.30636031765613175,
+          "median": 0.00033332798171129083,
+          "n_finite": 8,
+          "rmse": 1.1030477750684593
+        },
+        "likelihood_ratio": {
+          "median": 4.105808504443118,
+          "n_finite": 8
+        }
+      },
+      "seconds_total": 402.51503280433826
+    },
+    "correlated/independent": {
+      "boundary_fraction": 0.625,
+      "convergence_fraction": 1.0,
+      "correlated_diagnostics": {
+        "all": {
+          "dependent_X1": {
+            "brier_score": 0.38944657836775487,
+            "log_loss": 0.7685286779796573,
+            "misclassification": 0.24285714285714285,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.13557673108158683,
+            "log_loss": 0.24719296832632978,
+            "misclassification": 0.06428571428571428,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.4609557632591212,
+            "log_loss": 1.1769079965316265,
+            "misclassification": 0.37857142857142856,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.38139210143581725,
+            "log_loss": 0.8325644274228762,
+            "misclassification": 0.25,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.17240403715376126,
+            "log_loss": 0.2925498888596148,
+            "misclassification": 0.07142857142857142,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.4746824185618507,
+            "log_loss": 1.125114316282491,
+            "misclassification": 0.30714285714285716,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 140
+        },
+        "bootstrap_pilot": {
+          "bootstrap_draws": 18,
+          "complete_rejection_fraction": 0.0,
+          "complete_rejection_interval_95": [
+            0.0,
+            0.975
+          ],
+          "complete_rejections": 0,
+          "definite_rejections": 0,
+          "failed_draws": 1,
+          "missing_outer_results": 0,
+          "n_complete": 1,
+          "n_selected": 2,
+          "possible_rejections": 0
+        },
+        "datasets_with_ancestral_output": 8,
+        "deep": {
+          "dependent_X1": {
+            "brier_score": 0.47157971087073214,
+            "log_loss": 0.8793825802825805,
+            "misclassification": 0.29411764705882354,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.17806365561567747,
+            "log_loss": 0.31387620408794403,
+            "misclassification": 0.08235294117647059,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.5410223872947703,
+            "log_loss": 1.3448188284260756,
+            "misclassification": 0.49411764705882355,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.46197583702437517,
+            "log_loss": 0.9514484217879748,
+            "misclassification": 0.3058823529411765,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.2280819059484186,
+            "log_loss": 0.3790569766160444,
+            "misclassification": 0.07058823529411765,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.5657355140381972,
+            "log_loss": 1.3305053984040194,
+            "misclassification": 0.35294117647058826,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 85
+        },
+        "recent": {
+          "dependent_X1": {
+            "brier_score": 0.2625135554086081,
+            "log_loss": 0.59720901078423,
+            "misclassification": 0.16363636363636364,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.06991512043799224,
+            "log_loss": 0.14413705851292594,
+            "misclassification": 0.03636363636363636,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.33721643520402733,
+            "log_loss": 0.9174094381492963,
+            "misclassification": 0.2,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.2568536009807733,
+            "log_loss": 0.6488346179495417,
+            "misclassification": 0.16363636363636364,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.08635642174383629,
+            "log_loss": 0.15885711687240567,
+            "misclassification": 0.07272727272727272,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.33396399828022444,
+            "log_loss": 0.8076917348219476,
+            "misclassification": 0.23636363636363636,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 55
+        }
+      },
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "dependent_delta_AIC": {
+          "median": 6.691274098645902,
+          "n_finite": 8
+        },
+        "dependent_q01": {
+          "bias": 6.982295789835759,
+          "median": 1.7977701728623288,
+          "n_finite": 8,
+          "rmse": 15.3460944799903
+        },
+        "dependent_q02": {
+          "bias": 858.8081259508426,
+          "median": 4.463251131452788,
+          "n_finite": 8,
+          "rmse": 2078.1505221531434
+        },
+        "dependent_q10": {
+          "bias": 0.5406436709315685,
+          "median": 0.6691966424993447,
+          "n_finite": 8,
+          "rmse": 1.1725895580548142
+        },
+        "dependent_q13": {
+          "bias": 2766.1782096882093,
+          "median": 3.241845461942143,
+          "n_finite": 8,
+          "rmse": 7691.8267163128485
+        },
+        "dependent_q20": {
+          "bias": 1628.799777458282,
+          "median": 4.076818889501125,
+          "n_finite": 8,
+          "rmse": 4570.099141150283
+        },
+        "dependent_q23": {
+          "bias": 10174.759716636447,
+          "median": 41.40165977959481,
+          "n_finite": 8,
+          "rmse": 27579.380220665844
+        },
+        "dependent_q31": {
+          "bias": 2800.269273762345,
+          "median": 3.212427569359595,
+          "n_finite": 8,
+          "rmse": 7788.418001084067
+        },
+        "dependent_q32": {
+          "bias": 2449.5761228028364,
+          "median": 4.595987202396363,
+          "n_finite": 8,
+          "rmse": 6864.469491098806
+        },
+        "likelihood_ratio": {
+          "median": 1.308725901354098,
+          "n_finite": 8
+        }
+      },
+      "seconds_total": 581.816069872817
+    },
+    "correlated/independent_rare": {
+      "boundary_fraction": 0.5,
+      "convergence_fraction": 1.0,
+      "correlated_diagnostics": {
+        "all": {
+          "dependent_X1": {
+            "brier_score": 0.026151653340375294,
+            "log_loss": 0.05151338984584619,
+            "misclassification": 0.007142857142857143,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.2538010400216169,
+            "log_loss": 0.5512752036960915,
+            "misclassification": 0.2357142857142857,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.281052248665835,
+            "log_loss": 0.8432365032593259,
+            "misclassification": 0.2642857142857143,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.010957913183139411,
+            "log_loss": 0.030230737617971664,
+            "misclassification": 0.007142857142857143,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.2091026603833552,
+            "log_loss": 0.4095157025405151,
+            "misclassification": 0.22142857142857142,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.21962172157007143,
+            "log_loss": 0.43974644015848674,
+            "misclassification": 0.22857142857142856,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 140
+        },
+        "bootstrap_pilot": {
+          "bootstrap_draws": 18,
+          "complete_rejection_fraction": 0.0,
+          "complete_rejection_interval_95": [
+            0.0,
+            0.975
+          ],
+          "complete_rejections": 0,
+          "definite_rejections": 0,
+          "failed_draws": 1,
+          "missing_outer_results": 0,
+          "n_complete": 1,
+          "n_selected": 2,
+          "possible_rejections": 0
+        },
+        "datasets_with_ancestral_output": 8,
+        "deep": {
+          "dependent_X1": {
+            "brier_score": 0.020822481551055465,
+            "log_loss": 0.03937924253674587,
+            "misclassification": 0.0,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.37080154113015346,
+            "log_loss": 0.8428937119207731,
+            "misclassification": 0.35365853658536583,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.39882461799731855,
+            "log_loss": 1.3019531628838292,
+            "misclassification": 0.3902439024390244,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.004111432624619657,
+            "log_loss": 0.022576826391686042,
+            "misclassification": 0.0,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.29541980904915366,
+            "log_loss": 0.5973315124222662,
+            "misclassification": 0.32926829268292684,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.29857364000239167,
+            "log_loss": 0.6199083388139522,
+            "misclassification": 0.32926829268292684,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 82
+        },
+        "recent": {
+          "dependent_X1": {
+            "brier_score": 0.033685999663206775,
+            "log_loss": 0.06866856362767768,
+            "misclassification": 0.017241379310344827,
+            "zero_probability_errors": 0
+          },
+          "dependent_X2": {
+            "brier_score": 0.08838653845437562,
+            "log_loss": 0.13898696793016235,
+            "misclassification": 0.06896551724137931,
+            "zero_probability_errors": 0
+          },
+          "dependent_joint": {
+            "brier_score": 0.1145464851282204,
+            "log_loss": 0.19470605344537256,
+            "misclassification": 0.08620689655172414,
+            "zero_probability_errors": 0
+          },
+          "independent_X1": {
+            "brier_score": 0.02063742017966734,
+            "log_loss": 0.041051784524099605,
+            "misclassification": 0.017241379310344827,
+            "zero_probability_errors": 0
+          },
+          "independent_X2": {
+            "brier_score": 0.08706807089032978,
+            "log_loss": 0.14398300581114304,
+            "misclassification": 0.06896551724137931,
+            "zero_probability_errors": 0
+          },
+          "independent_joint": {
+            "brier_score": 0.10800004378644618,
+            "log_loss": 0.18503479033524253,
+            "misclassification": 0.08620689655172414,
+            "zero_probability_errors": 0
+          },
+          "n_nodes": 58
+        }
+      },
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "dependent_delta_AIC": {
+          "median": 7.425505175937628,
+          "n_finite": 8
+        },
+        "dependent_q01": {
+          "bias": 2.376802663700424,
+          "median": 2.1543758901632724,
+          "n_finite": 8,
+          "rmse": 3.7190728862437816
+        },
+        "dependent_q02": {
+          "bias": 0.3532571414727247,
+          "median": 0.0005067404356596978,
+          "n_finite": 8,
+          "rmse": 0.7673857486588714
+        },
+        "dependent_q10": {
+          "bias": 1.2792554514602537,
+          "median": 0.6310639763188621,
+          "n_finite": 8,
+          "rmse": 2.477889840799205
+        },
+        "dependent_q13": {
+          "bias": 0.15567313949854936,
+          "median": 0.10233940713051314,
+          "n_finite": 8,
+          "rmse": 0.31652032046567796
+        },
+        "dependent_q20": {
+          "bias": 12497.024810268334,
+          "median": 5.170619937957755,
+          "n_finite": 8,
+          "rmse": 28634.634018718487
+        },
+        "dependent_q23": {
+          "bias": 13055.63404518659,
+          "median": 14.78980828437118,
+          "n_finite": 8,
+          "rmse": 31450.028845542263
+        },
+        "dependent_q31": {
+          "bias": 14553.64462716331,
+          "median": 1636.3576434401134,
+          "n_finite": 8,
+          "rmse": 26899.157780295853
+        },
+        "dependent_q32": {
+          "bias": 10.035115167320408,
+          "median": 0.4728552821348656,
+          "n_finite": 8,
+          "rmse": 27.34798222754906
+        },
+        "likelihood_ratio": {
+          "median": 0.5744948240623717,
+          "n_finite": 8
+        }
+      },
+      "seconds_total": 654.2018642704934
+    }
+  }
+}

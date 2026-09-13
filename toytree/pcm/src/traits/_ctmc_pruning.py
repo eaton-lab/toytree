@@ -13,6 +13,8 @@ from scipy.special import logsumexp
 
 from toytree.utils import ToytreeError
 
+_TINY = np.finfo(float).tiny
+
 
 def transition_matrix(qmatrix, length):
     """Compute exp(Q*t), retaining exact zero probabilities and tiny positives."""
@@ -72,11 +74,11 @@ class CTMCPruning:
         return likelihoods, messages, transitions
 
     def log_likelihood(self, qmatrix, root_prior):
-        """Scale partial likelihoods, falling back to logs if a state underflows.
+        """Scale partial likelihoods, using logs before relative precision is lost.
 
         Every child product is rescaled before another is applied, including
         polytomies. Structural zeros stay zero. If a mathematically positive
-        state entry underflows, recompute the complete calculation in logs:
+        state entry enters the subnormal range or underflows, recompute in logs:
         that state might be the only one permitted by evidence farther up.
         """
         root_prior = np.asarray(root_prior, dtype=float)
@@ -84,7 +86,7 @@ class CTMCPruning:
         if np.isneginf(shifts).any():
             return -np.inf
         weights = np.exp(self.evidence - shifts[:, None])
-        if np.any((weights == 0) & np.isfinite(self.evidence)):
+        if np.any((weights < _TINY) & np.isfinite(self.evidence)):
             return self._log_likelihood_log(qmatrix, root_prior)
         partials = np.empty_like(weights)
         # Batch matrix exponentials and validate the entire block once. This
@@ -111,13 +113,13 @@ class CTMCPruning:
                 transition = by_length[length]
                 descendant = partials[child.idx]
                 message = transition @ descendant
-                if np.any(message == 0):
+                if np.any(message < _TINY):
                     support = (transition > 0) @ (descendant > 0)
-                    if np.any((message == 0) & support):
+                    if np.any((message < _TINY) & support):
                         return self._log_likelihood_log(qmatrix, root_prior)
                 positive = (value > 0) & (message > 0)
                 value *= message
-                if np.any((value == 0) & positive):
+                if np.any((value < _TINY) & positive):
                     return self._log_likelihood_log(qmatrix, root_prior)
                 normalizer = float(value.max())
                 if normalizer == 0:
@@ -127,7 +129,9 @@ class CTMCPruning:
             partials[node.idx] = value
         weighted = root_prior * partials[self.tree.treenode.idx]
         if np.any(
-            (weighted == 0) & (root_prior > 0) & (partials[self.tree.treenode.idx] > 0)
+            (weighted < _TINY)
+            & (root_prior > 0)
+            & (partials[self.tree.treenode.idx] > 0)
         ):
             return self._log_likelihood_log(qmatrix, root_prior)
         total = float(weighted.sum())
