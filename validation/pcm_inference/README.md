@@ -356,6 +356,42 @@ fractions cannot guarantee calibrated inference in every setting. The public
 result retains individual bootstrap statistics; bulky study caches remain
 untracked while scored evidence stays compact.
 
+### Completed ANOVA study
+
+[Quick results](results-anova-quick.json) contain 64 completed datasets.
+[Confirmation results](results-anova-confirmation.json) contain all 512 datasets,
+with no task errors, unavailable tests, or failed bootstrap draws. The 384
+bootstrap datasets each used 499 draws, for 191,616 completed null replicates.
+At a 5% threshold, the pooled confirmation results were:
+
+| Calibration | Null rejections | Null rate, exact 95% interval | Nonzero-effect rejections (power) |
+| --- | ---: | --- | ---: |
+| Fixed covariance, F | 3/64 | 4.69% (0.98–13.09%) | 60/64 (93.75%) |
+| Fixed covariance, bootstrap | 1/64 | 1.56% (0.04–8.40%) | 63/64 (98.44%) |
+| Estimated lambda, bootstrap | 1/64 | 1.56% (0.04–8.40%) | 63/64 (98.44%) |
+| Estimated lambda and observation SEs, bootstrap | 0/64 | 0% (0–5.60%) | 61/64 (95.31%) |
+
+The scored report includes exact intervals for power and separate summaries
+for dispersed and clade-associated groups. These paths use independent data
+streams, so differences between their power fractions are not paired method
+comparisons. The low observed null rejection fractions and broad intervals do
+not establish uniformly exact calibration. In particular, zero rejections in
+64 datasets is compatible with a true rejection rate up to about 5.6%.
+
+Estimated-lambda boundary fractions were 68.75–75% without observation error
+and 65.63–81.25% with it. The design includes true boundary values and star
+trees, where lambda is not identified; these fractions do not by themselves
+indicate optimizer failure. Known-covariance paths also record boundary values,
+which are supplied parameters rather than fitted boundary estimates. Inspect
+shape and grouping as well as convergence when interpreting these diagnostics.
+
+Mean task runtimes were approximately 6–7 seconds for fixed-covariance
+bootstrap, 173–174 seconds for estimated lambda, and 243 seconds with
+observation error, under eight concurrent local workers. These are workload
+measurements, not portable benchmarks or comparisons with R. Scoring reused
+saved fits only; numerical-source provenance matches the final batched PGLS
+implementation. No remote run or push was performed.
+
 ### Integration checks
 
 The final ANOVA-focused tests and regenerated R fixtures pass. Both the new
