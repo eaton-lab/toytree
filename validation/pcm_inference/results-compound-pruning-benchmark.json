@@ -1,0 +1,34 @@
+{
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "559ad6031a79443b808ee73130a03cdefce652140df26a3d9d83eb17ea8a6cd7",
+    "toytree": "3.1.0.dev1"
+  },
+  "results": [
+    {
+      "log_domain_seconds": 0.6892012839671224,
+      "log_likelihood_difference": 0.0,
+      "ntips": 24,
+      "repetitions": 200,
+      "scaled_seconds": 0.34757547499611974
+    },
+    {
+      "log_domain_seconds": 0.9481274131685495,
+      "log_likelihood_difference": -2.842170943040401e-14,
+      "ntips": 64,
+      "repetitions": 200,
+      "scaled_seconds": 0.6839677579700947
+    },
+    {
+      "log_domain_seconds": 3.0848186800722033,
+      "log_likelihood_difference": -2.8421709430404007e-13,
+      "ntips": 256,
+      "repetitions": 200,
+      "scaled_seconds": 2.1706563069019467
+    }
+  ],
+  "scope": "Local fixed-Q path timing; no recovery or R speed comparison."
+}

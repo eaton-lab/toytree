@@ -591,3 +591,19 @@ def test_rate_search_endpoint_is_reported(tree, observations):
             observations, 2, nstarts=1, bounds_rates=(0.01, 0.5)
         )
     assert fit.boundary and fit.converged
+
+
+def test_integer_states_promoted_to_float_by_missing_values(tree):
+    """Pandas missing-value promotion must not invalidate integer categories."""
+    data = pd.Series([0, np.nan, 1], name="x")
+    reference = pd.Series([0, None, 1], name="x", dtype=object)
+    kwargs = dict(
+        nstates=2,
+        model="ARD",
+        hidden_model="ARD",
+        fixed_rates=manual_q(),
+        state_names=[0, 1],
+    )
+    expected = tree.pcm.fit_discrete_hidden_ctmc(reference, **kwargs)
+    actual = tree.pcm.fit_discrete_hidden_ctmc(data, **kwargs)
+    assert actual.log_likelihood == pytest.approx(expected.log_likelihood, abs=1e-12)

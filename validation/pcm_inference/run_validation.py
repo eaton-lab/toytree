@@ -36,6 +36,7 @@ from validation.pcm_inference.references import path_covariance
 
 HERE = Path(__file__).resolve().parent
 SUITES = {
+    "correlated": ["independent", "dependent", "independent_rare", "dependent_rare"],
     "regime": ["BM", "OU", "OU_error", "OU_rare"],
     "hidden": ["homogeneous", "weak", "strong", "misspecified"],
     "exact": ["numerical_gates"],
@@ -84,6 +85,8 @@ def provenance():
             ROOT / "tests/pcm/test_parsimony_indices.py",
             ROOT / "tests/pcm/test_ctmc_pruning.py",
             ROOT / "tests/pcm/test_discrete_hidden_ctmc.py",
+            ROOT / "tests/pcm/test_discrete_correlated_ctmc.py",
+            ROOT / "tests/pcm/test_correlated_validation.py",
             ROOT / "tests/pcm/test_gaussian_tree.py",
             ROOT / "tests/pcm/test_continuous_regime_ml.py",
         ]
@@ -167,6 +170,8 @@ def fit_task(task):
                     "tests/pcm/test_parsimony_indices.py",
                     "tests/pcm/test_ctmc_pruning.py",
                     "tests/pcm/test_discrete_hidden_ctmc.py",
+                    "tests/pcm/test_discrete_correlated_ctmc.py",
+                    "tests/pcm/test_correlated_validation.py",
                     "tests/pcm/test_gaussian_tree.py",
                     "tests/pcm/test_continuous_regime_ml.py",
                     "-q",
@@ -305,6 +310,10 @@ def fit_task(task):
                 },
                 truth={"q01": 0.7, "q10": 1.1 if model == "ARD" else 0.7},
             )
+        elif suite == "correlated":
+            from validation.pcm_inference.correlated_validation import correlated_task
+
+            record.update(correlated_task(tree, units, model, rng, streams[2], task))
         elif suite == "regime":
             from validation.pcm_inference.character_validation import regime_task
 
@@ -469,6 +478,10 @@ def score(tasks, config, source):
                     metrics["wald_95_coverage"] = float(np.mean(covered))
                     metrics["coverage_n"] = len(covered)
             entry["parameters"][parameter] = metrics
+        if key.startswith("correlated/"):
+            from validation.pcm_inference.correlated_validation import score_correlated
+
+            entry["correlated_diagnostics"] = score_correlated(group)
         if key.startswith("regime/"):
             from validation.pcm_inference.character_validation import (
                 score_ancestral_intervals,

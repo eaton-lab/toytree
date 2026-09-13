@@ -76,3 +76,55 @@ def test_impossible_constraints_remain_impossible():
     assert engine.log_likelihood(q, np.array([0.5, 0.5])) == -np.inf
     with pytest.raises(ToytreeError, match="posterior mass"):
         engine.posteriors(q, np.array([0.5, 0.5]))
+
+
+def test_scaled_likelihood_preserves_a_tiny_state_needed_by_later_evidence():
+    """Recompute in logs when a positive state vanishes before later conditioning."""
+    tree = toytree.tree("(a:0,b:0,c:0);")
+    evidence = np.array(
+        [
+            [-400.0, -200.0, 0.0],
+            [-400.0, -600.0, 0.0],
+            [0.0, -np.inf, -np.inf],
+            [0.0, 0.0, 0.0],
+        ]
+    )
+    engine = CTMCPruning(tree, evidence)
+    q = np.zeros((3, 3))
+    prior = np.full(3, 1 / 3)
+    assert engine.log_likelihood(q, prior) == pytest.approx(
+        -800.0 - np.log(3), abs=1e-12
+    )
+    posterior = engine.posteriors(q, prior)
+    np.testing.assert_array_equal(posterior, [[1.0, 0.0, 0.0]] * tree.nnodes)
+
+
+def test_scaled_likelihood_preserves_underflowing_soft_evidence():
+    """Finite log evidence remains informative even below exp's representable range."""
+    tree = toytree.tree("(a:0,b:0);")
+    evidence = np.array([[-1000.0, 0.0], [0.0, -np.inf], [0.0, 0.0]])
+    engine = CTMCPruning(tree, evidence)
+    assert engine.log_likelihood(
+        np.zeros((2, 2)), np.array([0.5, 0.5])
+    ) == pytest.approx(-1000.0 - np.log(2))
+
+
+def test_tiny_transition_to_weak_observation_retains_finite_likelihood():
+    """A supported transition times soft evidence may underflow ordinary arithmetic."""
+    tree = toytree.tree("(a:1,b:0);")
+    evidence = np.array(
+        [[-400.0, -np.inf, 0.0], [0.0, 0.0, 0.0], [-np.inf, 0.0, -np.inf]]
+    )
+    q = np.zeros((3, 3))
+    q[1, 0], q[1, 1] = 1e-200, -1e-200
+    ll = CTMCPruning(tree, evidence).log_likelihood(q, np.array([0.0, 1.0, 0.0]))
+    assert ll == pytest.approx(-400.0 + np.log(1e-200), abs=1e-12)
+
+
+def test_tiny_root_prior_times_weak_observation_retains_finite_likelihood():
+    """A rare root state can supply the only support compatible with evidence."""
+    tree = toytree.tree("(a:1,b:0);")
+    evidence = np.array([[-400.0, 0.0, -np.inf], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
+    prior = np.array([1e-250, 0.0, 1.0])
+    ll = CTMCPruning(tree, evidence).log_likelihood(np.zeros((3, 3)), prior)
+    assert ll == pytest.approx(-400.0 + np.log(1e-250), abs=1e-12)

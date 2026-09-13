@@ -14,6 +14,22 @@ from toytree.pcm.src.traits._ctmc_pruning import transition_matrix
 from toytree.utils import ToytreeError
 
 
+def normalize_observed_states(values):
+    """Undo Pandas float promotion of integer categories with missing values.
+
+    Only exact finite integer-valued observations are normalized. Explicit
+    state_names stay strict, and Booleans/fractional labels remain invalid.
+    """
+    return [
+        int(value)
+        if isinstance(value, (float, np.floating))
+        and np.isfinite(value)
+        and float(value).is_integer()
+        else value
+        for value in values
+    ]
+
+
 def model_name(value, parameter="model"):
     """Validate the conventional within-component rate constraint."""
     if not isinstance(value, str) or value.upper() not in {"ER", "SYM", "ARD"}:

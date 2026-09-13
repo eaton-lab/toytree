@@ -5,6 +5,8 @@ It knows nothing about how a Q matrix was parameterized or whether states
 represent observed characters, hidden regimes, or character combinations.
 """
 
+import math
+
 import numpy as np
 from scipy.linalg import expm
 from scipy.special import logsumexp
@@ -23,7 +25,8 @@ def transition_matrix(qmatrix, length):
         or not np.allclose(prob.sum(axis=1), 1.0, rtol=1e-7, atol=1e-10)
     ):
         raise ToytreeError(
-            "Invalid CTMC transition probabilities; check rates and branch-time units."
+            "Invalid CTMC transition probabilities; "
+            "check rates and branch-time units."
         )
     # Only signed roundoff is removed. In particular, do not floor small
     # positive probabilities or make impossible transitions possible.
@@ -69,7 +72,69 @@ class CTMCPruning:
         return likelihoods, messages, transitions
 
     def log_likelihood(self, qmatrix, root_prior):
-        """Return the observed-data log likelihood, or -inf if impossible."""
+        """Scale partial likelihoods, falling back to logs if a state underflows.
+
+        Every child product is rescaled before another is applied, including
+        polytomies. Structural zeros stay zero. If a mathematically positive
+        state entry underflows, recompute the complete calculation in logs:
+        that state might be the only one permitted by evidence farther up.
+        """
+        root_prior = np.asarray(root_prior, dtype=float)
+        shifts = np.max(self.evidence, axis=1)
+        if np.isneginf(shifts).any():
+            return -np.inf
+        weights = np.exp(self.evidence - shifts[:, None])
+        if np.any((weights == 0) & np.isfinite(self.evidence)):
+            return self._log_likelihood_log(qmatrix, root_prior)
+        partials = np.empty_like(weights)
+        # Batch matrix exponentials and validate the entire block once. This
+        # avoids repeating small-array validation overhead for every duration.
+        lengths = np.unique([float(n.dist) for n in self.tree[:-1]])
+        positive_lengths = lengths[lengths > 0]
+        block = expm(positive_lengths[:, None, None] * qmatrix)
+        if block.size and (
+            not np.isfinite(block).all()
+            or block.min() < -1e-12
+            or np.max(np.abs(block.sum(axis=-1) - 1.0)) > 1.001e-7
+        ):
+            raise ToytreeError(
+                "Invalid CTMC transition probabilities; "
+                "check rates and branch-time units."
+            )
+        by_length = dict(zip(positive_lengths, np.maximum(block, 0.0)))
+        by_length[0.0] = np.eye(self.nstates)
+        scale = float(shifts.sum())
+        for node in self.postorder:
+            value = weights[node.idx].copy()
+            for child in node.children:
+                length = float(child.dist)
+                transition = by_length[length]
+                descendant = partials[child.idx]
+                message = transition @ descendant
+                if np.any(message == 0):
+                    support = (transition > 0) @ (descendant > 0)
+                    if np.any((message == 0) & support):
+                        return self._log_likelihood_log(qmatrix, root_prior)
+                positive = (value > 0) & (message > 0)
+                value *= message
+                if np.any((value == 0) & positive):
+                    return self._log_likelihood_log(qmatrix, root_prior)
+                normalizer = float(value.max())
+                if normalizer == 0:
+                    return -np.inf
+                value /= normalizer
+                scale += math.log(normalizer)
+            partials[node.idx] = value
+        weighted = root_prior * partials[self.tree.treenode.idx]
+        if np.any(
+            (weighted == 0) & (root_prior > 0) & (partials[self.tree.treenode.idx] > 0)
+        ):
+            return self._log_likelihood_log(qmatrix, root_prior)
+        total = float(weighted.sum())
+        return scale + math.log(total) if total > 0 else -np.inf
+
+    def _log_likelihood_log(self, qmatrix, root_prior):
+        """Retain every finite state log weight when scaled arithmetic underflows."""
         likelihoods, _, _ = self.messages(qmatrix)
         with np.errstate(divide="ignore"):
             return float(

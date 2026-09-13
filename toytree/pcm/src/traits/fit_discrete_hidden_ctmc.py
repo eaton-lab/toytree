@@ -22,6 +22,7 @@ from toytree.pcm.src.traits._ctmc_fit import (
     RateConstraints,
     fit_rates,
     model_name,
+    normalize_observed_states,
     observation_fingerprint,
     pair_key,
     root_specification,
@@ -84,7 +85,7 @@ def _observations(tree, data, nstates, nhidden, state_names, hidden_names):
     if state_names is None and isinstance(data, pd.Series):
         state_names = data.attrs.get("state_names")
     series = align_series(tree, data)
-    observed = series.dropna().tolist()
+    observed = normalize_observed_states(series.dropna().tolist())
     # Validate observed types before membership checks (True must not alias 1).
     if observed:
         unique = pd.unique(np.asarray(observed, dtype=object)).tolist()

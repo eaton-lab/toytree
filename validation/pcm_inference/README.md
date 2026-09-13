@@ -764,3 +764,64 @@ checks and the isolated Zensical build pass. The protected working notebooks
 remain untouched. The supplied-regime family is complete for its documented
 BM and shared-diffusion/shared-attraction OU structures; correlated discrete
 characters are next in the roadmap.
+
+### Correlated binary characters: implementation and exact gates
+
+The third family now implements `fit_discrete_correlated_ctmc`,
+`infer_ancestral_states_discrete_correlated_ctmc`, and
+`simulate_discrete_correlated_trait`. The independent model has four
+forward/reverse rates; the dependent model has eight rates conditional on the
+other character. Only one character changes in an instantaneous event. Joint
+states remain tuples in the Cartesian product of ordered named columns.
+Partial missingness leaves compatible joint states; internal components are
+fixed observed evidence. Reconstruction returns per-character marginals and
+a separate labeled joint-posterior table, at the fitted parameters.
+
+Twenty-four stored phytools 2.4.4 fixtures reevaluate `fitPagel` fitted Q
+likelihoods and compare separately computed `ancr.fitMk` joint-state node
+probabilities, matching three tree shapes, two branch scales, both candidate
+models and uniform/nonuniform fixed root priors. They agree within 1e-8. This
+is fixed-Q/ancestral agreement, not equality of optimized solutions or a claim
+of greater statistical accuracy than R. The generation script and versions
+are stored with the fixtures.
+
+The 141 prestudy checks cover paired enumeration/factorization, labels,
+missingness, all-zero-tree identifiability, generator contracts, matched R
+references, existing hidden/ordinary CTMCs, stochastic mapping, and study
+checkpoint/failure logic. A reproduced Pandas missing-value promotion defect
+is corrected for both paired and hidden observations: exact integer-valued
+floats are normalized as observations; explicit state names remain strict,
+and Booleans/fractional categories are still rejected.
+
+Repeated likelihood evaluation uses per-child scaling and batched transition
+matrix validation. If a positive state entry underflows, it recomputes in the
+existing log domain; tests include weak soft evidence, tiny transitions,
+tiny root priors and a state required by later observations. Structural zeros
+remain exact. [Local timing](results-compound-pruning-benchmark.json) compares
+these two internal likelihood paths at identical Q. It is neither a timing
+test gate nor an R runtime comparison.
+
+The `correlated` recovery suite generates independent Gillespie histories for
+four scenarios: independent/dependent rates with balanced or rare prevalence.
+Every eleventh tip lacks its second component. Both models use the same fixed
+joint root prior and rate bounds. Three-start fits retry with ten starts for
+convergence or nesting problems; the same policy applies to observed and
+bootstrap datasets. Every attempt remains inspectable.
+
+Confirmation will use 256 64-tip datasets. A **bootstrap pilot** on the first
+16 datasets per scenario uses 49 null draws each (p-value increments of 0.02),
+with exactly preserved missingness. This is a deliberately limited calibration
+diagnostic, not evidence of precise nominal Type-I error or power. Its null
+generator uses independent analytic binary transitions, avoiding infeasible
+Gillespie loops at saturated fitted rates without clipping those rates.
+Each bootstrap fit pair is checkpointed with the null-Q/prior/missingness
+fingerprint. Failed draws stay in the denominator through best/worst p-value
+bounds; those bounds are not confidence intervals. Selected outer-task failures
+also remain in the calibration denominator with unresolved [0, 1] bounds. Quick mode uses eight
+24-tip datasets per scenario, with nine-draw pipeline checks on the first two;
+it cannot produce a p-value below 0.05 and is not a calibration estimate.
+
+The dedicated page, completed studies and full integration remain pending
+for this family. Earlier hidden/regime studies keep their historical source
+provenance; new shared-CTMC changes will receive current integration and a
+hidden quick regression study as well.
