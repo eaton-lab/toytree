@@ -1,0 +1,33 @@
+{
+  "config": {
+    "mode": "quick",
+    "ntips": 24,
+    "repetitions": 8,
+    "seed": 20260912,
+    "suites": [
+      "exact"
+    ]
+  },
+  "failed_tasks": [],
+  "git_commit": "712c2f307f8c245a73a76b77e67d670f2ed994bf",
+  "kind": "exact numerical correctness gates",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "ebf25fc6088c344b824ed62ca8797b92a085a7e70286c3eb012bccab8c93beda",
+    "toytree": "3.1.0.dev1"
+  },
+  "summaries": {
+    "exact/numerical_gates": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 1,
+      "parameters": {},
+      "seconds_total": 4.82015938591212
+    }
+  }
+}

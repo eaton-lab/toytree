@@ -113,7 +113,6 @@ nav:
           - consensus trees: infer-consensus.md
           - neighbor joining: infer-neighbor-joining.md
           - upgma: infer-upgma.md
-          - parsimony indices: pcm-parsimony-CI-RI.md
           - duplication loss coalescence: infer-dlc.md
 
       - '[pcm]':
@@ -132,6 +131,7 @@ nav:
           - stochastic map: pcm-stochastic-mapping.md
           - phylogenetic anova: pcm-anova.md
           - phylogenetic signal: phylogenetic_signal.md
+          - parsimony indices: pcm-parsimony-CI-RI.md
           - vcv matrix: pcm-covariance.md
           - independent contrasts: pcm-pic.md
 
