@@ -1,0 +1,1230 @@
+{
+  "config": {
+    "mode": "quick",
+    "ntips": 24,
+    "repetitions": 8,
+    "seed": 20260912,
+    "suites": [
+      "hidden"
+    ]
+  },
+  "failed_tasks": [],
+  "git_commit": "c4218af11bfe9f142dd094680e429a836375a7d1",
+  "kind": "empirical diagnostics; not exact correctness gates",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "d0ddd46cd38526c350f697db7008f70085e9b155cb0643151e2abe7849fe3dc3",
+    "toytree": "3.1.0.dev1"
+  },
+  "summaries": {
+    "hidden/homogeneous": {
+      "ancestral_probabilities": {
+        "datasets_with_ancestral_output": 8,
+        "hidden_model": {
+          "all": {
+            "brier_score": 0.0490134009594005,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.007232286167616025,
+                "n": 50,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.35035560628616247,
+                "n": 5,
+                "observed_frequency": 0.0,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.45843311176847373,
+                "n": 5,
+                "observed_frequency": 0.2,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7087533912260409,
+                "n": 5,
+                "observed_frequency": 0.6,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9533944307399804,
+                "n": 75,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.09273386027999353,
+            "misclassification": 0.02142857142857143,
+            "n_nodes": 140,
+            "zero_probability_errors": 0
+          },
+          "deep": {
+            "brier_score": 0.07101173800636498,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.007271943911307318,
+                "n": 24,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.35035560628616247,
+                "n": 5,
+                "observed_frequency": 0.0,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.45843311176847373,
+                "n": 5,
+                "observed_frequency": 0.2,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.6959932412450611,
+                "n": 2,
+                "observed_frequency": 0.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9541043070776022,
+                "n": 49,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.12300252109241225,
+            "misclassification": 0.03529411764705882,
+            "n_nodes": 85,
+            "zero_probability_errors": 0
+          },
+          "recent": {
+            "brier_score": 0.015015970977728102,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.007195679019593295,
+                "n": 26,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7172601578800274,
+                "n": 3,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9520565868729236,
+                "n": 26,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.04595502084261915,
+            "misclassification": 0.0,
+            "n_nodes": 55,
+            "zero_probability_errors": 0
+          }
+        },
+        "homogeneous_model": {
+          "all": {
+            "brier_score": 0.04331563805636015,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.007216067019181229,
+                "n": 50,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.3441633534878462,
+                "n": 5,
+                "observed_frequency": 0.0,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.4584553298464413,
+                "n": 5,
+                "observed_frequency": 0.2,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7154634595766122,
+                "n": 2,
+                "observed_frequency": 0.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9726145273364256,
+                "n": 78,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.07582093711939183,
+            "misclassification": 0.02142857142857143,
+            "n_nodes": 140,
+            "zero_probability_errors": 0
+          },
+          "deep": {
+            "brier_score": 0.07010875163236942,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.007258109067925148,
+                "n": 24,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.3441633534878462,
+                "n": 5,
+                "observed_frequency": 0.0,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.4584553298464413,
+                "n": 5,
+                "observed_frequency": 0.2,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7154634595766122,
+                "n": 2,
+                "observed_frequency": 0.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.966617510291475,
+                "n": 49,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.11647064605345549,
+            "misclassification": 0.03529411764705882,
+            "n_nodes": 85,
+            "zero_probability_errors": 0
+          },
+          "recent": {
+            "brier_score": 0.001908098893436758,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.007177258974186843,
+                "n": 26,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9827474182054801,
+                "n": 29,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.01299865967583891,
+            "misclassification": 0.0,
+            "n_nodes": 55,
+            "zero_probability_errors": 0
+          }
+        }
+      },
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "fast_observed_rate": {
+          "bias": 3671.411027628907,
+          "median": 0.7750928167656069,
+          "n_finite": 8,
+          "rmse": 10346.933626984375
+        },
+        "slow_observed_rate": {
+          "bias": -0.23973007605948476,
+          "median": 0.0890482697739183,
+          "n_finite": 8,
+          "rmse": 0.2991138089941183
+        },
+        "start_loglik_range": {
+          "median": 0.494308800448211,
+          "n_finite": 8
+        },
+        "switching_rate": {
+          "bias": 14.048737565300044,
+          "median": 1.3554798228700855,
+          "n_finite": 8,
+          "rmse": 26.117016870560974
+        }
+      },
+      "seconds_total": 59.717333456734195
+    },
+    "hidden/misspecified": {
+      "ancestral_probabilities": {
+        "datasets_with_ancestral_output": 8,
+        "hidden_model": {
+          "all": {
+            "brier_score": 0.33792653917235654,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.021493037098013045,
+                "n": 28,
+                "observed_frequency": 0.03571428571428571,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.32016019320771644,
+                "n": 1,
+                "observed_frequency": 0.0,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7612410071875175,
+                "n": 23,
+                "observed_frequency": 0.9130434782608695,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9660483308377029,
+                "n": 88,
+                "observed_frequency": 0.7272727272727273,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.6496713477422972,
+            "misclassification": 0.19285714285714287,
+            "n_nodes": 140,
+            "zero_probability_errors": 0
+          },
+          "deep": {
+            "brier_score": 0.4186995795264997,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.00319715655595768,
+                "n": 7,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.772581423358122,
+                "n": 20,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9635482115366277,
+                "n": 57,
+                "observed_frequency": 0.6666666666666666,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.7444740158914742,
+            "misclassification": 0.2261904761904762,
+            "n_nodes": 84,
+            "zero_probability_errors": 0
+          },
+          "recent": {
+            "brier_score": 0.21676697864114156,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.027591663945364837,
+                "n": 21,
+                "observed_frequency": 0.047619047619047616,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.32016019320771644,
+                "n": 1,
+                "observed_frequency": 0.0,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.6856382327168219,
+                "n": 3,
+                "observed_frequency": 0.3333333333333333,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9706453243912926,
+                "n": 31,
+                "observed_frequency": 0.8387096774193549,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.5074673455185316,
+            "misclassification": 0.14285714285714285,
+            "n_nodes": 56,
+            "zero_probability_errors": 0
+          }
+        },
+        "homogeneous_model": {
+          "all": {
+            "brier_score": 0.2834165373711509,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.023185868218792465,
+                "n": 28,
+                "observed_frequency": 0.03571428571428571,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.26291666903236444,
+                "n": 1,
+                "observed_frequency": 0.0,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.5079565307987965,
+                "n": 40,
+                "observed_frequency": 0.575,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9863343087620027,
+                "n": 71,
+                "observed_frequency": 0.8732394366197183,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.5423014920392433,
+            "misclassification": 0.2714285714285714,
+            "n_nodes": 140,
+            "zero_probability_errors": 0
+          },
+          "deep": {
+            "brier_score": 0.3657989839911156,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.003197151352446314,
+                "n": 7,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.5084758742039075,
+                "n": 34,
+                "observed_frequency": 0.6470588235294118,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9866384643613557,
+                "n": 43,
+                "observed_frequency": 0.8372093023255814,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.6111419895783073,
+            "misclassification": 0.36904761904761907,
+            "n_nodes": 84,
+            "zero_probability_errors": 0
+          },
+          "recent": {
+            "brier_score": 0.15984286744120402,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.029848773840907856,
+                "n": 21,
+                "observed_frequency": 0.047619047619047616,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.26291666903236444,
+                "n": 1,
+                "observed_frequency": 0.0,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.5050135848365006,
+                "n": 6,
+                "observed_frequency": 0.16666666666666666,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9858672126629964,
+                "n": 28,
+                "observed_frequency": 0.9285714285714286,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.4390407457306473,
+            "misclassification": 0.125,
+            "n_nodes": 56,
+            "zero_probability_errors": 0
+          }
+        }
+      },
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "fast_observed_rate": {
+          "median": 0.373723297948047,
+          "n_finite": 8
+        },
+        "slow_observed_rate": {
+          "median": 0.09612159230000715,
+          "n_finite": 8
+        },
+        "start_loglik_range": {
+          "median": 0.6880900712528009,
+          "n_finite": 8
+        },
+        "switching_rate": {
+          "median": 0.6307201250245823,
+          "n_finite": 8
+        }
+      },
+      "seconds_total": 40.555978764779866
+    },
+    "hidden/strong": {
+      "ancestral_probabilities": {
+        "datasets_with_ancestral_output": 8,
+        "hidden_model": {
+          "all": {
+            "brier_score": 0.2089272218089261,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.07946649833387458,
+                "n": 24,
+                "observed_frequency": 0.25,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.31057023763421926,
+                "n": 10,
+                "observed_frequency": 0.2,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.5033115805159382,
+                "n": 28,
+                "observed_frequency": 0.5714285714285714,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7105217358741583,
+                "n": 12,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9828974535894895,
+                "n": 66,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.33061952133928735,
+            "misclassification": 0.08571428571428572,
+            "n_nodes": 140,
+            "zero_probability_errors": 0
+          },
+          "deep": {
+            "brier_score": 0.18687694728478557,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.11524432033849753,
+                "n": 9,
+                "observed_frequency": 0.2222222222222222,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.33003524016654584,
+                "n": 6,
+                "observed_frequency": 0.16666666666666666,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.4941634080462359,
+                "n": 21,
+                "observed_frequency": 0.6190476190476191,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7222531102714826,
+                "n": 5,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.983457224572878,
+                "n": 43,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.2888438958231572,
+            "misclassification": 0.03571428571428571,
+            "n_nodes": 84,
+            "zero_probability_errors": 0
+          },
+          "recent": {
+            "brier_score": 0.24200263359513682,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.0579998051311008,
+                "n": 15,
+                "observed_frequency": 0.26666666666666666,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.28137273383572925,
+                "n": 4,
+                "observed_frequency": 0.25,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.530756097925045,
+                "n": 7,
+                "observed_frequency": 0.42857142857142855,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7021421827332122,
+                "n": 7,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9818509252292416,
+                "n": 23,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.39328295961348264,
+            "misclassification": 0.16071428571428573,
+            "n_nodes": 56,
+            "zero_probability_errors": 0
+          }
+        },
+        "homogeneous_model": {
+          "all": {
+            "brier_score": 0.208927230422341,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.07946650926424116,
+                "n": 24,
+                "observed_frequency": 0.25,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.3105703632884245,
+                "n": 10,
+                "observed_frequency": 0.2,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.5033116264803957,
+                "n": 28,
+                "observed_frequency": 0.5714285714285714,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7105217801300672,
+                "n": 12,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9828974548741611,
+                "n": 66,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.33061954064108373,
+            "misclassification": 0.08571428571428572,
+            "n_nodes": 140,
+            "zero_probability_errors": 0
+          },
+          "deep": {
+            "brier_score": 0.18687694615699288,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.11524420934100593,
+                "n": 9,
+                "observed_frequency": 0.2222222222222222,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.33003528347445366,
+                "n": 6,
+                "observed_frequency": 0.16666666666666666,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.49416344419732156,
+                "n": 21,
+                "observed_frequency": 0.6190476190476191,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7222531721493624,
+                "n": 5,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9834572332065279,
+                "n": 43,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.2888438881834982,
+            "misclassification": 0.03571428571428571,
+            "n_nodes": 84,
+            "zero_probability_errors": 0
+          },
+          "recent": {
+            "brier_score": 0.24200265682036312,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.05799988921818232,
+                "n": 15,
+                "observed_frequency": 0.26666666666666666,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": 0.28137298300938085,
+                "n": 4,
+                "observed_frequency": 0.25,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": 0.5307561733296183,
+                "n": 7,
+                "observed_frequency": 0.42857142857142855,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7021422144019992,
+                "n": 7,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9818509127745192,
+                "n": 23,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.39328301932746196,
+            "misclassification": 0.16071428571428573,
+            "n_nodes": 56,
+            "zero_probability_errors": 0
+          }
+        }
+      },
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "fast_observed_rate": {
+          "bias": -0.8298381855860222,
+          "median": 0.495922534791261,
+          "n_finite": 8,
+          "rmse": 1.2022299164290675
+        },
+        "slow_observed_rate": {
+          "bias": 0.690160609701407,
+          "median": 0.4959221223173743,
+          "n_finite": 8,
+          "rmse": 1.1104251282965274
+        },
+        "start_loglik_range": {
+          "median": 0.7685509778128461,
+          "n_finite": 8
+        },
+        "switching_rate": {
+          "bias": 43.933159484142394,
+          "median": 1.1132579143563486,
+          "n_finite": 8,
+          "rmse": 113.45319432676776
+        }
+      },
+      "seconds_total": 49.09069624613039
+    },
+    "hidden/weak": {
+      "ancestral_probabilities": {
+        "datasets_with_ancestral_output": 8,
+        "hidden_model": {
+          "all": {
+            "brier_score": 0.07170280138797862,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.017148156680605722,
+                "n": 41,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7404583214947117,
+                "n": 7,
+                "observed_frequency": 0.42857142857142855,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9719356841961347,
+                "n": 92,
+                "observed_frequency": 0.967391304347826,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.11372014268274173,
+            "misclassification": 0.05,
+            "n_nodes": 140,
+            "zero_probability_errors": 0
+          },
+          "deep": {
+            "brier_score": 0.11896107348031697,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.027294240065303007,
+                "n": 14,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7419945952213767,
+                "n": 6,
+                "observed_frequency": 0.3333333333333333,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9648400825076108,
+                "n": 62,
+                "observed_frequency": 0.9516129032258065,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.1810508392655674,
+            "misclassification": 0.08536585365853659,
+            "n_nodes": 82,
+            "zero_probability_errors": 0
+          },
+          "recent": {
+            "brier_score": 0.0048893822229485375,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.01188722455520713,
+                "n": 27,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7312406791347209,
+                "n": 1,
+                "observed_frequency": 1.0,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9865999276857514,
+                "n": 30,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.018528468203574386,
+            "misclassification": 0.0,
+            "n_nodes": 58,
+            "zero_probability_errors": 0
+          }
+        },
+        "homogeneous_model": {
+          "all": {
+            "brier_score": 0.0688954122838264,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.0145104108119181,
+                "n": 41,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7461896418922307,
+                "n": 6,
+                "observed_frequency": 0.16666666666666666,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9715728195149673,
+                "n": 93,
+                "observed_frequency": 0.978494623655914,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.10882006902827357,
+            "misclassification": 0.05,
+            "n_nodes": 140,
+            "zero_probability_errors": 0
+          },
+          "deep": {
+            "brier_score": 0.11607963065577433,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.02470099564922975,
+                "n": 14,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": 0.7461896418922307,
+                "n": 6,
+                "observed_frequency": 0.16666666666666666,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9646370398521745,
+                "n": 62,
+                "observed_frequency": 0.967741935483871,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.17682640484706846,
+            "misclassification": 0.08536585365853659,
+            "n_nodes": 82,
+            "zero_probability_errors": 0
+          },
+          "recent": {
+            "brier_score": 0.002186689757969003,
+            "calibration": [
+              {
+                "lower": 0.0,
+                "mean_probability": 0.009226403859237987,
+                "n": 27,
+                "observed_frequency": 0.0,
+                "upper": 0.2
+              },
+              {
+                "lower": 0.2,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.4
+              },
+              {
+                "lower": 0.4,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.6
+              },
+              {
+                "lower": 0.6,
+                "mean_probability": null,
+                "n": 0,
+                "observed_frequency": null,
+                "upper": 0.8
+              },
+              {
+                "lower": 0.8,
+                "mean_probability": 0.9854443788405526,
+                "n": 31,
+                "observed_frequency": 1.0,
+                "upper": 1.0
+              }
+            ],
+            "log_loss": 0.012673180456873913,
+            "misclassification": 0.0,
+            "n_nodes": 58,
+            "zero_probability_errors": 0
+          }
+        }
+      },
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "fast_observed_rate": {
+          "bias": -0.05427804665644862,
+          "median": 0.3796309536257235,
+          "n_finite": 8,
+          "rmse": 0.3393199916899145
+        },
+        "slow_observed_rate": {
+          "bias": -0.015476972771510313,
+          "median": 0.2862130818071137,
+          "n_finite": 8,
+          "rmse": 0.22404457412135254
+        },
+        "start_loglik_range": {
+          "median": 0.356794515888752,
+          "n_finite": 8
+        },
+        "switching_rate": {
+          "bias": 1.1030049438843863,
+          "median": 0.5034740975998533,
+          "n_finite": 8,
+          "rmse": 1.9768743017937909
+        }
+      },
+      "seconds_total": 79.77493682107888
+    }
+  }
+}

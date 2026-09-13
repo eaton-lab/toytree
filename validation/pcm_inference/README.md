@@ -568,3 +568,39 @@ and preserve impossible transitions and very small positive probabilities.
 The focused core, CTMC, simulator, stochastic-mapping and hardening run passes
 145 tests. Hidden-rate public methods, studies and documentation follow next;
 the remaining character families still have proposed APIs only.
+
+
+#### Hidden-rate CTMC fitting and reconstruction
+
+The public hidden-rate fitter, reconstructor and paired simulator are now
+implemented. The observed-major compound Q uses independent ER/SYM/ARD rates
+within each regime and hidden switching shared across observed states. Exact
+fixed zeros, missing/internal evidence, explicit root priors, seeded restarts,
+all-start diagnostics and fingerprint-checked reuse are supported. Observed,
+hidden and compound posterior tuples retain their declared order.
+
+The focused run passes **198 tests**, including 53 hidden-model checks.
+`generate_r_hidden_references.R` generated 36 corHMM 2.8 fixed-parameter
+likelihood and internal-posterior fixtures spanning two/three observed states,
+three rate constraints, two root priors and three tree shapes. All agree after
+explicit ordering conversion. corHMM's root-only star reconstruction raised
+a dimension-dropping error, so the matched multifurcating fixtures have two
+internal nodes; independent large-star tests remain present. This comparison
+does not establish optimizer parity or a statistical/runtime advantage.
+
+The independent study generator uses exponential event waiting times, with
+homogeneous, weak, strong and misspecified hidden-rate scenarios. Its 32-task
+[quick study](results-hidden-quick.json) completed without task errors; all
+selected fits converged. The small study does not show a universal ancestral
+accuracy benefit. Homogeneous and weak scenarios had slightly poorer pooled
+Brier/log scores under the hidden model, while the misspecified scenario had
+lower classification error but poorer probability scores. Nodes within a tree
+are dependent, and node-depth summaries and calibration bins remain available.
+Confirmation and the dedicated documentation page are still in progress.
+
+```bash
+python validation/pcm_inference/run_validation.py --suite hidden --mode quick --stage fit --ncores 4
+python validation/pcm_inference/run_validation.py --suite hidden --mode quick --stage score --output validation/pcm_inference/results-hidden-quick.json
+python validation/pcm_inference/run_validation.py --suite hidden --mode confirmation --stage fit --ncores 4
+python validation/pcm_inference/run_validation.py --suite hidden --mode confirmation --stage score --output validation/pcm_inference/results-hidden-confirmation.json
+```

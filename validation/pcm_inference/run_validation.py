@@ -6,19 +6,21 @@ studies report recovery diagnostics, including failures and weak identification;
 no favorable-simulation acceptance threshold is applied to recovery metrics.
 """
 
+# ruff: noqa: E402
+# Environment and repository path must be set before numerical imports.
 from __future__ import annotations
 
 import argparse
 import ast
-from concurrent.futures import ProcessPoolExecutor, as_completed
 import hashlib
 import json
 import os
-from pathlib import Path
 import platform
 import subprocess
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
 
 # Avoid BLAS oversubscription in task-level multiprocessing.
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -28,11 +30,13 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 import pandas as pd
 import scipy
+
 import toytree
 from validation.pcm_inference.references import path_covariance
 
 HERE = Path(__file__).resolve().parent
 SUITES = {
+    "hidden": ["homogeneous", "weak", "strong", "misspecified"],
     "exact": ["numerical_gates"],
     "gaussian": ["BM", "OU", "EB", "PGLS"],
     "signal": ["K", "lambda", "lambda_error"],
@@ -55,6 +59,7 @@ class StripDocstrings(ast.NodeTransformer):
     """Hash executable syntax so notebook/docstring edits do not invalidate fits."""
 
     def visit(self, node):
+        """Strip documentation nodes before serializing executable syntax."""
         node = super().visit(node)
         if isinstance(
             node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
@@ -76,6 +81,8 @@ def provenance():
             ROOT / "tests/pcm/test_inference_hardening.py",
             ROOT / "tests/pcm/test_pgls_anova.py",
             ROOT / "tests/pcm/test_parsimony_indices.py",
+            ROOT / "tests/pcm/test_ctmc_pruning.py",
+            ROOT / "tests/pcm/test_discrete_hidden_ctmc.py",
         ]
     )
     for path in paths:
@@ -155,6 +162,8 @@ def fit_task(task):
                     "tests/pcm/test_inference_hardening.py",
                     "tests/pcm/test_pgls_anova.py",
                     "tests/pcm/test_parsimony_indices.py",
+                    "tests/pcm/test_ctmc_pruning.py",
+                    "tests/pcm/test_discrete_hidden_ctmc.py",
                     "-q",
                 ],
                 cwd=ROOT,
@@ -291,6 +300,10 @@ def fit_task(task):
                 },
                 truth={"q01": 0.7, "q10": 1.1 if model == "ARD" else 0.7},
             )
+        elif suite == "hidden":
+            from validation.pcm_inference.character_validation import hidden_task
+
+            record.update(hidden_task(tree, units, model, rng, streams[2]))
         elif suite == "anova":
             # Independent path-incidence Gaussian generator, not simulate_pgls_trait.
             V = path_covariance(tree)
@@ -447,6 +460,12 @@ def score(tasks, config, source):
                     metrics["wald_95_coverage"] = float(np.mean(covered))
                     metrics["coverage_n"] = len(covered)
             entry["parameters"][parameter] = metrics
+        if key.startswith("hidden/"):
+            from validation.pcm_inference.character_validation import (
+                score_ancestral_probabilities,
+            )
+
+            entry["ancestral_probabilities"] = score_ancestral_probabilities(group)
         if key.startswith("anova/"):
             from scipy.stats import binomtest
 

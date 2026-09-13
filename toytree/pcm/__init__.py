@@ -22,6 +22,12 @@ import importlib
 # Keep this mapping explicit so the package-level API remains stable while the
 # implementation stays lazy. This mirrors the existing eager import order.
 _MODULE_EXPORTS = {
+    "toytree.pcm.src.sim.sim_discrete_hidden": ["simulate_discrete_hidden_trait"],
+    "toytree.pcm.src.traits.fit_discrete_hidden_ctmc": [
+        "PCMDiscreteHiddenCTMCFitResult",
+        "fit_discrete_hidden_ctmc",
+        "infer_ancestral_states_discrete_hidden_ctmc",
+    ],
     "toytree.pcm.src.traits.parsimony": ["consistency_and_retention_indices"],
     "toytree.pcm.src.phylolinalg.pgls_anova": ["pgls_anova", "PCMPGLSAnovaResult"],
     "toytree.pcm.src.diversification.diversification": [
