@@ -43,8 +43,14 @@ def main():
         ).strip(),
         provenance=provenance(),
         platform=platform.platform(),
-        design="unittree seed=42; cyclic tip states; permutation seed=12; one timing per case",
-        limitations="Local workload measurement; no statistical or cross-language performance claim.",
+        design=(
+            "unittree seed=42; cyclic tip states; "
+            "permutation seed=12; one timing per case"
+        ),
+        limitations=(
+            "Local workload measurement; no statistical or "
+            "cross-language performance claim."
+        ),
         measurements=rows,
     )
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

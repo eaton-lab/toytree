@@ -483,7 +483,11 @@ def score(tasks, config, source):
     return dict(
         config=config,
         provenance=source,
-        kind="empirical diagnostics; not exact correctness gates",
+        kind=(
+            "exact numerical correctness gates"
+            if all(task["suite"] == "exact" for task in tasks)
+            else "empirical diagnostics; not exact correctness gates"
+        ),
         failed_tasks=[
             dict(id=r["task"]["id"], error=r["error"]) for r in records if "error" in r
         ],
