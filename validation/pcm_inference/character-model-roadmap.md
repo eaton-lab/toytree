@@ -4,9 +4,10 @@ Status: implementation active, 2026-09-13. Hidden-rate CTMC simulation, fitting
 and reconstruction are implemented, with a completed confirmation study and
 a dedicated executed page. Supplied-regime BM/OU implementation, Gaussian/R gates, recovery studies,
 and its dedicated executed page are also complete.
-Correlated binary CTMC implementation and exact/R gates are in place; its
-recovery and documentation milestone is in progress. The multivariate and
-threshold families remain proposals.
+Correlated binary CTMC implementation, exact/R gates, final-source quick
+studies, and its executed dedicated page are in place. Its confirmation and
+bootstrap pilot remain in progress; the page labels that validation status
+explicitly. The multivariate and threshold families remain proposals.
 See the [implementation record](README.md#character-model-implementation-progress)
 for current validation evidence and milestone status.
 Each stage should be implemented and validated separately before the next

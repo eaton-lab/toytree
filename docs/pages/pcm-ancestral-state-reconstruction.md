@@ -3217,7 +3217,9 @@ The dedicated hidden-rate page includes simulation, model comparison, joint and 
 
 [Supplied continuous BM/OU regimes](pcm-fit-continuous-regime.md) now support different diffusion rates or optima on an explicitly supplied branch history, with known measurement error and conditional Gaussian reconstruction. Their dedicated page explains the incoming-edge convention, root treatment, matched OUwie likelihood checks, and ancestral-interval recovery study.
 
-Correlated discrete characters, multivariate continuous models, and threshold models are the next families in the [implementation roadmap](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/character-model-roadmap.md). Their fitting and reconstruction APIs remain proposals at this stage.
+[Correlated binary characters](pcm-fit-discrete-correlated.md) now support joint evolution of two observed characters, comparing four independent directional rates with eight rates conditional on the other character. Their reconstruction returns both the four-state joint probabilities and the two per-character marginals. The dedicated page explains conditional rates, missing components and matched phytools reference calculations.
+
+Multivariate continuous models and threshold models are the next families in the [implementation roadmap](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/character-model-roadmap.md). Their fitting and reconstruction APIs remain proposals at this stage.
 
 ## References
 

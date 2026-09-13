@@ -125,6 +125,7 @@ nav:
               - PGLM responses: pcm-simulate-pglm.md
           - fit discrete CTMC: pcm-fit-discrete.md
           - hidden-rate discrete CTMC: pcm-fit-discrete-hidden.md
+          - correlated binary characters: pcm-fit-discrete-correlated.md
           - fit continuous ML: pcm-fit-continuous.md
           - continuous evolutionary regimes: pcm-fit-continuous-regime.md
           - fit pgls (Gaussian): pgls.md

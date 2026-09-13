@@ -867,3 +867,49 @@ retaining completed bootstrap pairs. That confirmation remains a study of
 `7e79b68`, source hash `66af9d7e...`, and will be scored from that worktree.
 Final-source quick checks and integration will validate the subnormal correction
 separately. The earlier quick results above precede this correction.
+
+At precision-fix commit `46093bf`, final integration reports **2,061 passed,
+six skipped, and only the same intermittent network-parser failure**. The
+[final correlated quick study](results-correlated-final-quick.json) and
+[final hidden quick regression](results-hidden-correlated-final-quick.json)
+complete 64 datasets with all observed-data fits converged and zero task
+errors. Every scored statistical summary is exactly unchanged from the
+pre-subnormal-fix quick studies (runtime and provenance are excluded from that
+comparison). Final numerical source hash:
+`f7c8331af9a44f4c46e9322dbb83662a6d4b9a5dfe3c40ac1ee0ef03bca27c5e`.
+
+The dedicated correlated notebook/page and cross-links pass an isolated
+Zensical build. Chromium inspection verifies the page layout; all ten tables
+in that inspected draft were contained within the article, clear of the
+navigation sidebar. Figure inspection corrected rotated long rate labels
+and explicitly bounded the logarithmic rate axis above zero. The final
+notebook adds enlarged internal probability pies and a separate four-state
+joint reconstruction drawing. Its validation section still labels the
+confirmation/bootstrap pilot as ongoing; it will be revised from completed
+scores before this family's completion commit.
+
+The final-source correlated notebook executes **17 code cells** and contains
+**five inspected figures**: paired observed tiles, generating/fitted rate
+contrasts, marginal ancestral pies, joint ancestral pies, and an independent
+simulation. It is published with explicit interim study status, references,
+actual seeded interpretations and smaller missingness/irreversibility examples.
+Local links, notebook output checks and the updated isolated documentation
+build pass. The source/page can now be reviewed while confirmation continues.
+
+To resume or score the frozen confirmation, use its checkout and the original
+cache (do not switch numerical source mid-study):
+
+```bash
+cd /tmp/toytree-correlated-7e79b68
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  /home/deren/miniconda3/envs/toytree-dev/bin/python \
+  -m validation.pcm_inference.run_validation \
+  --suite correlated --mode confirmation --stage fit --ncores 8 \
+  --cache /home/deren/Documents/tools/toytree/validation/pcm_inference/cache-v1
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  /home/deren/miniconda3/envs/toytree-dev/bin/python \
+  -m validation.pcm_inference.run_validation \
+  --suite correlated --mode confirmation --stage score \
+  --cache /home/deren/Documents/tools/toytree/validation/pcm_inference/cache-v1 \
+  --output /home/deren/Documents/tools/toytree/validation/pcm_inference/results-correlated-confirmation.json
+```

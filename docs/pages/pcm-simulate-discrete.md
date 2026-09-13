@@ -327,6 +327,12 @@ A single character can contain little information about a fast transition rate, 
 
 No direct R benchmark or claim of better performance than an R discrete-character simulator or fitter is established here. The validation evidence concerns the stated CTMC distribution and the recorded fitting experiments. Node states also do not record every event within branches; use [stochastic mapping](pcm-stochastic-mapping.md) for histories conditional on observed states.
 
+## Simulating paired or hidden components
+
+The examples above concern one observed character. When the rate of one observed binary character depends on the other, use `simulate_discrete_correlated_trait`. It generates two named columns from a four-state direct-rate matrix. The [correlated evolution page](pcm-fit-discrete-correlated.md) develops a complete simulation → drawing → independent/dependent model comparison → ancestral reconstruction example, including how to interpret the conditional transition rates.
+
+When a character changes at different rates in an unobserved regime, use `simulate_discrete_hidden_trait`. Its output includes both the observed character and hidden regime at nodes, allowing simulation studies to retain the unobserved truth. The [hidden-rate page](pcm-fit-discrete-hidden.md) shows how to fit the observed character alone and reconstruct both components. In either case, slice the tip observations before fitting unless internal states really are known.
+
 ## References
 
 - Lewis, P. O. (2001). [A likelihood approach to estimating phylogeny from discrete morphological character data](https://pubmed.ncbi.nlm.nih.gov/12116640/). *Systematic Biology*, 50, 913–925. Discrete-character Markov modeling; its phylogeny-estimation context differs from simulating on a supplied tree here.
