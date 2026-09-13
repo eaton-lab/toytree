@@ -657,3 +657,44 @@ integration reports **1,970 passed, six skipped, and the same one pre-existing
 network-parser failure** (`test_single_admixture_edge`, gamma 0.49 vs 0.51).
 No new full-suite failure was introduced. Supplied-regime continuous models
 are the next implementation milestone.
+
+### Supplied continuous regimes: implementation and exact gates
+
+The second family now provides `fit_continuous_regime_ml` and
+`infer_ancestral_states_continuous_regime_ml`, with the existing
+`simulate_continuous_trait` as its generative partner. BM supports separate
+or shared diffusion rates. OU supports separate or shared optima, with common
+attraction and diffusion; other sharing patterns require later validation.
+The incoming child's regime applies to the entire branch. A known root is
+fixed; otherwise BM estimates a root mean and OU ties it to the root regime's
+optimum. No stationary root variance or branch-height normalization is added.
+
+The 45 focused Gaussian/regime tests include independent dense structural
+covariances, profiled means and likelihoods, noisy all-node conditioning,
+one-regime reductions, rate-design and mean-design rank failures, branch-unit
+rescaling, missing/duplicate identities, valid zero diffusion and zero edges,
+and simulator moments. Fitting allocates only tip covariance; reconstruction
+creates the required all-node covariance. Boundary likelihood ties within
+floating-point precision prefer an explicitly evaluated endpoint.
+
+`generate_r_regime_references.R` stores 48 OUwie 3.0.2 comparisons spanning
+balanced, asymmetric and multifurcating trees, two branch-unit scales,
+measurement errors, BM and three OU attraction strengths. These compare fixed
+covariance parameters with profiled means and likelihoods. Match
+`root.station=FALSE`, `get.root.theta=FALSE`, `scaleHeight=FALSE` and
+**`shift.point=1`**, which assigns the full incoming branch to its child regime.
+OU matches within 1e-9; BM within 1e-5 because OUwie implements BM using
+alpha=1e-10 and direct exponential differences. This is not optimized-fit,
+ancestral-posterior, accuracy or runtime superiority evidence. OUwie.fixed's
+invert path rejects the tested explicitly fixed-root theta configuration with
+non-conformable arguments; independent dense calculations cover that case.
+
+The new `regime` study suite generates affine Gaussian transitions independently
+and records all starts. Its four scenarios are BM rate differences, OU optima,
+OU with known measurement errors, and weak OU attraction with a rare regime.
+It cycles four tree shapes and three branch-unit scales. It compares fitted
+conditional ancestral intervals with oracle intervals at generating parameters.
+Root RMSE is separate: a conditionally fixed root's zero variance cannot be
+interpreted as an interval for uncertainty in the estimated root. Nodes within
+a dataset are dependent, so pooled coverage is descriptive. Quick/confirmation
+execution, dedicated documentation and integration are pending for this family.

@@ -2,7 +2,9 @@
 
 Status: implementation active, 2026-09-13. Hidden-rate CTMC simulation, fitting
 and reconstruction are implemented, with a completed confirmation study and
-a dedicated executed page. The other four model families remain proposals.
+a dedicated executed page. Supplied-regime BM/OU implementation and exact
+Gaussian/R gates are complete; recovery and documentation are in progress.
+The other three model families remain proposals.
 See the [implementation record](README.md#character-model-implementation-progress)
 for current validation evidence and milestone status.
 Each stage should be implemented and validated separately before the next
@@ -31,7 +33,8 @@ reconstruction. [Beaulieu et al. (2013); Boyko & Beaulieu (2021)](#references)
 ## Shared API and implementation decisions
 
 The signatures below specify the implementation targets. Hidden-rate signatures
-are now implemented; the remaining signatures are **proposed**, not executable examples. They show the
+and supplied-regime signatures are now implemented; the remaining signatures
+are **proposed**, not executable examples. They show the
 subpackage form `toytree.pcm.method(tree, ...)`; the same methods should be
 registered as `tree.pcm.method(...)`, omitting `tree`. New optional controls
 are keyword-only. Keep the existing vocabulary: `data`, `model`, `params`,

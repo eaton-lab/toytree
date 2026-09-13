@@ -160,3 +160,135 @@ def score_ancestral_probabilities(group):
         bool(r.get("ancestral")) for r in group
     )
     return output
+
+
+def regime_task(tree, units, scenario, rng, fit_seed):
+    """Generate independent affine transitions and compare fitted/oracle intervals."""
+    process = "BM" if scenario == "BM" else "OU"
+    regime = pd.Series(["B" if n.idx % 3 == 0 else "A" for n in tree])
+    regime.iloc[-1] = "A"
+    if scenario == "OU_rare":
+        regime[:] = "A"
+        regime.iloc[0] = "B"
+    rates = (
+        dict(A=0.15 / units, B=1.2 / units)
+        if process == "BM"
+        else dict(A=0.5 / units, B=0.5 / units)
+    )
+    alpha = 0.0 if process == "BM" else (0.15 if scenario == "OU_rare" else 1.2) / units
+    optima, root = dict(A=-0.4, B=0.9), -0.4
+    error = (
+        np.linspace(0.1, 0.3, tree.ntips)
+        if scenario == "OU_error"
+        else np.zeros(tree.ntips)
+    )
+    values = np.zeros(tree.nnodes)
+    values[-1] = root
+    equations, forcing, innovation = (
+        np.eye(tree.nnodes),
+        np.zeros(tree.nnodes),
+        np.zeros(tree.nnodes),
+    )
+    forcing[-1] = root
+    for node in tree.traverse("preorder"):
+        if node.is_root():
+            continue
+        label, t = regime[node.idx], node.dist
+        a = np.exp(-alpha * t)
+        v = rates[label] * (
+            t if alpha == 0 else -np.expm1(-2 * alpha * t) / (2 * alpha)
+        )
+        shift = (1 - a) * optima[label]
+        values[node.idx] = a * values[node.up.idx] + shift + rng.normal(0, np.sqrt(v))
+        # An independent dense equation solve supplies the oracle comparator.
+        equations[node.idx, node.up.idx] = -a
+        forcing[node.idx], innovation[node.idx] = shift, v
+    observed = values[: tree.ntips] + rng.normal(0, error)
+    y = pd.Series(observed, name="x")
+    rec = tree.pcm.infer_ancestral_states_continuous_regime_ml(
+        y.iloc[::-1],
+        regime.iloc[::-1],
+        process,
+        y_stderr=pd.Series(error),
+        bounds_alpha=(0.0, 20.0 / units),
+        nstarts=10,
+        seed=fit_seed,
+    )
+    fit = rec["model_fit"]
+    transform = np.linalg.inv(equations)
+    mean = transform @ forcing
+    covariance = transform @ np.diag(innovation) @ transform.T
+    C = covariance[: tree.ntips, : tree.ntips] + np.diag(error**2)
+    oracle_mean = mean + covariance[:, : tree.ntips] @ np.linalg.solve(
+        C, observed - mean[: tree.ntips]
+    )
+    oracle_var = np.diag(
+        covariance
+        - covariance[:, : tree.ntips] @ np.linalg.solve(C, covariance[: tree.ntips])
+    )
+    ancestral = [
+        dict(
+            node=n.idx,
+            is_root=n.is_root(),
+            truth=values[n.idx],
+            mean=rec["data"].loc[n.idx, "x_anc"],
+            variance=rec["data"].loc[n.idx, "x_anc_var"],
+            oracle_mean=oracle_mean[n.idx],
+            oracle_variance=max(0.0, oracle_var[n.idx]),
+        )
+        for n in tree[tree.ntips :]
+    ]
+    estimates = {"root": fit.root_state}
+    truth = {"root": root}
+    for label in ["A", "B"]:
+        estimates[f"sigma2_{label}"] = fit.parameter_table.loc[label, "sigma2"] * units
+        truth[f"sigma2_{label}"] = rates[label] * units
+        if process == "OU":
+            estimates[f"optimum_{label}"] = fit.parameter_table.loc[label, "optimum"]
+            truth[f"optimum_{label}"] = optima[label]
+    if process == "OU":
+        estimates["alpha"] = fit.parameter_table.alpha.iloc[0] * units
+        truth["alpha"] = alpha * units
+    return dict(
+        estimates=estimates,
+        truth=truth,
+        converged=fit.converged,
+        boundary=fit.boundary,
+        message=fit.optimizer_message,
+        optimizer_starts=fit.optimizer_starts.to_dict("records"),
+        mean_design_condition=fit.mean_design_condition,
+        log_likelihood=fit.log_likelihood,
+        nparams=fit.nparams,
+        ancestral=ancestral,
+    )
+
+
+def score_ancestral_intervals(group):
+    """Score stored Gaussian predictions; separate root and nonroot uncertainty."""
+    output = {
+        "datasets_with_ancestral_output": sum(bool(r.get("ancestral")) for r in group)
+    }
+    for subset in ["nonroot", "root"]:
+        nodes = [
+            n
+            for r in group
+            for n in r.get("ancestral", [])
+            if n["is_root"] == (subset == "root")
+        ]
+        section = {"n_nodes": len(nodes)}
+        for method in ["", "oracle_"]:
+            if not nodes:
+                continue
+            errors = np.array([n[method + "mean"] - n["truth"] for n in nodes])
+            variance = np.array([n[method + "variance"] for n in nodes])
+            section[method + "prediction"] = dict(
+                rmse=float(np.sqrt(np.mean(errors**2))),
+                bias=float(np.mean(errors)),
+                mean_variance=float(np.mean(variance)),
+            )
+            if subset != "root":
+                section[method + "prediction"]["conditional_95_coverage"] = float(
+                    np.mean(abs(errors) <= 1.96 * np.sqrt(variance))
+                )
+        output[subset] = section
+    return output

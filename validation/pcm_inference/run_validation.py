@@ -36,6 +36,7 @@ from validation.pcm_inference.references import path_covariance
 
 HERE = Path(__file__).resolve().parent
 SUITES = {
+    "regime": ["BM", "OU", "OU_error", "OU_rare"],
     "hidden": ["homogeneous", "weak", "strong", "misspecified"],
     "exact": ["numerical_gates"],
     "gaussian": ["BM", "OU", "EB", "PGLS"],
@@ -83,6 +84,8 @@ def provenance():
             ROOT / "tests/pcm/test_parsimony_indices.py",
             ROOT / "tests/pcm/test_ctmc_pruning.py",
             ROOT / "tests/pcm/test_discrete_hidden_ctmc.py",
+            ROOT / "tests/pcm/test_gaussian_tree.py",
+            ROOT / "tests/pcm/test_continuous_regime_ml.py",
         ]
     )
     for path in paths:
@@ -164,6 +167,8 @@ def fit_task(task):
                     "tests/pcm/test_parsimony_indices.py",
                     "tests/pcm/test_ctmc_pruning.py",
                     "tests/pcm/test_discrete_hidden_ctmc.py",
+                    "tests/pcm/test_gaussian_tree.py",
+                    "tests/pcm/test_continuous_regime_ml.py",
                     "-q",
                 ],
                 cwd=ROOT,
@@ -300,6 +305,10 @@ def fit_task(task):
                 },
                 truth={"q01": 0.7, "q10": 1.1 if model == "ARD" else 0.7},
             )
+        elif suite == "regime":
+            from validation.pcm_inference.character_validation import regime_task
+
+            record.update(regime_task(tree, units, model, rng, streams[2]))
         elif suite == "hidden":
             from validation.pcm_inference.character_validation import hidden_task
 
@@ -460,6 +469,12 @@ def score(tasks, config, source):
                     metrics["wald_95_coverage"] = float(np.mean(covered))
                     metrics["coverage_n"] = len(covered)
             entry["parameters"][parameter] = metrics
+        if key.startswith("regime/"):
+            from validation.pcm_inference.character_validation import (
+                score_ancestral_intervals,
+            )
+
+            entry["ancestral_intervals"] = score_ancestral_intervals(group)
         if key.startswith("hidden/"):
             from validation.pcm_inference.character_validation import (
                 score_ancestral_probabilities,
