@@ -555,3 +555,16 @@ failure previously reproduced from pre-ANOVA revision `5fa210f` and recorded
 above. This revision changes only documentation and the roadmap; numerical
 implementation and network tests are unchanged. The earlier 1,906-pass run
 remains historical evidence, not the result of this integration run.
+
+
+### Character-model implementation progress
+
+The implementation goal is active. The first internal milestone extracts
+fixed-Q likelihood/conditioning into a shared log-domain observation-mask
+engine. Ordinary ER/SYM/ARD fitting delegates to that engine without changing
+its public contracts. Eight new checks compare compound observed/hidden masks
+with exhaustive assignments on binary, multifurcating and zero-edge trees,
+and preserve impossible transitions and very small positive probabilities.
+The focused core, CTMC, simulator, stochastic-mapping and hardening run passes
+145 tests. Hidden-rate public methods, studies and documentation follow next;
+the remaining character families still have proposed APIs only.

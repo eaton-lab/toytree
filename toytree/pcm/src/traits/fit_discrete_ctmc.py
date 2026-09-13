@@ -15,15 +15,14 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import pandas as pd
-from scipy.linalg import expm
 from scipy.optimize import minimize
-from scipy.special import logsumexp
 
 # from loguru import logger
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
 from toytree.pcm.src._inference_utils import align_series, validate_tree
 from toytree.pcm.src.sim._utils import validate_positive_int, validate_state_labels
 from toytree.pcm.src.sim.sim_discrete import MarkovModel
+from toytree.pcm.src.traits._ctmc_pruning import CTMCPruning
 from toytree.pcm.src.traits.aic_table import PCMModelResult
 from toytree.utils.src.exceptions import ToytreeError
 
@@ -381,30 +380,14 @@ class DiscreteMarkovModelFit:
         )
         return model.qmatrix, rates, model.state_frequencies, model.root_prior
 
+    def _pruning_engine(self):
+        """Create a fixed-Q engine from the current observed node states."""
+        masks = np.array([self._observation_log_mask(node) for node in self.tree])
+        return CTMCPruning(self.tree, masks)
+
     def _log_messages(self, qmatrix):
         """Return log subtree likelihoods, child messages and transitions."""
-        likelihoods, messages, transitions = {}, {}, {}
-        # Branches with identical durations share their transition matrix.
-        by_length = {}
-        for node in self.tree.traverse("postorder"):
-            loglik = self._observation_log_mask(node)
-            for child in node.children:
-                length = float(child.dist)
-                if length not in by_length:
-                    prob = expm(qmatrix * length)
-                    if not np.isfinite(prob).all() or np.min(prob) < -1e-12:
-                        raise ToytreeError("Invalid CTMC transition probabilities.")
-                    # Remove only signed roundoff, preserving exact impossible
-                    # transitions as -inf instead of assigning positive mass.
-                    with np.errstate(divide="ignore"):
-                        by_length[length] = np.log(np.maximum(prob, 0.0))
-                transitions[child] = by_length[length]
-                messages[child] = logsumexp(
-                    transitions[child] + likelihoods[child][None, :], axis=1
-                )
-                loglik = loglik + messages[child]
-            likelihoods[node] = loglik
-        return likelihoods, messages, transitions
+        return self._pruning_engine().messages(qmatrix)
 
     def _observation_log_mask(self, node):
         """Return log emission constraints, including observed internal nodes."""
@@ -431,11 +414,7 @@ class DiscreteMarkovModelFit:
 
     def _pruning_log_likelihood(self, qmatrix, root_prior):
         """Return log likelihood, with -inf for impossible observations."""
-        likelihoods, _, _ = self._log_messages(qmatrix)
-        with np.errstate(divide="ignore"):
-            return float(
-                logsumexp(likelihoods[self.tree.treenode] + np.log(root_prior))
-            )
+        return self._pruning_engine().log_likelihood(qmatrix, root_prior)
 
     def _pruning_likelihood(self, qmatrix, root_prior):
         """Return likelihood on its original scale (may underflow to zero)."""
@@ -443,31 +422,7 @@ class DiscreteMarkovModelFit:
 
     def _compute_node_posteriors(self, qmatrix, root_prior):
         """Return conditional posteriors using log-domain inside/outside passes."""
-        likelihoods, messages, transitions = self._log_messages(qmatrix)
-        with np.errstate(divide="ignore"):
-            up = {self.tree.treenode: np.log(root_prior)}
-        posterior = np.zeros((self.tree.nnodes, self.nstates))
-        for node in self.tree.traverse("preorder"):
-            joint = up[node] + likelihoods[node]
-            norm = logsumexp(joint)
-            if not np.isfinite(norm):
-                raise ToytreeError(
-                    "Ancestral-state inference produced zero or invalid posterior mass "
-                    f"at node {node.idx}. Check observations, fixed_rates and root_prior."
-                )
-            posterior[node.idx] = np.exp(joint - norm)
-            # Prefix/suffix sums avoid both O(degree**2) work and -inf subtraction.
-            children = node.children
-            suffix = [np.zeros(self.nstates) for _ in range(len(children) + 1)]
-            for i in range(len(children) - 1, -1, -1):
-                suffix[i] = suffix[i + 1] + messages[children[i]]
-            prefix = up[node] + self._observation_log_mask(node)
-            for i, child in enumerate(children):
-                parent_weight = prefix + suffix[i + 1]
-                up[child] = logsumexp(
-                    parent_weight[:, None] + transitions[child], axis=0
-                )
-                prefix = prefix + messages[child]
+        posterior = self._pruning_engine().posteriors(qmatrix, root_prior)
         prob_df = pd.DataFrame(
             posterior, index=range(self.tree.nnodes), columns=self.state_names
         )
