@@ -405,3 +405,13 @@ def test_matched_ouwie_profiled_likelihoods_and_means():
         np.testing.assert_allclose(
             fit["coefficient"], expected, atol=tolerance, rtol=0, err_msg=case.case
         )
+
+
+def test_singular_diffusion_faces_are_rejected_without_optimization(example):
+    """A structurally impossible boundary must not consume an optimizer budget."""
+    tree, y, regime = example
+    fit = tree.pcm.fit_continuous_regime_ml(y, regime, nstarts=1, seed=3)
+    faces = fit.optimizer_starts.iloc[-2:]
+    assert (faces.nfev == 1).all()
+    assert not faces.converged.any()
+    assert np.isneginf(faces.log_likelihood).all()

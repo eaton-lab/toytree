@@ -11,6 +11,7 @@ from scipy.optimize import minimize
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
 from toytree.pcm.src._inference_utils import (
     align_series,
+    cholesky,
     tip_values,
     validate_bounds,
     validate_tree,
@@ -327,7 +328,21 @@ class RegimeGaussianModel:
                 except ToytreeError:
                     return np.inf
 
-            if free:
+            invalid_face = False
+            if any(index < nscale and value == 0 for index, value in fixed.items()):
+                # In BM, changing the remaining positive rates cannot change
+                # the support of a sum of PSD edge covariances. In supported
+                # OU models diffusion is shared, so fixing it to zero removes
+                # all process covariance. A singular face cannot be repaired
+                # by optimizing its remaining parameters.
+                sigma, alpha = unpack(initial)
+                covariance = self.moments(sigma, alpha, range(self.tree.ntips))[0]
+                covariance.flat[:: self.tree.ntips + 1] += self.error**2
+                try:
+                    cholesky(covariance)
+                except ToytreeError:
+                    invalid_face = True
+            if free and not invalid_face:
                 with np.errstate(invalid="ignore", divide="ignore"):
                     result = minimize(
                         objective,
@@ -340,9 +355,11 @@ class RegimeGaussianModel:
                 nit, nfev = int(result.nit), int(result.nfev)
             else:
                 values, success, message, nit, nfev = (
-                    [],
-                    True,
-                    "analytic profile / fixed endpoint",
+                    initial[free],
+                    not invalid_face,
+                    "singular covariance face"
+                    if invalid_face
+                    else "analytic profile / fixed endpoint",
                     0,
                     1,
                 )

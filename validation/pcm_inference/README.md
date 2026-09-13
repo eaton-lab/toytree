@@ -669,7 +669,7 @@ The incoming child's regime applies to the entire branch. A known root is
 fixed; otherwise BM estimates a root mean and OU ties it to the root regime's
 optimum. No stationary root variance or branch-height normalization is added.
 
-The 45 focused Gaussian/regime tests include independent dense structural
+The 46 focused Gaussian/regime tests include independent dense structural
 covariances, profiled means and likelihoods, noisy all-node conditioning,
 one-regime reductions, rate-design and mean-design rank failures, branch-unit
 rescaling, missing/duplicate identities, valid zero diffusion and zero edges,
@@ -698,3 +698,12 @@ Root RMSE is separate: a conditionally fixed root's zero variance cannot be
 interpreted as an interval for uncertainty in the estimated root. Nodes within
 a dataset are dependent, so pooled coverage is descriptive. Quick/confirmation
 execution, dedicated documentation and integration are pending for this family.
+
+A notebook timing check exposed wasted optimization on structurally singular
+zero-diffusion faces. The fitter now rejects these faces after one covariance
+check, retaining the failed candidate and diagnostic. This cannot remove a
+valid face under the supported sharing patterns: changing other positive BM
+rates cannot change a PSD covariance sum's support; supported OU diffusion is
+shared. The 87 focused Gaussian, regime, existing-fit and simulator checks
+pass. The early confirmation run was stopped before modifying source; quick
+and confirmation studies are restarted against this guarded revision.
