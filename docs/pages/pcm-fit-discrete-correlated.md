@@ -14,6 +14,8 @@ This page combines three methods:
 
 Our main example simulates dependent evolution, draws the observed tip characters, fits both candidates and interprets their rates and ancestral probabilities. Smaller examples show independent evolution, partial missingness and an irreversible constraint. Both characters are **observed** here. If the proposed second component is an unobserved rate regime, use a [hidden-rate model](pcm-fit-discrete-hidden.md) instead. For one observed character, begin with [ordinary discrete CTMC fitting](pcm-fit-discrete.md).
 
+For a step-by-step introduction to generating these data, see [simulate correlated binary characters](pcm-simulate-discrete-correlated.md). That page explains the generating parameters and visualizes simulation truth before analysis.
+
 
 ```python
 import numpy as np
