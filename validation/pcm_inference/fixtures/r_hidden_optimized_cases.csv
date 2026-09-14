@@ -1,0 +1,7 @@
+"case","log_likelihood","observed_H1","observed_H2","hidden_rate","lower_bound","upper_bound","nstarts","seed","seconds"
+"balanced_2_ER_uniform",-2.77260101070222,10,10,10,1e-05,10,10,9501,2.798
+"balanced_2_ER_nonuniform",-2.77260101070222,10,10,10,1e-05,10,10,9502,3.685
+"asymmetric_2_ER_uniform",-2.77259570002338,10,10,0.000367113538730121,1e-05,10,10,9503,2.653
+"asymmetric_2_ER_nonuniform",-2.77309138793711,10,10,7.11138038061894,1e-05,10,10,9504,9.94
+"polytomy_2_ER_uniform",-2.77259486620219,10,10,6.52674713457123,1e-05,10,10,9505,2.797
+"polytomy_2_ER_nonuniform",-2.77619740790643,10,10,1.07800297683227,1e-05,10,10,9506,4.068

@@ -1138,4 +1138,38 @@ and the documented Python/library provenance in the quick report. It contains
 448 independent datasets, 64 per scenario, with 64 tips and 16 traits in the
 higher-dimensional scenario. Scoring will run from that same frozen checkout;
 notebook, publication and audit changes can proceed without relabeling fits.
-This checkpoint does not declare the multivariate milestone complete.
+The post-documentation integration run at `4326f64`, including the new audit
+tests and isolated-import correction, passed **2,240 tests**, with six documented
+skips and no failures. This checkpoint does not declare the multivariate
+milestone complete.
+
+
+### Hidden-rate optimizer comparison added during completion audit
+
+The roadmap's optimized-objective comparison is now recorded separately from
+its 36 fixed-Q/posterior fixtures. `generate_r_hidden_optimized_references.R`
+fits six binary ER/two-hidden-regime, four-tip cases in corHMM 2.8; its stored
+rates, objectives, bounds, seeds and versions are in
+`fixtures/r_hidden_optimized_cases.csv` and `r_hidden_optimized_versions.csv`.
+`analysis/compare_hidden_optimizers.py` fits the same inputs with ToyTree and
+writes `results-hidden-r-optimized.json`, retaining both Q matrices, all ToyTree
+starts, input/source digests and explicit comparison limitations. Run it with
+`--output validation/pcm_inference/results-hidden-r-optimized.json`.
+
+Best objectives agree within 2e-14 across matching root priors, tree shapes,
+three free-rate constraints and bounds 1e-5..10. Both implementations' solutions
+also match independent exhaustive enumeration within 1e-9. Six focused tests
+verify the stored optimized R objectives against enumeration and the public
+fixed-Q evaluator; all pass. Combined with the existing hidden-model regressions,
+64 focused tests pass. The canonical notebook executes and the documentation
+build passes. All six ToyTree fits converge and flag boundaries.
+corHMM 2.8 discards per-restart nloptr status during best-restart selection, so
+its convergence is recorded as unknown rather than inferred from a finite fit.
+
+All observed-change rates reach the upper bound and become identical between
+regimes. The hidden rate is consequently unidentified: in the asymmetric case
+with uniform root prior, R returns about 0.00037 and ToyTree about 3.84 at the
+same objective. This is a small numerical optimizer diagnostic, not proof of
+unique/global solutions or a recovery/runtime advantage. Algorithms, starting
+distributions and stopping rules differ. The dedicated hidden-rate page explains
+this example alongside the exact comparisons and larger recovery study.
