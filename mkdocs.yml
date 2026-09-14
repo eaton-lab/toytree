@@ -118,6 +118,7 @@ nav:
           - duplication loss coalescence: infer-dlc.md
 
       - '[pcm]':
+          - overview: pcm.md
           - simulate traits:
               - overview: pcm-simulate-traits.md
               - continuous traits: pcm-simulate-continuous.md
@@ -128,22 +129,35 @@ nav:
               - multivariate continuous traits: pcm-simulate-multivariate.md
               - PGLS responses: pcm-simulate-pgls.md
               - PGLM responses: pcm-simulate-pglm.md
-          - fit discrete CTMC: pcm-fit-discrete.md
-          - hidden-rate discrete CTMC: pcm-fit-discrete-hidden.md
-          - correlated binary characters: pcm-fit-discrete-correlated.md
-          - ordered threshold traits: pcm-fit-discrete-threshold.md
-          - fit continuous ML: pcm-fit-continuous.md
-          - continuous evolutionary regimes: pcm-fit-continuous-regime.md
-          - multivariate continuous traits: pcm-fit-multivariate-continuous.md
-          - fit pgls (Gaussian): pgls.md
-          - fit pglm (non-Gaussian): pcm-pglm.md
-          - ancestral state reconstruction: pcm-ancestral-state-reconstruction.md
-          - stochastic map: pcm-stochastic-mapping.md
-          - phylogenetic anova: pcm-anova.md
-          - phylogenetic signal: phylogenetic_signal.md
-          - parsimony indices: pcm-parsimony-CI-RI.md
-          - vcv matrix: pcm-covariance.md
-          - independent contrasts: pcm-pic.md
+          - trait patterns and covariance:
+              - phylogenetic signal: phylogenetic_signal.md
+              - independent contrasts: pcm-pic.md
+              - parsimony indices: pcm-parsimony-CI-RI.md
+              - covariance matrices: pcm-covariance.md
+          - continuous trait models:
+              - BM, OU, and EB: pcm-fit-continuous.md
+              - supplied evolutionary regimes: pcm-fit-continuous-regime.md
+              - multivariate traits: pcm-fit-multivariate-continuous.md
+          - discrete trait models:
+              - ER, SYM, and ARD: pcm-fit-discrete.md
+              - hidden-rate models: pcm-fit-discrete-hidden.md
+              - correlated binary characters: pcm-fit-discrete-correlated.md
+              - ordered threshold characters: pcm-fit-discrete-threshold.md
+          - regression and ANOVA:
+              - PGLS (Gaussian): pgls.md
+              - PGLM (non-Gaussian): pcm-pglm.md
+              - phylogenetic ANOVA: pcm-anova.md
+          - ancestral states and histories:
+              - overview: pcm-ancestral-state-reconstruction.md
+              - discrete CTMC: pcm-asr-discrete-ctmc.md
+              - continuous BM, OU, and EB: pcm-asr-continuous.md
+              - PGLS responses: pcm-asr-pgls.md
+              - supplied continuous regimes: pcm-asr-continuous-regime.md
+              - multivariate continuous traits: pcm-asr-multivariate-continuous.md
+              - hidden states: pcm-asr-discrete-hidden.md
+              - correlated binary characters: pcm-asr-discrete-correlated.md
+              - threshold categories and liabilities: pcm-asr-discrete-threshold.md
+              - stochastic mapping: pcm-stochastic-mapping.md
 
       - '[enum]':
           - bipartitions: ...

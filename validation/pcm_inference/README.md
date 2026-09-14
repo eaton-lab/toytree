@@ -1560,3 +1560,44 @@ multivariate conditional intervals under-cover in the recorded experiments,
 and threshold MCMC can mix poorly. No universal accuracy or runtime advantage
 over an R implementation is claimed. Broader model structures and uncertainty
 extensions explicitly deferred by the roadmap remain separate work.
+
+## Ancestral reconstruction documentation integration (2026-09-14)
+
+The [ancestral reconstruction overview](../../docs/src/pcm-ancestral-state-reconstruction.ipynb)
+now links to eight executed tutorials: ordinary discrete CTMC, continuous
+BM/OU/EB, PGLS responses, supplied continuous regimes, multivariate continuous
+traits, hidden states, correlated binary characters, and threshold categories
+and liabilities. Each has its own generated Markdown page, observed-trait
+figures before inference, interpreted uncertainty, method-specific validation,
+and references. The eight tutorials contain 38 rendered figures. Fitting pages
+retain brief reconstruction handoffs; stochastic mapping remains a separate
+branch-history tutorial.
+
+Verification for this documentation change:
+
+- All eight reconstruction notebooks and eight affected fitting notebooks
+  executed successfully. The two overview notebooks contain Markdown only;
+  the hidden-state simulation notebook retained executed outputs with an updated
+  reconstruction link. All 19 canonical sources were published to Markdown.
+- The threshold reconstruction demonstration completed all four chains and
+  passed its sampling checks. The PGLS missing-predictor example emitted its
+  expected warning and returned the documented fallback flags.
+- The Zensical build passed. Browser review covered the module overview,
+  reconstruction overview, and all eight tutorials at widths 1365, 700, and
+  390 pixels. There was no document-width overflow, uncontained table overflow,
+  or clipped SVG text. Additional inspection covered joint ellipses, liability
+  intervals, and the PGLS measurement-error drawing.
+- `python -m pytest tests/pcm -q`: **1,064 passed**.
+- `python -m pytest tests --ignore=tests/pcm -q`: **1,725 passed, six skipped,
+  one existing failure**, with two deprecation warnings. Together the commands
+  cover the full suite: **2,789 passed, six skipped, one existing failure**.
+- The failure is `TestMajorTreeParser.test_single_admixture_edge`, which returns
+  gamma 0.49 where the test expects 0.51. It also reproduces in an archive of
+  unchanged HEAD `2f47c62`, with matching outcomes for `PYTHONHASHSEED` 0–3.
+  This documentation change modifies no production code or tests and introduces
+  no new full-suite failures. The unrelated network parser is unchanged.
+
+This milestone reuses the established analytic, R-reference, and empirical
+validation evidence. It does not introduce new estimators or a new calibration
+study, and does not turn conditional ancestral uncertainty into parameter-
+integrated uncertainty.

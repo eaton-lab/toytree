@@ -798,7 +798,7 @@ The tile colors use the same absent/present mapping as the preceding examples. T
 - [Fit hidden-rate CTMC models and reconstruct ancestors](pcm-fit-discrete-hidden.md) using only the observed character. That page compares candidate models, inspects optimization, and shows observed, hidden, and joint ancestral probabilities.
 - [Fit ordinary ER, SYM, and ARD models](pcm-fit-discrete.md) to examine how a homogeneous model describes a character generated with hidden heterogeneity.
 - [Simulate correlated binary characters](pcm-simulate-discrete-correlated.md) when both components represent observed traits and the question concerns their evolutionary dependence. A hidden rate regime is a different modeling assumption.
-- [Explore ancestral reconstruction](pcm-ancestral-state-reconstruction.md) to compare approaches for discrete and continuous observations.
+- [Explore ancestral reconstruction](pcm-asr-discrete-hidden.md) to compare approaches for discrete and continuous observations.
 
 For a simulation study, retain `truth` as the known history at nodes, but supply only `truth["character"].iloc[:tree.ntips]` to the hidden-rate fitter. Supplying the simulated hidden column as observed evidence would answer a different, much easier question. Across replicates, vary the rate contrast, switching speed, number of tips, and root assumptions to study when rate heterogeneity can be identified.
 
