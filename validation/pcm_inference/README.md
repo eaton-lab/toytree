@@ -945,3 +945,36 @@ After the frozen confirmation scores are available, run from the main checkout:
   --cache validation/pcm_inference/cache-v1 \
   --output validation/pcm_inference/results-correlated-confirmation-audit.json
 ```
+
+A [known-generating-rate oracle diagnostic](analysis/oracle_correlated.py)
+separately evaluates what ancestral probabilities would be available if the
+simulation's Q and root prior were known. It regenerates each deterministic
+realization and checks its ancestral truth, both fitted likelihoods, and both
+sets of saved ancestral probabilities before scoring the oracle. This is
+postprocessing only: it never repeats optimization or changes cached fits.
+Its fixed-Q evaluator has separate exhaustive-enumeration, zero-branch, and
+analytic binary-probability tests.
+
+The [quick oracle report](results-correlated-quick-oracle.json) covers all 32
+saved quick datasets. The independently evaluated fitted log likelihoods agree
+within `1.5e-14`, and the saved ancestral probabilities agree exactly. Oracle,
+independent-fit, and dependent-fit Brier scores are reported with both node and
+dataset weighting. The oracle uses simulation truth unavailable in empirical
+work; it is neither another selectable model nor an R performance comparison.
+Its contrasts reflect parameter-estimation and model-misspecification costs,
+not a causal decomposition, and finite simulation averages need not rank the
+oracle first. All available ancestral outputs, including nonconverged fits,
+remain in these summaries. The postprocessor and regeneration functions have
+separate source fingerprints; the fit-source hash remains unchanged.
+
+After the complete confirmation scores are saved, the same diagnostic runs
+without refitting:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  /home/deren/miniconda3/envs/toytree-dev/bin/python \
+  -m validation.pcm_inference.analysis.oracle_correlated \
+  --scores validation/pcm_inference/results-correlated-confirmation.json \
+  --cache validation/pcm_inference/cache-v1 \
+  --output validation/pcm_inference/results-correlated-confirmation-oracle.json
+```

@@ -35,9 +35,9 @@ reconstruction. [Beaulieu et al. (2013); Boyko & Beaulieu (2021)](#references)
 
 ## Shared API and implementation decisions
 
-The signatures below specify the implementation targets. Hidden-rate signatures
-and supplied-regime signatures are now implemented; the remaining signatures
-are **proposed**, not executable examples. They show the
+The signatures below specify the implementation targets. Hidden-rate, supplied-regime,
+and correlated-binary signatures are now implemented; multivariate and threshold
+signatures remain **proposed**, not executable examples. They show the
 subpackage form `toytree.pcm.method(tree, ...)`; the same methods should be
 registered as `tree.pcm.method(...)`, omitting `tree`. New optional controls
 are keyword-only. Keep the existing vocabulary: `data`, `model`, `params`,
@@ -599,9 +599,10 @@ Suggested commit-sized order: shared fixed-Q core → hidden simulation → hidd
 fit/ASR → hidden fixtures/study/docs → regime BM → regime OU → correlated
 simulation/fit/ASR → multivariate BM → multivariate OU → threshold simulation
 and independent integrals → threshold sampling/ASR. Each family receives its
-own evidence before proceeding. The first two families are implemented for their documented structures.
-Signatures and implementation details for the remaining three families are
-still targets for their separate validation milestones.
+own evidence before proceeding. The first two families have completed their
+validation milestones. Correlated binary CTMC is implemented and awaits the
+completed confirmation study. Multivariate and threshold signatures and
+implementation details remain targets for their separate milestones.
 
 ## References
 
