@@ -1441,3 +1441,21 @@ labels. Both protected user working notebooks remain untouched.
 The page's empirical validation section remains explicitly provisional until
 the confirmation study and its archive audit finish. That final evidence and
 its interpretation are the remaining threshold milestone work.
+
+
+### Threshold final-scope integration gate
+
+The full suite at `24aa39f`, including the additional nine study and four
+archive-audit tests, passes **2,421 tests with six skips and zero failures**
+(734.39 seconds under concurrent confirmation-study load). The two warnings
+are existing parsimony-import deprecations. The earlier intermittent network
+failure and its baseline reproduction remain documented in
+`results-threshold-integration.json`; this later run does not erase that issue.
+No production changes followed the threshold implementation at `f2b2e00`.
+
+A final contract check also confirms the public fitter/reconstructor and paired
+simulator for all five families, dedicated published pages, references and
+validation sections, and complete executed notebooks: hidden13, regime15,
+correlated18, multivariate20 and threshold18 code cells, with no notebook errors
+or explicit IPython display calls. The remaining work is the threshold
+confirmation score/audit and its final documented empirical interpretation.

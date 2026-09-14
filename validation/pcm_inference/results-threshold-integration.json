@@ -41,5 +41,14 @@
       }
     }
   ],
-  "interpretation": "The sole full-suite failure also reproduces before threshold changes. Equal-length hybrid labels retain unordered get_nodes set order; src/dst selection can choose either gamma. Network changes are outside this effort. No new PCM failures were observed."
+  "interpretation": "The sole full-suite failure also reproduces before threshold changes. Equal-length hybrid labels retain unordered get_nodes set order; src/dst selection can choose either gamma. Network changes are outside this effort. No new PCM failures were observed.",
+  "final_scope_run": {
+    "commit": "24aa39f",
+    "passed": 2421,
+    "failed": 0,
+    "skipped": 6,
+    "warnings": 2,
+    "seconds": 734.39,
+    "note": "Includes the nine study and four archive-audit tests added after the first integration run. The existing intermittent network failure remains documented above; this run passed without retrying until favorable."
+  }
 }
