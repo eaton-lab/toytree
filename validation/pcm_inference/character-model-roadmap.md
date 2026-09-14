@@ -4,10 +4,11 @@ Status: implementation active, 2026-09-13. Hidden-rate CTMC simulation, fitting
 and reconstruction are implemented, with a completed confirmation study and
 a dedicated executed page. Supplied-regime BM/OU implementation, Gaussian/R gates, recovery studies,
 and its dedicated executed page are also complete.
-Correlated binary CTMC implementation, exact/R gates, final-source quick
-studies, and its executed dedicated page are in place. Its confirmation and
-bootstrap pilot remain in progress; the page labels that validation status
-explicitly. The multivariate and threshold families remain proposals.
+Correlated binary CTMC implementation, exact/R gates, confirmation recovery
+and bootstrap studies, oracle diagnostics, and its executed dedicated page
+are complete within their documented limits. The calibration pilot does not
+establish general Type-I error control or a universal reconstruction advantage.
+The multivariate and threshold families remain proposals.
 See the [implementation record](README.md#character-model-implementation-progress)
 for current validation evidence and milestone status.
 Each stage should be implemented and validated separately before the next
@@ -599,10 +600,10 @@ Suggested commit-sized order: shared fixed-Q core → hidden simulation → hidd
 fit/ASR → hidden fixtures/study/docs → regime BM → regime OU → correlated
 simulation/fit/ASR → multivariate BM → multivariate OU → threshold simulation
 and independent integrals → threshold sampling/ASR. Each family receives its
-own evidence before proceeding. The first two families have completed their
-validation milestones. Correlated binary CTMC is implemented and awaits the
-completed confirmation study. Multivariate and threshold signatures and
-implementation details remain targets for their separate milestones.
+own evidence before proceeding. The first three families have completed their
+validation milestones for the documented model structures and limitations.
+Multivariate and threshold signatures and implementation details remain
+targets for their separate milestones.
 
 ## References
 

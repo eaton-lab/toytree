@@ -823,8 +823,8 @@ it cannot produce a p-value below 0.05 and is not a calibration estimate.
 
 The dedicated page, completed studies and full integration remain pending
 for this family. Earlier hidden/regime studies keep their historical source
-provenance; new shared-CTMC changes will receive current integration and a
-hidden quick regression study as well.
+provenance. Current integration and hidden quick regression results for the
+shared-CTMC changes are recorded below.
 
 The correlated quick pipeline at `7e79b68` completed **32 observed datasets,
 all converged, zero task errors**, and 72 bootstrap fit pairs. Three bootstrap
@@ -847,9 +847,9 @@ Both new quick studies use numerical source hash
 `66af9d7e7312bcc65d7b06da1c66b5beb3b15a042538dabbf18e922bc6f9f2bb`.
 
 The 256-dataset correlated confirmation and its 64-dataset, 49-draw bootstrap
-pilot are running locally with eight task workers and single-threaded BLAS.
-Each bootstrap pair is checkpointed. The next model family's implementation
-will begin after this study has completed and been scored.
+pilot completed locally with eight task workers and single-threaded BLAS.
+Each bootstrap pair is checkpointed. The [completed confirmation evidence](#correlated-confirmation-completed)
+retains all failed comparisons and explains the calibration limits.
 
 An additional precision audit reproduced four failures with positive subnormal
 partial probabilities: they had not become zero, but had already lost enough
@@ -860,12 +860,12 @@ cover this range, and assertions use zero relative tolerance for the targeted
 analytic log likelihoods. All **146 focused CTMC/study checks** pass after the
 correction.
 
-The ongoing confirmation was moved to the detached worktree
+The confirmation was moved to the detached worktree
 `/tmp/toytree-correlated-7e79b68`, whose complete numerical/dependency provenance
 was verified identical to the original run. It resumed against the same cache,
-retaining completed bootstrap pairs. That confirmation remains a study of
-`7e79b68`, source hash `66af9d7e...`, and will be scored from that worktree.
-Final-source quick checks and integration will validate the subnormal correction
+retaining completed bootstrap pairs. That confirmation retains fit commit
+`7e79b68`, source hash `66af9d7e...`, and was scored from that worktree.
+Final-source quick checks and integration validate the subnormal correction
 separately. The earlier quick results above precede this correction.
 
 At precision-fix commit `46093bf`, final integration reports **2,061 passed,
@@ -879,22 +879,19 @@ comparison). Final numerical source hash:
 `f7c8331af9a44f4c46e9322dbb83662a6d4b9a5dfe3c40ac1ee0ef03bca27c5e`.
 
 The dedicated correlated notebook/page and cross-links pass an isolated
-Zensical build. Chromium inspection verifies the page layout; all ten tables
-in that inspected draft were contained within the article, clear of the
-navigation sidebar. Figure inspection corrected rotated long rate labels
-and explicitly bounded the logarithmic rate axis above zero. The final
-notebook adds enlarged internal probability pies and a separate four-state
-joint reconstruction drawing. Its validation section still labels the
-confirmation/bootstrap pilot as ongoing; it will be revised from completed
-scores before this family's completion commit.
+Zensical build. Chromium inspection at a 1,280-pixel viewport confirms all
+**11 tables** and the new validation figure remain inside the article and
+clear of the sidebar. The article spans x=288.5–976.5; the figure spans
+x=292.5–972.5. The existing scroll containers remain available for wide
+DataFrame outputs.
 
-The final-source correlated notebook executes **17 code cells** and contains
-**five inspected figures**: paired observed tiles, generating/fitted rate
-contrasts, marginal ancestral pies, joint ancestral pies, and an independent
-simulation. It is published with explicit interim study status, references,
-actual seeded interpretations and smaller missingness/irreversibility examples.
-Local links, notebook output checks and the updated isolated documentation
-build pass. The source/page can now be reviewed while confirmation continues.
+The final-source notebook executes **18 code cells** and contains **six
+inspected figures**: paired observed tiles, generating/fitted rate contrasts,
+marginal ancestral pies, joint ancestral pies, an independent simulation,
+and the confirmation-study oracle comparison. Its completed validation section
+reports the recovery and bootstrap limits, references, actual seeded
+interpretations, and smaller missingness/irreversibility examples. Notebook
+output checks, publishing and the isolated documentation build pass.
 
 To resume or score the frozen confirmation, use its checkout and the original
 cache (do not switch numerical source mid-study):
@@ -936,7 +933,7 @@ omits bootstrap work completed before that restart. The audit therefore reports
 complete nonbootstrap fit-plus-reconstruction task timings and makes no claim
 about total bootstrap CPU effort from those partial timers.
 
-After the frozen confirmation scores are available, run from the main checkout:
+To independently audit the saved confirmation scores, run from the main checkout:
 
 ```bash
 /home/deren/miniconda3/envs/toytree-dev/bin/python \
@@ -945,6 +942,12 @@ After the frozen confirmation scores are available, run from the main checkout:
   --cache validation/pcm_inference/cache-v1 \
   --output validation/pcm_inference/results-correlated-confirmation-audit.json
 ```
+
+The full integration suite at commit `a4c6e07` passed on 2026-09-13: **2,069
+passed, six skipped, no failures**, in 339.44 seconds. The six skips cover the
+disabled alien-tree tests and opt-in performance/live-OpenTree checks. This
+includes the seven postprocessing audit/oracle tests; the confirmation study
+was still running when this check finished.
 
 A [known-generating-rate oracle diagnostic](analysis/oracle_correlated.py)
 separately evaluates what ancestral probabilities would be available if the
@@ -967,8 +970,8 @@ oracle first. All available ancestral outputs, including nonconverged fits,
 remain in these summaries. The postprocessor and regeneration functions have
 separate source fingerprints; the fit-source hash remains unchanged.
 
-After the complete confirmation scores are saved, the same diagnostic runs
-without refitting:
+To reproduce the oracle diagnostic from saved confirmation scores without
+refitting:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
@@ -978,3 +981,70 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   --cache validation/pcm_inference/cache-v1 \
   --output validation/pcm_inference/results-correlated-confirmation-oracle.json
 ```
+
+
+### Correlated confirmation completed
+
+The frozen confirmation study and its separate score stage completed all
+**256 datasets (64 tips each) and 3,136 bootstrap comparisons**, with no task
+errors. There were 255 converged observed comparisons and one unresolved pair.
+The complete [scores](results-correlated-confirmation.json),
+[checkpoint audit](results-correlated-confirmation-audit.json), and
+[known-rate oracle report](results-correlated-confirmation-oracle.json) retain
+fit commit `7e79b68` and source hash `66af9d7e...`. The audit passes every
+planned task/draw identity, generating-null fingerprint, selected start,
+likelihood-ratio/AIC calculation, posterior vector and failed-draw bound.
+
+| Generating process | Converged pairs | A boundary in either fit | Dependent AIC wins |
+| --- | ---: | ---: | ---: |
+| Independent | 64/64 | 16/64 | 3/64 |
+| Dependent | 63/64 | 28/64 | 42/63 |
+| Independent, rare | 64/64 | 33/64 | 3/64 |
+| Dependent, rare | 64/64 | 33/64 | 36/64 |
+
+The bootstrap pilot retains 16 selected datasets per condition, including
+incomplete p-values. Seventy of 3,136 draws remain unresolved after retries.
+Rejection-count ranges below use the lower/upper failed-draw assignments;
+they are not confidence intervals or a claim of calibrated Type-I error.
+
+| Generating process | Complete p-values | Unresolved draws | Rejections out of 16 |
+| --- | ---: | ---: | ---: |
+| Independent | 12/16 | 21/784 | 0–1 |
+| Dependent | 11/16 | 9/784 | 11–14 |
+| Independent, rare | 5/16 | 33/784 | 2–3 |
+| Dependent, rare | 12/16 | 7/784 | 10 |
+
+The independent rare-state condition has two to three false rejections among
+16 selected datasets. Together with the 0.02 p-value resolution, this limits
+any Type-I error or power claim. Complete-case intervals in the raw score
+report describe the resolved subset only. The public page uses the all-selected
+bounds and does not advertise a generally calibrated bootstrap-testing API.
+
+Joint ancestral Brier scores (independent fit / dependent fit / known-rate
+oracle) are 0.316809 / 0.416555 / 0.158764 under independent evolution;
+0.237502 / 0.251798 / 0.082019 under dependent evolution;
+0.200541 / 0.223391 / 0.074525 under independent rare-state evolution; and
+0.213488 / 0.207191 / 0.086995 under dependent rare-state evolution.
+Each condition contributes 3,040 internal nodes; equally weighted dataset
+scores and tree-shape/depth summaries remain available in the reports.
+The dependent fit improves Brier score only in the dependent rare-state
+condition, while joint log loss and misclassification can favor different
+candidates. Known parameters improve these simulation averages markedly;
+this oracle is unavailable in empirical work and does not identify a unique
+cause of estimation error. All reconstructions, including the failed fit,
+remain in the recovery summaries.
+
+Rate recovery is often poor: the dependent rare-state `q20` has reference-unit
+truth 0.8, median 15.39 and RMSE about 30,784. Extreme and boundary estimates
+are retained. These results distinguish exact likelihood/posterior agreement
+from successful parameter recovery and rule out a universal ancestral-accuracy
+claim. No R accuracy or speed advantage is established.
+
+The oracle independently regenerates all 256 realizations and reproduces
+saved fitted likelihoods within 8e-14 and ancestral probabilities exactly.
+Its runtime/source provenance is separate from the original fit provenance.
+The later subnormal-precision fix remains supported by its exact numerical
+tests and unchanged final-source quick summaries. The current full integration
+run at `a4c6e07` has 2,069 passing tests, six documented skips and no failures.
+Timing summaries use complete nonbootstrap tasks only, because restarted
+bootstrap task timers omit earlier checkpointed work.
