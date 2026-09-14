@@ -1,6 +1,6 @@
 # Character-evolution models: implementation roadmap
 
-Status: implementation active, 2026-09-13. Hidden-rate CTMC simulation, fitting
+Status: completed for the specified v1 model structures, 2026-09-14. Hidden-rate CTMC simulation, fitting
 and reconstruction are implemented, with a completed confirmation study and
 a dedicated executed page. Supplied-regime BM/OU implementation, Gaussian/R gates, recovery studies,
 and its dedicated executed page are also complete.
@@ -13,14 +13,18 @@ independent Gaussian and matched mvMORPH gates; its 448-dataset confirmation
 study, independent ancestral audit and dedicated executed page are complete.
 Ordered threshold BM simulation, posterior fitting and reconstruction are now
 implemented. Gaussian integrals, matched R diagnostic/rectangle references and
-focused tests pass; its recovery study and dedicated documentation remain in progress.
+focused tests pass, and its dedicated executed documentation is published. The
+384-dataset threshold confirmation study and independent archive audit are complete;
+300 datasets passed the mixing rule and every numerical run completed. The
+final documentation refresh is executed, visually inspected and built.
+Integration passed 2,421 tests with no failures.
 See the [implementation record](README.md#character-model-implementation-progress)
 for current validation evidence and milestone status.
-Each stage should be implemented and validated separately before the next
-model family is started. Existing methods retain their names, signatures,
+Each stage was implemented and validated separately before starting the next
+model family. Existing methods retain their names, signatures,
 return types, state ordering, and numerical conventions.
 
-## What to implement first
+## Implementation order
 
 | Priority | Model family | Main question | Generative partner |
 | --- | --- | --- | --- |
@@ -44,7 +48,8 @@ reconstruction. [Beaulieu et al. (2013); Boyko & Beaulieu (2021)](#references)
 The signatures below specify the implementation targets. Hidden-rate, supplied-regime,
 correlated-binary and multivariate signatures are implemented and validated
 for their documented structures and limitations. Threshold signatures are also
-implemented, with empirical validation and documentation still in progress.
+implemented, with dedicated executed documentation and completed empirical
+confirmation studies for the stated model structures and limitations.
 They show the
 subpackage form `toytree.pcm.method(tree, ...)`; the same methods should be
 registered as `tree.pcm.method(...)`, omitting `tree`. New optional controls
@@ -110,7 +115,7 @@ require a calibrated bootstrap; do not assume a usual chi-square reference.
 
 ## 1. Hidden-rate CTMC
 
-### Proposed methods
+### Implemented methods
 
 ```python
 fit_discrete_hidden_ctmc(
@@ -234,7 +239,7 @@ must not be advertised as complete branch-history sampling.
 
 ## 2. Continuous BM/OU with supplied regimes
 
-### Proposed methods and simulation pairing
+### Implemented methods and simulation pairing
 
 ```python
 fit_continuous_regime_ml(
@@ -318,7 +323,7 @@ may not distinguish their parameters.
 
 ## 3. Correlated discrete characters
 
-### Proposed methods
+### Implemented methods
 
 ```python
 fit_discrete_correlated_ctmc(
@@ -489,7 +494,7 @@ for scope, provenance, runtime and limitations.
 
 ## 5. Ordered threshold traits
 
-### Implemented methods; study and documentation in progress
+### Implemented methods and completed confirmation study
 
 ```python
 fit_discrete_threshold_mcmc(
@@ -626,8 +631,10 @@ simulation/fit/ASR → multivariate BM → multivariate OU → threshold simulat
 and independent integrals → threshold sampling/ASR. Each family receives its
 own evidence before proceeding. The first four families have completed their
 validation milestones for the documented model structures and limitations.
-Threshold empirical validation and documentation remain
-targets for their separate milestones.
+Threshold confirmation evidence, final documentation interpretation, execution,
+visual checks and documentation build are also complete. All five families meet
+the stated v1 milestones within their recorded validation limitations; see the
+[completion record](README.md#completed-character-model-roadmap).
 
 ## References
 

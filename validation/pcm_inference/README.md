@@ -530,7 +530,9 @@ ancestral reconstruction and paired simulation APIs for hidden-rate CTMCs,
 supplied continuous regimes, correlated discrete characters, multivariate
 BM/OU and ordered threshold traits. It specifies implementation order, root
 and identifiability conventions, independent numerical gates, matched R
-comparisons and recovery studies. The roadmap records completed families and labels the remaining implementation proposals.
+comparisons and recovery studies. All five implementations and their confirmation
+studies and dedicated executed documentation pages are complete within their
+recorded model structures and validation limits.
 
 The revised ancestral-reconstruction notebook introduces its three current
 methods explicitly, compares ER/SYM/ARD node probabilities with a common
@@ -1300,9 +1302,9 @@ Generators are `generate_r_threshold_diagnostics.R` and
 established for the stated continuous root and log-gap priors. No superiority,
 coverage, universal mixing, or runtime claim is supported by these gates.
 
-Full integration, simulation-based calibration, rare/absent-category and prior
-sensitivity studies, and the dedicated executed page remain to finish this
-family. Study scoring must reuse saved fits and preserve all mixing failures.
+At this implementation checkpoint, integration, recovery studies and the dedicated
+page remained to finish the family. The completed gates and studies are recorded
+below; scoring reused saved fits and preserved all mixing failures.
 
 
 ### Threshold integration and study protocol
@@ -1411,11 +1413,9 @@ or archive error occurred. Four tests also check the auditor against changed
 archive checksums, incompatible observations and incorrect posterior summaries.
 This verifies calculations on the stored posterior draws, not their mixing.
 
-The **384-dataset confirmation run is active** against the same frozen commit,
-using six local workers and the prespecified longer-chain/64-tip configuration.
-Its results, audit, final documentation interpretation and completion record
-remain outstanding. The dedicated threshold notebook is being executed and
-visually reviewed with the pilot evidence in the meantime.
+The **384-dataset confirmation run followed this pilot** against the same frozen
+commit, using six local workers and the prespecified longer-chain/64-tip
+configuration. Its completed results and archive audit are recorded below.
 
 
 ### Dedicated threshold documentation checkpoint
@@ -1438,9 +1438,8 @@ article and horizontally scrollable when needed, all eight SVG figures present,
 and no page overflow. The final liability plot uses readable horizontal node
 labels. Both protected user working notebooks remain untouched.
 
-The page's empirical validation section remains explicitly provisional until
-the confirmation study and its archive audit finish. That final evidence and
-its interpretation are the remaining threshold milestone work.
+This checkpoint used explicitly provisional pilot evidence. The final page
+replaces it with the completed confirmation study and its limitations below.
 
 
 ### Threshold final-scope integration gate
@@ -1457,5 +1456,107 @@ A final contract check also confirms the public fitter/reconstructor and paired
 simulator for all five families, dedicated published pages, references and
 validation sections, and complete executed notebooks: hidden13, regime15,
 correlated18, multivariate20 and threshold18 code cells, with no notebook errors
-or explicit IPython display calls. The remaining work is the threshold
-confirmation score/audit and its final documented empirical interpretation.
+or explicit IPython display calls. The threshold confirmation results and final
+interpretation follow below.
+
+
+### Threshold confirmation and final empirical interpretation
+
+The confirmation study completed **384 datasets and 448 posterior fits**, with
+zero task errors and no incomplete chains. All fits used frozen commit
+`d4e69f615205a2a289b30e63c9509ac842e5ecad` and numerical-source hash
+`3241ee75fe2509e6f0adf683f1110a253c2cce59f7c4ef7da01730179c95d1b0`.
+The separate score stage reused those records; no dataset was redrawn or fit
+replaced to obtain a preferred result. The compact
+[confirmation report](results-threshold-confirmation.json) retains all outcomes.
+
+**300/384 datasets passed the mixing rule**; the paired-prior scenario requires
+both fits to pass. Individually, 347/448 fits passed. Of the 84 failing datasets,
+58 were asymmetric trees, 14 balanced, 11 non-ultrametric and one a star.
+The largest failure, `threshold/ordered_sbc/28`, had R-hat 1.2603 and bulk ESS
+12.02, with no low-category tip observations. Numerical completion cannot
+justify interpreting such a fit as an adequately sampled posterior.
+
+| Scenario | Datasets | Mixing passed | Root 95% coverage | Gap 95% coverage | Nonroot liability 95% coverage | Mean task seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Binary SBC | 64 | 55 | 0.9531 | — | 0.9425 | 67.1 |
+| Ordered SBC | 64 | 47 | 0.9063 | 1.0000 | 0.9449 | 102.6 |
+| Rare upper category | 64 | 54 | 0.9531 | 0.9219 | 0.9533 | 99.6 |
+| Absent upper category | 64 | 55 | 1.0000 | 1.0000 | 0.9630 | 92.3 |
+| Paired prior sensitivity | 64 | 41 | 0.9219 | 0.9219 | 0.9422 | 199.6 |
+| Missing/internal/zero-edge SBC | 64 | 48 | 0.9688 | 0.9688 | 0.9637 | 91.8 |
+
+Coverage includes all complete fits. The paired scenario uses the default-prior
+fit for coverage. Nonroot coverage averages first within trees and then across
+48 informative datasets/scenario; stars remain in root/parameter summaries.
+Timing includes generation, fitting, summaries and archive writing under
+concurrent local load. It is not an R speed comparison.
+
+Prior-generative root coverage is 61/64 for binary, 58/64 for ordered and 62/64
+for missing-data SBC. The ordered value has a binomial 95% interval of
+0.8070–0.9648; selecting its 47 mixing-passed datasets gives 41/47 coverage
+(0.8723), demonstrating that a passing subset is a different sample. Coarse
+ordered SBC root ranks are `[14, 9, 11, 16, 14]` and log-gap ranks
+`[11, 10, 12, 17, 14]`; the report also retains binary, missing-data and internal
+liability ranks. One retained draw per independent chain gives only five rank
+bins. These finite-study diagnostics establish no universal calibration claim.
+
+The upper category was absent in all 64 absent-state datasets and 31/64 rare-state
+datasets. In the absent case, all gap intervals covered the generating value
+eight, but the median posterior-mean estimate was 4.80, bias −3.25 and RMSE
+3.30 in standardized branch units. Wide intervals and good coverage do not
+imply precise gap recovery. The paired-prior mean ancestral total variation
+distance was 0.0132 (maximum dataset average 0.1024), and 0.0128 among passing
+pairs. One passing pair shifted the posterior mean gap by −1.37 liability units.
+These distances include Monte Carlo error; small average shifts do not establish
+that priors are irrelevant.
+
+The [independent archive audit](results-threshold-confirmation-audit.json)
+verified **448 fits, 21,280 ancestral summaries and 398,592,000 scalar liability
+draws**: no checksum/support errors, no incomplete fit, exact agreement for
+probabilities and interval endpoints, and maximum mean difference 2.67e-15.
+This checks stored-draw calculations, not mixing. Reproduce the score stage in
+the frozen checkout with `--suite threshold --mode confirmation --stage score`,
+then run `python -m validation.pcm_inference.analysis.audit_threshold --report
+<report.json> --cache <frozen-cache-v1> --output <audit.json>`.
+
+The dedicated threshold page now presents the confirmation table and coarse
+SBC figure, severe mixing failures, denominator conventions, weak identification
+and paired prior sensitivity. Matched R comparisons remain limited to the
+recorded diagnostic and Gaussian-rectangle quantities; no matching ancThresh
+estimator comparison or accuracy/runtime advantage is claimed. The refreshed
+notebook executed all 18 code cells with no errors; its eight figures were
+inspected. The Zensical build passes, and browser checks at 1440, 1280, 1024,
+768 and 390 pixels confirm eight contained tables with horizontal scrolling
+where needed, eight SVG figures and no page overflow.
+
+
+### Completed character-model roadmap
+
+All five families now have their planned v1 fitting/reconstruction APIs, paired
+generators, independent numerical references, matched external comparisons
+within the explicitly recorded limits, reproducible quick/confirmation studies,
+and a dedicated executed notebook and published page:
+
+| Family | Dedicated notebook | Confirmation evidence |
+| --- | --- | --- |
+| Hidden-rate CTMC | [pcm-fit-discrete-hidden](../../docs/src/pcm-fit-discrete-hidden.ipynb) | [256 datasets](results-hidden-confirmation.json), matched fixed-Q corHMM references and [separate optimized-objective checks](results-hidden-r-optimized.json) |
+| Supplied-regime BM/OU | [pcm-fit-continuous-regime](../../docs/src/pcm-fit-continuous-regime.ipynb) | [256 datasets](results-regime-confirmation.json), independent Gaussian and matched OUwie quantities |
+| Correlated binary CTMC | [pcm-fit-discrete-correlated](../../docs/src/pcm-fit-discrete-correlated.ipynb) | [256 datasets and bootstrap diagnostics](results-correlated-confirmation.json), enumeration, matched phytools and [saved-fit audit](results-correlated-confirmation-audit.json) |
+| Multivariate BM/scalar-OU/diagonal-OU | [pcm-fit-multivariate-continuous](../../docs/src/pcm-fit-multivariate-continuous.ipynb) | [448 datasets](results-multivariate-confirmation.json), matched mvMORPH and [independent Gaussian audit](results-multivariate-confirmation-audit.json) |
+| Ordered threshold BM | [pcm-fit-discrete-threshold](../../docs/src/pcm-fit-discrete-threshold.ipynb) | [384 datasets/448 posterior fits](results-threshold-confirmation.json), numerical integrals, R diagnostic/rectangle references and [draw audit](results-threshold-confirmation-audit.json) |
+
+All five pages plot simulated traits before fitting, include contrasting
+examples, cite method references and explain model options, units, assumptions,
+uncertainty and validation limitations. Each appears in documentation navigation.
+The final integration gate remains **2,421 passed, six skipped, zero failures**;
+subsequent changes are study evidence and documentation. Both protected working
+notebooks remain outside these changes.
+
+Completion means the stated methods and evidence are available, not that every
+model is well identified or every uncertainty estimate is calibrated. In
+particular, correlated-model bootstrap calibration remains limited, high-dimensional
+multivariate conditional intervals under-cover in the recorded experiments,
+and threshold MCMC can mix poorly. No universal accuracy or runtime advantage
+over an R implementation is claimed. Broader model structures and uncertainty
+extensions explicitly deferred by the roadmap remain separate work.
