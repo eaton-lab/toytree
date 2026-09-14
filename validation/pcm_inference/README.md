@@ -1355,3 +1355,64 @@ followed by the corresponding `--stage score --output results-threshold-quick.js
 Repeat with `--mode confirmation` only after examining the quick run. The
 existing remote execution protocol still applies if a remote run is requested;
 these studies are local and do not imply permission to push or launch remotely.
+
+
+### Threshold quick study and saved-draw audit
+
+The frozen `d4e69f6` quick run completed **48 datasets, with zero chain/task
+errors**. All 56 actual fits completed (the eight prior-sensitivity datasets
+have two fits each), while **38/48 dataset tasks** passed the full mixing
+criteria. The paired scenario requires both fits to pass. Source hash:
+`3241ee75fe2509e6f0adf683f1110a253c2cce59f7c4ef7da01730179c95d1b0`.
+`results-threshold-quick.json` was produced by the separate score stage in the
+same frozen checkout; no chains were rerun for scoring.
+
+| Scenario | Completed datasets | Mixing passed | Root 95% coverage | Gap 95% coverage | Non-root liability 95% coverage | Mean task seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Binary SBC | 8 | 8 | 1.000 | — | 0.939 | 19.8 |
+| Ordered SBC | 8 | 5 | 1.000 | 0.875 | 0.985 | 28.1 |
+| Rare upper state | 8 | 7 | 0.875 | 1.000 | 0.924 | 27.5 |
+| Effectively absent upper state | 8 | 7 | 0.875 | 1.000 | 0.924 | 23.4 |
+| Paired prior sensitivity | 8 | 3 | 1.000 | 0.875 | 0.955 | 59.0 |
+| Missing/internal/zero SBC | 8 | 8 | 1.000 | 1.000 | 0.939 | 22.1 |
+
+Coverage here uses all completed fits, including poorly mixed cases; the report
+also retains a separate mixing-passed subset. Non-root values average each of
+six informative datasets equally; the two stars have only a root ancestor.
+Root/gap denominators retain all eight datasets. Intervals are equal-tail
+posterior credible intervals, not Wald intervals. Eight replicates provide
+only a weak assessment of nominal coverage.
+
+The upper category was absent from all eight realizations in both the rare
+and effectively absent fixed-parameter scenarios. Those cases are retained as
+generated. Wide gap intervals can cover a distant generating boundary without
+locating it precisely. The prior-generative ordered cases also often omit a
+category; proper priors keep these analyses defined, but do not manufacture
+information. The worst pilot R-hat is about 1.037 and the smallest bulk ESS
+about 119; most failed mixing checks concern ordered or paired-prior cases.
+Their estimates are not relabeled as reliable because every sweep finished.
+
+SBC uses four independent-chain candidate draws and coarse rank bins, with
+explicit per-bin uncertainty. The ordered root counts are `[1, 1, 1, 4, 1]`
+and log-gap counts `[1, 2, 2, 2, 1]` across eight datasets. These small pilot
+histograms cannot establish general calibration. Prior-sensitivity shifts and
+category total-variation distances remain paired in the report, including
+poorly mixed pairs. Task timings include generation, fitting, posterior
+summarization and compressed archive writing under concurrent local load;
+they are not isolated sampler or R-comparison benchmarks.
+
+`analysis/audit_threshold.py` independently checks archive SHA256s, exact zero
+contractions and observation intervals, then recomputes category probabilities,
+liability intervals/means, parameter summaries and coarse SBC ranks from saved
+chain draws. The quick audit covers **56 posterior fits, 980 ancestral node
+summaries and 13,848,000 scalar liability draws**. Maximum mean difference is
+1.78e-15; probabilities and interval endpoints agree exactly. No incomplete fit
+or archive error occurred. Four tests also check the auditor against changed
+archive checksums, incompatible observations and incorrect posterior summaries.
+This verifies calculations on the stored posterior draws, not their mixing.
+
+The **384-dataset confirmation run is active** against the same frozen commit,
+using six local workers and the prespecified longer-chain/64-tip configuration.
+Its results, audit, final documentation interpretation and completion record
+remain outstanding. The dedicated threshold notebook is being executed and
+visually reviewed with the pilot evidence in the meantime.
