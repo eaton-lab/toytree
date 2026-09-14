@@ -25,8 +25,11 @@ The recognizable method names and single-realization return types are retained:
 | Method | Default return | Primary downstream methods |
 | --- | --- | --- |
 | `simulate_continuous_trait` | node-indexed `Series` | `fit_continuous_ml`, PIC, Blomberg's K |
-| `simulate_multivariate_continuous_trait` | node-indexed `DataFrame` | PGLS predictor/response workflows |
+| `simulate_multivariate_continuous_trait` | node-indexed `DataFrame` | joint BM/OU fitting and reconstruction, evolutionary covariance |
 | `simulate_discrete_trait` | node-indexed `Series` | `fit_discrete_ctmc`, discrete ASR |
+| `simulate_discrete_hidden_trait` | observed/hidden node-indexed `DataFrame` | hidden-rate fitting and reconstruction |
+| `simulate_discrete_correlated_trait` | paired-character node-indexed `DataFrame` | dependent/independent character fitting |
+| `simulate_discrete_threshold_trait` | category/liability node-indexed `DataFrame` | ordered threshold fitting and reconstruction |
 | `simulate_pgls_trait` | tip-name-indexed `Series` | `pgls`, `pgls_matrix` |
 | `simulate_pglm_trait` | tip-name-indexed `Series` or latent `DataFrame` | `pglm` |
 | `simulate_stochastic_map` | `PCMStochasticMapResult` | conditional CTMC history summaries |
@@ -264,3 +267,130 @@ This effort is complete when:
 - focused PCM tests and relevant documentation checks pass;
 - the full applicable suite has no new failures; and
 - the branch contains coherent commits with no unexplained tracked changes.
+
+## Expanded independent generator audit
+
+The simulation documentation milestone adds dedicated analytic suites for
+multivariate continuous, PGLS, PGLM, threshold, hidden-state, and correlated
+binary generators. These studies call each public simulator repeatedly and
+compare its output with an independent probability model. They complement the
+scalar continuous and homogeneous CTMC evidence above and the earlier
+simulator-to-fitter recovery study; parameter recovery is not an oracle for a
+generator's probability distribution.
+
+| Suite | Independent target | Documentation |
+| --- | --- | --- |
+| `multivariate` | Joint Gaussian laws from shared branches, integrated OU matrix differential equations, and EB diffusion integrals | `pcm-simulate-multivariate` |
+| `pgls` | Explicit formula expectations and covariance from shared root paths, with the documented root normalization and Pagel transformation | `pcm-simulate-pgls` |
+| `pglm` | Independent latent Gaussian covariance, conditional response CDFs, and quadrature-integrated response probabilities | `pcm-simulate-pglm` |
+| `threshold` | Shared-path Gaussian liabilities and univariate/bivariate Gaussian category interval probabilities | `pcm-simulate-discrete-threshold` |
+| `hidden` | Hand-constructed compound generators, independently evaluated uniformization series, and complete small-tree state enumeration | `pcm-simulate-discrete-hidden` |
+| `correlated` | Hand-constructed component transition rates, independent uniformization, and joint/component state enumeration | `pcm-simulate-discrete-correlated` |
+
+### Confirmation results
+
+All six suites passed after 20,000 public simulations per scenario: **900,000
+realizations across 45 scenarios**. The final score-only run reused saved draws
+for every task, including cases rescored after independent reference review.
+
+| Suite | Scenarios | Public realizations | Statistical/probability checks | Additional deterministic checks |
+| --- | ---: | ---: | ---: | ---: |
+| Multivariate | 10 | 200,000 | 1,922 | 59 |
+| PGLS | 7 | 140,000 | 436 | 26 |
+| PGLM | 8 | 160,000 | 518 | 27 |
+| Threshold | 6 | 120,000 | 1,371 | 52 |
+| Hidden-state | 8 | 160,000 | 8,278 | Included in exact-zero probability checks |
+| Correlated | 6 | 120,000 | 6,608 | Included in exact-zero probability checks |
+
+Independent peer review cross-checked the matrix differential equations,
+compound generators, state enumeration, singular Gaussian cases, and numerical
+probability bounds. It strengthened near-perfect Gaussian interval integration
+and separated ordinary affine arithmetic tolerances from singular SVD sampling
+tolerances. Regression simulation also received a demonstrated correctness fix:
+zero-length branches previously gained a small artificial variance through an
+implicit epsilon; PGLS and PGLM now preserve the simulator's exact zero edges.
+
+### Running and scoring studies
+
+Use the repository's development environment, and limit BLAS threads when
+running independent tasks concurrently. Quick mode uses 3,000 public simulation
+calls per case; confirmation uses 20,000. The suite's cases and probability
+bounds are declared before sampling. Each suite allocates a combined Monte
+Carlo false-failure probability no greater than `1e-6` across its statistical
+checks. Numerical integration allowances are recorded separately. Negative
+controls verify sensitivity to wrong means, variances, rates, category decoding,
+or dependence while preserving other aspects of the distribution.
+
+```bash
+# A quick audit of one method.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python \
+    validation/pcm_simulation/run_simulation_analytic.py \
+    --suite threshold --mode quick --workers 3
+
+# Generate the confirmation draws for all six methods.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python \
+    validation/pcm_simulation/run_simulation_analytic.py \
+    --suite all --mode confirmation --stage simulate --workers 3
+
+# Score the saved draws without calling the simulators again.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python \
+    validation/pcm_simulation/run_simulation_analytic.py \
+    --suite all --mode confirmation --stage score --workers 3
+```
+
+The default `--stage all` combines sampling and scoring and reuses valid saved
+samples. Task seeds depend on suite/case identity and the base seed, so changing
+worker count, task completion order, or suite selection does not change a
+realization. A score-only run raises if the required cache is missing; it never
+silently samples replacement data. Individual arrays are kept in ignored
+`cache-v*/` directories. Compact `results-<suite>-analytic.json` files retain
+settings, source/environment provenance, bounds, outcomes, and runtime.
+
+The cache distinguishes the code that generates samples from the code that
+scores them. Changes to the generator, its dependencies, settings, or recorded
+software environment invalidate sampling keys. Formatting, comments, docstrings,
+and documentation edits do not. Independent scoring changes can reuse saved
+arrays while recording the revised reference source. Source hashes are retained
+alongside semantic sampling fingerprints so provenance remains inspectable.
+
+### Interpreting the evidence
+
+The Gaussian suites test means, covariance-sensitive projections, and
+standardized innovation distributions. Discrete suites test joint node states
+as well as marginal and component probabilities. Threshold checks additionally
+verify every category assignment against its saved liability. The PGLM suite
+checks both latent variation and conditional observation sampling, including
+independence of observation noise across tips. Its approximate IRLS fitter is
+not used as a reference for the latent generator.
+
+Fixed roots and zero-duration transitions receive exact checks where the model
+implies exact copying. Other deterministic affine relations allow declared
+floating-point error. Singular multivariate sampling separately records the
+null-direction tolerance required by NumPy's numerical matrix factorization.
+These numerical checks are distinct from sampling confidence bounds.
+
+### Documentation and release workflow
+
+Each canonical simulation notebook contains a short first call, model and
+parameter teaching, trait drawings before inference, a main demonstration,
+smaller examples, analysis links, a completed-evidence validation section, and
+references. Save executed outputs in `docs/src`, then publish the paired
+Markdown using `docs/nb_to_md.py --no-execute`. Review the actual Zensical site at
+desktop and narrow widths. Keep stochastic mapping's existing name: it samples
+histories conditional on observations and is linked separately from the eight
+generative trait simulators.
+
+Run focused simulation tests for each milestone, the relevant downstream
+regressions after production changes, and a full-suite comparison to the saved
+baseline at integration. The baseline for this expansion was 2,650 passed,
+6 skipped, and one existing failure in the network major-tree parser
+(`test_single_admixture_edge`); network behavior is outside this milestone.
+
+Confirmation runs are local by default. Before any substantial remote run,
+review and commit the intended changes, explicitly authorize a push, and record
+the exact commit to run. On a clean remote checkout, fetch that branch and check
+out the recorded commit before executing the commands above in the matching
+environment. Return the result JSON files, logs, and any desired caches with
+source/environment provenance; verify their commit and fingerprints locally
+before committing compact evidence. Do not merge unrelated remote edits or
+publish documentation as part of a statistical run.

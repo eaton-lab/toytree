@@ -122,14 +122,10 @@ def prepare_lambda_tree(
         raise ToytreeError("tree must have a finite positive root height.")
     lambda_value = validate_finite_float(lambda_, "lambda_")
 
-    # Match pgls/pglm preprocessing: covariance is defined on a copy scaled to
-    # root height one, with exact zero edges regularized only where the pruning
-    # likelihood requires a positive conditional variance.
+    # Match the regression covariance convention on a root-height-one copy.
+    # Simulation supports degenerate Gaussian transitions: zero branches must
+    # remain exactly zero, even if a likelihood evaluator needs regularization.
     work_tree = tree.mod.edges_scale_to_root_height(1.0)
-    for node in work_tree[:-1]:
-        if node.dist == 0.0:
-            node._dist = 1e-12
-    work_tree._update()
 
     maximum = float(max_λ(work_tree))
     if lambda_value < 0.0 or lambda_value > maximum:
