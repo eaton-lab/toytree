@@ -60,6 +60,12 @@ class PCMDiscreteCTMCFitResult(PCMModelResult):
         Number of estimated model parameters.
     fixed_rates : numpy.ndarray or None, default=None
         Fixed relative-rate matrix used for custom models, if provided.
+    converged : bool, default=True
+        Whether optimization completed successfully.
+    boundary : bool, default=False
+        Whether an estimated rate lies at an optimization bound.
+    nobs : int, default=0
+        Number of nonmissing observed node states, including internal evidence.
     """
 
     nstates: int
@@ -80,7 +86,7 @@ class PCMDiscreteCTMCFitResult(PCMModelResult):
     nobs: int = 0
 
     def __repr__(self) -> str:
-        """Return a concise model-fit summary."""
+        """Summarize model size, likelihood, convergence, and array previews."""
 
         def _fmt_arr(arr: Optional[np.ndarray]) -> str:
             if arr is None:
@@ -95,8 +101,10 @@ class PCMDiscreteCTMCFitResult(PCMModelResult):
 
         return (
             "PCMDiscreteCTMCFitResult(\n"
-            f"  model={self.model}, nstates={self.nstates}, nparams={self.nparams}\n"
+            f"  model={self.model}, nstates={self.nstates}, "
+            f"nobs={self.nobs}, nparams={self.nparams}\n"
             f"  log_likelihood={self.log_likelihood:.6g}\n"
+            f"  converged={self.converged}, boundary={self.boundary}\n"
             f"  state_frequencies={_fmt_arr(self.state_frequencies)}\n"
             f"  root_prior={_fmt_arr(self.root_prior)}\n"
             f"  relative_rates={_fmt_arr(self.relative_rates)}\n"

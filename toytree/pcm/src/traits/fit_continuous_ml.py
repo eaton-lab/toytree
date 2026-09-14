@@ -72,6 +72,8 @@ class PCMContinuousMLFitResult(PCMModelResult):
         Optimization convergence flag (always True for BM closed-form).
     optimizer_message : str
         Optimizer status message.
+    boundary : bool, default=False
+        Whether a fitted evolutionary parameter lies at a search boundary.
     """
 
     model: str
@@ -92,9 +94,10 @@ class PCMContinuousMLFitResult(PCMModelResult):
             "PCMContinuousMLFitResult(\n"
             f"  model={self.model}, nobs={self.nobs}, nparams={self.nparams}\n"
             f"  log_likelihood={self.log_likelihood:.6g}\n"
+            f"  converged={self.converged}, boundary={self.boundary}\n"
             f"  mu={self.mu:.6g}, sigma2={self.sigma2:.6g}, "
             f"alpha={self.alpha}, r={self.r}\n"
-            f"  converged={self.converged}, message={self.optimizer_message!r}\n"
+            f"  message={self.optimizer_message!r}\n"
             ")"
         )
 
