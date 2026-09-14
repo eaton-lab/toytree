@@ -1235,3 +1235,71 @@ full integration gate passed 2,240 tests with six skips and no failures; the
 subsequent six hidden-optimizer reference tests also pass (64 tests together
 with existing hidden regressions). No production changes followed that full
 integration gate. Threshold implementation follows this completed study.
+
+
+### Ordered threshold BM implementation checkpoint
+
+The fifth family now exposes `simulate_discrete_threshold_trait`,
+`fit_discrete_threshold_mcmc` and `infer_ancestral_states_discrete_threshold`.
+It fits one ordered character with BM liabilities, diffusion fixed to one,
+first cut zero, optional fixed cuts/root, and proper independent Normal priors
+on the root and free log gaps. The versioned `threshold-bm-v1` defaults are
+root mean 0/SD 2 and log-gap mean 0/SD 1. Exactly zero-length edges share one
+liability; missing categories impose no interval constraint. Known internal
+categories remain interval observations.
+
+The sampler uses exact truncated-normal conditional draws, two graph colors,
+whole-tree/root and subtree translations, and free log-gap Gibbs updates.
+Tail proposals are anchored at the physical interval boundary; narrow central
+intervals use uniform rejection. Rejection counters describe the conditional
+sampler, not an MCMC acceptance rate. Finite boundary roundoff corrections are
+counted; unrepresentable updates fail explicitly and retain partial chain
+traces. There is no post-warmup adaptation or hidden tree jitter.
+
+`PCMDiscreteThresholdMCMCFitResult` is a posterior object, with no observed
+log likelihood or AIC. Completion is separate from the operational mixing gate:
+all nonfixed unique liabilities, cuts and log gaps need rank-normalized
+split/folded R-hat <= 1.01 and bulk/tail ESS >= 400. Fixed quantities have zero
+MCSE and undefined R-hat/ESS; an unmoving sampled quantity cannot pass this
+way. Incomplete runs retain traces and failure records but no pooled posterior
+summary. ASR refuses incomplete runs and warns for complete poorly mixed ones.
+Ancestral probabilities average paired liability/cut draws. Their indicator
+MCSE accounts for autocorrelation; an unvisited unconstrained category does
+not acquire artificial zero Monte Carlo uncertainty.
+
+At this checkpoint **193 focused tests pass**, including 39 existing BM
+simulator regressions. Another **27 tests pass** for independent integrals and
+R Gaussian rectangles (19 overlap with that focused set). These include:
+
+- Exact Gaussian local conditional precision and latent joint-density checks;
+  ordered support, duplicate identities, zero branches, unit transformations,
+  RNG streams, partial-chain failures and public fit reuse.
+- Truncated-normal quantiles, far-tail excess moments, extremely narrow
+  intervals, fixed-root and all-missing prior checks.
+- **13 stored R `posterior` diagnostic cases**, checking R-hat, bulk/tail ESS,
+  mean ESS and mean MCSE, including autocorrelation, unequal scales, ties,
+  trends and constants. The fixtures record posterior 1.7.0 and R versions.
+  Matching finite-sample conventions does not imply successful phylogenetic
+  mixing. Exact-constant detection in ToyTree is independent of physical units.
+- Three nontrivial known-cut star posteriors and a free-gap posterior checked
+  against independent scalar integration. Root means/variances, probabilities
+  and gap moments agree within six measured Monte Carlo SEs, with adequate
+  effective samples explicitly checked.
+- **Six matched known-cut tree cases** against R `mvtnorm::pmvnorm` with Miwa
+  integration: binary/ordered, asymmetric/multifurcating/non-ultrametric,
+  internal/missing observations, fixed/proper root and zero branches. Stored
+  1024-step references are compared with 512 steps (2e-7 posterior tolerance)
+  and an independent Python star integral. Miwa's +/-1000 standardized bound
+  approximation for infinite limits is explicitly recorded. MCMC comparisons
+  allow six measured MCSEs plus the numerical integration tolerance.
+
+Generators are `generate_r_threshold_diagnostics.R` and
+`generate_r_threshold_references.R`; compact fixtures begin with
+`fixtures/r_threshold_`. These are matched mathematical/diagnostic comparisons,
+**not an ancThresh estimator comparison**: no matching ancThresh setup has been
+established for the stated continuous root and log-gap priors. No superiority,
+coverage, universal mixing, or runtime claim is supported by these gates.
+
+Full integration, simulation-based calibration, rare/absent-category and prior
+sensitivity studies, and the dedicated executed page remain to finish this
+family. Study scoring must reuse saved fits and preserve all mixing failures.

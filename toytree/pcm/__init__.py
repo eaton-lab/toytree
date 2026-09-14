@@ -22,6 +22,12 @@ import importlib
 # Keep this mapping explicit so the package-level API remains stable while the
 # implementation stays lazy. This mirrors the existing eager import order.
 _MODULE_EXPORTS = {
+    "toytree.pcm.src.traits.fit_discrete_threshold_mcmc": [
+        "PCMDiscreteThresholdMCMCFitResult",
+        "fit_discrete_threshold_mcmc",
+        "infer_ancestral_states_discrete_threshold",
+    ],
+    "toytree.pcm.src.sim.sim_discrete_threshold": ["simulate_discrete_threshold_trait"],
     "toytree.pcm.src.traits.fit_multivariate_continuous_ml": [
         "PCMMultivariateContinuousMLFitResult",
         "fit_multivariate_continuous_ml",

@@ -9,8 +9,11 @@ and bootstrap studies, oracle diagnostics, and its executed dedicated page
 are complete within their documented limits. The calibration pilot does not
 establish general Type-I error control or a universal reconstruction advantage.
 Multivariate BM/scalar-OU/diagonal-OU fitting and reconstruction now pass
-independent Gaussian and matched mvMORPH gates; recovery studies and the
-dedicated executed page are in progress. Threshold methods remain proposals.
+independent Gaussian and matched mvMORPH gates; its 448-dataset confirmation
+study, independent ancestral audit and dedicated executed page are complete.
+Ordered threshold BM simulation, posterior fitting and reconstruction are now
+implemented. Gaussian integrals, matched R diagnostic/rectangle references and
+focused tests pass; its recovery study and dedicated documentation remain in progress.
 See the [implementation record](README.md#character-model-implementation-progress)
 for current validation evidence and milestone status.
 Each stage should be implemented and validated separately before the next
@@ -40,8 +43,9 @@ reconstruction. [Beaulieu et al. (2013); Boyko & Beaulieu (2021)](#references)
 
 The signatures below specify the implementation targets. Hidden-rate, supplied-regime,
 correlated-binary and multivariate signatures are implemented and validated
-for their documented structures and limitations. Threshold signatures remain
-**proposed**, not executable examples. They show the
+for their documented structures and limitations. Threshold signatures are also
+implemented, with empirical validation and documentation still in progress.
+They show the
 subpackage form `toytree.pcm.method(tree, ...)`; the same methods should be
 registered as `tree.pcm.method(...)`, omitting `tree`. New optional controls
 are keyword-only. Keep the existing vocabulary: `data`, `model`, `params`,
@@ -485,7 +489,7 @@ for scope, provenance, runtime and limitations.
 
 ## 5. Ordered threshold traits
 
-### Proposed methods
+### Implemented methods; study and documentation in progress
 
 ```python
 fit_discrete_threshold_mcmc(
@@ -532,7 +536,7 @@ thresholds; store them as truth and describe conversion into the inference
 scale before parameter recovery comparisons.
 
 `priors` specifies documented proper priors for the root and free threshold
-gaps. Proposed defaults are `root ~ Normal(0, 2**2)` in standardized
+gaps. Implemented defaults are `root ~ Normal(0, 2**2)` in standardized
 liability units and independent `log(gap) ~ Normal(0, 1)` for each free
 threshold gap. Return these values and version the defaults. Study prior
 sensitivity, especially for rare categories; changing branch-time units with
@@ -622,7 +626,7 @@ simulation/fit/ASR → multivariate BM → multivariate OU → threshold simulat
 and independent integrals → threshold sampling/ASR. Each family receives its
 own evidence before proceeding. The first four families have completed their
 validation milestones for the documented model structures and limitations.
-Threshold signatures and implementation details remain
+Threshold empirical validation and documentation remain
 targets for their separate milestones.
 
 ## References
