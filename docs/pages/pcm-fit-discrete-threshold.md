@@ -8,6 +8,8 @@ This page demonstrates **Brownian liability evolution with binary or ordered cat
 
 A category is an interval, not an arbitrary continuous score. A species near a threshold can readily cross it; a species deep inside the same interval is less likely to do so over a short branch. Consequently the observed category alone does not determine the future transition law. This differs from the memoryless rate matrix of a [discrete CTMC](pcm-fit-discrete.md). Use CTMC models for hypotheses stated directly in terms of category-to-category transition rates; use a threshold model when a latent continuous mechanism is scientifically meaningful.
 
+For a step-by-step introduction to generating these data, see [simulate threshold characters](pcm-simulate-discrete-threshold.md). That page explains the generating parameters and visualizes simulation truth before analysis.
+
 
 ```python
 import numpy as np
