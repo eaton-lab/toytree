@@ -36,6 +36,14 @@ from validation.pcm_inference.references import path_covariance
 
 HERE = Path(__file__).resolve().parent
 SUITES = {
+    "threshold": [
+        "binary_sbc",
+        "ordered_sbc",
+        "ordered_rare",
+        "ordered_absent",
+        "prior_sensitivity",
+        "missing_zero_sbc",
+    ],
     "multivariate": [
         "BM",
         "BM_error",
@@ -103,6 +111,8 @@ def provenance():
             ROOT / "tests/pcm/test_multivariate_ou_gaussian.py",
             ROOT / "tests/pcm/test_multivariate_r_references.py",
             ROOT / "tests/pcm/test_multivariate_validation.py",
+            *sorted((ROOT / "tests/pcm").glob("test_threshold_*.py")),
+            *sorted((ROOT / "tests/pcm").glob("test_discrete_threshold_*.py")),
         ]
     )
     for path in paths:
@@ -193,6 +203,18 @@ def fit_task(task):
                     "tests/pcm/test_multivariate_ou_gaussian.py",
                     "tests/pcm/test_multivariate_r_references.py",
                     "tests/pcm/test_multivariate_validation.py",
+                    *[
+                        str(p.relative_to(ROOT))
+                        for p in sorted(
+                            (ROOT / "tests/pcm").glob("test_threshold_*.py")
+                        )
+                    ],
+                    *[
+                        str(p.relative_to(ROOT))
+                        for p in sorted(
+                            (ROOT / "tests/pcm").glob("test_discrete_threshold_*.py")
+                        )
+                    ],
                     "-q",
                 ],
                 cwd=ROOT,
@@ -329,6 +351,10 @@ def fit_task(task):
                 },
                 truth={"q01": 0.7, "q10": 1.1 if model == "ARD" else 0.7},
             )
+        elif suite == "threshold":
+            from validation.pcm_inference.threshold_validation import threshold_task
+
+            record.update(threshold_task(tree, units, model, rng, streams[2], task))
         elif suite == "multivariate":
             from validation.pcm_inference.multivariate_validation import (
                 multivariate_task,
@@ -503,6 +529,10 @@ def score(tasks, config, source):
                     metrics["wald_95_coverage"] = float(np.mean(covered))
                     metrics["coverage_n"] = len(covered)
             entry["parameters"][parameter] = metrics
+        if key.startswith("threshold/"):
+            from validation.pcm_inference.threshold_validation import score_threshold
+
+            entry["threshold_diagnostics"] = score_threshold(group)
         if key.startswith("multivariate/"):
             from validation.pcm_inference.multivariate_validation import (
                 score_multivariate,
@@ -595,6 +625,10 @@ def main():
         repetitions=repetitions,
         ntips=ntips,
     )
+    if "threshold" in suites:
+        from validation.pcm_inference.threshold_validation import SAMPLING
+
+        config["threshold_sampling"] = SAMPLING[args.mode]
     source = provenance()
     tasks = []
     for suite in suites:
@@ -614,6 +648,8 @@ def main():
                     seed=seed,
                     provenance=source,
                 )
+                if suite == "threshold":
+                    task["threshold_sampling"] = config["threshold_sampling"]
                 key = hashlib.sha256(
                     json.dumps(task, sort_keys=True).encode()
                 ).hexdigest()

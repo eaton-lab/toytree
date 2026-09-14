@@ -1,0 +1,45 @@
+{
+  "commit": "f2b2e00",
+  "full_suite": {
+    "passed": 2407,
+    "failed": 1,
+    "skipped": 6,
+    "seconds": 249.4,
+    "failed_test": "tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge",
+    "actual_gamma": 0.49,
+    "expected_gamma": 0.51
+  },
+  "baseline_reproduction": [
+    {
+      "checkout": "21ec5c3",
+      "returncodes": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source_sha256": {
+        "tests/network/test_major_tree_parser.py": "ca68ea633392a9527ecca00fd83f7a3d061473d0925449b0b6dc71032370c02a",
+        "toytree/network/src/parse_network.py": "0da06344aee64c534e0bfe3b7a9dd0c5a8b8d971920e9631ff06782d0783aa3b",
+        "toytree/core/tree.py": "52c334660cf97bd1de871d0d21dcaf62f0327b41be04688e4ee2b811b2991e31"
+      }
+    },
+    {
+      "checkout": "f2b2e00",
+      "returncodes": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "source_sha256": {
+        "tests/network/test_major_tree_parser.py": "ca68ea633392a9527ecca00fd83f7a3d061473d0925449b0b6dc71032370c02a",
+        "toytree/network/src/parse_network.py": "0da06344aee64c534e0bfe3b7a9dd0c5a8b8d971920e9631ff06782d0783aa3b",
+        "toytree/core/tree.py": "52c334660cf97bd1de871d0d21dcaf62f0327b41be04688e4ee2b811b2991e31"
+      }
+    }
+  ],
+  "interpretation": "The sole full-suite failure also reproduces before threshold changes. Equal-length hybrid labels retain unordered get_nodes set order; src/dst selection can choose either gamma. Network changes are outside this effort. No new PCM failures were observed."
+}

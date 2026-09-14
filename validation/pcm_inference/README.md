@@ -1303,3 +1303,55 @@ coverage, universal mixing, or runtime claim is supported by these gates.
 Full integration, simulation-based calibration, rare/absent-category and prior
 sensitivity studies, and the dedicated executed page remain to finish this
 family. Study scoring must reuse saved fits and preserve all mixing failures.
+
+
+### Threshold integration and study protocol
+
+The first threshold integration run at `f2b2e00` finished with **2,407 passed,
+one failed, six skipped** (249.4 seconds). The sole failure is the existing
+network-parser gamma assertion. Five fresh-process checks at frozen pre-threshold
+`21ec5c3` gave four passes/one failure; five at the current checkpoint also gave
+four passes/one failure. The relevant parser, test and core-tree source hashes
+are identical. Equal-length hybrid labels retain unordered node-set order,
+which can reverse the selected source/destination gamma. This unrelated network
+issue is retained in `results-threshold-integration.json`; no new PCM failure
+was observed. Nine additional study-generator/cache/scoring checks pass after
+that full run. No production changes follow `f2b2e00` at this checkpoint.
+
+The threshold suite uses six prespecified scenarios: binary and ordered
+prior-generative SBC, fixed-parameter rare and effectively absent upper states,
+a paired prior-sensitivity fit on the same data, and SBC with missing/internal
+observations and exactly zero branches. Each cycles the existing four tree
+shapes and three branch units. Liability/root/cut priors transform with branch
+units, preserving the categorical experiment at diffusion one. Traits are
+generated independently by edge innovations and explicit interval comparisons.
+Observed category counts are retained; datasets are never redrawn to obtain a
+preferred set of categories.
+
+Quick mode uses eight datasets/scenario, 24 tips, four chains of 4,000 sweeps,
+1,000 burnin and thinning two. Confirmation uses 64 datasets/scenario, 64 tips,
+four chains of 10,000 sweeps, 2,000 burnin and thinning four. Thinning controls
+archive size; it does not replace mixing checks. Compressed posterior draws,
+truth, observations, node-group maps and saved iterations are untracked beside
+each JSON task, with SHA256 checksums. Compact scores reuse JSON summaries;
+they do not rerun chains. Expected confirmation archives occupy a few GB.
+
+SBC ranks use **one randomly chosen retained draw per independent chain**,
+giving coarse ranks 0..4; successive MCMC draws are not counted as independent
+replicates. Root, free log gap and one prespecified non-root liability are
+scored separately. Stars have no non-root liability rank. Uniform ranks only
+apply to the prior-generative scenarios and adequately sampled posteriors;
+rare/absent fixed-parameter recovery is not SBC. Reports retain complete
+poorly mixed fits and show both all-complete and mixing-passed summaries,
+including rank-bin uncertainty, liability/parameter interval coverage,
+category accuracy/Brier scores and paired prior changes. Ancestral summaries
+weight datasets equally; their nodes are dependent.
+
+Freeze a coherent local commit before starting the substantial run. Run its
+fit and score stages in that same frozen checkout, with the same seed/cache
+and mode; documentation edits in the main checkout do not affect it. Use
+`run_validation.py --suite threshold --mode quick --stage fit --ncores 4`
+followed by the corresponding `--stage score --output results-threshold-quick.json`.
+Repeat with `--mode confirmation` only after examining the quick run. The
+existing remote execution protocol still applies if a remote run is requested;
+these studies are local and do not imply permission to push or launch remotely.
