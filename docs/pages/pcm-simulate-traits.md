@@ -15,7 +15,9 @@ A continuous trait, such as log body size, can take any real value. A discrete t
 | [`simulate_continuous_trait`](pcm-simulate-continuous.md) | BM diffusion, OU attraction, or an EB rate trend | [Continuous fitting](pcm-fit-continuous.md), [signal](phylogenetic_signal.md), [PIC](pcm-pic.md), [ancestral states](pcm-ancestral-state-reconstruction.md) |
 | [`simulate_discrete_trait`](pcm-simulate-discrete.md) | ER, SYM, or ARD transition rates and a root prior | [CTMC fitting](pcm-fit-discrete.md), [ancestral states](pcm-ancestral-state-reconstruction.md), [stochastic mapping](pcm-stochastic-mapping.md) |
 | [`simulate_discrete_hidden_trait`](pcm-fit-discrete-hidden.md) | Observed-character rates within hidden regimes and rates of regime switching | [Hidden-rate fitting and reconstruction](pcm-fit-discrete-hidden.md) |
-| [`simulate_multivariate_continuous_trait`](pcm-simulate-multivariate.md) | Diffusion covariance among traits, optionally with OU or EB parameters | [Covariance concepts](pcm-covariance.md), [PIC](pcm-pic.md), and carefully specified [PGLS](pgls.md) questions |
+| [`simulate_discrete_correlated_trait`](pcm-fit-discrete-correlated.md) | Paired binary characters with independent or conditional transition rates | [Correlated-character fitting and reconstruction](pcm-fit-discrete-correlated.md) |
+| [`simulate_discrete_threshold_trait`](pcm-fit-discrete-threshold.md) | BM liability, ordered cut points, diffusion and root liability | [Threshold posterior fitting and reconstruction](pcm-fit-discrete-threshold.md) |
+| [`simulate_multivariate_continuous_trait`](pcm-simulate-multivariate.md) | Diffusion covariance among traits, optionally with OU or EB parameters | [Joint BM/OU fitting and reconstruction](pcm-fit-multivariate-continuous.md), [covariance concepts](pcm-covariance.md), and carefully specified [PGLS](pgls.md) questions |
 | [`simulate_pgls_trait`](pcm-simulate-pgls.md) | A formula, coefficients, and Gaussian residual covariance | [PGLS fitting](pgls.md) |
 | [`simulate_pglm_trait`](pcm-simulate-pglm.md) | A formula, coefficients, latent covariance, and a response family/link | [PGLM fitting and its current limitations](pcm-pglm.md) |
 
@@ -23,7 +25,7 @@ A continuous trait, such as log body size, can take any real value. A discrete t
 
 Branches must be finite and nonnegative. Their units determine the units of evolutionary rates; a zero branch represents no elapsed change. The regression simulators use a working tree normalized to root height one, so their residual variance parameters use that normalized scale. Each method page explains its own parameters and root assumptions.
 
-Single continuous and homogeneous discrete simulations return node-indexed Series. Multivariate simulation returns a node-indexed DataFrame, and hidden-rate simulation returns observed and hidden columns so its latent truth can be kept separate from fitter input. `tips_only=True` restricts these results to tips. `inplace=True` also stores tree features, leaving internal values missing when only tips are stored. Regression simulators instead return tip-name-indexed responses after formula-based row filtering. Keep these identities explicit when passing data to a fitter.
+Single continuous and homogeneous discrete simulations return node-indexed Series. Multivariate simulation returns a node-indexed DataFrame, and hidden-rate simulation returns observed and hidden columns so its latent truth can be kept separate from fitter input. Threshold simulation likewise returns category and continuous-liability columns; paired-character simulation returns both observed components. `tips_only=True` restricts these results to tips. `inplace=True` also stores tree features, leaving internal values missing when only tips are stored. Regression simulators instead return tip-name-indexed responses after formula-based row filtering. Keep these identities explicit when passing data to a fitter.
 
 ## Reproducibility and replicates
 

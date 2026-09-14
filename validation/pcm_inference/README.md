@@ -1416,3 +1416,28 @@ using six local workers and the prespecified longer-chain/64-tip configuration.
 Its results, audit, final documentation interpretation and completion record
 remain outstanding. The dedicated threshold notebook is being executed and
 visually reviewed with the pilot evidence in the meantime.
+
+
+### Dedicated threshold documentation checkpoint
+
+The dedicated `docs/src/pcm-fit-discrete-threshold.ipynb` executes **18 code
+cells** and renders eight inspected figures. It shows tip categories and
+simulated liabilities before fitting, a complete posterior/ASR demonstration,
+chain traces and sampling checks, liability credible intervals, fixed cuts,
+binary aggregation, paired prior sensitivity, posterior predictive counts,
+and the provisional quick-study calibration evidence. The references section
+is cited throughout. It explains that log gap and cut are coordinates of the
+same free parameter and that the model has no CTMC rate matrix or ordinary AIC.
+
+`docs/pages/pcm-fit-discrete-threshold.md` is published from the executed source.
+Navigation, the ASR overview and the simulation outline now link to it. The
+Zensical build passes from an isolated copy using relative docs paths; this
+Zensical version panics on an absolute docs_dir/site_dir configuration. Browser
+checks at 1440,1280,1024,768 and390px find all eight tables contained within the
+article and horizontally scrollable when needed, all eight SVG figures present,
+and no page overflow. The final liability plot uses readable horizontal node
+labels. Both protected user working notebooks remain untouched.
+
+The page's empirical validation section remains explicitly provisional until
+the confirmation study and its archive audit finish. That final evidence and
+its interpretation are the remaining threshold milestone work.

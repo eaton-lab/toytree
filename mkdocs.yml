@@ -126,6 +126,7 @@ nav:
           - fit discrete CTMC: pcm-fit-discrete.md
           - hidden-rate discrete CTMC: pcm-fit-discrete-hidden.md
           - correlated binary characters: pcm-fit-discrete-correlated.md
+          - ordered threshold traits: pcm-fit-discrete-threshold.md
           - fit continuous ML: pcm-fit-continuous.md
           - continuous evolutionary regimes: pcm-fit-continuous-regime.md
           - multivariate continuous traits: pcm-fit-multivariate-continuous.md
