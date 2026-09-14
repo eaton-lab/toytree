@@ -165,11 +165,13 @@ def add_tip_tiles(
 
     style = {} if style is None else substyle_dict_to_css_dict(dict(style))
     style.setdefault("stroke", "none")
+    color_mapping = {}
     colors, fill_color = validate_colors(
         tree,
         key="colors",
         size=tree.ntips,
         style={"colors": color},
+        color_mapping=color_mapping,
     )
     if colors is None:
         if fill_color is not None:
@@ -198,6 +200,9 @@ def add_tip_tiles(
         opacity=opacity_all,
         style=style,
     )
+    amark._toytree_source_tree = tree
+    amark._color_mapping = color_mapping
+    amark._legend_shape = "s"
     axes.add_mark(amark)
     if below:
         # Keep render/map relationships synchronized when reordering the mark

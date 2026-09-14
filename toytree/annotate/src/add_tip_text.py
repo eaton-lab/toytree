@@ -278,8 +278,13 @@ def add_tip_text(
         style["text-anchor"] = text_anchor
 
     # update node colors setting; sets to None if only one color.
+    color_mapping = {}
     node_colors, fill_color = validate_colors(
-        tree, key="color", size=tree.ntips, style={"color": color}
+        tree,
+        key="color",
+        size=tree.ntips,
+        style={"color": color},
+        color_mapping=color_mapping,
     )
 
     # if fill_color then set to node_style.fill since node_colors = None
@@ -356,6 +361,9 @@ def add_tip_text(
         opacity=opacity.astype(float),
         styles=styles,
     )
+    amark._toytree_source_tree = tree
+    amark._color_mapping = color_mapping
+    amark._legend_shape = "o"
     axes.add_mark(amark)
     invalidate_cartesian_fit_cache(axes)
     return amark

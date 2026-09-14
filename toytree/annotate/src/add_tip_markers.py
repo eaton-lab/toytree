@@ -181,11 +181,13 @@ def add_tip_markers(
     style = substyle_dict_to_css_dict(style.__dict__)
 
     # update node colors setting; sets to None if only one color.
+    color_mapping = {}
     colors, fill_color = validate_colors(
         tree,
         key="colors",
         size=tree.ntips,
         style={"colors": color},
+        color_mapping=color_mapping,
     )
 
     # if fill_color then set to node_style.fill since node_colors = None
@@ -241,6 +243,9 @@ def add_tip_markers(
         shapes=markers,
         style=style,
     )
+    mark._toytree_source_tree = tree
+    mark._color_mapping = color_mapping
+    mark._legend_shape = "o"
     axes.add_mark(mark)
     return mark
 
@@ -253,7 +258,6 @@ def add_tip_markers(
     #         angle=label_angle,
     #         style={'text-anchor': 'start', 'fill': "#252525"},
     #     )
-
 
 
 if __name__ == "__main__":

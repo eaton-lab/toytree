@@ -389,11 +389,13 @@ def add_tip_bars(
 
     style = {} if style is None else substyle_dict_to_css_dict(dict(style))
     style.setdefault("stroke", "none")
+    color_mapping = {}
     colors, fill_color = validate_colors(
         tree,
         key="colors",
         size=tree.ntips,
         style={"colors": color},
+        color_mapping=color_mapping,
     )
     if colors is None:
         if fill_color is not None:
@@ -425,6 +427,9 @@ def add_tip_bars(
         hover_labels=hover_labels,
         style=style,
     )
+    amark._toytree_source_tree = tree
+    amark._color_mapping = color_mapping
+    amark._legend_shape = "s"
     axes.add_mark(amark)
     if below:
         _insert_mark_below_tree(axes, tmark, amark)

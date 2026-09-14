@@ -56,6 +56,14 @@ _LAZY_SUBMODULES = {
 }
 
 _MODULE_EXPORTS = {
+    "toytree.annotate.src.add_legend": [
+        "add_legend",
+        "add_legend_from_annotation_marker",
+    ],
+    "toytree.annotate.src.add_color_scale": [
+        "add_color_scale",
+        "add_color_scale_from_annotation_marker",
+    ],
     "toytree.annotate.src.add_axes_box_outline": [
         "add_axes_box_outline",
         "set_axes_ticks_external",

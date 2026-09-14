@@ -70,7 +70,11 @@ def add_node_markers(
     size: int or Sequence[int]
         Size of markers as single int or Sequence of ints, in px units.
     color: str, tuple, or array, or Sequence
-        Color of markers as single color or Sequence of colors.
+        Color of markers as a single color, per-node colors, or a feature
+        mapping such as "state" or ("state", "Set2"). Feature mappings retain
+        their original full-node colors and domain for
+        add_legend_from_annotation_marker and add_color_scale_from_annotation_marker.
+        Numeric states need a categorical map such as Set2 for a category legend.
     opacity: float or Sequence[float]
         Opacity of markers (fill & stroke) as a float or Sequence
         of floats. Note: fill and stroke opacities can be set
@@ -119,8 +123,16 @@ def add_node_markers(
     style = substyle_dict_to_css_dict(style.__dict__)
 
     # update node colors setting; sets to None if only one color.
+    # Keep the original full-node mapping before applying the display mask.
+    # Legends and color scales must describe these rendered colors even if
+    # the tree's feature values change after the annotation is created.
+    color_mapping = {}
     colors, fill_color = validate_colors(
-        tree, key="color", size=tree.nnodes, style={"color": color}
+        tree,
+        key="color",
+        size=tree.nnodes,
+        style={"color": color},
+        color_mapping=color_mapping,
     )
 
     # if fill_color then set to node_style.fill since colors = None
@@ -164,6 +176,9 @@ def add_node_markers(
         local_depth=None,
         root_xy=None,
     )
+    mark._toytree_source_tree = tree
+    mark._color_mapping = color_mapping
+    mark._legend_shape = "o"
     axes.add_mark(mark)
     return mark
 

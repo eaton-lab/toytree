@@ -231,6 +231,8 @@ def validate_colors(
     size: int,
     tree_style: Optional[TreeStyle] = None,
     style: Optional[Mapping[str, Any]] = None,
+    *,
+    color_mapping: dict | None = None,
 ) -> Tuple[Union[np.ndarray, None], Union[None, Color]]:
     """Set .node_colors to type=ndarray size=nnodes or None.
 
@@ -250,6 +252,20 @@ def validate_colors(
     tuple w/ len == 2:
     colormap: not supported. Use (feature, colormap)
     """
+
+    def map_feature(feature, **kwargs):
+        if color_mapping is None:
+            return get_color_mapped_feature(tree, feature, **kwargs)
+        from toytree.data._src.map_colors import _map_color_values
+
+        tips_only = kwargs.pop("tips_only", False)
+        values = (
+            tree.get_tip_data(feature) if tips_only else tree.get_node_data(feature)
+        ).to_numpy()
+        colors = _map_color_values(values, metadata=color_mapping, **kwargs)
+        color_mapping["feature"] = feature
+        return colors
+
     # get node_colors value, else get from TreeStyle, else None.
     colors = style.get(key)
     colors_from_explicit_style = colors is not None
@@ -267,7 +283,7 @@ def validate_colors(
 
     if colors_from_explicit_style and isinstance(colors, ABCMapping):
         kw = _coerce_color_mapping_dict(colors, tips_only=size == tree.ntips)
-        return get_color_mapped_feature(tree, **kw), None
+        return map_feature(**kw), None
 
     # do colormapping if colors is a str feature name
     if isinstance(colors, str) and colors in tree.features:
@@ -286,7 +302,7 @@ def validate_colors(
         kw["domain_max"] = None if len(colors) < 4 else colors[3]
         kw["nan_value"] = None if len(colors) < 5 else colors[4]
         kw["tips_only"] = size == tree.ntips
-        return get_color_mapped_feature(tree, feat, **kw), None
+        return map_feature(feat, **kw), None
 
     # get user entered value as ToyColor or List[ndarray]
     # e.g., str, tuple, or ndarray[r,g,b,a] -> ToyColor

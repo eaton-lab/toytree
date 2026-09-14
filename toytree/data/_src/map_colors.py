@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from copy import deepcopy
 from typing import Any, Optional, Sequence, TypeVar
 
 import numpy as np
@@ -177,6 +178,20 @@ def get_color_mapped_values(
     >>> len(empty)
     0
     """
+    return _map_color_values(data, cmap, domain_min, domain_max, nan_value, reverse)
+
+
+def _map_color_values(
+    data,
+    cmap=None,
+    domain_min=None,
+    domain_max=None,
+    nan_value=None,
+    reverse=False,
+    *,
+    metadata=None,
+):
+    """Map once, optionally retaining a snapshot for annotation keys."""
     if isinstance(data, str):
         raise ToytreeError(
             "get_color_mapped_values() does not accept plain str data. "
@@ -198,6 +213,9 @@ def get_color_mapped_values(
     if cmap is None:
         cmap = "Spectral"
     cmap_orig = cmap
+    if metadata is not None:
+        cmap = deepcopy(cmap)
+    categories = None
 
     toyplot = _load_toyplot()
     ToyColor = _load_toycolor()
@@ -332,6 +350,15 @@ def get_color_mapped_values(
         colors[missing_mask] = ToyColor((0, 0, 0, 0))
     else:
         colors[missing_mask] = cmap.color(nan_value)
+    if metadata is not None:
+        metadata.update(
+            colormap=deepcopy(cmap),
+            categorical=categories is not None,
+            categories=None if categories is None else categories.copy(),
+            values=values.copy(),
+            colors=colors.copy(),
+            missing=missing_mask.copy(),
+        )
     return colors
 
 

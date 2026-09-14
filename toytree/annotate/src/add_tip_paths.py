@@ -381,11 +381,13 @@ def add_tip_paths(
     style.setdefault("stroke-width", 2.0)
     style.setdefault("stroke-linecap", "round")
 
+    color_mapping = {}
     colors, stroke_color = validate_colors(
         tree,
         key="colors",
         size=tree.ntips,
         style={"colors": color},
+        color_mapping=color_mapping,
     )
     if colors is None:
         if stroke_color is not None:
@@ -419,6 +421,9 @@ def add_tip_paths(
         bezier_fractions=resolved_bezier_fractions,
         style=style,
     )
+    amark._toytree_source_tree = tree
+    amark._color_mapping = color_mapping
+    amark._legend_shape = "o"
     axes.add_mark(amark)
     if below:
         _insert_mark_below_tree(axes, tmark, amark)
