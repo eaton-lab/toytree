@@ -16,6 +16,8 @@ This page uses three methods together:
 
 We first draw the simulated history and the information actually supplied to the fitter. Then we compare the hidden model with an ordinary ER model and reconstruct both components. Smaller examples explain marginalization, missing tips, fixed rates, and the one-regime reduction. For the underlying homogeneous models, see [discrete CTMC fitting](pcm-fit-discrete.md).
 
+For a step-by-step introduction to generating these data, see [simulate hidden-state characters](pcm-simulate-discrete-hidden.md). That page explains the generating parameters and visualizes simulation truth before analysis.
+
 
 ```python
 import numpy as np
