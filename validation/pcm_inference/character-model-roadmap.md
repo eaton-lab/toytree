@@ -8,7 +8,9 @@ Correlated binary CTMC implementation, exact/R gates, confirmation recovery
 and bootstrap studies, oracle diagnostics, and its executed dedicated page
 are complete within their documented limits. The calibration pilot does not
 establish general Type-I error control or a universal reconstruction advantage.
-The multivariate and threshold families remain proposals.
+Multivariate BM/scalar-OU/diagonal-OU fitting and reconstruction now pass
+independent Gaussian and matched mvMORPH gates; recovery studies and the
+dedicated executed page are in progress. Threshold methods remain proposals.
 See the [implementation record](README.md#character-model-implementation-progress)
 for current validation evidence and milestone status.
 Each stage should be implemented and validated separately before the next
@@ -37,7 +39,8 @@ reconstruction. [Beaulieu et al. (2013); Boyko & Beaulieu (2021)](#references)
 ## Shared API and implementation decisions
 
 The signatures below specify the implementation targets. Hidden-rate, supplied-regime,
-and correlated-binary signatures are now implemented; multivariate and threshold
+and correlated-binary signatures are now implemented; multivariate signatures
+are implemented with validation/documentation in progress, while threshold
 signatures remain **proposed**, not executable examples. They show the
 subpackage form `toytree.pcm.method(tree, ...)`; the same methods should be
 registered as `tree.pcm.method(...)`, omitting `tree`. New optional controls
@@ -387,7 +390,7 @@ ancestral probabilities.
 
 ## 4. Multivariate continuous BM, followed by OU
 
-### Proposed methods and existing generative partner
+### Implemented methods and existing generative partner
 
 ```python
 fit_multivariate_continuous_ml(
@@ -431,7 +434,13 @@ a promise that the first fitter can estimate it.
 known measurement covariance matrices in squared/cross-trait units. Validate
 symmetry, PSD, completeness, identity uniqueness, and trait order. It allows
 correlated observation error without overloading a univariate `y_stderr`
-argument. Complete finite tip traits come first; entrywise missingness can
+argument. With known error the implemented fitter also permits PSD diffusion,
+including exact zero and lower-rank boundaries, when observed covariance stays
+nonsingular. Nominal parameter counts remain unchanged. Without known error,
+diffusion is SPD and singular residual scatter is diagnosed without added jitter.
+Mixed exact/noisy data can have an unbounded likelihood; diagnosed unconstrained
+exact-tip scatter raises instead of producing a spurious finite optimum.
+Complete finite tip traits come first; entrywise missingness can
 later select observed elements of the block Gaussian distribution.
 
 Reconstruction `data` contains `{trait}_anc` and `{trait}_anc_var` for each
@@ -602,7 +611,7 @@ simulation/fit/ASR → multivariate BM → multivariate OU → threshold simulat
 and independent integrals → threshold sampling/ASR. Each family receives its
 own evidence before proceeding. The first three families have completed their
 validation milestones for the documented model structures and limitations.
-Multivariate and threshold signatures and implementation details remain
+Threshold signatures and implementation details remain
 targets for their separate milestones.
 
 ## References

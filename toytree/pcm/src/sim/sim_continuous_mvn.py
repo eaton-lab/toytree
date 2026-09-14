@@ -306,6 +306,31 @@ def _ou_covariance_full_matrix(
     return _validate_computed_covariance(cov)
 
 
+def _ou_mean_multivariate(parent, optimum, amat, branch_length):
+    """Return stable affine OU means, including neutral and near-neutral axes.
+
+    The off-diagonal block evaluates I-exp(-A*t) without subtracting two
+    nearly equal matrices. Optima stay outside the exponential, so their units
+    do not inflate its scaling/squaring norm. This also supports singular and
+    nonsymmetric A; solving A or replacing it by diagonal attraction is invalid.
+    """
+    if branch_length == 0 or not np.count_nonzero(amat):
+        return parent.copy()
+    if np.count_nonzero(amat - np.diag(np.diag(amat))) == 0:
+        argument = -np.diag(amat) * branch_length
+        mean = np.exp(argument) * parent - np.expm1(argument) * optimum
+    else:
+        size = len(parent)
+        augmented = np.zeros((2 * size, 2 * size))
+        augmented[:size, :size] = -amat
+        augmented[:size, size:] = amat
+        transition = expm(augmented * branch_length)
+        mean = transition[:size, :size] @ parent + transition[:size, size:] @ optimum
+    if not np.isfinite(mean).all():
+        raise ToytreeError("OU mean overflowed; rescale trait or branch units.")
+    return mean
+
+
 def _eb_covariance_multivariate(
     rmat: np.ndarray,
     rvec: np.ndarray,
@@ -465,9 +490,8 @@ def simulate_multivariate_continuous_trait(
             arr[nidx] = arr[pidx] + delta
         elif model_key == "ou":
             amat = a_by_node[nidx]
-            trans = expm(-amat * t)
             optimum = optimum_by_node[nidx]
-            mean = optimum + trans @ (arr[pidx] - optimum)
+            mean = _ou_mean_multivariate(arr[pidx], optimum, amat, t)
             cov = _ou_covariance_full_matrix(rmat, amat, t)
             arr[nidx] = rng.multivariate_normal(mean=mean, cov=cov, check_valid="raise")
         else:

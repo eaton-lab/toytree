@@ -22,6 +22,11 @@ import importlib
 # Keep this mapping explicit so the package-level API remains stable while the
 # implementation stays lazy. This mirrors the existing eager import order.
 _MODULE_EXPORTS = {
+    "toytree.pcm.src.traits.fit_multivariate_continuous_ml": [
+        "PCMMultivariateContinuousMLFitResult",
+        "fit_multivariate_continuous_ml",
+        "infer_ancestral_states_multivariate_continuous_ml",
+    ],
     "toytree.pcm.src.sim.sim_discrete_correlated": ["simulate_discrete_correlated_trait"],
     "toytree.pcm.src.traits.fit_discrete_correlated_ctmc": [
         "PCMDiscreteCorrelatedCTMCFitResult",

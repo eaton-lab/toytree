@@ -435,3 +435,61 @@ def test_ou_tiny_attraction_large_optimum_preserves_drift(alpha, root):
     np.testing.assert_allclose(
         values.iloc[: tree.ntips], expected, rtol=2e-15, atol=1e-15
     )
+
+
+@pytest.mark.parametrize("alpha", [0.0, 1e-18, 1e-12])
+def test_multivariate_ou_large_optimum_preserves_small_drift(alpha):
+    """Check deterministic OU means against high-precision exponential decay."""
+    from decimal import Decimal, localcontext
+
+    import toytree
+
+    tree = toytree.tree("(a:0.25,b:1.5);")
+    root = np.array([1.0, -2.0])
+    optimum = np.array([1e18, -2e18])
+    attraction = np.diag([alpha, alpha * 2])
+    simulated = tree.pcm.simulate_multivariate_continuous_trait(
+        "ou",
+        params=(np.zeros((2, 2)), attraction),
+        root_states=root,
+        optimum_states=optimum,
+        seed=2,
+    )
+    expected = []
+    with localcontext() as context:
+        context.prec = 70
+        for node in tree:
+            values = []
+            for index in range(2):
+                decay = (
+                    -Decimal(str(attraction[index, index]))
+                    * Decimal(str(node.dist if node.up else 0))
+                ).exp()
+                theta, start = Decimal(str(optimum[index])), Decimal(str(root[index]))
+                values.append(float(theta + (start - theta) * decay))
+            expected.append(values)
+    np.testing.assert_allclose(simulated, expected, rtol=1e-13, atol=1e-13)
+
+
+def test_multivariate_ou_nonsymmetric_neutral_selection_affine_mean():
+    """A nilpotent nonnormal A has an exact linear solution with no subtraction."""
+    import toytree
+
+    tree = toytree.tree("(a:0.25,b:1.5);")
+    root, optimum = np.array([1.0, -2.0]), np.array([1e18, 2e18])
+    attraction = np.array([[0.0, 1e-18], [0.0, 0.0]])
+    simulated = tree.pcm.simulate_multivariate_continuous_trait(
+        "ou",
+        params=(np.zeros((2, 2)), attraction),
+        root_states=root,
+        optimum_states=optimum,
+        seed=2,
+    )
+    expected = [
+        root + node.dist * (attraction @ optimum - attraction @ root)
+        for node in tree[: tree.ntips]
+    ]
+    np.testing.assert_allclose(
+        simulated.iloc[: tree.ntips], expected, atol=1e-13, rtol=1e-13
+    )
+    np.testing.assert_array_equal(simulated.iloc[-1], root)

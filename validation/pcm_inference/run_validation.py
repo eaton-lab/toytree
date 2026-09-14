@@ -36,6 +36,15 @@ from validation.pcm_inference.references import path_covariance
 
 HERE = Path(__file__).resolve().parent
 SUITES = {
+    "multivariate": [
+        "BM",
+        "BM_error",
+        "OU_scalar",
+        "OU_error",
+        "OU_diagonal",
+        "OU_weak",
+        "BM_highdim",
+    ],
     "correlated": ["independent", "dependent", "independent_rare", "dependent_rare"],
     "regime": ["BM", "OU", "OU_error", "OU_rare"],
     "hidden": ["homogeneous", "weak", "strong", "misspecified"],
@@ -89,6 +98,11 @@ def provenance():
             ROOT / "tests/pcm/test_correlated_validation.py",
             ROOT / "tests/pcm/test_gaussian_tree.py",
             ROOT / "tests/pcm/test_continuous_regime_ml.py",
+            ROOT / "tests/pcm/test_multivariate_gaussian.py",
+            ROOT / "tests/pcm/test_fit_multivariate_continuous_ml.py",
+            ROOT / "tests/pcm/test_multivariate_ou_gaussian.py",
+            ROOT / "tests/pcm/test_multivariate_r_references.py",
+            ROOT / "tests/pcm/test_multivariate_validation.py",
         ]
     )
     for path in paths:
@@ -174,6 +188,11 @@ def fit_task(task):
                     "tests/pcm/test_correlated_validation.py",
                     "tests/pcm/test_gaussian_tree.py",
                     "tests/pcm/test_continuous_regime_ml.py",
+                    "tests/pcm/test_multivariate_gaussian.py",
+                    "tests/pcm/test_fit_multivariate_continuous_ml.py",
+                    "tests/pcm/test_multivariate_ou_gaussian.py",
+                    "tests/pcm/test_multivariate_r_references.py",
+                    "tests/pcm/test_multivariate_validation.py",
                     "-q",
                 ],
                 cwd=ROOT,
@@ -310,6 +329,12 @@ def fit_task(task):
                 },
                 truth={"q01": 0.7, "q10": 1.1 if model == "ARD" else 0.7},
             )
+        elif suite == "multivariate":
+            from validation.pcm_inference.multivariate_validation import (
+                multivariate_task,
+            )
+
+            record.update(multivariate_task(tree, units, model, rng, streams[2], task))
         elif suite == "correlated":
             from validation.pcm_inference.correlated_validation import correlated_task
 
@@ -478,6 +503,12 @@ def score(tasks, config, source):
                     metrics["wald_95_coverage"] = float(np.mean(covered))
                     metrics["coverage_n"] = len(covered)
             entry["parameters"][parameter] = metrics
+        if key.startswith("multivariate/"):
+            from validation.pcm_inference.multivariate_validation import (
+                score_multivariate,
+            )
+
+            entry["multivariate_diagnostics"] = score_multivariate(group)
         if key.startswith("correlated/"):
             from validation.pcm_inference.correlated_validation import score_correlated
 
