@@ -122,6 +122,9 @@ nav:
               - overview: pcm-simulate-traits.md
               - continuous traits: pcm-simulate-continuous.md
               - discrete traits: pcm-simulate-discrete.md
+              - threshold characters: pcm-simulate-discrete-threshold.md
+              - hidden-state characters: pcm-simulate-discrete-hidden.md
+              - correlated binary characters: pcm-simulate-discrete-correlated.md
               - multivariate continuous traits: pcm-simulate-multivariate.md
               - PGLS responses: pcm-simulate-pgls.md
               - PGLM responses: pcm-simulate-pglm.md
