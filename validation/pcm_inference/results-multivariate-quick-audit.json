@@ -1,0 +1,23 @@
+{
+  "audit_source_sha256": "caebfbec8ccc364cc795ec1aaabf3904b4616fc57b9869aa2312c01425e641c0",
+  "fit_commit": "21ec5c316e2d1a2dc149e01d03408d44292f9b20",
+  "fit_provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "ae9fb63a58465f5f04ff31fcde53d0b496104352c667e74b3e88efcbc942f953",
+    "toytree": "3.1.0.dev1"
+  },
+  "kind": "independent fixed-parameter audit; no refitting",
+  "maximum_errors": {
+    "ancestral_covariance_absolute_error": 2.3869795029440866e-15,
+    "ancestral_mean_absolute_error": 8.43769498715119e-15,
+    "log_likelihood_absolute_error": 9.947598300641403e-14
+  },
+  "n_ancestral_nodes": 980,
+  "n_fits_checked": 56,
+  "n_unfitted_tasks": 0,
+  "score_file": "validation/pcm_inference/results-multivariate-quick.json",
+  "unfitted_tasks": []
+}

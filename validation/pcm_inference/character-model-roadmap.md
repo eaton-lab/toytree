@@ -472,6 +472,15 @@ report covariance error, ancestral marginal coverage and joint ellipsoid
 coverage where available. One trait can inform another through cross-trait
 covariance, but extra dimensions also consume information.
 
+The BM/scalar-OU/diagonal-OU implementation and exact gates are now complete
+at `21ec5c3`: 72 matched mvMORPH references, independent full covariance and
+conditioning checks, and a full integration run with 2,228 passes and no failures.
+The dedicated executed multivariate page is published. Its preliminary 56-fit
+study retains weak-identifiability and conditional-coverage limitations; the
+448-fit confirmation study is still running against that frozen checkpoint.
+See the [validation record](README.md#multivariate-documentation-and-preliminary-recovery-checkpoint).
+The fourth milestone remains open until that study and its audit finish.
+
 ## 5. Ordered threshold traits
 
 ### Proposed methods

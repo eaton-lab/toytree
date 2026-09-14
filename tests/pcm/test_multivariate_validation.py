@@ -141,6 +141,9 @@ def test_conditioning_failure_retains_the_completed_fit(monkeypatch):
     """An ASR failure preserves estimates and optimizer diagnostics for inspection."""
     tree = toytree.rtree.baltree(ntips=8, treeheight=1.0)
 
+    # Load the lazy API before replacing its registered method, even in isolation.
+    _ = tree.pcm.infer_ancestral_states_multivariate_continuous_ml
+
     def fail_conditioning(*args, **kwargs):
         raise RuntimeError("test conditional failure")
 

@@ -128,6 +128,7 @@ nav:
           - correlated binary characters: pcm-fit-discrete-correlated.md
           - fit continuous ML: pcm-fit-continuous.md
           - continuous evolutionary regimes: pcm-fit-continuous-regime.md
+          - multivariate continuous traits: pcm-fit-multivariate-continuous.md
           - fit pgls (Gaussian): pgls.md
           - fit pglm (non-Gaussian): pcm-pglm.md
           - ancestral state reconstruction: pcm-ancestral-state-reconstruction.md

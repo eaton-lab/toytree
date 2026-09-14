@@ -1096,6 +1096,46 @@ higher-dimensional BM case. Confirmation crosses all four tree shapes with
 model uses 10 starts and a 1000-iteration limit, including explicit boundary
 searches. Failed tasks and available nonconverged fits remain visible. Root
 conditional covariance is zero, so root summaries do not represent uncertainty
-in estimated root parameters. No recovery results or R statistical superiority
-are claimed yet. Quick/confirmation studies and the dedicated notebook/page
-must finish before starting threshold models.
+in estimated root parameters. No R statistical superiority is claimed. The confirmation study must finish
+before starting threshold models.
+
+
+### Multivariate documentation and preliminary recovery checkpoint
+
+The implementation checkpoint is `21ec5c3`. Full integration at that checkpoint
+passed **2,228 tests**, with six documented skips and no failures. The dedicated
+[multivariate fitting page](../../docs/pages/pcm-fit-multivariate-continuous.md)
+is an executed notebook covering a plotted bivariate BM example, diffusion and
+correlation interpretation, full conditional ancestral ellipses, known correlated
+observation error, fixed roots, and scalar/diagonal OU model comparison. The OU
+example retains a near AIC tie and an overestimated attraction rate. Existing
+multivariate simulation wording and examples are retained and linked to fitting;
+the ancestral overview links to the new family. These three notebooks execute
+without errors, and the Zensical documentation build passes.
+
+`results-multivariate-quick.json` contains 56 fits (eight per scenario, 24 tips),
+all converged without task errors. This is a preliminary check, not a precise
+calibration estimate. The independent saved-fit audit reproduces all likelihoods
+within 1e-13, all ancestral means within 9e-15 and full node covariance blocks
+within 3e-15 across 980 ancestral nodes. Its source digest is recorded separately
+in `results-multivariate-quick-audit.json`; audit work does not invalidate fits.
+Twelve audit tests cover independent references and altered-checkpoint rejection.
+The eight study tests also pass alone; a test-only lazy-registration correction
+makes the conditioning-failure preservation test independent of import order.
+
+The preliminary empirical results are materially less reassuring than the exact
+numerical comparisons. Joint 95% non-root coverage ranges from 0.62 to 0.92
+across scenarios, compared with 0.92 to 0.98 for the known-parameter oracle.
+Six-trait BM has joint coverage 0.66 despite marginal coverage 0.91. OU boundary
+frequency reaches 0.88, and diffusion error can be large. These conditional
+intervals omit estimated-parameter uncertainty; weak attraction and equal-depth
+star trees also limit separate identification of attraction and diffusion.
+Figures and prose retain these limitations, with no universal improvement claim.
+
+The confirmation run uses a frozen detached checkout of `21ec5c3`, numerical
+source hash `ae9fb63a58465f5f04ff31fcde53d0b496104352c667e74b3e88efcbc942f953`,
+and the documented Python/library provenance in the quick report. It contains
+448 independent datasets, 64 per scenario, with 64 tips and 16 traits in the
+higher-dimensional scenario. Scoring will run from that same frozen checkout;
+notebook, publication and audit changes can proceed without relabeling fits.
+This checkpoint does not declare the multivariate milestone complete.
