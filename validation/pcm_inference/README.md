@@ -1173,3 +1173,65 @@ same objective. This is a small numerical optimizer diagnostic, not proof of
 unique/global solutions or a recovery/runtime advantage. Algorithms, starting
 distributions and stopping rules differ. The dedicated hidden-rate page explains
 this example alongside the exact comparisons and larger recovery study.
+
+
+### Multivariate confirmation and completed milestone
+
+The fourth family is complete for the documented BM, scalar-OU and diagonal-OU
+structures. `results-multivariate-confirmation.json` scores **448 datasets**
+(64 per scenario, 64 tips), all converged with **zero task errors**. Fits and
+scores use frozen `21ec5c3`, source hash
+`ae9fb63a58465f5f04ff31fcde53d0b496104352c667e74b3e88efcbc942f953`.
+Later edits add documentation, audits and separate hidden-model R evidence;
+they do not change this family's numerical implementation. The independent
+`results-multivariate-confirmation-audit.json` verifies all 448 fitted datasets
+and **21,280 ancestral node outputs**: maximum absolute differences are
+1.14e-12 in log likelihood, 2.23e-14 in ancestral means and 3.70e-15 in full
+within-node covariance. No fits are rerun by scoring or auditing.
+
+Non-root coverage uses 2,976 nodes from 48 datasets per scenario. The other
+16 datasets are stars with no non-root ancestors; they remain in parameter,
+convergence and root summaries. Nodes within a dataset are dependent. Root
+conditional point covariance is not uncertainty in an estimated root value.
+Equal-dataset summaries and shape/dimension/correlation breakdowns remain in
+the report. The 56-dataset quick results are retained separately, not pooled.
+
+| Scenario | Boundary % | Mean relative R error | Marginal 95% coverage | Joint 95% coverage | Oracle joint coverage | Mean task seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BM | 0.00 | 0.163 | 0.944 | 0.918 | 0.944 | 0.23 |
+| BM_error | 0.00 | 0.217 | 0.947 | 0.921 | 0.951 | 31.26 |
+| OU_scalar | 26.56 | 3.843 | 0.945 | 0.930 | 0.953 | 1.05 |
+| OU_error | 31.25 | 4.611 | 0.941 | 0.852 | 0.958 | 139.52 |
+| OU_diagonal | 37.50 | 3.423 | 0.934 | 0.909 | 0.949 | 295.81 |
+| OU_weak | 51.56 | 8.796 | 0.940 | 0.927 | 0.950 | 2.42 |
+| BM_highdim | 0.00 | 0.338 | 0.939 | 0.676 | 0.953 | 0.21 |
+
+The sixteen-trait BM case shows persistent joint undercoverage (0.676), despite
+marginal coverage 0.939 and oracle joint coverage 0.953. It occurs across all
+three informative tree shapes and both generating correlations. Known-error OU
+has joint coverage 0.940 with two traits and 0.763 with three; 186 non-root
+covariance blocks are numerically rank deficient under the scoring tolerance.
+These plug-in intervals omit parameter uncertainty and may collapse along
+estimated zero/near-zero process-variance directions. Convergence alone does
+not establish calibrated ancestral uncertainty.
+
+OU diffusion and attraction remain weakly identified on stars. For weak OU,
+mean relative diffusion error is 8.796 but median error is 0.270; the star group
+has mean error 34.451, versus 0.231–0.271 on the other shapes. These extreme
+fits and boundary estimates remain in the denominators. The methods are not
+claimed to resolve rate components unsupported by the tree, nor to improve
+universally on univariate models or an R implementation.
+
+Task timing includes independent generation, fitting, reconstruction and the
+known-parameter oracle under concurrent local load. Diagonal OU averages about
+4.9 minutes per task; known-error scalar OU about 2.3 minutes. This is not an
+isolated fitter or cross-language speed benchmark. Ten starts and the original
+1000-iteration limit were retained throughout.
+
+The dedicated notebook now presents the confirmation table/coverage figure,
+known-error rank limitations, parameter-recovery caveats and runtime scope,
+alongside its main BM and smaller fixed-root/error/OU examples. The previous
+full integration gate passed 2,240 tests with six skips and no failures; the
+subsequent six hidden-optimizer reference tests also pass (64 tests together
+with existing hidden regressions). No production changes followed that full
+integration gate. Threshold implementation follows this completed study.

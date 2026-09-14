@@ -39,9 +39,9 @@ reconstruction. [Beaulieu et al. (2013); Boyko & Beaulieu (2021)](#references)
 ## Shared API and implementation decisions
 
 The signatures below specify the implementation targets. Hidden-rate, supplied-regime,
-and correlated-binary signatures are now implemented; multivariate signatures
-are implemented with validation/documentation in progress, while threshold
-signatures remain **proposed**, not executable examples. They show the
+correlated-binary and multivariate signatures are implemented and validated
+for their documented structures and limitations. Threshold signatures remain
+**proposed**, not executable examples. They show the
 subpackage form `toytree.pcm.method(tree, ...)`; the same methods should be
 registered as `tree.pcm.method(...)`, omitting `tree`. New optional controls
 are keyword-only. Keep the existing vocabulary: `data`, `model`, `params`,
@@ -472,14 +472,16 @@ report covariance error, ancestral marginal coverage and joint ellipsoid
 coverage where available. One trait can inform another through cross-trait
 covariance, but extra dimensions also consume information.
 
-The BM/scalar-OU/diagonal-OU implementation and exact gates are now complete
-at `21ec5c3`: 72 matched mvMORPH references, independent full covariance and
-conditioning checks, and a full integration run with 2,228 passes and no failures.
-The dedicated executed multivariate page is published. Its preliminary 56-fit
-study retains weak-identifiability and conditional-coverage limitations; the
-448-fit confirmation study is still running against that frozen checkpoint.
-See the [validation record](README.md#multivariate-documentation-and-preliminary-recovery-checkpoint).
-The fourth milestone remains open until that study and its audit finish.
+The fourth milestone is complete for these model structures. Its implementation
+checkpoint is `21ec5c3`, with 72 matched mvMORPH references and independent full
+covariance, optimized-likelihood and conditioning checks. A full integration
+run passed 2,240 tests with no failures. The executed dedicated page presents
+the 448-dataset confirmation study and independent audit of all fitted
+likelihoods and 21,280 ancestral node outputs. All fits converged, but joint
+ancestral coverage is only about 68% for sixteen-trait BM and 85% for known-error
+OU; unidentifiable star-tree rate estimates remain in the study. See the
+[completed validation record](README.md#multivariate-confirmation-and-completed-milestone)
+for scope, provenance, runtime and limitations.
 
 ## 5. Ordered threshold traits
 
@@ -618,7 +620,7 @@ Suggested commit-sized order: shared fixed-Q core → hidden simulation → hidd
 fit/ASR → hidden fixtures/study/docs → regime BM → regime OU → correlated
 simulation/fit/ASR → multivariate BM → multivariate OU → threshold simulation
 and independent integrals → threshold sampling/ASR. Each family receives its
-own evidence before proceeding. The first three families have completed their
+own evidence before proceeding. The first four families have completed their
 validation milestones for the documented model structures and limitations.
 Threshold signatures and implementation details remain
 targets for their separate milestones.
