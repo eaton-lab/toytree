@@ -141,7 +141,11 @@ def add_node_pie_markers(
 
     This adds node markers to the rendered tree associated with ``tree``
     on the Cartesian axes. The shape, size, color, and style of markers
-    can be modified.
+    can be modified. Pass the returned mark to
+    ``add_legend_from_annotation_marker`` for a legend with one filled circle
+    per pie category. Legend entries retain the original column/color order,
+    including categories with zero weight; use its ``labels`` argument to name
+    those categories (the default labels are ``"0"``, ``"1"``, ...).
 
     Parameters
     ----------
@@ -196,6 +200,10 @@ def add_node_pie_markers(
     # get mask
     mask = validate_mask(tree, style={"node_mask": mask})
 
+    # Keep the feature name for the optional legend title. Pie columns have
+    # positional category identities; probabilities do not reveal state names.
+    feature = data if isinstance(data, str) else None
+
     # check and cleanup data input.
     # TODO: option to collapse categories below a minimum percentage
     if isinstance(data, str):
@@ -239,6 +247,20 @@ def add_node_pie_markers(
         xshift=xshift,
         yshift=yshift,
     )
+    # Save one mapping entry per category, rather than per node or wedge.
+    # This keeps every category in the legend even if masking or zero weights
+    # make it absent from the visible pies. Copy the palette to retain its order.
+    categories = [str(index) for index in range(len(colors))]
+    mark._toytree_source_tree = tree
+    mark._color_mapping = {
+        "categorical": True,
+        "categories": categories,
+        "values": np.array(categories),
+        "missing": np.zeros(len(categories), dtype=bool),
+        "colors": colors.copy(),
+        "feature": feature,
+    }
+    mark._legend_shape = "o"
     axes.add_mark(mark)
     return mark
 

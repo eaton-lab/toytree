@@ -716,3 +716,109 @@ def test_explicit_stroke_can_enable_outline_on_unoutlined_source(tree):
     )
     assert source.style["stroke-width"] == 0
     assert legend.primitives[0][2]["stroke-width"] == 1
+
+
+@pytest.mark.parametrize("source_kind", ["array", "feature", "mapping", "binary"])
+@pytest.mark.parametrize("layout", ["r", "d"])
+def test_node_pie_legend_uses_filled_state_symbols(tree, source_kind, layout):
+    """Column colors survive masking and zero weights, without drawing wedges."""
+    canvas, axes, _ = tree.draw(layout=layout, width=750, height=500)
+    probabilities = np.tile([0.3, 0.7, 0.0], (tree.nnodes, 1))
+    data = probabilities
+    if source_kind == "feature":
+        tree.set_node_data(
+            "posterior", dict(enumerate(map(tuple, probabilities))), inplace=True
+        )
+        data = "posterior"
+    elif source_kind == "mapping":
+        data = dict(enumerate(map(tuple, probabilities)))
+    elif source_kind == "binary":
+        data = probabilities[:, 0]  # Expanded in pie-column order: p, 1-p.
+    source = tree.annotate.add_node_pie_markers(
+        axes, data, colors="Set2", mask=(False, True, True),
+        ostroke="purple", ostroke_width=2.5, istroke="red", istroke_width=4,
+    )
+    original_colors = source.colors.copy()
+    original_data = source.data.copy()
+    nstates = source.data.shape[1]
+    # Explicit names must preserve the caller's order, not sort alphabetically.
+    labels = ["Z", "A", "M"][:nstates]
+    legend = tree.annotate.add_legend_from_annotation_marker(
+        axes, source, labels=labels, label=None,
+    )
+    symbols = [p for p in legend.primitives if p[0] == "symbol"]
+    assert len(symbols) == nstates
+    assert [p[1][2] for p in legend.primitives if p[0] == "text"] == labels
+    for symbol, color in zip(symbols, original_colors):
+        np.testing.assert_equal(symbol[2]["fill"], color)
+        assert symbol[2]["stroke"] == "purple"
+        assert symbol[2]["stroke-width"] == 2.5
+    np.testing.assert_equal(source.colors, original_colors)
+    np.testing.assert_equal(source.data, original_data)
+
+    root = toyplot.html.render(canvas)
+    group = next(
+        g for g in root.iter("g") if g.get("class") == "toytree-Annotation-Legend"
+    )
+    assert len(list(group.iter("circle"))) == nstates
+    assert not list(group.iter("path"))
+    render_and_bounds(canvas, axes, legend)
+
+
+def test_node_pie_legend_default_order_and_snapshot(tree):
+    """State indices keep numeric column order and the saved feature palette."""
+    # Eleven categories catches accidental lexicographic ordering (0, 1, 10, 2).
+    weights = np.full((tree.nnodes, 11), 1 / 11)
+    tree.set_node_data("posterior", dict(enumerate(map(tuple, weights))), inplace=True)
+    canvas, axes, _ = tree.draw(width=750, height=600)
+    source = tree.annotate.add_node_pie_markers(axes, "posterior", colors="Spectral")
+    original_colors = source.colors.copy()
+    tree.set_node_data("posterior", {0: (1.0, 0.0)}, inplace=True)
+    legend = tree.annotate.add_legend_from_annotation_marker(axes, source)
+    assert [p[1][2] for p in legend.primitives if p[0] == "text"] == [
+        *map(str, range(11)), "posterior"
+    ]
+    for symbol, color in zip(
+        (p for p in legend.primitives if p[0] == "symbol"), original_colors
+    ):
+        np.testing.assert_equal(symbol[2]["fill"], color)
+    render_and_bounds(canvas, axes, legend)
+
+
+@pytest.mark.parametrize("shape", ["o", "s"])
+def test_node_pie_legend_explicit_palette_and_style_overrides(tree, shape):
+    """Repeated colors remain separate states and outer-stroke overrides work."""
+    _, axes, _ = tree.draw()
+    colors = [toytree.color.ToyColor(value) for value in ["blue", "red", "blue"]]
+    source = tree.annotate.add_node_pie_markers(
+        axes, np.tile([0.2, 0.3, 0.5], (tree.nnodes, 1)),
+        colors=colors, ostroke_width=0,
+    )
+    legend = tree.annotate.add_legend_from_annotation_marker(
+        axes, source, marker=shape, marker_style={"stroke": "black"},
+    )
+    symbols = [p for p in legend.primitives if p[0] == "symbol"]
+    assert len(symbols) == 3
+    for symbol, color in zip(symbols, colors):
+        assert symbol[1][3] == shape
+        np.testing.assert_equal(symbol[2]["fill"], color)
+        assert symbol[2]["stroke"] == "black"
+        assert symbol[2]["stroke-width"] == 1
+    assert source.ostroke_width == 0
+
+
+def test_node_pie_legend_rejects_wrong_owner_labels_and_scale(tree):
+    """Pie legends retain the same ownership and mapping checks as other keys."""
+    _, axes, _ = tree.draw()
+    source = tree.annotate.add_node_pie_markers(axes, np.full(tree.nnodes, 0.4))
+    with pytest.raises(ValueError, match="one label"):
+        tree.annotate.add_legend_from_annotation_marker(axes, source, labels=["one"])
+    with pytest.raises(ValueError, match="Categorical"):
+        tree.annotate.add_color_scale_from_annotation_marker(axes, source)
+    _, other_axes, _ = tree.draw()
+    with pytest.raises(ValueError, match="Cartesian"):
+        tree.annotate.add_legend_from_annotation_marker(other_axes, source)
+    other_tree = tree.copy()
+    other_tree.draw(axes=axes)
+    with pytest.raises(ValueError, match="supplied tree"):
+        other_tree.annotate.add_legend_from_annotation_marker(axes, source)

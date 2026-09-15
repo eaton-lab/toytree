@@ -9,6 +9,7 @@ import toyplot.text
 
 from toytree.color import ToyColor
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
+from toytree.drawing.src.mark_pie import PieChartMark
 
 from ._keys import TEXT_STYLE, add_key, css, finite, source_mapping
 
@@ -253,7 +254,7 @@ def add_legend(
 
 @add_subpackage_method(AnnotationAPI)
 def add_legend_from_annotation_marker(tree, axes, mark, *, labels=None, **kwargs):
-    """Add a categorical color legend from a feature-mapped annotation.
+    """Add a categorical color legend from an annotation's saved mapping.
 
     Categories and colors are copied from the mapping saved when the source
     annotation was created. This avoids assigning different colors to the
@@ -275,10 +276,15 @@ def add_legend_from_annotation_marker(tree, axes, mark, *, labels=None, **kwargs
         string category order is retained, even for numeric categories.
         Continuous mappings require a color scale. Plain arrays of preassigned
         colors do not contain enough information to infer category labels.
+        Node pie markers are also supported: each pie-data column contributes
+        a filled circle in its original color, including zero-weight categories.
+        Pie categories keep column order and default to labels "0", "1", ...;
+        use labels to supply state names. Wedges are not used as legend symbols.
     labels : sequence of str or None, default=None
         Optional replacement display labels, one per saved category in its
         original order. None uses the saved category names. This changes text
-        only, without reordering or recoloring entries.
+        only, without reordering or recoloring entries. For pie markers, supply
+        labels in the order of the pie-data columns, not alphabetical order.
     **kwargs
         Optional placement and styling arguments listed below, forwarded to
         add_legend. Unknown keyword arguments raise TypeError.
@@ -323,7 +329,9 @@ def add_legend_from_annotation_marker(tree, axes, mark, *, labels=None, **kwargs
         source mark. Saved category colors override fill. If a new stroke color
         is supplied without a width and the source width was zero, use 1px.
         Explicit stroke_width=0 or stroke="none" disables the outline. Widths
-        are numeric PX values. Per-node style mappings are not inferred.
+        are numeric PX values. Pie markers inherit ostroke and ostroke_width;
+        their internal wedge dividers are not copied. Per-node style mappings
+        are not inferred.
     label_style : mapping or None, default=None
         Entry text CSS style, default 12px Helvetica, #292724, left anchored
         and vertically centered. Font sizes accept Toyplot units; underscore
@@ -404,6 +412,10 @@ def add_legend_from_annotation_marker(tree, axes, mark, *, labels=None, **kwargs
     # Category fills come from the saved mapping; source fonts and per-node
     # size / shape / opacity mappings do not belong in a categorical color key.
     source_style = getattr(mark, "style", {})
+    if isinstance(mark, PieChartMark):
+        # A pie's outer circle supplies the legend outline. Its wedge-divider
+        # style and rotation have no meaning for a single filled state marker.
+        source_style = {"stroke": mark.ostroke, "stroke-width": mark.ostroke_width}
     stroke_keys = {
         "stroke",
         "stroke-width",
