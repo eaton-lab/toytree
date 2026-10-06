@@ -18,7 +18,7 @@ def normalize_observed_states(values):
     """Undo Pandas float promotion of integer categories with missing values.
 
     Only exact finite integer-valued observations are normalized. Explicit
-    state_names stay strict, and Booleans/fractional labels remain invalid.
+    state_labels stay strict, and Booleans/fractional labels remain invalid.
     """
     return [
         int(value)

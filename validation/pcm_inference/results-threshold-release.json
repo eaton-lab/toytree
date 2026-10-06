@@ -1,0 +1,409 @@
+{
+  "archive": "validation/pcm_inference/research/threshold",
+  "archived_modules": [
+    "_threshold_pruning.py",
+    "_threshold_adaptive.py",
+    "_threshold_pruning_bounds.py",
+    "_threshold_pruning_sampler.py",
+    "_threshold_collapsed.py"
+  ],
+  "browser": [
+    {
+      "figures": 6,
+      "hasReferences": true,
+      "scrollableTables": [
+        {
+          "total": 853,
+          "width": 688
+        },
+        {
+          "total": 921,
+          "width": 688
+        },
+        {
+          "total": 985,
+          "width": 688
+        }
+      ],
+      "tables": 17,
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "uncontainedTables": [],
+      "viewport": 1365,
+      "width": 1350
+    },
+    {
+      "figures": 6,
+      "hasReferences": true,
+      "scrollableTables": [
+        {
+          "total": 853,
+          "width": 653
+        },
+        {
+          "total": 680,
+          "width": 653
+        },
+        {
+          "total": 921,
+          "width": 653
+        },
+        {
+          "total": 666,
+          "width": 653
+        },
+        {
+          "total": 985,
+          "width": 653
+        }
+      ],
+      "tables": 17,
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "uncontainedTables": [],
+      "viewport": 700,
+      "width": 685
+    },
+    {
+      "figures": 6,
+      "hasReferences": true,
+      "scrollableTables": [
+        {
+          "total": 853,
+          "width": 343
+        },
+        {
+          "total": 680,
+          "width": 343
+        },
+        {
+          "total": 921,
+          "width": 343
+        },
+        {
+          "total": 564,
+          "width": 343
+        },
+        {
+          "total": 666,
+          "width": 343
+        },
+        {
+          "total": 568,
+          "width": 343
+        },
+        {
+          "total": 651,
+          "width": 343
+        },
+        {
+          "total": 529,
+          "width": 343
+        },
+        {
+          "total": 381,
+          "width": 343
+        },
+        {
+          "total": 576,
+          "width": 343
+        },
+        {
+          "total": 434,
+          "width": 375
+        },
+        {
+          "total": 985,
+          "width": 343
+        }
+      ],
+      "tables": 17,
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "uncontainedTables": [],
+      "viewport": 390,
+      "width": 375
+    }
+  ],
+  "committed_or_pushed": false,
+  "docs_build": {
+    "isolated_snapshot": true,
+    "passed": true
+  },
+  "environment": {
+    "dtype": "float64",
+    "machine": "x86_64",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "sampler": "threshold-gibbs-v1",
+    "scipy": "1.14.0",
+    "system": "Linux",
+    "toytree": "3.1.0.dev1"
+  },
+  "figure_extents": [
+    {
+      "figures": [
+        {
+          "clippedLabels": [],
+          "figure": 0,
+          "left": 350,
+          "right": 1000,
+          "width": 650
+        },
+        {
+          "clippedLabels": [],
+          "figure": 1,
+          "left": 375,
+          "right": 975,
+          "width": 600
+        },
+        {
+          "clippedLabels": [],
+          "figure": 2,
+          "left": 331,
+          "right": 1019,
+          "width": 688
+        },
+        {
+          "clippedLabels": [],
+          "figure": 3,
+          "left": 331,
+          "right": 1019,
+          "width": 688
+        },
+        {
+          "clippedLabels": [],
+          "figure": 4,
+          "left": 331,
+          "right": 1019,
+          "width": 688
+        },
+        {
+          "clippedLabels": [],
+          "figure": 5,
+          "left": 331,
+          "right": 1019,
+          "width": 688
+        }
+      ],
+      "viewport": 1365
+    },
+    {
+      "figures": [
+        {
+          "clippedLabels": [],
+          "figure": 0,
+          "left": 16,
+          "right": 359,
+          "width": 343
+        },
+        {
+          "clippedLabels": [],
+          "figure": 1,
+          "left": 16,
+          "right": 359,
+          "width": 343
+        },
+        {
+          "clippedLabels": [],
+          "figure": 2,
+          "left": 16,
+          "right": 359,
+          "width": 343
+        },
+        {
+          "clippedLabels": [],
+          "figure": 3,
+          "left": 16,
+          "right": 359,
+          "width": 343
+        },
+        {
+          "clippedLabels": [],
+          "figure": 4,
+          "left": 16,
+          "right": 359,
+          "width": 343
+        },
+        {
+          "clippedLabels": [],
+          "figure": 5,
+          "left": 16,
+          "right": 359,
+          "width": 343
+        }
+      ],
+      "viewport": 390
+    }
+  ],
+  "focused_tests": {
+    "files": [
+      "test_threshold_release.py",
+      "test_threshold_budget.py",
+      "test_threshold_move_schedules.py",
+      "test_threshold_collapsed.py"
+    ],
+    "passed": 50,
+    "seconds": 24.05
+  },
+  "full_suite": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q",
+    "failed": 1,
+    "failures": [
+      "FAILED tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge"
+    ],
+    "known_failure_evidence": "results-threshold-adaptive-integration.json records clean-HEAD reproduction; git diff confirms the network implementation and test remain unchanged. This run again returns gamma 0.49 where the test expects 0.51.",
+    "new_failures": 0,
+    "passed": 3243,
+    "seconds": 2451.32,
+    "skipped": 13,
+    "summary": "1 failed, 3243 passed, 13 skipped, 2 warnings in 2451.32s (0:40:51)",
+    "warnings": 2
+  },
+  "lint": {
+    "format": true,
+    "ruff": true,
+    "whitespace": true
+  },
+  "notebook_preservation": {
+    "cross_page_links": [
+      {
+        "anchor": "try-joint-moves-when-liabilities-and-cuts-mix-slowly",
+        "source": "pcm-asr-discrete-threshold.ipynb"
+      },
+      {
+        "anchor": "longer-runs-parallel-chains-and-persistent-storage",
+        "source": "pcm-asr-discrete-threshold.ipynb"
+      },
+      {
+        "anchor": "continue-until-checks-pass-or-a-sampling-budget-is-reached",
+        "source": "pcm-asr-discrete-threshold.ipynb"
+      },
+      {
+        "anchor": "comparing-the-optional-joint-moves",
+        "source": "pcm-asr-discrete-threshold.ipynb"
+      },
+      {
+        "anchor": "which-joint-moves-should-be-used",
+        "source": "pcm-asr-discrete-threshold.ipynb"
+      },
+      {
+        "anchor": "independent-confirmation-of-the-joint-move-choice",
+        "source": "pcm-asr-discrete-threshold.ipynb"
+      },
+      {
+        "anchor": "subtree-updates-and-bounded-sampling",
+        "source": "pcm-asr-discrete-threshold.ipynb"
+      }
+    ],
+    "preserved_user_cells": [
+      "54f4aef0",
+      "55bccc0d",
+      "1caff573",
+      "4ea7d801-384e-42a8-bdda-f654a59d797f",
+      "d666325d-4661-4c1e-93bf-941bc3bef66c",
+      "0b8559cd",
+      "d32c44ff",
+      "0b674ab7",
+      "d00dbfb4"
+    ],
+    "trailing_whitespace_normalized": true
+  },
+  "notebooks": {
+    "pcm-asr-discrete-threshold": {
+      "code_cells": 13,
+      "errors": 0,
+      "figures": 4,
+      "published": false,
+      "sha256": "ae7b1d82ca14d87e47373462e35f7b7a2e934693a714138fb55c6937d70f1726",
+      "warnings": []
+    },
+    "pcm-fit-discrete-threshold": {
+      "code_cells": 27,
+      "errors": 0,
+      "figures": 6,
+      "published": true,
+      "sha256": "a744a3e9e7c93e51e8e8dece05f4fceefc0b417427409f48d2d8b10f36ac8553",
+      "warnings": [
+        "/home/deren/Documents/tools/toytree/toytree/core/apis.py:129: UserWarning: Threshold bounded sampling stopped: max_steps_reached; inspect diagnostics, run_history, and probability_diagnostics.\n  return func(self._tree, *args, **kwargs)\n"
+      ]
+    },
+    "pcm-simulate-discrete-threshold": {
+      "code_cells": 7,
+      "errors": 0,
+      "figures": 2,
+      "published": false,
+      "sha256": "e9ba1e6ce30a137e7ad8f76bdf580bad85c22eefd205905ed747a7b934026267",
+      "warnings": []
+    }
+  },
+  "numerical_source_sha256": "f9f27e1c62623ade0a51371bd6845b1b6f1f6c5a5e268c669ded44d2c50c0461",
+  "numerical_sources": {
+    "toytree/pcm/src/_bayesian_nuts.py": "6632152201e207c4797de1dd6a22bccf11ad4530e7f3339f07664e5e79d5f1e4",
+    "toytree/pcm/src/_mcmc_diagnostics.py": "d4f3067a58dc1c5dcac0454d052dae404bf8f4b56c90b24d33bf431d74d6e063",
+    "toytree/pcm/src/sim/sim_discrete_threshold.py": "b2b7a60d8d76ed5247e645f70bdd84f03c4ba7d9a7881a86c45f9ff1749fad7b",
+    "toytree/pcm/src/traits/_threshold_diagnostics.py": "916db5517e9ca0529a25b95f12b71c8f02c3a61f8590d92fe978822516e960fc",
+    "toytree/pcm/src/traits/_threshold_execution.py": "0682a28d56d4ea6d596ce93cd1f6313b658f13890ea94adf236ed0f608f9d54c",
+    "toytree/pcm/src/traits/_threshold_model.py": "00f46e135be2d67421353b7981319fef032647a4f1474657d4dc194553ab336b",
+    "toytree/pcm/src/traits/_threshold_probabilities.py": "aa39723b231e1035c221c20a6977213ba3a9fd52cf69f94da86be1c1d7de7571",
+    "toytree/pcm/src/traits/_threshold_pyro.py": "da5aa28a78b4b663a903e498bc9e830935df9ec139751aa4714b68fb9e873f15",
+    "toytree/pcm/src/traits/_threshold_sampler.py": "cb128bb96a035ca4dec0bbfd71028ff7f8bbf25734b15b30c559962d954573ed",
+    "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py": "0923894d60608b63a63fd9b8821af6bb2d0fddeb3ac458e60f7c2621c6e26441",
+    "validation/pcm_inference/compare_threshold_samplers.py": "54e76ceae09db8674267cd88e310bc71abae212a5cc9406e81a22425b2332f65",
+    "validation/pcm_inference/research/threshold/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+    "validation/pcm_inference/research/threshold/_threshold_adaptive.py": "89dd07a02904235bd14be2973ebb2a49c6936dd4cff3550cad0865f1231ccb31",
+    "validation/pcm_inference/research/threshold/_threshold_collapsed.py": "850394e7c13b3be07fa158bafdcf23eab001c5bf0352356ab9036b51f5ef21a9",
+    "validation/pcm_inference/research/threshold/_threshold_execution.py": "650f9eafe65fc9e5917ad0d11479355499854f48d05c61a33851d2af25769099",
+    "validation/pcm_inference/research/threshold/_threshold_pruning.py": "42d9cb963bf26ba3e82db1668803dcc07e8970cbcc59b92b31981f03909b62b9",
+    "validation/pcm_inference/research/threshold/_threshold_pruning_bounds.py": "8555328d6c1c79257b0e86c9804343e26862a8ca953de18428c2f1b2ab00ad7e",
+    "validation/pcm_inference/research/threshold/_threshold_pruning_sampler.py": "692db50dc61e73c005eb7a867f58c457d447623507a536a50813583538a76e5e",
+    "validation/pcm_inference/research/threshold/_threshold_sampler.py": "cbef8a7a744841ebbd0e8c66148dec542153d700c79b76bf5e4b4a371e7b42cc",
+    "validation/pcm_inference/research/threshold/fit.py": "f9b7062f83a0cb4c2d96bfe61dce72ec40a6dee9a229534cad3a7d83100ff877",
+    "validation/pcm_inference/threshold_validation.py": "7bea57c96e7be8aadfdf2301c0d3bbe70af56fad4202152dbdc676828b0e702f"
+  },
+  "optional_backend_tests": {
+    "environment": "/tmp/toytree-pyro-prototype-env",
+    "files": [
+      "test_bayesian_nuts.py",
+      "test_threshold_pyro.py",
+      "test_pyro_nuts_study.py",
+      "test_threshold_diagnostics.py",
+      "test_threshold_batch_diagnostics.py"
+    ],
+    "passed": 79,
+    "seconds": 54.78
+  },
+  "public_samplers": [
+    "gibbs",
+    "blocked"
+  ],
+  "retained": "Conditional and indicator probability estimators; shared diagnostics; durable/parallel/bounded execution; private reusable Pyro runner and adapter.",
+  "sampler_versions_preserved": [
+    "threshold-gibbs-v1",
+    "threshold-blocked-v1"
+  ],
+  "scope": "Threshold release cleanup and fitting-notebook revision; no new posterior estimator or calibration study.",
+  "score_replay": {
+    "collapsed_changed_fields": [
+      "scorer source hash",
+      "remeasured estimator CPU seconds",
+      "ratios using those CPU seconds"
+    ],
+    "collapsed_scientific_values_identical": true,
+    "original_reports_unchanged": true,
+    "pyro_reference_byte_identical": true
+  },
+  "wheel": {
+    "bytes": 877400,
+    "imported_from": "/tmp/toytree-threshold-release-wheel/extracted/toytree/__init__.py",
+    "optional_imports_blocked": [
+      "validation",
+      "torch",
+      "pyro"
+    ],
+    "public_samplers": [
+      "gibbs",
+      "blocked"
+    ],
+    "research_modules_absent": true,
+    "wheel": "toytree-3.1.0.dev1-py3-none-any.whl"
+  }
+}

@@ -12,6 +12,12 @@ from toytree import Node, ToyTree
 from toytree.core.apis import add_toytree_method
 from toytree.data._src.expand_node_mapping import expand_node_mapping
 from toytree.utils import ToytreeError
+from toytree.data._src.metadata import (
+    is_missing_scalar,
+    metadata_from_data,
+    validate_metadata,
+    validate_feature_values,
+)
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -35,6 +41,8 @@ def set_node_data(
     allow_unmatched_queries: bool = False,
     inplace: bool = False,
     edge: bool = False,
+    *,
+    metadata: Mapping[str, Any] | None = None,
 ) -> ToyTree:
     """Create or modify features (data) set to Nodes in a ToyTree.
 
@@ -74,6 +82,14 @@ def set_node_data(
         'dist' and 'support' values. This simply adds the feature name
         to `tree.edge_features`.
 
+    metadata : Mapping[str, Any] | None, keyword-only
+        Metadata for this feature. Explicit mappings replace existing metadata;
+        {} clears it. None reads carried pandas metadata, otherwise retains
+        existing metadata. state_labels declares categorical identities;
+        value_kind="probabilities" declares tuples in that order. Descriptive
+        keys (e.g., units) are copied unchanged. Invalid values are rejected
+        before assignment. Direct Node attribute edits bypass these checks.
+
     Data can be set to Nodes by entering `data` as either a Mapping or
     as a Series of values. These two options differ slightly and are
     described below.
@@ -110,6 +126,15 @@ def set_node_data(
     or, set data to Nodes as a list/ndarray/pd.Series
     >>> new = tree.set_node_data("X", range(tree.nnodes))
     """
+    # Resolve metadata before converting Series observations to a plain mapping.
+    entered_metadata = (
+        metadata if metadata is not None else metadata_from_data(data, feature)
+    )
+    old_metadata = getattr(tree, "_feature_metadata", {}).get(feature, {})
+    resolved_metadata = validate_metadata(
+        old_metadata if entered_metadata is None else entered_metadata
+    )
+
     # immutable; do not allow modifying topology attributes
     if feature in ["idx", "up", "children"]:
         raise ToytreeError(
@@ -172,10 +197,30 @@ def set_node_data(
             if node._idx not in ndict:
                 ndict[node._idx] = default
 
+    # Validate the complete resulting feature, including values retained by a
+    # partial update. A new tuple order cannot relabel untouched probabilities.
+    retained = [getattr(node, feature, None) for node in tree if node.idx not in ndict]
+    if (
+        old_metadata.get("value_kind") == "probabilities"
+        and resolved_metadata
+        and old_metadata.get("state_labels") != resolved_metadata.get("state_labels")
+        and any(not is_missing_scalar(value) for value in retained)
+    ):
+        raise ToytreeError(
+            "Changing posterior state_labels requires replacing all existing probability tuples."
+        )
+    validate_feature_values(list(ndict.values()) + retained, resolved_metadata)
+
     # special mod submodule method for height modifications
     if feature == "height":
         height_map = {i: j for (i, j) in ndict.items() if j is not None}
-        return tree.mod.edges_set_node_heights(height_map, inplace=inplace)
+        tree = tree.mod.edges_set_node_heights(height_map, inplace=inplace)
+        tree._feature_metadata = tree.feature_metadata
+        if resolved_metadata:
+            tree._feature_metadata[feature] = resolved_metadata
+        else:
+            tree._feature_metadata.pop(feature, None)
+        return tree
 
     # dist is immutable, but allow it here, and do an update.
     if feature == "dist":
@@ -189,6 +234,13 @@ def set_node_data(
             setattr(tree[nidx], feature, value.copy())
         else:
             setattr(tree[nidx], feature, value)
+
+    tree._feature_metadata = tree.feature_metadata
+    metadata_key = "dist" if feature == "_dist" else feature
+    if resolved_metadata:
+        tree._feature_metadata[metadata_key] = resolved_metadata
+    else:
+        tree._feature_metadata.pop(metadata_key, None)
 
     # add new feature to edge_features
     if edge:
@@ -209,6 +261,8 @@ def set_node_data_from_dataframe(
     table_headers: Sequence[str] | None = None,
     allow_unmatched_queries: bool = False,
     inplace: bool = False,
+    *,
+    metadata: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> ToyTree:
     """Set new features on Nodes of a ToyTree from a DataFrame.
 
@@ -242,6 +296,13 @@ def set_node_data_from_dataframe(
         If True, query strings that match no node names are ignored.
         Unmatched queries are logged to logger.debug.
     inplace: bool
+        Modify this tree if True; otherwise return an independent copy.
+    metadata : Mapping[str, Mapping[str, Any]] | None, keyword-only
+        Metadata keyed by final feature names (after table_headers). Each
+        explicit entry replaces that feature's metadata; an empty entry clears
+        it. Unspecified entries use table.attrs["feature_metadata"], categorical
+        column declarations, or existing tree metadata. All columns are
+        validated before an inplace update. Tuple probability cells are allowed.
 
     Returns
     -------
@@ -303,6 +364,8 @@ def set_node_data_from_dataframe(
         query_series = table[query_column]
         feature_table = table.drop(columns=[query_column])
 
+    original_columns = list(feature_table.columns)
+
     # assign user-provided feature names
     if table_headers is not None:
         if len(table_headers) != feature_table.shape[1]:
@@ -312,14 +375,26 @@ def set_node_data_from_dataframe(
             )
         feature_table.columns = list(table_headers)
 
-    # make a copy of ToyTree to return
-    tree = tree if inplace else tree.copy()
-
+    # Stage every column before mutating the caller's tree, including when
+    # inplace=True. This also validates tuple-valued probability cells.
+    final_names = [str(key) for key in feature_table.columns]
+    if len(set(final_names)) != len(final_names):
+        raise ToytreeError("DataFrame destination feature names must be unique.")
+    if metadata is not None:
+        if not isinstance(metadata, MappingABC) or set(metadata) - set(final_names):
+            raise ToytreeError("metadata keys must name destination feature columns.")
+        if any(not isinstance(entry, MappingABC) for entry in metadata.values()):
+            raise ToytreeError("Each feature metadata entry must be a mapping.")
+    carried = table.attrs.get("feature_metadata", {})
+    if not isinstance(carried, MappingABC):
+        raise ToytreeError("feature_metadata must be a mapping.")
+    staged = tree.copy()
+    operations = []
     queries = list(query_series)
-    for key in feature_table.columns:
+    for column_index, key in enumerate(feature_table.columns):
         mapping = {}
         for query, value in zip(queries, feature_table[key]):
-            if pd.isna(query) or pd.isna(value):
+            if is_missing_scalar(query) or is_missing_scalar(value):
                 continue
 
             # keep integer-like queries as idx labels
@@ -333,14 +408,26 @@ def set_node_data_from_dataframe(
                 if query_is_regex and not qval.startswith("~"):
                     qval = f"~{qval}"
             mapping[qval] = value
-        tree.set_node_data(
+        column_metadata = metadata.get(str(key)) if metadata is not None else None
+        if column_metadata is None:
+            column_metadata = carried.get(original_columns[column_index])
+        if column_metadata is None:
+            column_metadata = metadata_from_data(table[original_columns[column_index]])
+        operation = dict(
             feature=str(key),
             data=mapping,
+            metadata=column_metadata,
             allow_unmatched_queries=allow_unmatched_queries,
             inplace=True,
             default=float("nan"),
         )
-    return tree
+        staged.set_node_data(**operation)
+        operations.append(operation)
+    if inplace:
+        for operation in operations:
+            tree.set_node_data(**operation)
+        return tree
+    return staged
 
 
 if __name__ == "__main__":

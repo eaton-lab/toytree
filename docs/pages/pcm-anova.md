@@ -18,7 +18,7 @@ import toytree
 # Branch lengths describe elapsed time; regression uses root-height-one covariance.
 tree = toytree.rtree.unittree(32, treeheight=3.0, seed=123)
 habitat = tree.pcm.simulate_discrete_trait(
-    nstates=3, model="ER", rate_scalar=0.8, state_names=["A", "B", "C"],
+    nstates=3, model="ER", rate_scalar=0.8, state_labels=["A", "B", "C"],
     name="habitat", tips_only=True, inplace=True, seed=234,
 )
 temperature = tree.pcm.simulate_continuous_trait(

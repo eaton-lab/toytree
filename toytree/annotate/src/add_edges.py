@@ -108,7 +108,7 @@ def add_edges(
     --------
     >>> tree = toytree.rtree.birth_death_conditioned_tree(20, crown_age=1.0, seed=123)
     >>> tree.pcm.simulate_discrete_trait(
-    ...     3, name="X", state_names="ABC", inplace=True
+    ...     3, name="X", state_labels="ABC", inplace=True
     ... )
     >>> c, a, m = tree.draw(layout="c", edge_type="p")
     >>> tree.annotate.add_edges(

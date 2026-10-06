@@ -29,7 +29,7 @@ tree = toytree.rtree.unittree(20, seed=42)
 trait = tree.pcm.simulate_discrete_trait(
     nstates=3,
     tips_only=True,
-    state_names="ABC",
+    state_labels="ABC",
     seed=7,
 )
 trait.name = "state"

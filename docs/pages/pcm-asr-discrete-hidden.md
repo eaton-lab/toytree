@@ -35,7 +35,7 @@ Both the simulation and the fit below use a uniform prior over the four compound
 
 ```python
 tree = toytree.rtree.unittree(48, treeheight=3, seed=301)
-state_names = ['absent', 'present']
+state_labels = ['absent', 'present']
 hidden_names = ['H1', 'H2']
 state_colors = ['#66c2a5', '#fc8d62']
 hidden_colors = ['#8da0cb', '#e78ac3']
@@ -49,7 +49,7 @@ params = {
 root_prior = np.full(4, 0.25)
 truth = tree.pcm.simulate_discrete_hidden_trait(
     2, model='ER', params=params, nhidden=2, hidden_model='SYM',
-    state_names=state_names, hidden_names=hidden_names,
+    state_labels=state_labels, hidden_names=hidden_names,
     root_prior=root_prior, name='habit', seed=302)
 
 
@@ -63,11 +63,11 @@ canvas, axes, mark = tree.draw(
 )
 tip_mark = tree.annotate.add_node_markers(
     axes, size=8, mask=(True, False, False),
-    color=[state_colors[state_names.index(value)] for value in observed]
+    color=[state_colors[state_labels.index(value)] for value in observed]
           + ["gray"] * (tree.nnodes - tree.ntips),
 )
 tip_legend = tree.annotate.add_legend(
-    axes, dict(zip(state_names, state_colors)), side="height", label="Character",
+    axes, dict(zip(state_labels, state_colors)), side="height", label="Character",
 )
 ```
 
@@ -195,13 +195,13 @@ The observed and hidden processes have separate constraints. `model='ER'` gives 
 
 `nhidden` controls the number of regimes, not the number of observed categories. More regimes quickly add weakly identified parameters. Start with a small hypothesis-driven candidate set. `nstarts` controls optimizer starts, `max_iter` limits each start, and `bounds_rates` can set positive direct-rate bounds in inverse branch-time units. By default the bounds scale inversely with mean positive branch duration. Boundary fits and disagreement between starts are useful warnings about what the data can identify.
 
-Input Series align by exact node identity, independently of row order. Labels must be unique and unambiguous. Supply the full `state_names` when some modeled states are absent; a Series taken directly from the simulator also carries this metadata. Missing observations are marginalized. Entered internal observed states are fixed constraints, while their hidden regimes remain unknown.
+Input Series align by exact node identity, independently of row order. Labels must be unique and unambiguous. Supply the full `state_labels` when some modeled states are absent; a Series taken directly from the simulator also carries this metadata. Missing observations are marginalized. Entered internal observed states are fixed constraints, while their hidden regimes remain unknown.
 
 
 ```python
 fit = tree.pcm.fit_discrete_hidden_ctmc(
     observed, nstates=2, model='ER', nhidden=2, hidden_model='SYM',
-    state_names=state_names, hidden_names=hidden_names,
+    state_labels=state_labels, hidden_names=hidden_names,
     root_prior=root_prior, nstarts=10, seed=303)
 pd.Series({
     'model': fit.model,
@@ -566,7 +566,7 @@ posterior_mark = tree.annotate.add_node_pie_markers(
     mask=False, istroke_width=0.3,
 )
 posterior_legend = tree.annotate.add_legend(
-    axes, dict(zip(state_names, state_colors)), side="height", label="State",
+    axes, dict(zip(state_labels, state_colors)), side="height", label="State",
 )
 ```
 
@@ -830,7 +830,7 @@ At the root, the joint posterior contains four alternatives. Adding the two cell
 ```python
 root_idx = tree.treenode.idx
 joint = np.array(node_data.loc[root_idx, 'habit_joint_posterior']).reshape(2, 2)
-root_table = pd.DataFrame(joint, index=state_names, columns=hidden_names)
+root_table = pd.DataFrame(joint, index=state_labels, columns=hidden_names)
 root_table['observed marginal'] = root_table.sum(axis=1)
 root_table.loc['hidden marginal'] = root_table.sum(axis=0)
 root_table
@@ -898,8 +898,8 @@ missing.iloc[0] = np.nan
 with_missing = tree.pcm.infer_ancestral_states_discrete_hidden_ctmc(
     missing, 2, model='ER', nhidden=2, hidden_model='SYM',
     fixed_rates=fit.qmatrix, root_prior=fit.root_prior,
-    state_names=state_names, hidden_names=hidden_names)
-pd.Series(with_missing['data'].loc[0, 'habit_anc_posterior'], index=state_names,
+    state_labels=state_labels, hidden_names=hidden_names)
+pd.Series(with_missing['data'].loc[0, 'habit_anc_posterior'], index=state_labels,
           name='Probability at the missing tip')
 ```
 
@@ -925,7 +925,7 @@ This is an illustrative sensitivity analysis, not an alternative empirical estim
 known_rates = tree.pcm.infer_ancestral_states_discrete_hidden_ctmc(
     observed, 2, model='ER', hidden_model='SYM',
     fixed_rates=truth.attrs['qmatrix'], root_prior=root_prior,
-    state_names=state_names, hidden_names=hidden_names)
+    state_labels=state_labels, hidden_names=hidden_names)
 
 
 canvas, axes, mark = tree.draw(
@@ -1064,7 +1064,7 @@ Hidden labels can be permuted without changing the represented process. Do not j
 
 ## Inputs and interpretation
 
-A feature name or labeled Series supplies observed states, with `state_names` defining their order even if a state is absent. `hidden_names` labels latent classes, not observations. Missing values impose no observation constraint; known internal observed states can be supplied. Never pass simulated hidden-state truth as if it were an observed character.
+A feature name or labeled Series supplies observed states, with `state_labels` defining their order even if a state is absent. `hidden_names` labels latent classes, not observations. Missing values impose no observation constraint; known internal observed states can be supplied. Never pass simulated hidden-state truth as if it were an observed character.
 
 The compound ordering is observed-major: `observed_index * nhidden + hidden_index`. `root_prior` is a separate distribution over these compound states and defaults to uniform. It is not automatically the stationary distribution. Direct off-diagonal `fixed_rates` preserve the model's equality groups; NaN leaves a rate free and exact zero forbids that instantaneous change.
 

@@ -28,7 +28,7 @@ def simulate_discrete_correlated_trait(
     model="dependent",
     params=None,
     *,
-    state_names=None,
+    state_labels=None,
     root_prior=None,
     names=("X1", "X2"),
     tips_only=False,
@@ -50,7 +50,7 @@ def simulate_discrete_correlated_trait(
         order. Diagonals are ignored. Entries must be finite/nonnegative and
         respect model ties and structural zeros. No random rate matrix is
         invented. A fitted result's simulation_params supplies this format.
-    state_names : mapping or None
+    state_labels : mapping or None
         Each output trait name maps to two ordered unique integer/string labels.
         A component's labels have one homogeneous type. None uses (0, 1) for
         each. Compound order is their Cartesian product in names order.
@@ -96,7 +96,7 @@ def simulate_discrete_correlated_trait(
         validate_bool(tips_only, "tips_only"),
         validate_bool(inplace, "inplace"),
     )
-    orders = _state_orders(names, state_names)
+    orders = _state_orders(names, state_labels)
     qmatrix = _simulation_q(params, model)
     prior = resolve_root(qmatrix, root_specification(root_prior, 4))
     states = simulate_states(tree, qmatrix, prior, get_rng(seed))
@@ -113,7 +113,7 @@ def simulate_discrete_correlated_trait(
         model=model,
         qmatrix=qmatrix,
         root_prior=prior,
-        state_names=orders,
+        state_labels=orders,
         compound_states=tuple(
             (a, b) for a in orders[names[0]] for b in orders[names[1]]
         ),

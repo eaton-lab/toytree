@@ -70,17 +70,17 @@ def _correlated_groups(model):
     return groups
 
 
-def _state_orders(names, state_names, frame=None):
+def _state_orders(names, state_labels, frame=None):
     """Preserve an explicit binary order or infer complete observed categories."""
-    if state_names is not None and (
-        not isinstance(state_names, Mapping) or set(state_names) != set(names)
+    if state_labels is not None and (
+        not isinstance(state_labels, Mapping) or set(state_labels) != set(names)
     ):
         raise ToytreeError(
-            "state_names must map each trait name to two ordered labels."
+            "state_labels must map each trait name to two ordered labels."
         )
     result = {}
     for name in names:
-        supplied = None if state_names is None else state_names[name]
+        supplied = None if state_labels is None else state_labels[name]
         if frame is not None:
             observed = normalize_observed_states(frame[name].dropna().tolist())
             if observed:
@@ -95,28 +95,29 @@ def _state_orders(names, state_names, frame=None):
                     )
                 if len(unique) < 2:
                     raise ToytreeError(
-                        f"Provide both state_names for {name!r} when states are absent."
+                        f"Provide both state_labels for {name!r} "
+                        "when states are absent."
                     )
                 supplied = unique
         result[name] = _labels(supplied, 2, "")
     return result
 
 
-def _paired_observations(tree, data, state_names, *, warn_internal=True):
+def _paired_observations(tree, data, state_labels, *, warn_internal=True):
     """Align each observed component and construct compatible compound masks."""
     if isinstance(data, pd.DataFrame):
         if not data.columns.is_unique:
             raise ToytreeError("Trait columns must be unique.")
         names = _trait_names(data.columns)
-        if state_names is None:
-            state_names = data.attrs.get("state_names")
+        if state_labels is None:
+            state_labels = data.attrs.get("state_labels")
         frame = pd.DataFrame({name: align_series(tree, data[name]) for name in names})
     elif isinstance(data, (list, tuple)):
         names = _trait_names(data)
         frame = pd.DataFrame({name: align_series(tree, name) for name in names})
     else:
         raise ToytreeError("data must be a two-column DataFrame or two feature names.")
-    orders = _state_orders(names, state_names, frame)
+    orders = _state_orders(names, state_labels, frame)
     allowed = np.ones((tree.nnodes, 2, 2), dtype=bool)
     for k, name in enumerate(names):
         for idx, value in frame[name].items():
@@ -124,7 +125,7 @@ def _paired_observations(tree, data, state_names, *, warn_internal=True):
                 continue
             if value not in orders[name]:
                 raise ToytreeError(
-                    f"Observed {name} state {value!r} is absent from state_names."
+                    f"Observed {name} state {value!r} is absent from state_labels."
                 )
             rejected = 1 - orders[name].index(value)
             if k == 0:
@@ -242,7 +243,7 @@ def fit_discrete_correlated_ctmc(
     data,
     model="dependent",
     *,
-    state_names=None,
+    state_labels=None,
     fixed_rates=None,
     root_prior=None,
     nstarts=10,
@@ -271,7 +272,7 @@ def fit_discrete_correlated_ctmc(
     model : {'independent', 'dependent'}, default='dependent'
         Four or eight directional rates before fixed equality constraints.
         Other numbers of characters or states are not supported in v1.
-    state_names : mapping or None
+    state_labels : mapping or None
         Each trait name maps to two unique ordered integer or string labels.
         Each component uses a homogeneous label type. Otherwise use simulator
         DataFrame metadata or infer sorted complete observed categories. Explicit
@@ -319,7 +320,7 @@ def fit_discrete_correlated_ctmc(
         impossible; pruning never clips it to a positive likelihood.
     """
     tree, model = validate_tree(tree), _correlated_model(model)
-    frame, names, orders, evidence = _paired_observations(tree, data, state_names)
+    frame, names, orders, evidence = _paired_observations(tree, data, state_labels)
     constraints = RateConstraints(_correlated_groups(model), fixed_rates)
     if constraints.nparams and not any(n.dist > 0 for n in tree[:-1]):
         raise ToytreeError(
@@ -368,7 +369,7 @@ def infer_ancestral_states_discrete_correlated_ctmc(
     data,
     model="dependent",
     *,
-    state_names=None,
+    state_labels=None,
     fixed_rates=None,
     root_prior=None,
     nstarts=10,
@@ -387,7 +388,7 @@ def infer_ancestral_states_discrete_correlated_ctmc(
         durations, two identity-aligned trait columns or feature names, and
         independent/dependent directional rates. Missing components are
         marginalized separately; observed internal components are fixed evidence.
-    state_names, fixed_rates, root_prior : optional
+    state_labels, fixed_rates, root_prior : optional
         Fitter label orders, direct 4-by-4 fixed constraints, and uniform-by-
         default joint root prior. Rates use inverse branch-time units. Match
         root priors before comparing independent and dependent reconstructions.
@@ -428,7 +429,7 @@ def infer_ancestral_states_discrete_correlated_ctmc(
             tree,
             data,
             model,
-            state_names=state_names,
+            state_labels=state_labels,
             fixed_rates=fixed_rates,
             root_prior=root_prior,
             nstarts=nstarts,
@@ -441,10 +442,10 @@ def infer_ancestral_states_discrete_correlated_ctmc(
     else:
         if model != "dependent" and model != model_fit.model:
             raise ToytreeError("model_fit conflicts with model.")
-        if state_names is not None:
-            entered = _state_orders(model_fit.trait_names, state_names)
+        if state_labels is not None:
+            entered = _state_orders(model_fit.trait_names, state_labels)
             if entered != model_fit.state_labels:
-                raise ToytreeError("model_fit conflicts with state_names.")
+                raise ToytreeError("model_fit conflicts with state_labels.")
         if root_prior is not None:
             entered = root_specification(root_prior, 4)
             expected = model_fit.root_prior_specification
@@ -497,7 +498,7 @@ def infer_ancestral_states_discrete_correlated_ctmc(
         index=frame.index,
         columns=pd.MultiIndex.from_tuples(model_fit.compound_states, names=names),
     )
-    frame.attrs.update(state_names=orders, compound_states=model_fit.compound_states)
+    frame.attrs.update(state_labels=orders, compound_states=model_fit.compound_states)
     if inplace:
         for column in frame:
             tree.set_node_data(column, frame[column], inplace=True)

@@ -1,0 +1,58 @@
+[
+  {
+    "current_flags": 0,
+    "dataset": "single-008",
+    "draws_identical": true,
+    "previous_flags": 2,
+    "regime_summary_order": [
+      "optimum['global']"
+    ]
+  },
+  {
+    "current_flags": 0,
+    "dataset": "single-009",
+    "draws_identical": true,
+    "previous_flags": 1,
+    "regime_summary_order": [
+      "optimum['global']"
+    ]
+  },
+  {
+    "current_flags": 0,
+    "dataset": "single-010",
+    "draws_identical": true,
+    "previous_flags": 4,
+    "regime_summary_order": [
+      "optimum['global']"
+    ]
+  },
+  {
+    "current_flags": 0,
+    "dataset": "single-011",
+    "draws_identical": true,
+    "previous_flags": 4,
+    "regime_summary_order": [
+      "optimum['global']"
+    ]
+  },
+  {
+    "current_flags": 0,
+    "dataset": "regime-010",
+    "draws_identical": true,
+    "previous_flags": 4,
+    "regime_summary_order": [
+      "optimum['B']",
+      "optimum['A']"
+    ]
+  },
+  {
+    "current_flags": 0,
+    "dataset": "regime-011",
+    "draws_identical": true,
+    "previous_flags": 4,
+    "regime_summary_order": [
+      "optimum['A']",
+      "optimum['B']"
+    ]
+  }
+]

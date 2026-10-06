@@ -48,7 +48,8 @@ def audit_record(record):
                 continue
             liabilities = saved[prefix + "group_liabilities"]
             cuts = saved[prefix + "thresholds"]
-            if cuts.shape[-1] != len(record["state_names"]) - 1:
+            labels = record["state_labels"]
+            if cuts.shape[-1] != len(labels) - 1:
                 raise ValueError(
                     "Threshold count differs from the declared state order."
                 )

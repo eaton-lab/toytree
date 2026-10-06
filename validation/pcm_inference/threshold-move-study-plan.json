@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "development": "16 frozen earlier datasets plus 16 independently generated multigap/fixed-root datasets; four schedules.",
+  "selection": "Largest geometric mean of per-dataset minimum active-coordinate bulk ESS/fit-second ratios to Gibbs. Equal dataset weights; every complete fit included even when mixing fails. Incomplete candidate fits disqualify a schedule. Ties prefer fewer added moves. Ancestor-indicator efficiency and mixing failures reported separately.",
+  "confirmation": "256 independent factorial datasets: 2 sizes (16,64) x 4 shapes x 4 category counts (2..5) x 2 root treatments x 4 observation scenarios. Freeze selected schedule before generating held-out observations.",
+  "scenarios": [
+    "prior",
+    "missing_zero",
+    "rare",
+    "absent"
+  ],
+  "calibration": "Only prior and missing_zero scenarios. Rare/absent scenarios have fixed generating values, not SBC. Fixed parameters excluded from coverage/ranks.",
+  "long_chains": "Earlier blocked failures binary_sbc/45, ordered_absent/37, ordered_rare/37; both original Gibbs and both-move schedules; 10000 then 40000 total sweeps using checkpoints.",
+  "scaling": "256 and 1024 tips, balanced and asymmetric, three and five categories; Gibbs and frozen candidate; short runs test cost/support, not convergence.",
+  "public_default": "Gibbs remains default regardless of these results; evaluate the optional blocked preset."
+}

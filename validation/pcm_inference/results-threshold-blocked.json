@@ -1,0 +1,2142 @@
+{
+  "provenance": {
+    "environment": {
+      "sampler": "threshold-gibbs-v1",
+      "numpy": "1.26.4",
+      "scipy": "1.14.0",
+      "python": "3.12.4",
+      "machine": "x86_64",
+      "system": "Linux",
+      "dtype": "float64"
+    },
+    "source_files": {
+      "toytree/pcm/src/traits/_threshold_diagnostics.py": "6bad72f526b97687fe35bb9f43655af6663b475dc852aaa8fb1026ccd6f229cb",
+      "toytree/pcm/src/traits/_threshold_execution.py": "5a9e09ff6cf3b43b86d879e932bcd5a7fad2bd0b161ff3beb8d4bec97f73ff57",
+      "toytree/pcm/src/traits/_threshold_model.py": "850eae99e9c3a0c373d8b8a241fb69771bf0f4728d97b5f30b1c6ae73716625d",
+      "toytree/pcm/src/traits/_threshold_sampler.py": "6e4567044feb9e22ab238202cda74f40733897d6aa95a51c009dba746dd24992",
+      "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py": "32df76dcf56d10b71da1f003e633de2dff94f141d04a0ab4e46c472e34ffdd38",
+      "validation/pcm_inference/compare_threshold_samplers.py": "916907cf10ab3ec5d1c6acfda1aaf385ac685ab595b88c3d9defc6ac8c6335a1",
+      "validation/pcm_inference/run_validation.py": "2af0d5057e245bdd3d0f002d97d9054a57b5982c20a69ce22d13691421601910",
+      "validation/pcm_inference/threshold_validation.py": "43084f20f360330bd3df33d44dbda4c378e32c79059407a7bdcd7bcaa4ce2123"
+    },
+    "source_sha256": "5d2d605ac937a84528a92744f9ab9d622e033f72f2f946105724d5d1392989dd"
+  },
+  "scoring_provenance": {
+    "environment": {
+      "sampler": "threshold-gibbs-v1",
+      "numpy": "1.26.4",
+      "scipy": "1.14.0",
+      "python": "3.12.4",
+      "machine": "x86_64",
+      "system": "Linux",
+      "dtype": "float64",
+      "pandas": "2.2.2",
+      "toytree": "3.1.0.dev1"
+    },
+    "source_files": {
+      "toytree/__init__.py": "015f33c4ffa840aca67d7238e5ce64b723f37aab43c9b36cc8fc26e6d2135c37",
+      "toytree/annotate/__init__.py": "0a7c8f99dc762f71cfe12289120dad5dac9d0453e81550d2e1b83e72c51824f5",
+      "toytree/annotate/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/annotate/src/_keys.py": "652919fe7850d93ba5359c838c38744808fd0d43c5fa0b7bb2bac043a02626cb",
+      "toytree/annotate/src/add_admixture_edge.py": "46f618f0758ee726e5936f5d9e440a59bf30fbd8acaf42cdf53a0b421b60dbff",
+      "toytree/annotate/src/add_axes_box_outline.py": "da2cdeb8cf707ffe44b2e64baf910982f56590f09d2e9f57ce00a8c71c1fd516",
+      "toytree/annotate/src/add_color_scale.py": "a5bbb192672c396641ba0a1667f77768d8184f8c95bf1392f1c49ceecef01338",
+      "toytree/annotate/src/add_edge_markers.py": "ac4550c2dccc2498fb3d03bda5396851f46da545df359afa2ddd99b23f33a07b",
+      "toytree/annotate/src/add_edge_stochastic_map.py": "70069f32e2a8df714ffda9c511ac19a5b159d745c0ba6f66cf36e0044c551cc8",
+      "toytree/annotate/src/add_edges.py": "58d021d6fa6839d132247eabacbe449655b2005d40baa1f33fb793a82fd2e2e7",
+      "toytree/annotate/src/add_legend.py": "d9d639a4288975dcabd5f240e7f9a9ed46366faf44fa9402be45492d6632d781",
+      "toytree/annotate/src/add_node_markers.py": "31025f46e292d3df64b11812de65da23d6dc692c958cddbe0908a6a801342161",
+      "toytree/annotate/src/add_pie_markers.py": "088e811240b73c140f864734fb3d41bac8304023e0237ad2a0aac538ef6a977c",
+      "toytree/annotate/src/add_scale_bar.py": "60cafdf5aa975b7fdb20efb7b98d3c890d29ead2090c8fb12ac23eb90c3cee2f",
+      "toytree/annotate/src/add_tip_bars.py": "696baa29d02fdad914b850d5b75b7eec2a4817e097d2bad84995f20ae285edb3",
+      "toytree/annotate/src/add_tip_markers.py": "51c7b57be2704b530f4ade0fbf0dbc8fa9090a1f1aadd80a52c0b935885bbd7e",
+      "toytree/annotate/src/add_tip_paths.py": "0b64527714c21d66b28109d0b08c57a1712c7ceca6aefa7f780c194b0e8d010e",
+      "toytree/annotate/src/add_tip_text.py": "ca6281f381e16b45c783c0a569eb1bf3718c7ae4c7d4e237d6164f137068aeb7",
+      "toytree/annotate/src/add_tip_tiles.py": "4e7a09d289965962a1be7e29d201461487027b65e8ef1679d0a7c6153de9ce66",
+      "toytree/annotate/src/checks.py": "7f4f1f5888250682c44d69a25dcb3f68c9f2b5350582cf275029ff71a2f9105e",
+      "toytree/annotate/src/image_api.py": "36fa46120213db3d4861ea056fbca1c06f14d8fbcd4a32ffd1210acd971740e4",
+      "toytree/cli/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/cli/_subparser_helpers.py": "f35e5b933e88689161fd66d0e4a97b5aa45d33ac3c2d1117dcead79d802dfac3",
+      "toytree/cli/_tree_transport.py": "9f83ac94f891d100dfce9b66d52feeb99020a3375a5f492fe19b22666798d8c8",
+      "toytree/cli/cli_anc_state_discrete.py": "9ecba1103159fdcc5b4c7cb463116086056aea2574806830809c365b6ca6fd0e",
+      "toytree/cli/cli_consensus.py": "f6612b324649f75fb8d7f2a37b579d4acc9c8fd8dcf4b08e7c1e72658c22bc01",
+      "toytree/cli/cli_distance.py": "2343c422155561efbc8aeb5bbdadd78ec6de2185c5899a736211050f334d0900",
+      "toytree/cli/cli_draw.py": "38d54afbb5edead437124746bb5d415339f549973ec0123d1424c94ba1006bcb",
+      "toytree/cli/cli_get_node_data.py": "577ab551193307569b02f0853b1f51163bb0b10634c536ba7c00dfd29be7464b",
+      "toytree/cli/cli_io.py": "af2c9fe467c2ecd5a5a01b5b8b0ad90a60b4e5af56de3e936edb1cc255145fe8",
+      "toytree/cli/cli_make_ultrametric.py": "6b6b0cd2bb60fd45538225a06332851b065bc05bcd885d534b74f8f2d3a63d0a",
+      "toytree/cli/cli_prune.py": "4b3b99dd802aa28aff814aad4a16ab4d2c1f4955e2b9da52944dfdb5dbed8696",
+      "toytree/cli/cli_relabel.py": "3ab48d745e18ea9826baf29aad906a2aa955a18a333c9ecaaab068685e5d9882",
+      "toytree/cli/cli_root.py": "52dd9133cc5a2ccb9d3800782a72e86f80a7201ecfea362c718b10ace949530c",
+      "toytree/cli/cli_rtree.py": "321c856989e191dc1564703f20f8d7750da9b42c9eff2d75672375a846b5b357",
+      "toytree/cli/cli_set_node_data.py": "5bb91cf76a599eef730a6f76bbee33f5a1a50ad9112393ee56911ad1f4cfa495",
+      "toytree/cli/cli_view.py": "22203e5dca5f6ea2f40655852e2836b898b5a61d870c244cc8ecb667c3639747",
+      "toytree/cli/main.py": "bf07f58f134b7c0ae44ff31d8a1cbd913fb51a842476e7679b6d24fcbe42172f",
+      "toytree/cli/subparsers.py": "dded9ce8186b3177c2b218046f789eb4faf87fe455666f7f8f77468a8d6c6cf0",
+      "toytree/color/__init__.py": "c1a7e44cbcff2dbff5990d8ccf37019e46f0fe1408ea2b98f7680176b57fad60",
+      "toytree/color/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/color/src/colorkit.py": "5cdedf042be7ac3b561ef5423d8639af99e906a5c3d2fa8082bc2cb26d0df82b",
+      "toytree/color/src/concat.py": "ccda0c97b583ed745f277d5b36741e0d812e56958f03f23ee9043de41a05fd1d",
+      "toytree/color/src/toycolor.py": "b10d24536040a4328d098178bea0167af34c79529ce72175105fbb617d7b372a",
+      "toytree/color/src/utils.py": "e6ca176fdcee1df4b6ad5e43fd94644827d3e6d7febb5b747da46da2063696d9",
+      "toytree/core/__init__.py": "ab94b8a5052d643d584a69c13f590290b7d274df769fcda3f5c9a9644c676d47",
+      "toytree/core/apis.py": "f995cf5d70cd7db3aa00f2dc62179ad719eae42630099a4e5d0bcf81ec66434a",
+      "toytree/core/multitree.py": "bff6b52a1a0f90fa3385e010b39f3b0580c22a89714a5b9be60c11436fcc1bb4",
+      "toytree/core/node.py": "f8d112efce15c920228492bfe9667f4030e41e86bcef66bdb775572d2d399ec4",
+      "toytree/core/style_base.py": "63af580e3acc48767752e98b16e77a9ffbc4fd30f07133d59030e80c3a60afd2",
+      "toytree/core/style_types.py": "ca3808151f67065f77a4e413ce1154caa13f62a3c8c32571fe88bc58cbbdd9f6",
+      "toytree/core/tree.py": "dbe19a0fa45b9364f54ee362ee438e8d40ea3688a264f1c30ae373015ec6849a",
+      "toytree/data/__init__.py": "aec7f802ff64f037335ae544d574de2cec3fc4c95f60bd689381cc11595e3cdb",
+      "toytree/data/_src/__init__.py": "2ddebce1110f95ef77cd57fad9a71ee916417b3ca302d12fe7c82387cbdd2550",
+      "toytree/data/_src/expand_node_mapping.py": "27203067871145a75b9592c05e3f07ea9571c32b4de7b78c9418150bc0a18ded",
+      "toytree/data/_src/get_node_data.py": "9d446d2062dc95ad256d9cb51844eee49c2cd83044b024d7023f4ddc1cb8fe91",
+      "toytree/data/_src/map_colors.py": "4fb36cc9208053e911e84da692ad7722375c5757e170606ee641e8fe6adf22a7",
+      "toytree/data/_src/map_values.py": "b6012edf4341414ebcd70ef24ff8732cd3869536c585fd49dcec22f1d26c2bc1",
+      "toytree/data/_src/metadata.py": "b84e4787a187be68e8877959fc7ecb9dd028c8f17b3b5fef20dc923b9188442d",
+      "toytree/data/_src/relabel.py": "447a707baaef34e8ff725a469515ec909d3de07ad4e4414e72f19d7c6b3fa823",
+      "toytree/data/_src/set_node_data.py": "8e3ea50803bd226f18d764f384d71493e4ffd40ae880f7358402de36709f7b7d",
+      "toytree/distance/__init__.py": "58f8c93f05c4ae04b4f3b3cffe6f27b2674c83ccdc013d903519a1ec997f8d1a",
+      "toytree/distance/_src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/distance/_src/nodedist.py": "c06b3bd14a86ab421628f530107a435d0a644f5b9449cfb00b7edfbb87a7ca8d",
+      "toytree/distance/_src/quartet_dist.py": "3679b4e5b09649abebab36e367c425dabbc969fced795d5e3bb3887e8e1dd5a5",
+      "toytree/distance/_src/tree_move_dists.py": "7b13af53db3aeb9f9c873e0d0642c86ad0bf51650aada61cbd4e4aa5df52989c",
+      "toytree/distance/_src/treedist.py": "ab8de120833d1072f81c8e1c784255df4e39b0cb9bca7ff5f2fc9ef5e3f3e710",
+      "toytree/distance/_src/treedist_utils.py": "7b55455e78f4d5dc7855fc55f79ae7fce52ccfc3787da3cb838c965e748b627f",
+      "toytree/drawing/__init__.py": "524bd4121d67f4f91167dea48f726e58234ab06ea47db94c14c1fed973277c54",
+      "toytree/drawing/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/drawing/src/draw_cloudtree.py": "8816c4953dbf9f74963a1a129e9e2fcfc78507a8ffad8fa9900fd61d316875a1",
+      "toytree/drawing/src/draw_demography.py": "399ce4cbdea75b99c4552f01cffa6b6e2cce01d46fd8b82260207c6176b68fd6",
+      "toytree/drawing/src/draw_multitree.py": "9da67771523a1f7137a64cf2477c3d37cef5adf2419d4ee2749a2521eef1b058",
+      "toytree/drawing/src/draw_toytree.py": "ddb8758c7b45661bddfc7b64398af1d2be6c2be04dde84bc4dfa535843826382",
+      "toytree/drawing/src/fixed_order.py": "4002314621e6724dfe93f516c1c5dd9180543c0025ed5cab63aa5555386f1296",
+      "toytree/drawing/src/mark_annotation.py": "03bd4b6262566b3f2cfd3ec945acd6cf2aefc07171f778387779173b04cb109d",
+      "toytree/drawing/src/mark_annotation_key.py": "2ee18f0b4efc0afcb1c4ca7e48eb46caa27ebbe5a7f972d6d3496d69fd440dd7",
+      "toytree/drawing/src/mark_pie.py": "ca1801a957c0df0f833f45acea875471045639686a74d8302c8e84a13fbaf140",
+      "toytree/drawing/src/mark_polygon.py": "bbc4e5447f3e34b1708c4cd141d96e068a21bc59d8a2a2370af35355f9c5e304",
+      "toytree/drawing/src/mark_toytree.py": "9c78432bc6c9ae2699f86e30a590b1af2caf7e73b4d46ac215ecf074ae10ecba",
+      "toytree/drawing/src/mark_tree_domain.py": "45e6e4060841a3bf01a4ff2b7988b72d62b75c689d54f9f34338ffc7c482f7a4",
+      "toytree/drawing/src/path_edges.py": "2ec0a907e340b57432e30c744223974fbfcb42a00e5bc34ad2045289d240e1c4",
+      "toytree/drawing/src/render/__init__.py": "7cd092ebf7fd3284c5621bb82944c8bc91d81806a27f82347f525c9753b9ad6e",
+      "toytree/drawing/src/render/add_admixture_edge_xml.py": "10a491ca0b0d18002b2f1ae6fa7ff69b57dbf555d5f10ab5bd0ac0f5954d0f2e",
+      "toytree/drawing/src/render/render_annotation.py": "514e1f49a8d7db4062c58b8cc058fb2223a16ee4ccef2a24eb932068754be5f4",
+      "toytree/drawing/src/render/render_annotation_key.py": "27f32c7bd8d8ff995bc55cbeac46af414533cb6cc36679e4fc33ad47374f8e17",
+      "toytree/drawing/src/render/render_axis.py": "13460747b436becf0a129b2435f0821a8e4f9407036080a80154e59c9bd5a377",
+      "toytree/drawing/src/render/render_marker.py": "86aec1e172dcf7414450d88af5576b6c707f3725523c0cb678a140b86a8424b1",
+      "toytree/drawing/src/render/render_pie.py": "4a59b6a6a69fceb08f690b353c6d881309e74f501c55bd418ea10d72ab9bc668",
+      "toytree/drawing/src/render/render_text.py": "a08b7221e08c7bf13f760423cadfd17336bfeccaf3617111422dc893772782bb",
+      "toytree/drawing/src/render/render_tree.py": "9ea65bdd7e7e95499bd25ff2a0f6d79ee0d497b8828bb214dbbe84de1755484e",
+      "toytree/drawing/src/render/render_tree_domain.py": "30a7020f5597ee69ec5b8f522ceffc6ca0f65d28b4cc27e14c64c03b855e9913",
+      "toytree/drawing/src/render/svg_defs.py": "0511a94c545b587e78ba948e25293e3fb2170bcfffd2c196cb0b36661e9024fc",
+      "toytree/drawing/src/scale_axes.py": "513ee8c8923d6a12ce767fc0653539b32d5d59266bb9ab970bb5b3a9e846c5c6",
+      "toytree/drawing/src/setup_canvas.py": "46ae6bac893b21e292bb067851f92d493ec3fc71339ffa8688ac0f6c32c54e68",
+      "toytree/drawing/src/setup_grid.py": "bb70cf07dee262f693e145b2ed253ac879ee8fe34192c34d8ed00c119a2e7336",
+      "toytree/drawing/src/validate_data.py": "b757265257ecbf1d852aca5481176d8ae1cd7e279e9ea7caee04da4aff306a39",
+      "toytree/drawing/src/validate_edges.py": "51ed4c0e82016a69cbddee63f2579b23bc06ff2c28daba2dbb5c80eb1db7f845",
+      "toytree/drawing/src/validate_node_labels.py": "21ccbe61e01fc1fb2d1041b9b20714ba472aee5d2aca457d356322f44d078253",
+      "toytree/drawing/src/validate_nodes.py": "40f6dae067b241e17ff80fddaf0681eb2f0257ff3a8cf500ffe5ef809765d89d",
+      "toytree/drawing/src/validate_style.py": "9385610722d29edb3b4a60ad82463d5270e6c32c801c24590c8ecf2646fd5489",
+      "toytree/drawing/src/validate_tips.py": "69a0ca64cf2dec57622313a1042a9a4ca21608bc4c48b723a2abe5e20ee4b84f",
+      "toytree/drawing/src/validate_utils.py": "f538c8e09bb9b35d20e2b11e0d893244a3c04e35aa95109a46603367c94bd6f9",
+      "toytree/enum/__init__.py": "a2c693729833b5205b4e2ea3b53c928252fcf6e697c6f56bdc7eb275fd6e2393",
+      "toytree/enum/src/__init__.py": "abcd0ab9dfe9b45acbb49a4fec633681108f65813614b8a33a465e6f1343773e",
+      "toytree/enum/src/bipartitions.py": "454b3c90949de9b06acb17233dd5d9b9d6ca710fe8a1f660508449c751b49e61",
+      "toytree/enum/src/counting.py": "e7df5fd65fda57398835c0892cbb7d94ffbc243ddf0a545c8e1f5635072bd3be",
+      "toytree/enum/src/edges.py": "8064ec288c23fcc14755afad76855fa7fe373cf8ab0e892eb54d2456c82f7e62",
+      "toytree/enum/src/quadripartitions.py": "82ccf6f19d9177d15954a80fa205b6a6a06098dd471e72734cf50b6d478c817b",
+      "toytree/enum/src/quartets.py": "0f3dc22f65bb8c64e798303c645f83960fdf56c3a35eee8c1deece32e010b5d3",
+      "toytree/enum/src/topologies.py": "7b8c75aa70727839df37ea8211d9a2ea8cdaf799f4f758d122ec03a6481119c7",
+      "toytree/external/__init__.py": "75c3468908a47b27b7dcc807bc166e096ac2c73412f55e95bb8b208b61cc53d6",
+      "toytree/external/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/external/src/generax.py": "a50dd4defd9394ed9d001f34f3b7792ab0ccec3938729a85d1e4add80b9ef806",
+      "toytree/external/src/ipcoal_sim.py": "9dd552f117d99067f149100f97fbc52a9e1ab5afa0b0920ebf401f7832f1d996",
+      "toytree/infer/__init__.py": "b89a059c524070b01c5ad7aea579446a1d70493e646fcb4bbaef7f55595a0141",
+      "toytree/infer/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/infer/src/alien_tree.py": "44b4abb8af99c7f5d0d111b6b540fa70985f17ffedea9b9043c07c737fc1cff4",
+      "toytree/infer/src/clade_probabilities.py": "53681ce66202341573b6081e28824dbb0cec49fa0089f005edf9697fd1f9100e",
+      "toytree/infer/src/consensus.py": "2bbf4381d0ccb46dbdfefa47993e8c15beb12f67fdda390e206b07a03f08780c",
+      "toytree/infer/src/distance.py": "a48341a37631aa6b031189afc41fa0bdc97d91cf94a39404aa2f4a3961016e94",
+      "toytree/infer/src/dlc_reconcile.py": "42516b2c3d635f82e0b9578548361a6a761a62ef35d630994549eb93d722e301",
+      "toytree/infer/src/maxcut.py": "858eac70f591e0b0b9cd2c9b68607a29ac8bccdabc830721e1e7eebee14bf620",
+      "toytree/infer/src/maximum_likelihood.py": "bd59aed66b26907207d641ff31d1cd41bdf6980a38316e61d600d686e2e5d93f",
+      "toytree/infer/src/mrp.py": "51a2dc9fcaf503bcb63429e4efa4f6c2d82d14512086c018db3971f6b1abb49f",
+      "toytree/infer/src/mul_trees.py": "755c760166b02e172474508a1071b2ccacc512f1f2f755460eb18796611ece13",
+      "toytree/infer/src/neighbor_joining.py": "04521a65bbfbe307897d8835a4ded394defc85e41c6dea302711c0b29e8c58a7",
+      "toytree/infer/src/otol_backup.py": "aa8e3d7776b4e764caaeb52861f72896759c9d5fb022384a4ae21026027116a4",
+      "toytree/infer/src/parse_tree_from_table.py": "ef7439c35205004154611c38931cad7b9c5039b03f72aad2c5508e4b57637a38",
+      "toytree/infer/src/parsimony.py": "cc478a1693326c3ef96321608a36043fa221b85e3de06a3ee48f8045e8de4bc2",
+      "toytree/infer/src/qrt_steel_1999.py": "971d47053e140da231bf075f0a3076c722d80539603b23cc9564cc86245e0102",
+      "toytree/infer/src/supertrees.py": "2338ac06ba272a1e6ba8ebea95341c290c2b5edd79a7fb50e6bb0ce0ef77536d",
+      "toytree/infer/src/upgma.py": "bedbe9b01629a766205f6665d8202924efc59b7a49fec9948a47e551f8595513",
+      "toytree/io/__init__.py": "13d6d176cdad29649afcee0321a3fed8e3ce8d822013f882ececad3ce622c024",
+      "toytree/io/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/io/src/mtreeio.py": "00a7e4c9dac42f17ed4eba2d8d1c06ed2426b46382663213083d78f27ef69052",
+      "toytree/io/src/newick.py": "95d0440decae48cefd2018674e8b1de833b46615233d754df3b849c90f7ae19c",
+      "toytree/io/src/nexus.py": "7bdcecb37f180d1fa7877ef44c9b3931ce620ade04c1cce6297db0ddcf65cfca",
+      "toytree/io/src/parse.py": "cff84bad8d6677b637eb26f2a25e72a87d6f314fb2f8611fe371e5e4be2f2dae",
+      "toytree/io/src/save.py": "b3b0a80b5a6f37e37b2c92233ba3d4c1ea45a9eb30e6d58b25718c80a0afdc7c",
+      "toytree/io/src/treeio.py": "7687847027033bd364eaf2f5bc8f3d7d6c0a9f5d85409916703232595962cb9f",
+      "toytree/io/src/writer.py": "2f44dcb3e1f3c419ac91eda52984c9d9626c22702b181aa5c16ba01f60ad7e3a",
+      "toytree/layout/__init__.py": "dac09b28a752bf148b0bf3497f8f7e32f0f9535f7ffb8113baddb2765484640d",
+      "toytree/layout/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/layout/src/get_edge_midpoints.py": "9e1b0155a1a6db4e8a2be9360420cbb2732d41cb66a44b341763af2c1a3bc1dd",
+      "toytree/layout/src/layout_base.py": "2811487ffe4bf685cdcda1eccb3bc84a74cbf6d65bbe9b0b47b5f5cb8a3cf632",
+      "toytree/layout/src/layout_circular.py": "73016cb28f07dee1537e26dbfbc74f4d1476ca3bae5c9710b60603d6b72bb7ae",
+      "toytree/layout/src/layout_linear.py": "9277093399fcb5e10ce200bb2673944f41c66400ab6d019df71fcbb1f151d6ef",
+      "toytree/layout/src/layout_unrooted.py": "ae7a9f799f81de5b3b2e539cbd291348bb90c4af215806748db1936b27c7f327",
+      "toytree/learn/__init__.py": "ee369e06fd2bd116e0ad49c2c3479f6f16009bd4e5086fdf88c8cd9d677a20ef",
+      "toytree/learn/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/learn/src/wrightfisher.py": "7b17a5e1d1d18ebbb66d2f99b8a78f097bc6bd7f9c17d453477e888f0798a100",
+      "toytree/mod/__init__.py": "1d68124e088dbc6073f51219981720f662391d9bf5d1c9aab1f1ef76b0b6dc56",
+      "toytree/mod/_src/__init__.py": "8388cc4de3beb934a55b2c1527bfb63cc7f932c6fa5b20c81657fed674bd3cd7",
+      "toytree/mod/_src/mod_edges.py": "03b035e68c84735e0bb3a08f5d930bba694e0344ca5c85ebb4af9f6f123473aa",
+      "toytree/mod/_src/mod_topo.py": "de4df32ec7ccbc4b38d67e8be4ad3f07a53e9a024d9a482e88887174129cf98d",
+      "toytree/mod/_src/penalized_pseudolikelihood/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/mod/_src/penalized_pseudolikelihood/clock.py": "f10be5d4cedf0cce05900c6ae4387bc97743ddc4a29b891283ab73864368240a",
+      "toytree/mod/_src/penalized_pseudolikelihood/correlated.py": "42c3a167bd7004738873e4b674630854d2da836662cd88f73f62291d8a92c989",
+      "toytree/mod/_src/penalized_pseudolikelihood/discrete.py": "929b1323930aee45244f214d5d6d48299f690c4bba6979473b10225449707ec7",
+      "toytree/mod/_src/penalized_pseudolikelihood/make_ultrametric.py": "d2d8bd99f293d3dc0037766c96aadfe037f37419998e5ed555a31909c5eec0d8",
+      "toytree/mod/_src/penalized_pseudolikelihood/optimization.py": "392c8ba3eb1191a6a87400b314c3e8b4d93ce7a6ca4d619aa43188c312c8885e",
+      "toytree/mod/_src/penalized_pseudolikelihood/relaxed.py": "ef20ccf6eafb74f3151f1970c416cdb6233919a65a5a2398258e3a1eccad00dc",
+      "toytree/mod/_src/penalized_pseudolikelihood/uncorrelated_lognormal.py": "23bca70430300643398d03e49c63ab1e21ddc181dd19e6a6283e37d1fd635057",
+      "toytree/mod/_src/penalized_pseudolikelihood/utils.py": "e241d19e7127fe75d76f7858cc2e6435a492145103c878ce288d792a158338c7",
+      "toytree/mod/_src/root_funcs.py": "a02a25ab0a029a9b6a4e5077c92b7da1645e7d39fa25aa38efe08e3875891e80",
+      "toytree/mod/_src/root_unroot.py": "11060074db73971530088aa6bcdf31cd0dfddd298aae7b439a6f470e004008f9",
+      "toytree/mod/_src/tree_move.py": "16ccfe1ec06448bc5b20eee77e34e9deb744bf6757d511d024dc253d7414e48b",
+      "toytree/network/__init__.py": "e9b0876565f9e57697dc7b80c936b4230e662dd4b6b0f9b405cc0ced2ecdce6e",
+      "toytree/network/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/network/src/network.py": "b16973f3e480455ef88b144eb50fc25672a0ff34901b2c42db5dd8fd52aff695",
+      "toytree/network/src/parse_network.py": "af866414dc7f4100a53c8983d3aca0a9c490ac4883141bdd1f511ff7582ae4a6",
+      "toytree/otol/__init__.py": "9f09d92ddfc804a6d837525179cb86eca914d40116b92a834e996d21eccc32c8",
+      "toytree/otol/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/otol/src/_transport.py": "5e9138d2e41cc69ed94b487d3d309ce445f3cef328e4c5195e8a7780fa66c85b",
+      "toytree/otol/src/induced_tree.py": "fa649bdb9819ebc5168a0358792e24c84c0e40b72136bb15cc82c3154338e761",
+      "toytree/otol/src/otol.py": "31ea02c6220f188fbab574e39835f28c08d207f1ea8c6aaa5b0b3eee2d890436",
+      "toytree/otol/src/timetree.py": "19faab1d3fa411f3b6f9a1571cf2e848030098c116ad9cad16765594f9f9b428",
+      "toytree/pcm/__init__.py": "9640e71895b67a33d5e1f6ef964db11f6bcc1c94b255326de2ac02945f138b8c",
+      "toytree/pcm/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/pcm/src/_inference_utils.py": "13ec72eaf278ea7a7a0cbcdf73074f0136fb9ee4dd4c487e00590ef00ce79371",
+      "toytree/pcm/src/diversification/__init__.py": "a1c4bef2fbf486885132e2c14336b58c5db5c382c213b8ef0b27ead277115720",
+      "toytree/pcm/src/diversification/blomberg.py": "5e28889f6f415fcd9f6a391cb44581915bd07ab472147b9d0c036f168065a77c",
+      "toytree/pcm/src/diversification/diversification.py": "537906524d379c2705a7cb7f6a239ec9330adfc1783b2cf94051bbce1ef10042",
+      "toytree/pcm/src/diversification/red.py": "9f7812431f18561b1c7330d9f33be09530f8a37325d75b6fe39ea1007f545ec7",
+      "toytree/pcm/src/phylocom/__init__.py": "677ec87fe42f7cfd4c64fd3364279d6116cb9c98ac7b365e3bf137ace4cccfea",
+      "toytree/pcm/src/phylocom/metrics.py": "176bad22f2796748d6efc220d5537aab12eea474b8895f3a7f18432851092716",
+      "toytree/pcm/src/phylocom/phylocom.py": "893cf85956f70c8de5ba472f61132e92d0bec3453ca1f488f9ee05f4f30c4b8b",
+      "toytree/pcm/src/phylolinalg/__init__.py": "b2d4135b00345fd7214063e06a267c5a0fde4dcd91e6cadb80bd5b1e62c472a8",
+      "toytree/pcm/src/phylolinalg/_glm_families.py": "4b619a41c5c75ad3eca9fd308ec6ee91dc206b22333dff673811f9f9781ceb33",
+      "toytree/pcm/src/phylolinalg/pglm.py": "b76e89e6b7c5ad50a45278dae8f4d3008546ff33ecd7c146dff39857ac3d066a",
+      "toytree/pcm/src/phylolinalg/pgls.py": "f82872629517b25fd45aa95233af19823103c3b96a777f7dbda8d7fda36a1c1a",
+      "toytree/pcm/src/phylolinalg/pgls_anova.py": "e37f0ac05ae5999387998cfdbe791cc3795d21e3caa8d82422724c17a1d9e81c",
+      "toytree/pcm/src/phylolinalg/pgls_infer.py": "517930ded81fb1baf8529cca6a7207290a3081545ea2ec1256d94f46db8b0c35",
+      "toytree/pcm/src/sim/__init__.py": "92be5269acd28e79a33ad762c7d1a85c0110706f4c92c48bfbea838b6eda2bd1",
+      "toytree/pcm/src/sim/_continuous_sim_shared.py": "224bca1c13bb69896d64415875653b30c759a4fdffeb75da03ce741691d54d55",
+      "toytree/pcm/src/sim/_regression_sim_shared.py": "1f09d5a5db17741ff93126d35d983ff9b6dccbcfd40efff120fca050bb83bdc6",
+      "toytree/pcm/src/sim/_utils.py": "617ec8ee14042a37c4ce842a3da425c7011aff2cc8398153ee6c490ab0b0b5aa",
+      "toytree/pcm/src/sim/sim_continuous.py": "ed85b7e1272224b712655986fd19e379e373141ab2a40ec336a55e713cdc984e",
+      "toytree/pcm/src/sim/sim_continuous_mvn.py": "fe14f9776a377d2a177ff4f48192d79eacb59d27536d5302e0ab7b37c9ae9758",
+      "toytree/pcm/src/sim/sim_discrete.py": "ddb4f340efed3df0417e26c4a2351e29e85e74b2414f74796ab609c0ddd10603",
+      "toytree/pcm/src/sim/sim_discrete_correlated.py": "2894822cc45fff749c6c9b9cbe9f0f2d498fbbeb31762cc9dd1aaf22ff806f6f",
+      "toytree/pcm/src/sim/sim_discrete_hidden.py": "2692ec6c3878ca0d13bbd81ac8722ef2d90bbb4ee4c570a74a51f1ebbfc071f1",
+      "toytree/pcm/src/sim/sim_discrete_threshold.py": "b2b7a60d8d76ed5247e645f70bdd84f03c4ba7d9a7881a86c45f9ff1749fad7b",
+      "toytree/pcm/src/sim/sim_pglm.py": "806eae72b828f2aae18fb0c32a2c4027595a4b8d05bee8e14d9e46e214573b6c",
+      "toytree/pcm/src/sim/sim_pgls.py": "f598f37f3b5d53f8a811c9ef7e0c255155d1b4c86891b61d234970769f7da2dd",
+      "toytree/pcm/src/sim/sim_stochastic_mapping.py": "b91ba7f2c2fa9953f2707cc3f98120447257733c0d7efb8e50561daba29b28aa",
+      "toytree/pcm/src/traits/__init__.py": "adea6a3e7998995b403b8f1a99370bebc646328f8864597330b2366604bfee6d",
+      "toytree/pcm/src/traits/_ctmc_fit.py": "cc53a512cbc759ea1d4d3c4c00b0e09df57d0a2adb5c4a85f6a04f08df8f58de",
+      "toytree/pcm/src/traits/_ctmc_pruning.py": "36078ddba20a86cf7ff7e945ecc6cb27f3095802f4f73591c540f025e6d2528b",
+      "toytree/pcm/src/traits/_ctmc_state_labels.py": "136f0cad6bc0ecb7a909ef458bc07995d8cac1e16e778823f154d9292d8fe2ce",
+      "toytree/pcm/src/traits/_gaussian_tree.py": "d62f8d3fc510708b60765a655e1ed9125d28d1e0270789b62088fa66de7e99eb",
+      "toytree/pcm/src/traits/_multivariate_gaussian.py": "00a589b2cae7b586cf8fd766a1c64b294d61e2f4ccc1caf4ff5667704084894a",
+      "toytree/pcm/src/traits/_threshold_diagnostics.py": "d4f3067a58dc1c5dcac0454d052dae404bf8f4b56c90b24d33bf431d74d6e063",
+      "toytree/pcm/src/traits/_threshold_execution.py": "96888a98d5bc3d7a009d879828aab9459357d3fc9bfef5859a375d897df17d14",
+      "toytree/pcm/src/traits/_threshold_model.py": "00f46e135be2d67421353b7981319fef032647a4f1474657d4dc194553ab336b",
+      "toytree/pcm/src/traits/_threshold_sampler.py": "712a7a024a2291df563b39dc47c648b677181603fcabfb951b0a74faa35f09a3",
+      "toytree/pcm/src/traits/aic_table.py": "a0c1de4ef9d6b5d875102e6decb8f3bf434c53f876a08ded2738b8950d0c9c25",
+      "toytree/pcm/src/traits/fit_continuous_ml.py": "62b85e157e1307d3602460b32a754642bf80e27992f8b7c6afbaf476f3652e31",
+      "toytree/pcm/src/traits/fit_continuous_regime_ml.py": "bdc10c3fd085e7b13f5bae1fc7c309efa038f8244484ee46c2be63fc90a68869",
+      "toytree/pcm/src/traits/fit_discrete_correlated_ctmc.py": "a1f6dfb3a1c52650a71f9ed91a21de073483bee6fec6b5f72f579f8b63634919",
+      "toytree/pcm/src/traits/fit_discrete_ctmc.py": "6fcec68ef0f4f10b45fdef7cba2c54724bdabb44403c34c9b00600b809c2dac2",
+      "toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py": "5c82482feaf56a12ea565ece30320aa59b1505f2fcb41d09a570176e3f2dc084",
+      "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py": "c91555f23a62f3b4b7891fa895061a15964da007f25a0ab3dd62a93a88b4ae9d",
+      "toytree/pcm/src/traits/fit_multivariate_continuous_ml.py": "b66496f056ba2477d678193cf8304558b3f31beeed1e6f0f38ceaf6ee70e5cfe",
+      "toytree/pcm/src/traits/parsimony.py": "d7fbd9560ea042029d05c2430fcdbe806875317b44b871aa5527476fd02ea8ef",
+      "toytree/pcm/src/traits/pgls_matrix.py": "f2fd08f26ebe5a014a7fef2da9c9c440e21c1278a5499fc42df9fa5849d28e76",
+      "toytree/pcm/src/traits/phylo_anova.py": "6694b20b5875f8d5eee6af02f6b0d226156901b05819aeea7e00910879fa7a8d",
+      "toytree/pcm/src/traits/phylosignal_k.py": "b0551272e01345d83d3bf4b0129f9f1c0c2bd00e39a710697c914525d3690d51",
+      "toytree/pcm/src/traits/phylosignal_lambda.py": "53e9f4e0fadfdf7d39fffb994eec9f50c852738a62f7a1a90e0343e62f9a140c",
+      "toytree/pcm/src/traits/pic.py": "127f97bfc15d92bdbe0aff513938ba12eec2ad3b39774b404554ec0e481e8f8f",
+      "toytree/pcm/src/utils.py": "69a2b24b52d3bf260452d1ed111f3564b3fc55c805b975b6a92d28b63287d1e6",
+      "toytree/pcm/src/vcv.py": "90df3f5277803a682cb38bf6fa451e4f63cdcbab044cdab32ac1601e86735069",
+      "toytree/rtree/__init__.py": "2d526a74fe936221c75710f799e97fa9778c26e10095bee88e197d6e4d1a0c2b",
+      "toytree/rtree/_src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/rtree/_src/_utils.py": "3c7421b1a34ed8c1aacf278bc68b6891cbdae7826f65c9746a7e07eb1322520f",
+      "toytree/rtree/_src/birth_death_conditioned.py": "90118602b7adc02a01bcdf603f3ebd6d0d5a38b870a3475bba60844fc3a08f31",
+      "toytree/rtree/_src/birth_death_process.py": "1dc292c7700df14c568ea66a326d9e870ef8a22c8d08e46e43b5415e4a4dfa28",
+      "toytree/rtree/_src/coalescent.py": "966020091451a409c5264f98ee119aa6d71f71e26c01af526ba101af85297867",
+      "toytree/rtree/_src/rates.py": "4d6f998d2b5f998138a2601748025b286b274ba76542b71b613cb9bee0edf206",
+      "toytree/rtree/_src/shapes.py": "2672168599d2414d122214dc5cfb387835b1faf33f478c54602f1d60b88a23d0",
+      "toytree/rtree/_src/topology.py": "a0488114a1ca3e4f69d1d656519a420c4b5528b5a3ee5cff5834290ee61f72b9",
+      "toytree/style/__init__.py": "47339d11865c6119567f82057d1515c5f3e513dba02f8dbec0c00541dc6a8906",
+      "toytree/utils/__init__.py": "08fef1979e0acc5ed9cad1004e6ff295fec67f045a1e19aab45abda81ce25425",
+      "toytree/utils/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/utils/src/ascii_unicode.py": "454e365a1df483d5903242134be85e7944f9807a809faa50c130c37b3b794217",
+      "toytree/utils/src/browser.py": "5b9f1c4c8cdba0cf466ee593a66756b98522ee569478e6578af1f6c0137e621f",
+      "toytree/utils/src/embedding.py": "dfe32de9bfb4ba1caf8a716c8a3dcba02f4729a0ba7a963a7fbc8d90960a0fa6",
+      "toytree/utils/src/exceptions.py": "b986d5fbe83ed13d8fde69eca01956be4cf2d129d0dee2a6800528f35d46c8b7",
+      "toytree/utils/src/logger_setup.py": "f03b5fdc1ee25d728acdc3b66c5d8365efba93dc0bd9cc60497d7f559e9d7124",
+      "toytree/utils/src/run_r_script.py": "82112a3fb2bd65d9893a8ac9f6b06a3031a7e05f2148ed8d4bc4f91922667179",
+      "toytree/utils/src/scrollable_canvas.py": "b353725f46836b212469a1ccbe2b1fb5ac972b5dfa8cc31ddc743006092d1e13",
+      "toytree/utils/src/style_axes.py": "1dcdee220263fc2935d8f527df14a6c210d60c4f52109f8c2951d52bcf743ae0",
+      "toytree/utils/src/toytree_sequence.py": "16f8201b8ef469801cae6f5e6fb67da4747ab9e657fae85dc84d12d4c863dd62",
+      "toytree/utils/src/toytree_sequence_drawing.py": "f0718c2b1ab7223662e9106181924027fc3360b42de0e5df103a2c746f77eb61",
+      "validation/pcm_inference/compare_threshold_samplers.py": "77df38af5f51817bc191e7b8a320e2bce25648de2a2ad4726b5ea6b1c3d08507",
+      "validation/pcm_inference/run_validation.py": "15476bff080062d0946db76d6d4e1eac530c37b1eb174f7392c017819f044b1e",
+      "validation/pcm_inference/threshold_validation.py": "7bea57c96e7be8aadfdf2301c0d3bbe70af56fad4202152dbdc676828b0e702f"
+    },
+    "source_sha256": "91af29c392599865b1c62d942a608a62d94c1e14145412b0285db8da726f5b7e",
+    "hash_kind": "python_ast_without_docstrings"
+  },
+  "interpretation": "Stress cases selected on previous Gibbs diagnostics, not calibration. Fresh prior-generative cohort is small; ranks are coarse. All failures retained. Timings under task-level multiprocessing; not an isolated-host speed guarantee.",
+  "cohorts": {
+    "stress": {
+      "gibbs": {
+        "n": 16,
+        "complete": 16,
+        "converged": 7,
+        "total_seconds": 1220.7723508570343,
+        "calibration": {}
+      },
+      "blocked": {
+        "n": 16,
+        "complete": 16,
+        "converged": 13,
+        "total_seconds": 2052.5867969552055,
+        "calibration": {}
+      }
+    },
+    "calibration": {
+      "gibbs": {
+        "n": 24,
+        "complete": 24,
+        "converged": 22,
+        "total_seconds": 678.7656144488137,
+        "calibration": {
+          "root_liability": {
+            "n": 24,
+            "covered": 24,
+            "rank_counts": [
+              2,
+              6,
+              4,
+              7,
+              5
+            ],
+            "bias": -0.22015170083842164,
+            "rmse": 0.6164419334257657
+          },
+          "log_gap[0]": {
+            "n": 16,
+            "covered": 15,
+            "rank_counts": [
+              3,
+              5,
+              5,
+              0,
+              3
+            ],
+            "bias": -0.008252145555502383,
+            "rmse": 0.671410306251577
+          }
+        }
+      },
+      "blocked": {
+        "n": 24,
+        "complete": 24,
+        "converged": 24,
+        "total_seconds": 1155.302841051016,
+        "calibration": {
+          "root_liability": {
+            "n": 24,
+            "covered": 24,
+            "rank_counts": [
+              3,
+              6,
+              4,
+              5,
+              6
+            ],
+            "bias": -0.2153656722363808,
+            "rmse": 0.6140763789054331
+          },
+          "log_gap[0]": {
+            "n": 16,
+            "covered": 15,
+            "rank_counts": [
+              3,
+              3,
+              2,
+              5,
+              3
+            ],
+            "bias": -0.009927813204603286,
+            "rmse": 0.6756010369032937
+          }
+        }
+      }
+    }
+  },
+  "speed_summary": {
+    "stress": {
+      "median_parameter_bulk_ess_per_second_ratio": 3.8922265364081845,
+      "min_parameter_bulk_ess_per_second_ratio": 0.2919016361106533,
+      "max_parameter_bulk_ess_per_second_ratio": 82.17677072433949,
+      "median_runtime_ratio": 1.4923675972891646
+    },
+    "calibration": {
+      "median_parameter_bulk_ess_per_second_ratio": 0.7199726055812439,
+      "min_parameter_bulk_ess_per_second_ratio": 0.3641260658524183,
+      "max_parameter_bulk_ess_per_second_ratio": 3.9993497885326903,
+      "median_runtime_ratio": 1.7266427151694304
+    }
+  },
+  "pairs": [
+    {
+      "id": "threshold/binary_sbc/5",
+      "cohort": "stress",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.005445767372898,
+        "min_bulk_ess": 611.8816711139298,
+        "min_tail_ess": 1245.2175075842504
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.005441310881684,
+        "min_bulk_ess": 514.9703990592352,
+        "min_tail_ess": 1301.978809757981
+      },
+      "runtime_ratio": 1.374582746595025,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": 18.235047316529723,
+          "blocked_mean": 18.04120157961676,
+          "difference_mcse": 0.7341974429148665,
+          "bulk_ess_per_second_ratio": 0.6516917132616968,
+          "gibbs_rhat": 1.005445767372898,
+          "blocked_rhat": 1.0025530523802382
+        }
+      },
+      "ancestral_probability_max_difference": 0.00012500000000004174,
+      "ancestral_probability_max_difference_mcse": null,
+      "ancestral_probability_undefined_mcse": 126
+    },
+    {
+      "id": "threshold/binary_sbc/45",
+      "cohort": "stress",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": false,
+      "gibbs_mixing": {
+        "max_rhat": 1.0086919968728938,
+        "min_bulk_ess": 558.6407893036287,
+        "min_tail_ess": 927.0633098630024
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0138401460985653,
+        "min_bulk_ess": 512.7375145052584,
+        "min_tail_ess": 1385.5611132031004
+      },
+      "runtime_ratio": 2.5447886406386035,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": 0.3190204358441941,
+          "blocked_mean": 0.30720718315137324,
+          "difference_mcse": 0.5605601472520279,
+          "bulk_ess_per_second_ratio": 0.3310647787910171,
+          "gibbs_rhat": 1.0059949306040568,
+          "blocked_rhat": 1.012759625630577
+        }
+      },
+      "ancestral_probability_max_difference": 0.025749999999999995,
+      "ancestral_probability_max_difference_mcse": 1.9004166993975617,
+      "ancestral_probability_undefined_mcse": 30
+    },
+    {
+      "id": "threshold/missing_zero_sbc/8",
+      "cohort": "stress",
+      "shape": "balanced",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.065380488462835,
+        "min_bulk_ess": 54.158005639009815,
+        "min_tail_ess": 31.31623810552524
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0022375356624267,
+        "min_bulk_ess": 2428.821765943958,
+        "min_tail_ess": 4200.55154440208
+      },
+      "runtime_ratio": 1.312447944497075,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 2.7102807983864308,
+          "blocked_mean": 2.7418409735068177,
+          "difference_mcse": 0.5638907039491365,
+          "bulk_ess_per_second_ratio": 72.57564398348462,
+          "gibbs_rhat": 1.065380488462835,
+          "blocked_rhat": 1.000891201227552
+        },
+        "root_liability": {
+          "gibbs_mean": 20.712029610255954,
+          "blocked_mean": 21.366536823926946,
+          "difference_mcse": 0.6321621122682731,
+          "bulk_ess_per_second_ratio": 58.74068482586221,
+          "gibbs_rhat": 1.0492435654170953,
+          "blocked_rhat": 1.0010314385601642
+        },
+        "threshold[1]": {
+          "gibbs_mean": 16.351116538067703,
+          "blocked_mean": 16.90737606714257,
+          "difference_mcse": 0.5022688800914925,
+          "bulk_ess_per_second_ratio": 72.57564398348462,
+          "gibbs_rhat": 1.065380488462835,
+          "blocked_rhat": 1.000891201227552
+        }
+      },
+      "ancestral_probability_max_difference": 0.017125,
+      "ancestral_probability_max_difference_mcse": 3.1874609679431396,
+      "ancestral_probability_undefined_mcse": 36
+    },
+    {
+      "id": "threshold/missing_zero_sbc/23",
+      "cohort": "stress",
+      "shape": "non_ultrametric",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0851295241243621,
+        "min_bulk_ess": 33.438172375481805,
+        "min_tail_ess": 15.228291380944283
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0008029676477856,
+        "min_bulk_ess": 3357.442827354097,
+        "min_tail_ess": 4685.989871031661
+      },
+      "runtime_ratio": 1.9144054544478295,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 3.0041073893259065,
+          "blocked_mean": 3.0038825236646116,
+          "difference_mcse": 0.0036251678577488575,
+          "bulk_ess_per_second_ratio": 82.17677072433949,
+          "gibbs_rhat": 1.0851295241243621,
+          "blocked_rhat": 1.0001870487343154
+        },
+        "root_liability": {
+          "gibbs_mean": 23.20654149887033,
+          "blocked_mean": 23.26904329448229,
+          "difference_mcse": 0.040011782167513894,
+          "bulk_ess_per_second_ratio": 78.0692843794903,
+          "gibbs_rhat": 1.076666476514075,
+          "blocked_rhat": 0.9998809660953796
+        },
+        "threshold[1]": {
+          "gibbs_mean": 21.434344654029562,
+          "blocked_mean": 21.43110311629252,
+          "difference_mcse": 0.002017567126394386,
+          "bulk_ess_per_second_ratio": 82.17677072433949,
+          "gibbs_rhat": 1.0851295241243621,
+          "blocked_rhat": 1.0001870487343154
+        }
+      },
+      "ancestral_probability_max_difference": 0.03275,
+      "ancestral_probability_max_difference_mcse": 2.73400711643129,
+      "ancestral_probability_undefined_mcse": 44
+    },
+    {
+      "id": "threshold/ordered_absent/37",
+      "cohort": "stress",
+      "shape": "asymmetric",
+      "gibbs_converged": false,
+      "blocked_converged": false,
+      "gibbs_mixing": {
+        "max_rhat": 1.0061815736170283,
+        "min_bulk_ess": 387.42443234940237,
+        "min_tail_ess": 975.4516950247
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.013161798530722,
+        "min_bulk_ess": 464.07240591071974,
+        "min_tail_ess": 1202.128681594476
+      },
+      "runtime_ratio": 1.005360056577881,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -0.9697852929402195,
+          "blocked_mean": -0.9650158897101402,
+          "difference_mcse": 0.5556836775811119,
+          "bulk_ess_per_second_ratio": 0.9428654788866953,
+          "gibbs_rhat": 1.000680238226855,
+          "blocked_rhat": 1.0002160496788313
+        },
+        "root_liability": {
+          "gibbs_mean": 0.04862285591250068,
+          "blocked_mean": 0.04667191679560002,
+          "difference_mcse": 0.8074305026064872,
+          "bulk_ess_per_second_ratio": 1.242513495904426,
+          "gibbs_rhat": 1.0013077785301594,
+          "blocked_rhat": 1.0126049533836685
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.44051620476012054,
+          "blocked_mean": 0.44309721880650077,
+          "difference_mcse": 0.4970756725316308,
+          "bulk_ess_per_second_ratio": 0.9428654788866953,
+          "gibbs_rhat": 1.000680238226855,
+          "blocked_rhat": 1.0002160496788313
+        }
+      },
+      "ancestral_probability_max_difference": 0.02475000000000005,
+      "ancestral_probability_max_difference_mcse": 1.9499230910227385,
+      "ancestral_probability_undefined_mcse": 63
+    },
+    {
+      "id": "threshold/ordered_absent/21",
+      "cohort": "stress",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.008408107271379,
+        "min_bulk_ess": 521.8143552145056,
+        "min_tail_ess": 1212.9674882962527
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0058538248914215,
+        "min_bulk_ess": 499.8266868774676,
+        "min_tail_ess": 1374.8378168299378
+      },
+      "runtime_ratio": 3.3899312436016293,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 1.3859582329047164,
+          "blocked_mean": 1.3682246642653737,
+          "difference_mcse": 2.1629730884428673,
+          "bulk_ess_per_second_ratio": 0.316433067215973,
+          "gibbs_rhat": 1.0002050357719168,
+          "blocked_rhat": 1.000325811898501
+        },
+        "root_liability": {
+          "gibbs_mean": 0.12520712151725794,
+          "blocked_mean": 0.15104679721097347,
+          "difference_mcse": 1.2350012790086575,
+          "bulk_ess_per_second_ratio": 0.2919016361106533,
+          "gibbs_rhat": 1.0069404514981017,
+          "blocked_rhat": 1.0047558721864545
+        },
+        "threshold[1]": {
+          "gibbs_mean": 4.639271687141303,
+          "blocked_mean": 4.541531869001935,
+          "difference_mcse": 1.7454880283736443,
+          "bulk_ess_per_second_ratio": 0.316433067215973,
+          "gibbs_rhat": 1.0002050357719168,
+          "blocked_rhat": 1.000300931204422
+        }
+      },
+      "ancestral_probability_max_difference": 0.027249999999999996,
+      "ancestral_probability_max_difference_mcse": 2.0511334510797674,
+      "ancestral_probability_undefined_mcse": 89
+    },
+    {
+      "id": "threshold/ordered_rare/21",
+      "cohort": "stress",
+      "shape": "asymmetric",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0771646332222098,
+        "min_bulk_ess": 79.83180867280315,
+        "min_tail_ess": 92.17267806890305
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0073236748617505,
+        "min_bulk_ess": 727.1817516430818,
+        "min_tail_ess": 1711.9528478095679
+      },
+      "runtime_ratio": 1.6101524479833043,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 0.7446830824230815,
+          "blocked_mean": 0.7752188914839062,
+          "difference_mcse": 1.892609057300855,
+          "bulk_ess_per_second_ratio": 7.548291932029163,
+          "gibbs_rhat": 1.0771646332222098,
+          "blocked_rhat": 1.0026418036953906
+        },
+        "root_liability": {
+          "gibbs_mean": 0.5988612758709022,
+          "blocked_mean": 0.5860325803047193,
+          "difference_mcse": 0.6360574698142945,
+          "bulk_ess_per_second_ratio": 0.8747832475786034,
+          "gibbs_rhat": 1.0031257328913294,
+          "blocked_rhat": 1.0067371510237904
+        },
+        "threshold[1]": {
+          "gibbs_mean": 2.126373279638661,
+          "blocked_mean": 2.1968443098423203,
+          "difference_mcse": 1.870389403605341,
+          "bulk_ess_per_second_ratio": 7.548291932029163,
+          "gibbs_rhat": 1.0771646332222098,
+          "blocked_rhat": 1.0026418036953906
+        }
+      },
+      "ancestral_probability_max_difference": 0.016500000000000015,
+      "ancestral_probability_max_difference_mcse": 2.305931894634536,
+      "ancestral_probability_undefined_mcse": 69
+    },
+    {
+      "id": "threshold/ordered_rare/37",
+      "cohort": "stress",
+      "shape": "asymmetric",
+      "gibbs_converged": false,
+      "blocked_converged": false,
+      "gibbs_mixing": {
+        "max_rhat": 1.0102391360397438,
+        "min_bulk_ess": 296.91946540647706,
+        "min_tail_ess": 646.4428100665447
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0123680482272996,
+        "min_bulk_ess": 426.46394894995433,
+        "min_tail_ess": 768.2128874619199
+      },
+      "runtime_ratio": 2.5898503573743565,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -1.5224608296533426,
+          "blocked_mean": -1.5242955503680353,
+          "difference_mcse": 0.2975435613070281,
+          "bulk_ess_per_second_ratio": 0.6572432189568064,
+          "gibbs_rhat": 1.0009316572966476,
+          "blocked_rhat": 1.0011391710772075
+        },
+        "root_liability": {
+          "gibbs_mean": 0.05848812225703327,
+          "blocked_mean": 0.057215106974909634,
+          "difference_mcse": 0.47143581141836655,
+          "bulk_ess_per_second_ratio": 0.5370067627983717,
+          "gibbs_rhat": 1.0102391360397438,
+          "blocked_rhat": 1.0076059200991865
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.2221265372015612,
+          "blocked_mean": 0.22166982398753562,
+          "difference_mcse": 0.3394648032209095,
+          "bulk_ess_per_second_ratio": 0.6572432189568064,
+          "gibbs_rhat": 1.0009316572966476,
+          "blocked_rhat": 1.0011391710772075
+        }
+      },
+      "ancestral_probability_max_difference": 0.018000000000000016,
+      "ancestral_probability_max_difference_mcse": 2.7958810557362077,
+      "ancestral_probability_undefined_mcse": 63
+    },
+    {
+      "id": "threshold/ordered_sbc/28",
+      "cohort": "stress",
+      "shape": "balanced",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0861990222289024,
+        "min_bulk_ess": 53.71715364249998,
+        "min_tail_ess": 177.74565220442364
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0007930611302691,
+        "min_bulk_ess": 3342.6196948854968,
+        "min_tail_ess": 5295.450998310714
+      },
+      "runtime_ratio": 2.2539533872218853,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -1.6240132233094156,
+          "blocked_mean": -1.567603129433845,
+          "difference_mcse": 1.7296650662988249,
+          "bulk_ess_per_second_ratio": 35.15012345529162,
+          "gibbs_rhat": 1.0861990222289024,
+          "blocked_rhat": 0.999952486290395
+        },
+        "root_liability": {
+          "gibbs_mean": 0.22953379537717652,
+          "blocked_mean": 0.2462982287726495,
+          "difference_mcse": 2.62030031675818,
+          "bulk_ess_per_second_ratio": 26.047938337247338,
+          "gibbs_rhat": 1.052625349193764,
+          "blocked_rhat": 0.9996885797727654
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.20290335205881957,
+          "blocked_mean": 0.21964681029409133,
+          "difference_mcse": 2.642783190551185,
+          "bulk_ess_per_second_ratio": 35.15012345529162,
+          "gibbs_rhat": 1.0861990222289024,
+          "blocked_rhat": 0.9998199508576993
+        }
+      },
+      "ancestral_probability_max_difference": 0.017874999999999974,
+      "ancestral_probability_max_difference_mcse": 2.3417448914886343,
+      "ancestral_probability_undefined_mcse": 52
+    },
+    {
+      "id": "threshold/ordered_sbc/51",
+      "cohort": "stress",
+      "shape": "non_ultrametric",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0371485914957552,
+        "min_bulk_ess": 189.89148734430412,
+        "min_tail_ess": 184.09711123478274
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0021546039332905,
+        "min_bulk_ess": 1523.2596129289486,
+        "min_tail_ess": 3365.868242976308
+      },
+      "runtime_ratio": 1.1769972107130853,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -0.011650795027360834,
+          "blocked_mean": -0.06138706147703056,
+          "difference_mcse": 1.2030167100855553,
+          "bulk_ess_per_second_ratio": 29.132987778424525,
+          "gibbs_rhat": 1.0348051144905324,
+          "blocked_rhat": 1.0000847743580275
+        },
+        "root_liability": {
+          "gibbs_mean": 2.7102255111418443,
+          "blocked_mean": 2.6521741561113723,
+          "difference_mcse": 1.0345769852791689,
+          "bulk_ess_per_second_ratio": 16.609230797599732,
+          "gibbs_rhat": 1.0327287276459671,
+          "blocked_rhat": 0.9999180290399173
+        },
+        "threshold[1]": {
+          "gibbs_mean": 1.1667432826612718,
+          "blocked_mean": 1.100937612742781,
+          "difference_mcse": 1.1695759909141976,
+          "bulk_ess_per_second_ratio": 29.132987778424525,
+          "gibbs_rhat": 1.0366399052928714,
+          "blocked_rhat": 1.000014127804733
+        }
+      },
+      "ancestral_probability_max_difference": 0.003750000000000031,
+      "ancestral_probability_max_difference_mcse": 1.9003231480525569,
+      "ancestral_probability_undefined_mcse": 121
+    },
+    {
+      "id": "threshold/prior_sensitivity/1",
+      "cohort": "stress",
+      "shape": "asymmetric",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0144556248715317,
+        "min_bulk_ess": 162.7514370701156,
+        "min_tail_ess": 413.6513785988548
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0077706380120708,
+        "min_bulk_ess": 658.0422986938125,
+        "min_tail_ess": 1541.4783101141534
+      },
+      "runtime_ratio": 1.9352325831995885,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -2.0369503845206554,
+          "blocked_mean": -2.028229409140944,
+          "difference_mcse": 0.7114320632269937,
+          "bulk_ess_per_second_ratio": 3.919184978421448,
+          "gibbs_rhat": 1.0144556248715317,
+          "blocked_rhat": 1.0052798959866684
+        },
+        "root_liability": {
+          "gibbs_mean": 0.020898697414747643,
+          "blocked_mean": 0.01939185170025719,
+          "difference_mcse": 0.7298168046447397,
+          "bulk_ess_per_second_ratio": 0.8512419974771082,
+          "gibbs_rhat": 1.0028019965119532,
+          "blocked_rhat": 1.0033888047767374
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.1318174318044669,
+          "blocked_mean": 0.13305157900978667,
+          "difference_mcse": 0.7725580616210261,
+          "bulk_ess_per_second_ratio": 3.919184978421448,
+          "gibbs_rhat": 1.0144556248715317,
+          "blocked_rhat": 1.0052798959866684
+        }
+      },
+      "ancestral_probability_max_difference": 0.023500000000000007,
+      "ancestral_probability_max_difference_mcse": 2.8070880619396887,
+      "ancestral_probability_undefined_mcse": 24
+    },
+    {
+      "id": "threshold/prior_sensitivity/60",
+      "cohort": "stress",
+      "shape": "balanced",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0165597822116088,
+        "min_bulk_ess": 169.69220308084667,
+        "min_tail_ess": 298.9595557053912
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0021480519622457,
+        "min_bulk_ess": 1305.767089814465,
+        "min_tail_ess": 2843.1726189778356
+      },
+      "runtime_ratio": 1.053243205441344,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 0.45148271043097477,
+          "blocked_mean": 0.4514422965433442,
+          "difference_mcse": 0.0031365835128972625,
+          "bulk_ess_per_second_ratio": 7.305924239285663,
+          "gibbs_rhat": 1.0165597822116088,
+          "blocked_rhat": 1.0017566394855772
+        },
+        "root_liability": {
+          "gibbs_mean": 1.2343750796916753,
+          "blocked_mean": 1.239759490222905,
+          "difference_mcse": 0.3336518067497423,
+          "bulk_ess_per_second_ratio": 3.8652680943949216,
+          "gibbs_rhat": 1.0035500323843385,
+          "blocked_rhat": 1.0002047096338946
+        },
+        "threshold[1]": {
+          "gibbs_mean": 1.5900747577027248,
+          "blocked_mean": 1.59205254582164,
+          "difference_mcse": 0.09661466587493645,
+          "bulk_ess_per_second_ratio": 7.305924239285663,
+          "gibbs_rhat": 1.0165597822116088,
+          "blocked_rhat": 1.0017566394855772
+        }
+      },
+      "ancestral_probability_max_difference": 0.0155,
+      "ancestral_probability_max_difference_mcse": 2.7810171507435477,
+      "ancestral_probability_undefined_mcse": 25
+    },
+    {
+      "id": "threshold/binary_sbc/17",
+      "cohort": "stress",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0061053859528803,
+        "min_bulk_ess": 613.160050278529,
+        "min_tail_ess": 1103.8730037625573
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0098216444828503,
+        "min_bulk_ess": 604.84746392257,
+        "min_tail_ess": 1330.7080645424087
+      },
+      "runtime_ratio": 2.048234327691825,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": -0.881475305515732,
+          "blocked_mean": -0.9847741208021232,
+          "difference_mcse": 0.5558873631411179,
+          "bulk_ess_per_second_ratio": 0.45295637711202336,
+          "gibbs_rhat": 1.0038061317508233,
+          "blocked_rhat": 1.0028061967278632
+        }
+      },
+      "ancestral_probability_max_difference": 0.019499999999999962,
+      "ancestral_probability_max_difference_mcse": 1.8278064641669287,
+      "ancestral_probability_undefined_mcse": 64
+    },
+    {
+      "id": "threshold/binary_sbc/0",
+      "cohort": "stress",
+      "shape": "balanced",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0065282153217792,
+        "min_bulk_ess": 797.9325652419467,
+        "min_tail_ess": 1376.8821656446005
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0050112292155662,
+        "min_bulk_ess": 675.4476644476993,
+        "min_tail_ess": 1480.4429650638754
+      },
+      "runtime_ratio": 1.3548766588317753,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": 1.8001203635342695,
+          "blocked_mean": 1.802968061132819,
+          "difference_mcse": 0.16756057597072235,
+          "bulk_ess_per_second_ratio": 0.8549996874621086,
+          "gibbs_rhat": 1.0006943744518653,
+          "blocked_rhat": 1.0008374383789962
+        }
+      },
+      "ancestral_probability_max_difference": 0.0030000000000000027,
+      "ancestral_probability_max_difference_mcse": 2.2059113207305794,
+      "ancestral_probability_undefined_mcse": 20
+    },
+    {
+      "id": "threshold/binary_sbc/11",
+      "cohort": "stress",
+      "shape": "non_ultrametric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.001710747738006,
+        "min_bulk_ess": 1504.138699844726,
+        "min_tail_ess": 3125.77534017809
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0014863165110448,
+        "min_bulk_ess": 1815.285032088884,
+        "min_tail_ess": 3751.5950640117835
+      },
+      "runtime_ratio": 1.296620409871456,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": 30.703887646729694,
+          "blocked_mean": 30.976876518520132,
+          "difference_mcse": 1.4416591261424927,
+          "bulk_ess_per_second_ratio": 0.7829182921068765,
+          "gibbs_rhat": 1.0008498627699036,
+          "blocked_rhat": 1.0009454330689573
+        }
+      },
+      "ancestral_probability_max_difference": 0.00025,
+      "ancestral_probability_max_difference_mcse": null,
+      "ancestral_probability_undefined_mcse": 126
+    },
+    {
+      "id": "threshold/binary_sbc/10",
+      "cohort": "stress",
+      "shape": "star",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.001009193958187,
+        "min_bulk_ess": 5958.65382625289,
+        "min_tail_ess": 6963.286030807002
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0006217094874426,
+        "min_bulk_ess": 6415.1580399120185,
+        "min_tail_ess": 6944.471116945885
+      },
+      "runtime_ratio": 1.0931930211293384,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": 0.21674751511379403,
+          "blocked_mean": 0.21745626569423743,
+          "difference_mcse": 1.010631196349757,
+          "bulk_ess_per_second_ratio": 0.9848324587800363,
+          "gibbs_rhat": 1.0003525389862795,
+          "blocked_rhat": 1.0000284867251932
+        }
+      },
+      "ancestral_probability_max_difference": 0.0,
+      "ancestral_probability_max_difference_mcse": null,
+      "ancestral_probability_undefined_mcse": 2
+    },
+    {
+      "id": "fresh_sbc/binary_sbc/0",
+      "cohort": "calibration",
+      "shape": "balanced",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0062421488003126,
+        "min_bulk_ess": 1187.3648824480902,
+        "min_tail_ess": 1361.5884388451225
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0020366053824084,
+        "min_bulk_ess": 1401.9942279397283,
+        "min_tail_ess": 2374.109937467761
+      },
+      "runtime_ratio": 1.1393764176031698,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": -0.8041573480630596,
+          "blocked_mean": -0.8237843074114873,
+          "difference_mcse": 1.1964681639569559,
+          "bulk_ess_per_second_ratio": 0.9152485224032346,
+          "gibbs_rhat": 1.0019288245324764,
+          "blocked_rhat": 1.000455727063457
+        }
+      },
+      "ancestral_probability_max_difference": 0.00883333333333336,
+      "ancestral_probability_max_difference_mcse": 1.6965946907309075,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/ordered_sbc/1",
+      "cohort": "calibration",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0034386082910256,
+        "min_bulk_ess": 1719.266146561556,
+        "min_tail_ess": 3867.174824650551
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0017474602233434,
+        "min_bulk_ess": 1782.8095180301266,
+        "min_tail_ess": 3779.5295004095274
+      },
+      "runtime_ratio": 2.4225549354306506,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -2.894243469728729,
+          "blocked_mean": -2.901326474493888,
+          "difference_mcse": 0.4779497528911422,
+          "bulk_ess_per_second_ratio": 0.4571647512702596,
+          "gibbs_rhat": 0.9999439027766631,
+          "blocked_rhat": 0.9999923222996135
+        },
+        "root_liability": {
+          "gibbs_mean": 0.2996972108673444,
+          "blocked_mean": 0.3002207466853104,
+          "difference_mcse": 0.22133354787102924,
+          "bulk_ess_per_second_ratio": 0.40895744006304324,
+          "gibbs_rhat": 1.0025035354738026,
+          "blocked_rhat": 0.999987713052223
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.0730913809393157,
+          "blocked_mean": 0.07331042175120321,
+          "difference_mcse": 0.20496964234831896,
+          "bulk_ess_per_second_ratio": 0.4571647512702596,
+          "gibbs_rhat": 1.000087084361886,
+          "blocked_rhat": 1.00005042685536
+        }
+      },
+      "ancestral_probability_max_difference": 0.0010000000000000009,
+      "ancestral_probability_max_difference_mcse": 1.3443218818601779,
+      "ancestral_probability_undefined_mcse": 23
+    },
+    {
+      "id": "fresh_sbc/missing_zero_sbc/2",
+      "cohort": "calibration",
+      "shape": "star",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0008889589566015,
+        "min_bulk_ess": 2581.4015929417164,
+        "min_tail_ess": 3592.1139387191834
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0014292908764408,
+        "min_bulk_ess": 3615.7284887856094,
+        "min_tail_ess": 4610.188144831961
+      },
+      "runtime_ratio": 1.8360687094089474,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 2.3327061061105865,
+          "blocked_mean": 2.3261435304510494,
+          "difference_mcse": 0.5392319260403176,
+          "bulk_ess_per_second_ratio": 0.7628713552481237,
+          "gibbs_rhat": 1.0005965086474942,
+          "blocked_rhat": 1.0008669293234815
+        },
+        "root_liability": {
+          "gibbs_mean": 3.540881334308531,
+          "blocked_mean": 3.493108707671774,
+          "difference_mcse": 0.7978732645623948,
+          "bulk_ess_per_second_ratio": 0.7198030099568251,
+          "gibbs_rhat": 0.9997631577344249,
+          "blocked_rhat": 0.9999968878345925
+        },
+        "threshold[1]": {
+          "gibbs_mean": 11.470258535154798,
+          "blocked_mean": 11.34554348288631,
+          "difference_mcse": 0.9387202705672679,
+          "bulk_ess_per_second_ratio": 0.7628713552481237,
+          "gibbs_rhat": 1.0005965086474942,
+          "blocked_rhat": 1.0005906329794723
+        }
+      },
+      "ancestral_probability_max_difference": 0.0,
+      "ancestral_probability_max_difference_mcse": null,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/binary_sbc/3",
+      "cohort": "calibration",
+      "shape": "non_ultrametric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0014571245933412,
+        "min_bulk_ess": 2220.1588159435864,
+        "min_tail_ess": 3699.6989802250155
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0017431979928708,
+        "min_bulk_ess": 2185.2023467643844,
+        "min_tail_ess": 4298.839903383657
+      },
+      "runtime_ratio": 2.44590954885036,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": 2.6373516746576597,
+          "blocked_mean": 2.6626979647268922,
+          "difference_mcse": 1.1897588586940806,
+          "bulk_ess_per_second_ratio": 0.4477173150852008,
+          "gibbs_rhat": 1.000313089970714,
+          "blocked_rhat": 1.0002103284442536
+        }
+      },
+      "ancestral_probability_max_difference": 0.0006666666666667043,
+      "ancestral_probability_max_difference_mcse": 1.3442188644170137,
+      "ancestral_probability_undefined_mcse": 8
+    },
+    {
+      "id": "fresh_sbc/ordered_sbc/4",
+      "cohort": "calibration",
+      "shape": "balanced",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0025812199576034,
+        "min_bulk_ess": 2197.301551287253,
+        "min_tail_ess": 3858.438306189672
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0022011887169744,
+        "min_bulk_ess": 2168.9450135730267,
+        "min_tail_ess": 3649.208610785011
+      },
+      "runtime_ratio": 1.4286126161184731,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -2.299280601212526,
+          "blocked_mean": -2.3017263669370034,
+          "difference_mcse": 0.13378892834002437,
+          "bulk_ess_per_second_ratio": 0.7201422012056625,
+          "gibbs_rhat": 0.9999326267933993,
+          "blocked_rhat": 1.0007492100337134
+        },
+        "root_liability": {
+          "gibbs_mean": -0.24708394542770037,
+          "blocked_mean": -0.2467225938529848,
+          "difference_mcse": 0.16717816131111207,
+          "bulk_ess_per_second_ratio": 0.744422708400025,
+          "gibbs_rhat": 0.9998818319926331,
+          "blocked_rhat": 1.0002522659792634
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.16019248701281785,
+          "blocked_mean": 0.16866876262984096,
+          "difference_mcse": 2.0961264807159945,
+          "bulk_ess_per_second_ratio": 0.7201422012056625,
+          "gibbs_rhat": 0.9999326267933993,
+          "blocked_rhat": 1.0006042416647327
+        }
+      },
+      "ancestral_probability_max_difference": 0.0015,
+      "ancestral_probability_max_difference_mcse": 2.505054279049688,
+      "ancestral_probability_undefined_mcse": 14
+    },
+    {
+      "id": "fresh_sbc/missing_zero_sbc/5",
+      "cohort": "calibration",
+      "shape": "asymmetric",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.017929664540359,
+        "min_bulk_ess": 422.0714989768526,
+        "min_tail_ess": 394.0429709234835
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0019471277866236,
+        "min_bulk_ess": 1673.4405573998706,
+        "min_tail_ess": 2264.834918579429
+      },
+      "runtime_ratio": 2.0083626256558356,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 2.097216317365261,
+          "blocked_mean": 2.1185039619585906,
+          "difference_mcse": 0.7046409670462478,
+          "bulk_ess_per_second_ratio": 3.6180537360957787,
+          "gibbs_rhat": 1.0103607577534686,
+          "blocked_rhat": 1.0002167560633695
+        },
+        "root_liability": {
+          "gibbs_mean": 18.45020885698399,
+          "blocked_mean": 18.5244655977972,
+          "difference_mcse": 0.15522871947857753,
+          "bulk_ess_per_second_ratio": 1.804148709633759,
+          "gibbs_rhat": 1.0135301235306275,
+          "blocked_rhat": 1.0019471277866236
+        },
+        "threshold[1]": {
+          "gibbs_mean": 10.181069484864468,
+          "blocked_mean": 10.294568011033432,
+          "difference_mcse": 0.2864228300435671,
+          "bulk_ess_per_second_ratio": 3.6180537360957787,
+          "gibbs_rhat": 1.0103607577534686,
+          "blocked_rhat": 0.9998821567053696
+        }
+      },
+      "ancestral_probability_max_difference": 0.008500000000000008,
+      "ancestral_probability_max_difference_mcse": 1.6696692345422812,
+      "ancestral_probability_undefined_mcse": 3
+    },
+    {
+      "id": "fresh_sbc/binary_sbc/6",
+      "cohort": "calibration",
+      "shape": "star",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0010470867586045,
+        "min_bulk_ess": 5546.597702976688,
+        "min_tail_ess": 5377.122304994126
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0010347499207153,
+        "min_bulk_ess": 5332.034610153451,
+        "min_tail_ess": 5549.146721895789
+      },
+      "runtime_ratio": 0.5866375086357613,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": -2.7671279422752018,
+          "blocked_mean": -2.744649068799342,
+          "difference_mcse": 1.1632162499233722,
+          "bulk_ess_per_second_ratio": 1.7651309650856764,
+          "gibbs_rhat": 1.000434300435645,
+          "blocked_rhat": 1.0003008909976099
+        }
+      },
+      "ancestral_probability_max_difference": 0.0,
+      "ancestral_probability_max_difference_mcse": null,
+      "ancestral_probability_undefined_mcse": 2
+    },
+    {
+      "id": "fresh_sbc/ordered_sbc/7",
+      "cohort": "calibration",
+      "shape": "non_ultrametric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0085428733005364,
+        "min_bulk_ess": 513.6997334171034,
+        "min_tail_ess": 998.8239985907729
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0034295435636158,
+        "min_bulk_ess": 1435.3005803911587,
+        "min_tail_ess": 2038.1367721998292
+      },
+      "runtime_ratio": 1.6187799605297548,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -1.9766642004785089,
+          "blocked_mean": -1.9832460438880497,
+          "difference_mcse": 0.4170422223269968,
+          "bulk_ess_per_second_ratio": 1.758698858167261,
+          "gibbs_rhat": 1.0032135043975896,
+          "blocked_rhat": 1.0026803026770397
+        },
+        "root_liability": {
+          "gibbs_mean": 0.0003363196577642289,
+          "blocked_mean": -0.0018977548896428299,
+          "difference_mcse": 1.1527037323821718,
+          "bulk_ess_per_second_ratio": 0.945296147792138,
+          "gibbs_rhat": 1.0069064339472966,
+          "blocked_rhat": 1.0008804786562433
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.1451404661581283,
+          "blocked_mean": 0.14422727464105894,
+          "difference_mcse": 0.4048652161814268,
+          "bulk_ess_per_second_ratio": 1.758698858167261,
+          "gibbs_rhat": 1.0032135043975896,
+          "blocked_rhat": 1.0026803026770397
+        }
+      },
+      "ancestral_probability_max_difference": 0.027000000000000024,
+      "ancestral_probability_max_difference_mcse": 2.161540606684275,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/missing_zero_sbc/8",
+      "cohort": "calibration",
+      "shape": "balanced",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0013759031849996,
+        "min_bulk_ess": 1709.906313434022,
+        "min_tail_ess": 2363.1398998751574
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0017322892595975,
+        "min_bulk_ess": 1769.552076602244,
+        "min_tail_ess": 3107.8530175994592
+      },
+      "runtime_ratio": 1.2390861665672968,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 1.0732036780082082,
+          "blocked_mean": 1.0572142910051539,
+          "difference_mcse": 1.1105048659991703,
+          "bulk_ess_per_second_ratio": 1.0104785631425777,
+          "gibbs_rhat": 1.0005817223763502,
+          "blocked_rhat": 0.9998594563091695
+        },
+        "root_liability": {
+          "gibbs_mean": 5.587509984960557,
+          "blocked_mean": 5.294672478480986,
+          "difference_mcse": 1.9558448626393257,
+          "bulk_ess_per_second_ratio": 0.9272276125804634,
+          "gibbs_rhat": 1.0001689901286432,
+          "blocked_rhat": 1.0017322892595975
+        },
+        "threshold[1]": {
+          "gibbs_mean": 3.564769071573014,
+          "blocked_mean": 3.521212310875548,
+          "difference_mcse": 0.8638311697559741,
+          "bulk_ess_per_second_ratio": 1.0104785631425777,
+          "gibbs_rhat": 1.0005817223763502,
+          "blocked_rhat": 0.9997612701544258
+        }
+      },
+      "ancestral_probability_max_difference": 0.025833333333333375,
+      "ancestral_probability_max_difference_mcse": 2.3540626269415332,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/binary_sbc/9",
+      "cohort": "calibration",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.002580471342504,
+        "min_bulk_ess": 2160.4264334939326,
+        "min_tail_ess": 3929.532840130196
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0021768090409362,
+        "min_bulk_ess": 2015.1333795254877,
+        "min_tail_ess": 3642.41090435917
+      },
+      "runtime_ratio": 2.2806201690002927,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": 2.4285390777451705,
+          "blocked_mean": 2.44767685634405,
+          "difference_mcse": 0.8150551992253725,
+          "bulk_ess_per_second_ratio": 0.3641260658524183,
+          "gibbs_rhat": 1.0002954868704999,
+          "blocked_rhat": 1.0013881320169333
+        }
+      },
+      "ancestral_probability_max_difference": 0.0008333333333333526,
+      "ancestral_probability_max_difference_mcse": 1.0952893834120117,
+      "ancestral_probability_undefined_mcse": 18
+    },
+    {
+      "id": "fresh_sbc/ordered_sbc/10",
+      "cohort": "calibration",
+      "shape": "star",
+      "gibbs_converged": false,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0117813500377966,
+        "min_bulk_ess": 267.3201739092879,
+        "min_tail_ess": 591.0276106630367
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0007338258648757,
+        "min_bulk_ess": 2251.7319910043398,
+        "min_tail_ess": 3504.915774302131
+      },
+      "runtime_ratio": 2.1061804306314666,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -2.1288668850502077,
+          "blocked_mean": -2.1349915857151918,
+          "difference_mcse": 0.2714905852762795,
+          "bulk_ess_per_second_ratio": 3.9993497885326903,
+          "gibbs_rhat": 1.0117813500377966,
+          "blocked_rhat": 1.0002246855099992
+        },
+        "root_liability": {
+          "gibbs_mean": 0.1435138331610536,
+          "blocked_mean": 0.14295580663470828,
+          "difference_mcse": 0.23979133782347736,
+          "bulk_ess_per_second_ratio": 3.78292388560256,
+          "gibbs_rhat": 1.009508121098533,
+          "blocked_rhat": 0.9999999187405468
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.1264380302811985,
+          "blocked_mean": 0.1255771496301318,
+          "difference_mcse": 0.2992206966329545,
+          "bulk_ess_per_second_ratio": 3.9993497885326903,
+          "gibbs_rhat": 1.0117813500377966,
+          "blocked_rhat": 1.0002246855099992
+        }
+      },
+      "ancestral_probability_max_difference": 0.0028333333333333544,
+      "ancestral_probability_max_difference_mcse": 0.2773829012726179,
+      "ancestral_probability_undefined_mcse": 1
+    },
+    {
+      "id": "fresh_sbc/missing_zero_sbc/11",
+      "cohort": "calibration",
+      "shape": "non_ultrametric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0025184315168656,
+        "min_bulk_ess": 1312.3357237330156,
+        "min_tail_ess": 1842.7274884724395
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0026534714616053,
+        "min_bulk_ess": 1730.74385874938,
+        "min_tail_ess": 2877.5122718161188
+      },
+      "runtime_ratio": 1.7010753796462559,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 2.5650206005251603,
+          "blocked_mean": 2.5628098394775622,
+          "difference_mcse": 0.1364143305665935,
+          "bulk_ess_per_second_ratio": 0.548655155571372,
+          "gibbs_rhat": 1.0000553888749448,
+          "blocked_rhat": 1.0006455866396935
+        },
+        "root_liability": {
+          "gibbs_mean": -10.761579599492203,
+          "blocked_mean": -10.004174128495764,
+          "difference_mcse": 3.7008859063788524,
+          "bulk_ess_per_second_ratio": 0.7517873364044958,
+          "gibbs_rhat": 1.0011286672387978,
+          "blocked_rhat": 1.0000678391321303
+        },
+        "threshold[1]": {
+          "gibbs_mean": 19.637261874643027,
+          "blocked_mean": 19.636317000336625,
+          "difference_mcse": 0.0021929651274532496,
+          "bulk_ess_per_second_ratio": 0.548655155571372,
+          "gibbs_rhat": 0.9998443252843423,
+          "blocked_rhat": 1.000736286698661
+        }
+      },
+      "ancestral_probability_max_difference": 0.012499999999999956,
+      "ancestral_probability_max_difference_mcse": 2.1745258417023834,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/binary_sbc/12",
+      "cohort": "calibration",
+      "shape": "balanced",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0037191324475596,
+        "min_bulk_ess": 2064.0142250995673,
+        "min_tail_ess": 3596.744757384935
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0024086582439449,
+        "min_bulk_ess": 2502.6496822714907,
+        "min_tail_ess": 4095.9033259652774
+      },
+      "runtime_ratio": 1.5566093386381994,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": -2.4903648794590394,
+          "blocked_mean": -2.4663180046922952,
+          "difference_mcse": 1.1095670298153095,
+          "bulk_ess_per_second_ratio": 0.7295543496105322,
+          "gibbs_rhat": 1.0003262017977794,
+          "blocked_rhat": 1.0004735071281627
+        }
+      },
+      "ancestral_probability_max_difference": 0.0011666666666666668,
+      "ancestral_probability_max_difference_mcse": 1.9022807568370272,
+      "ancestral_probability_undefined_mcse": 2
+    },
+    {
+      "id": "fresh_sbc/ordered_sbc/13",
+      "cohort": "calibration",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0012480235514019,
+        "min_bulk_ess": 1970.9393597105782,
+        "min_tail_ess": 4097.725040384013
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0010172925460323,
+        "min_bulk_ess": 2134.9563195941414,
+        "min_tail_ess": 3965.8844944180023
+      },
+      "runtime_ratio": 1.6297796257588257,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -2.3042112239640455,
+          "blocked_mean": -2.2866073688554915,
+          "difference_mcse": 0.9766251613751774,
+          "bulk_ess_per_second_ratio": 0.6279136496372666,
+          "gibbs_rhat": 1.0007027552592205,
+          "blocked_rhat": 1.0000280704479176
+        },
+        "root_liability": {
+          "gibbs_mean": -0.24208888546523025,
+          "blocked_mean": -0.24574273153967488,
+          "difference_mcse": 1.55431436889641,
+          "bulk_ess_per_second_ratio": 0.539235517914509,
+          "gibbs_rhat": 1.0003992024370272,
+          "blocked_rhat": 1.0006925483922786
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.16731336498044214,
+          "blocked_mean": 0.16662124578885523,
+          "difference_mcse": 0.16343767273243143,
+          "bulk_ess_per_second_ratio": 0.6279136496372666,
+          "gibbs_rhat": 1.0012480235514019,
+          "blocked_rhat": 1.0000280704479176
+        }
+      },
+      "ancestral_probability_max_difference": 0.00033333333333340764,
+      "ancestral_probability_max_difference_mcse": 1.001750493108112,
+      "ancestral_probability_undefined_mcse": 31
+    },
+    {
+      "id": "fresh_sbc/missing_zero_sbc/14",
+      "cohort": "calibration",
+      "shape": "star",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0011933513679547,
+        "min_bulk_ess": 4624.706417363232,
+        "min_tail_ess": 5019.146492924964
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0009642590118384,
+        "min_bulk_ess": 5008.890367879482,
+        "min_tail_ess": 5339.153907936927
+      },
+      "runtime_ratio": 0.9843254373430211,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 3.0229941282983535,
+          "blocked_mean": 3.008408983592823,
+          "difference_mcse": 1.0317123080234014,
+          "bulk_ess_per_second_ratio": 0.9754255622064034,
+          "gibbs_rhat": 1.0000326026618513,
+          "blocked_rhat": 1.0000116012737637
+        },
+        "root_liability": {
+          "gibbs_mean": -4.2481210383975645,
+          "blocked_mean": -4.282863912160253,
+          "difference_mcse": 0.5351389643221052,
+          "bulk_ess_per_second_ratio": 1.1194470411129658,
+          "gibbs_rhat": 1.0007100178174806,
+          "blocked_rhat": 1.0000803451164293
+        },
+        "threshold[1]": {
+          "gibbs_mean": 27.297126227696218,
+          "blocked_mean": 26.608398230272044,
+          "difference_mcse": 1.4153972107342607,
+          "bulk_ess_per_second_ratio": 0.9754255622064034,
+          "gibbs_rhat": 1.0000326026618513,
+          "blocked_rhat": 1.000025100106722
+        }
+      },
+      "ancestral_probability_max_difference": 0.0,
+      "ancestral_probability_max_difference_mcse": null,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/binary_sbc/15",
+      "cohort": "calibration",
+      "shape": "non_ultrametric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0066461906572246,
+        "min_bulk_ess": 2304.051305586261,
+        "min_tail_ess": 4179.317065856819
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0014293117502213,
+        "min_bulk_ess": 2107.574477698099,
+        "min_tail_ess": 3767.4500709149283
+      },
+      "runtime_ratio": 2.818211796182615,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": -2.599333841759906,
+          "blocked_mean": -2.614027298104659,
+          "difference_mcse": 0.6708426050177391,
+          "bulk_ess_per_second_ratio": 0.41613881549512594,
+          "gibbs_rhat": 1.0000860788136818,
+          "blocked_rhat": 1.0002990879378315
+        }
+      },
+      "ancestral_probability_max_difference": 0.0006666666666666666,
+      "ancestral_probability_max_difference_mcse": 1.1579746529172446,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/ordered_sbc/16",
+      "cohort": "calibration",
+      "shape": "balanced",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0031121852817546,
+        "min_bulk_ess": 1496.8908045636124,
+        "min_tail_ess": 2214.5796184817245
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.001481427172447,
+        "min_bulk_ess": 1965.3566920411226,
+        "min_tail_ess": 2613.1818421116536
+      },
+      "runtime_ratio": 2.0496157405759425,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -1.3492393633978532,
+          "blocked_mean": -1.3541991118998873,
+          "difference_mcse": 0.3676549826119656,
+          "bulk_ess_per_second_ratio": 0.44339200072763685,
+          "gibbs_rhat": 0.9996229151427014,
+          "blocked_rhat": 1.0002806639454969
+        },
+        "root_liability": {
+          "gibbs_mean": -0.018489464420947684,
+          "blocked_mean": -0.016874451560151493,
+          "difference_mcse": 1.1310229361658908,
+          "bulk_ess_per_second_ratio": 0.6272285889122605,
+          "gibbs_rhat": 1.0012754188195587,
+          "blocked_rhat": 1.000625230112752
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.32032732485880666,
+          "blocked_mean": 0.32529914758106454,
+          "difference_mcse": 0.9185951037170239,
+          "bulk_ess_per_second_ratio": 0.44339200072763685,
+          "gibbs_rhat": 0.9996229151427014,
+          "blocked_rhat": 1.0002806639454969
+        }
+      },
+      "ancestral_probability_max_difference": 0.017000000000000015,
+      "ancestral_probability_max_difference_mcse": 2.4832293958007883,
+      "ancestral_probability_undefined_mcse": 7
+    },
+    {
+      "id": "fresh_sbc/missing_zero_sbc/17",
+      "cohort": "calibration",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0031437423441507,
+        "min_bulk_ess": 1053.0347283847605,
+        "min_tail_ess": 2314.551874144115
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0025536904062498,
+        "min_bulk_ess": 1205.1607482718282,
+        "min_tail_ess": 2303.5977757818778
+      },
+      "runtime_ratio": 1.752210050692605,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 3.0829555735918968,
+          "blocked_mean": 3.092480703018598,
+          "difference_mcse": 0.6819669587932472,
+          "bulk_ess_per_second_ratio": 0.6426422490809893,
+          "gibbs_rhat": 1.0003801988817045,
+          "blocked_rhat": 1.000273315896379
+        },
+        "root_liability": {
+          "gibbs_mean": 1.5177997276323663,
+          "blocked_mean": 1.619081020611204,
+          "difference_mcse": 0.3952117058385955,
+          "bulk_ess_per_second_ratio": 0.6317739824495056,
+          "gibbs_rhat": 1.0021867994216773,
+          "blocked_rhat": 1.0022937955058455
+        },
+        "threshold[1]": {
+          "gibbs_mean": 28.28298433074857,
+          "blocked_mean": 28.719154726733414,
+          "difference_mcse": 0.9143482107970061,
+          "bulk_ess_per_second_ratio": 0.6426422490809893,
+          "gibbs_rhat": 1.0003801988817045,
+          "blocked_rhat": 1.0002503242297798
+        }
+      },
+      "ancestral_probability_max_difference": 0.019166666666666665,
+      "ancestral_probability_max_difference_mcse": 2.0679948979950113,
+      "ancestral_probability_undefined_mcse": 4
+    },
+    {
+      "id": "fresh_sbc/binary_sbc/18",
+      "cohort": "calibration",
+      "shape": "star",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0008843893035826,
+        "min_bulk_ess": 4480.564770222854,
+        "min_tail_ess": 5225.869726575506
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0007242640015226,
+        "min_bulk_ess": 4897.264884190106,
+        "min_tail_ess": 5510.445301886806
+      },
+      "runtime_ratio": 0.5978620784312421,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": -0.8767488199998731,
+          "blocked_mean": -0.8901150793365277,
+          "difference_mcse": 1.7968930720330987,
+          "bulk_ess_per_second_ratio": 1.8281836789614803,
+          "gibbs_rhat": 1.0002486356454248,
+          "blocked_rhat": 1.000527796301168
+        }
+      },
+      "ancestral_probability_max_difference": 0.00033333333333333305,
+      "ancestral_probability_max_difference_mcse": 0.2849238316401943,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/ordered_sbc/19",
+      "cohort": "calibration",
+      "shape": "non_ultrametric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0027103880313692,
+        "min_bulk_ess": 1401.0754574323298,
+        "min_tail_ess": 2071.565447677903
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0014299836157354,
+        "min_bulk_ess": 1854.8165644014512,
+        "min_tail_ess": 2980.2565440482167
+      },
+      "runtime_ratio": 2.826736469839068,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -0.8579123590161478,
+          "blocked_mean": -0.8695359574623241,
+          "difference_mcse": 1.2075567122842048,
+          "bulk_ess_per_second_ratio": 0.3649913990953165,
+          "gibbs_rhat": 1.0007056750921315,
+          "blocked_rhat": 1.0002883700454386
+        },
+        "root_liability": {
+          "gibbs_mean": 0.08529806438367579,
+          "blocked_mean": 0.08578581506572878,
+          "difference_mcse": 0.27235647230397486,
+          "bulk_ess_per_second_ratio": 0.43093525428318985,
+          "gibbs_rhat": 1.0012631501981042,
+          "blocked_rhat": 1.000470059242201
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.4914116238067536,
+          "blocked_mean": 0.48523423916347014,
+          "difference_mcse": 0.9445592532452287,
+          "bulk_ess_per_second_ratio": 0.3649913990953165,
+          "gibbs_rhat": 1.0007329693863896,
+          "blocked_rhat": 1.0002827966409313
+        }
+      },
+      "ancestral_probability_max_difference": 0.005999999999999998,
+      "ancestral_probability_max_difference_mcse": 1.947772058312246,
+      "ancestral_probability_undefined_mcse": 7
+    },
+    {
+      "id": "fresh_sbc/missing_zero_sbc/20",
+      "cohort": "calibration",
+      "shape": "balanced",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0015953811426204,
+        "min_bulk_ess": 2553.3494744464037,
+        "min_tail_ess": 4097.296722955236
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0010940605247582,
+        "min_bulk_ess": 2495.6826139229674,
+        "min_tail_ess": 4217.171020668447
+      },
+      "runtime_ratio": 1.4894407592185706,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 1.7215266511190672,
+          "blocked_mean": 1.715508460731518,
+          "difference_mcse": 0.4127670680056128,
+          "bulk_ess_per_second_ratio": 0.7443734292623361,
+          "gibbs_rhat": 1.0003449052314974,
+          "blocked_rhat": 1.0000416496376712
+        },
+        "root_liability": {
+          "gibbs_mean": 27.893703229267338,
+          "blocked_mean": 27.98893761626837,
+          "difference_mcse": 0.41961138720078167,
+          "bulk_ess_per_second_ratio": 0.7264614608393694,
+          "gibbs_rhat": 1.0006713191081875,
+          "blocked_rhat": 1.0000940066167734
+        },
+        "threshold[1]": {
+          "gibbs_mean": 7.415732030777994,
+          "blocked_mean": 7.38078885920651,
+          "difference_mcse": 0.32574070288809,
+          "bulk_ess_per_second_ratio": 0.7443734292623361,
+          "gibbs_rhat": 1.000815407774152,
+          "blocked_rhat": 1.0000416496376712
+        }
+      },
+      "ancestral_probability_max_difference": 0.003666666666666596,
+      "ancestral_probability_max_difference_mcse": 2.2104075562179766,
+      "ancestral_probability_undefined_mcse": 0
+    },
+    {
+      "id": "fresh_sbc/binary_sbc/21",
+      "cohort": "calibration",
+      "shape": "asymmetric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0018219590819724,
+        "min_bulk_ess": 1783.0257729161651,
+        "min_tail_ess": 3284.415420988631
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.00270517500026,
+        "min_bulk_ess": 1960.5329737469879,
+        "min_tail_ess": 3514.8034488092608
+      },
+      "runtime_ratio": 2.1809139834329203,
+      "parameters": {
+        "root_liability": {
+          "gibbs_mean": -2.467249267086695,
+          "blocked_mean": -2.4530215864651757,
+          "difference_mcse": 0.6007057224166803,
+          "bulk_ess_per_second_ratio": 0.4173111430273439,
+          "gibbs_rhat": 1.0013821600647597,
+          "blocked_rhat": 1.000289621962268
+        }
+      },
+      "ancestral_probability_max_difference": 0.0006666666666667043,
+      "ancestral_probability_max_difference_mcse": 1.6364674327991702,
+      "ancestral_probability_undefined_mcse": 22
+    },
+    {
+      "id": "fresh_sbc/ordered_sbc/22",
+      "cohort": "calibration",
+      "shape": "star",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.001416933760862,
+        "min_bulk_ess": 4998.60093876904,
+        "min_tail_ess": 5395.922105611515
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.000431300228142,
+        "min_bulk_ess": 5483.956044564564,
+        "min_tail_ess": 5410.587742048686
+      },
+      "runtime_ratio": 1.8340664045958688,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": -2.3120288541353857,
+          "blocked_mean": -2.294482009671778,
+          "difference_mcse": 0.9618101069855836,
+          "bulk_ess_per_second_ratio": 0.5630551644253998,
+          "gibbs_rhat": 1.0000097796125067,
+          "blocked_rhat": 1.0001090996565394
+        },
+        "root_liability": {
+          "gibbs_mean": -0.27433644454665923,
+          "blocked_mean": -0.2723000262063571,
+          "difference_mcse": 1.0222775054140467,
+          "bulk_ess_per_second_ratio": 0.6343189042665678,
+          "gibbs_rhat": 1.0002777655576238,
+          "blocked_rhat": 1.0000622118450722
+        },
+        "threshold[1]": {
+          "gibbs_mean": 0.16525737711666474,
+          "blocked_mean": 0.16753561427806507,
+          "difference_mcse": 0.5426237283362862,
+          "bulk_ess_per_second_ratio": 0.5630551644253998,
+          "gibbs_rhat": 1.0000097796125067,
+          "blocked_rhat": 1.0003904086113287
+        }
+      },
+      "ancestral_probability_max_difference": 0.0,
+      "ancestral_probability_max_difference_mcse": null,
+      "ancestral_probability_undefined_mcse": 3
+    },
+    {
+      "id": "fresh_sbc/missing_zero_sbc/23",
+      "cohort": "calibration",
+      "shape": "non_ultrametric",
+      "gibbs_converged": true,
+      "blocked_converged": true,
+      "gibbs_mixing": {
+        "max_rhat": 1.0016082224632747,
+        "min_bulk_ess": 2053.484595720139,
+        "min_tail_ess": 4084.3309374625205
+      },
+      "blocked_mixing": {
+        "max_rhat": 1.0014633108912028,
+        "min_bulk_ess": 2517.808096787576,
+        "min_tail_ess": 4343.73833621944
+      },
+      "runtime_ratio": 1.5111969879877984,
+      "parameters": {
+        "log_gap[0]": {
+          "gibbs_mean": 2.2837621860876656,
+          "blocked_mean": 2.2751727504254995,
+          "difference_mcse": 0.4576850484879795,
+          "bulk_ess_per_second_ratio": 0.6428090566497929,
+          "gibbs_rhat": 1.0000582717022555,
+          "blocked_rhat": 1.000538654798571
+        },
+        "root_liability": {
+          "gibbs_mean": -23.65639061213146,
+          "blocked_mean": -23.593889070339728,
+          "difference_mcse": 0.28975482765718835,
+          "bulk_ess_per_second_ratio": 0.6413325748127713,
+          "gibbs_rhat": 1.0005276460856294,
+          "blocked_rhat": 1.000656093548044
+        },
+        "threshold[1]": {
+          "gibbs_mean": 15.931883346315258,
+          "blocked_mean": 15.884155199691506,
+          "difference_mcse": 0.12923064059956701,
+          "bulk_ess_per_second_ratio": 0.6428090566497929,
+          "gibbs_rhat": 1.0000582717022555,
+          "blocked_rhat": 1.000538654798571
+        }
+      },
+      "ancestral_probability_max_difference": 0.003333333333333333,
+      "ancestral_probability_max_difference_mcse": 2.1333115072106863,
+      "ancestral_probability_undefined_mcse": 6
+    }
+  ],
+  "cache_keys": [
+    "d73d9df057b7c858e070ceefe1643a9148a734f2cc665b3895b115deaa47152f",
+    "e8c24dc0cbcd9cbabdf8e08f6993cf3cce88cb9f88b45a37076871ca6009e452",
+    "4feb85ca507f23a83365d7b8cb125938faf5ddde4e517306c2b2010aad194ab8",
+    "4fe01a0e9af2bb86ce6fd50744d05054a872963f1d048cf55f92942913054bf3",
+    "b4775c6b0d21fed7d387ef0284eab6334f7b96c61014088977260905832154bd",
+    "0df15cee2e26f6cb0116f4c6231a2d7a1ef86a42c8cb53f0cdbef6cf236b13ed",
+    "64c49ef988b78b6a4a492d369a4754d5c1c0e2453e74fab6f6e9ff4594e0b3a9",
+    "d8f83dec2e41e79528516a1d60b0cafff8749ef6b141320805603bcd8fe4fac7",
+    "0f170b1402cb45c6cde57bee313f0254120b892cec795a5b29229953ebb03d47",
+    "004f3936e0ac05030a952eb5da22c55e24b515b26ced6db54ddd1782d7df5ded",
+    "b76e184e792e25527f1b322a7413f35d448e02a0699cbd3b380d24cf80b8dd1d",
+    "0e9136a75e0ec3f317831a851084df55cca69824b0e36dc3c177255e3c848a60",
+    "da5cf8ebdfebafa16da2a4e52deb95eafb083323df77d43b655fb8f39123397b",
+    "3327b4cd0293acee77b9f3619955151fd391348a4a4dc65e8ed3ef7fb47b1b8e",
+    "814b2c28af587ed9bc8ccf360138e26caec5930ef8b287639ced5630a34c5513",
+    "110d3e81ea6d21c690c522714b9a321303892ecd97815cff9380ad0272550e4f",
+    "e264a046909fff9d398eff6dd839cdebdfe3fee54896bd69822063ba020ea122",
+    "0b2048e14a2544734a6076437186c26db7f562321f89d1fc200dd715cb3fe1f6",
+    "92b9519a57f4e2c5f36f79e73a9f3549055ba073efcd67b72e5fd036b3b9dc45",
+    "eeb8163a22a5bbb31f5152f172a73223f444ad4c37c3e5d8e38af2b88da2d8ad",
+    "6abcd0604480401d75a814cf1ac01f92411d2b6558d34e5a52dd73faead3c869",
+    "0e6122f7985cb1523804b00455afc8413c5605695905b9a02a0cc405d7721afc",
+    "e5a6654e5150936096e88bc365310bd800f928ef68a8bc0f5f9812e1ec4ea717",
+    "e25bf62aad4e0a0eda2c5be8beae659bcfa5ff89b16762f7863e245c6691731d",
+    "2b76effd56260954db0a7013b9e59b0042e54de83d439d932f145ba93ce43280",
+    "00d9ef778eb28688348e78533176ca6de8ad5eaac7e68784c2d890e699c08694",
+    "aebb56dc9942e3a699d713a421fea5250537493191b0a6b0f6c3b2bd81cca949",
+    "fd3b85dcb9a5c62c0a580123a7bb4dd59dd95987fa7df76b12e9ebc204bab77c",
+    "4f4938920170e5424854dca91f0f5d21a2b2d21c4cf81459b0cd6ef3957681ba",
+    "35f40dd806418cd6b4ac4ba791c1a7989b032a35a9d113295be73afaf9aa0df4",
+    "ab9c1354b5fef17fac28a1d453aa328419f2c6a1419a791714195f4ff0b8c233",
+    "4df5ab79e01a4c2c605367ad4deae2f456ebb6d9cec8b4b898330ab57bb68c69",
+    "342867b29ec7ddf286d962201fe74325b01383f0cc8ada348033ecbff6fb4ae7",
+    "bcc36110dcd0bd094883e2fcbb1b33303d5279ce5d0fe97a43966e2af15d3165",
+    "7dd5121cc05c20217a999b3d296f51f774c3df60012a2f14e5db90201992e598",
+    "7e248a8054cd6b8928745257ec22380831bcb87133c82ab317bd30c77e21f710",
+    "da67679d4ff52725a27f210f7cb5c38e87b361a50b9ff8db45eeba0c50b0ec91",
+    "fe5a4dda063ba79f6c659418272b4e642df0d0ddefa2b12ad88c4d25cbcafb9d",
+    "eba23975dcb705e59b8ac1773ba3d264896d7171934b3780803823f38f2f889f",
+    "d3e1c69cddf441b0f8dbd9a4f150810242d16b3e2294c3e5ac9e1f59dbff14c4",
+    "2ab55aad0f79a39381d13dbeb10b8082c7b1d25e1aeca5d97f5fa34d9db4a285",
+    "9cf36530aef06018caa88047804deca3fdc9b35548c407b5cb19503f8e4e4fba",
+    "de40c4ac04c854755379bd53d9de1de740bcbeb9a5302ce945ff644bb0ed1f43",
+    "c7486067f5b04d50dff74413d56036af47d632ff5f52c19659e06a1d190a3756",
+    "c3ebab4a6d500f2de7ecf67533928d32966de8f7bbbae08406fb7b6dd673cebf",
+    "aae8e60de8ee353457b06906dbfe3b5d5d675285b5b2f27b73649c684a88cdaf",
+    "8265f85c070816c785d6993ec0b2c84dc1cffd9c2508ed4873b2e3118ef64fd4",
+    "acd6b2854981cbac31827eac87627ae99af5714ad3785043952cc2970cafe903",
+    "fee556db010bc275f0e40ceaa5b6c7e3b4a1dba9f0c5de9ebf2816b42fa91135",
+    "ea4b69a1e3723e889dd175df011c8e77deb2a98ec295a9aa9fe99fe7bdf46134",
+    "c9fa6f7a5628a9866ee64cc0d7a99563fbeeafca79d1c8293e8dec39a791309e",
+    "512f202fe25d25d3677bca1734808315f56ff444326a159c4cac0ceddc934db6",
+    "f49776902b9aabf7b883e560b1c9fe799f62612e3916cc5abe3e11ecfda6691c",
+    "a1bfdb207751b5c8501bcdfcdbec28c6117bd72b50a8d787228ac0bb1fbf6924",
+    "e49e1479a3dae009fc38e5e5ab1235854c669b2f45ae1213c9bd347447546493",
+    "5fcb1c15640d099800429ed35103b25b75d414cb832092e133d3334520b2a1d3",
+    "d285652d4fd2cf46729f5b2691f2e6406629f6126a0592f4d7e983170046d31d",
+    "892815d1e4fb15956f2dfea3136542d408df71828bd16f848c25bed7b03e6292",
+    "0025e503cecf6e561c5063c31c8cbbeeca87da6156d6d8eac4223c06cbaaecce",
+    "25733c1e7538617497fae414f99c2e2689fc083bc16aa0225e6f93f19a59aafe",
+    "7b376a758de8b503042e840927bb17a59a06458a2a07bb660cda26c2a32e90b1",
+    "da8a25824ea586a21b9536b40609699f6ab964efaf2467e29305c5b5889d8d5c",
+    "ac8f29b9c281e3ff61fba30273d20bf9443072259aa52ced356275d9719b8ccb",
+    "a43c0342b29f0804f69ee338c8facd3521f1ade2cdcc9b87ebd77131bb984952",
+    "488637e010dbaedb728de8b03d475ea7fcb6cfd745bfc905c348d90004c75007",
+    "ea9483632ab29dd4dae278ac42aaecdca0527f33f46e62a5b49445a3ecfb9168",
+    "79767024bf3dcc87b0c240acab87941795275022d159e7a6956ca8c2315622fc",
+    "3e1f694d40fb25f04b0c1bcd7b45a1c139ccf797c9f4853d26dc744ca388f29c",
+    "de1aa79f0444231bd89fd18a374115c3d1a23644ec63c27f47f84b3d178d53ac",
+    "f85584e6f2dbce665b7d60d5196e6ef71e96665df908fd5c19c55a8f4d3bbf6d",
+    "1228e6dd3e0b18491b376dd1b38df1fddf46f9715e1adb7afacbe9bbc6647b72",
+    "f389ffb7ffad508b42a49378aea034bbf6fd193b584b7c62b426a052907e1433",
+    "b36a379de0ad53febc051e134244093f395af4c34c354e10d20772c28921c3a2",
+    "1fffa2327e9d59d9f1c4c7916b88dd82c02e985ebc6d7c5d2ade7ef18052a209",
+    "bc371ec0fb8286efd7d151cbf9e4de65002c3bab35bc16e149f3241db134f881",
+    "b3a1a1644b3d63f5b971ef2ab6318f7e51380266d8f849fef1d9302c3e1fd31e",
+    "a320c1ad9bd54593d522216ea1095439f9f24b13a834042a67a2eb01b737f360",
+    "5655eb4247e796a3faa988825a835a8866a296c5537452994cf74b549f0bdb74",
+    "adceef6f2244d69bdd8214141aa6b3192c09437e02939be53d15c0a6e04e0406",
+    "a83165cd9b921abaf81cfcd0dd4e5cce92c63fe67d2e52a1cd01548c31d86144"
+  ]
+}

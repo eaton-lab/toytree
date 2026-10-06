@@ -79,11 +79,11 @@ def test_joint_and_component_posteriors_match_enumeration(
     if internal:
         with pytest.warns(UserWarning, match="internal"):
             rec = tree.pcm.infer_ancestral_states_discrete_correlated_ctmc(
-                observations, fixed_rates=q, root_prior=prior, state_names=names
+                observations, fixed_rates=q, root_prior=prior, state_labels=names
             )
     else:
         rec = tree.pcm.infer_ancestral_states_discrete_correlated_ctmc(
-            observations, fixed_rates=q, root_prior=prior, state_names=names
+            observations, fixed_rates=q, root_prior=prior, state_labels=names
         )
     ll, joint = enumerate_joint(tree, observations, q, prior, list(names.values()))
     fit = rec["model_fit"]
@@ -120,6 +120,7 @@ def test_independent_process_and_product_root_factorize(tree, observations):
                 observations[name],
                 2,
                 model="ARD",
+                state_labels=pair["model_fit"].state_labels[name],
                 fixed_rates=np.array(q),
                 root_prior=prior,
             )
@@ -232,7 +233,7 @@ def test_generator_order_rng_and_metadata(tree):
         model="independent",
         params=direct_q(True),
         names=tuple(names),
-        state_names=names,
+        state_labels=names,
     )
     a = tree.pcm.simulate_discrete_correlated_trait(**kwargs, seed=31)
     b = tree.pcm.simulate_discrete_correlated_trait(
@@ -277,7 +278,7 @@ def test_impossible_evidence_is_not_clipped(tree, observations):
         ("bool", "Boolean"),
         ("fractional", "integers"),
         ("columns", "two binary"),
-        ("missing_state", "state_names"),
+        ("missing_state", "state_labels"),
     ],
 )
 def test_input_hardening(tree, observations, case, match):
@@ -305,7 +306,7 @@ def test_all_missing_and_partial_missing_masks(tree):
     q = direct_q()
     prior = np.array([0.1, 0.2, 0.3, 0.4])
     rec = tree.pcm.infer_ancestral_states_discrete_correlated_ctmc(
-        data, state_names=names, fixed_rates=q, root_prior=prior
+        data, state_labels=names, fixed_rates=q, root_prior=prior
     )
     assert rec["model_fit"].log_likelihood == pytest.approx(0.0, abs=1e-12)
     assert rec["model_fit"].nobs == 0
@@ -316,7 +317,7 @@ def test_all_missing_and_partial_missing_masks(tree):
             rec["joint_posterior"].iloc[node.idx], prior @ expm(q * t), atol=1e-12
         )
     with pytest.raises(ToytreeError, match="observed state"):
-        tree.pcm.fit_discrete_correlated_ctmc(data, state_names=names)
+        tree.pcm.fit_discrete_correlated_ctmc(data, state_labels=names)
 
 
 def test_large_polytomy_with_partial_components_is_log_stable():
@@ -338,7 +339,7 @@ def test_large_polytomy_with_partial_components_is_log_stable():
         ]
         root_log += np.log(P[:, mask].sum(axis=1))
     rec = tree.pcm.infer_ancestral_states_discrete_correlated_ctmc(
-        data, fixed_rates=q, root_prior=prior, state_names={"x": [0, 1], "y": [0, 1]}
+        data, fixed_rates=q, root_prior=prior, state_labels={"x": [0, 1], "y": [0, 1]}
     )
     assert rec["model_fit"].log_likelihood < -745
     assert rec["model_fit"].log_likelihood == pytest.approx(
@@ -363,7 +364,7 @@ def test_label_permutation_and_time_rescaling(tree, observations):
         observations,
         fixed_rates=q[np.ix_(perm, perm)],
         root_prior=prior[perm],
-        state_names={"habitat": ["wet", "dry"], "form": [0, 1]},
+        state_labels={"habitat": ["wet", "dry"], "form": [0, 1]},
     )
     np.testing.assert_allclose(
         rec["joint_posterior"], alternate["joint_posterior"].iloc[:, perm], atol=1e-12
@@ -392,7 +393,7 @@ def test_label_permutation_and_time_rescaling(tree, observations):
         ({"bounds_rates": (0.0, 1.0)}, "positive"),
         ({"bounds_rates": (2.0, 1.0)}, "bounds_rates"),
         ({"root_prior": [0.1] * 4}, "summing"),
-        ({"state_names": {"habitat": ["dry", "wet"]}}, "each trait"),
+        ({"state_labels": {"habitat": ["dry", "wet"]}}, "each trait"),
     ],
 )
 def test_control_validation(tree, observations, kwargs, match):
@@ -445,8 +446,8 @@ def test_all_zero_tree_allows_fixed_evaluation_but_not_rate_estimation():
     data = pd.DataFrame({"x": [0, 0], "y": [0, 0]})
     names = {"x": [0, 1], "y": [0, 1]}
     with pytest.raises(ToytreeError, match="Positive branch duration"):
-        tree.pcm.fit_discrete_correlated_ctmc(data, state_names=names)
+        tree.pcm.fit_discrete_correlated_ctmc(data, state_labels=names)
     fixed = tree.pcm.fit_discrete_correlated_ctmc(
-        data, state_names=names, fixed_rates=direct_q()
+        data, state_labels=names, fixed_rates=direct_q()
     )
     assert fixed.log_likelihood == pytest.approx(-np.log(4)) and fixed.converged

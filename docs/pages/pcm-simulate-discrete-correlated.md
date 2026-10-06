@@ -93,7 +93,7 @@ tree.pcm.simulate_discrete_correlated_trait(params=params, seed=702).head()
 
 A single binary character has two states. Two binary characters have four possible **combinations**, and it is these combinations that form the states of the continuous-time Markov chain (CTMC). A lineage carries one combination at the root. Changes occur along branches, and daughter lineages inherit the combination reached by their shared ancestor before continuing independently.
 
-We will call our characters `defence` (absent or present) and `habitat` (open or closed). These labels are illustrative; the rates below are chosen for teaching rather than estimated from a biological dataset. The order of `names` fixes character order, while each list in `state_names` fixes that character's state order.
+We will call our characters `defence` (absent or present) and `habitat` (open or closed). These labels are illustrative; the rates below are chosen for teaching rather than estimated from a biological dataset. The order of `names` fixes character order, while each list in `state_labels` fixes that character's state order.
 
 | Joint index | Binary code | Defence | Habitat |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Dependence describes a **relationship between transition rates**. It does not es
 
 `root_prior` gives the four joint-state probabilities in the ordering above. Its default is uniform; a one-hot vector fixes the root combination. Use `"stationary"` to draw from the long-run distribution implied by $Q$ when that distribution is unique. The root prior is separate from the rates: independent transitions can begin with correlated character states.
 
-`names` contains two distinct output names. `state_names` maps each name to two ordered labels, using integers or strings of a consistent type within each character. Labels need not be alphabetical. The returned DataFrame has the two columns in `names` order and numeric node indices as rows. Its metadata retains the state ordering, $Q$, and resolved joint root prior.
+`names` contains two distinct output names. `state_labels` maps each name to two ordered labels, using integers or strings of a consistent type within each character. Labels need not be alphabetical. The returned DataFrame has the two columns in `names` order and numeric node indices as rows. Its metadata retains the state ordering, $Q$, and resolved joint root prior.
 
 By default, ancestors and tips are both returned. `tips_only=True` selects tips, and `inplace=True` also stores the columns as tree features. Tip-only storage leaves internal values missing. Retaining simulated ancestors is useful as known truth for reconstruction experiments; supply only the tips to a fit when reproducing the usual empirical setting.
 
@@ -300,17 +300,17 @@ We now use the same matrix to generate a complete realization. Both root charact
 
 
 ```python
-state_names = {
+state_labels = {
     "defence": ["absent", "present"],
     "habitat": ["open", "closed"],
 }
-names = tuple(state_names)
+names = tuple(state_labels)
 
 truth = tree.pcm.simulate_discrete_correlated_trait(
     model="dependent",
     params=params,
     names=names,
-    state_names=state_names,
+    state_labels=state_labels,
     root_prior=root_prior,
     inplace=True,
     seed=702,
@@ -499,13 +499,13 @@ independent_params = np.array([
 
 # Use different feature names to retain the dependent realization as well.
 independent_names = ("independent_defence", "independent_habitat")
-independent_states = dict(zip(independent_names, state_names.values()))
+independent_states = dict(zip(independent_names, state_labels.values()))
 
 independent = tree.pcm.simulate_discrete_correlated_trait(
     model="independent",
     params=independent_params,
     names=independent_names,
-    state_names=independent_states,
+    state_labels=independent_states,
     root_prior=root_prior,
     inplace=True,
     seed=712,

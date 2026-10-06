@@ -234,6 +234,7 @@ class TestAncStateDiscreteCLI(PytestCompat):
         self.assertEqual(payload["nstates"], 2)
         self.assertIn("AIC", payload)
         self.assertIn("qmatrix", payload)
+        self.assertNotIn("relative_rates", payload)
 
     def test_warns_when_internal_node_states_are_present(self):
         """CLI should surface the shared API warning for constrained nodes."""

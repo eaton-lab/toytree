@@ -1,0 +1,19 @@
+{
+  "schedule": "single",
+  "candidates": [
+    {
+      "schedule": "uniform4",
+      "coordinate_ratio": 1.411264535449695,
+      "indicator_ratio": null,
+      "eligible": false
+    },
+    {
+      "schedule": "size_balanced",
+      "coordinate_ratio": 1.2461905656310412,
+      "indicator_ratio": null,
+      "eligible": false
+    }
+  ],
+  "spec_sha256": "5b80de6a7f825ff7332311dc0c3a3123b7c9027d96b8f77b76f9488105d1b225",
+  "confirmation_candidate": "uniform4"
+}

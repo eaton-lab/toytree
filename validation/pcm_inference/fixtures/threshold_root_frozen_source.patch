@@ -1,0 +1,64 @@
+--- a/toytree/pcm/src/traits/_threshold_probabilities.py
++++ b/toytree/pcm/src/traits/_threshold_probabilities.py
+@@ -271,13 +271,10 @@
+         probabilities[..., state] = np.exp(
+             log_normal_interval(standardized(lo), standardized(hi)) - denominator
+         )
+-    # Without positive-state observations, the cuts retain their independent
+-    # priors. The first positive category depends only on the integrated first
+-    # gap, so its probability is known even when additional gaps are estimated.
+-    if np.all(model.observed <= 0):
+-        fixed[1] = True
+-        if model.nstates == 3:
+-            fixed[:] = True
++    # With one free gap and no positive-state observations, no random draw
++    # enters this integral. Constancy is structural, never inferred from zeros.
++    if model.nstates == 3 and np.all(model.observed <= 0):
++        fixed[:] = True
+     return probabilities, fixed
+ 
+ 
+--- a/validation/pcm_inference/threshold_root_study.py
++++ b/validation/pcm_inference/threshold_root_study.py
+@@ -284,26 +284,6 @@
+     if difference > 2e-7 or fine["estimated_error"] + fine["prior_tail_bound"] > 2e-7:
+         raise ValueError(f"Unresolved reference: {name}")
+     return name, dict(coarse=coarse, fine=fine, refinement_difference=difference)
+-
+-
+-def saved_optimum_draws(record, process):
+-    """Match archived columns to their labeled, ordered fitted summaries.
+-
+-    Regimes use first occurrence in the tree's node order. A clade regime can
+-    therefore precede the root's regime. The saved fit summary preserves this
+-    order; checking each mean also detects inconsistent or reordered metadata.
+-    """
+-    rows = [r for r in record["summary"] if r["quantity"].startswith("optimum[")]
+-    names = [r["quantity"] for r in rows]
+-    if len(rows) != process.shape[-1] - 1 or len(set(names)) != len(names):
+-        raise ValueError("Saved optimum labels do not match process columns")
+-    quantities = {}
+-    for index, row in enumerate(rows):
+-        draws = process[..., index + 1]
+-        if not np.isclose(draws.mean(), row["mean"], rtol=1e-12, atol=1e-12):
+-            raise ValueError("Saved optimum column disagrees with labeled summary")
+-        quantities[row["quantity"]] = draws
+-    return quantities
+ 
+ 
+ def score(manifest, cache, output):
+@@ -367,7 +347,13 @@
+             quantities = dict(
+                 root_liability=arrays["root"], alpha=arrays["process"][..., 0]
+             )
+-            quantities.update(saved_optimum_draws(record, arrays["process"]))
++            labels = ["A", "B"] if task["model"] == "regime" else ["global"]
++            quantities.update(
++                {
++                    f"optimum[{label!r}]": arrays["process"][..., i + 1]
++                    for i, label in enumerate(labels)
++                }
++            )
+             quantities.update(
+                 {
+                     f"log_gap[{i}]": np.log(

@@ -1,0 +1,193 @@
+{
+  "full_suite": {
+    "passed": 2990,
+    "failed": 1,
+    "skipped": 6,
+    "seconds": 2790.52,
+    "failure": "tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge"
+  },
+  "additional_focused_checks": {
+    "schedules": 11,
+    "multigap_moments": 16,
+    "study_and_audit": 10,
+    "passed": true
+  },
+  "numerical_regressions_found": 0,
+  "existing_network_failure": {
+    "diagnosis": "Equal-length hybrid labels retain input ordering; reversing the pair changes which gamma becomes src.gamma.",
+    "scope": "Network code is unchanged and outside this milestone.",
+    "baseline_method": "Copy the current package and restore both threshold production files from the saved pre-milestone copies; import and parse from that separate directory.",
+    "evidence": {
+      "before_this_milestone": {
+        "import_path": "/tmp/toytree-before-threshold-moves/toytree/__init__.py",
+        "gamma_counts": {
+          "0.49": 100
+        },
+        "reversed_input": [
+          {
+            "gamma": 0.49,
+            "source_leaf": false
+          },
+          {
+            "gamma": 0.51,
+            "source_leaf": true
+          }
+        ]
+      },
+      "current": {
+        "import_path": "/home/deren/Documents/tools/toytree/toytree/__init__.py",
+        "gamma_counts": {
+          "0.49": 100
+        },
+        "reversed_input": [
+          {
+            "gamma": 0.49,
+            "source_leaf": false
+          },
+          {
+            "gamma": 0.51,
+            "source_leaf": true
+          }
+        ]
+      },
+      "network_parser_matches_HEAD": true
+    },
+    "parser_sha256": "0da06344aee64c534e0bfe3b7a9dd0c5a8b8d971920e9631ff06782d0783aa3b",
+    "previous_threshold_hashes": {
+      "_threshold_execution.py": "5a9e09ff6cf3b43b86d879e932bcd5a7fad2bd0b161ff3beb8d4bec97f73ff57",
+      "_threshold_sampler.py": "6e4567044feb9e22ab238202cda74f40733897d6aa95a51c009dba746dd24992"
+    },
+    "current_threshold_hashes": {
+      "_threshold_sampler.py": "b43ee353c8e72e3cb89a764bdff03d04569cd5d8823f1a917ded5d7d9127b0f0",
+      "_threshold_execution.py": "f2a65a5eb38d9381dea29457241cfe6b02701c3c4c938c4c5e3a6730c75a5a12"
+    }
+  },
+  "notebooks": {
+    "pcm-fit-discrete-threshold": {
+      "executed_code_cells": 21,
+      "errors": 0
+    },
+    "pcm-asr-discrete-threshold": {
+      "executed_code_cells": 12,
+      "errors": 0
+    }
+  },
+  "fixture_replay": {
+    "identical": true,
+    "sha256": "f4b34218ac0440e35e30135a3292de2b83f8a1f4df939aa24b4f422e712bd101"
+  },
+  "documentation_build": {
+    "passed": true,
+    "tool": "Zensical"
+  },
+  "responsive_review": [
+    {
+      "title": "Simulate threshold characters - toytree documentation",
+      "pageWidth": 1350,
+      "viewport": 1365,
+      "figures": 2,
+      "articleWidth": 688,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-simulate-discrete-threshold",
+      "width": 1365
+    },
+    {
+      "title": "Simulate threshold characters - toytree documentation",
+      "pageWidth": 685,
+      "viewport": 700,
+      "figures": 2,
+      "articleWidth": 653,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-simulate-discrete-threshold",
+      "width": 700
+    },
+    {
+      "title": "Simulate threshold characters - toytree documentation",
+      "pageWidth": 375,
+      "viewport": 390,
+      "figures": 2,
+      "articleWidth": 343,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-simulate-discrete-threshold",
+      "width": 390
+    },
+    {
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "pageWidth": 1350,
+      "viewport": 1365,
+      "figures": 6,
+      "articleWidth": 688,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-fit-discrete-threshold",
+      "width": 1365
+    },
+    {
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "pageWidth": 685,
+      "viewport": 700,
+      "figures": 6,
+      "articleWidth": 653,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-fit-discrete-threshold",
+      "width": 700
+    },
+    {
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "pageWidth": 375,
+      "viewport": 390,
+      "figures": 6,
+      "articleWidth": 343,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-fit-discrete-threshold",
+      "width": 390
+    },
+    {
+      "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+      "pageWidth": 1350,
+      "viewport": 1365,
+      "figures": 4,
+      "articleWidth": 688,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-asr-discrete-threshold",
+      "width": 1365
+    },
+    {
+      "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+      "pageWidth": 685,
+      "viewport": 700,
+      "figures": 4,
+      "articleWidth": 653,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-asr-discrete-threshold",
+      "width": 700
+    },
+    {
+      "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+      "pageWidth": 375,
+      "viewport": 390,
+      "figures": 4,
+      "articleWidth": 343,
+      "overflowingTables": 0,
+      "clippedLabels": [],
+      "missingReferences": false,
+      "page": "pcm-asr-discrete-threshold",
+      "width": 390
+    }
+  ]
+}

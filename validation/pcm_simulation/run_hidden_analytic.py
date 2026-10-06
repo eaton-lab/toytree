@@ -188,11 +188,11 @@ def sample_case(name, nreplicates=3000, seed=BASE_SEED):
     case = CASES[name]
     observed = np.asarray(case["observed"])
     nhidden, nstates, _ = observed.shape
-    state_names = ["zebra", "ant", "moose"][:nstates]
+    state_labels = ["zebra", "ant", "moose"][:nstates]
     hidden_names = ["slow", "rapid", "middle"][:nhidden]
     lookup = {
         (state, regime): i * nhidden + j
-        for i, state in enumerate(state_names)
+        for i, state in enumerate(state_labels)
         for j, regime in enumerate(hidden_names)
     }
     tree = toytree.tree(case["newick"])
@@ -206,7 +206,7 @@ def sample_case(name, nreplicates=3000, seed=BASE_SEED):
             hidden_model=case["hidden_model"],
             params={"observed_rates": case["observed"], "hidden_rates": case["hidden"]},
             root_prior=case["prior"],
-            state_names=state_names,
+            state_labels=state_labels,
             hidden_names=hidden_names,
             name="character",
             seed=rng,

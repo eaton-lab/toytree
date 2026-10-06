@@ -23,6 +23,8 @@ extra_javascript:
   - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
 
 markdown_extensions:
+  - md_in_html
+  - admonition
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
@@ -142,7 +144,11 @@ nav:
               - ER, SYM, and ARD: pcm-fit-discrete.md
               - hidden-rate models: pcm-fit-discrete-hidden.md
               - correlated binary characters: pcm-fit-discrete-correlated.md
-              - ordered threshold characters: pcm-fit-discrete-threshold.md
+              - ordered threshold characters:
+                  - Brownian liability: pcm-fit-discrete-threshold.md
+                  - OU liability: pcm-fit-discrete-threshold-ou.md
+                  - supplied OU regimes: pcm-fit-discrete-threshold-regime.md
+                  - Bayesian sampling optimization: pcm-fit-discrete-threshold-optimization.md
           - regression and ANOVA:
               - PGLS (Gaussian): pgls.md
               - PGLM (non-Gaussian): pcm-pglm.md

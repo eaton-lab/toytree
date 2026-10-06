@@ -3,7 +3,7 @@
 import numpy as np
 from scipy.special import log_ndtr, ndtri_exp
 
-from toytree.pcm.src.sim._utils import get_rng, validate_positive_int
+from toytree.pcm.src.sim._utils import validate_positive_int
 from toytree.pcm.src.traits._threshold_model import cuts_from_log_gaps
 from toytree.utils import ToytreeError
 
@@ -64,6 +64,8 @@ class TruncatedNormal:
         self.proposals = 0
         self.rejections = 0
         self.roundoff_corrections = 0
+        self.scale_proposals = self.scale_accepts = 0
+        self.shift_proposals = self.shift_accepts = 0
 
     def sample(self, mean, sd, lower, upper):
         """Return independent Normal(mean, sd) draws restricted to [lower, upper)."""
@@ -291,8 +293,132 @@ def _update_gaps(model, values, logs, sampler):
     return cuts_from_log_gaps(logs)
 
 
+def _scale_candidate(model, values, logs, step):
+    """Scale free liabilities and gaps; return the log Hastings ratio.
+
+    Coordinates are liabilities and *log* gaps. A symmetric Normal increment
+    in log scale gives L' = exp(step)*L and h' = h+step. Fixed roots are held
+    exactly. The Jacobian is exp(d*step), where d counts free liabilities;
+    translating log gaps contributes no determinant. Diffusion stays fixed.
+    """
+    active = np.ones(model.ngroups, dtype=bool)
+    if model.root_fixed is not None:
+        active[model.root] = False
+    with np.errstate(over="ignore", invalid="ignore", under="ignore"):
+        proposed = values.copy()
+        proposed[active] *= np.exp(step)
+        new_logs = logs + step if model.free_thresholds else logs.copy()
+        if not np.isfinite(proposed).all() or not np.isfinite(new_logs).all():
+            return proposed, new_logs, -np.inf
+        try:
+            density = model.joint_log_density(proposed, new_logs)
+        except ToytreeError:
+            return proposed, new_logs, -np.inf
+        ratio = density - model.joint_log_density(values, logs) + active.sum() * step
+    return proposed, new_logs, float(ratio) if np.isfinite(ratio) else -np.inf
+
+
+def _joint_shift(model, values, logs, cuts, sampler):
+    """Translate all liabilities and positive cuts together, keeping cut[0]=0.
+
+    Only the first positive gap changes. Along this orbit, branch increments
+    and all other gaps stay fixed. Propose the new root from its Normal prior
+    truncated to preserve observations around zero and positivity of gap[0].
+    This proposal cancels the root prior in the Hastings ratio. The remaining
+    weight is the first log-gap prior divided by its gap: the inverse gap is
+    the Jacobian when converting a density in log gap to translation units.
+    This move is unavailable with a fixed root or fixed/binary thresholds.
+    """
+    if not model.free_thresholds or model.root_fixed is not None:
+        return cuts
+    gap = cuts[1]
+    below = values[model.observed == 0]
+    above = values[model.observed == 1]
+    # Higher categories move with both of their boundaries. Only categories
+    # adjoining the anchored cut at zero add new translation constraints.
+    lower = -gap
+    if above.size:
+        lower = max(lower, -float(above.min()))
+    upper = -float(below.max()) if below.size else np.inf
+    lower = np.nextafter(lower, np.inf)  # The first gap must stay strictly positive.
+    sampler.shift_proposals += 1
+    if lower >= upper:
+        return cuts
+    delta = float(
+        sampler.sample(
+            model.priors["root_mean"] - values[model.root],
+            model.priors["root_sd"],
+            lower,
+            upper,
+        )
+    )
+    proposed = values + delta
+    new_logs = logs.copy()
+    new_logs[0] = np.log(gap + delta)
+    try:
+        candidate = cuts_from_log_gaps(new_logs)
+    except ToytreeError:
+        return cuts
+    lo, hi = model.intervals(candidate)
+    # Reject floating-point boundary crossings; never clip a joint proposal.
+    if (
+        not np.isfinite(proposed).all()
+        or np.any(proposed < lo)
+        or np.any(proposed >= hi)
+    ):
+        return cuts
+    mean, sd = model.priors["log_gap_mean"][0], model.priors["log_gap_sd"][0]
+    ratio = -0.5 * (((new_logs[0] - mean) / sd) ** 2 - ((logs[0] - mean) / sd) ** 2)
+    ratio -= new_logs[0] - logs[0]
+    if np.log(_open_uniform(sampler.rng, 1)[0]) < ratio:
+        values[:] = proposed
+        logs[:] = new_logs
+        sampler.shift_accepts += 1
+        return candidate
+    return cuts
+
+
+def _joint_scale(model, values, logs, cuts, sampler):
+    """Propose one scale change of free liabilities and gaps."""
+    sampler.scale_proposals += 1
+    # Fixed geometry sets the proposal width; no adaptation or new fit parameter.
+    dimension = model.ngroups - int(model.root_fixed is not None)
+    step = sampler.rng.normal(scale=1.0 / np.sqrt(max(1, dimension)))
+    proposed, new_logs, ratio = _scale_candidate(model, values, logs, step)
+    if np.log(_open_uniform(sampler.rng, 1)[0]) < ratio:
+        values[:] = proposed
+        logs[:] = new_logs
+        cuts = cuts_from_log_gaps(logs) if model.free_thresholds else cuts
+        sampler.scale_accepts += 1
+    return cuts
+
+
+def _joint_moves(model, values, logs, cuts, sampler):
+    """Apply the validated blocked preset in its original random-draw order."""
+    cuts = _joint_scale(model, values, logs, cuts, sampler)
+    return _joint_shift(model, values, logs, cuts, sampler)
+
+
+def _translate_subtree(model, group, values, lower, upper, sampler):
+    """Translate descendants together, changing only their incoming BM edge.
+
+    Differences on edges inside the subtree stay constant. Its incoming edge
+    supplies the Normal conditional; all observed descendants restrict the
+    translation interval. This is an exact conditional update, with no tuning.
+    """
+    indices = model.subtree(group)
+    delta = sampler.sample(
+        values[model.parent[group]] - values[group],
+        np.sqrt(model.incoming_time[group]),
+        np.max(lower[indices] - values[indices]),
+        np.min(upper[indices] - values[indices]),
+    )
+    values[indices] += delta
+    sampler.roundoff_corrections += _support_roundoff(values, lower, upper)
+
+
 def _sweep(model, values, logs, cuts, sampler):
-    """Two graph colours, a root translation, one subtree translation, then gaps."""
+    """Graph colours, root/subtree translations, gaps, and optional joint moves."""
     lower, upper = model.intervals(cuts)
     for groups in model.colors:
         means = model.conditional_means(values)
@@ -309,61 +435,44 @@ def _sweep(model, values, logs, cuts, sampler):
         values += delta
         sampler.roundoff_corrections += _support_roundoff(values, lower, upper)
     if len(model.subtree_roots):
-        group = model.subtree_roots[sampler.rng.integers(len(model.subtree_roots))]
-        indices = model.subtree(group)
-        delta = sampler.sample(
-            values[model.parent[group]] - values[group],
-            np.sqrt(model.incoming_time[group]),
-            np.max(lower[indices] - values[indices]),
-            np.min(upper[indices] - values[indices]),
-        )
-        values[indices] += delta
-        sampler.roundoff_corrections += _support_roundoff(values, lower, upper)
-    return _update_gaps(model, values, logs, sampler) if model.free_thresholds else cuts
+        # One uniformly selected subtree preserves the validated Gibbs kernel
+        # and its saved random streams, including checkpoint continuations.
+        roots = model.subtree_roots
+        group = roots[sampler.rng.integers(len(roots))]
+        _translate_subtree(model, group, values, lower, upper, sampler)
+    cuts = _update_gaps(model, values, logs, sampler) if model.free_thresholds else cuts
+    if getattr(model, "sampler", "gibbs") == "blocked":
+        cuts = _joint_moves(model, values, logs, cuts, sampler)
+    return cuts
 
 
-def sample_chains(model, *, nchains=4, nsteps=10000, burnin=2000, thin=1, seed=None):
-    """Sample independent chains, retaining incomplete draws and failure records."""
-    nchains, nsteps, burnin, thin, steps = sampling_controls(
-        nchains, nsteps, burnin, thin
-    )
-    rng = get_rng(seed)
-    seeds = rng.integers(0, np.iinfo(np.uint64).max, size=nchains, dtype=np.uint64)
-    liabilities = np.full((nchains, len(steps), model.ngroups), np.nan)
-    thresholds = np.full((nchains, len(steps), model.nstates - 1), np.nan)
-    records = []
-    for chain, chain_seed in enumerate(seeds):
-        sampler = TruncatedNormal(np.random.default_rng(int(chain_seed)))
-        saved = 0
-        completed = 0
-        error = None
-        try:
-            values, logs, cuts = _initial_state(model, sampler)
-            for step in range(nsteps):
-                cuts = _sweep(model, values, logs, cuts, sampler)
-                completed = step + 1
-                if step >= burnin and (step - burnin) % thin == 0:
-                    liabilities[chain, saved] = values
-                    thresholds[chain, saved] = cuts
-                    saved += 1
-        except (ToytreeError, FloatingPointError, ValueError) as exc:
-            error = f"{type(exc).__name__}: {exc}"
-        records.append(
-            dict(
-                chain=chain,
-                seed=int(chain_seed),
-                completed_sweeps=completed,
-                retained_draws=saved,
-                error=error,
-                conditional_proposals=sampler.proposals,
-                conditional_rejections=sampler.rejections,
-                roundoff_corrections=sampler.roundoff_corrections,
-            )
-        )
-    return dict(
-        group_liability_draws=liabilities,
-        threshold_draws=thresholds,
-        chain_diagnostics=records,
-        sample_steps=steps,
-        chain_seeds=tuple(int(s) for s in seeds),
+def sample_chains(
+    model,
+    *,
+    nchains=4,
+    nsteps=10000,
+    burnin=2000,
+    thin=1,
+    seed=None,
+    njobs=1,
+    storage_path=None,
+    checkpoint_interval=1000,
+    resume=False,
+    sampler="gibbs",
+):
+    """Sample independent chains with optional parallelism and durable storage."""
+    from toytree.pcm.src.traits._threshold_execution import execute_chains
+
+    return execute_chains(
+        model,
+        nchains=nchains,
+        nsteps=nsteps,
+        burnin=burnin,
+        thin=thin,
+        seed=seed,
+        njobs=njobs,
+        storage_path=storage_path,
+        checkpoint_interval=checkpoint_interval,
+        resume=resume,
+        sampler=sampler,
     )

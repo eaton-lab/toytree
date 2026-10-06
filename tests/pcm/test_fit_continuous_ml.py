@@ -89,14 +89,19 @@ def test_reject_invalid_model_name(tree_with_x):
         tree_with_x.pcm.fit_continuous_ml("X", model="XYZ")
 
 
-def test_aic_table_backward_compatible(tree_with_x):
-    """aic_table output remains backward compatible for AIC-only fields."""
+def test_aic_table_infers_continuous_sample_size(tree_with_x):
+    """Continuous results supply their sample size without changing AIC ranking."""
     m1 = toytree.pcm.fit_continuous_ml(tree_with_x, "X", model="BM")
     m2 = toytree.pcm.fit_continuous_ml(tree_with_x, "X", model="OU")
     tbl = toytree.pcm.aic_table([m1, m2])
     assert "AIC" in tbl.columns
     assert "weight" in tbl.columns
-    assert "AICc" not in tbl.columns
+    assert "AICc" in tbl.columns
+    assert (tbl.nobs == tree_with_x.ntips).all()
+    assert (tbl.rank_by == "AIC").all()
+    pd.testing.assert_frame_equal(
+        tbl, toytree.pcm.aic_table([m1, m2], nobs=tree_with_x.ntips),
+    )
 
 
 def test_fit_accepts_new_bounds_arg_names(tree_with_x):

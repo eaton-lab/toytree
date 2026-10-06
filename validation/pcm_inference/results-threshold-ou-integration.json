@@ -1,0 +1,451 @@
+{
+  "completed_utc": "2026-10-03T06:27:39.040190+00:00",
+  "baseline": {
+    "passed": 3250,
+    "skipped": 13,
+    "failures": 0,
+    "seconds": 2227.79
+  },
+  "first_integration": {
+    "passed": 3311,
+    "skipped": 13,
+    "failures": 1,
+    "seconds": 8100.92,
+    "failure": "Existing saved-proposal correctness test exhausted a ten-second wall budget under concurrent study load.",
+    "resolution": "Test-only allowance increased to 120 seconds, with the same numerical tolerances and work limits. Dedicated budget tests retain stopping checks. Production limits unchanged."
+  },
+  "final_integration": {
+    "passed": 3328,
+    "skipped": 13,
+    "failures": 0,
+    "seconds": 7283.15
+  },
+  "focused": {
+    "passed": 81,
+    "failures": 0,
+    "seconds": 33.14
+  },
+  "targeted_timing_rerun": {
+    "passed": 1,
+    "failures": 0,
+    "seconds": 61.54
+  },
+  "notebooks": [
+    {
+      "notebook": "docs/src/pcm-fit-discrete-threshold.ipynb",
+      "passed": true,
+      "code_cells": 27,
+      "seconds": 947.34,
+      "code_sha256": "56d70da5b02e32d2443c78b5688a15d38622d2c9dcc2d1ffc143d0209fda3793",
+      "published_markdown": "docs/pages/pcm-fit-discrete-threshold.md"
+    },
+    {
+      "notebook": "docs/src/pcm-asr-discrete-threshold.ipynb",
+      "passed": true,
+      "code_cells": 13,
+      "seconds": 202.47,
+      "code_sha256": "6c209a088ec28b3f7a0823ad889474d95ccf40824c5cd8088dc49716e8dcb236",
+      "published_markdown": "docs/pages/pcm-asr-discrete-threshold.md"
+    },
+    {
+      "notebook": "docs/src/pcm-simulate-discrete-threshold.ipynb",
+      "passed": true,
+      "code_cells": 9,
+      "seconds": 12.56,
+      "code_sha256": "7b01cb0a14247de73de593b9a418ab3bd0b3033e3dfca94a9f0430a5e073c33d",
+      "published_markdown": "docs/pages/pcm-simulate-discrete-threshold.md"
+    },
+    {
+      "notebook": "docs/src/pcm-fit-discrete-threshold-ou.ipynb",
+      "passed": true,
+      "code_cells": 15,
+      "seconds": 1097.21,
+      "code_sha256": "246e8cfe49316c77019956a08fe1336c1c8e22f5ddca37cefb2315191e6800da",
+      "published_markdown": "docs/pages/pcm-fit-discrete-threshold-ou.md"
+    },
+    {
+      "notebook": "docs/src/pcm-fit-discrete-threshold-regime.ipynb",
+      "passed": true,
+      "code_cells": 12,
+      "seconds": 818.2,
+      "code_sha256": "c49b5fa9e9d2c46445d2c2ac81c935a8a1dc9d34c5da28acd2ba9756b715e126",
+      "published_markdown": "docs/pages/pcm-fit-discrete-threshold-regime.md"
+    }
+  ],
+  "browser": [
+    {
+      "viewport": 1365,
+      "width": 1350,
+      "figures": 5,
+      "tables": 6,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 688,
+          "total": 785
+        },
+        {
+          "width": 688,
+          "total": 788
+        },
+        {
+          "width": 688,
+          "total": 799
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits with an OU liability - toytree documentation",
+      "page": "pcm-fit-discrete-threshold-ou"
+    },
+    {
+      "viewport": 700,
+      "width": 685,
+      "figures": 5,
+      "tables": 6,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 653,
+          "total": 785
+        },
+        {
+          "width": 653,
+          "total": 674
+        },
+        {
+          "width": 653,
+          "total": 788
+        },
+        {
+          "width": 653,
+          "total": 799
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits with an OU liability - toytree documentation",
+      "page": "pcm-fit-discrete-threshold-ou"
+    },
+    {
+      "viewport": 390,
+      "width": 375,
+      "figures": 5,
+      "tables": 6,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 343,
+          "total": 785
+        },
+        {
+          "width": 343,
+          "total": 674
+        },
+        {
+          "width": 343,
+          "total": 495
+        },
+        {
+          "width": 343,
+          "total": 788
+        },
+        {
+          "width": 343,
+          "total": 799
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits with an OU liability - toytree documentation",
+      "page": "pcm-fit-discrete-threshold-ou"
+    },
+    {
+      "viewport": 1365,
+      "width": 1350,
+      "figures": 4,
+      "tables": 3,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 688,
+          "total": 834
+        },
+        {
+          "width": 688,
+          "total": 814
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits in supplied evolutionary regimes - toytree documentation",
+      "page": "pcm-fit-discrete-threshold-regime"
+    },
+    {
+      "viewport": 700,
+      "width": 685,
+      "figures": 4,
+      "tables": 3,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 653,
+          "total": 834
+        },
+        {
+          "width": 653,
+          "total": 676
+        },
+        {
+          "width": 653,
+          "total": 814
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits in supplied evolutionary regimes - toytree documentation",
+      "page": "pcm-fit-discrete-threshold-regime"
+    },
+    {
+      "viewport": 390,
+      "width": 375,
+      "figures": 4,
+      "tables": 3,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 343,
+          "total": 834
+        },
+        {
+          "width": 343,
+          "total": 676
+        },
+        {
+          "width": 343,
+          "total": 814
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits in supplied evolutionary regimes - toytree documentation",
+      "page": "pcm-fit-discrete-threshold-regime"
+    },
+    {
+      "viewport": 1365,
+      "width": 1350,
+      "figures": 4,
+      "tables": 4,
+      "uncontainedTables": [],
+      "scrollableTables": [],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Simulate threshold characters - toytree documentation",
+      "page": "pcm-simulate-discrete-threshold"
+    },
+    {
+      "viewport": 700,
+      "width": 685,
+      "figures": 4,
+      "tables": 4,
+      "uncontainedTables": [],
+      "scrollableTables": [],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Simulate threshold characters - toytree documentation",
+      "page": "pcm-simulate-discrete-threshold"
+    },
+    {
+      "viewport": 390,
+      "width": 375,
+      "figures": 4,
+      "tables": 4,
+      "uncontainedTables": [],
+      "scrollableTables": [],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Simulate threshold characters - toytree documentation",
+      "page": "pcm-simulate-discrete-threshold"
+    },
+    {
+      "viewport": 1365,
+      "width": 1350,
+      "figures": 6,
+      "tables": 12,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 688,
+          "total": 853
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "page": "pcm-fit-discrete-threshold"
+    },
+    {
+      "viewport": 700,
+      "width": 685,
+      "figures": 6,
+      "tables": 12,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 653,
+          "total": 853
+        },
+        {
+          "width": 653,
+          "total": 680
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "page": "pcm-fit-discrete-threshold"
+    },
+    {
+      "viewport": 390,
+      "width": 375,
+      "figures": 6,
+      "tables": 12,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 343,
+          "total": 853
+        },
+        {
+          "width": 343,
+          "total": 680
+        },
+        {
+          "width": 343,
+          "total": 568
+        },
+        {
+          "width": 343,
+          "total": 633
+        },
+        {
+          "width": 343,
+          "total": 529
+        },
+        {
+          "width": 343,
+          "total": 381
+        },
+        {
+          "width": 343,
+          "total": 576
+        },
+        {
+          "width": 375,
+          "total": 444
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Ordered traits from a continuous liability - toytree documentation",
+      "page": "pcm-fit-discrete-threshold"
+    },
+    {
+      "viewport": 1365,
+      "width": 1350,
+      "figures": 4,
+      "tables": 6,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 688,
+          "total": 845
+        },
+        {
+          "width": 688,
+          "total": 1075
+        },
+        {
+          "width": 688,
+          "total": 1118
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+      "page": "pcm-asr-discrete-threshold"
+    },
+    {
+      "viewport": 700,
+      "width": 685,
+      "figures": 4,
+      "tables": 6,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 653,
+          "total": 845
+        },
+        {
+          "width": 653,
+          "total": 678
+        },
+        {
+          "width": 653,
+          "total": 1075
+        },
+        {
+          "width": 653,
+          "total": 1118
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+      "page": "pcm-asr-discrete-threshold"
+    },
+    {
+      "viewport": 390,
+      "width": 375,
+      "figures": 4,
+      "tables": 6,
+      "uncontainedTables": [],
+      "scrollableTables": [
+        {
+          "width": 343,
+          "total": 845
+        },
+        {
+          "width": 343,
+          "total": 678
+        },
+        {
+          "width": 343,
+          "total": 1075
+        },
+        {
+          "width": 343,
+          "total": 1118
+        },
+        {
+          "width": 343,
+          "total": 604
+        }
+      ],
+      "hasReferences": true,
+      "mathErrors": 0,
+      "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+      "page": "pcm-asr-discrete-threshold"
+    }
+  ],
+  "local_article_links": {
+    "checked": 1041,
+    "errors": []
+  },
+  "documentation_build": "Zensical build of isolated copy of current pages and navigation passed.",
+  "notes": [
+    "Notebook code was executed; subsequent changes updated explanatory prose and links only.",
+    "Optional Pyro, live-service, and opt-in performance checks retain their configured skips.",
+    "Reports retain empirical convergence failures; passing implementation tests is a different criterion."
+  ]
+}

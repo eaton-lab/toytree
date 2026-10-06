@@ -1,0 +1,18 @@
+{
+  "description": "Pre-refactor NumPy Gibbs draws for binary and ordered traits; protects exact random-stream order.",
+  "tree": "((a:.3,b:.7):.4,c:1.2);",
+  "observations": "a=0, b=nstates-1, c=missing",
+  "nstates": [
+    2,
+    3
+  ],
+  "seed": 17,
+  "nchains": 2,
+  "nsteps": 110,
+  "burnin": 21,
+  "thin": 3,
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "sampler_sha256": "c5e551051bef22020e51427f0a23b49c0b9d5e6f964488d8abceb920a9efb2f6"
+}

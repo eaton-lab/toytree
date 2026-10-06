@@ -57,7 +57,9 @@ def get_node_data(
     pd.DataFrame or pd.Series
         If a single feature is selected then a pd.Series will be
         returned with node 'idx' attributes as the index and the
-        selected feature name assigned to ``Series.name``.
+        selected feature name assigned to ``Series.name``. Feature metadata
+        is copied into ``Series.attrs["metadata"]``. For multiple features,
+        ``DataFrame.attrs["feature_metadata"]`` is keyed by feature name.
         If multiple features are selected (or None, which selects
         all features) then a pd.DataFrame is returned with tip
         node 'idx' attributes as the index and feature names as
@@ -137,6 +139,9 @@ def get_node_data(
 
         # allow pandas to infer dtype
         series = pd.Series(ofeat, name=feat)
+        metadata = tree.feature_metadata.get(feat)
+        if metadata is not None:
+            series.attrs["metadata"] = metadata
 
         # store Series to a dict
         data[feat] = series
@@ -144,7 +149,11 @@ def get_node_data(
     # if a single feature was selected return as a Series else DataFrame
     if len(features) == 1:
         return data[features[0]]
-    return pd.DataFrame(data)
+    frame = pd.DataFrame(data)
+    frame.attrs["feature_metadata"] = {
+        key: val for key, val in tree.feature_metadata.items() if key in features
+    }
+    return frame
 
 
 @add_toytree_method(ToyTree)

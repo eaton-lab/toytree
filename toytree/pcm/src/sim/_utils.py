@@ -109,19 +109,19 @@ def validate_state_labels(
     """Return unique homogeneous string or integer discrete-state labels."""
     out = list(labels)
     if len(out) != nstates:
-        raise ToytreeError("state_names length must match nstates.")
+        raise ToytreeError("state_labels length must match nstates.")
     if any(pd.isna(value) for value in out):
-        raise ToytreeError("state_names cannot contain missing values.")
+        raise ToytreeError("state_labels cannot contain missing values.")
     if any(isinstance(value, (bool, np.bool_)) for value in out):
-        raise ToytreeError("state_names cannot contain Boolean values.")
+        raise ToytreeError("state_labels cannot contain Boolean values.")
     if all(isinstance(value, str) for value in out):
         typed: list[str] | list[int] = [str(value) for value in out]
     elif all(isinstance(value, Integral) for value in out):
         typed = [int(value) for value in out]
     else:
-        raise ToytreeError("state_names must be all strings or all integers.")
+        raise ToytreeError("state_labels must be all strings or all integers.")
     if len(set(typed)) != len(typed):
-        raise ToytreeError("state_names must be unique.")
+        raise ToytreeError("state_labels must be unique.")
     return typed
 
 

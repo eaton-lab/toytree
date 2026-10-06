@@ -408,7 +408,7 @@ def gradient_canvas_factory() -> Callable[[], object]:
         tree.pcm.simulate_discrete_trait(
             3,
             name="X",
-            state_names="ABC",
+            state_labels="ABC",
             inplace=True,
             seed=123,
         )

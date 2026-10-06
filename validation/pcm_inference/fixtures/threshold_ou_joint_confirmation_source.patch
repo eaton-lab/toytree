@@ -1,0 +1,32 @@
+--- a/toytree/pcm/src/traits/_threshold_ou_model.py
++++ b/toytree/pcm/src/traits/_threshold_ou_model.py
+@@ -319,16 +319,14 @@
+         self.neighbor_row = np.r_[p, c]
+         self.neighbor_column = np.r_[c, p]
+         self.neighbor_weight = np.r_[wp * self.a, wc * self.a]
+-        # Empty-edge bincounts default to integers. Keep real weights so a
+-        # contracted all-zero tree retains fractional root-prior contributions.
+         self.total_weight = np.bincount(
+             np.r_[p, c], weights=np.r_[wp * self.a**2, wc], minlength=self.ngroups
+-        ).astype(float, copy=False)
++        )
+         self.linear_weight = np.bincount(
+             np.r_[p, c],
+             weights=np.r_[-wp * self.a * self.b, wc * self.b],
+             minlength=self.ngroups,
+-        ).astype(float, copy=False)
++        )
+         self.prior_weight = np.zeros(self.ngroups)
+         if self.root_model == "prior":
+             weight = scale[self.root] / self.priors["root_sd"] ** 2
+--- a/validation/pcm_inference/threshold_ou_joint_study.py
++++ b/validation/pcm_inference/threshold_ou_joint_study.py
+@@ -163,8 +163,6 @@
+         if bulk
+         else None,
+         probabilities_passed=bool(record.get("complete"))
+-        and not record.get("error")
+-        and "probability_diagnostics" in record
+         and all(r["status"] == "passed" for r in probabilities),
+         probability_check_failures=sum(r["status"] != "passed" for r in probabilities),
+         undefined_probability_mcse=sum(

@@ -29,7 +29,7 @@ def tree_data_fit(
         seed=123,
         as_int=True,
         set_tip_index=True,
-        state_names=range(2),
+        state_labels=range(2),
     )
     tree = add_feature_from_tip_series(
         tree=tree,
@@ -234,6 +234,7 @@ def test_irreversible_maps_follow_q_and_carry_root_prior():
         nstates=2,
         model="ARD",
         fixed_rates=rates,
+        state_labels=[0, 1],
         root_prior=[1.0, 0.0],
     )
     out = tree.pcm.simulate_stochastic_map(
@@ -409,3 +410,26 @@ def test_requires_model_fit(tree_data_fit):
     tree, _, _ = tree_data_fit
     with pytest.raises(ToytreeError):
         tree.pcm.simulate_stochastic_map(data="X", model_fit=None)
+
+
+@pytest.mark.parametrize("engine", ["uniformization", "rejection"])
+def test_mapping_uses_canonical_qmatrix(tree_data_fit, engine):
+    """Reusing the fitted generator preserves maps without a second rate field."""
+    tree, data, fit = tree_data_fit
+    fixed_fit = tree.pcm.fit_discrete_ctmc(
+        data, nstates=fit.nstates, model=fit.model,
+        state_labels=fit.state_labels, fixed_rates=fit.qmatrix,
+        root_prior=fit.root_prior,
+    )
+    assert not hasattr(fit, "relative_rates")
+    assert not hasattr(fixed_fit, "relative_rates")
+    np.testing.assert_allclose(fixed_fit.qmatrix, fit.qmatrix)
+    assert fixed_fit.log_likelihood == pytest.approx(fit.log_likelihood)
+    expected = tree.pcm.simulate_stochastic_map(
+        data=data, model_fit=fit, seed=31, engine=engine,
+    )
+    actual = tree.pcm.simulate_stochastic_map(
+        data=data, model_fit=fixed_fit, seed=31, engine=engine,
+    )
+    pd.testing.assert_frame_equal(actual.segments, expected.segments)
+    pd.testing.assert_frame_equal(actual.node_states, expected.node_states)

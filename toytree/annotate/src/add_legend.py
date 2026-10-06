@@ -405,9 +405,13 @@ def add_legend_from_annotation_marker(tree, axes, mark, *, labels=None, **kwargs
         raise ValueError("labels must contain one label per mapped category.")
     strings = np.array([str(i) for i in metadata["values"]])
     entries = []
-    for name, category in zip(names, categories):
-        idx = np.flatnonzero((strings == category) & ~metadata["missing"])[0]
-        entries.append((name, metadata["colors"][idx]))
+    for category_index, (name, category) in enumerate(zip(names, categories)):
+        if metadata.get("category_colors") is not None:
+            color = metadata["category_colors"][category_index]
+        else:
+            idx = np.flatnonzero((strings == category) & ~metadata["missing"])[0]
+            color = metadata["colors"][idx]
+        entries.append((name, color))
     # Copy the source's uniform outline style, then apply user overrides.
     # Category fills come from the saved mapping; source fonts and per-node
     # size / shape / opacity mappings do not belong in a categorical color key.

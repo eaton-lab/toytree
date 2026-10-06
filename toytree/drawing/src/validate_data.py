@@ -261,7 +261,7 @@ def validate_colors(
         tips_only = kwargs.pop("tips_only", False)
         values = (
             tree.get_tip_data(feature) if tips_only else tree.get_node_data(feature)
-        ).to_numpy()
+        )
         colors = _map_color_values(values, metadata=color_mapping, **kwargs)
         color_mapping["feature"] = feature
         return colors

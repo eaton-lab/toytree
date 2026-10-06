@@ -1,0 +1,1122 @@
+{
+  "complete": 24,
+  "converged": 24,
+  "reference": {
+    "mean": -0.09420740261613322,
+    "probability": 0.00923384722311525,
+    "quadrature_error": 8.790930534634975e-14,
+    "variance": 0.20989081534695697
+  },
+  "replicates": [
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 5.363059993999999,
+      "draw_sha256": "bb5280bf009fcea533a32fdf302d7f805b2b7390981005b4c98b5d8f5bf0c7ae",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.004109108273947706,
+            0.0037923292390245255,
+            0.00038393154914534357
+          ],
+          "probabilities": [
+            0.5618179867169825,
+            0.4180123007957533,
+            0.0201697124872643
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008347001943487631,
+            0.008116614143919435,
+            0.00227258953226638
+          ],
+          "probabilities": [
+            0.5735416666666666,
+            0.405,
+            0.021458333333333333
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 0
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 3.3811523020000003,
+      "draw_sha256": "8e2107fd94ad1131991070ba19f0a628b496f598e3a441af72caaf9a740940fb",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.003996391905065157,
+            0.003690438721473094,
+            0.00036637807465415823
+          ],
+          "probabilities": [
+            0.5711720261946066,
+            0.4094010930737961,
+            0.0194268807315974
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.0085448363076378,
+            0.00833102624782877,
+            0.002105350403773128
+          ],
+          "probabilities": [
+            0.5733333333333334,
+            0.40520833333333334,
+            0.021458333333333333
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 1
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 9.902579017,
+      "draw_sha256": "ae41da7b6c862250b04907738d319f6bd8dc8071928c3513714339b9861038ac",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.004067297312578107,
+            0.003755825951664108,
+            0.00035762936848349755
+          ],
+          "probabilities": [
+            0.5672994535477643,
+            0.4132847941421518,
+            0.019415752310083738
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008945485926615654,
+            0.008365297946230416,
+            0.0020246502255705035
+          ],
+          "probabilities": [
+            0.5716666666666667,
+            0.4091666666666667,
+            0.019166666666666665
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 2
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 9.903943124,
+      "draw_sha256": "a123abcf3f13ac52206096fffde0191dbcc652545e3b76f76edc57fe44edb288",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.0037751386001075656,
+            0.003461166262443181,
+            0.0003766290835085872
+          ],
+          "probabilities": [
+            0.56555013573703,
+            0.4146346614246394,
+            0.019815202838330652
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008624445692265729,
+            0.008368252116083554,
+            0.0020040357352902115
+          ],
+          "probabilities": [
+            0.5722916666666666,
+            0.408125,
+            0.019583333333333335
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 3
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 5.734675568,
+      "draw_sha256": "28f6c124ebbea89b0cefbf7bba779c97d10cca045e67361cedf95cf7beecb284",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.004072286358046354,
+            0.003772919059814109,
+            0.00036072630500954016
+          ],
+          "probabilities": [
+            0.570001959386023,
+            0.4106311901192791,
+            0.019366850494697847
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008499034377722993,
+            0.008347825611367944,
+            0.0018846350903402027
+          ],
+          "probabilities": [
+            0.576875,
+            0.4064583333333333,
+            0.016666666666666666
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 4
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 3.588658724,
+      "draw_sha256": "b4781c608c54b333591a8c9de5656e5789ce3a0e9ea7bac1b1f471aa5fe316e9",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.004217804660823912,
+            0.0038841898178621336,
+            0.00037917675112466805
+          ],
+          "probabilities": [
+            0.5737443559572005,
+            0.4069179153884608,
+            0.01933772865433861
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008547852018652862,
+            0.008273565839366954,
+            0.0020876891988700595
+          ],
+          "probabilities": [
+            0.5710416666666667,
+            0.408125,
+            0.020833333333333332
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 5
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 3.9062554780000003,
+      "draw_sha256": "595e4df758e8f2b9acf101d1ccb4d3b36ce4d959940c4c4bbffac3343aacdbc9",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.0040729599908856055,
+            0.0037681261778660866,
+            0.00036040176952793984
+          ],
+          "probabilities": [
+            0.5731300611910091,
+            0.40754057527355186,
+            0.01932936353543902
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008785219341310326,
+            0.008420209370436504,
+            0.0019094686459389888
+          ],
+          "probabilities": [
+            0.5722916666666666,
+            0.40958333333333335,
+            0.018125
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 6
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 3.0091555220000004,
+      "draw_sha256": "b6bbc3dbe3d47f9cbdbb0c4e80dffead8e09f607ce17a121f3721be909fbb109",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.0038176569031597787,
+            0.0035069966864410794,
+            0.0003691041532701552
+          ],
+          "probabilities": [
+            0.5695940165713073,
+            0.411064232943861,
+            0.019341750484831704
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008643060312848732,
+            0.008258061623732433,
+            0.00210256077749128
+          ],
+          "probabilities": [
+            0.5714583333333333,
+            0.4066666666666667,
+            0.021875
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 7
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 9.011424680000001,
+      "draw_sha256": "0833473057a4a68cececdf13d8991141ee16e4d591a23710065fb710304cddc3",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.004038058369971029,
+            0.003722128427352786,
+            0.0003706628821553716
+          ],
+          "probabilities": [
+            0.5671343513504088,
+            0.41353412750209273,
+            0.019331521147498445
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008867902855142665,
+            0.008736609476930751,
+            0.0019618757785041796
+          ],
+          "probabilities": [
+            0.569375,
+            0.411875,
+            0.01875
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 8
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 5.092025751000001,
+      "draw_sha256": "5fe9b3bf6b2554bc61ebf4ff54474b7ef3a03c7e2c42cf350c1e37e196cb0563",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.003913067868088919,
+            0.0036019880678675067,
+            0.00037698378529949346
+          ],
+          "probabilities": [
+            0.5698046021896032,
+            0.4106582797809539,
+            0.019537118029443013
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008402291360602403,
+            0.008254679960070208,
+            0.0020126409252061617
+          ],
+          "probabilities": [
+            0.5804166666666667,
+            0.40020833333333333,
+            0.019375
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 9
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 3.1276969050000005,
+      "draw_sha256": "9e39354f77e8ccdb392d976df2067e1259a3f20e321a6097083791f8e5f2a48a",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.0038823854772535773,
+            0.003579157359753679,
+            0.0003624341487909624
+          ],
+          "probabilities": [
+            0.5708326446633841,
+            0.40993606333282373,
+            0.019231292003792082
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008628934456775584,
+            0.008285374161187922,
+            0.0019935840170406485
+          ],
+          "probabilities": [
+            0.57125,
+            0.40979166666666667,
+            0.018958333333333334
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 10
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 2.918300132999999,
+      "draw_sha256": "4d83c7355a41fbcdaf536c14e779fa614860b35305b26fcc6ae3ddd2fb6ff6f8",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.00392158217462712,
+            0.003624639409323629,
+            0.00034663577202682336
+          ],
+          "probabilities": [
+            0.5712689023043961,
+            0.4099881099056162,
+            0.01874298778998781
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008503820698100895,
+            0.008230055274520467,
+            0.0022008617981691776
+          ],
+          "probabilities": [
+            0.5664583333333333,
+            0.411875,
+            0.021666666666666667
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 11
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 9.978540424000002,
+      "draw_sha256": "e7380037f4ad933bd7957fd4a56c544a7f983b28acf59c1dbdb0189439853939",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.003856868206727463,
+            0.0035563798564517695,
+            0.00036670332856689723
+          ],
+          "probabilities": [
+            0.5697917681416589,
+            0.410504463198531,
+            0.0197037686598101
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008450159249049403,
+            0.008173739975537175,
+            0.0020627073187447545
+          ],
+          "probabilities": [
+            0.5822916666666667,
+            0.39958333333333335,
+            0.018125
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 12
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 10.550610472000002,
+      "draw_sha256": "c9b949db7d58e131e4f8506561069e67219d24220bb01fe6675a57c5c7da27e9",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.003950978421539656,
+            0.00364139640462755,
+            0.00036240498941997757
+          ],
+          "probabilities": [
+            0.5670122060977946,
+            0.4134549471744371,
+            0.01953284672776841
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.00843935838775973,
+            0.008251611907153898,
+            0.0020702050589077974
+          ],
+          "probabilities": [
+            0.5645833333333333,
+            0.41625,
+            0.019166666666666665
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 13
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 2.935091688,
+      "draw_sha256": "f502525d80bd719271f5bf30f89e9e62642acf63242f34ac6dd90dfcd31683d2",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.0038432628986689176,
+            0.0035454184935352967,
+            0.0003536372500151095
+          ],
+          "probabilities": [
+            0.5746024642139299,
+            0.4064844393314631,
+            0.01891309645460707
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008415680000444186,
+            0.008314137844747741,
+            0.0017389903017304296
+          ],
+          "probabilities": [
+            0.5810416666666667,
+            0.4041666666666667,
+            0.014791666666666667
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 14
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 3.0718098229999953,
+      "draw_sha256": "fa87dd6b55823a749fcb423a3966156acddc895ce9a9f734028162c8b6893df1",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.003941425106014924,
+            0.003648408953953723,
+            0.0003457020078665628
+          ],
+          "probabilities": [
+            0.5678990693284719,
+            0.4128343869919795,
+            0.019266543679548644
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008369863660923673,
+            0.008080796082971886,
+            0.0019963814650332287
+          ],
+          "probabilities": [
+            0.56,
+            0.4214583333333333,
+            0.018541666666666668
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 15
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 3.131158516999996,
+      "draw_sha256": "0eedbff6d4667f35682a98d2e3a206142e759eacc1b0d3ee7d2fd54de1001a50",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.003748351500064182,
+            0.003447178426439184,
+            0.0003597493319385399
+          ],
+          "probabilities": [
+            0.5626295154989398,
+            0.4177412854289079,
+            0.019629199072152284
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008166368493040138,
+            0.007879952536500798,
+            0.0020286412163532165
+          ],
+          "probabilities": [
+            0.5629166666666666,
+            0.41791666666666666,
+            0.019166666666666665
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 16
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 7.360464516,
+      "draw_sha256": "a4813981bf5f0df4ca35f8c6e4b21c4ac5c2b15872214b2557f7656d4b3be09d",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.003908824060195843,
+            0.003599937148868142,
+            0.00036393773290056234
+          ],
+          "probabilities": [
+            0.5726450291085806,
+            0.40786443513163284,
+            0.019490535759786445
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008674355903938938,
+            0.008446633271358833,
+            0.002366204376885709
+          ],
+          "probabilities": [
+            0.575,
+            0.40041666666666664,
+            0.024583333333333332
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 17
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 3.223781281000001,
+      "draw_sha256": "c11e1d79d02989672b7888db67f25442bc5254644f52f9c17c7b5e7967cc4145",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.0038782707893004376,
+            0.003583502427650698,
+            0.00035864643795470734
+          ],
+          "probabilities": [
+            0.5707057547601436,
+            0.40984484660950354,
+            0.019449398630352853
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.00860913290944807,
+            0.00843033323580891,
+            0.0021946424023852554
+          ],
+          "probabilities": [
+            0.5733333333333334,
+            0.4035416666666667,
+            0.023125
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 18
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 9.250028251000003,
+      "draw_sha256": "017505e8809c56e4f6b09b6e7c8d7b1b6428487ae36a3229319e9a5b212b60e2",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.003956845895401523,
+            0.003649368557014816,
+            0.0003674936117001516
+          ],
+          "probabilities": [
+            0.5714319582025164,
+            0.4091815208128112,
+            0.01938652098467246
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008587700337930122,
+            0.008394385510698769,
+            0.0018164266926049212
+          ],
+          "probabilities": [
+            0.5710416666666667,
+            0.41333333333333333,
+            0.015625
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 19
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 6.450203833000003,
+      "draw_sha256": "2d99bd99e6abb3ebc99b2aa3d4997e79d240d68528c0ff275036591638f7a1a2",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.0037927445837343796,
+            0.0035045728131353456,
+            0.00035164595435697657
+          ],
+          "probabilities": [
+            0.5645337468152559,
+            0.41582102795483816,
+            0.019645225229905895
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008328100816409107,
+            0.007913007230088585,
+            0.002041689791421271
+          ],
+          "probabilities": [
+            0.559375,
+            0.420625,
+            0.02
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 20
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 6.216081861999996,
+      "draw_sha256": "7ec5fec934c31ea2ea65633c609d806f4a349d599b06e764d6e884125a3b7287",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.004025065268373558,
+            0.003723486449387012,
+            0.00035079855269063104
+          ],
+          "probabilities": [
+            0.5743060661215255,
+            0.40687774204880134,
+            0.018816191829673163
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.008700206102382053,
+            0.008536090093475111,
+            0.0020789471457271173
+          ],
+          "probabilities": [
+            0.57375,
+            0.408125,
+            0.018125
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 21
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 8.013196728000004,
+      "draw_sha256": "2517a92129c456fad793bc6a44acfd5291e0095f7017dbbc3df71af055479406",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.004038504731209425,
+            0.0037127423232292023,
+            0.00038590031171203975
+          ],
+          "probabilities": [
+            0.5646372801022246,
+            0.41576765623454,
+            0.019595063663235417
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.00871523524615645,
+            0.008670752432255275,
+            0.0020503388678835524
+          ],
+          "probabilities": [
+            0.5575,
+            0.4222916666666667,
+            0.02020833333333333
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 22
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "cpu_seconds": 8.086276317,
+      "draw_sha256": "98ea34033b417d89d42fc7b2a92997cf92a2fcdf0e9c1208b20b4d92dde96557",
+      "estimators": {
+        "conditional": {
+          "mcse": [
+            0.0041547008582914335,
+            0.003843932877456448,
+            0.0003617877486687604
+          ],
+          "probabilities": [
+            0.5744939973855547,
+            0.4067348175848521,
+            0.018771185029593185
+          ],
+          "status": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        },
+        "indicator": {
+          "mcse": [
+            0.009330211963909398,
+            0.00878654551243564,
+            0.002126168394879283
+          ],
+          "probabilities": [
+            0.5660416666666667,
+            0.4116666666666667,
+            0.022291666666666668
+          ],
+          "status": [
+            "check_mixing",
+            "check_mixing",
+            "passed"
+          ]
+        }
+      },
+      "replicate": 23
+    }
+  ],
+  "source_sha256": [
+    "4dc3cc1ffde6d0e8c7f9269e57198f30011bb9b68f64d330b54b74d5e5f6be5a"
+  ],
+  "spec": {
+    "burnin": 300,
+    "cuts": [
+      0.0,
+      0.8
+    ],
+    "nchains": 4,
+    "nsteps": 1500,
+    "observed": [
+      0,
+      1,
+      2
+    ],
+    "replicates": 24,
+    "root_mean": -0.2,
+    "root_sd": 2.0,
+    "seed_family": 61326,
+    "thin": 1,
+    "tree": "(a:.2,b:.7,c:1.4);"
+  },
+  "summary": {
+    "conditional": {
+      "bias": [
+        0.0012080784868691806,
+        -0.001113297774482401,
+        -9.478071238705635e-05
+      ],
+      "empirical_sd": [
+        0.0037162442080521775,
+        0.0034753946426895727,
+        0.00033101655312063496
+      ],
+      "max_abs_standardized_error": 2.1262431387471437,
+      "rms_reported_mcse": [
+        0.003959335387978489,
+        0.003652514518830417,
+        0.00036428490792211416
+      ],
+      "rmse": [
+        0.0038333390604109656,
+        0.0035797394495970486,
+        0.00033762381967529525
+      ],
+      "undefined_mcse": 0
+    },
+    "indicator": {
+      "bias": [
+        0.002492897170772848,
+        -0.0026656552266467438,
+        0.0001727580558736147
+      ],
+      "empirical_sd": [
+        0.006551257767509436,
+        0.006493876937248443,
+        0.002281901681011595
+      ],
+      "max_abs_standardized_error": 2.69602024265013,
+      "rms_reported_mcse": [
+        0.008591779328296984,
+        0.008330513206546606,
+        0.0020514508621760404
+      ],
+      "rmse": [
+        0.006880786573959789,
+        0.006893406552179965,
+        0.0022405265357941257
+      ],
+      "undefined_mcse": 0
+    }
+  },
+  "target": [
+    0.5682102278292271,
+    0.41230975244886897,
+    0.019480019721904163
+  ]
+}

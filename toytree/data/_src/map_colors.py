@@ -107,9 +107,9 @@ def get_color_mapped_feature(
         )
     try:
         if tips_only:
-            values = tree.get_tip_data(feature).values
+            values = tree.get_tip_data(feature)
         else:
-            values = tree.get_node_data(feature).values
+            values = tree.get_node_data(feature)
     except Exception as exc:
         raise ToytreeError(f"feature '{feature}' not in tree.features.") from exc
     return get_color_mapped_values(
@@ -203,7 +203,15 @@ def _map_color_values(
             "Enter a Series or Sequence."
         )
 
+    from toytree.data._src.metadata import metadata_from_data, validate_feature_values
+
+    source_metadata = metadata_from_data(data) or {}
+    state_labels = source_metadata.get("state_labels")
+    if source_metadata.get("value_kind") == "probabilities":
+        state_labels = None
     values = _coerce_values_data(data)
+    if state_labels is not None:
+        validate_feature_values(values, source_metadata)
     values = np.asarray(values, dtype=object)
     if values.size == 0:
         return np.array([], dtype=object)
@@ -250,13 +258,22 @@ def _map_color_values(
             msg = "Invalid colormap arg for (feature, colormap) input.\n"
             raise ToytreeError(msg + CMAP_ERROR) from exc
 
+    def category_codes(valid_values):
+        if state_labels is not None:
+            lookup = {value: i for i, value in enumerate(state_labels)}
+            return (
+                np.asarray([str(v) for v in state_labels], dtype=object),
+                np.asarray([lookup[v] for v in valid_values], dtype=int),
+            )
+        return np.unique(
+            np.asarray([str(v) for v in valid_values], dtype=object),
+            return_inverse=True,
+        )
+
     if isinstance(cmap, toyplot.color.CategoricalMap):
         valid_values = np.asarray(values[valid_mask], dtype=object)
-        if valid_values.size:
-            categories, valid_codes = np.unique(
-                np.array([str(i) for i in valid_values], dtype=object),
-                return_inverse=True,
-            )
+        if valid_values.size or state_labels is not None:
+            categories, valid_codes = category_codes(valid_values)
         else:
             categories = np.array([], dtype=object)
             valid_codes = np.array([], dtype=int)
@@ -288,11 +305,8 @@ def _map_color_values(
 
     elif isinstance(cmap, toyplot.color.Palette):
         valid_values = np.asarray(values[valid_mask], dtype=object)
-        if valid_values.size:
-            categories, valid_codes = np.unique(
-                np.array([str(i) for i in valid_values], dtype=object),
-                return_inverse=True,
-            )
+        if valid_values.size or state_labels is not None:
+            categories, valid_codes = category_codes(valid_values)
         else:
             categories = np.array([], dtype=object)
             valid_codes = np.array([], dtype=int)
@@ -306,14 +320,13 @@ def _map_color_values(
 
     else:
         try:
+            if state_labels is not None:
+                raise TypeError("Declared categorical states use their stored order.")
             cvalues = np.asarray(values, dtype=float)
         except (TypeError, ValueError):
             valid_values = np.asarray(values[valid_mask], dtype=object)
-            if valid_values.size:
-                categories, valid_codes = np.unique(
-                    np.array([str(i) for i in valid_values], dtype=object),
-                    return_inverse=True,
-                )
+            if valid_values.size or state_labels is not None:
+                categories, valid_codes = category_codes(valid_values)
             else:
                 categories = np.array([], dtype=object)
                 valid_codes = np.array([], dtype=int)
@@ -338,6 +351,11 @@ def _map_color_values(
                     reverse=reverse,
                 )
 
+        if state_labels is not None:
+            if cmap.domain.min is None:
+                cmap.domain.min = 0
+            if cmap.domain.max is None:
+                cmap.domain.max = max(1, len(state_labels) - 1)
         valid_cvalues = np.asarray(cvalues[valid_mask])
         if valid_cvalues.size:
             if cmap.domain.min is None:
@@ -351,7 +369,15 @@ def _map_color_values(
     else:
         colors[missing_mask] = cmap.color(nan_value)
     if metadata is not None:
+        category_colors = None
+        if categories is not None:
+            category_colors = (
+                np.asarray([cmap.color(i) for i in range(len(categories))])
+                if isinstance(cmap, toyplot.color.Palette)
+                else cmap.colors(np.arange(len(categories)))
+            )
         metadata.update(
+            category_colors=category_colors,
             colormap=deepcopy(cmap),
             categorical=categories is not None,
             categories=None if categories is None else categories.copy(),

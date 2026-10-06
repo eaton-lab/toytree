@@ -44,8 +44,8 @@ A zero between states 1 and 4, or between 2 and 3, forbids an **instantaneous si
 
 ```python
 tree = toytree.rtree.unittree(48, treeheight=3, seed=701)
-state_names = {'defence': ['absent', 'present'], 'habitat': ['open', 'closed']}
-names = tuple(state_names)
+state_labels = {'defence': ['absent', 'present'], 'habitat': ['open', 'closed']}
+names = tuple(state_labels)
 params = np.array([
     [0, 0.15, 0.15, 0],
     [1.2, 0, 0, 1.2],
@@ -54,7 +54,7 @@ params = np.array([
 ])
 root_prior = np.full(4, 0.25)
 truth = tree.pcm.simulate_discrete_correlated_trait(
-    model='dependent', params=params, names=names, state_names=state_names,
+    model='dependent', params=params, names=names, state_labels=state_labels,
     root_prior=root_prior, seed=702)
 observed = truth.iloc[:tree.ntips].copy()
 ```
@@ -71,7 +71,7 @@ colors = ['#66c2a5', '#fc8d62']
 canvas, axes, mark = tree.draw(width=860, height=440, layout='d',
     tip_labels=False, scale_bar=True, label='Observed paired characters at tips')
 for offset, name in [(12, 'defence'), (36, 'habitat')]:
-    tip_colors = [colors[state_names[name].index(value)] for value in observed[name]]
+    tip_colors = [colors[state_labels[name].index(value)] for value in observed[name]]
     tree.annotate.add_tip_tiles(axes, offset=offset, depth=18, color=tip_colors)
     axes.text(0, 0, name, style={
         'fill': 'black', 'text-anchor': 'end', 'baseline-shift': -(offset + 9),
@@ -200,13 +200,13 @@ The independent model has four free rates: defence gain and loss, and the two di
 
 We use the same explicit uniform **joint root prior** for both candidates. This distributes prior mass across combinations before seeing the tip data. It is separate from Q's stationary frequencies and from the posterior root probabilities obtained after conditioning. `root_prior='stationary'` instead derives a unique stationary distribution from Q; a numeric vector supports a specified biological root hypothesis. Match this choice when comparing models or software.
 
-The data can be a two-column DataFrame or a pair of existing tree feature names. Labeled rows align by exact tip or node identity, including when reordered below. Duplicate or ambiguous identities raise an error. Missing components are marginalized, and an observed internal component becomes fixed evidence with a warning. Supply `state_names` whenever a modeled category is absent in the sample; the order must describe the intended model, not just the categories that happened to appear.
+The data can be a two-column DataFrame or a pair of existing tree feature names. Labeled rows align by exact tip or node identity, including when reordered below. Duplicate or ambiguous identities raise an error. Missing components are marginalized, and an observed internal component becomes fixed evidence with a warning. Supply `state_labels` whenever a modeled category is absent in the sample; the order must describe the intended model, not just the categories that happened to appear.
 
 
 ```python
 fits = {
     model: tree.pcm.fit_discrete_correlated_ctmc(
-        observed.iloc[::-1], model=model, state_names=state_names,
+        observed.iloc[::-1], model=model, state_labels=state_labels,
         root_prior=root_prior, nstarts=10, seed=703)
     for model in ['independent', 'dependent']
 }
@@ -1312,13 +1312,13 @@ null_params = np.array([
     [0, 0.5, 0.4, 0],
 ])
 null_data = null_tree.pcm.simulate_discrete_correlated_trait(
-    model='independent', params=null_params, names=names, state_names=state_names,
+    model='independent', params=null_params, names=names, state_labels=state_labels,
     root_prior=root_prior, tips_only=True, seed=712)
 canvas, axes, mark = null_tree.draw(width=820, height=390, layout='d',
     tip_labels=False, scale_bar=True, label='A realization of independent evolution')
 for offset, name in [(12, 'defence'), (36, 'habitat')]:
     null_tree.annotate.add_tip_tiles(axes, offset=offset, depth=18,
-        color=[colors[state_names[name].index(value)] for value in null_data[name]])
+        color=[colors[state_labels[name].index(value)] for value in null_data[name]])
     axes.text(0, 0, name, style={
         'fill': 'black', 'text-anchor': 'end', 'baseline-shift': -(offset + 9),
         '-toyplot-anchor-shift': -15});
@@ -1443,7 +1443,7 @@ modules["toyplot.coordinates.Axis"] = (
 
 ```python
 null_fits = [null_tree.pcm.fit_discrete_correlated_ctmc(
-    null_data, model=model, state_names=state_names, root_prior=root_prior,
+    null_data, model=model, state_labels=state_labels, root_prior=root_prior,
     nstarts=10, seed=713) for model in ['independent', 'dependent']]
 null_comparison = toytree.pcm.aic_table(null_fits, nobs=null_tree.ntips)
 null_comparison[['model', 'loglik', 'k', 'dAIC', 'weight_AIC', 'converged']]
@@ -1523,7 +1523,7 @@ fixed = np.full((4, 4), np.nan)
 fixed[2, 0] = 0.0
 fixed[3, 1] = 0.0
 irreversible = tree.pcm.fit_discrete_correlated_ctmc(
-    observed, model='dependent', state_names=state_names, fixed_rates=fixed,
+    observed, model='dependent', state_labels=state_labels, fixed_rates=fixed,
     root_prior=root_prior, nstarts=10, seed=721)
 pd.Series({'free rates': irreversible.nparams,
            'log likelihood': irreversible.log_likelihood,

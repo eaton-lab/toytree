@@ -913,6 +913,7 @@ def simulate_stochastic_map(
     if eng not in {"uniformization", "rejection"}:
         raise ToytreeError("engine must be one of: 'uniformization', 'rejection'")
 
+    model_fit._validate_qmatrix_labels()
     series = _coerce_series_to_all_nodes(tree, data)
     _validate_state_types(series)
     fit_data = _normalize_integer_float_states(series)
@@ -922,15 +923,15 @@ def simulate_stochastic_map(
         data=fit_data,
         nstates=int(model_fit.nstates),
         model=model_fit.model,
-        fixed_rates=model_fit.relative_rates,
+        fixed_rates=model_fit.qmatrix,
         root_prior=model_fit.root_prior,
         rate_scalar=1.0,
-        state_names=model_fit.state_labels,
+        state_labels=model_fit.state_labels,
     )
 
     qmatrix = np.array(model_fit.qmatrix, dtype=float)
     state_labels = list(model_fit.state_labels)
-    if tuple(fitter.state_names) != tuple(state_labels):
+    if tuple(fitter.state_labels) != tuple(state_labels):
         raise ToytreeError(
             "mapping observations must use the same state labels and ordering "
             "as model_fit"

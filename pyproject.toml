@@ -104,12 +104,14 @@ line-ending = "auto"
 minversion = "7.0"
 testpaths = ["tests"]
 python_files = ["test_*.py"]
-addopts = "-ra"
+# Research-only threshold experiments remain explicitly runnable with -m.
+addopts = "-ra -m 'not threshold_research'"
 filterwarnings = [
     "ignore::DeprecationWarning:jupyter_client.*",
     "ignore::DeprecationWarning:reportlab.*",
 ]
 markers = [
+    "threshold_research: archived threshold algorithms and historical experiment replay (opt in with -m threshold_research)",
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks tests requiring optional external tools/deps",
 ]

@@ -31,7 +31,7 @@ These methods ask how characters change along branches. Choose from the observat
 | What are the rates and directions of change among categories? | One categorical trait, such as habitat or presence/absence | [`fit_discrete_ctmc`](pcm-fit-discrete.md): ER, SYM, and ARD transition-rate models |
 | Could unobserved rate variation explain a categorical character's evolution? | One categorical trait; rate regimes are unobserved | [`fit_discrete_hidden_ctmc`](pcm-fit-discrete-hidden.md): hidden-rate CTMC models |
 | Does one character's transition rate depend on another character's state? | Two binary characters | [`fit_discrete_correlated_ctmc`](pcm-fit-discrete-correlated.md): independent versus dependent rates |
-| Could ordered categories reflect an underlying continuous propensity? | One ordered categorical character | [`fit_discrete_threshold_mcmc`](pcm-fit-discrete-threshold.md): BM liability and posterior inference |
+| Could ordered categories reflect an underlying continuous propensity? | One ordered categorical character | [`fit_discrete_threshold_mcmc`](pcm-fit-discrete-threshold.md): BM or [OU liability](pcm-fit-discrete-threshold-ou.md), including [supplied optima regimes](pcm-fit-discrete-threshold-regime.md) |
 
 Hidden-rate models introduce unobserved rate regimes; threshold models introduce a continuous liability whose position determines the category. These are different hypotheses. Likewise, supplied-regime models use branch assignments provided by the user; they do not discover regime locations.
 

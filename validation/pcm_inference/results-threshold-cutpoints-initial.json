@@ -1,0 +1,94 @@
+{
+  "summary": {
+    "exhausted": 0,
+    "grid_changes": 78,
+    "max_acceptance_error": 1.8058288198119499e-10,
+    "max_log_ratio_error": 0.0004984734999808893,
+    "max_loglik_error": 0.0007995974302019704,
+    "missing": 0,
+    "pairs": 352,
+    "passed_pairs": 348,
+    "passed_points": 359,
+    "points": 363,
+    "seconds": 22.29265302652493
+  },
+  "failed_points": [
+    {
+      "case": "zero_observation",
+      "cohort": "designed",
+      "gap": 1e-14,
+      "grid_signature": [
+        9,
+        12.997720664471903,
+        9
+      ],
+      "id": "zero_observation/0",
+      "log_likelihood": -67.03864093562716,
+      "loglik_error": 0.0007995974302019704,
+      "passed": false,
+      "reason": "resolution, domain and tail checks passed",
+      "reference": -67.03944053305736,
+      "reference_relative_error": 1.1102230246251567e-14,
+      "seconds": 0.04713448230177164,
+      "status": "converged"
+    },
+    {
+      "case": "zero_observation",
+      "cohort": "designed",
+      "gap": 5.757129508131633e-14,
+      "grid_signature": [
+        9,
+        12.7162289396693,
+        9
+      ],
+      "id": "zero_observation/1",
+      "log_likelihood": -63.537762933211525,
+      "loglik_error": 0.0003011239302210811,
+      "passed": false,
+      "reason": "resolution, domain and tail checks passed",
+      "reference": -63.538064057141746,
+      "reference_relative_error": 1.1102230246251565e-14,
+      "seconds": 0.047962768003344536,
+      "status": "converged"
+    },
+    {
+      "case": "zero_observation",
+      "cohort": "designed",
+      "gap": 3.3144540173399845e-13,
+      "grid_signature": [
+        9,
+        12.428184371375345,
+        9
+      ],
+      "id": "zero_observation/2",
+      "log_likelihood": -60.03688493079595,
+      "loglik_error": 6.874047691951546e-05,
+      "passed": false,
+      "reason": "resolution, domain and tail checks passed",
+      "reference": -60.03681619031903,
+      "reference_relative_error": 1.5775295624590986e-14,
+      "seconds": 0.06337271211668849,
+      "status": "converged"
+    },
+    {
+      "case": "zero_observation",
+      "cohort": "designed",
+      "gap": 1.908174102657346e-12,
+      "grid_signature": [
+        9,
+        12.133109065284843,
+        9
+      ],
+      "id": "zero_observation/3",
+      "log_likelihood": -56.53600692838068,
+      "loglik_error": 1.7201189898230496e-05,
+      "passed": false,
+      "reason": "resolution, domain and tail checks passed",
+      "reference": -56.53598972719078,
+      "reference_relative_error": 2.776377715522234e-14,
+      "seconds": 0.04594340594485402,
+      "status": "converged"
+    }
+  ],
+  "note": "Initial independent reference loses precision when standardizing an extremely narrow observed root interval. Reference correction required; this is not evidence of pruning error in these four cases."
+}

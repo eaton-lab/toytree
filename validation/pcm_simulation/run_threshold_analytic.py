@@ -174,12 +174,12 @@ def sample_case(name, nreplicates=3000, seed=BASE_SEED):
     for rep in range(nreplicates):
         frame = tree.pcm.simulate_discrete_threshold_trait(
             **kwargs,
-            state_names=labels,
+            state_labels=labels,
             name="character",
             seed=rng,
         )
         if list(frame.index) != list(range(tree.nnodes)) or frame.attrs[
-            "state_names"
+            "state_labels"
         ] != tuple(labels):
             raise AssertionError("Public output changed node/category order")
         samples[rep, :, 0] = frame.character.map(lookup)

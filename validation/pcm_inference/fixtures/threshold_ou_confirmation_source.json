@@ -1,0 +1,20 @@
+{
+  "direction": "Milestone source to the frozen confirmation source; apply only in an isolated copy.",
+  "files": {
+    "toytree/pcm/src/traits/_threshold_ou_model.py": {
+      "milestone_sha256": "174e2cd66267c67da7f19f41d392cc6cf779456c1e1c11e1fc8f7e3bc6686532",
+      "frozen_sha256": "ae7758ad83767fcd1fde1d46c92d0115f976ae5f64939b9b2b4e042b9fe3016c"
+    },
+    "toytree/pcm/src/traits/_threshold_probabilities.py": {
+      "milestone_sha256": "000fc3aff476df9a3901f663b7ce000c0ed23689e8efd635757c095c51b1f8ea",
+      "frozen_sha256": "cc18113f0892c62132f134d2c47d6ab7b99616685d0dea3e50058318065541e8"
+    },
+    "validation/pcm_inference/threshold_ou_study.py": {
+      "milestone_sha256": "ea9d0e32408b76c258d1558d43048cb77ec42b18b3d5a915eb33dec2ff79dd08",
+      "frozen_sha256": "8edba6364d677aa7a20e0b4969a9b74e61969d0d8103f6c3bb04ab8e9f7372b4"
+    }
+  },
+  "patch_sha256": "96ae72d3ef729a343b336f6cdc297d1545e8bf3714588eb105c35f8b94f6e85d",
+  "frozen_numerical_source_sha256": "6efc35984717e8d0236b08da4c8bdfc52bee149fd9dbec64a8be6ed7cf4b9730",
+  "recovery_verified": true
+}

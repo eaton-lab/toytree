@@ -80,35 +80,35 @@ def _labels(values, size, prefix):
         ) from exc
 
 
-def _observations(tree, data, nstates, nhidden, state_names, hidden_names):
+def _observations(tree, data, nstates, nhidden, state_labels, hidden_names):
     """Align observed characters and expand them into hidden-state masks."""
-    if state_names is None and isinstance(data, pd.Series):
-        state_names = data.attrs.get("state_names")
+    if state_labels is None and isinstance(data, pd.Series):
+        state_labels = data.attrs.get("state_labels")
     series = align_series(tree, data)
     observed = normalize_observed_states(series.dropna().tolist())
     # Validate observed types before membership checks (True must not alias 1).
     if observed:
         unique = pd.unique(np.asarray(observed, dtype=object)).tolist()
         _labels(unique, len(unique), "")
-    if state_names is None:
+    if state_labels is None:
         if len(observed) == 0:
             raise ToytreeError(
-                "state_names is required when all observations are missing."
+                "state_labels is required when all observations are missing."
             )
         unique = sorted(set(observed))
         if len(unique) != nstates:
             raise ToytreeError(
-                "Provide all state_names when modeled states are absent."
+                "Provide all state_labels when modeled states are absent."
             )
-        state_names = unique
-    labels = _labels(state_names, nstates, "")
+        state_labels = unique
+    labels = _labels(state_labels, nstates, "")
     hidden = _labels(hidden_names, nhidden, "H")
     allowed = np.ones((tree.nnodes, nstates, nhidden), dtype=bool)
     for idx, value in series.items():
         if pd.isna(value):
             continue
         if value not in labels:
-            raise ToytreeError(f"Observed state {value!r} is absent from state_names.")
+            raise ToytreeError(f"Observed state {value!r} is absent from state_labels.")
         allowed[idx] = False
         allowed[idx, labels.index(value), :] = True
     if series.iloc[tree.ntips :].notna().any():
@@ -248,7 +248,7 @@ def fit_discrete_hidden_ctmc(
     hidden_model="SYM",
     fixed_rates=None,
     root_prior=None,
-    state_names=None,
+    state_labels=None,
     hidden_names=None,
     nstarts=10,
     max_iter=1000,
@@ -291,9 +291,9 @@ def fit_discrete_hidden_ctmc(
         Fixed compound-state probabilities summing to one. None means uniform
         joint probabilities, unlike the ordinary CTMC stationary default.
         "stationary" requires a unique distribution for each candidate Q.
-    state_names, hidden_names : sequence or None
+    state_labels, hidden_names : sequence or None
         Unique homogeneous integer/string labels in matrix order. Specify all
-        state_names if any observed state is absent. Otherwise infer sorted
+        state_labels if any observed state is absent. Otherwise infer sorted
         observed labels, or use simulator Series metadata. Hidden labels default
         to H1, H2, ... and are retained without post-fit relabeling.
     nstarts : int, default=10
@@ -331,7 +331,7 @@ def fit_discrete_hidden_ctmc(
         nstates, nhidden, model, hidden_model
     )
     series, _, labels, hidden, evidence = _observations(
-        tree, data, nstates, nhidden, state_names, hidden_names
+        tree, data, nstates, nhidden, state_labels, hidden_names
     )
     constraints = RateConstraints(
         _hidden_groups(nstates, nhidden, model, hidden_model), fixed_rates
@@ -384,7 +384,7 @@ def infer_ancestral_states_discrete_hidden_ctmc(
     hidden_model="SYM",
     fixed_rates=None,
     root_prior=None,
-    state_names=None,
+    state_labels=None,
     hidden_names=None,
     nstarts=10,
     max_iter=1000,
@@ -402,7 +402,7 @@ def infer_ancestral_states_discrete_hidden_ctmc(
         durations, one categorical feature or identity-indexed Series, observed
         state count and within-observed/hidden rate constraints. Missing
         observations are integrated out; internal observations are fixed.
-    fixed_rates, root_prior, state_names, hidden_names : optional
+    fixed_rates, root_prior, state_labels, hidden_names : optional
         The same compound direct-rate constraints, uniform-by-default joint
         root prior and explicit label orders as the fitter. Q rates have inverse
         branch-time units. Posterior tuples follow these orders.
@@ -452,7 +452,7 @@ def infer_ancestral_states_discrete_hidden_ctmc(
             hidden_model=hidden_model,
             fixed_rates=fixed_rates,
             root_prior=root_prior,
-            state_names=state_names,
+            state_labels=state_labels,
             hidden_names=hidden_names,
             nstarts=nstarts,
             max_iter=max_iter,
@@ -472,7 +472,7 @@ def infer_ancestral_states_discrete_hidden_ctmc(
                 "model_fit conflicts with the requested model configuration."
             )
         for entered, expected in [
-            (state_names, model_fit.state_labels),
+            (state_labels, model_fit.state_labels),
             (hidden_names, model_fit.hidden_labels),
         ]:
             if entered is not None and tuple(entered) != expected:
@@ -535,7 +535,7 @@ def infer_ancestral_states_discrete_hidden_ctmc(
         index=range(tree.nnodes),
     )
     frame.attrs.update(
-        state_names=labels,
+        state_labels=labels,
         hidden_names=hidden,
         compound_states=model_fit.compound_states,
     )

@@ -65,7 +65,7 @@ def fit_pair(tree, data, prior, seed):
             fitted = tree.pcm.fit_discrete_correlated_ctmc(
                 data,
                 model,
-                state_names={"X1": [0, 1], "X2": [0, 1]},
+                state_labels={"X1": [0, 1], "X2": [0, 1]},
                 root_prior=prior,
                 nstarts=nstarts,
                 seed=stream,

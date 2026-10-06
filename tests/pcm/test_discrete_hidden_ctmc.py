@@ -52,7 +52,7 @@ def fixed_fit(tree, observations, **kwargs):
         model="ARD",
         hidden_model="ARD",
         fixed_rates=manual_q(),
-        state_names=["A", "B"],
+        state_labels=["A", "B"],
         **kwargs,
     )
 
@@ -132,7 +132,8 @@ def test_one_regime_reduces_to_ordinary_ctmc(tree, observations, model, rates):
         observations, 2, model=model, nhidden=1, fixed_rates=rates, root_prior=root
     )
     ordinary = tree.pcm.infer_ancestral_states_discrete_ctmc(
-        observations, 2, model=model, fixed_rates=np.array(rates), root_prior=root
+        observations, 2, model=model, fixed_rates=np.array(rates), root_prior=root,
+        state_labels=hidden["model_fit"].state_labels,
     )
     assert hidden["model_fit"].log_likelihood == pytest.approx(
         ordinary["model_fit"].log_likelihood, abs=1e-12
@@ -163,6 +164,7 @@ def test_equal_regime_rates_reduce_to_homogeneous_observed_process(tree, observa
         model="ARD",
         fixed_rates=np.array([[0, 0.2], [0.4, 0]]),
         root_prior=[0.3, 0.7],
+        state_labels=hidden["model_fit"].state_labels,
     )
     assert hidden["model_fit"].log_likelihood == pytest.approx(
         ordinary["model_fit"].log_likelihood, abs=1e-12
@@ -187,7 +189,7 @@ def test_time_units_and_label_permutation(tree, observations):
         model="ARD",
         hidden_model="ARD",
         fixed_rates=manual_q() / 100,
-        state_names=["A", "B"],
+        state_labels=["A", "B"],
     )
     assert first.log_likelihood == pytest.approx(second.log_likelihood, abs=1e-12)
     order = [2, 3, 0, 1]
@@ -197,7 +199,7 @@ def test_time_units_and_label_permutation(tree, observations):
         model="ARD",
         hidden_model="ARD",
         fixed_rates=manual_q()[np.ix_(order, order)],
-        state_names=["B", "A"],
+        state_labels=["B", "A"],
     )
     original = tree.pcm.infer_ancestral_states_discrete_hidden_ctmc(
         observations, 2, model_fit=first
@@ -239,7 +241,7 @@ def test_reuse_never_refits_and_rejects_changed_evidence(tree, observations):
         {"model": "SYM"},
         {"hidden_model": "ER"},
         {"nhidden": 3},
-        {"state_names": ["B", "A"]},
+        {"state_labels": ["B", "A"]},
         {"hidden_names": ["other", "names"]},
         {"root_prior": [1, 0, 0, 0]},
         {"fixed_rates": np.zeros((4, 4))},
@@ -266,7 +268,7 @@ def test_missing_tips_and_internal_evidence(tree, observations):
             model="ARD",
             hidden_model="ARD",
             fixed_rates=manual_q(),
-            state_names=["A", "B"],
+            state_labels=["A", "B"],
         )
     p = np.array(result["data"].x_joint_posterior.tolist())
     assert np.all(p[0] > 0)
@@ -389,7 +391,7 @@ def test_simulator_truth_order_q_and_rng(tree, params):
         model="ARD",
         hidden_model="ARD",
         params=params,
-        state_names=["A", "B"],
+        state_labels=["A", "B"],
         hidden_names=["slow", "fast"],
         name="x",
     )
@@ -463,7 +465,7 @@ def test_simulator_zero_branches_and_inplace(params):
         {"inplace": "yes"},
         {"name": "name"},
         {"name": ""},
-        {"state_names": ["A", "A"]},
+        {"state_labels": ["A", "A"]},
         {"hidden_names": [True, False]},
         {"seed": -2},
     ],
@@ -524,7 +526,7 @@ def test_matched_corhmm_fixtures():
             hidden_model=case.hidden_model,
             fixed_rates=q,
             root_prior=prior,
-            state_names=list(range(case.nstates)),
+            state_labels=list(range(case.nstates)),
         )
         assert result["model_fit"].log_likelihood == pytest.approx(
             case.log_likelihood, abs=1e-9
@@ -602,7 +604,7 @@ def test_integer_states_promoted_to_float_by_missing_values(tree):
         model="ARD",
         hidden_model="ARD",
         fixed_rates=manual_q(),
-        state_names=[0, 1],
+        state_labels=[0, 1],
     )
     expected = tree.pcm.fit_discrete_hidden_ctmc(reference, **kwargs)
     actual = tree.pcm.fit_discrete_hidden_ctmc(data, **kwargs)

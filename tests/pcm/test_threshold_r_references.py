@@ -8,6 +8,9 @@ import pandas as pd
 import pytest
 
 import toytree
+from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _fit
+from validation.pcm_inference.research.threshold.fit import _fit as research_fit
 from validation.pcm_inference.threshold_references import star_root_moments
 
 FIXTURES = Path(__file__).resolve().parents[2] / "validation/pcm_inference/fixtures"
@@ -51,8 +54,16 @@ def test_r_star_evidence_matches_independent_python_integral():
         )
 
 
+@pytest.mark.parametrize(
+    "sampler",
+    [
+        "gibbs",
+        "blocked",
+        pytest.param("collapsed", marks=pytest.mark.threshold_research),
+    ],
+)
 @pytest.mark.parametrize("case", CASES.index)
-def test_threshold_mcmc_probabilities_match_r_gaussian_rectangles(case):
+def test_threshold_mcmc_probabilities_match_r_gaussian_rectangles(case, sampler):
     """Compare posteriors within MCSE, with matching cuts, root and observations."""
     row = CASES.loc[case]
     tree = toytree.tree(row.newick)
@@ -68,17 +79,24 @@ def test_threshold_mcmc_probabilities_match_r_gaussian_rectangles(case):
     cuts = [float(x) for x in row.thresholds.split(";")]
     fixed_root = row.root_mean if row.root_sd == 0 else None
     priors = dict(root_mean=row.root_mean, root_sd=row.root_sd or 2.0)
-    fit = toytree.pcm.fit_discrete_threshold_mcmc(
+    model = ThresholdTreeModel(
         tree,
         data,
         len(cuts) + 1,
         thresholds=cuts,
         root_state=fixed_root,
         priors=priors,
+    )
+    if sampler == "collapsed":
+        model._collapsed_terminal = True
+    fit = (research_fit if sampler == "collapsed" else _fit)(
+        model,
+        thin=1,
         nchains=4,
         nsteps=6000,
         burnin=1000,
         seed=17431,
+        sampler="gibbs" if sampler == "collapsed" else sampler,
     )
     assert fit.complete
     active = fit.diagnostics[~fit.diagnostics.fixed]

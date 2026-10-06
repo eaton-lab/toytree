@@ -47,10 +47,10 @@ def hidden_task(tree, units, scenario, rng, fit_seed):
         states[node.idx] = state
     data = pd.Series(states[: tree.ntips] // 2, name="x")
     fitted = tree.pcm.infer_ancestral_states_discrete_hidden_ctmc(
-        data, 2, state_names=[0, 1], nstarts=10, seed=fit_seed
+        data, 2, state_labels=[0, 1], nstarts=10, seed=fit_seed
     )
     homogeneous = tree.pcm.infer_ancestral_states_discrete_ctmc(
-        data, 2, model="ER", state_names=[0, 1], root_prior=[0.5, 0.5]
+        data, 2, model="ER", state_labels=[0, 1], root_prior=[0.5, 0.5]
     )
     fit = fitted["model_fit"]
     component_rates = fit.simulation_params["observed_rates"][:, 0, 1] * units

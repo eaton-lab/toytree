@@ -1,0 +1,62 @@
+{
+  "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]",
+  "executable": "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+  "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "pandas": "2.2.2",
+  "toytree": "3.1.0.dev1",
+  "source_snapshot": "/tmp/toytree-ou-confirmation-source-v1",
+  "supplementary_source_sha256": {
+    "validation/pcm_inference/run_validation.py": "2b828393f7cd0cc7424e6626a6a8b567c961a8e9dbe56fe32d82e9ce6550445f",
+    "validation/pcm_inference/references.py": "489e33e7068009431cef6b0e14762ef961d9ef2a9dc8872192921565028da892",
+    "toytree/core/__init__.py": "55fc972ef64af04ff9d6b665bd246c09b997c335f1da80b916c22fdab576abeb",
+    "toytree/core/apis.py": "487b1c1c672b51673e5592fdfeb99431d67581bd48d3f0d76a6f8241d02c3d13",
+    "toytree/core/style_types.py": "077e520d5beac5bf0b4ed931cba32bacc8e0058b42f6ddf83faceecc1513d7a1",
+    "toytree/core/tree.py": "a9cbfb17995e23ef304572b34b5f157c90db8030abb3981e766ffd692e06307f",
+    "toytree/core/multitree.py": "a47ecd2c957e4789c99e8a79acf083de5097997ed7e3eb8596aa6979d4283e90",
+    "toytree/core/style_base.py": "1858f229face3ea5b44cf01313f97a907e3d88bef8b081608d1f0d8c32408cbb",
+    "toytree/core/node.py": "f89694114a2d33afe09341ec4502e3a5fd9a9f427b4ec2b56562eab7576a1885",
+    "toytree/data/__init__.py": "39a0d1e291ec50c56f20bbcc1d3f9b38545b2ff5cefe85e28abea33ec81c3c6e",
+    "toytree/data/_src/relabel.py": "4015469a5b96754c4d1f92f424a18e77299dca45b7bc8afb90696ad28676b2ca",
+    "toytree/data/_src/__init__.py": "f43a1224be2c76840d3ad8babc7f8191c2e785aa717498be96927b25c978f519",
+    "toytree/data/_src/get_node_data.py": "67e49c387872add0edd87986afcef772d8d7fe4ee4f0c5c5406246e5731d8b79",
+    "toytree/data/_src/map_values.py": "25b7e0c225edc63221e4398621bd157615624a932afb4702240cd13677083665",
+    "toytree/data/_src/map_colors.py": "683db47507f58ac30c976e4a1646ff0b17c1b79b4f63b060fb2be8a0b8e0e499",
+    "toytree/data/_src/set_node_data.py": "0e9519af32a12d63140686de3e3e33b0f2c61b6cd20923e8121c179217a83f4d",
+    "toytree/data/_src/metadata.py": "3882c649e6b5acb1d2f1386efa657ac50c1fc2c29a88430e0e86658736e78918",
+    "toytree/data/_src/expand_node_mapping.py": "13af027940e432e8572d8454383758419d8cbc232d793492b70775f22de7b094",
+    "toytree/rtree/__init__.py": "2d526a74fe936221c75710f799e97fa9778c26e10095bee88e197d6e4d1a0c2b",
+    "toytree/rtree/_src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+    "toytree/rtree/_src/_utils.py": "7fa927912574be2ce30100bff3467e53a164341f8677a20a78c0086a3af6f2d4",
+    "toytree/rtree/_src/coalescent.py": "b042901084103a458ec290ecdf9a2086ae4e0d37362cb83f1f329f3bac39828b",
+    "toytree/rtree/_src/shapes.py": "0e88296ecd067a7636fb782fca515aebc43a70542c931ef2dec3e9ed1b6e2df7",
+    "toytree/rtree/_src/rates.py": "6979cc7a660a7b00d6d3987bc6685d30c7996bc70b000fe7822b7f97795c4d27",
+    "toytree/rtree/_src/birth_death_process.py": "f1ecee723224669a251e342ea67642f2f0690a44d4d29a86141ecec301888933",
+    "toytree/rtree/_src/topology.py": "3208ec1118251e065adbafc08de03280b196c4a570b4554be584cf102ac8b122",
+    "toytree/rtree/_src/birth_death_conditioned.py": "f1050dad4fbd09ca3f04ca17f309ecdb0c5af6b3a40227553cb3bb5d68a38814"
+  },
+  "reference_versions": {
+    "Gaussian_integrals": "threshold-ou-reference-v1",
+    "R": "fixtures/r_threshold_ou_versions.csv"
+  },
+  "threads_per_worker": 1,
+  "initial_workers": 8,
+  "extension_workers": 2,
+  "post_freeze_changes": {
+    "toytree/pcm/src/traits/_threshold_ou_model.py": "Reject float/Boolean mapping keys; all study labels are valid strings, with every optimum estimated.",
+    "toytree/pcm/src/traits/_threshold_probabilities.py": "Recognize exact half probabilities for known zero root/optimum. Every study optimum is estimated, so this branch cannot affect these fits or scores.",
+    "validation/pcm_inference/threshold_ou_study.py": "Harden reporting: normalize time units, retain unmoving estimated coordinates and failed chain diagnostics, identify calibration-eligible panels, and score relocated caches. Generating laws and sampling budgets remain frozen. Score-only --subset selects initial and extended reports separately."
+  },
+  "observed_changed_source_files": [
+    "toytree/pcm/src/traits/_threshold_ou_model.py",
+    "toytree/pcm/src/traits/_threshold_probabilities.py",
+    "validation/pcm_inference/threshold_ou_study.py"
+  ],
+  "validation_source_sha256": {
+    "validation/pcm_simulation/run_threshold_ou_analytic.py": "cd5ac83a13d94bb787967f58ed474f7a9d6f9df8da054db382ff224af1e6b0ae",
+    "validation/pcm_inference/threshold_ou_probability_audit.py": "ff5f8e4de70489202be47ecd110d91fa9fe6b6c190562d101e7bf179d37681a8",
+    "validation/pcm_inference/threshold_ou_reference.py": "211f36ae4909e1090e2544c421355f06be046143ae4238b3b3d6ca3fa16be1d8",
+    "validation/pcm_inference/generate_r_threshold_ou_references.R": "a9006dd27de8d63651736b01764b92f0aa738929f9cd20ecf76acbb199042a56"
+  }
+}

@@ -1601,3 +1601,96 @@ This milestone reuses the established analytic, R-reference, and empirical
 validation evidence. It does not introduce new estimators or a new calibration
 study, and does not turn conditional ancestral uncertainty into parameter-
 integrated uncertainty.
+
+
+## Threshold fitting: supported implementation and evidence
+
+The [current threshold validation summary](README-threshold.md) describes the
+supported Gibbs/blocked fitter, probability estimators, release checks and
+practical sampling limits. The [research index](research/threshold/README.md)
+separates archived experiments from reusable optional-backend development.
+
+The chronological records below have moved to the
+[development archive](ARCHIVE-threshold-development.md). Existing results,
+fixtures, source provenance and score-only replay remain available. These
+anchors preserve links from earlier documentation versions.
+
+<a id="threshold-execution-storage-and-diagnostic-infrastructure"></a>
+- [Threshold execution, storage, and diagnostic infrastructure](ARCHIVE-threshold-development.md#threshold-execution-storage-and-diagnostic-infrastructure)
+
+<a id="threshold-ordered-metadata-and-optional-joint-moves"></a>
+- [Threshold ordered metadata and optional joint moves](ARCHIVE-threshold-development.md#threshold-ordered-metadata-and-optional-joint-moves)
+
+<a id="move-ablation-and-expanded-threshold-confirmation"></a>
+- [Move ablation and expanded threshold confirmation](ARCHIVE-threshold-development.md#move-ablation-and-expanded-threshold-confirmation)
+
+<a id="subtree-schedules-and-bounded-threshold-runs"></a>
+- [Subtree schedules and bounded threshold runs](ARCHIVE-threshold-development.md#subtree-schedules-and-bounded-threshold-runs)
+
+<a id="conditional-ancestral-probabilities-and-terminal-marginalized-prototype"></a>
+- [Conditional ancestral probabilities and terminal-marginalized prototype](ARCHIVE-threshold-development.md#conditional-ancestral-probabilities-and-terminal-marginalized-prototype)
+
+<a id="repeated-estimator-check"></a>
+- [Repeated estimator check](ARCHIVE-threshold-development.md#repeated-estimator-check)
+
+<a id="collapsed-prototype-target-and-decision"></a>
+- [Collapsed prototype: target and decision](ARCHIVE-threshold-development.md#collapsed-prototype-target-and-decision)
+
+<a id="reproduction-and-stored-evidence"></a>
+- [Reproduction and stored evidence](ARCHIVE-threshold-development.md#reproduction-and-stored-evidence)
+
+<a id="fixed-threshold-liability-pruning"></a>
+- [Fixed-threshold liability pruning](ARCHIVE-threshold-development.md#fixed-threshold-liability-pruning)
+
+<a id="adaptive-fixed-threshold-liability-integration"></a>
+- [Adaptive fixed-threshold liability integration](ARCHIVE-threshold-development.md#adaptive-fixed-threshold-liability-integration)
+
+<a id="accuracy-across-changing-threshold-cutpoints"></a>
+- [Accuracy across changing threshold cutpoints](ARCHIVE-threshold-development.md#accuracy-across-changing-threshold-cutpoints)
+
+<a id="posterior-sampling-with-integrated-liabilities"></a>
+- [Posterior sampling with integrated liabilities](ARCHIVE-threshold-development.md#posterior-sampling-with-integrated-liabilities)
+
+<a id="refinement-of-unlikely-threshold-proposals"></a>
+- [Refinement of unlikely threshold proposals](ARCHIVE-threshold-development.md#refinement-of-unlikely-threshold-proposals)
+
+<a id="observation-bounds-for-threshold-proposals"></a>
+- [Observation bounds for threshold proposals](ARCHIVE-threshold-development.md#observation-bounds-for-threshold-proposals)
+
+<a id="optional-pyro-nuts-prototype-and-reusable-bayesian-runner"></a>
+- [Optional Pyro NUTS prototype and reusable Bayesian runner](ARCHIVE-threshold-development.md#optional-pyro-nuts-prototype-and-reusable-bayesian-runner)
+
+### OU liabilities for ordered threshold characters
+
+The existing threshold methods now also support a single-optimum OU liability
+and supplied incoming-edge regimes with separate optima and shared attraction.
+BM remains the default. The [OU implementation and validation record](README-threshold-ou.md)
+links the independent Gaussian/posterior checks, matched R integration fixtures,
+full simulation-path study, empirical recovery and calibration studies, and the
+separate executed OU and regime tutorials. It also explains the root conventions,
+identified liability scale, exact checkpoint replay, and practical mixing limits.
+
+
+## OU attraction/liability interweaving and probability means
+
+The [alpha-update milestone record](README-threshold-ou-alpha.md) derives the joint
+alpha/liability move in `sampler="blocked"` and the distinction between
+probability-mean precision and estimator quantile diagnostics. It documents
+independent density/Jacobian and posterior-integral gates, rare-event safeguards,
+paired development and independent-data comparisons, and repeated probability
+MCSE calibration. The scientific OU model and the default Gibbs sampler retain
+their existing conventions.
+
+
+### Conditional root probabilities and fresh OU confirmation
+
+The [current threshold milestone](README-threshold-root.md) extends conditional
+category averaging to a free OU optimum tied to the root and to fixed roots with
+estimated cuts. Independent full-density and quadrature checks cover regimes,
+zero edges, strong attraction, and multiple gaps. All 56 repeated calibration fits
+passed, and all 352 probability comparisons agreed with independent targets.
+Conditional averaging reduced root-probability RMSE by 35–75% in the seven cases.
+Two independently seeded longer fits resolved the declared difficult development
+case without adding a sampling move. The same record documents the frozen fresh-
+data confirmation panel, bounded extensions, and posterior predictive examples
+for category counts and clustering. Detailed results retain unsuccessful checks.

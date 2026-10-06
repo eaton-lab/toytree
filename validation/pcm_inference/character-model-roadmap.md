@@ -24,6 +24,11 @@ Each stage was implemented and validated separately before starting the next
 model family. Existing methods retain their names, signatures,
 return types, state ordering, and numerical conventions.
 
+The later [OU threshold extension](README-threshold-ou.md) adds single-optimum
+and supplied-regime liabilities to the existing threshold simulator, fitter and
+reconstruction methods. Its scientific conventions and validation are recorded
+separately from the initial BM milestone above.
+
 ## Implementation order
 
 | Priority | Model family | Main question | Generative partner |
@@ -54,7 +59,7 @@ They show the
 subpackage form `toytree.pcm.method(tree, ...)`; the same methods should be
 registered as `tree.pcm.method(...)`, omitting `tree`. New optional controls
 are keyword-only. Keep the existing vocabulary: `data`, `model`, `params`,
-`state_names`, `root_prior`, `regime`, `inplace`, `tips_only`, and `seed`.
+`state_labels`, `root_prior`, `regime`, `inplace`, `tips_only`, and `seed`.
 
 Fit methods return family-specific result objects with the established ML
 fields where meaningful: `model`, `log_likelihood`, `nparams`, `nobs`,
@@ -120,20 +125,20 @@ require a calibrated bootstrap; do not assume a usual chi-square reference.
 ```python
 fit_discrete_hidden_ctmc(
     tree, data, nstates, model="ER", *, nhidden=2, hidden_model="SYM",
-    fixed_rates=None, root_prior=None, state_names=None, hidden_names=None,
+    fixed_rates=None, root_prior=None, state_labels=None, hidden_names=None,
     nstarts=10, max_iter=1000, bounds_rates=None, seed=None,
 )
 
 infer_ancestral_states_discrete_hidden_ctmc(
     tree, data, nstates, model="ER", *, nhidden=2, hidden_model="SYM",
-    fixed_rates=None, root_prior=None, state_names=None, hidden_names=None,
+    fixed_rates=None, root_prior=None, state_labels=None, hidden_names=None,
     nstarts=10, max_iter=1000, bounds_rates=None, seed=None,
     model_fit=None, inplace=False,
 )
 
 simulate_discrete_hidden_trait(
     tree, nstates, model="ER", params=None, *, nhidden=2, hidden_model="SYM",
-    root_prior=None, state_names=None, hidden_names=None, name="X",
+    root_prior=None, state_labels=None, hidden_names=None, name="X",
     tips_only=False, inplace=False, seed=None,
 )
 ```
@@ -148,7 +153,7 @@ than a free multiplier times a baseline Q, which would otherwise need an
 additional scale-identifiability constraint.
 
 Use observed-major compound ordering:
-`[(state, hidden) for state in state_names for hidden in hidden_names]`.
+`[(state, hidden) for state in state_labels for hidden in hidden_names]`.
 For `(i, h)` to `(j, g)`, allow an observed change only when h=g and i differs
 from j, or a hidden change only when i=j and h differs from g. Set simultaneous
 observed/hidden changes to zero in v1. The diagonal is the negative outgoing
@@ -327,18 +332,18 @@ may not distinguish their parameters.
 
 ```python
 fit_discrete_correlated_ctmc(
-    tree, data, model="dependent", *, state_names=None, fixed_rates=None,
+    tree, data, model="dependent", *, state_labels=None, fixed_rates=None,
     root_prior=None, nstarts=10, max_iter=1000, bounds_rates=None, seed=None,
 )
 
 infer_ancestral_states_discrete_correlated_ctmc(
-    tree, data, model="dependent", *, state_names=None, fixed_rates=None,
+    tree, data, model="dependent", *, state_labels=None, fixed_rates=None,
     root_prior=None, nstarts=10, max_iter=1000, bounds_rates=None, seed=None,
     model_fit=None, inplace=False,
 )
 
 simulate_discrete_correlated_trait(
-    tree, model="dependent", params=None, *, state_names=None,
+    tree, model="dependent", params=None, *, state_labels=None,
     root_prior=None, names=("X1", "X2"), tips_only=False,
     inplace=False, seed=None,
 )
@@ -347,7 +352,7 @@ simulate_discrete_correlated_trait(
 Begin with **two binary characters**, the interpretable Pagel-style model;
 more states/characters are a later extension, not implicit v1 support.
 [Pagel (1994)](#references) `data` has two ordered columns or names two node
-features. `state_names` maps each trait name to its two ordered labels.
+features. `state_labels` maps each trait name to its two ordered labels.
 Compound ordering is the Cartesian product in trait-column order. Return
 both this ordering and the individual orders; never encode a pair through
 ambiguous concatenated strings.
@@ -498,20 +503,20 @@ for scope, provenance, runtime and limitations.
 
 ```python
 fit_discrete_threshold_mcmc(
-    tree, data, nstates, *, state_names=None, thresholds=None,
+    tree, data, nstates, *, state_labels=None, thresholds=None,
     root_state=None, priors=None, nchains=4, nsteps=10000,
     burnin=2000, thin=1, seed=None,
 )
 
 infer_ancestral_states_discrete_threshold(
-    tree, data, nstates, *, state_names=None, thresholds=None,
+    tree, data, nstates, *, state_labels=None, thresholds=None,
     root_state=None, priors=None, nchains=4, nsteps=10000,
     burnin=2000, thin=1, seed=None, model_fit=None, inplace=False,
 )
 
 simulate_discrete_threshold_trait(
     tree, thresholds, *, root_state=0.0, sigma2=1.0,
-    state_names=None, name="X", tips_only=False, inplace=False, seed=None,
+    state_labels=None, name="X", tips_only=False, inplace=False, seed=None,
 )
 ```
 
@@ -522,7 +527,7 @@ from a memoryless finite-state CTMC, not another rate constraint on Q.
 It is appropriate when an ordered categorical trait has a defensible underlying
 continuous interpretation. [Revell (2014)](#references)
 
-`state_names` explicitly gives order, which must not be inferred alphabetically.
+`state_labels` explicitly gives order, which must not be inferred alphabetically.
 There are `nstates-1` finite, strictly increasing thresholds. Category k is
 selected by the half-open interval between adjacent thresholds, with the two
 outer intervals unbounded; define equality consistently in simulation and

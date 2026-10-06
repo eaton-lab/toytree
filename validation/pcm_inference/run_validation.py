@@ -334,7 +334,7 @@ def fit_task(task):
                 nstates=2,
                 model=model,
                 relative_rates=Q,
-                state_names=["absent", "present"],
+                state_labels=["absent", "present"],
                 tips_only=True,
                 seed=streams[2],
             )
@@ -346,8 +346,8 @@ def fit_task(task):
                 boundary=fit.boundary,
                 message=fit.optimizer_message,
                 estimates={
-                    "q01": fit.qmatrix[0, 1] * units,
-                    "q10": fit.qmatrix[1, 0] * units,
+                    "q01": fit.qmatrix.loc["absent", "present"] * units,
+                    "q10": fit.qmatrix.loc["present", "absent"] * units,
                 },
                 truth={"q01": 0.7, "q10": 1.1 if model == "ARD" else 0.7},
             )

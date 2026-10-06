@@ -35,7 +35,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             tips_only=True,
             seed=10,
         )
-        tree = tree.set_node_data("X", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("X", data, default=np.nan, inplace=False)
         result = fit_discrete_ctmc(
             tree=tree,
             data="X",
@@ -59,7 +59,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             seed=123,
         )
         data.index = tree.get_tip_labels()
-        tree = tree.set_node_data("x", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("x", data, default=np.nan, inplace=False)
         result = fit_discrete_ctmc(
             tree=tree,
             data="x",
@@ -95,6 +95,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
         """A caller-supplied root prior is separate from Q and AIC counts."""
         tree = toytree.rtree.unittree(ntips=4, treeheight=1.0, seed=8)
         data = pd.Series([0, 1, 0, 1], index=tree.get_tip_labels(), name="X")
+        data.attrs["metadata"] = {"state_labels": (0, 1)}
         rates = np.array([[0.0, 2.0], [1.0, 0.0]])
         result = fit_discrete_ctmc(
             tree=tree,
@@ -168,7 +169,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             seed=13,
         )
         data.index = tree.get_tip_labels()
-        tree = tree.set_node_data("x", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("x", data, default=np.nan, inplace=False)
         with self.assertRaises(TypeError):
             fit_discrete_ctmc(
                 tree=tree,
@@ -189,7 +190,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             seed=14,
         )
         data.index = tree.get_tip_labels()
-        tree = tree.set_node_data("x", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("x", data, default=np.nan, inplace=False)
         fixed_rates = np.array([[0.0, 1.0], [1.0, 0.0]])
         result = DiscreteMarkovModelFit(
             tree=tree,
@@ -200,6 +201,8 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             rate_scalar=2.0,
         ).fit()
         self.assertTrue(np.isfinite(result.log_likelihood))
+        np.testing.assert_allclose(result.qmatrix, [[-2.0, 2.0], [2.0, -2.0]])
+        self.assertFalse(hasattr(result, "relative_rates"))
 
     def test_sym_rejects_one_sided_fixed_rate_pair(self):
         """SYM fixed_rates must fix mirrored entries together or leave both NaN."""
@@ -212,7 +215,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             seed=21,
         )
         data.index = tree.get_tip_labels()
-        tree = tree.set_node_data("x", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("x", data, default=np.nan, inplace=False)
         fixed_rates = np.full((3, 3), np.nan)
         np.fill_diagonal(fixed_rates, 0.0)
         fixed_rates[0, 1] = 1.0
@@ -236,7 +239,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             seed=22,
         )
         data.index = tree.get_tip_labels()
-        tree = tree.set_node_data("x", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("x", data, default=np.nan, inplace=False)
         fixed_rates = np.array([[0.0, 1.0], [np.nan, 0.0]])
         with self.assertRaises(ToytreeError):
             DiscreteMarkovModelFit(
@@ -258,7 +261,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             seed=23,
         )
         data.index = tree.get_tip_labels()
-        tree = tree.set_node_data("x", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("x", data, default=np.nan, inplace=False)
         fixed_rates = np.full((3, 3), np.nan)
         np.fill_diagonal(fixed_rates, 0.0)
         fixed_rates[0, 1] = 1.5
@@ -283,7 +286,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             seed=24,
         )
         data.index = tree.get_tip_labels()
-        tree = tree.set_node_data("x", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("x", data, default=np.nan, inplace=False)
         fixed_rates = np.full((3, 3), np.nan)
         np.fill_diagonal(fixed_rates, 0.0)
         fixed_rates[0, 1] = 1.0
@@ -380,6 +383,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             dtype=object,
         )
         fixed_rates = np.zeros((2, 2), dtype=float)
+        data.attrs["metadata"] = {"state_labels": (0, 1)}
 
         fit = fit_discrete_ctmc(
             tree=tree,
@@ -431,7 +435,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             model="ER",
             tips_only=True,
             name="X",
-            state_names="AB",
+            state_labels="AB",
             inplace=True,
             seed=12,
         )
@@ -457,7 +461,7 @@ class TestDiscreteMarkovModelFit(PytestCompat):
             seed=7,
         )
         data.index = tree.get_tip_labels()
-        tree = tree.set_node_data("x", dict(data), default=np.nan, inplace=False)
+        tree = tree.set_node_data("x", data, default=np.nan, inplace=False)
         result = fit_discrete_ctmc(
             tree=tree,
             data="x",

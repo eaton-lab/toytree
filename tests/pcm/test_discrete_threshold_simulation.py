@@ -22,7 +22,7 @@ def test_simulation_pairs_with_the_existing_brownian_generator(tree):
         [-0.4, 0.8],
         root_state=0.3,
         sigma2=0.8,
-        state_names=["large", "middle", "small"],
+        state_labels=["large", "middle", "small"],
         name="size",
         seed=51,
     )
@@ -37,7 +37,7 @@ def test_simulation_pairs_with_the_existing_brownian_generator(tree):
         brownian < -0.4, "large", np.where(brownian < 0.8, "middle", "small")
     )
     np.testing.assert_array_equal(result["size"], expected)
-    assert result.attrs["state_names"] == ("large", "middle", "small")
+    assert result.attrs["state_labels"] == ("large", "middle", "small")
     assert result.attrs["thresholds"] == (-0.4, 0.8)
     assert result.attrs["sigma2"] == 0.8
     assert list(result.index) == list(range(tree.nnodes))
@@ -55,7 +55,7 @@ def test_boundary_equalities_and_zero_diffusion_are_exact(tree):
         )
         np.testing.assert_array_equal(result.X, state)
         np.testing.assert_array_equal(result.X_liability, root)
-        assert result.attrs["state_names"] == (0, 1, 2, 3)
+        assert result.attrs["state_labels"] == (0, 1, 2, 3)
 
 
 def test_zero_edges_remain_exact_and_output_features_are_consistent():
@@ -175,11 +175,11 @@ def test_invalid_cutpoints_are_rejected(tree, cuts):
         {"root_state": np.nan},
         {"root_state": True},
         {"root_state": 1j},
-        {"state_names": ["a", "a"]},
-        {"state_names": ["a", 1]},
-        {"state_names": "ab"},
-        {"state_names": [False, True]},
-        {"state_names": ["a"]},
+        {"state_labels": ["a", "a"]},
+        {"state_labels": ["a", 1]},
+        {"state_labels": "ab"},
+        {"state_labels": [False, True]},
+        {"state_labels": ["a"]},
         {"name": "_dist"},
         {"name": "dist"},
         {"name": "copy"},

@@ -17,7 +17,8 @@ if TYPE_CHECKING:
 
 
 TEXT_TREE_SUFFIXES = frozenset({".nwk", ".newick", ".tre", ".tree", ".nex", ".nexus"})
-BINARY_TREE_MAGIC = b"TOYTREE_BIN_V1\n"
+BINARY_TREE_MAGIC_V1 = b"TOYTREE_BIN_V1\n"
+BINARY_TREE_MAGIC = b"TOYTREE_BIN_V2\n"
 
 
 def resolve_input_arg(input_arg: str | None) -> str:
@@ -61,7 +62,7 @@ def _bytes_look_like_text_tree(data: bytes) -> bool:
 
 def is_binary_tree_payload(data: bytes) -> bool:
     """Return True when bytes are in toytree CLI binary transport format."""
-    return data.startswith(BINARY_TREE_MAGIC)
+    return data.startswith((BINARY_TREE_MAGIC, BINARY_TREE_MAGIC_V1))
 
 
 def serialize_tree_binary(tree: "ToyTree") -> bytes:
@@ -69,11 +70,10 @@ def serialize_tree_binary(tree: "ToyTree") -> bytes:
 
     Notes
     -----
-    The payload stores only the root Node object, then reconstructs the
-    ``ToyTree`` on read. This avoids expensive unpickling of the full
-    ``ToyTree`` object graph in each CLI process.
+    V2 stores the root Node and feature metadata, avoiding the full ToyTree
+    API object graph. Readers also accept V1 root-only payloads.
     """
-    payload = pickle.dumps(tree.treenode, protocol=pickle.HIGHEST_PROTOCOL)
+    payload = pickle.dumps({"root": tree.treenode, "feature_metadata": tree.feature_metadata}, protocol=pickle.HIGHEST_PROTOCOL)
     return BINARY_TREE_MAGIC + payload
 
 
@@ -84,16 +84,28 @@ def deserialize_tree_binary(data: bytes) -> "ToyTree":
 
     if not is_binary_tree_payload(data):
         raise ToytreeError("binary payload is not in toytree transport format.")
-    raw_payload = data[len(BINARY_TREE_MAGIC) :]
+    legacy = data.startswith(BINARY_TREE_MAGIC_V1)
+    raw_payload = data[len(BINARY_TREE_MAGIC_V1 if legacy else BINARY_TREE_MAGIC) :]
     if not raw_payload:
         raise ToytreeError("binary payload is empty.")
     try:
         node = pickle.loads(raw_payload)
     except Exception as exc:
         raise ToytreeError("could not decode binary tree payload.") from exc
+    metadata = {}
+    if not legacy:
+        if not isinstance(node, dict) or not isinstance(node.get("feature_metadata"), dict):
+            raise ToytreeError("binary V2 payload must contain root and feature_metadata.")
+        metadata = node["feature_metadata"]
+        if not all(isinstance(key, str) for key in metadata):
+            raise ToytreeError("binary feature metadata keys must be strings.")
+        node = node.get("root")
     if not isinstance(node, Node):
         raise ToytreeError("binary payload does not contain a Node tree object.")
-    return ToyTree(node)
+    from toytree.data._src.metadata import validate_metadata
+    tree = ToyTree(node)
+    tree._feature_metadata = {key: validate_metadata(value) for key, value in metadata.items()}
+    return tree
 
 
 def _select_tree_index(

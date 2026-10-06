@@ -10,7 +10,7 @@ We reconstruct the defence/habitat example from [correlated-character fitting](p
 
 ```python
 result = tree.pcm.infer_ancestral_states_discrete_correlated_ctmc(
-    observed, model="dependent", state_names=state_names, seed=703,
+    observed, model="dependent", state_labels=state_labels, seed=703,
 )
 ```
 
@@ -42,8 +42,8 @@ A zero between states 1 and 4, or between 2 and 3, forbids an **instantaneous si
 
 ```python
 tree = toytree.rtree.unittree(48, treeheight=3, seed=701)
-state_names = {'defence': ['absent', 'present'], 'habitat': ['open', 'closed']}
-names = tuple(state_names)
+state_labels = {'defence': ['absent', 'present'], 'habitat': ['open', 'closed']}
+names = tuple(state_labels)
 params = np.array([
     [0, 0.15, 0.15, 0],
     [1.2, 0, 0, 1.2],
@@ -52,7 +52,7 @@ params = np.array([
 ])
 root_prior = np.full(4, 0.25)
 truth = tree.pcm.simulate_discrete_correlated_trait(
-    model='dependent', params=params, names=names, state_names=state_names,
+    model='dependent', params=params, names=names, state_labels=state_labels,
     root_prior=root_prior, seed=702)
 observed = truth.iloc[:tree.ntips].copy()
 ```
@@ -77,10 +77,10 @@ canvas, axes, mark = tree.draw(
 for offset, name, side in [(30, "defence", "height-"), (58, "habitat", "height")]:
     tree.annotate.add_tip_tiles(
         axes, offset=offset, depth=20,
-        color=[colors[state_names[name].index(value)] for value in observed[name]],
+        color=[colors[state_labels[name].index(value)] for value in observed[name]],
     )
     tree.annotate.add_legend(
-        axes, dict(zip(state_names[name], colors)), side=side, label=name,
+        axes, dict(zip(state_labels[name], colors)), side=side, label=name,
     );
 ```
 
@@ -207,7 +207,7 @@ We fit the dependent model here to investigate its reconstruction. This teaching
 
 ```python
 dependent = tree.pcm.fit_discrete_correlated_ctmc(
-    observed, model="dependent", state_names=state_names,
+    observed, model="dependent", state_labels=state_labels,
     root_prior=root_prior, nstarts=10, seed=703,
 )
 dependent.optimizer_starts[["start", "log_likelihood", "converged", "nit"]]
@@ -532,7 +532,7 @@ posterior_mark = tree.annotate.add_node_pie_markers(
     mask=False, istroke_width=0.3,
 )
 posterior_legend = tree.annotate.add_legend(
-    axes, dict(zip(state_names["defence"], colors)), side="height", label="State",
+    axes, dict(zip(state_labels["defence"], colors)), side="height", label="State",
 )
 ```
 
@@ -666,7 +666,7 @@ posterior_mark = tree.annotate.add_node_pie_markers(
     mask=False, istroke_width=0.3,
 )
 posterior_legend = tree.annotate.add_legend(
-    axes, dict(zip(state_names["habitat"], colors)), side="height", label="State",
+    axes, dict(zip(state_labels["habitat"], colors)), side="height", label="State",
 )
 ```
 
@@ -792,8 +792,8 @@ The root table makes the relationship between joint and marginal probabilities e
 ```python
 root = tree.treenode.idx
 root_joint = reconstruction['joint_posterior'].loc[root].to_numpy().reshape(2, 2)
-root_table = pd.DataFrame(root_joint, index=state_names['defence'],
-                         columns=state_names['habitat'])
+root_table = pd.DataFrame(root_joint, index=state_labels['defence'],
+                         columns=state_labels['habitat'])
 root_table['defence marginal'] = root_table.sum(axis=1)
 root_table.loc['habitat marginal'] = root_table.sum(axis=0)
 root_table
@@ -1000,7 +1000,7 @@ Changed observations cannot reuse a fitted-result fingerprint. Here we hold the 
 partial = observed.copy()
 partial.loc[0, "habitat"] = np.nan
 partial_result = tree.pcm.infer_ancestral_states_discrete_correlated_ctmc(
-    partial, model="dependent", state_names=state_names,
+    partial, model="dependent", state_labels=state_labels,
     fixed_rates=dependent.qmatrix, root_prior=dependent.root_prior,
 )
 pd.Series({
@@ -1022,7 +1022,7 @@ pd.Series({
 
 ## Inputs, options, and interpretation
 
-Column order identifies the first and second character. `state_names` fixes the two labels for each character; the joint order enumerates the second character within each value of the first. Rows align by explicit node identity, so reordering observations does not change their meaning. Known internal components are hard constraints, and missing components are marginalized independently.
+Column order identifies the first and second character. `state_labels` fixes the two labels for each character; the joint order enumerates the second character within each value of the first. Rows align by explicit node identity, so reordering observations does not change their meaning. Known internal components are hard constraints, and missing components are marginalized independently.
 
 `root_prior` is a separate distribution over the four combinations, uniform by default. Keep it matched when comparing models. `fixed_rates` uses direct rates per branch-time unit: numeric values fix rates, NaN leaves them free, and exact zeros prohibit specified instantaneous changes. Both characters cannot change simultaneously in Q, although successive events can change both along a positive-length branch.
 

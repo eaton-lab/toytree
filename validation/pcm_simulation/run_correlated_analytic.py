@@ -152,7 +152,7 @@ def sample_case(name, nreplicates=3000, seed=BASE_SEED):
             model=case["model"],
             params=params,
             names=NAMES,
-            state_names=LABELS,
+            state_labels=LABELS,
             root_prior=case["root_prior"],
             seed=rng,
         )

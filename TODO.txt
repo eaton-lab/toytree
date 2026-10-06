@@ -123,6 +123,7 @@
 
 
 # TODO
+[ ] .core explore storing edge features using metadata tags rather than the ToyTree.edge_features attribute.
 [ ] .annotate add_color_bar add_scale_bar
 [ ] .pcm implement multivariate K
 [ ] .pcm implement Pagel's lambda

@@ -40,23 +40,65 @@ def cutpoints(values, *, nstates=None, standardized=False):
     return cuts.copy()
 
 
-def ordered_labels(nstates, state_names):
+def ordered_labels(nstates, state_labels):
     """Use explicit supplied order, or the declared integer order 0..K-1."""
     nstates = validate_positive_int(nstates, "nstates")
     if nstates < 2:
         raise ToytreeError("nstates must be at least two.")
-    if state_names is None:
+    if state_labels is None:
         return tuple(range(nstates))
-    if isinstance(state_names, (str, bytes)):
+    if isinstance(state_labels, (str, bytes)):
         raise ToytreeError(
-            "state_names must be a sequence of ordered labels, not a string."
+            "state_labels must be a sequence of ordered labels, not a string."
         )
     try:
-        return tuple(validate_state_labels(state_names, nstates))
+        return tuple(validate_state_labels(state_labels, nstates))
     except (TypeError, ValueError) as exc:
         raise ToytreeError(
-            "state_names must be unique homogeneous integer or string labels."
+            "state_labels must be unique homogeneous integer or string labels."
         ) from exc
+
+
+def resolve_ordered_labels(data, nstates, state_labels):
+    """Resolve liability order without sorting observations or losing absent states.
+
+    Unlike nominal CTMC states, reordering threshold categories changes the
+    scientific model. Every explicit order must agree, including an ordered
+    categorical dtype. An unordered dtype alone does not declare liability order.
+    """
+    import pandas as pd
+
+    from toytree.data._src.metadata import metadata_from_data
+
+    categorical = isinstance(getattr(data, "dtype", None), pd.CategoricalDtype)
+    carried = metadata_from_data(data)
+    attrs = getattr(data, "attrs", {})
+    structured = "metadata" in attrs or getattr(data, "name", None) in attrs.get(
+        "feature_metadata", {}
+    )
+    declarations = []
+    if state_labels is not None:
+        declarations.append(ordered_labels(nstates, state_labels))
+    if carried and carried.get("value_kind") == "probabilities":
+        raise ToytreeError(
+            "Threshold observations must be categories, not probabilities."
+        )
+    if carried and "state_labels" in carried and (structured or not categorical):
+        declarations.append(ordered_labels(nstates, carried["state_labels"]))
+    if categorical and data.cat.ordered:
+        declarations.append(ordered_labels(nstates, data.cat.categories))
+    elif categorical and not declarations:
+        raise ToytreeError(
+            "Unordered categorical data require state_labels or feature metadata "
+            "to declare increasing liability order."
+        )
+    if declarations:
+        if any(labels != declarations[0] for labels in declarations[1:]):
+            raise ToytreeError(
+                "Conflicting declared state order for threshold categories."
+            )
+        return declarations[0]
+    return ordered_labels(nstates, None)
 
 
 def category_indices(liabilities, thresholds):
@@ -140,7 +182,7 @@ class ThresholdTreeModel:
         tree,
         data,
         nstates,
-        state_names=None,
+        state_labels=None,
         thresholds=None,
         root_state=None,
         priors=None,
@@ -156,7 +198,18 @@ class ThresholdTreeModel:
         from toytree.pcm.src.traits._ctmc_fit import normalize_observed_states
 
         self.tree = validate_tree(tree)
-        self.labels = ordered_labels(nstates, state_names)
+        if isinstance(data, str):
+            if data not in tree.features:
+                raise ToytreeError(f"Unknown trait feature: {data!r}.")
+            data = tree.get_node_data(data)
+        if isinstance(data, pd.DataFrame):
+            if data.shape[1] != 1:
+                raise ToytreeError(
+                    "Threshold inference requires exactly one ordered trait."
+                )
+            data = data.iloc[:, 0]
+        # Resolve before alignment converts categorical dtypes to object.
+        self.labels = resolve_ordered_labels(data, nstates, state_labels)
         self.nstates = len(self.labels)
         self.priors = resolve_priors(priors, self.nstates)
         self.root_fixed = (
@@ -174,14 +227,6 @@ class ThresholdTreeModel:
                 standardized=True,
             )
         )
-        if isinstance(data, str) and data not in tree.features:
-            raise ToytreeError(f"Unknown trait feature: {data!r}.")
-        if isinstance(data, pd.DataFrame):
-            if data.shape[1] != 1:
-                raise ToytreeError(
-                    "Threshold inference requires exactly one ordered trait."
-                )
-            data = data.iloc[:, 0]
         series = align_series(tree, data)
         self.name = validate_feature_name("X" if series.name is None else series.name)
         lookup = {label: index for index, label in enumerate(self.labels)}
@@ -201,7 +246,7 @@ class ThresholdTreeModel:
                 )
             if value not in lookup:
                 raise ToytreeError(
-                    "Observed category is not in state_names; "
+                    "Observed category is not in state_labels; "
                     "supply the intended order explicitly."
                 )
             states[node] = lookup[value]

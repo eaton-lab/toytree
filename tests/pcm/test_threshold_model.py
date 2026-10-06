@@ -129,25 +129,25 @@ def test_fixed_cut_support_and_point_equalities(tree):
 def test_identity_order_missingness_and_fingerprint(tree):
     """Explicit order and aliases survive row reordering and pandas float promotion."""
     data = pd.Series([1.0, np.nan, 0.0], index=["a", "b", "c"], name="X")
-    model = ThresholdTreeModel(tree, data, 2, state_names=[1, 0])
+    model = ThresholdTreeModel(tree, data, 2, state_labels=[1, 0])
     np.testing.assert_array_equal(model.node_states[:3], [0, -1, 1])
     assert (
-        ThresholdTreeModel(tree, data.iloc[::-1], 2, state_names=[1, 0]).fingerprint
+        ThresholdTreeModel(tree, data.iloc[::-1], 2, state_labels=[1, 0]).fingerprint
         == model.fingerprint
     )
     assert (
-        ThresholdTreeModel(tree, data.to_frame(), 2, state_names=[1, 0]).fingerprint
+        ThresholdTreeModel(tree, data.to_frame(), 2, state_labels=[1, 0]).fingerprint
         == model.fingerprint
     )
     stored = tree.set_node_data("X", data)
     assert (
-        ThresholdTreeModel(stored, "X", 2, state_names=[1, 0]).fingerprint
+        ThresholdTreeModel(stored, "X", 2, state_labels=[1, 0]).fingerprint
         == model.fingerprint
     )
     changed = data.copy()
     changed.loc["a"] = 0
     assert (
-        ThresholdTreeModel(tree, changed, 2, state_names=[1, 0]).fingerprint
+        ThresholdTreeModel(tree, changed, 2, state_labels=[1, 0]).fingerprint
         != model.fingerprint
     )
     with pytest.raises(ToytreeError, match="same node"):
@@ -156,10 +156,10 @@ def test_identity_order_missingness_and_fingerprint(tree):
         ThresholdTreeModel(tree, pd.Series([0, 1], index=["a", "a"]), 2)
     with pytest.raises(ToytreeError, match="Unknown"):
         ThresholdTreeModel(tree, "nonexistent", 2)
-    with pytest.raises(ToytreeError, match="state_names"):
+    with pytest.raises(ToytreeError, match="state_labels"):
         ThresholdTreeModel(tree, pd.Series(["large"], index=["a"]), 2)
     named = ThresholdTreeModel(
-        tree, pd.Series(["large"], index=["a"]), 2, state_names=["large", "small"]
+        tree, pd.Series(["large"], index=["a"]), 2, state_labels=["large", "small"]
     )
     assert named.node_states[0] == 0
 

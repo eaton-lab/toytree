@@ -125,3 +125,10 @@ Target only `.dataframe` tables so ordinary docs tables keep the site theme.
 .md-typeset table.dataframe tbody tr:hover {
   background: var(--md-code-bg-color);
 }
+
+/* Keep method names readable in the PCM overview's selection tables.
+   The theme's existing scroll wrappers handle narrow viewports. */
+.md-typeset:has(#phylogenetic-comparative-methods) table code {
+  white-space: nowrap;
+  word-break: normal;
+}

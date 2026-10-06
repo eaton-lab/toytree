@@ -1,0 +1,265 @@
+{
+  "description": "Identical parameter draws and probability estimates separate diagnostic changes from changes to the sampling kernel.",
+  "datasets": [
+    {
+      "dataset": "single-000",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 30,
+      "previous_failures": 1,
+      "current_failures": 0,
+      "previous_archive_sha256": "8c4638fcf12eaedabcf3b6dc27c9e24ac1557b93961c08d74d3954f60bf74b88",
+      "current_archive_sha256": "6892eb7c891f1d89cd9a19ba0a191ec7538b596aff7a9f1642937babcb1c6130"
+    },
+    {
+      "dataset": "single-001",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 74,
+      "previous_failures": 24,
+      "current_failures": 0,
+      "previous_archive_sha256": "645fc69cc5d462b34cbef99c6dc12917fdf316e613faa28fe9afbb848408c5d0",
+      "current_archive_sha256": "59fc4b3ed7da6a4d9d8253dc793076ac6d748be16e23d2884d71e713f1d16d35"
+    },
+    {
+      "dataset": "single-002",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 3,
+      "previous_failures": 2,
+      "current_failures": 1,
+      "previous_archive_sha256": "a8ae89887176a813fba643c21ade6e50414b06d5c39bc6153223df2a0211396b",
+      "current_archive_sha256": "665f6e9ebfbd5ea70da11feb16ebb504f6c4f0c4bb6752287c14d1a0e323fd4f"
+    },
+    {
+      "dataset": "single-003",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 93,
+      "previous_failures": 31,
+      "current_failures": 0,
+      "previous_archive_sha256": "4dc41248f2919eb16c606de8c8b7d634756522ce31dd8f300ee15c52a1e2ef27",
+      "current_archive_sha256": "fa607c5028378529569022f95308ac8f4d9304e3a2b2b81b0b9be4181173b952"
+    },
+    {
+      "dataset": "single-004",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 60,
+      "previous_failures": 15,
+      "current_failures": 0,
+      "previous_archive_sha256": "745174f64b561efa6805032b2914832b65241bf0111b733aeb000ec6048d922b",
+      "current_archive_sha256": "12f9578e4cab9b3a8d391c9ae105b41766e3e0956213dfa5e4754b175b043ffe"
+    },
+    {
+      "dataset": "single-005",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 124,
+      "previous_failures": 33,
+      "current_failures": 15,
+      "previous_archive_sha256": "f297868954c3312036db6eb0ed7a4cd99a7ff178a0630b78a46a394e437f5e2b",
+      "current_archive_sha256": "686aa3780c2e07b68360951d503aa3e9469c5876d0af6f41ed643e6b963aa726"
+    },
+    {
+      "dataset": "single-098",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 2,
+      "previous_failures": 2,
+      "current_failures": 0,
+      "previous_archive_sha256": "160af63e393a3b00677ddaa0793d0860dbab27ad34687e61d5867e66edbcaca9",
+      "current_archive_sha256": "6d6e505c8346624808399ebf29ec8721863f19df85a264f31861a5c0b9108b45"
+    },
+    {
+      "dataset": "single-103",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 62,
+      "previous_failures": 7,
+      "current_failures": 0,
+      "previous_archive_sha256": "210b05fcc4a2fbea4ec0e9f68ffbb788230a91af04f7e67be144d5182992b3e9",
+      "current_archive_sha256": "47e00f59bfa80ec530cf6cf203b0dd49dbb2dabdbc363abf44cf1578f9ee2247"
+    },
+    {
+      "dataset": "regime-000",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 30,
+      "previous_failures": 15,
+      "current_failures": 0,
+      "previous_archive_sha256": "32fec21a7c2093c825f4dd30c4951517d51d1fd9f6b3ec479355c36ed9aee6f0",
+      "current_archive_sha256": "038176d2d1b667a16494c98c1daaa9f62f916217f5af3823d7915e6438ff0825"
+    },
+    {
+      "dataset": "regime-001",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 74,
+      "previous_failures": 35,
+      "current_failures": 2,
+      "previous_archive_sha256": "8fb31786d227e197b6bc6b9fa17e9a9e047fc12a8c843947748e3f585c40de7d",
+      "current_archive_sha256": "6c89bbf4d680d95a20b3dcc690d8428f6e222ab367c87c3774f7f1c8080e9c31"
+    },
+    {
+      "dataset": "regime-002",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 3,
+      "previous_failures": 3,
+      "current_failures": 3,
+      "previous_archive_sha256": "aad6f793219fe104656462d244bece5c2bc8fa452bf7590e24057204ef99aa5c",
+      "current_archive_sha256": "54a5ad13d601e79029dd827bde536525f7a842da88c71f865b605623332ccbfb"
+    },
+    {
+      "dataset": "regime-003",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 93,
+      "previous_failures": 31,
+      "current_failures": 0,
+      "previous_archive_sha256": "163700ef5457d126a08c0bdacde6a86bfcd44d36643fae82b140022051e97c69",
+      "current_archive_sha256": "f0e0c2a7cbdc4591cfde2ef6487b97639ff38db0fd81fb7e8af6e04006e2d6ca"
+    },
+    {
+      "dataset": "regime-004",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 60,
+      "previous_failures": 7,
+      "current_failures": 0,
+      "previous_archive_sha256": "b9b85b83b8677abd3148e39d187ceb0ddc709786ea083cfc6efe86f38dff26b3",
+      "current_archive_sha256": "ceb8a07e054161815dcf1635ceae3262f74f5525bf2b54aaf8f77003f64014cf"
+    },
+    {
+      "dataset": "regime-005",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 124,
+      "previous_failures": 33,
+      "current_failures": 0,
+      "previous_archive_sha256": "43ae04dbc10dab15cfcf4e7cfbe6916139a1e392384178cdb46131a270a67423",
+      "current_archive_sha256": "bb27b0689431afb58fc7b6c23194590ec0bbc4510b04eabfa527c1dde2493e65"
+    },
+    {
+      "dataset": "regime-098",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 2,
+      "previous_failures": 2,
+      "current_failures": 0,
+      "previous_archive_sha256": "584e2b77227fd2bf4db702b17aa9a86821e92f75e8eed2574f9fb4678079c5d8",
+      "current_archive_sha256": "477f7904fff6fd98f1251c2789d9e1be5511a2b5c1609da5aff3cfae6be2e8c9"
+    },
+    {
+      "dataset": "regime-103",
+      "arrays_identical": [
+        "alpha",
+        "optima",
+        "root",
+        "thresholds"
+      ],
+      "coordinate_summaries_identical": true,
+      "probability_means_mcse_and_ess_identical": true,
+      "probability_checks": 62,
+      "previous_failures": 19,
+      "current_failures": 0,
+      "previous_archive_sha256": "9ae177264003c6dd1f37893b82ed979a04dfec7c6b73a2e4e0b5a44bc49f3689",
+      "current_archive_sha256": "1c50844398ffa855f47037b75c58f2117f8fecd96b3b5da6f2bb9f4277325153"
+    }
+  ],
+  "complete": 16,
+  "probability_checks": 896,
+  "previous_failures": 260,
+  "current_failures": 21
+}

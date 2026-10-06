@@ -470,7 +470,9 @@ def extract_subtree(tree: ToyTree, *query: Query) -> ToyTree:
     >>> toytree.mtree([tree, subtree]).draw('p')
     """
     node = tree.get_mrca_node(*query)
-    return ToyTree(node.copy(detach=True))
+    subtree = ToyTree(node.copy(detach=True))
+    subtree._feature_metadata = tree.feature_metadata
+    return subtree
 
 
 @add_subpackage_method(TreeModAPI)
@@ -603,6 +605,7 @@ def bisect(
     if node.up:
         node.up._delete()
     subtree = ToyTree(node._detach())
+    subtree._feature_metadata = tree.feature_metadata
     subtree.treenode._dist = ndist
     tree._update()
     return (subtree, tree)

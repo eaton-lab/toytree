@@ -206,6 +206,7 @@ class ToyTree(metaclass=ToyTreeMeta):
         self.nnodes: int = 0
         self.ntips: int = 0
         self.edge_features: Set = set(("dist", "support"))
+        self._feature_metadata: dict = {}
         self._idx_dict: Dict[int, Node] = {}
         """Private dict mapping Node idx labels to Node instances."""
 
@@ -362,6 +363,18 @@ class ToyTree(metaclass=ToyTreeMeta):
         defaults = ("idx", "name", "height", "dist", "support")
         return defaults + tuple(sorted(feats))
 
+    @property
+    def feature_metadata(self) -> dict:
+        """Return a defensive copy of metadata keyed by node feature name.
+
+        Set metadata through set_node_data or set_node_data_from_dataframe.
+        State labels describe categorical values or probability tuple positions;
+        descriptive fields may include units and provenance. Copies and native
+        binary transport preserve metadata; text tree formats do not.
+        Direct Node attribute assignment bypasses metadata validation.
+        """
+        return deepcopy(getattr(self, "_feature_metadata", {}))
+
     def remove_features(self, *feature: str, inplace: bool = False) -> ToyTree:
         """Remove one or more non-default data features from all Nodes.
 
@@ -381,6 +394,7 @@ class ToyTree(metaclass=ToyTreeMeta):
             for node in tree.traverse():
                 if hasattr(node, feat):
                     delattr(node, feat)
+            getattr(tree, "_feature_metadata", {}).pop(feat, None)
             if feat in tree.edge_features:
                 tree.edge_features.discard(feat)
         return tree

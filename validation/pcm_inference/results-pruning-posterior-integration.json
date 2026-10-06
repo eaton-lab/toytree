@@ -1,0 +1,121 @@
+{
+  "artifacts": {
+    "results-pruning-posterior-benchmark.json": "075047956ef8f5f0bae7a58cfa8ecf5c94bbefdf9cef66a93235d4f4f2e14eef",
+    "results-pruning-posterior-initial.json": "aabc7fb6bbcaf8118067dece27345bab27582694647bd1811abe350ee65a94e5",
+    "results-pruning-posterior-multi.json": "87662e22df1895c6aaf79f813fabc177391de53cf59839e5f9c7d07082635af7",
+    "results-pruning-posterior-one.json": "291bc057e958869dc9054f278eb0194dad411381c65caabc3b1f82ef0e98e805",
+    "results-pruning-posterior-stop-audit.json": "128172b793b8e97c762833d588039133cdd723d67d844347d4ab3fb207b8c124",
+    "threshold-pruning-posterior.ipynb": "b1e7c7c2a2a2baace89280ecb951b1278edabf95621823eec6a26aaf35076beb"
+  },
+  "benchmark": {
+    "blocked": {
+      "cases": 2,
+      "complete": 2,
+      "converged": 1,
+      "reference_passed": 0,
+      "seconds": 16.07254735287279
+    },
+    "gibbs": {
+      "cases": 2,
+      "complete": 2,
+      "converged": 2,
+      "reference_passed": 0,
+      "seconds": 14.307043628301471
+    },
+    "pruning": {
+      "cases": 2,
+      "complete": 1,
+      "converged": 1,
+      "reference_passed": 0,
+      "seconds": 560.7174916430376
+    }
+  },
+  "benchmark_interpretation": "No independent full-posterior reference for the 16-tip cases; reference_passed=0 is not a failed reference comparison. Balanced pruning fit is incomplete; asymmetric blocked fit fails native liability diagnostics while its gap diagnostics pass. The asymmetric replicate is monomorphic and leaves positive gaps prior-distributed.",
+  "browser_review": {
+    "assessment": true,
+    "errors": 0,
+    "figures": 4,
+    "hasReferences": true,
+    "tables": 5,
+    "title": "Sampling thresholds with integrated liabilities",
+    "viewport": 1280,
+    "width": 1280
+  },
+  "created_utc": "2026-10-02T00:31:43.753367+00:00",
+  "documentation_build": {
+    "configuration": "/tmp/toytree-pruning-posterior-docs/mkdocs.yml",
+    "note": "Isolated copy of current public docs; research notebook remains outside public navigation.",
+    "seconds": 13.03,
+    "status": "passed"
+  },
+  "full_suite": {
+    "note": "Prior full-suite run documented a pre-existing hash-sensitive network-parser failure; network code unchanged in this milestone.",
+    "prior_record": "results-threshold-adaptive-integration.json",
+    "status": "not rerun for private addition"
+  },
+  "next_numerical_priority": "Jointly review coordinate-domain, Gaussian-band and quadrature-order refinement for unlikely proposed cuts before public adoption; larger-tree resource limitations remain.",
+  "notebook": {
+    "error_outputs": 0,
+    "executed_code_cells": 10,
+    "figures": 4,
+    "path": "validation/pcm_inference/threshold-pruning-posterior.ipynb",
+    "tables": 5,
+    "visual_review": "All four figures reviewed; final ancestral labels and cost table reviewed after presentation changes. Cost table uses scientific notation for small MCSEs."
+  },
+  "provenance": {
+    "environment": {
+      "dtype": "float64",
+      "machine": "x86_64",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "python": "3.12.4",
+      "sampler": "threshold-gibbs-v1",
+      "scipy": "1.14.0",
+      "system": "Linux",
+      "toytree": "3.1.0.dev1"
+    },
+    "hash_kind": "python_ast_without_docstrings",
+    "source_sha256": "69723f8ffbb7d3919855e02fa661395b62622da4bfc8cb6ab2f047e0dad6a649"
+  },
+  "public_api": "No public sampler option, default change, or new dependency.",
+  "reference_validation": {
+    "fits": 20,
+    "functional_checks": 320,
+    "functional_passed": 320,
+    "max_tolerance_estimate_difference": 1.98973559850657e-10,
+    "passed": 20,
+    "pruning_fits": 10,
+    "pruning_passed": 10,
+    "tolerance_pairs": 5,
+    "tolerance_pairs_passed": 5
+  },
+  "score_only_identical": {
+    "benchmark": true,
+    "multi": true,
+    "one": true
+  },
+  "status": "Private prototype, staged reference validation, benchmark, and research documentation completed.",
+  "stop_audit": "Both replayed balanced-tree proposals resolve with initial_tail_sd=20. Increasing max_order alone resolves only one. Original failed benchmark retained.",
+  "style": {
+    "files": 6,
+    "git_diff_check": "passed",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed"
+  },
+  "tests": {
+    "focused_passed": 115,
+    "new_sampler_and_study_cases": 20,
+    "runs": [
+      {
+        "description": "Sampler, independent references/cache scoring, existing pruning, adaptive and cutpoint checks.",
+        "passed": 114,
+        "seconds": 11.41
+      },
+      {
+        "description": "Storage thinning preserves the same chain trajectory.",
+        "passed": 1,
+        "seconds": 3.25
+      }
+    ]
+  }
+}

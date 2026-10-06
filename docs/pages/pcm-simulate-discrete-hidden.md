@@ -137,7 +137,7 @@ This is a phylogenetic hidden Markov model, with the process running along tree 
 | `hidden_model` | `ER`, `SYM`, or `ARD` constraints on hidden switching; default `SYM`. Switching rates are shared across observed states. |
 | `params` | Required dictionary containing `observed_rates` with shape `(nhidden, nstates, nstates)` and `hidden_rates` with shape `(nhidden, nhidden)`. Entries are direct rates per branch-time unit. Diagonal entries are ignored and the compound generator's diagonals are calculated from outgoing rates. |
 | `root_prior` | Probabilities over compound root states. `None` uses a uniform distribution; a one-hot vector fixes both root components. `"stationary"` requests the compound process's unique stationary distribution, when one exists. |
-| `state_names`, `hidden_names` | Ordered, unique labels for each component. Defaults are observed integers `0, 1, ...` and hidden labels `H1, H2, ...`. Each list contains consistently typed strings or integers. |
+| `state_labels`, `hidden_names` | Ordered, unique labels for each component. Defaults are observed integers `0, 1, ...` and hidden labels `H1, H2, ...`. Each list contains consistently typed strings or integers. |
 | `name` | Observed output feature name; default `"X"`. The hidden output is named `"X_hidden"`, or the supplied name followed by `_hidden`. |
 | `tips_only`, `inplace` | Both default to `False`. Retain all node states for a truth drawing, request only tips for a tip table, or set `inplace=True` to store both columns as tree features. |
 | `seed` | Integer, NumPy `Generator`, `SeedSequence`, or `None`. Repeating an integer seed reproduces a realization; reusing a Generator advances it and generates reproducible different realizations. |
@@ -177,7 +177,7 @@ truth = tree.pcm.simulate_discrete_hidden_trait(
     params=params,
     nhidden=2,
     hidden_model="SYM",
-    state_names=["absent", "present"],
+    state_labels=["absent", "present"],
     hidden_names=["slow", "fast"],
     root_prior=[0.25, 0.25, 0.25, 0.25],
     name="character",
@@ -570,7 +570,7 @@ equal_params = {
 homogeneous = tree.pcm.simulate_discrete_hidden_trait(
     nstates=2,
     params=equal_params,
-    state_names=["absent", "present"],
+    state_labels=["absent", "present"],
     hidden_names=["slow", "fast"],
     root_prior=[0.25, 0.25, 0.25, 0.25],
     name="equal_rates",
@@ -740,7 +740,7 @@ for switching_rate, seed in [(0.02, 304), (2.0, 305)]:
                 [switching_rate, 0],
             ]),
         },
-        state_names=["absent", "present"],
+        state_labels=["absent", "present"],
         hidden_names=["slow", "fast"],
         root_prior=[1, 0, 0, 0],
         name="switching",

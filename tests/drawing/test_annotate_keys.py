@@ -575,7 +575,7 @@ def test_node_marker_legend_for_simulated_er_states():
         nstates=3,
         model="ER",
         rate_scalar=0.4,
-        state_names=["A", "B", "C"],
+        state_labels=["A", "B", "C"],
         name="state_er",
         inplace=True,
         seed=123,
@@ -593,7 +593,7 @@ def test_node_marker_legend_for_simulated_er_states():
     original_colors = source.colors.copy()
     # The legend must describe the existing drawing even after data changes.
     tree.set_node_data(
-        "state_er", {i: "replacement" for i in range(tree.nnodes)}, inplace=True
+        "state_er", {i: "replacement" for i in range(tree.nnodes)}, metadata={}, inplace=True
     )
     legend = tree.annotate.add_legend_from_annotation_marker(axes, source)
     labels = [p[1][2] for p in legend.primitives if p[0] == "text"]

@@ -1,0 +1,5206 @@
+{
+  "cases": [
+    {
+      "alpha": 0.0,
+      "case": 0,
+      "checks": [
+        {
+          "index": 0,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.1625481944010028
+        },
+        {
+          "index": 0,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19962.313528491424
+        },
+        {
+          "index": 1,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.5808907468517577
+        },
+        {
+          "index": 1,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19912.540570612797
+        },
+        {
+          "index": 2,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.07846272567864135
+        },
+        {
+          "index": 2,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19973.068815522165
+        },
+        {
+          "index": 3,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.4755452041081238
+        },
+        {
+          "index": 3,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20096.826968530455
+        },
+        {
+          "index": 4,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.6043846780749023
+        },
+        {
+          "index": 4,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20059.62562992197
+        },
+        {
+          "index": 5,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.7966190500489612
+        },
+        {
+          "index": 5,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20160.70966053379
+        },
+        {
+          "index": 6,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 7,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.9424319101140747
+        },
+        {
+          "index": 7,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19826.16207033803
+        },
+        {
+          "index": 8,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.03423098964574676
+        },
+        {
+          "index": 8,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20164.412321423282
+        },
+        {
+          "index": 9,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.8229549790227573
+        },
+        {
+          "index": 9,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19920.775783414818
+        },
+        {
+          "count": 3123,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.15890758141852848,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1967,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.09673331480408054,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 689,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.032727931174796554,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 2756,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.13971382683583305,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 3845,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.1929025631678756,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2667,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.13145570289778233,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 616,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.030890510051584844,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 1730,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.08601895147553942,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 2607,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.13064961817397944,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 1989,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.09766931096816538,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 2027,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.10258551718897663,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 1763,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.08811399924026356,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 3092,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.15717926920991057,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 3360,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.16509092225028263,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2816,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.14180190144129776,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 1620,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0838472207850628,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 1809,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.08806768906046222,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 1524,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0756441698555787,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 1089,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.054428788464246126,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 3876,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.19346043738346702,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 814,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.040479601549692386,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 1698,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.08759227550585963,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 6204,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.31133597511376204,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 1366,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0651438422818693,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 948,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0467260657230666,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 3360,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.1660820563355212,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 645,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.034750957642515894,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 5779,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.2883688273974055,
+          "state": 0
+        },
+        {
+          "count": 9268,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.46407209290149093,
+          "state": 1
+        },
+        {
+          "count": 4953,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.24755907970110358,
+          "state": 2
+        },
+        {
+          "count": 6495,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3295119183059463,
+          "state": 0
+        },
+        {
+          "count": 7542,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3756548294474955,
+          "state": 1
+        },
+        {
+          "count": 5963,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.2948332522465582,
+          "state": 2
+        },
+        {
+          "count": 6701,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.33869580096313867,
+          "state": 0
+        },
+        {
+          "count": 7196,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.35574412849972137,
+          "state": 1
+        },
+        {
+          "count": 6103,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.30556007053713996,
+          "state": 2
+        },
+        {
+          "count": 5960,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.305192256937339,
+          "state": 0
+        },
+        {
+          "count": 8630,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.42808411148636694,
+          "state": 1
+        },
+        {
+          "count": 5410,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.2667236315762941,
+          "state": 2
+        },
+        {
+          "count": 4668,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.23558499924502785,
+          "state": 0
+        },
+        {
+          "count": 11443,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.5751762041326327,
+          "state": 1
+        },
+        {
+          "count": 3889,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.18923879662233944,
+          "state": 2
+        },
+        {
+          "count": 3735,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.1887471296931723,
+          "state": 0
+        },
+        {
+          "count": 13440,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.6708784688327502,
+          "state": 1
+        },
+        {
+          "count": 2825,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.14037440147407754,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        }
+      ],
+      "newick": "((a:0.2,b:0.5):0.3,(c:0.7,d:0.4):0.2);",
+      "nsims": 20000,
+      "passed": true,
+      "sigma2": 1.3
+    },
+    {
+      "alpha": 1e-10,
+      "case": 1,
+      "checks": [
+        {
+          "index": 0,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.1685539862020602
+        },
+        {
+          "index": 0,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19878.77375013043
+        },
+        {
+          "index": 1,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.30006614952183197
+        },
+        {
+          "index": 1,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19993.679505987297
+        },
+        {
+          "index": 2,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.1140572993531124
+        },
+        {
+          "index": 2,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19731.44992194433
+        },
+        {
+          "index": 3,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.5127482515752717
+        },
+        {
+          "index": 3,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19946.187582097988
+        },
+        {
+          "index": 4,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.7394322572472068
+        },
+        {
+          "index": 4,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19961.785395331885
+        },
+        {
+          "index": 5,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.7239073572943795
+        },
+        {
+          "index": 5,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19546.607153261106
+        },
+        {
+          "index": 6,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 7,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.7623832058816351
+        },
+        {
+          "index": 7,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19949.38017756269
+        },
+        {
+          "index": 8,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.4173698247401045
+        },
+        {
+          "index": 8,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19830.224528213574
+        },
+        {
+          "index": 9,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.530074679368536
+        },
+        {
+          "index": 9,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19783.51286918718
+        },
+        {
+          "count": 4400,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.21491485130825952,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1643,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.08383178135421267,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 137,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.00644562428498334,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 1920,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.09740180018716953,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 4747,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.23821996053261288,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 1877,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.09246235077711915,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 117,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0062437598348129555,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 1559,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.07726835494836537,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 3600,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.18321151677246467,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 2829,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.1387369413969929,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 2238,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.11016300561265555,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 1113,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.05629230993780706,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 2743,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.13602402631881597,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 3322,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.16674939237714634,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2479,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.12531069280093923,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 1057,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.05475095060220422,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 2010,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.09874243147065702,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 2209,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.11323024948278178,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 2500,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.12122348030069514,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 3537,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.17744494465042807,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 143,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.006523831996332329,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 1140,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.05910277039486157,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 6552,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.3240062025345578,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 852,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.044975138567482156,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 166,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.008420879002120829,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 3430,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.16942732165134922,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 1680,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.088875430902173,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 6180,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.30519225694745544,
+          "state": 0
+        },
+        {
+          "count": 8544,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.4280841114969014,
+          "state": 1
+        },
+        {
+          "count": 5276,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.26672363155564316,
+          "state": 2
+        },
+        {
+          "count": 6437,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.31856041133024193,
+          "state": 0
+        },
+        {
+          "count": 7949,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3993200968351909,
+          "state": 1
+        },
+        {
+          "count": 5614,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.2821194918345672,
+          "state": 2
+        },
+        {
+          "count": 6629,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.329511918318013,
+          "state": 0
+        },
+        {
+          "count": 7570,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.37565482946045897,
+          "state": 1
+        },
+        {
+          "count": 5801,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.294833252221528,
+          "state": 2
+        },
+        {
+          "count": 7049,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.3533436301056052,
+          "state": 0
+        },
+        {
+          "count": 6464,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.323874251520048,
+          "state": 1
+        },
+        {
+          "count": 6487,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.3227821183743468,
+          "state": 2
+        },
+        {
+          "count": 5768,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.2883688274064038,
+          "state": 0
+        },
+        {
+          "count": 9310,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.46407209291062723,
+          "state": 1
+        },
+        {
+          "count": 4922,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.24755907968296897,
+          "state": 2
+        },
+        {
+          "count": 3806,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.18874712969767748,
+          "state": 0
+        },
+        {
+          "count": 13519,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.6708784688363352,
+          "state": 1
+        },
+        {
+          "count": 2675,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.14037440146598734,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        }
+      ],
+      "newick": "(((a:0.1,b:0.2):0.3,c:0.6):0.2,d:1.1);",
+      "nsims": 20000,
+      "passed": true,
+      "sigma2": 1.3
+    },
+    {
+      "alpha": 0.8,
+      "case": 2,
+      "checks": [
+        {
+          "index": 0,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.439431281500462
+        },
+        {
+          "index": 0,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20082.262214595416
+        },
+        {
+          "index": 1,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.10907574794762445
+        },
+        {
+          "index": 1,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19824.329967991864
+        },
+        {
+          "index": 2,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.9501020257039047
+        },
+        {
+          "index": 2,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20097.70742490917
+        },
+        {
+          "index": 3,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.24317132189585852
+        },
+        {
+          "index": 3,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20139.255759807267
+        },
+        {
+          "index": 4,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 5,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.7978139021925399
+        },
+        {
+          "index": 5,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19839.412615041667
+        },
+        {
+          "index": 6,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.2721253105760277
+        },
+        {
+          "index": 6,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20071.75690112331
+        },
+        {
+          "index": 7,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.77764552159045
+        },
+        {
+          "index": 7,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20118.07812133845
+        },
+        {
+          "count": 836,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.04103947252956147,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1411,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.06826913888889324,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 303,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.014913948759196454,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 5432,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.27554654050084554,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 9142,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.4583715112385068,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2009,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.10013498547875645,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 301,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.01378451282955561,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 467,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.022930529143589805,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 99,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.005009360631094721,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 1068,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.052928396266492886,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1170,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.05495793296918377,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 312,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.016336230941974523,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 6942,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.3553709535371025,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 7388,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.3689976349434765,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2253,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.10968444873752985,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 375,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.017777815171911286,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 396,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.01845950460386353,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 96,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.005487082828465323,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 1233,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.059203848638276234,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1014,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.049281979347330605,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 303,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.01573673219204433,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 7889,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.3975054909602423,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 6582,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.33088824200675393,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2112,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.10565930425111235,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 417,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.019885640843106313,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 327,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.016553041126194813,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 123,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.005285720634939013,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 2550,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.12422256017765121,
+          "state": 0
+        },
+        {
+          "count": 16583,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.8340530372181088,
+          "state": 1
+        },
+        {
+          "count": 867,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.04172440260424004,
+          "state": 2
+        },
+        {
+          "count": 6569,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3303705258599626,
+          "state": 0
+        },
+        {
+          "count": 11020,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.5495711792709898,
+          "state": 1
+        },
+        {
+          "count": 2411,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.12005829486904762,
+          "state": 2
+        },
+        {
+          "count": 8385,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.42607716497550663,
+          "state": 0
+        },
+        {
+          "count": 8954,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.4424150725165237,
+          "state": 1
+        },
+        {
+          "count": 2661,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.1315077625079697,
+          "state": 2
+        },
+        {
+          "count": 9539,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.4765949804416249,
+          "state": 0
+        },
+        {
+          "count": 7923,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.3967232624802794,
+          "state": 1
+        },
+        {
+          "count": 2538,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.1266817570780957,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        }
+      ],
+      "newick": "(a:0.1,b:0.4,c:0.8,d:1.2);",
+      "nsims": 20000,
+      "passed": true,
+      "sigma2": 1.3
+    },
+    {
+      "alpha": 20.0,
+      "case": 3,
+      "checks": [
+        {
+          "index": 0,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 1,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.9505258184549468
+        },
+        {
+          "index": 1,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19935.387713836728
+        },
+        {
+          "index": 2,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.7115644980880174
+        },
+        {
+          "index": 2,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20300.323256941112
+        },
+        {
+          "index": 3,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.6608043309488236
+        },
+        {
+          "index": 3,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19825.391968802873
+        },
+        {
+          "index": 4,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 5,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.31416046440141643
+        },
+        {
+          "index": 5,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20191.308585226096
+        },
+        {
+          "index": 6,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 7,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.9505258184549468
+        },
+        {
+          "index": 7,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19935.387713836728
+        },
+        {
+          "index": 8,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.7115644980879738
+        },
+        {
+          "index": 8,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20300.323256941112
+        },
+        {
+          "index": 9,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.31416046440143824
+        },
+        {
+          "index": 9,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20191.308585226096
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 17321,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.866335958260809,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 2679,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.1336640417251448,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 1.4046208640650093e-11,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 17191,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.8663712415835902,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 2809,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.1336287584023792,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 1.4030554496002878e-11,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 17030,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.851650280960496,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 2970,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.14834971901772942,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 2.177458213736827e-11,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        },
+        {
+          "count": 17321,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.866335958260809,
+          "state": 0
+        },
+        {
+          "count": 2679,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.1336640417251448,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 1.4046208640650093e-11,
+          "state": 2
+        },
+        {
+          "count": 17191,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.8663712415835902,
+          "state": 0
+        },
+        {
+          "count": 2809,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.1336287584023792,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 1.4030554496002878e-11,
+          "state": 2
+        },
+        {
+          "count": 17337,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.8663664770882111,
+          "state": 0
+        },
+        {
+          "count": 2663,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.1336335228977562,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 1.4032663919749666e-11,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        },
+        {
+          "count": 17030,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.851650280960496,
+          "state": 0
+        },
+        {
+          "count": 2970,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.14834971901772942,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 2.177458213736827e-11,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        }
+      ],
+      "newick": "((a:0,b:0.5):0,(c:0.7,d:0.4):0.2);",
+      "nsims": 20000,
+      "passed": true,
+      "sigma2": 1.3
+    },
+    {
+      "alpha": 0.0,
+      "case": 4,
+      "checks": [
+        {
+          "index": 0,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.4012988323560367
+        },
+        {
+          "index": 0,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20108.03405418207
+        },
+        {
+          "index": 1,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.13203298488630563
+        },
+        {
+          "index": 1,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19818.78912205887
+        },
+        {
+          "index": 2,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.15717889772066954
+        },
+        {
+          "index": 2,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19891.346622126137
+        },
+        {
+          "index": 3,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.2249246694836613
+        },
+        {
+          "index": 3,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19853.452975720036
+        },
+        {
+          "index": 4,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.3733973206536487
+        },
+        {
+          "index": 4,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19912.849517863386
+        },
+        {
+          "index": 5,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.9780930052261152
+        },
+        {
+          "index": 5,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20018.801485215536
+        },
+        {
+          "index": 6,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 7,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.804525447177328
+        },
+        {
+          "index": 7,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19995.71092685167
+        },
+        {
+          "index": 8,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.9634597095511639
+        },
+        {
+          "index": 8,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20007.49622897126
+        },
+        {
+          "index": 9,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.6615009677466286
+        },
+        {
+          "index": 9,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20270.4604938134
+        },
+        {
+          "count": 3247,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.15890758141852848,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1921,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.09673331480408054,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 653,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.032727931174796554,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 2774,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.13971382683583305,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 3847,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.1929025631678756,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2727,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.13145570289778233,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 607,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.030890510051584844,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 1678,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.08601895147553942,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 2546,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.13064961817397944,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 1954,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.09766931096816538,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 2097,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.10258551718897663,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 1770,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.08811399924026356,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 3143,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.15717926920991057,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 3386,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.16509092225028263,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2819,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.14180190144129776,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 1648,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0838472207850628,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 1724,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.08806768906046222,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 1459,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0756441698555787,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 1114,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.054428788464246126,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 3898,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.19346043738346702,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 809,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.040479601549692386,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 1725,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.08759227550585963,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 6288,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.31133597511376204,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 1335,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0651438422818693,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 900,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0467260657230666,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 3227,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.1660820563355212,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 704,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.034750957642515894,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 5821,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.2883688273974055,
+          "state": 0
+        },
+        {
+          "count": 9348,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.46407209290149093,
+          "state": 1
+        },
+        {
+          "count": 4831,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.24755907970110358,
+          "state": 2
+        },
+        {
+          "count": 6628,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3295119183059463,
+          "state": 0
+        },
+        {
+          "count": 7446,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3756548294474955,
+          "state": 1
+        },
+        {
+          "count": 5926,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.2948332522465582,
+          "state": 2
+        },
+        {
+          "count": 6745,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.33869580096313867,
+          "state": 0
+        },
+        {
+          "count": 7207,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.35574412849972137,
+          "state": 1
+        },
+        {
+          "count": 6048,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.30556007053713996,
+          "state": 2
+        },
+        {
+          "count": 6088,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.305192256937339,
+          "state": 0
+        },
+        {
+          "count": 8625,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.42808411148636694,
+          "state": 1
+        },
+        {
+          "count": 5287,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.2667236315762941,
+          "state": 2
+        },
+        {
+          "count": 4761,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.23558499924502785,
+          "state": 0
+        },
+        {
+          "count": 11526,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.5751762041326327,
+          "state": 1
+        },
+        {
+          "count": 3713,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.18923879662233944,
+          "state": 2
+        },
+        {
+          "count": 3739,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.1887471296931723,
+          "state": 0
+        },
+        {
+          "count": 13413,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.6708784688327502,
+          "state": 1
+        },
+        {
+          "count": 2848,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.14037440147407754,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        }
+      ],
+      "newick": "((a:0.2,b:0.5):0.3,(c:0.7,d:0.4):0.2);",
+      "nsims": 20000,
+      "passed": true,
+      "sigma2": 1.3
+    },
+    {
+      "alpha": 1e-10,
+      "case": 5,
+      "checks": [
+        {
+          "index": 0,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.6589660451322472
+        },
+        {
+          "index": 0,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19968.868241055083
+        },
+        {
+          "index": 1,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.6192778663799635
+        },
+        {
+          "index": 1,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19961.066553825745
+        },
+        {
+          "index": 2,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 1.6774952614873098
+        },
+        {
+          "index": 2,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19786.897393144707
+        },
+        {
+          "index": 3,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.9855424625548503
+        },
+        {
+          "index": 3,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19979.204801568034
+        },
+        {
+          "index": 4,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.5434057311048487
+        },
+        {
+          "index": 4,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20011.704243153104
+        },
+        {
+          "index": 5,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.8579004402244259
+        },
+        {
+          "index": 5,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20099.321620365306
+        },
+        {
+          "index": 6,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 7,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.6782110212758463
+        },
+        {
+          "index": 7,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19995.082652696863
+        },
+        {
+          "index": 8,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.7378759507779623
+        },
+        {
+          "index": 8,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19829.18557962308
+        },
+        {
+          "index": 9,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.1157229709674815
+        },
+        {
+          "index": 9,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20006.10042095571
+        },
+        {
+          "count": 4344,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.21491485129272983,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1660,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.08383178135634207,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 118,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0064456242856882956,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 1929,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.09740180017939958,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 4808,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.23821996053328512,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 1801,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.09246235078500514,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 119,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.006243759834165699,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 1559,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.07726835494684398,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 3662,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.18321151678654038,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 2741,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.1387369413882603,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 2210,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.11016300560906139,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 1171,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.05629230993743856,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 2649,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.13602402631557695,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 3403,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.1667493923775781,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2486,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.1253106928045348,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 1112,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.05475095060281888,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 1976,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.09874243147435262,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 2252,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.11323024949037855,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 2410,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.12122348028922388,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 3578,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.17744494464863433,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 134,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.006523831996902024,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 1181,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.05910277039001231,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 6408,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.3240062025360215,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 949,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.044975138571656005,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 152,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.008420879001480435,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 3367,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.16942732165464652,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 1821,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.08887543091142308,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 6122,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.30519225693476026,
+          "state": 0
+        },
+        {
+          "count": 8538,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.42808411149768977,
+          "state": 1
+        },
+        {
+          "count": 5340,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.26672363156754997,
+          "state": 2
+        },
+        {
+          "count": 6392,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3185604113062951,
+          "state": 0
+        },
+        {
+          "count": 8027,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3993200968364711,
+          "state": 1
+        },
+        {
+          "count": 5581,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.28211949185723384,
+          "state": 2
+        },
+        {
+          "count": 6502,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.32951191830665605,
+          "state": 0
+        },
+        {
+          "count": 7589,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.37565482946099216,
+          "state": 1
+        },
+        {
+          "count": 5909,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.2948332522323518,
+          "state": 2
+        },
+        {
+          "count": 7136,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.35334363005090297,
+          "state": 0
+        },
+        {
+          "count": 6504,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.3238742515219276,
+          "state": 1
+        },
+        {
+          "count": 6360,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.3227821184271694,
+          "state": 2
+        },
+        {
+          "count": 5807,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.2883688273928533,
+          "state": 0
+        },
+        {
+          "count": 9275,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.46407209291163054,
+          "state": 1
+        },
+        {
+          "count": 4918,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.24755907969551616,
+          "state": 2
+        },
+        {
+          "count": 3743,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.1887471296807166,
+          "state": 0
+        },
+        {
+          "count": 13353,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.6708784688393024,
+          "state": 1
+        },
+        {
+          "count": 2904,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.14037440147998104,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        }
+      ],
+      "newick": "(((a:0.1,b:0.2):0.3,c:0.6):0.2,d:1.1);",
+      "nsims": 20000,
+      "passed": true,
+      "sigma2": 1.3
+    },
+    {
+      "alpha": 0.08,
+      "case": 6,
+      "checks": [
+        {
+          "index": 0,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.2840596517984902
+        },
+        {
+          "index": 0,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 19954.20310749609
+        },
+        {
+          "index": 1,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.939475852583394
+        },
+        {
+          "index": 1,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20008.027055017643
+        },
+        {
+          "index": 2,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.18784715034295477
+        },
+        {
+          "index": 2,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20436.42960521064
+        },
+        {
+          "index": 3,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.11735952727584112
+        },
+        {
+          "index": 3,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20190.735943684707
+        },
+        {
+          "index": 4,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 5,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.6812973021448829
+        },
+        {
+          "index": 5,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20078.22611472761
+        },
+        {
+          "index": 6,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.05402279501422901
+        },
+        {
+          "index": 6,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20315.45434922403
+        },
+        {
+          "index": 7,
+          "kind": "mean",
+          "passed": true,
+          "statistic": 0.0008104457204244697
+        },
+        {
+          "index": 7,
+          "kind": "variance",
+          "passed": true,
+          "statistic": 20242.33221348373
+        },
+        {
+          "count": 319,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.015641851904426112,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1358,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.06882884200163537,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 781,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.03975186627158964,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 2153,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.10502226060986938,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 9220,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.4621294605228833,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 5356,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.26690131608535617,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 90,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.005253851839817359,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 457,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.02311852460899884,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 266,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.013352026155423921,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 1068,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.05292839626649285,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 1049,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.05495793296918379,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 341,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.01633623094197449,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 7077,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.3553709535371025,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 7442,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.36899763494347665,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 2210,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.10968444873752967,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 344,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.017777815171911272,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 367,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.01845950460386353,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 102,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.005487082828465314,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 299,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.013250342765668457,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 932,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.046704105844080385,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 1227,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.0642681115679023,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 1787,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.08896522992346961,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 6227,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.31357992681927854,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 8715,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.4315078804753607,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 86,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.004450581564317145,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 326,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.015687173994181163,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 401,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            3
+          ],
+          "passed": true,
+          "probability": 0.021586647045741807,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 2458,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.1242225601776511,
+          "state": 0
+        },
+        {
+          "count": 16729,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.8340530372181089,
+          "state": 1
+        },
+        {
+          "count": 813,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.04172440260424004,
+          "state": 2
+        },
+        {
+          "count": 2562,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.12591796435411284,
+          "state": 0
+        },
+        {
+          "count": 11035,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.5540768271335175,
+          "state": 1
+        },
+        {
+          "count": 6403,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.3200052085123697,
+          "state": 2
+        },
+        {
+          "count": 8489,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.4260771649755066,
+          "state": 0
+        },
+        {
+          "count": 8858,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.44241507251652396,
+          "state": 1
+        },
+        {
+          "count": 2653,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.13150776250796947,
+          "state": 2
+        },
+        {
+          "count": 2172,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.10666615425345521,
+          "state": 0
+        },
+        {
+          "count": 7485,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.37597120665754014,
+          "state": 1
+        },
+        {
+          "count": 10343,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.5173626390890047,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        }
+      ],
+      "newick": "(a:1,b:4,c:8,d:12);",
+      "nsims": 20000,
+      "passed": true,
+      "sigma2": 0.13
+    },
+    {
+      "alpha": 20.0,
+      "case": 7,
+      "checks": [
+        {
+          "index": 0,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 1,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 2,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 3,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 4,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 5,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 6,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 7,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 8,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "index": 9,
+          "kind": "deterministic",
+          "passed": true
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 20000,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 1.0,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            1
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 20000,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 1.0,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            2
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            0,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            1,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            1,
+            1
+          ]
+        },
+        {
+          "count": 20000,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 1.0,
+          "states": [
+            1,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            0
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            1
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "paired_category",
+          "pair": [
+            0,
+            5
+          ],
+          "passed": true,
+          "probability": 0.0,
+          "states": [
+            2,
+            2
+          ]
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 0,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 0.0,
+          "state": 1
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 1,
+          "passed": true,
+          "probability": 1.0,
+          "state": 2
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 1.0,
+          "state": 0
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 2,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 0.0,
+          "state": 1
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 3,
+          "passed": true,
+          "probability": 1.0,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 4,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 0.0,
+          "state": 1
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 5,
+          "passed": true,
+          "probability": 1.0,
+          "state": 2
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 0
+        },
+        {
+          "count": 20000,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 1.0,
+          "state": 1
+        },
+        {
+          "count": 0,
+          "kind": "category",
+          "node": 6,
+          "passed": true,
+          "probability": 0.0,
+          "state": 2
+        }
+      ],
+      "newick": "((a:0,b:0.5):0,(c:0.7,d:0.4):0.2);",
+      "nsims": 20000,
+      "passed": true,
+      "sigma2": 0.0
+    }
+  ],
+  "comparisons": 505,
+  "family_error_budget": 1e-06,
+  "passed": true,
+  "source": {
+    "files": {
+      "toytree/pcm/__init__.py": "9640e71895b67a33d5e1f6ef964db11f6bcc1c94b255326de2ac02945f138b8c",
+      "toytree/pcm/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/pcm/src/_bayesian_nuts.py": "6632152201e207c4797de1dd6a22bccf11ad4530e7f3339f07664e5e79d5f1e4",
+      "toytree/pcm/src/_inference_utils.py": "13ec72eaf278ea7a7a0cbcdf73074f0136fb9ee4dd4c487e00590ef00ce79371",
+      "toytree/pcm/src/_mcmc_diagnostics.py": "d4f3067a58dc1c5dcac0454d052dae404bf8f4b56c90b24d33bf431d74d6e063",
+      "toytree/pcm/src/diversification/__init__.py": "a1c4bef2fbf486885132e2c14336b58c5db5c382c213b8ef0b27ead277115720",
+      "toytree/pcm/src/diversification/blomberg.py": "5e28889f6f415fcd9f6a391cb44581915bd07ab472147b9d0c036f168065a77c",
+      "toytree/pcm/src/diversification/diversification.py": "537906524d379c2705a7cb7f6a239ec9330adfc1783b2cf94051bbce1ef10042",
+      "toytree/pcm/src/diversification/red.py": "9f7812431f18561b1c7330d9f33be09530f8a37325d75b6fe39ea1007f545ec7",
+      "toytree/pcm/src/phylocom/__init__.py": "677ec87fe42f7cfd4c64fd3364279d6116cb9c98ac7b365e3bf137ace4cccfea",
+      "toytree/pcm/src/phylocom/metrics.py": "176bad22f2796748d6efc220d5537aab12eea474b8895f3a7f18432851092716",
+      "toytree/pcm/src/phylocom/phylocom.py": "893cf85956f70c8de5ba472f61132e92d0bec3453ca1f488f9ee05f4f30c4b8b",
+      "toytree/pcm/src/phylolinalg/__init__.py": "b2d4135b00345fd7214063e06a267c5a0fde4dcd91e6cadb80bd5b1e62c472a8",
+      "toytree/pcm/src/phylolinalg/_glm_families.py": "4b619a41c5c75ad3eca9fd308ec6ee91dc206b22333dff673811f9f9781ceb33",
+      "toytree/pcm/src/phylolinalg/pglm.py": "b76e89e6b7c5ad50a45278dae8f4d3008546ff33ecd7c146dff39857ac3d066a",
+      "toytree/pcm/src/phylolinalg/pgls.py": "f82872629517b25fd45aa95233af19823103c3b96a777f7dbda8d7fda36a1c1a",
+      "toytree/pcm/src/phylolinalg/pgls_anova.py": "e37f0ac05ae5999387998cfdbe791cc3795d21e3caa8d82422724c17a1d9e81c",
+      "toytree/pcm/src/phylolinalg/pgls_infer.py": "517930ded81fb1baf8529cca6a7207290a3081545ea2ec1256d94f46db8b0c35",
+      "toytree/pcm/src/sim/__init__.py": "92be5269acd28e79a33ad762c7d1a85c0110706f4c92c48bfbea838b6eda2bd1",
+      "toytree/pcm/src/sim/_continuous_sim_shared.py": "224bca1c13bb69896d64415875653b30c759a4fdffeb75da03ce741691d54d55",
+      "toytree/pcm/src/sim/_regression_sim_shared.py": "1f09d5a5db17741ff93126d35d983ff9b6dccbcfd40efff120fca050bb83bdc6",
+      "toytree/pcm/src/sim/_utils.py": "4b9292cc234142c73d8bd7e61660d19775c02cbc1a6110aca6327b988ceb8a4f",
+      "toytree/pcm/src/sim/sim_continuous.py": "ed85b7e1272224b712655986fd19e379e373141ab2a40ec336a55e713cdc984e",
+      "toytree/pcm/src/sim/sim_continuous_mvn.py": "fe14f9776a377d2a177ff4f48192d79eacb59d27536d5302e0ab7b37c9ae9758",
+      "toytree/pcm/src/sim/sim_discrete.py": "d52db813e24e6e3d4caf46a685b854e9aa955a651590c28b6bc5f99114f21e2a",
+      "toytree/pcm/src/sim/sim_discrete_correlated.py": "588384880cc9e03a1ebcdf5d2514b5b31153218286d938152d69d5dfdcde9cf6",
+      "toytree/pcm/src/sim/sim_discrete_hidden.py": "eba5e5a5e225bd41fc8e55d5ef5b32457ec797b10e892a196255f072fe29d2f6",
+      "toytree/pcm/src/sim/sim_discrete_threshold.py": "76e3abf35c9537fe996bafd01b52e07efa3a658a820837b4edd605822096f298",
+      "toytree/pcm/src/sim/sim_pglm.py": "806eae72b828f2aae18fb0c32a2c4027595a4b8d05bee8e14d9e46e214573b6c",
+      "toytree/pcm/src/sim/sim_pgls.py": "f598f37f3b5d53f8a811c9ef7e0c255155d1b4c86891b61d234970769f7da2dd",
+      "toytree/pcm/src/sim/sim_stochastic_mapping.py": "fc09930ff5c471a4d171daece9b6fc6f5bc084cb2722a0bec1b52cde2c6100cc",
+      "toytree/pcm/src/traits/__init__.py": "adea6a3e7998995b403b8f1a99370bebc646328f8864597330b2366604bfee6d",
+      "toytree/pcm/src/traits/_ctmc_fit.py": "cc53a512cbc759ea1d4d3c4c00b0e09df57d0a2adb5c4a85f6a04f08df8f58de",
+      "toytree/pcm/src/traits/_ctmc_pruning.py": "36078ddba20a86cf7ff7e945ecc6cb27f3095802f4f73591c540f025e6d2528b",
+      "toytree/pcm/src/traits/_ctmc_state_labels.py": "2434d108f5a658515b3e398e1897835e30fe3789553161c5203376baa556c96b",
+      "toytree/pcm/src/traits/_gaussian_tree.py": "d62f8d3fc510708b60765a655e1ed9125d28d1e0270789b62088fa66de7e99eb",
+      "toytree/pcm/src/traits/_multivariate_gaussian.py": "00a589b2cae7b586cf8fd766a1c64b294d61e2f4ccc1caf4ff5667704084894a",
+      "toytree/pcm/src/traits/_threshold_diagnostics.py": "916db5517e9ca0529a25b95f12b71c8f02c3a61f8590d92fe978822516e960fc",
+      "toytree/pcm/src/traits/_threshold_execution.py": "3129294d8f3a1da965413b6026345c12ded040460a2bb98c39d76cb2333884e0",
+      "toytree/pcm/src/traits/_threshold_model.py": "1ac4427a742bff29ffca0951838c07742f99bda91278eeb3aed6714df6b7cd5c",
+      "toytree/pcm/src/traits/_threshold_ou_model.py": "d82baa043b14f833f6622d55ba6c5a199bb0dbfe9dfdc11d892094a829cb3d1f",
+      "toytree/pcm/src/traits/_threshold_ou_reuse.py": "e2fe93811f727fd26f4bd6636b7176c7c761cda96ce353bbd18b8c96ae7eecd0",
+      "toytree/pcm/src/traits/_threshold_ou_sampler.py": "4da3fffbd30f7de9fa290005fb2abd0d2b7c57a4e9aeebe6833b02b7a851742b",
+      "toytree/pcm/src/traits/_threshold_probabilities.py": "ab505dc82ce4b5c7fff670d1725b854b36207cd3a3a52fb6316b6bd065125e14",
+      "toytree/pcm/src/traits/_threshold_pyro.py": "7b39e9aa64c618566828efcf0f9b8f74b6f8283f4ff56fd35137b3cb04cb307b",
+      "toytree/pcm/src/traits/_threshold_sampler.py": "cb128bb96a035ca4dec0bbfd71028ff7f8bbf25734b15b30c559962d954573ed",
+      "toytree/pcm/src/traits/aic_table.py": "a0c1de4ef9d6b5d875102e6decb8f3bf434c53f876a08ded2738b8950d0c9c25",
+      "toytree/pcm/src/traits/fit_continuous_ml.py": "62b85e157e1307d3602460b32a754642bf80e27992f8b7c6afbaf476f3652e31",
+      "toytree/pcm/src/traits/fit_continuous_regime_ml.py": "bdc10c3fd085e7b13f5bae1fc7c309efa038f8244484ee46c2be63fc90a68869",
+      "toytree/pcm/src/traits/fit_discrete_correlated_ctmc.py": "d79cbfabc39629c9605cf61f2b2cf0355e2f6717392ff471c6276aee0da22356",
+      "toytree/pcm/src/traits/fit_discrete_ctmc.py": "cc59dcccd20c1a609aacba879430ff05c61eee450b1a8a0e43c303c09e075f1c",
+      "toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py": "09f240071dd80f0b1919fa06ca9ed48bddc29673dfabdbcf9deea72944fb3a7f",
+      "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py": "27f444784526995b5825d1eb036a5a2156bb8567c05dc758a256ae2523a86a51",
+      "toytree/pcm/src/traits/fit_multivariate_continuous_ml.py": "b66496f056ba2477d678193cf8304558b3f31beeed1e6f0f38ceaf6ee70e5cfe",
+      "toytree/pcm/src/traits/parsimony.py": "d7fbd9560ea042029d05c2430fcdbe806875317b44b871aa5527476fd02ea8ef",
+      "toytree/pcm/src/traits/pgls_matrix.py": "f2fd08f26ebe5a014a7fef2da9c9c440e21c1278a5499fc42df9fa5849d28e76",
+      "toytree/pcm/src/traits/phylo_anova.py": "6694b20b5875f8d5eee6af02f6b0d226156901b05819aeea7e00910879fa7a8d",
+      "toytree/pcm/src/traits/phylosignal_k.py": "b0551272e01345d83d3bf4b0129f9f1c0c2bd00e39a710697c914525d3690d51",
+      "toytree/pcm/src/traits/phylosignal_lambda.py": "53e9f4e0fadfdf7d39fffb994eec9f50c852738a62f7a1a90e0343e62f9a140c",
+      "toytree/pcm/src/traits/pic.py": "127f97bfc15d92bdbe0aff513938ba12eec2ad3b39774b404554ec0e481e8f8f",
+      "toytree/pcm/src/utils.py": "69a2b24b52d3bf260452d1ed111f3564b3fc55c805b975b6a92d28b63287d1e6",
+      "toytree/pcm/src/vcv.py": "90df3f5277803a682cb38bf6fa451e4f63cdcbab044cdab32ac1601e86735069",
+      "validation/pcm_inference/threshold_ou_study.py": "88b2a0d8cdb03a0261d5255f256008c756496f9beca43eff8172d488c9ccaa79"
+    },
+    "sha256": "6efc35984717e8d0236b08da4c8bdfc52bee149fd9dbec64a8be6ed7cf4b9730"
+  }
+}

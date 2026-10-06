@@ -113,6 +113,69 @@ pairwise integrated covariance implied by `R` and the per-trait `r` vector.
 Regime-specific models are validated as simulation models. They are not claimed
 to be recoverable by the current single-regime `fit_continuous_ml` implementation.
 
+### Independent scalar continuous-distribution evidence
+
+`run_continuous_analytic.py` validates the public `simulate_continuous_trait`
+path against an independently constructed joint Gaussian law. It does not use
+production simulation transitions, fitted covariance kernels, or ancestral
+reconstruction routines as its reference.
+
+Each edge has an affine transition `X_child = a*X_parent + b + noise`. BM has
+`a=1, b=0, v=sigma2*t`. For OU, `a=exp(-alpha*t)` and
+`b=optimum*(1-a)`; its innovation variance independently integrates
+`sigma2*exp(-2*alpha*s)` over `s=0..t`. EB instead integrates
+`sigma2*exp(r*s)` over the branch's absolute start and end times measured from
+the root. Quadrature evaluates these defining integrals independently of the
+closed-form expressions used by the production simulator.
+
+A loading matrix propagates the independent branch innovations to every node,
+giving the expected mean and full node covariance, including joint tip
+covariance. Tests cross-check this construction against separate closed-form
+shared-path covariance formulas for BM, OU, and EB, infinitesimal branch laws,
+and explicitly calculated regime transitions.
+
+The ten scenarios cover balanced, asymmetric, non-ultrametric, and multifurcating
+trees, zero/short/long branches, a shifted OU optimum, strong OU attraction,
+decelerating and accelerating EB, and branch-specific BM/OU/EB parameters.
+Regime labels are supplied in reversed node-name order to check identity-based
+alignment. Mixed regimes also include deterministic edges and exact BM limits.
+
+`results-continuous-analytic.json` records 20,000 complete public simulations per
+scenario (200,000 total). All 633 statistical and 33 deterministic checks passed:
+
+- Node means have known Gaussian sampling distributions. Second moments about
+  the known means have chi-square distributions. Node sums and differences
+  additionally test cross-covariance, including shared ancestry among tips.
+- Standardized branch innovations are checked for their normal quantiles,
+  pairwise sign probabilities, and joint chi-square radius. This adds shape
+  checks to the first and second moments.
+- Exact Gaussian, chi-square, and binomial bounds are Bonferroni-corrected over
+  every statistical check and scenario. Under the stated model, the combined
+  Monte Carlo false-failure probability is bounded by `1e-6`; overlapping checks
+  need not be independent. Tolerances are fixed before observing the samples.
+- Fixed roots and zero-length branches have exact equality checks. Other
+  deterministic affine transitions allow only the declared floating-point
+  tolerance. These checks do not consume Monte Carlo error allowances.
+- Negative controls demonstrate detection of wrong means, wrong variances, and
+  shuffled node draws that preserve marginals but destroy shared ancestry.
+
+The compact evidence retains expected and observed moments, every check's
+threshold and outcome, seeds, model/tree settings, runtime, software versions,
+and hashes of the reference and production source. It does not store the bulky
+simulation arrays. Regression tests repeat the distribution checks with 3,000
+simulations per scenario and also verify reciprocal branch/rate unit conversion.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python validation/pcm_simulation/run_continuous_analytic.py
+python -m pytest tests/pcm/test_sim_continuous.py tests/pcm/test_sim_continuous_analytic.py
+```
+
+These checks complete the independent generative-distribution validation
+milestone for the current scalar BM/OU/EB simulator and its documented regime
+paths. Parameter recovery is complementary evidence, not the reference for
+generator correctness. Finite testing is not a proof for every numerical input,
+and this scalar milestone does not make claims about new model families.
+
 ## Discrete CTMC models
 
 Off-diagonal Q entries are direct transition rates:
@@ -147,6 +210,62 @@ carried into fitting so custom labels cannot silently reorder an ARD model.
 - fitted ER/SYM/ARD rates recover generating rates over replicated,
   sufficiently informative trees;
 - no user validation depends on Python `assert` statements.
+
+### Independent complete-tree distribution evidence
+
+`run_discrete_analytic.py` validates the public `simulate_discrete_trait` call
+against analytic targets that do not use any simulator or fitter probability
+kernel, a numerical matrix exponential, or a stochastic-mapping implementation.
+It enumerates every possible assignment of states to every node on a small tree:
+
+```text
+Pr(all node states) = root_prior[root] * product_edges P(parent, child; length).
+```
+
+The branch probabilities have independent closed forms:
+
+- Three-state ER uses `P(t) = exp(-3*r*t)*I + (1-exp(-3*r*t))*J/3`.
+- Three-state SYM uses the analytic eigenvectors of the symmetric chain
+  `A <-> B <-> C`, with eigenvalues `0`, `-r`, and `-3*r`.
+- Directional two-state ARD uses the two-state Kolmogorov solution, with
+  stationary probabilities proportional to the incoming rates.
+- Irreversible three-state ARD uses the integrated exponential waiting-time
+  formula for `A -> B -> C`, including the absorbing final state and exact
+  impossibility of reversals.
+
+Five scenarios cover asymmetric non-ultrametric trees and a four-way polytomy,
+nonuniform root priors, nonalphabetical state labels, zero and short branches,
+and a long ER branch whose endpoint probabilities approach stationarity.
+Full-joint probabilities check propagation through internal nodes and the joint
+dependence induced by shared ancestry, including independent descendant draws
+conditional on their parent. Node and node-pair marginals provide additional
+power against errors that might be spread across many rare configurations.
+
+The confirmation record `results-discrete-analytic.json` contains 20,000 complete
+public simulations per scenario (100,000 total). Gates use exact binomial
+quantiles for each frequency, with a Bonferroni correction over every checked
+cell in all five scenarios. Under the specified model, the probability of any
+Monte Carlo gate failing is bounded above by `1e-6`; no independence between
+checks is assumed. This makes the tolerances depend on each target probability
+and the replicate count, rather than an arbitrary common absolute error.
+Zero-probability node-state configurations have an exact zero-observation
+requirement.
+
+The compact record includes configurations, seeds, root counts, per-check
+errors and gate results, software versions, and hashes of the validation and
+simulator source. The corresponding regression tests use 4,000 simulations per
+scenario and additionally check the analytic laws' identity, composition, and rate derivative,
+branch-unit conversion, and the exact zero-rate limit for ER, SYM, and ARD.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python validation/pcm_simulation/run_discrete_analytic.py
+python -m pytest tests/pcm/test_sim_discrete.py tests/pcm/test_sim_discrete_analytic.py
+```
+
+These checks complete the independent generative-distribution validation
+milestone for the current finite-state ER/SYM/ARD simulation framework. They
+complement parameter recovery below; they do not equate finite testing with a
+proof for every possible numeric input or validate a distinct future model.
 
 ## PGLS response simulation
 
@@ -394,3 +513,18 @@ environment. Return the result JSON files, logs, and any desired caches with
 source/environment provenance; verify their commit and fingerprints locally
 before committing compact evidence. Do not merge unrelated remote edits or
 publish documentation as part of a statistical run.
+
+### OU threshold simulation
+
+`simulate_discrete_threshold_trait(model="OU", ...)` supports homogeneous or
+supplied-regime optima, with shared attraction and diffusion. The independent
+[full-path study](run_threshold_ou_analytic.py) generated **160,000 datasets**;
+all **505 prespecified distributional checks passed**. Gaussian innovations and
+category interval probabilities are calculated independently of the production
+simulator and fitting helpers. The cases include weak/strong attraction, the BM
+limit, unequal ages, polytomies, zero edges and diffusion, branch-unit changes,
+and regimes. The [compact report](results-threshold-ou-analytic.json) retains
+every comparison and its family-wise error allowance. The
+[threshold simulation notebook](../../docs/src/pcm-simulate-discrete-threshold.ipynb)
+shows the new examples; [OU inference validation](../pcm_inference/README-threshold-ou.md)
+is recorded separately.

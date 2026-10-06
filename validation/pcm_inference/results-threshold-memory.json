@@ -1,0 +1,32 @@
+{
+  "kind": "Synthetic independent draws; memory check only",
+  "shape": [
+    4,
+    2000,
+    8191
+  ],
+  "draw_bytes": 524224000,
+  "peak_process_rss_bytes": 162099200,
+  "generation_peak_rss_bytes": 132550656,
+  "chunk_columns": 32,
+  "summary_seconds": 63.51187650091015,
+  "generation_seconds": 2.494746238924563,
+  "finite_mcse": true,
+  "bounded_memory_passed": true,
+  "environment": {
+    "sampler": "threshold-gibbs-v1",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4",
+    "machine": "x86_64",
+    "system": "Linux",
+    "dtype": "float64"
+  },
+  "numerical_source_sha256": {
+    "_threshold_model.py": "0ebd5e24a31cb2c1ecdb81f45ef3b047a3da1aa1864d268f2b33bd006bdbeeb0",
+    "_threshold_sampler.py": "2e80d172f6dd402bb096c221cd8ae4a095ba686a5ada908bdd51e6ef2409befa",
+    "_threshold_execution.py": "caad774becb1facc17273caba4377527c0ac2422a0c8d57c1ef46699e2591403",
+    "_threshold_diagnostics.py": "6bad72f526b97687fe35bb9f43655af6663b475dc852aaa8fb1026ccd6f229cb",
+    "fit_discrete_threshold_mcmc.py": "efd678f6c1f594e829defc7dccf997891d6bc93fd89e16257ae816d63df912f3"
+  }
+}

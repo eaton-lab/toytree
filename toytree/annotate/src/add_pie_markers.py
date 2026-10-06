@@ -18,6 +18,7 @@ from toytree.data._src.expand_node_mapping import expand_node_mapping
 from toytree.drawing import Cartesian, Mark
 from toytree.drawing.src.mark_pie import PieChartMark
 from toytree.data import get_color_mapped_values
+from toytree.data._src.metadata import metadata_from_data
 from toytree.drawing.src.validate_data import (
     validate_mask,
     validate_numeric,
@@ -144,8 +145,9 @@ def add_node_pie_markers(
     can be modified. Pass the returned mark to
     ``add_legend_from_annotation_marker`` for a legend with one filled circle
     per pie category. Legend entries retain the original column/color order,
-    including categories with zero weight; use its ``labels`` argument to name
-    those categories (the default labels are ``"0"``, ``"1"``, ...).
+    including categories with zero weight. State labels are read from feature
+    or pandas metadata; unlabeled data use ``"0"``, ``"1"``, ... . The legend's
+    ``labels`` argument can replace display names without changing their order.
 
     Parameters
     ----------
@@ -200,15 +202,19 @@ def add_node_pie_markers(
     # get mask
     mask = validate_mask(tree, style={"node_mask": mask})
 
-    # Keep the feature name for the optional legend title. Pie columns have
-    # positional category identities; probabilities do not reveal state names.
+    # Retain the feature's declared tuple order before converting to arrays.
+    # Unlabeled inputs continue using positional category identities.
     feature = data if isinstance(data, str) else None
 
     # check and cleanup data input.
     # TODO: option to collapse categories below a minimum percentage
     if isinstance(data, str):
         data = tree.get_node_data(data, missing=float("nan"))
+    feature_metadata = metadata_from_data(data) or {}
+    state_labels = feature_metadata.get("state_labels")
     data = validate_pie_data(tree, data, mask=mask)
+    if state_labels is not None and len(state_labels) != data.shape[1]:
+        raise ValueError("pie state_labels must match the number of probability columns.")
 
     # expand colormap to an array of colors
     if colors is None:
@@ -216,7 +222,11 @@ def add_node_pie_markers(
     if isinstance(colors, (tuple, list, np.ndarray)):
         pass
     else:
-        colors = get_color_mapped_values(range(data.shape[1]), colors)
+        palette_values = range(data.shape[1])
+        if state_labels is not None:
+            palette_values = pd.Series(state_labels)
+            palette_values.attrs["metadata"] = {"state_labels": state_labels}
+        colors = get_color_mapped_values(palette_values, colors)
 
     # ensure conversion of colors to array type and size=ncategories
     colors = check_arr(
@@ -250,7 +260,7 @@ def add_node_pie_markers(
     # Save one mapping entry per category, rather than per node or wedge.
     # This keeps every category in the legend even if masking or zero weights
     # make it absent from the visible pies. Copy the palette to retain its order.
-    categories = [str(index) for index in range(len(colors))]
+    categories = [str(value) for value in (state_labels if state_labels is not None else range(len(colors)))]
     mark._toytree_source_tree = tree
     mark._color_mapping = {
         "categorical": True,

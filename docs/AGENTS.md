@@ -1,0 +1,73 @@
+# Documentation guidance
+
+These instructions apply to the documentation in this directory. Follow the
+user's current instructions when they refine or override this guidance.
+
+## Audience and level of detail
+
+Write for scientists with moderate expertise in the method. Explain the
+biological question, why the method is useful, what its results mean, and the
+options that materially affect an analysis. Use a didactic, visual style without
+turning pages into numbered textbook chapters. Balance explanation with a clear
+route through one main demonstration and a few distinct, useful smaller examples.
+
+Keep implementation details, exhaustive argument contracts, numerical derivations,
+and development history in public docstrings, API reference material, or linked
+validation records. Optional technical details and executable setup may be
+collapsed when appropriate. They should remain accessible to readers and AI tools
+without interrupting the main narrative. Do not remove necessary assumptions,
+units, or limitations merely to shorten a page.
+
+## Scope and cross-links
+
+Give each page a clear purpose and link to the page that owns related material.
+Fitting pages explain inputs, models, priors, identifying scales, fitting, and
+convergence. Ancestral reconstruction pages start from an existing fit, link to
+its fitting tutorial, and focus on ancestral questions, reconstruction, figures,
+and interpretation. Avoid repeating input, fitting, scale, convergence, and
+storage tutorials in reconstruction pages. Shared threshold guidance on sampler
+choice, longer chains, parallelism, persistent storage and continuation belongs in
+`pcm-fit-discrete-threshold-optimization.ipynb`; model-specific fitting pages link
+there for these techniques. Keep any setup needed to execute a
+reconstruction notebook unobtrusive.
+
+Distinguish estimated biological quantities, posterior uncertainty, and Monte
+Carlo error. For Bayesian models, identify the likelihood assumptions, parameters,
+priors, and fixed or normalized quantities. Do not interpret an arbitrary latent
+scale as measured physical units or a threshold gap as a transition rate.
+
+## Examples and figures
+
+Preserve manually curated wording, examples, and drawing choices where possible.
+Read the current notebook before editing; working notebooks outside `docs/src`
+are not substitutes for the canonical source and must not be overwritten.
+
+Use comments and empty lines to make code readable. When an example generates
+a random tree and traits, draw the tree with those traits before fitting.
+Toyplot canvases render automatically in notebook output cells; do not add
+`IPython.display` imports or explicit display calls for tree drawings.
+
+For drawing style, consult the manually curated `drawing-basics`,
+`anno-add-tip-text`, `anno-add-tip-tiles`, `anno-add-tip-bars`, and
+`anno-add-tip-paths` notebooks. Keep legends, colors, dimensions, and annotation
+choices consistent with the user's recent examples. Inspect rendered tables and
+figures, including at narrow page widths.
+
+## Evidence and publication
+
+End method pages with references, cited near the relevant explanation. Prefer
+original methods papers and primary documentation. Near the end, give a concise
+validation section explaining the evidence for reliability and link to reproducible
+records for full study designs and results. Preserve material qualifications and
+failed cases without narrating every abandoned development experiment.
+
+Describe R comparisons only when they were actually run, with matching model,
+root, prior, units, and observation assumptions. Agreement with an R mathematical
+reference does not establish a speed or accuracy advantage over an entire R
+fitter. Omit commentary about absent R validation. Use an author-facing admonition
+only for a material unresolved validation task.
+
+Edit canonical notebooks in `docs/src`, then publish their outputs with
+`docs/nb_to_md.py`. Execute changed examples, build the documentation, and check
+relevant links and rendered output. Reuse verified outputs when only prose changes.
+Keep bulky fit caches and temporary build products out of tracked documentation.

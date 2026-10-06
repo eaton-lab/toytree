@@ -79,7 +79,7 @@ class TestDiscreteMarkovModelSim:
             nstates=3,
             model="ER",
             name="X",
-            state_names=["A", "B", "C"],
+            state_labels=["A", "B", "C"],
             inplace=True,
             seed=123,
         )
@@ -137,7 +137,7 @@ class TestDiscreteMarkovModelSim:
             model="ER",
             tips_only=True,
             name="X",
-            state_names=["A", "B"],
+            state_labels=["A", "B"],
             inplace=True,
             seed=123,
         )
@@ -145,13 +145,13 @@ class TestDiscreteMarkovModelSim:
         assert data.shape[0] == tree6.ntips
         assert "X" in tree6.features
 
-    def test_state_names_override_default_labels(self, tree6):
-        """Custom state_names labels override default alphabetic labels."""
+    def test_state_labels_override_default_labels(self, tree6):
+        """Custom state_labels labels override default alphabetic labels."""
         data = simulate_discrete_trait(
             tree=tree6,
             nstates=3,
             model="ER",
-            state_names=["alpha", "beta", "gamma"],
+            state_labels=["alpha", "beta", "gamma"],
             seed=123,
         )
         values = set(data.dropna().tolist())
@@ -209,14 +209,14 @@ class TestDiscreteMarkovModelSim:
         assert data.nunique() == 1
 
     def test_state_labels_preserve_qmatrix_order(self, tree6):
-        """state_names position is the explicit Q row and column order."""
+        """state_labels position is the explicit Q row and column order."""
         data = simulate_discrete_trait(
             tree6,
             3,
             model="ARD",
             relative_rates=np.zeros((3, 3)),
             root_prior=[0.0, 1.0, 0.0],
-            state_names=["zebra", "ant", "moose"],
+            state_labels=["zebra", "ant", "moose"],
             seed=8,
         )
         assert set(data) == {"ant"}
@@ -237,7 +237,7 @@ class TestDiscreteMarkovModelSim:
             model="ARD",
             relative_rates=rates,
             root_prior=[0.2, 0.3, 0.5],
-            state_names=labels,
+            state_labels=labels,
             tips_only=True,
             seed=81,
         )
@@ -250,7 +250,10 @@ class TestDiscreteMarkovModelSim:
             root_prior=[0.2, 0.3, 0.5],
         )
         assert fit.state_labels == tuple(labels)
-        np.testing.assert_allclose(fit.relative_rates, rates)
+        expected_q = rates.copy()
+        np.fill_diagonal(expected_q, -rates.sum(axis=1))
+        np.testing.assert_allclose(fit.qmatrix, expected_q)
+        assert not hasattr(fit, "relative_rates")
 
     def test_model_constraints_raise_toytree_errors(self):
         """Invalid ER/SYM matrices never rely on removable assertions."""
@@ -283,7 +286,7 @@ def test_one_hot_root_prior_is_respected_at_root_node(tree6):
         nstates=3,
         model="ER",
         root_prior=[0.0, 0.0, 1.0],
-        state_names=["A", "B", "C"],
+        state_labels=["A", "B", "C"],
         seed=123,
     )
     root_idx = tree6.treenode.idx
@@ -334,29 +337,29 @@ def test_blank_name_raises_toytree_error(tree6):
         )
 
 
-def test_state_names_must_match_nstates(tree6):
+def test_state_labels_must_match_nstates(tree6):
     """Custom state labels must match the number of modeled states."""
-    with pytest.raises(ToytreeError, match="state_names length must match nstates"):
+    with pytest.raises(ToytreeError, match="state_labels length must match nstates"):
         simulate_discrete_trait(
             tree=tree6,
             nstates=3,
             model="ER",
-            state_names=["A", "B"],
+            state_labels=["A", "B"],
         )
 
 
 @pytest.mark.parametrize(
-    "state_names",
+    "state_labels",
     [
         ["A", "A"],
         ["A", 1],
         [True, False],
     ],
 )
-def test_state_names_are_unique_and_homogeneous(tree6, state_names):
+def test_state_labels_are_unique_and_homogeneous(tree6, state_labels):
     """State labels are unambiguous for downstream Q-matrix ordering."""
-    with pytest.raises(ToytreeError, match="state_names"):
-        simulate_discrete_trait(tree6, 2, state_names=state_names)
+    with pytest.raises(ToytreeError, match="state_labels"):
+        simulate_discrete_trait(tree6, 2, state_labels=state_labels)
 
 
 @pytest.mark.parametrize("nstates", [True, 1, 0, -1, 2.5])

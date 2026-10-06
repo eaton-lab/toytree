@@ -1,0 +1,138 @@
+{
+  "browser_review": {
+    "assessment": true,
+    "errors": 0,
+    "figures": 2,
+    "hasReferences": true,
+    "tables": 3,
+    "title": "threshold-pruning",
+    "viewport": 1280,
+    "width": 1280
+  },
+  "docs_build": {
+    "command": "python -m zensical build -f /tmp/toytree-threshold-pruning-site/mkdocs.yml",
+    "isolated_snapshot": true,
+    "passed": true
+  },
+  "focused_final": {
+    "command": "python -m pytest tests/pcm/test_threshold_pruning.py tests/pcm/test_threshold_pruning_study.py -q",
+    "coverage": "Independent likelihoods, moments and density grids; R rectangles; zero/internal/missing observations; state order; unit changes; underflow/overflow; refinement failures; cache-only scoring.",
+    "passed": 46
+  },
+  "full_suite": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q",
+    "note": "Two expected parsimony deprecation warnings. Skips: four opt-in live-service tests, one opt-in performance test, and one previously disabled alien-tree module. The full run started before final private numerical-overflow hardening; all affected pruning tests were rerun on final source.",
+    "passed": 3121,
+    "seconds": 2347.22,
+    "skipped": 6,
+    "warnings": 2
+  },
+  "limitations": [
+    "10/20 larger-tree cases remain unresolved at the tested grid/domain budget.",
+    "Tail proxies and successive-grid agreement are not certified total-error bounds.",
+    "Threshold estimation and a public pruning interface are deferred."
+  ],
+  "lint": "Ruff formatting and checks passed for all four new Python files.",
+  "notebook": {
+    "executed_code_cells": 7,
+    "output_errors": 0,
+    "path": "threshold-pruning.ipynb",
+    "sha256": "d26ae157b0e14b2452b5b9727d8ed93b0d1c95d6e8984b1247a68b72bdad29a3"
+  },
+  "provenance": {
+    "environment": {
+      "dtype": "float64",
+      "machine": "x86_64",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "python": "3.12.4",
+      "sampler": "threshold-gibbs-v1",
+      "scipy": "1.14.0",
+      "system": "Linux",
+      "toytree": "3.1.0.dev1"
+    },
+    "hash_kind": "python_ast_without_docstrings",
+    "source_sha256": "4530e3236c03a98c310e981308c30a9e720bab1466db6f8eaf449f9044755776"
+  },
+  "recorded_utc": "2026-10-01T20:36:28.462849+00:00",
+  "scope": "Private deterministic fixed-cut BM likelihood and ancestral quadrature; public API unchanged.",
+  "status": "complete_private_fixed_cut_milestone",
+  "studies": {
+    "development": {
+      "orders": [
+        64,
+        128,
+        256
+      ],
+      "report": "results-threshold-pruning-development.json",
+      "summary": {
+        "cases": 12,
+        "complete": 12,
+        "evaluation_seconds": 135.0555158094503,
+        "failed_evaluations": 0,
+        "stable": 9
+      },
+      "tail_sds": [
+        8.0,
+        16.0
+      ]
+    },
+    "development-refinement": {
+      "orders": [
+        128,
+        256,
+        512
+      ],
+      "report": "results-threshold-pruning-development-refinement.json",
+      "summary": {
+        "cases": 12,
+        "complete": 12,
+        "evaluation_seconds": 445.99686007993296,
+        "failed_evaluations": 0,
+        "stable": 12
+      },
+      "tail_sds": [
+        8.0,
+        16.0
+      ]
+    },
+    "references": {
+      "orders": [
+        64,
+        128,
+        256
+      ],
+      "report": "results-threshold-pruning-references.json",
+      "summary": {
+        "cases": 6,
+        "complete": 6,
+        "evaluation_seconds": 0.4707446410320699,
+        "failed_evaluations": 0,
+        "stable": 6
+      },
+      "tail_sds": [
+        8.0,
+        16.0
+      ]
+    },
+    "scaling": {
+      "orders": [
+        64,
+        128,
+        256
+      ],
+      "report": "results-threshold-pruning-scaling.json",
+      "summary": {
+        "cases": 20,
+        "complete": 20,
+        "evaluation_seconds": 1155.9623069511726,
+        "failed_evaluations": 0,
+        "stable": 10
+      },
+      "tail_sds": [
+        8.0,
+        16.0
+      ]
+    }
+  }
+}

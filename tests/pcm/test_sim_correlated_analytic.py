@@ -99,7 +99,7 @@ def test_public_outputs_and_branch_unit_conversion(name):
         model=case["model"],
         params=generator(case),
         names=NAMES,
-        state_names=LABELS,
+        state_labels=LABELS,
         root_prior=case["root_prior"],
         seed=332,
     )

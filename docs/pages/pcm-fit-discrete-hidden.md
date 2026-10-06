@@ -39,7 +39,7 @@ Both the simulation and the fit below use a uniform prior over the four compound
 
 ```python
 tree = toytree.rtree.unittree(48, treeheight=3, seed=301)
-state_names = ['absent', 'present']
+state_labels = ['absent', 'present']
 hidden_names = ['H1', 'H2']
 state_colors = ['#66c2a5', '#fc8d62']
 hidden_colors = ['#8da0cb', '#e78ac3']
@@ -53,12 +53,12 @@ params = {
 root_prior = np.full(4, 0.25)
 truth = tree.pcm.simulate_discrete_hidden_trait(
     2, model='ER', params=params, nhidden=2, hidden_model='SYM',
-    state_names=state_names, hidden_names=hidden_names,
+    state_labels=state_labels, hidden_names=hidden_names,
     root_prior=root_prior, name='habit', seed=302)
 
 canvas = toyplot.Canvas(width=900, height=390)
 for panel, feature, colors, labels, title in [
-    (0, 'habit', state_colors, state_names, 'Simulated character: absent / present'),
+    (0, 'habit', state_colors, state_labels, 'Simulated character: absent / present'),
     (1, 'habit_hidden', hidden_colors, hidden_names, 'Simulated regime: H1 / H2'),
 ]:
     axes = canvas.cartesian(bounds=(35 + 455 * panel, 435 + 455 * panel, 45, 335))
@@ -195,7 +195,7 @@ observed = truth['habit'].iloc[:tree.ntips].copy()
 tree.set_node_data('observed_habit', observed, inplace=True)
 canvas, axes, mark = tree.draw(width=820, height=380, layout='d', tip_labels=False,
     node_sizes=8, node_mask=False,
-    node_colors=[state_colors[state_names.index(observed.loc[node.idx])]
+    node_colors=[state_colors[state_labels.index(observed.loc[node.idx])]
                  if node.is_leaf() else '#dddddd' for node in tree],
     scale_bar=True, label='Input to fitting: observed character at tips only');
 ```
@@ -322,13 +322,13 @@ The observed and hidden processes have separate constraints. `model='ER'` gives 
 
 `nhidden` controls the number of regimes, not the number of observed categories. More regimes quickly add weakly identified parameters. Start with a small hypothesis-driven candidate set. `nstarts` controls optimizer starts, `max_iter` limits each start, and `bounds_rates` can set positive direct-rate bounds in inverse branch-time units. By default the bounds scale inversely with mean positive branch duration. Boundary fits and disagreement between starts are useful warnings about what the data can identify.
 
-Input Series align by exact node identity, independently of row order. Labels must be unique and unambiguous. Supply the full `state_names` when some modeled states are absent; a Series taken directly from the simulator also carries this metadata. Missing observations are marginalized. Entered internal observed states are fixed constraints, while their hidden regimes remain unknown.
+Input Series align by exact node identity, independently of row order. Labels must be unique and unambiguous. Supply the full `state_labels` when some modeled states are absent; a Series taken directly from the simulator also carries this metadata. Missing observations are marginalized. Entered internal observed states are fixed constraints, while their hidden regimes remain unknown.
 
 
 ```python
 fit = tree.pcm.fit_discrete_hidden_ctmc(
     observed, nstates=2, model='ER', nhidden=2, hidden_model='SYM',
-    state_names=state_names, hidden_names=hidden_names,
+    state_labels=state_labels, hidden_names=hidden_names,
     root_prior=root_prior, nstarts=10, seed=303)
 pd.Series({
     'model': fit.model,
@@ -604,7 +604,7 @@ We also fit an ER model with one observed transition rate throughout the tree. B
 
 ```python
 ordinary = tree.pcm.fit_discrete_ctmc(
-    observed, 2, model='ER', state_names=state_names, root_prior=[0.5, 0.5])
+    observed, 2, model='ER', state_labels=state_labels, root_prior=[0.5, 0.5])
 comparison = toytree.pcm.aic_table([ordinary, fit], nobs=tree.ntips)
 comparison[['model', 'loglik', 'k', 'dAIC', 'weight_AIC', 'converged']]
 ```
@@ -757,7 +757,7 @@ With `nhidden=1` there is no regime switching. Using the ordinary fitted Q and t
 one_regime = tree.pcm.fit_discrete_hidden_ctmc(
     observed, 2, model='ER', nhidden=1,
     fixed_rates=ordinary.qmatrix, root_prior=ordinary.root_prior,
-    state_names=state_names)
+    state_labels=state_labels)
 pd.Series({
     'ordinary log likelihood': ordinary.log_likelihood,
     'one-regime log likelihood': one_regime.log_likelihood,

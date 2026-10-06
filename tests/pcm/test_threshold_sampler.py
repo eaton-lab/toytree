@@ -81,11 +81,12 @@ def test_impossible_intervals_are_rejected(bounds):
         TruncatedNormal(np.random.default_rng(1)).sample(0.0, 1.0, *bounds)
 
 
-def test_zero_edge_root_posterior_is_exact_independent_half_normal():
+@pytest.mark.parametrize("sampler", ["gibbs", "blocked"])
+def test_zero_edge_root_posterior_is_exact_independent_half_normal(sampler):
     """The contracted one-liability model is sampled independently every sweep."""
     tree = toytree.tree("(a:0,b:0);")
     model = ThresholdTreeModel(tree, pd.Series([1, 1], index=["a", "b"]), 2)
-    result = sample_chains(model, nsteps=1500, burnin=100, seed=25)
+    result = sample_chains(model, sampler=sampler, nsteps=1500, burnin=100, seed=25)
     assert all(r["error"] is None for r in result["chain_diagnostics"])
     x = result["group_liability_draws"].ravel()
     mean = 2 * np.sqrt(2 / np.pi)
@@ -95,11 +96,12 @@ def test_zero_edge_root_posterior_is_exact_independent_half_normal():
     assert np.all(result["threshold_draws"] == 0)
 
 
-def test_fixed_root_gap_posterior_is_exact_truncated_log_normal():
+@pytest.mark.parametrize("sampler", ["gibbs", "blocked"])
+def test_fixed_root_gap_posterior_is_exact_truncated_log_normal(sampler):
     """With root=1 in category 2, the sole log gap is a Normal truncated at zero."""
     tree = toytree.tree("(a:0,b:0);")
     model = ThresholdTreeModel(tree, pd.Series([2], index=["a"]), 3, root_state=1.0)
-    result = sample_chains(model, nsteps=1500, burnin=100, seed=28)
+    result = sample_chains(model, sampler=sampler, nsteps=1500, burnin=100, seed=28)
     assert all(r["error"] is None for r in result["chain_diagnostics"])
     logs = np.log(result["threshold_draws"][:, :, 1]).ravel()
     assert np.all(logs < 0)
@@ -109,11 +111,12 @@ def test_fixed_root_gap_posterior_is_exact_truncated_log_normal():
     np.testing.assert_array_equal(result["group_liability_draws"], 1.0)
 
 
-def test_missing_categories_do_not_constrain_free_gaps():
+@pytest.mark.parametrize("sampler", ["gibbs", "blocked"])
+def test_missing_categories_do_not_constrain_free_gaps(sampler):
     """With no observations, log-gap draws retain their declared proper prior."""
     tree = toytree.tree("(a:.3,b:.7);")
     model = ThresholdTreeModel(tree, pd.Series(dtype=float, name="X"), 3)
-    result = sample_chains(model, nsteps=1000, burnin=100, seed=44)
+    result = sample_chains(model, sampler=sampler, nsteps=1000, burnin=100, seed=44)
     assert all(r["error"] is None for r in result["chain_diagnostics"])
     logs = np.log(result["threshold_draws"][:, :, 1]).ravel()
     assert abs(logs.mean()) < 6 / np.sqrt(len(logs))

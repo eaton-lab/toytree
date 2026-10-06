@@ -1,0 +1,293 @@
+{
+  "artifact_sha256": {
+    "results-threshold-observation-bound-audit.json": "5c09532a553793dbcb403ac5049a41925a2461cb5210268df8c78de587ee3394",
+    "results-threshold-observation-bound-benchmark.json": "2a5be301fa6348f9d789e9e1275f6c87bf4da4ebfc7d52ccf24defb6f20b1390",
+    "results-threshold-observation-bound-comparison.json": "54392a68d62b88f25363c115425959e90a10c91a1db3232f937f7924411898c3",
+    "results-threshold-observation-bound-multi.json": "6e2749ea08ec7a6386191cac01e61f47c08200c6bfcb4049ef941d4c44e58a90",
+    "results-threshold-observation-bound-one.json": "b0cf90d2d978133c23380887aa760af90d95aae146c472a050f53f06aed9eb6a"
+  },
+  "benchmark_stops": [
+    {
+      "case": "posterior_benchmark/16/0",
+      "chain": 0,
+      "completed_steps": 682,
+      "error": "Inner integration unresolved: max_seconds exhausted",
+      "inner_time_allowance": 0.027413292787969112,
+      "seconds": 180.0027827671729
+    },
+    {
+      "case": "posterior_benchmark/16/0",
+      "chain": 1,
+      "completed_steps": 565,
+      "error": "Inner integration unresolved: max_seconds exhausted",
+      "inner_time_allowance": 0.03171676816418767,
+      "seconds": 180.00269886897877
+    },
+    {
+      "case": "posterior_benchmark/16/0",
+      "chain": 2,
+      "completed_steps": 644,
+      "error": "Inner integration unresolved: max_seconds exhausted",
+      "inner_time_allowance": 0.07350750965997577,
+      "seconds": 180.0021174591966
+    },
+    {
+      "case": "posterior_benchmark/16/0",
+      "chain": 3,
+      "completed_steps": 635,
+      "error": "Inner integration unresolved: max_seconds exhausted",
+      "inner_time_allowance": 0.20529010612517595,
+      "seconds": 180.005049103871
+    },
+    {
+      "case": "posterior_benchmark/16/1",
+      "chain": 1,
+      "completed_steps": 1465,
+      "error": "Inner integration unresolved: max_seconds exhausted",
+      "inner_time_allowance": 0.02265008632093668,
+      "seconds": 180.0037387991324
+    }
+  ],
+  "browser_review": {
+    "assessment": true,
+    "errors": 0,
+    "figures": 6,
+    "hasReferences": true,
+    "tables": 7,
+    "title": "Sampling thresholds with integrated liabilities (development)",
+    "viewport": 1280,
+    "width": 1280
+  },
+  "byte_identical_score_only": {
+    "audit": true,
+    "benchmark": true,
+    "comparison": true,
+    "multi": true,
+    "one": true
+  },
+  "committed_or_pushed": false,
+  "docs_build": {
+    "command": "python -m zensical build -f /tmp/toytree-observation-bound-docs/mkdocs.yml",
+    "isolated_snapshot": true,
+    "passed": true,
+    "scope": "Public documentation snapshot; private research notebook separately executed and reviewed as HTML.",
+    "seconds": 10.92
+  },
+  "focused_tests": {
+    "files": [
+      "test_threshold_pruning_bounds.py",
+      "test_threshold_tail_refinement.py",
+      "test_threshold_adaptive.py",
+      "test_threshold_adaptive_study.py",
+      "test_threshold_pruning.py",
+      "test_threshold_pruning_study.py",
+      "test_threshold_cutpoint_study.py",
+      "test_threshold_pruning_sampler.py",
+      "test_threshold_pruning_posterior_study.py"
+    ],
+    "new_bound_checks": 20,
+    "passed": 144,
+    "seconds": 50.14,
+    "subsequent_strengthened_assertion": {
+      "note": "Added an explicit assertion that observation screening is exercised; all three configurations passed again.",
+      "passed": 3,
+      "seconds": 11.88,
+      "test": "test_observation_screen_preserves_the_full_resolved_trajectory"
+    }
+  },
+  "full_suite": {
+    "previous_failed": 1,
+    "previous_failure": "Pre-existing hash-order-sensitive network parser test, independently reproduced on clean HEAD in the preceding record.",
+    "previous_passed": 3155,
+    "previous_record": "results-threshold-adaptive-integration.json",
+    "previous_skipped": 6,
+    "rerun": false
+  },
+  "implementation": [
+    "Single-observation interval-density and Gaussian-tail envelopes, cached marginal geometry, log comparisons and conservative rounding/tolerance slack.",
+    "Same Metropolis uniform, explicit support rejections, separate unit/observation rejection counters.",
+    "Saved current/proposed gaps, target, acceptance uniform, work controls, and compact integration-attempt diagnostics for failures."
+  ],
+  "limitations": [
+    "Both 16-tip pruning benchmarks remain incomplete under their unchanged time budgets in this run.",
+    "Asymmetric pruning previously completed; current wall-clock failure remains recorded rather than being replaced by a favorable rerun.",
+    "A conservative screening bound leaves the posterior target unchanged but does not certify the inner numerical integrator.",
+    "Conditional ancestral moments are not joint liability draws; native convergence flags have different scope across samplers.",
+    "The unrelated 1024-tip fixed-threshold resource limit was not rerun or changed.",
+    "No public option, optional dependency, or population-level calibration claim is introduced."
+  ],
+  "lint": {
+    "files": [
+      "toytree/pcm/src/traits/_threshold_pruning_bounds.py",
+      "toytree/pcm/src/traits/_threshold_pruning_sampler.py",
+      "tests/pcm/test_threshold_pruning_bounds.py",
+      "validation/pcm_inference/threshold_rejection_audit.py",
+      "validation/pcm_inference/compare_threshold_rejection_work.py"
+    ],
+    "ruff_check": true,
+    "ruff_format_check": true,
+    "whitespace_check": true
+  },
+  "notebook": {
+    "executed_code_cells": 14,
+    "execution_fixes": "Development reference import path made independent of launch directory; legend moved outside curves and marker-column width set explicitly.",
+    "output_errors": 0,
+    "path": "threshold-pruning-posterior.ipynb",
+    "scope": "Visual observation-bound comparison and saved-failure audit added; latest results and remaining limitations described.",
+    "sha256": "a124bc5cfda739b2f97ff598a1adf43e9f5b1c4efb97b576bb08ab2a93222081"
+  },
+  "posterior_reference_summary": {
+    "fits": 20,
+    "max_tolerance_difference": 1.98973559850657e-10,
+    "median_gap_ess_per_second": {
+      "blocked": 382.46405595885994,
+      "gibbs": 391.49277127323023,
+      "pruning": 16.075731815606442
+    },
+    "passed_fits": 20,
+    "passed_statistics": 320,
+    "statistics": 320
+  },
+  "provenance": {
+    "environment": {
+      "dtype": "float64",
+      "machine": "x86_64",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "python": "3.12.4",
+      "sampler": "threshold-gibbs-v1",
+      "scipy": "1.14.0",
+      "system": "Linux",
+      "toytree": "3.1.0.dev1"
+    },
+    "hash_kind": "python_ast_without_docstrings",
+    "source_sha256": "a01eebc1c29c1d0a116abefa7dabd98ea94f6c295a4230ff8d61ed4ff397ffde"
+  },
+  "public_default_changed": false,
+  "recorded_utc": "2026-10-02T13:45:17.666677+00:00",
+  "remote_execution": false,
+  "sampler_version": "threshold-pruning-metropolis-v3",
+  "scope": "Conservative single-observation Gaussian bounds and replayable numerical-stop diagnostics for private pruning threshold sampling.",
+  "status": "complete_private_observation_bound_milestone_with_remaining_runtime_limits",
+  "studies": {
+    "audit": {
+      "report": "results-threshold-observation-bound-audit.json",
+      "summary": {
+        "failures": 2,
+        "fits": 1,
+        "missing": 0,
+        "observation_would_reject": 2,
+        "screenable": 2
+      }
+    },
+    "benchmark": {
+      "report": "results-threshold-observation-bound-benchmark.json",
+      "summary": {
+        "blocked": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 1,
+          "reference_passed": 0,
+          "seconds": 19.744712479412556
+        },
+        "gibbs": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 0,
+          "seconds": 13.09665548009798
+        },
+        "pruning": {
+          "cases": 2,
+          "complete": 0,
+          "converged": 0,
+          "reference_passed": 0,
+          "seconds": 1319.1973815555684
+        }
+      }
+    },
+    "comparison": {
+      "report": "results-threshold-observation-bound-comparison.json",
+      "summary": {
+        "all_reference_arrays_identical": true,
+        "missing": 0,
+        "reference_comparisons": 10,
+        "regular_reference_observation_rejections": 8354,
+        "regular_reference_work_reduction": 0.19640765326044518
+      }
+    },
+    "multi": {
+      "report": "results-threshold-observation-bound-multi.json",
+      "summary": {
+        "blocked": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 2,
+          "seconds": 33.24400654109195
+        },
+        "gibbs": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 2,
+          "seconds": 37.76143151661381
+        },
+        "pruning": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 2,
+          "seconds": 293.63420851994306
+        },
+        "pruning_tight": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 2,
+          "seconds": 362.06562833301723
+        }
+      }
+    },
+    "one": {
+      "report": "results-threshold-observation-bound-one.json",
+      "summary": {
+        "blocked": {
+          "cases": 3,
+          "complete": 3,
+          "converged": 3,
+          "reference_passed": 3,
+          "seconds": 47.09896905068308
+        },
+        "gibbs": {
+          "cases": 3,
+          "complete": 3,
+          "converged": 3,
+          "reference_passed": 3,
+          "seconds": 25.74114385386929
+        },
+        "pruning": {
+          "cases": 3,
+          "complete": 3,
+          "converged": 3,
+          "reference_passed": 3,
+          "seconds": 240.87311924202368
+        },
+        "pruning_tight": {
+          "cases": 3,
+          "complete": 3,
+          "converged": 3,
+          "reference_passed": 3,
+          "seconds": 294.408740111161
+        }
+      }
+    }
+  },
+  "work_comparison": {
+    "all_reference_arrays_identical": true,
+    "missing": 0,
+    "reference_comparisons": 10,
+    "regular_reference_observation_rejections": 8354,
+    "regular_reference_work_reduction": 0.19640765326044518
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "architecture": {
+    "independent_second_model": "Gaussian regression with known correlated observation covariance and Normal coefficient prior",
+    "model_neutral_target": "NUTSTarget(potential_fn, initialize, shapes, metadata)",
+    "old_diagnostic_imports_preserved": true,
+    "runner": "toytree/pcm/src/_bayesian_nuts.py",
+    "shared_diagnostics": "toytree/pcm/src/_mcmc_diagnostics.py",
+    "threshold_adapter": "toytree/pcm/src/traits/_threshold_pyro.py"
+  },
+  "artifact_sha256": {
+    "results-pyro-nuts-benchmark.json": "45b6f8f4b69695941a4f8fd645ef9f52c27a50a94030165f6b3e2c9bee9244e1",
+    "results-pyro-nuts-reference.json": "2dc2965b0309c919fd95b0841853ca6c3f28daad9b2b0eb4c7b87e22408c5d85"
+  },
+  "assessment": [
+    "All fifteen reference fits and 240 posterior function checks pass, including five NUTS fits and eighty functions.",
+    "Both sixteen-tip NUTS fits complete without divergences; asymmetric internal liabilities fail the unchanged Rhat cutoff.",
+    "Initial centered NUTS is less efficient than Gibbs on these CPU cases. Preserve private scope and public default.",
+    "Future adapters can reuse the runner; further threshold work should examine tree-based coordinates and tensor-operation overhead."
+  ],
+  "browser_review": {
+    "errors": 0,
+    "figures": 6,
+    "hasReferences": true,
+    "tables": 5,
+    "title": "Optional NUTS backend (development)",
+    "viewport": 1280,
+    "width": 1265
+  },
+  "byte_identical_score_only": {
+    "benchmark": true,
+    "reference": true
+  },
+  "committed_or_pushed": false,
+  "docs_build": {
+    "command": "python -m zensical build -f /tmp/toytree-pyro-docs/mkdocs.yml",
+    "isolated_snapshot": true,
+    "passed": true,
+    "scope": "Public documentation unchanged; private notebook separately executed/exported/reviewed.",
+    "seconds": 7.59
+  },
+  "fit_environment": {
+    "dtype": "float64",
+    "machine": "x86_64",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "pyro-ppl": "1.9.1",
+    "python": "3.12.4",
+    "sampler": "threshold-gibbs-v1",
+    "scipy": "1.14.0",
+    "system": "Linux",
+    "torch": "2.14.1+cpu",
+    "toytree": "3.1.0.dev1"
+  },
+  "focused_tests": {
+    "files": [
+      "test_bayesian_nuts.py",
+      "test_threshold_pyro.py",
+      "test_pyro_nuts_study.py",
+      "test_threshold_diagnostics.py",
+      "test_threshold_batch_diagnostics.py"
+    ],
+    "passed": 79,
+    "seconds": 80.0
+  },
+  "full_suite": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /home/deren/miniconda3/envs/toytree-dev/bin/python -m pytest -q",
+    "failed": 1,
+    "failures": [
+      "FAILED tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge"
+    ],
+    "known_failure_evidence": "results-threshold-adaptive-integration.json: independently reproduced on clean HEAD; the network source is unchanged in this milestone.",
+    "new_failures": 0,
+    "optional_backend_installed": false,
+    "passed": 3233,
+    "seconds": 2977.95,
+    "skipped": 13,
+    "warnings": 2
+  },
+  "limitations": [
+    "CPU float64 only; sequential chains per fit and multiprocessing across fit tasks.",
+    "No checkpoint/resume, GPU, compiled targets or public backend argument.",
+    "Retained-coordinate memory budget excludes runtime/autodiff/mass-matrix/adapter arrays; peak process RSS measured separately.",
+    "Explored-depth diagnostics observe a private Pyro kernel hook; tested dependency versions are recorded.",
+    "Finite reference validation and small-tree benchmarks do not establish population-level coverage or a large-tree/R-backend speed advantage."
+  ],
+  "lint": {
+    "ruff_check": true,
+    "ruff_format_check": true,
+    "whitespace_check": true
+  },
+  "notebook": {
+    "executed_code_cells": 14,
+    "execution_notes": "All cells executed; corrected chart and data-loading dependencies reexecuted after fixing the Toyplot bars API, then replaced by a logarithmic point comparison for visibility. A harmless optional IProgress warning from tqdm is retained in the first fit cell.",
+    "figures": 6,
+    "kernel": "isolated /tmp/toytree-pyro-prototype-env interpreter",
+    "output_errors": 0,
+    "path": "pyro-nuts-prototype.ipynb",
+    "sha256": "44fad93ffd4896aaaf93613cfc47cfad11d2d118a4de5153bb18f7b9b8edc159",
+    "tables": 5
+  },
+  "provenance": {
+    "environment": {
+      "dtype": "float64",
+      "machine": "x86_64",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "pyro-ppl": "1.9.1",
+      "python": "3.12.4",
+      "sampler": "threshold-gibbs-v1",
+      "scipy": "1.14.0",
+      "system": "Linux",
+      "torch": "2.14.1+cpu",
+      "toytree": "3.1.0.dev1"
+    },
+    "hash_kind": "python_ast_without_docstrings",
+    "source_sha256": "d934476a6175546d430bbc44ce6dc3602d350a4f905811bdcdd3bccda759f4eb"
+  },
+  "public_default_changed": false,
+  "recorded_utc": "2026-10-02T16:01:09.102159+00:00",
+  "remote_execution": false,
+  "required_dependencies_changed": false,
+  "score_only_requires_optional_backend": false,
+  "source_matches_both_reports": true,
+  "status": "complete_private_optional_backend_milestone_keep_gibbs_default",
+  "studies": {
+    "benchmark": {
+      "report": "results-pyro-nuts-benchmark.json",
+      "summary": {
+        "blocked": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 1,
+          "function_checks": 0,
+          "function_checks_passed": 0,
+          "reference_passed": 0,
+          "seconds": 22.70311928773299
+        },
+        "gibbs": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "function_checks": 0,
+          "function_checks_passed": 0,
+          "reference_passed": 0,
+          "seconds": 19.458996763452888
+        },
+        "pyro_nuts": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 1,
+          "function_checks": 0,
+          "function_checks_passed": 0,
+          "reference_passed": 0,
+          "seconds": 684.4485208895057
+        }
+      }
+    },
+    "reference": {
+      "report": "results-pyro-nuts-reference.json",
+      "summary": {
+        "blocked": {
+          "cases": 5,
+          "complete": 5,
+          "converged": 5,
+          "function_checks": 80,
+          "function_checks_passed": 80,
+          "reference_passed": 5,
+          "seconds": 104.02029820904136
+        },
+        "gibbs": {
+          "cases": 5,
+          "complete": 5,
+          "converged": 5,
+          "function_checks": 80,
+          "function_checks_passed": 80,
+          "reference_passed": 5,
+          "seconds": 62.4265550756827
+        },
+        "pyro_nuts": {
+          "cases": 5,
+          "complete": 5,
+          "converged": 5,
+          "function_checks": 80,
+          "function_checks_passed": 80,
+          "reference_passed": 5,
+          "seconds": 768.1824746862985
+        }
+      }
+    }
+  }
+}

@@ -362,21 +362,21 @@ class DiscreteMarkovSimulator:
         return self._traversal_sim()
 
 
-def _default_state_names(nstates: int) -> list[str]:
+def _default_state_labels(nstates: int) -> list[str]:
     """Return default state labels for a discrete simulation."""
     if nstates <= len(string.ascii_uppercase):
         return list(string.ascii_uppercase[:nstates])
     return [str(i) for i in range(nstates)]
 
 
-def _coerce_state_names(
-    state_names: Sequence[Any] | None,
+def _coerce_state_labels(
+    state_labels: Sequence[Any] | None,
     nstates: int,
 ) -> list[Any]:
     """Return validated state labels for a discrete simulation."""
-    if state_names is None:
-        return _default_state_names(nstates)
-    return validate_state_labels(state_names, nstates)
+    if state_labels is None:
+        return _default_state_labels(nstates)
+    return validate_state_labels(state_labels, nstates)
 
 
 ####################################################################
@@ -467,7 +467,7 @@ def simulate_discrete_trait(
     rate_scalar: float = 1.0,
     tips_only: bool = False,
     name: str = "X",
-    state_names: Sequence[Any] | None = None,
+    state_labels: Sequence[Any] | None = None,
     seed: RNGSeed = None,
     inplace: bool = False,
 ) -> pd.Series:
@@ -493,11 +493,11 @@ def simulate_discrete_trait(
         ER shares one rate, SYM shares a rate for each unordered state pair,
         and ARD permits every directional rate to differ.
     relative_rates : numpy.ndarray | None, default=None
-        Finite nonnegative ``(nstates, nstates)`` matrix in ``state_names``
+        Finite nonnegative ``(nstates, nstates)`` matrix in ``state_labels``
         order. Diagonal values are ignored. A scalar/one-element value is
         accepted for ER. If None, ER uses ones and SYM/ARD sample valid rates.
     root_prior : numpy.ndarray | None, default=None
-        Root-state probabilities in ``state_names`` order. The supplied prior
+        Root-state probabilities in ``state_labels`` order. The supplied prior
         affects only root sampling, not Q or its stationary frequencies. If
         None, the root is sampled from Q's unique stationary distribution.
         Reducible ER/SYM models instead use a canonical uniform prior, whereas
@@ -513,7 +513,7 @@ def simulate_discrete_trait(
     name : str, default="X"
         Name for the returned Series and for inplace storage on the tree when
         ``inplace=True``.
-    state_names : Sequence[str] | Sequence[int] | None, default=None
+    state_labels : Sequence[str] | Sequence[int] | None, default=None
         Labels to substitute for simulated integer state indices in the
         entered order. If None, defaults are uppercase single-letter labels
         for ``nstates <= 26`` and numeric strings otherwise.
@@ -549,7 +549,7 @@ def simulate_discrete_trait(
     ...     nstates=3,
     ...     model="SYM",
     ...     name="ecotype",
-    ...     state_names=["A", "B", "C"],
+    ...     state_labels=["A", "B", "C"],
     ...     tips_only=True,
     ... )
     """
@@ -560,7 +560,7 @@ def simulate_discrete_trait(
     tips_only = validate_bool(tips_only, "tips_only")
     inplace = validate_bool(inplace, "inplace")
     name = validate_feature_name(name)
-    labels = _coerce_state_names(state_names, nstates)
+    labels = _coerce_state_labels(state_labels, nstates)
     rng = get_rng(seed)
     model = MarkovModel(
         mtype=str(model).upper(),
@@ -582,17 +582,20 @@ def simulate_discrete_trait(
         values,
         name=name,
         tips_only=tips_only,
-        inplace=inplace,
+        inplace=False,
         dtype=object,
     )
     # Preserve the complete state-space order even when a realized sample does
     # not contain every state. ``fit_discrete_ctmc`` reads this metadata from a
-    # directly supplied Series; ``state_names=`` remains available after data
+    # directly supplied Series; ``state_labels=`` remains available after data
     # have been copied through formats that do not retain pandas attrs.
-    traits.attrs["state_names"] = tuple(labels)
+    traits.attrs["metadata"] = {"state_labels": tuple(labels)}
+    traits.attrs["state_labels"] = tuple(labels)
     traits.attrs["model"] = model.mtype.value
     traits.attrs["qmatrix"] = tuple(tuple(row) for row in model.qmatrix)
     traits.attrs["root_prior"] = tuple(model.root_prior)
+    if inplace:
+        tree.set_node_data(name, traits, default=np.nan, inplace=True)
     return traits
 
 
@@ -616,7 +619,7 @@ if __name__ == "__main__":
         root_prior=[0.1, 0.3, 0.6],
         tips_only=True,
         name="X",
-        state_names=["A", "B", "C"],
+        state_labels=["A", "B", "C"],
     )
     print(data)
 

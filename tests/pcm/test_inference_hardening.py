@@ -28,7 +28,8 @@ def test_ctmc_large_star_has_unclipped_log_likelihood():
     tree = toytree.tree("(" + ",".join(f"t{i}:1" for i in range(n)) + ");")
     data = pd.Series(np.arange(n) % 2)
     fitter = DiscreteMarkovModelFit(
-        tree, data, 2, "ER", fixed_rates=np.array([[0.0, 1.0], [1.0, 0.0]])
+        tree, data, 2, "ER",
+        fixed_rates=np.array([[0.0, 1.0], [1.0, 0.0]]), state_labels=[0, 1],
     )
     same = (1 + np.exp(-2)) / 2
     diff = (1 - np.exp(-2)) / 2
@@ -99,7 +100,7 @@ def test_ctmc_enumeration(model, missing, internal):
         model,
         fixed_rates=rates,
         root_prior=[0.8, 0.2],
-        state_names=[0, 1],
+        state_labels=[0, 1],
     )
     fit = fitter.fit()
     expected, post = enumerate_ctmc(tree, fit.qmatrix, [0.8, 0.2], observations)
@@ -116,7 +117,7 @@ def test_large_star_posteriors_and_impossibility():
         pd.Series(np.arange(n) % 2),
         2,
         "ER",
-        fixed_rates=np.array([[0.0, 1.0], [1.0, 0.0]]),
+        fixed_rates=np.array([[0.0, 1.0], [1.0, 0.0]]), state_labels=[0, 1],
     )
     fit = fitter.fit()
     prob, _ = fitter._compute_node_posteriors(fit.qmatrix, fit.root_prior)
@@ -127,7 +128,7 @@ def test_large_star_posteriors_and_impossibility():
         pd.Series([0, 1]),
         2,
         "ER",
-        fixed_rates=np.zeros((2, 2)),
+        fixed_rates=np.zeros((2, 2)), state_labels=[0, 1],
     )
     fit = impossible.fit()
     assert fit.log_likelihood == -np.inf and not fit.converged

@@ -20,11 +20,13 @@ from scipy.optimize import minimize
 # from loguru import logger
 from toytree.core.apis import PhyloCompAPI, add_subpackage_method
 from toytree.pcm.src._inference_utils import align_series, validate_tree
-from toytree.pcm.src.sim._utils import validate_positive_int, validate_state_labels
+from toytree.pcm.src.sim._utils import validate_positive_int
 from toytree.pcm.src.sim.sim_discrete import MarkovModel
 from toytree.pcm.src.traits._ctmc_pruning import CTMCPruning
 from toytree.pcm.src.traits.aic_table import PCMModelResult
 from toytree.utils.src.exceptions import ToytreeError
+from toytree.pcm.src.traits._ctmc_state_labels import resolve_state_labels
+from toytree.data._src.metadata import validate_state_labels as validate_labels
 
 __all__ = [
     "PCMDiscreteCTMCFitResult",
@@ -44,22 +46,23 @@ class PCMDiscreteCTMCFitResult(PCMModelResult):
         Number of modeled discrete states.
     model : str
         Fitted model name, such as ``"ER"``, ``"SYM"``, or ``"ARD"``.
-    relative_rates : numpy.ndarray
-        Estimated relative-rate matrix.
     state_frequencies : numpy.ndarray or None
         Unique stationary frequencies derived from Q, if they exist.
     root_prior : numpy.ndarray
         Root-state prior used to compute the likelihood.
     state_labels : tuple
         State labels in Q-matrix order.
-    qmatrix : numpy.ndarray
-        Instantaneous transition-rate matrix.
+    qmatrix : pandas.DataFrame
+        CTMC generator in state_labels order. Off-diagonal entries are direct
+        transition rates per branch-length unit; each diagonal is minus the
+        sum of outgoing rates. No expected-rate normalization is applied.
     log_likelihood : float
         Maximized model log-likelihood.
     nparams : int
         Number of estimated model parameters.
     fixed_rates : numpy.ndarray or None, default=None
-        Fixed relative-rate matrix used for custom models, if provided.
+        Input constraints on direct off-diagonal rates. Numeric entries are
+        fixed, NaN entries are free, and diagonal entries are ignored.
     converged : bool, default=True
         Whether optimization completed successfully.
     boundary : bool, default=False
@@ -70,14 +73,13 @@ class PCMDiscreteCTMCFitResult(PCMModelResult):
 
     nstates: int
     model: str
-    relative_rates: np.ndarray
     state_frequencies: Optional[np.ndarray]
     root_prior: np.ndarray
     state_labels: tuple
-    qmatrix: np.ndarray
+    qmatrix: pd.DataFrame
     log_likelihood: float
     nparams: int
-    fixed_rates: Optional[np.ndarray] = None
+    fixed_rates: Optional[Union[np.ndarray, pd.DataFrame]] = None
     converged: bool = True
     optimizer_message: str = ""
     optimizer_nit: int = 0
@@ -85,12 +87,40 @@ class PCMDiscreteCTMCFitResult(PCMModelResult):
     boundary: bool = False
     nobs: int = 0
 
+    def __post_init__(self):
+        """Label Q once at the public boundary, retaining arrays in the solver."""
+        self.state_labels = validate_labels(self.state_labels)
+        if len(self.state_labels) != self.nstates:
+            raise ToytreeError("state_labels length must match nstates.")
+        if isinstance(self.qmatrix, pd.DataFrame):
+            self._validate_qmatrix_labels()
+        values = np.asarray(self.qmatrix, dtype=float)
+        if values.shape != (self.nstates, self.nstates):
+            raise ToytreeError("qmatrix shape must match state_labels.")
+        self.qmatrix = pd.DataFrame(
+            values.copy(),
+            index=pd.Index(self.state_labels, name="from_state"),
+            columns=pd.Index(self.state_labels, name="to_state"),
+        )
+
+    def _validate_qmatrix_labels(self):
+        """Reject edited axes that would relabel a fitted model on reuse."""
+        if not isinstance(self.qmatrix, pd.DataFrame) or (
+            tuple(self.qmatrix.index) != self.state_labels
+            or tuple(self.qmatrix.columns) != self.state_labels
+        ):
+            raise ToytreeError(
+                "qmatrix row and column order must match model_fit.state_labels."
+            )
+
     def __repr__(self) -> str:
         """Summarize model size, likelihood, convergence, and array previews."""
 
         def _fmt_arr(arr: Optional[np.ndarray]) -> str:
             if arr is None:
                 return "None"
+            if isinstance(arr, pd.DataFrame):
+                return f"<DataFrame {arr.shape[0]}x{arr.shape[1]}>"
             arr = np.asarray(arr)
             if arr.ndim == 1:
                 preview = ", ".join(f"{v:.4g}" for v in arr[:4])
@@ -99,15 +129,18 @@ class PCMDiscreteCTMCFitResult(PCMModelResult):
             shape = "x".join(str(i) for i in arr.shape)
             return f"<array {shape}>"
 
+        label_preview = repr(self.state_labels[:4])
+        if len(self.state_labels) > 4:
+            label_preview += " ..."
         return (
             "PCMDiscreteCTMCFitResult(\n"
             f"  model={self.model}, nstates={self.nstates}, "
             f"nobs={self.nobs}, nparams={self.nparams}\n"
             f"  log_likelihood={self.log_likelihood:.6g}\n"
             f"  converged={self.converged}, boundary={self.boundary}\n"
+            f"  state_labels={label_preview}\n"
             f"  state_frequencies={_fmt_arr(self.state_frequencies)}\n"
             f"  root_prior={_fmt_arr(self.root_prior)}\n"
-            f"  relative_rates={_fmt_arr(self.relative_rates)}\n"
             f"  qmatrix={_fmt_arr(self.qmatrix)}\n"
             f"  fixed_rates={_fmt_arr(self.fixed_rates)}\n"
             ")"
@@ -132,10 +165,10 @@ class DiscreteMarkovModelFit:
         Number of discrete states (must be >= the number observed).
     model: str
         One of "ER", "SYM", "ARD".
-    fixed_rates: Optional[np.ndarray]
+    fixed_rates: Optional[Union[np.ndarray, pd.DataFrame]]
         Optional (nstates x nstates) matrix of fixed off-diagonal rates.
         Use np.nan for entries to estimate. Diagonal is ignored.
-    root_prior: Optional[np.ndarray]
+    root_prior: Optional[Union[np.ndarray, pd.Series]]
         Optional prior for the root state. This is separate from the Q
         parameterization and its derived stationary frequencies, but it enters
         the likelihood and can therefore affect fitted rate estimates. If
@@ -152,23 +185,26 @@ class DiscreteMarkovModelFit:
         data: Union[str, pd.Series],
         nstates: int,
         model: str,
-        fixed_rates: Optional[np.ndarray] = None,
-        root_prior: Optional[np.ndarray] = None,
+        fixed_rates: Optional[Union[np.ndarray, pd.DataFrame]] = None,
+        root_prior: Optional[Union[np.ndarray, pd.Series]] = None,
         rate_scalar: float = 1.0,
-        state_names: Optional[Sequence[Any]] = None,
+        state_labels: Optional[Sequence[Any]] = None,
     ) -> None:
         self.tree = validate_tree(tree)
         self.nstates = validate_positive_int(nstates, "nstates")
         if self.nstates < 2:
             raise ToytreeError("nstates must be at least 2.")
-        if state_names is None and isinstance(data, pd.Series):
-            state_names = data.attrs.get("state_names")
-        self._entered_state_names = (
-            None
-            if state_names is None
-            else validate_state_labels(state_names, self.nstates)
-        )
+        source_data = tree.get_node_data(data) if isinstance(data, str) else data
+        if not isinstance(source_data, pd.Series):
+            raise ToytreeError("data must be a feature name (str) or pandas Series.")
         self.data = self._coerce_data(data)
+        self._entered_state_labels = resolve_state_labels(
+            source_data,
+            self.nstates,
+            state_labels,
+            fixed_rates,
+            root_prior,
+        )
         self.model = model.upper()
         self.rate_scalar = rate_scalar
 
@@ -185,7 +221,6 @@ class DiscreteMarkovModelFit:
         self._validate_rate_scalar_usage()
         self.root_prior = self._coerce_root_prior(root_prior)
         self.tip_states = self._encode_tip_states()
-        self.state_names = self._build_state_names()
         self._rate_param_info = self._build_rate_parameterization()
 
     def _coerce_data(self, data: Union[str, pd.Series]) -> pd.Series:
@@ -194,43 +229,22 @@ class DiscreteMarkovModelFit:
 
     def _build_state_map(self) -> Tuple[List[object], Dict[object, int]]:
         """Build a map from observed categorical states to integer indices."""
-        observed = pd.unique(self.data.values)
-        observed = [val for val in observed if pd.notna(val)]
-        if self._entered_state_names is None:
-            try:
-                state_labels = sorted(observed)
-            except TypeError as exc:
-                raise ToytreeError(
-                    "observed states must be all strings or all integers."
-                ) from exc
-        else:
-            state_labels = list(self._entered_state_names)
-            missing = [state for state in observed if state not in state_labels]
-            if missing:
-                raise ToytreeError(
-                    f"observed states are absent from state_names: {missing!r}."
-                )
-        state_map = {state: idx for idx, state in enumerate(state_labels)}
-        return state_labels, state_map
-
-    def _build_state_names(self) -> List[object]:
-        """Return state labels for all nstates (including unobserved)."""
-        if self._entered_state_names is not None:
-            return list(self._entered_state_names)
-        names = list(self.state_labels)
-        if len(names) < self.nstates:
-            names.extend(range(len(names), self.nstates))
-        return names
+        state_labels = list(self._entered_state_labels)
+        return state_labels, {state: idx for idx, state in enumerate(state_labels)}
 
     def _validate_nstates(self) -> None:
         """Ensure nstates is consistent with observed states."""
         if self.nstates < len(self.state_map):
             raise ToytreeError(f"nstates={self.nstates} is less than observed states")
 
-    def _coerce_fixed_rates(self, fixed_rates: Optional[np.ndarray]) -> np.ndarray:
+    def _coerce_fixed_rates(
+        self, fixed_rates: Optional[Union[np.ndarray, pd.DataFrame]]
+    ) -> np.ndarray:
         """Normalize fixed rate matrix and validate shape."""
         if fixed_rates is None:
             fixed_rates = np.full((self.nstates, self.nstates), np.nan)
+        if isinstance(fixed_rates, pd.DataFrame):
+            fixed_rates = fixed_rates.loc[self.state_labels, self.state_labels]
         fixed_rates = np.array(fixed_rates, dtype=float)
         if fixed_rates.shape != (self.nstates, self.nstates):
             raise ToytreeError("fixed_rates must be shape (nstates, nstates)")
@@ -274,11 +288,13 @@ class DiscreteMarkovModelFit:
             )
 
     def _coerce_root_prior(
-        self, root_prior: Optional[np.ndarray]
+        self, root_prior: Optional[Union[np.ndarray, pd.Series]]
     ) -> Optional[np.ndarray]:
         """Validate optional root prior vector."""
         if root_prior is None:
             return None
+        if isinstance(root_prior, pd.Series):
+            root_prior = root_prior.loc[self.state_labels]
         root_prior = np.array(root_prior, dtype=float)
         if root_prior.shape != (self.nstates,):
             raise ToytreeError("root_prior must have length nstates")
@@ -290,10 +306,7 @@ class DiscreteMarkovModelFit:
 
     def _encode_tip_states(self) -> np.ndarray:
         """Convert tip data to integer state codes with NaN for missing."""
-        tip_states = self.data.copy()
-        for state, idx in self.state_map.items():
-            tip_states[tip_states == state] = idx
-        return tip_states.astype(float).to_numpy()
+        return self.data.map(self.state_map).to_numpy(dtype=float)
 
     def _build_rate_parameterization(self) -> Dict[str, object]:
         """Determine which rate parameters are fixed or free."""
@@ -330,7 +343,7 @@ class DiscreteMarkovModelFit:
         return {"mode": "ard", "free": free_positions, "fixed": fixed_values}
 
     def _params_to_rates(self, params: np.ndarray) -> np.ndarray:
-        """Construct relative rates from the parameter vector."""
+        """Construct direct off-diagonal rates from the parameter vector."""
         k = self.nstates
         rates = np.zeros((k, k))
         info = self._rate_param_info
@@ -376,8 +389,8 @@ class DiscreteMarkovModelFit:
 
     def _build_qmatrix(
         self, params: np.ndarray
-    ) -> Tuple[np.ndarray, np.ndarray, Optional[np.ndarray], np.ndarray]:
-        """Construct Q, rates, stationary frequencies, and root prior."""
+    ) -> Tuple[np.ndarray, Optional[np.ndarray], np.ndarray]:
+        """Construct Q, stationary frequencies, and root prior."""
         rates = self._params_to_rates(params)
         model = MarkovModel(
             nstates=self.nstates,
@@ -386,7 +399,7 @@ class DiscreteMarkovModelFit:
             root_prior=self.root_prior,
             rate_scalar=self.rate_scalar,
         )
-        return model.qmatrix, rates, model.state_frequencies, model.root_prior
+        return model.qmatrix, model.state_frequencies, model.root_prior
 
     def _pruning_engine(self):
         """Create a fixed-Q engine from the current observed node states."""
@@ -422,7 +435,9 @@ class DiscreteMarkovModelFit:
 
     def _pruning_log_likelihood(self, qmatrix, root_prior):
         """Return log likelihood, with -inf for impossible observations."""
-        return self._pruning_engine().log_likelihood(qmatrix, root_prior)
+        return self._pruning_engine().log_likelihood(
+            np.asarray(qmatrix, dtype=float), root_prior
+        )
 
     def _pruning_likelihood(self, qmatrix, root_prior):
         """Return likelihood on its original scale (may underflow to zero)."""
@@ -430,12 +445,14 @@ class DiscreteMarkovModelFit:
 
     def _compute_node_posteriors(self, qmatrix, root_prior):
         """Return conditional posteriors using log-domain inside/outside passes."""
-        posterior = self._pruning_engine().posteriors(qmatrix, root_prior)
+        posterior = self._pruning_engine().posteriors(
+            np.asarray(qmatrix, dtype=float), root_prior
+        )
         prob_df = pd.DataFrame(
-            posterior, index=range(self.tree.nnodes), columns=self.state_names
+            posterior, index=range(self.tree.nnodes), columns=self.state_labels
         )
         state_df = pd.DataFrame(
-            np.array(self.state_names, dtype=object)[posterior.argmax(axis=1)],
+            np.array(self.state_labels, dtype=object)[posterior.argmax(axis=1)],
             index=range(self.tree.nnodes),
             columns=["state"],
         )
@@ -443,7 +460,7 @@ class DiscreteMarkovModelFit:
 
     def _neg_log_likelihood(self, params):
         """Negative log likelihood without probability-floor clipping."""
-        qmatrix, _, _, root_prior = self._build_qmatrix(params)
+        qmatrix, _, root_prior = self._build_qmatrix(params)
         return -self._pruning_log_likelihood(qmatrix, root_prior)
 
     def fit(self, compute_posteriors: bool = False) -> PCMDiscreteCTMCFitResult:
@@ -459,15 +476,14 @@ class DiscreteMarkovModelFit:
         nparams = self._parameter_count()
         if nparams == 0:
             params = np.empty(0)
-            qmatrix, rates, freqs, root_prior = self._build_qmatrix(params)
+            qmatrix, freqs, root_prior = self._build_qmatrix(params)
             log_likelihood = -self._neg_log_likelihood(params)
             return PCMDiscreteCTMCFitResult(
                 nstates=self.nstates,
                 model=self.model,
-                relative_rates=rates,
                 state_frequencies=freqs,
                 root_prior=root_prior,
-                state_labels=tuple(self.state_names),
+                state_labels=tuple(self.state_labels),
                 qmatrix=qmatrix,
                 log_likelihood=log_likelihood,
                 fixed_rates=self.fixed_rates,
@@ -493,15 +509,14 @@ class DiscreteMarkovModelFit:
             valid or results,
             key=lambda res: res.fun if np.isfinite(res.fun) else np.inf,
         )
-        qmatrix, rates, freqs, root_prior = self._build_qmatrix(result.x)
+        qmatrix, freqs, root_prior = self._build_qmatrix(result.x)
 
         return PCMDiscreteCTMCFitResult(
             nstates=self.nstates,
             model=self.model,
-            relative_rates=rates,
             state_frequencies=freqs,
             root_prior=root_prior,
-            state_labels=tuple(self.state_names),
+            state_labels=tuple(self.state_labels),
             qmatrix=qmatrix,
             log_likelihood=-result.fun,
             fixed_rates=self.fixed_rates,
@@ -524,9 +539,9 @@ def fit_discrete_ctmc(
     data: Union[str, pd.Series],
     nstates: int,
     model: str,
-    fixed_rates: Optional[np.ndarray] = None,
-    root_prior: Optional[np.ndarray] = None,
-    state_names: Optional[Sequence[Any]] = None,
+    fixed_rates: Optional[Union[np.ndarray, pd.DataFrame]] = None,
+    root_prior: Optional[Union[np.ndarray, pd.Series]] = None,
+    state_labels: Optional[Sequence[Any]] = None,
 ) -> PCMDiscreteCTMCFitResult:
     """Fit an ER, SYM, or ARD continuous-time Markov model to one trait.
 
@@ -558,7 +573,7 @@ def fit_discrete_ctmc(
         Trait observations as a node-feature name or a Series indexed by node
         idx, unique node name, or tip name. Tip-only data are the normal use
         case. Missing values are permitted. Nonmissing internal observations
-        are treated as hard constraints and trigger a warning.
+        are treated as hard constraints.
     nstates : int
         Total number of modeled states, including any states absent from the
         observations. Must be at least two and no smaller than the number of
@@ -567,26 +582,33 @@ def fit_discrete_ctmc(
         Rate constraint. ER estimates one shared off-diagonal rate, SYM one
         rate per unordered pair, and ARD one rate per ordered pair, except
         where ``fixed_rates`` fixes entries.
-    fixed_rates : numpy.ndarray | None, default=None
-        Optional ``(nstates, nstates)`` matrix in ``state_names`` order.
+    fixed_rates : numpy.ndarray | pandas.DataFrame | None, default=None
+        Optional ``(nstates, nstates)`` matrix. DataFrames align both axes by
+        state labels; arrays follow the declared state order. Both labeled
+        axes must contain the complete state set exactly once.
         Numeric off-diagonal entries are fixed and ``numpy.nan`` entries are
         estimated. Diagonals are ignored. ER/SYM fixed entries must obey their
         equality constraints.
-    root_prior : numpy.ndarray | None, default=None
-        Fixed root-state probability vector in ``state_names`` order. It enters
+    root_prior : numpy.ndarray | pandas.Series | None, default=None
+        Fixed root-state probability vector. A Series aligns by state labels;
+        an array follows the declared state order. It enters
         the likelihood but is separate from Q. If None, the unique stationary
         distribution implied by each candidate Q is used.
-    state_names : sequence[str] | sequence[int] | None, default=None
-        Complete state labels in Q row/column order. A Series returned directly
-        by ``simulate_discrete_trait`` supplies this order through metadata.
-        Specify it explicitly after conversions that discard pandas metadata,
-        especially for direction-sensitive ARD models.
+    state_labels : sequence[str] | sequence[int] | None, default=None
+        Complete labels in Q order. Defaults to trait metadata, categorical
+        categories, labeled parameters, or sorted observed labels, in that
+        order. Explicit labels can change the order but must agree with other
+        complete declarations on the state set. Unobserved states must be
+        declared. Positional rate/prior arrays require a declared order;
+        DataFrame rates and Series priors align by state identity.
 
     Returns
     -------
     PCMDiscreteCTMCFitResult
-        Fitted Q, relative rates, root prior, derived stationary frequencies,
-        state-label order, maximized log likelihood, and parameter count.
+        Fitted qmatrix, root prior, derived stationary frequencies, state-label
+        order, maximized log likelihood, parameter count, and diagnostics.
+        qmatrix contains direct rates in inverse branch-length units; no
+        separate rate matrix is needed.
 
     Raises
     ------
@@ -607,7 +629,7 @@ def fit_discrete_ctmc(
         model=model,
         fixed_rates=fixed_rates,
         root_prior=root_prior,
-        state_names=state_names,
+        state_labels=state_labels,
     )
     return fitter.fit(compute_posteriors=False)
 
@@ -618,10 +640,10 @@ def infer_ancestral_states_discrete_ctmc(
     data: Union[str, pd.Series],
     nstates: int,
     model: str,
-    fixed_rates: Optional[np.ndarray] = None,
-    root_prior: Optional[np.ndarray] = None,
+    fixed_rates: Optional[Union[np.ndarray, pd.DataFrame]] = None,
+    root_prior: Optional[Union[np.ndarray, pd.Series]] = None,
     inplace: bool = False,
-    state_names: Optional[Sequence[Any]] = None,
+    state_labels: Optional[Sequence[Any]] = None,
 ) -> Dict[str, object]:
     """Infer ancestral discrete trait states under a CTMC model.
 
@@ -660,22 +682,25 @@ def infer_ancestral_states_discrete_ctmc(
     model : str
         Rate model parameterization. Supported values are ``"ER"``, ``"SYM"``,
         and ``"ARD"``.
-    fixed_rates : np.ndarray | None
-        Optional ``(nstates, nstates)`` relative-rate matrix with numeric
+    fixed_rates : np.ndarray | pandas.DataFrame | None
+        DataFrames align rows and columns by state identity; raw arrays require
+        a declared order, as in fit_discrete_ctmc. Optional ``(nstates, nstates)`` direct-rate matrix with numeric
         values for fixed entries and ``np.nan`` for free entries. Diagonal
         entries are ignored and set to zero. For ``ER`` and ``SYM`` models,
         mirrored off-diagonal entries must be specified symmetrically.
-    root_prior : np.ndarray | None
+    root_prior : np.ndarray | pandas.Series | None
+        Series align by state identity; raw vectors follow the declared order.
         Optional root-state prior probability vector of length ``nstates``.
         This is not a separate parameter of Q and does not directly set its
         stationary frequencies. It does enter the likelihood and can therefore
         affect fitted rate estimates. If None, Q's unique stationary
         distribution is used.
-    state_names : sequence[str] | sequence[int] | None
-        Complete state labels in Q-matrix row/column order. When ``data`` is a
-        Series returned directly by ``simulate_discrete_trait``, its stored
-        state order is used automatically. Supply this explicitly if the data
-        have passed through a format that discards pandas metadata.
+    state_labels : sequence[str] | sequence[int] | None
+        Complete labels in Q order. Uses the same metadata/category/labeled
+        parameter resolution as fit_discrete_ctmc; otherwise sorts observed
+        states. Declare unobserved states. Positional rates/priors require an
+        established order. Posterior features retain the fitted labels in
+        feature metadata when written to the tree.
     inplace : bool
         If True, write inferred states and posterior tuples to the input tree
         as node features. If False, the input tree is not modified.
@@ -719,6 +744,15 @@ def infer_ancestral_states_discrete_ctmc(
     def _coerce_series_to_all_nodes(series: pd.Series) -> pd.Series:
         return align_series(tree, series)
 
+    source_data = tree.get_node_data(data) if isinstance(data, str) else data
+    if isinstance(source_data, pd.Series):
+        state_labels = resolve_state_labels(
+            source_data,
+            nstates,
+            state_labels,
+            fixed_rates,
+            root_prior,
+        )
     trait_name = None
     if isinstance(data, str):
         trait_name = data
@@ -744,17 +778,6 @@ def infer_ancestral_states_discrete_ctmc(
             file=sys.stderr,
         )
 
-    observed = pd.Series(data).dropna().unique().tolist()
-    if observed:
-        valid_types = (int, np.integer, str)
-        if not all(
-            isinstance(v, valid_types) and not isinstance(v, bool) for v in observed
-        ):
-            raise ToytreeError("trait states must be int or str")
-        types = {type(v) for v in observed}
-        if len(types) > 1:
-            raise ToytreeError("trait states must be all int or all str (no mixing)")
-
     fitter = DiscreteMarkovModelFit(
         tree=tree,
         data=data,
@@ -762,7 +785,7 @@ def infer_ancestral_states_discrete_ctmc(
         model=model,
         fixed_rates=fixed_rates,
         root_prior=root_prior,
-        state_names=state_names,
+        state_labels=state_labels,
     )
     result = fitter.fit(compute_posteriors=False)
     node_probs, node_states = fitter._compute_node_posteriors(
@@ -775,18 +798,27 @@ def infer_ancestral_states_discrete_ctmc(
         tree.set_node_data(
             feature=f"{trait_name}_anc_posterior",
             data=prob_mapping,
+            metadata={
+                "state_labels": result.state_labels,
+                "value_kind": "probabilities",
+            },
             inplace=True,
         )
         tree.set_node_data(
             feature=f"{trait_name}_anc",
             data=state_mapping,
+            metadata={"state_labels": result.state_labels},
             inplace=True,
         )
 
     df = pd.DataFrame(index=range(tree.nnodes))
     df[f"{trait_name}_anc"] = node_states["state"]
     df[f"{trait_name}_anc_posterior"] = [tuple(row) for row in node_probs.to_numpy()]
-    return {
-        "model_fit": result,
-        "data": df,
+    df.attrs["feature_metadata"] = {
+        f"{trait_name}_anc": {"state_labels": result.state_labels},
+        f"{trait_name}_anc_posterior": {
+            "state_labels": result.state_labels,
+            "value_kind": "probabilities",
+        },
     }
+    return {"model_fit": result, "data": df}

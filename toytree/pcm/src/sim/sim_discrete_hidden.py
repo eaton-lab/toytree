@@ -32,7 +32,7 @@ def simulate_discrete_hidden_trait(
     nhidden=2,
     hidden_model="SYM",
     root_prior=None,
-    state_names=None,
+    state_labels=None,
     hidden_names=None,
     name="X",
     tips_only=False,
@@ -66,7 +66,7 @@ def simulate_discrete_hidden_trait(
         Joint probabilities in observed-major compound order. None is uniform;
         "stationary" requires a unique distribution. A one-hot vector fixes
         both root states. The prior affects root sampling, not Q.
-    state_names, hidden_names : sequence or None
+    state_labels, hidden_names : sequence or None
         Ordered unique homogeneous string/integer labels. Defaults are observed
         integers 0..nstates-1 and hidden H1..Hn. Metadata retains both orders.
     name : str, default="X"
@@ -106,7 +106,7 @@ def simulate_discrete_hidden_trait(
         validate_bool(inplace, "inplace"),
     )
     labels, hidden = (
-        _labels(state_names, nstates, ""),
+        _labels(state_labels, nstates, ""),
         _labels(hidden_names, nhidden, "H"),
     )
     qmatrix = _simulation_q(params, nstates, nhidden, model, hidden_model)
@@ -124,7 +124,7 @@ def simulate_discrete_hidden_trait(
     frame.attrs.update(
         qmatrix=qmatrix,
         root_prior=prior,
-        state_names=labels,
+        state_labels=labels,
         hidden_names=hidden,
         compound_states=tuple((s, h) for s in labels for h in hidden),
         simulation_params=_components(qmatrix, nstates, nhidden),

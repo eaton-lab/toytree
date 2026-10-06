@@ -22,7 +22,7 @@ def fitted():
         tree,
         data,
         3,
-        state_names=["low", "middle", "high"],
+        state_labels=["low", "middle", "high"],
         nchains=2,
         nsteps=100,
         burnin=20,
@@ -39,7 +39,7 @@ def reconstruct(tree, data, fit, **kwargs):
             "ignore", message="Threshold chains need further mixing"
         )
         return toytree.pcm.infer_ancestral_states_discrete_threshold(
-            tree, data, len(fit.state_names), model_fit=fit, **kwargs
+            tree, data, len(fit.state_labels), model_fit=fit, **kwargs
         )
 
 
@@ -81,7 +81,7 @@ def test_reconstruction_averages_paired_draws_and_reuses_without_sampling(
         module, "sample_chains", lambda *a, **k: pytest.fail("refitted")
     )
     tree, data, fit = fitted
-    result = reconstruct(tree, data.iloc[::-1], fit)
+    result = reconstruct(tree, data.iloc[::-1], fit, probability_method="indicator")
     assert result["model_fit"] is fit
     frame = result["data"]
     draws = fit.liability_draws
@@ -113,7 +113,7 @@ def test_reconstruction_warns_for_complete_poor_mixing(fitted):
 @pytest.mark.parametrize(
     "kwargs",
     [
-        {"state_names": ["high", "middle", "low"]},
+        {"state_labels": ["high", "middle", "low"]},
         {"thresholds": [0.0, 1.0]},
         {"root_state": 1.0},
         {"priors": {"root_sd": 3.0}},
@@ -155,7 +155,7 @@ def test_seed_and_aligned_rows_reproduce_all_draws(fitted):
         repeated = tree.pcm.fit_discrete_threshold_mcmc(
             data.iloc[::-1],
             3,
-            state_names=fit.state_names,
+            state_labels=fit.state_labels,
             nchains=2,
             nsteps=100,
             burnin=20,
@@ -166,10 +166,10 @@ def test_seed_and_aligned_rows_reproduce_all_draws(fitted):
         np.testing.assert_array_equal(repeated.threshold_draws, fit.threshold_draws)
     rng = np.random.default_rng(17)
     first = tree.pcm.fit_discrete_threshold_mcmc(
-        data, 3, state_names=fit.state_names, nchains=2, nsteps=20, burnin=0, seed=rng
+        data, 3, state_labels=fit.state_labels, nchains=2, nsteps=20, burnin=0, seed=rng
     )
     second = tree.pcm.fit_discrete_threshold_mcmc(
-        data, 3, state_names=fit.state_names, nchains=2, nsteps=20, burnin=0, seed=rng
+        data, 3, state_labels=fit.state_labels, nchains=2, nsteps=20, burnin=0, seed=rng
     )
     assert first.chain_seeds != second.chain_seeds
 
