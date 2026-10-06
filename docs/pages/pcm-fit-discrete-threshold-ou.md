@@ -1,23 +1,14 @@
 <div class="nb-md-page-hook" aria-hidden="true"></div>
 
-# Ordered traits with an OU liability
+<a id="ordered-traits-with-an-ou-liability"></a>
 
-A threshold model connects an observed category to an unobserved continuous **liability**.
-Brownian motion lets that liability wander without a preferred value. An
-Ornstein–Uhlenbeck (OU) process instead pulls it toward an **optimum**, while random
-changes continue along the branches. This can describe an ordered character whose
-underlying propensity tends to return toward a characteristic level.
+# Fitting an OU threshold model
 
-Here we simulate and visualize an ordered trait, estimate the attraction strength
-and optimum, inspect posterior uncertainty, and reconstruct ancestral categories.
-A smaller example fixes attraction at an externally specified value. If threshold
-models are new to you, begin with the [BM tutorial](pcm-fit-discrete-threshold.md),
-including its explanation of cutpoints and `log_gap`. For different optima in known
-environments, continue to [supplied-regime OU](pcm-fit-discrete-threshold-regime.md).
+An Ornstein–Uhlenbeck (OU) threshold model lets us ask whether an underlying **liability** tends to return toward a preferred level over the timespan represented by a phylogeny. The process combines attraction toward an **optimum** with random change along branches. Applying thresholds to the liability produces the observed categories.
 
-The threshold interpretation follows [Revell (2014)](#references). OU models add
-assumptions about the forces acting on liability; choosing OU does not, by itself,
-establish that an observed character is an adaptation.
+Using a simulated low/middle/high trait, we estimate the timescale of attraction, examine its sensitivity to the prior, and compare predictions and ancestral reconstructions with a Brownian-motion (BM) baseline. A conditional example shows how estimates change when attraction and cutpoints are treated as known.
+
+Begin with the [BM tutorial](pcm-fit-discrete-threshold.md#the-model) for the threshold interpretation, cutpoints, and liability units. This page develops the additional OU assumptions, following [Butler and King (2004)](#references) and [Revell (2014)](#references). Interpreting attraction as a particular adaptive mechanism requires biological evidence beyond the fitted model. For optima that differ among known environments, continue to [supplied-regime OU](pcm-fit-discrete-threshold-regime.md).
 
 
 ```python
@@ -29,7 +20,7 @@ import toytree
 
 ## Attraction acts on liability
 
-For a parent liability $L_p$ and a branch of duration $t$, the child liability has conditional mean and variance
+Alpha describes how quickly the effect of an ancestral displacement decays, while the optimum describes the level toward which the expected liability moves. For a parent liability $L_p$ and a branch of duration $t$, the child liability has conditional mean and variance
 
 $$
 E[L_c\mid L_p] = \theta + e^{-\alpha t}(L_p-\theta),
@@ -39,15 +30,15 @@ $$
 \operatorname{Var}(L_c\mid L_p) = \frac{\sigma^2}{2\alpha}(1-e^{-2\alpha t}).
 $$
 
-The optimum $\theta$ is a location on the liability axis; it can lie inside a category or on a boundary. Attraction $\alpha$ controls how quickly the expected liability returns toward that optimum. **Larger alpha means a faster return** and, at the same diffusion rate, less accumulated variation along a branch. When $\alpha t$ is small, attraction has little effect over that branch and its evolution approaches Brownian motion.
+The optimum $\theta$ is a location on the liability axis; it can lie inside a category or on a boundary. Attraction $\alpha$ controls how quickly the expected liability returns toward that optimum. **Larger alpha means a faster return** and, at the same diffusion rate, less accumulated variation along a branch. As alpha approaches zero with the optimum held fixed, the transition distribution approaches Brownian motion.
 
-The **half-life**, $\log(2)/\alpha$, is the time needed to halve the expected distance from the optimum. For example, alpha values 0.5 and 2 give half-lives of about 1.39 and 0.35 time units. On a height-one tree, the former is longer than the tree's history; the latter permits appreciable return within that history. Half-life is often easier to interpret than an alpha measured in inverse time units.
+The **half-life**, $\log(2)/\alpha$, is the time needed to halve the displacement of the expected liability from the optimum. For example, alpha values 0.5 and 2 give half-lives of about 1.39 and 0.35 time units. On a height-one tree, the former is longer than the tree's history; the latter permits appreciable return within that history. Half-life is often easier to interpret than an alpha measured in inverse time units.
 
-Random changes still occur under OU. A high optimum does not force every tip into a high category: categories arise by applying cutpoints to liabilities, rather than through a fixed category-to-category rate as in a [CTMC](pcm-fit-discrete.md). The long-time variance $\sigma^2/(2\alpha)$ describes the spread around a constant optimum; it does not imply that the root is drawn from a stationary distribution.
+Random changes still occur under OU. A high optimum does not force every tip into a high category: categories arise by applying cutpoints to liabilities, rather than through a fixed category-to-category rate as in a [CTMC](pcm-fit-discrete.md). The long-time variance $\sigma^2/(2\alpha)$ describes the spread around a constant optimum. The root distribution is a separate assumption, specified below. Comparing half-life with tree height will help us interpret how much ancestral influence persists in our example.
 
 ## Simulate and visualize an ordered trait
 
-We use the same tree style and three-category scale as the BM example, with **100 tips** and a stronger attraction, **alpha = 4**. We [normalize tree height to one](pcm-fit-discrete-threshold.md#recommended-normalize-the-tree-height) before simulating. The generating half-life is about **0.17 tree heights**: an initial displacement from the optimum is halved in roughly one-sixth of the tree's history. These settings give us an informative example for learning how observations can change our belief about attraction.
+We use the same tree style and three-category scale as the BM example, with **100 tips** and **alpha = 4**. We [normalize tree height to one](pcm-fit-discrete-threshold.md#recommended-normalize-the-tree-height) before simulating. The generating half-life is about **0.17 tree heights**: the expected displacement from the optimum is halved in roughly one-sixth of the tree's history. Simulation gives us known values against which to compare what the tip categories reveal.
 
 The root starts at the optimum, 0.35. Cuts at zero and 0.9 define low, middle, and high expression. The fit will estimate the attraction, optimum, and second cut from the tip categories; it will not be given their generating values.
 
@@ -223,51 +214,33 @@ modules["toyplot.coordinates.Axis"] = (
 })();</script></div></div>
 
 
-The circles are the categorical observations. The tiles reveal the simulated
-liabilities so we can understand how those categories arose; a real study usually
-has only the categories. The fitter reads `trait_`, so neither the liability
-column nor internal simulated categories become observations.
+The circles are the categorical observations. The tiles show the simulated liabilities that produced them. We fit only `trait_`, which contains the tip categories, and withhold the simulated liabilities and ancestral categories.
 
 ## Choose the root and the identified scale
 
-Categories alone do not identify an arbitrary liability origin and diffusion scale.
-Fitting fixes the first finite cut at zero and diffusion variance to one. Remaining
-cuts can be estimated through positive gaps, exactly as in the BM model. An optimum
-is reported in these **identified liability units**. If simulated diffusion is not
-one, transform liabilities, optima, roots, and cuts before comparing them with a fit.
+As in BM, fitting fixes the first cut at zero and diffusion variance to one. Optima and remaining cuts are expressed in these liability units. See the [BM scale explanation](pcm-fit-discrete-threshold.md#the-normalized-liability-scale) and [unit conversions](pcm-fit-discrete-threshold.md#recommended-normalize-the-tree-height) when comparing a fit with values specified on another scale.
 
-For OU, the default root equals the optimum. When the optimum is estimated, the
-root remains uncertain because it shares that posterior distribution. This is a
-conditional root assumption, not a stationary random root. We generated the example
-under this same assumption.
+The default OU root equals the optimum. Estimating the optimum therefore also estimates the root, with the same posterior uncertainty. This conditions the process on a root at the optimum rather than drawing a root from the stationary distribution. Our simulation uses this same root assumption.
 
 | Root choice | Meaning and use |
 | --- | --- |
-| `root_model=None` or `"optimum"` under OU | Root equals the optimum; avoids estimating a separate ancestral starting level. |
-| `root_state=0.35` | Fix the actual root liability when an external assumption supplies it. Do not use this merely because a simulation revealed the root. |
-| `root_model="prior"` | Estimate a separate root under its Normal prior; useful for explicit sensitivity analyses or informative internal observations. |
+| `root_model=None` or `"optimum"` under OU | Root equals the optimum, so there is no separate ancestral starting level to estimate. |
+| `root_state=0.35` | Fix the root liability at an externally justified value. |
+| `root_model="prior"` | Estimate a separate root under its Normal prior, for example in a root-sensitivity analysis. |
 
-A free root and free optimum can be strongly confounded, especially on an
-ultrametric tree. The fit reports a conditional mean-design rank check in
-`identifiability`; convergence alone cannot establish that categories identify
-both quantities. See [Ho and Ané (2014)](#references).
+Estimating a separate root and optimum can lead to confounding, especially with tip-only observations on an ultrametric tree [Ho and Ané (2014)](#references). The [mean-design check below](#understanding-the-mean-design-check) helps identify some of these structural limitations.
 
 ### Priors and branch units
 
-We recommend [normalizing tree height to one](pcm-fit-discrete-threshold.md#recommended-normalize-the-tree-height) so liability and optimum priors have consistent meanings relative to the tree's evolutionary span. A free optimum has the default Normal(0, 2²) prior; log gaps have the BM priors. On this height-one tree, the default log-alpha prior is Normal(0, 1), giving a prior median attraction of **one**. A separately estimated root has the BM root prior.
+On our height-one tree, the default prior for log alpha is Normal(0, 1), giving a median alpha of **one**. A free optimum has a Normal(0, 2²) prior. The [BM priors](pcm-fit-discrete-threshold.md#priors) apply to log gaps and to a separately estimated root. The fitted settings are recorded in `fit.priors`.
 
-OU attraction still determines how much liability variance accumulates; height one does not imply stationary variance one. For existing parameters or informative priors in other units, see the conversion note in the linked BM section.
+With diffusion fixed at one, stationary variance is $1/(2\alpha)$. Normalizing tree height leaves this dependence on attraction intact. Our fit estimates alpha, the global optimum, and the second cut, with the root tied to that optimum.
 
 ## Fit attraction, optimum, and cutpoints
 
-Set `model="OU"`. Omitting `alpha` and `optimum` estimates both. Supplying a finite
-positive alpha or finite optimum fixes that parameter. For an exact BM fit use
-`model="BM"`; an OU posterior on positive alpha does not assign probability mass to BM.
+Set `model="OU"` and omit `alpha` and `optimum` to estimate both. Supplying a finite positive alpha or a finite optimum fixes that parameter. An exact Brownian model is fitted with `model="BM"`.
 
-State order comes from the categorical feature metadata here. For real data,
-provide `state_labels` in increasing liability order if metadata are unavailable.
-Missing observations contribute no category constraint; labeled Series and
-one-column DataFrames align by node identity, independently of row order.
+Here the categorical feature metadata supply the low/middle/high order. See [state order and missing observations](pcm-fit-discrete-threshold.md#state-order-and-missing-observations) for preparing your own data.
 
 
 ```python
@@ -293,9 +266,11 @@ fit
 
 
 
-`complete` reports whether sampling finished. `converged` checks sampled liabilities, cuts and process parameters using R-hat and effective sample sizes. These assess exploration of the posterior; they do not establish that the model describes the observations well.
+The returned fit is complete and passes its reported sampling checks. The [sampling diagnostic guide](pcm-fit-discrete-threshold-optimization.md#read-the-diagnostics) explains R-hat, effective sample size, and Monte Carlo error. For sampler choice, longer chains, or saved analyses, use the [sampling guide](pcm-fit-discrete-threshold-optimization.md).
 
-For sampler choice, joint moves, longer chains and saved analyses, see the [Bayesian threshold optimization guide](pcm-fit-discrete-threshold-optimization.md). Its computational controls apply to OU models as well as BM and supplied regimes.
+## Interpret the fitted attraction
+
+The parameter table describes the preferred liability, its attraction strength, and the category boundary. We first inspect these estimates and their chains, then express attraction as a half-life that can be compared with tree height.
 
 
 ```python
@@ -430,12 +405,9 @@ fit.parameter_summary[columns]
 
 
 
-Alpha describes attraction per unit time; the optimum describes a preferred
-liability; `threshold[1]` locates the second category boundary. `log_gap[0]` is the
-logarithm of the positive distance between the first and second cuts. It is not
-another attraction parameter. Its exponential is the middle category's width.
+The posterior mean alpha is about **2.99**, with a 95% interval of **0.88–6.69**. The optimum has mean **0.44** and interval **0.25–0.74**, within the middle category for the mean cut locations. The identical root and optimum rows reflect the assumption that these are the same quantity.
 
-The proper priors regularize weakly informed quantities. Inspect `fit.priors` and compare plausible alternatives when scientific conclusions depend on an optimum or a long half-life.
+`threshold[1]` is the upper boundary of the middle category. Its relation to `log_gap[0]` is explained in the [BM log-gap section](pcm-fit-discrete-threshold.md#what-is-a-log-gap). Below, we plot the alpha and optimum chains and transform each alpha draw into a half-life.
 
 
 ```python
@@ -933,12 +905,9 @@ pd.Series({
 
 
 
-On a height-one tree, a half-life of **0.2** means 20% of the original tree height. Multiply half-life draws by the saved `original_height` to express them in the original branch-time units.
+The posterior median half-life is **0.26 tree heights**, with a 95% interval of **0.10–0.79**. Thus the estimated timescale for halving the expected displacement is roughly one-quarter of the tree's history. Multiply these draws by the saved `original_height` to express them in the original branch-time units.
 
-A half-life much longer than the tree suggests little information distinguishing
-weak OU attraction from BM over the observed interval. A broad interval should be
-reported as uncertainty, even when the chains mix well. Inverting the posterior
-mean alpha would give a different summary from the median of the half-life draws.
+Computing half-life for each draw preserves the shape of its posterior distribution. Inverting the posterior mean alpha would produce a different summary. The following checks assess sampling of all fitted quantities and the structure of the mean model.
 
 
 ```python
@@ -1073,13 +1042,26 @@ fit.identifiability
 
 
 
-## How much evidence is there for OU?
+<a id="understanding-the-mean-design-check"></a>
 
-**Do not select or reject OU by asking whether alpha is “significantly different from zero.”** This fitter places a Normal prior on **log alpha**, so alpha is strictly positive. Its central 95% credible interval therefore excludes zero by construction, even when the observations provide little information about attraction. The fit describes uncertainty **conditional on the OU model**; it does not calculate the probability that OU is preferable to BM, an AIC score, or a Bayes factor.
+<details markdown="1">
+<summary>Technical detail: understanding the mean-design check</summary>
 
-Instead, ask whether attraction matters over the tree's history. A half-life much longer than tree height implies weak attraction over that timescale; a substantially shorter half-life implies faster return toward the optimum. Interpreting timescales and their uncertainty is more informative than simply noting a positive alpha [Ho and Ané (2014); Grabowski et al. (2023)](#references).
+`fit.identifiability` checks how free optima and a separately estimated root contribute to expected liabilities at observed nodes. It evaluates the design at fixed alpha or, when alpha is estimated, at its prior median. The displayed `alpha: 1.0` is therefore a reference value, not the posterior estimate.
 
-One useful summary is the probability that the half-life is shorter than tree height: enough time to halve an initial displacement from the optimum. Compare this probability **before and after observing the data** to see whether the observations changed that belief. This is an interpretable reference timescale, not a universal cutoff for choosing OU.
+Rank deficiency identifies parameter combinations with indistinguishable effects on those means at the reference alpha. Full rank does not establish precise estimation from categorical observations. In this example there is only one free mean parameter, the global optimum, and the design has rank one. In a regime model, the columns instead describe the free regime optima and any separate free root. Inspect prior sensitivity when the data give little information about those quantities.
+
+</details>
+
+<a id="how-much-evidence-is-there-for-ou"></a>
+
+## What do the data tell us about attraction?
+
+We assess whether the observed categories shift our estimate of attraction toward a timescale shorter than the tree's history. The log-alpha prior makes alpha strictly positive, so its central credible interval excludes zero by construction. The relevant question here is how the observations change our beliefs about the timescale within OU [Ho and Ané (2014); Grabowski et al. (2023)](#references).
+
+We summarize this using the probability that **half-life is shorter than tree height**. This corresponds to enough time to halve an initial expected displacement from the optimum. Comparing the prior and posterior probabilities shows what the data contribute. Tree height is an interpretable reference timescale rather than a universal threshold for selecting OU.
+
+This fit does not calculate a probability that OU is preferable to BM, an AIC score, or a Bayes factor. We examine the practical effect of model choice in the [BM comparison below](#compare-bm-and-ou-on-the-same-observations).
 
 
 ```python
@@ -1508,24 +1490,127 @@ modules["toyplot.coordinates.Axis"] = (
 })();</script></div></div>
 
 
-The observations raise the probability of a half-life shorter than tree height from **64.3% under the prior to 98.8% under the posterior**. The posterior median half-life is **0.26 tree heights**, with a 95% interval of **0.10–0.79**. The density has shifted toward faster attraction, and the generating alpha of 4 lies within the posterior interval.
+The observations raise the probability of a half-life shorter than tree height from **64.3% under the prior to 98.8% under the posterior**. The density shifts toward faster attraction, and the generating alpha of 4 lies within the posterior interval.
 
-**This example supports appreciable attraction over the tree's history under the OU model.** The observations have substantially changed our prior belief about its timescale. There is still uncertainty about the exact attraction strength; the posterior is not a precise recovery of the generating value. This probability also remains conditional on OU, rather than a probability that OU is the better model.
+The data therefore favor appreciable return toward the optimum over this tree's history under OU. Next we check whether that timescale conclusion changes under a wider alpha prior. Later, the [BM comparison](#compare-bm-and-ou-on-the-same-observations) examines predictions and ancestral conclusions under both evolutionary models.
 
-For an analysis of your own data:
+## A smaller example: examine the alpha prior
 
-- **Check prior sensitivity.** Repeat the assessment under plausible alpha priors, as in the [example below](#a-smaller-example-examine-the-alpha-prior). An inference driven mainly by the prior provides limited evidence from the observations.
-- **Compare predictive adequacy.** Fit BM to the same observations and compare the same predictive summaries under both models, using comparable root assumptions, cuts and tree units. Category counts and category agreement among close relatives address different aspects of fit. Matching counts under OU alone does not establish an improvement over BM.
-- **Connect the choice to the biological question.** OU is useful when a return toward an optimum is a meaningful hypothesis. If the data do not distinguish the models and BM describes the relevant patterns adequately, BM is a reasonable simpler baseline. For ancestral reconstruction, examine whether the conclusion changes between BM and OU and report that model sensitivity.
+An attraction estimate from one categorical trait can depend appreciably on its
+prior. To expose that dependence, keep the observations and root convention the
+same and broaden only the log-alpha prior, from SD 1 to SD 1.5. This permits more
+very weak and very strong attraction. Comparing the timescale probabilities shows whether the inference depends on this choice of prior spread.
 
-Weak evidence for attraction does not demonstrate that OU is false. Conversely, choosing OU as a scientifically motivated model does not establish that attraction or adaptation has been demonstrated by this dataset.
+
+```python
+# Change only the prior spread on log(alpha).
+prior_fit = tree.pcm.fit_discrete_threshold_mcmc(
+    data="trait_",
+    nstates=3,
+    model="OU",
+    priors={"log_alpha_sd": 1.5},
+    nchains=4,
+    njobs=4,
+    nsteps=160000,
+    burnin=20000,
+    seed=925,
+)
+
+# Compare the timescale conclusion alongside parameter uncertainty and mixing.
+sensitivity = {}
+for label, result in [("Default prior", fit), ("Wider prior", prior_fit)]:
+    alpha_summary = result.parameter_summary.loc["alpha"]
+    sensitivity[label] = {
+        "Prior P(half-life < height)": lognorm.sf(
+            alpha_cutoff,
+            s=result.priors["log_alpha_sd"],
+            scale=np.exp(result.priors["log_alpha_mean"]),
+        ),
+        "Posterior P(half-life < height)": np.mean(result.alpha_draws > alpha_cutoff),
+        "Median alpha": alpha_summary["median"],
+        "Alpha, lower 95%": alpha_summary["lower"],
+        "Alpha, upper 95%": alpha_summary["upper"],
+        "R-hat (alpha)": alpha_summary["rhat"],
+        "Bulk ESS (alpha)": alpha_summary["ess_bulk"],
+    }
+
+pd.DataFrame(sensitivity).round(3)
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Default prior</th>
+      <th>Wider prior</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Prior P(half-life &lt; height)</th>
+      <td>0.643</td>
+      <td>0.597</td>
+    </tr>
+    <tr>
+      <th>Posterior P(half-life &lt; height)</th>
+      <td>0.988</td>
+      <td>0.988</td>
+    </tr>
+    <tr>
+      <th>Median alpha</th>
+      <td>2.701</td>
+      <td>3.057</td>
+    </tr>
+    <tr>
+      <th>Alpha, lower 95%</th>
+      <td>0.879</td>
+      <td>0.916</td>
+    </tr>
+    <tr>
+      <th>Alpha, upper 95%</th>
+      <td>6.691</td>
+      <td>8.616</td>
+    </tr>
+    <tr>
+      <th>R-hat (alpha)</th>
+      <td>1.007</td>
+      <td>1.004</td>
+    </tr>
+    <tr>
+      <th>Bulk ESS (alpha)</th>
+      <td>539.819</td>
+      <td>1080.130</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+The conclusion about the evolutionary timescale survives this change of prior. Under the wider prior, the probability of a half-life shorter than tree height rises from **59.7% to 98.8%**, essentially the same posterior support as with the default prior. Both fits pass the convergence checks. The wider prior permits a larger upper tail for alpha, so the exact strength remains somewhat prior-sensitive even though appreciable attraction is supported under both assumptions.
 
 ## Reconstruct ancestors from the same fit
 
-Pass the result to reconstruction so it reuses the saved process parameters,
-liabilities, and cutpoints without running new chains. Every posterior draw keeps
-these quantities paired. The conditional probability estimator integrates a node's
-Normal conditional distribution using that draw's alpha and optimum. The tied root shares the estimated optimum's posterior uncertainty.
+Given the estimated attraction and optimum, which expression categories are plausible for the ancestors? Reconstruction reuses the fitted posterior, keeping liabilities, cutpoints, and OU parameters paired in each draw. The tied root shares the estimated optimum's posterior uncertainty.
+
+The following figure summarizes ancestral category probabilities. General guidance on reading these probabilities is in the [reconstruction tutorial](pcm-asr-discrete-threshold.md#read-the-category-probabilities).
 
 
 ```python
@@ -1745,23 +1830,460 @@ modules["toyplot.coordinates.Axis"] = (
 })();</script></div></div>
 
 
-Each pie shows uncertainty about an ancestral category under this model. It
-integrates uncertainty in estimated OU parameters and cuts as well as liabilities.
-Probability MCSE, available in `ancestral["probability_diagnostics"]`, describes
-remaining numerical sampling error; it is distinct from the uncertainty depicted
-by the pie. Probability checks assess this mean using R-hat, bulk and mean ESS,
-and MCSE. Tail ESS is still displayed, but tied values near zero or one can make
-it undefined without making the mean undefined. The method continues to flag
-unmoving chains, unvisited states, and insufficient binary events. The [reconstruction tutorial](pcm-asr-discrete-threshold.md) develops
-this distinction in more detail.
+The pies summarize uncertainty about ancestral expression after averaging over liabilities, estimated OU parameters, and cuts. The root's strong support for the middle category is conditional on its equality with the global optimum. For numerical precision, inspect `ancestral["probability_diagnostics"]` using the [probability precision guide](pcm-asr-discrete-threshold.md#how-precisely-is-a-category-probability-estimated).
 
-## A smaller example: fix a known attraction strength
+## Can the fitted OU model reproduce the observed categories?
 
-Sometimes an independently justified half-life is part of the scientific model.
-Fixing alpha then conditions on that value and reduces the number of unknowns.
-The following fit also fixes the cuts, making the remaining optimum easier to
-interpret. This is an illustration of a conditional analysis: knowing the generating
-values in a simulation is not a reason to treat them as known in a real dataset.
+We now ask whether the fitted process generates category abundances like those observed. This uses the [posterior predictive check introduced for BM](pcm-fit-discrete-threshold.md#simulate-new-data-from-posterior-draws), adding the OU parameters to each simulation.
+
+Each replicate takes **alpha, the optimum, the root, and the cuts from one posterior draw**, preserving their dependence, then simulates fresh liability evolution on the same tree. The table compares observed counts with predictive medians and central 95% intervals from 1,000 replicated traits.
+
+
+```python
+# Select paired parameters, then generate a fresh character on this tree.
+rng = np.random.default_rng(946)
+replicate_counts = []
+
+for replicate in range(1000):
+    chain = int(rng.integers(fit.root_draws.shape[0]))
+    draw = int(rng.integers(fit.root_draws.shape[1]))
+
+    simulated = tree.pcm.simulate_discrete_threshold_trait(
+        model="ou",
+        alpha=fit.alpha_draws[chain, draw],
+        optimum=fit.optimum_draws[chain, draw, 0],
+        root_state=fit.root_draws[chain, draw],
+        thresholds=fit.threshold_draws[chain, draw],
+        sigma2=1.0,
+        state_labels=fit.state_labels,
+        tips_only=True,
+        name="expression",
+        seed=rng,
+    )
+    replicate_counts.append(
+        simulated.expression.value_counts().reindex(fit.state_labels, fill_value=0)
+    )
+
+# Compare observed counts with variation among new datasets.
+counts = pd.DataFrame(replicate_counts)
+predictive_summary = counts.quantile([0.025, 0.5, 0.975]).T
+predictive_summary.columns = ["predictive_2.5%", "predictive_median", "predictive_97.5%"]
+predictive_summary["observed_count"] = (
+    tree.get_tip_data("trait_").value_counts().reindex(fit.state_labels, fill_value=0)
+)
+predictive_summary
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>predictive_2.5%</th>
+      <th>predictive_median</th>
+      <th>predictive_97.5%</th>
+      <th>observed_count</th>
+    </tr>
+    <tr>
+      <th>expression</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>low</th>
+      <td>5.0</td>
+      <td>15.0</td>
+      <td>34.0</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>middle</th>
+      <td>59.0</td>
+      <td>77.0</td>
+      <td>89.0</td>
+      <td>79</td>
+    </tr>
+    <tr>
+      <th>high</th>
+      <td>1.0</td>
+      <td>6.0</td>
+      <td>19.0</td>
+      <td>7</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+The observed low/middle/high counts, **14, 79, and 7**, are close to the predictive medians, **15, 77, and 6**, and lie within their predictive intervals. This check reveals no obvious discrepancy in category abundance.
+
+The next section adds a measure of phylogenetic clustering and compares both summaries under BM and OU. That comparison will help determine whether model choice changes the patterns we can reproduce or our ancestral conclusions.
+
+## Compare BM and OU on the same observations
+
+The prior-to-posterior shift above measures attraction **within OU**. To examine
+whether the model choice matters for this analysis, fit a BM baseline to exactly
+the same tip categories on the same height-one tree. Both models fix diffusion
+to one and the first cut to zero, and estimate the remaining cut under the same
+log-gap prior. BM's free root has Normal(0, 2²) prior, matching the marginal prior
+on the OU root tied to its optimum. OU additionally ties that root to the optimum throughout the tree.
+
+We use the optional blocked sampler for BM and retain the existing OU fit. The [sampling guide](pcm-fit-discrete-threshold-optimization.md#try-joint-moves-for-coupled-parameters) describes this computational option. Inspect
+both coordinate and ancestral-probability diagnostics before interpreting small
+differences. We compare predictive summaries and ancestral probabilities to assess sensitivity to the evolutionary model.
+
+
+```python
+# Match root-location and cut priors; keep observed tips and tree units unchanged.
+bm_fit = tree.pcm.fit_discrete_threshold_mcmc(
+    data="trait_",
+    nstates=3,
+    model="BM",
+    priors={"root_mean": 0.0, "root_sd": 2.0},
+    sampler="blocked",
+    nchains=4,
+    njobs=2,
+    nsteps=80000,
+    burnin=20000,
+    seed=947,
+)
+
+pd.DataFrame({
+    label: {"complete": result.complete, "coordinate checks passed": result.converged}
+    for label, result in [("BM", bm_fit), ("OU", fit)]
+}).T
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>complete</th>
+      <th>coordinate checks passed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>BM</th>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>OU</th>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+Compare category counts and the fraction of close relatives with different
+categories. Select each tip's nearest neighbor by patristic distance once from
+the tree, counting reciprocal pairs only once. Using the same pairs for every
+replicate makes the clustering statistic comparable across models. Replicates
+use paired posterior root, cuts and process parameters with fresh evolutionary
+variation; they do not reuse fitted tip liabilities.
+
+
+```python
+# Choose pairs once; equal-distance ties follow the tree's tip order.
+distances = tree.distance.get_tip_distance_matrix().copy()
+np.fill_diagonal(distances, np.inf)
+pairs = np.unique(np.sort(np.column_stack((
+    np.arange(tree.ntips), np.argmin(distances, axis=1),
+)), axis=1), axis=0)
+
+
+def trait_summaries(states):
+    counts = [np.count_nonzero(states == label) for label in fit.state_labels]
+    discordance = np.mean(states[pairs[:, 0]] != states[pairs[:, 1]])
+    return counts + [discordance]
+
+
+names = [f"{label} count" for label in fit.state_labels] + ["Close-tip discordance"]
+observed = trait_summaries(tree.get_tip_data("trait_").to_numpy())
+predictive_draws = {}
+for label, result, seed in [("BM", bm_fit, 948), ("OU", fit, 949)]:
+    rng = np.random.default_rng(seed)
+    summaries = []
+    for replicate in range(1000):
+        chain = int(rng.integers(result.root_draws.shape[0]))
+        draw = int(rng.integers(result.root_draws.shape[1]))
+        process = {}
+        if label == "OU":
+            process = {
+                "model": "OU",
+                "alpha": result.alpha_draws[chain, draw],
+                "optimum": result.optimum_draws[chain, draw, 0],
+            }
+        simulated = tree.pcm.simulate_discrete_threshold_trait(
+            root_state=result.root_draws[chain, draw],
+            thresholds=result.threshold_draws[chain, draw],
+            sigma2=1.0,
+            state_labels=result.state_labels,
+            tips_only=True,
+            name="expression",
+            seed=rng,
+            **process,
+        )
+        summaries.append(trait_summaries(simulated.expression.to_numpy()))
+    predictive_draws[label] = pd.DataFrame(summaries, columns=names)
+
+rows = []
+for label, draws in predictive_draws.items():
+    for name, value in zip(names, observed):
+        lower, median, upper = draws[name].quantile([0.025, 0.5, 0.975])
+        rows.append([label, name, value, lower, median, upper])
+pd.DataFrame(rows, columns=[
+    "Model", "Summary", "Observed", "Predictive 2.5%", "Median", "Predictive 97.5%",
+]).set_index(["Model", "Summary"]).round(3)
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>Observed</th>
+      <th>Predictive 2.5%</th>
+      <th>Median</th>
+      <th>Predictive 97.5%</th>
+    </tr>
+    <tr>
+      <th>Model</th>
+      <th>Summary</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="4" valign="top">BM</th>
+      <th>low count</th>
+      <td>14.000</td>
+      <td>2.000</td>
+      <td>20.000</td>
+      <td>54.000</td>
+    </tr>
+    <tr>
+      <th>middle count</th>
+      <td>79.000</td>
+      <td>40.000</td>
+      <td>63.000</td>
+      <td>82.000</td>
+    </tr>
+    <tr>
+      <th>high count</th>
+      <td>7.000</td>
+      <td>1.000</td>
+      <td>13.000</td>
+      <td>42.000</td>
+    </tr>
+    <tr>
+      <th>Close-tip discordance</th>
+      <td>0.279</td>
+      <td>0.147</td>
+      <td>0.265</td>
+      <td>0.397</td>
+    </tr>
+    <tr>
+      <th rowspan="4" valign="top">OU</th>
+      <th>low count</th>
+      <td>14.000</td>
+      <td>5.000</td>
+      <td>15.000</td>
+      <td>34.000</td>
+    </tr>
+    <tr>
+      <th>middle count</th>
+      <td>79.000</td>
+      <td>60.000</td>
+      <td>77.000</td>
+      <td>89.000</td>
+    </tr>
+    <tr>
+      <th>high count</th>
+      <td>7.000</td>
+      <td>1.000</td>
+      <td>7.000</td>
+      <td>20.000</td>
+    </tr>
+    <tr>
+      <th>Close-tip discordance</th>
+      <td>0.279</td>
+      <td>0.147</td>
+      <td>0.294</td>
+      <td>0.456</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+
+```python
+# Reconstruct without overwriting the OU features used by the earlier figure.
+model_probabilities = {}
+comparison_checks = {}
+for label, result in [("BM", bm_fit), ("OU", fit)]:
+    reconstructed = tree.pcm.infer_ancestral_states_discrete_threshold(
+        data="trait_", nstates=3, model_fit=result, inplace=False,
+    )
+    model_probabilities[label] = np.vstack(
+        reconstructed["data"]["trait__anc_posterior"].to_numpy()
+    )[tree.ntips:]
+    checks = reconstructed["probability_diagnostics"]
+    comparison_checks[label] = checks["status"].value_counts()
+
+pd.DataFrame(comparison_checks).fillna(0).astype(int)
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>BM</th>
+      <th>OU</th>
+    </tr>
+    <tr>
+      <th>status</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>fixed</th>
+      <td>300</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <th>passed</th>
+      <td>297</td>
+      <td>297</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+
+```python
+# Total variation summarizes the difference between two category distributions.
+p_bm, p_ou = model_probabilities["BM"], model_probabilities["OU"]
+total_variation = 0.5 * np.abs(p_bm - p_ou).sum(axis=1)
+pd.Series({
+    "Internal nodes compared": len(total_variation),
+    "Median total variation": np.median(total_variation),
+    "Maximum total variation": np.max(total_variation),
+    "Fraction with different most-probable category": np.mean(
+        p_bm.argmax(axis=1) != p_ou.argmax(axis=1)
+    ),
+})
+```
+
+
+
+
+    Internal nodes compared                           99.000000
+    Median total variation                             0.102333
+    Maximum total variation                            0.215619
+    Fraction with different most-probable category     0.000000
+    dtype: float64
+
+
+
+Both fits pass their coordinate checks and all **297 nonfixed ancestral-category probability checks**. All three observed counts fall within the central 95% predictive ranges of both models, with OU's medians closer to the observations. Observed close-tip discordance is **0.279**, compared with predictive medians of **0.265 for BM** and **0.294 for OU**. Both predictive ranges include the observation. These summaries provide little separation between the models.
+
+The most-probable category agrees at **all 99 internal nodes**. The probabilities assigned to those categories differ: median total variation is **0.102**, with maximum **0.216**. Total variation ranges from zero for identical distributions to one for nonoverlapping distributions. Here it shows that model choice affects confidence in the ancestral assignments more than the assignments themselves.
+
+For this simulated trait, the categories favor a half-life shorter than tree height under both OU priors examined. BM and OU also reproduce the predictive summaries considered here. An ancestral interpretation should therefore report the stable category assignments together with their sensitivity in probability, and explain the biological reason for choosing the evolutionary model.
+
+<a id="a-smaller-example-fix-a-known-attraction-strength"></a>
+
+## Treat attraction and cutpoints as known
+
+**Optional example.** How would the optimum estimate change if attraction and category boundaries were known? Here we fix alpha at 4 and the cuts at 0 and 0.9, leaving the optimum to be estimated. The root remains tied to it.
+
+We use the generating values to illustrate this conditional analysis. Applying it to empirical data requires independent justification for each fixed value.
 
 
 ```python
@@ -1896,273 +2418,19 @@ conditional_fit.parameter_summary[columns]
 
 
 
-Fixed quantities show zero sampling uncertainty and undefined R-hat/ESS. This means their uncertainty was excluded by assumption, not learned to be zero. For continuing a larger analysis, see the shared [checkpoint and sampling-budget examples](pcm-fit-discrete-threshold-optimization.md#continue-the-same-chains).
+Fixing alpha and the cuts changes the optimum posterior mean from **0.44 to 0.36**, and its 95% interval from **0.25–0.74 to 0.26–0.47**. The narrower interval reflects conditioning on both attraction and category boundaries. It cannot be attributed to fixing alpha alone.
 
-## Can the fitted OU model reproduce the observed categories?
-
-Posterior predictive simulation asks what another character generated under this fitted model would look like on the same tree. Each replicate takes **alpha, the optimum, the root, and the cuts from one posterior draw**, preserving their dependence, then generates new evolutionary variation. It does not copy fitted tip liabilities.
-
-The table compares the observed category counts with the medians and central 95% ranges from 1,000 replicated traits. This complements the sampling diagnostics. Counts far outside the predictive interval suggest a mismatch worth investigating. Matching counts alone does not check how categories cluster on the tree. For questions about phylogenetic clustering, also compare a statistic of category agreement among close relatives in the observed and replicated data.
-
-
-```python
-# Select paired parameters, then generate a fresh character on this tree.
-rng = np.random.default_rng(946)
-replicate_counts = []
-
-for replicate in range(1000):
-    chain = int(rng.integers(fit.root_draws.shape[0]))
-    draw = int(rng.integers(fit.root_draws.shape[1]))
-
-    simulated = tree.pcm.simulate_discrete_threshold_trait(
-        model="ou",
-        alpha=fit.alpha_draws[chain, draw],
-        optimum=fit.optimum_draws[chain, draw, 0],
-        root_state=fit.root_draws[chain, draw],
-        thresholds=fit.threshold_draws[chain, draw],
-        sigma2=1.0,
-        state_labels=fit.state_labels,
-        tips_only=True,
-        name="expression",
-        seed=rng,
-    )
-    replicate_counts.append(
-        simulated.expression.value_counts().reindex(fit.state_labels, fill_value=0)
-    )
-
-# Compare observed counts with variation among new datasets.
-counts = pd.DataFrame(replicate_counts)
-predictive_summary = counts.quantile([0.025, 0.5, 0.975]).T
-predictive_summary.columns = ["predictive_2.5%", "predictive_median", "predictive_97.5%"]
-predictive_summary["observed_count"] = (
-    tree.get_tip_data("trait_").value_counts().reindex(fit.state_labels, fill_value=0)
-)
-predictive_summary
-```
-
-
-
-
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>predictive_2.5%</th>
-      <th>predictive_median</th>
-      <th>predictive_97.5%</th>
-      <th>observed_count</th>
-    </tr>
-    <tr>
-      <th>expression</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>low</th>
-      <td>5.0</td>
-      <td>15.0</td>
-      <td>34.0</td>
-      <td>14</td>
-    </tr>
-    <tr>
-      <th>middle</th>
-      <td>59.0</td>
-      <td>77.0</td>
-      <td>89.0</td>
-      <td>79</td>
-    </tr>
-    <tr>
-      <th>high</th>
-      <td>1.0</td>
-      <td>6.0</td>
-      <td>19.0</td>
-      <td>7</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-
-
-The observed low/middle/high counts, **14, 79, and 7**, are within one or two species of the predictive medians, **15, 77, and 6**. All three observed counts fall comfortably inside their 95% predictive ranges. **The fitted model reproduces the category frequencies well in this example.** This supports its adequacy for category counts; assessing their clustering on the tree requires a separate comparison.
-
-These intervals describe variation among possible new datasets. They are neither credible intervals for alpha nor Monte Carlo uncertainty in a posterior mean. A model can pass its sampling checks and still fail a predictive check. For supplied regimes, retain the fitted edge map and take **all regime optima from the same draw**; do not replace them with independently sampled marginal values.
-
-## A smaller example: examine the alpha prior
-
-An attraction estimate from one categorical trait can depend appreciably on its
-prior. To expose that dependence, keep the observations and root convention the
-same and broaden only the log-alpha prior, from SD 1 to SD 1.5. This permits more
-very weak and very strong attraction. The comparison changes a scientific prior,
-not a tuning parameter for making the chains mix faster.
-
-
-```python
-# Change only the prior spread on log(alpha).
-prior_fit = tree.pcm.fit_discrete_threshold_mcmc(
-    data="trait_",
-    nstates=3,
-    model="OU",
-    priors={"log_alpha_sd": 1.5},
-    nchains=4,
-    njobs=4,
-    nsteps=160000,
-    burnin=20000,
-    seed=925,
-)
-
-# Compare the timescale conclusion alongside parameter uncertainty and mixing.
-sensitivity = {}
-for label, result in [("Default prior", fit), ("Wider prior", prior_fit)]:
-    alpha_summary = result.parameter_summary.loc["alpha"]
-    sensitivity[label] = {
-        "Prior P(half-life < height)": lognorm.sf(
-            alpha_cutoff,
-            s=result.priors["log_alpha_sd"],
-            scale=np.exp(result.priors["log_alpha_mean"]),
-        ),
-        "Posterior P(half-life < height)": np.mean(result.alpha_draws > alpha_cutoff),
-        "Median alpha": alpha_summary["median"],
-        "Alpha, lower 95%": alpha_summary["lower"],
-        "Alpha, upper 95%": alpha_summary["upper"],
-        "R-hat (alpha)": alpha_summary["rhat"],
-        "Bulk ESS (alpha)": alpha_summary["ess_bulk"],
-    }
-
-pd.DataFrame(sensitivity).round(3)
-```
-
-
-
-
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Default prior</th>
-      <th>Wider prior</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Prior P(half-life &lt; height)</th>
-      <td>0.643</td>
-      <td>0.597</td>
-    </tr>
-    <tr>
-      <th>Posterior P(half-life &lt; height)</th>
-      <td>0.988</td>
-      <td>0.988</td>
-    </tr>
-    <tr>
-      <th>Median alpha</th>
-      <td>2.701</td>
-      <td>3.057</td>
-    </tr>
-    <tr>
-      <th>Alpha, lower 95%</th>
-      <td>0.879</td>
-      <td>0.916</td>
-    </tr>
-    <tr>
-      <th>Alpha, upper 95%</th>
-      <td>6.691</td>
-      <td>8.616</td>
-    </tr>
-    <tr>
-      <th>R-hat (alpha)</th>
-      <td>1.007</td>
-      <td>1.004</td>
-    </tr>
-    <tr>
-      <th>Bulk ESS (alpha)</th>
-      <td>539.819</td>
-      <td>1080.130</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-
-
-The conclusion about the evolutionary timescale survives this change of prior. Under the wider prior, the probability of a half-life shorter than tree height rises from **59.7% to 98.8%**, essentially the same posterior support as with the default prior. Both fits pass the convergence checks. The wider prior permits a larger upper tail for alpha, so the exact strength remains somewhat prior-sensitive even though appreciable attraction is supported under both assumptions.
+The fixed rows have zero posterior spread and undefined R-hat/ESS because those values were supplied as assumptions. The remaining optimum estimate describes uncertainty conditional on them.
 
 ## Validation
 
-The OU implementation is tested against independent Gaussian joint densities,
-conditional distributions, and small-tree posterior integrals. These targets cover
-estimated attraction, optima, roots and cuts, including observed root categories
-and trees with internal branches. Stored R `mvtnorm` fixtures check probabilities
-and quantiles under matched Gaussian assumptions. They establish agreement for
-these mathematical quantities, rather than comparative performance against an
-entire R threshold fitter.
+Independent Gaussian joint densities, conditional distributions, and small-tree posterior integrals check the OU calculations for estimated attraction, optima, roots, and cuts. The tests include observed root categories and trees with internal branches. Stored R `mvtnorm` fixtures check probabilities and quantiles under matched Gaussian assumptions. These comparisons assess the specified mathematical quantities, not the performance of an entire R threshold fitter.
 
-**Sampling and numerical precision are checked separately.** Tests verify the
-joint updates' density ratios, fixed-parameter constraints, independent chains,
-and exact checkpoint continuation. In a paired study of 16 independent datasets,
-the attraction/liability update improved median minimum-coordinate effective
-samples per CPU second by 1.52 times over the preceding mean-only updates.
-The [sampling comparison](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-ou-alpha.md#completed-confirmation-comparisons)
-retains individual outcomes and the separate development panel.
+**The single-optimum confirmation panel completed all 24 fits.** At 20,000 sweeps per chain, 20 passed coordinate checks and 15 passed every ancestral-probability check. A separate, previously difficult case passed both sets in two independently seeded 80,000-sweep runs. The [current validation record](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-root.md) retains all outcomes, including unresolved probability warnings, coverage, and prior-generative ranks.
 
-Root category probabilities have an additional **56-fit calibration against
-independent posterior integrals** under BM, OU and supplied regimes. All 352
-conditional and indicator comparisons passed their reference-agreement checks.
-Conditional averaging reduced root-probability RMSE by **35–75%** across the seven
-tested cases. This improves the numerical estimate of a probability; it does not
-reduce the biological uncertainty represented by that probability.
+The shared [root-probability calibration](pcm-fit-discrete-threshold.md#validation-and-practical-scope) includes OU and supplied regimes. Sampling-efficiency studies and execution checks are linked from the [sampling guide](pcm-fit-discrete-threshold-optimization.md#validation-of-the-sampling-workflow), while the [original OU study](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-ou.md) retains recovery, prior-sensitivity, and scaling evidence.
 
-**A fresh confirmation study retained every result.** All 24 new single-optimum
-OU datasets completed at 20,000 sweeps per chain; 20 passed coordinate checks and
-15 passed every ancestral-probability check. A separate, previously difficult
-case passed both sets of checks in two independently seeded 80,000-sweep runs.
-Longer chains can therefore help, but these results do not promise adequate
-sampling at one fixed budget for every trait.
-
-The [current validation record](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-root.md)
-reports the full 48-dataset study, including supplied regimes, bounded extensions,
-coverage, prior-generative ranks and rare-category warnings. Very small estimated
-probabilities still require care: an unvisited or numerically saturated category
-is not automatically an exact zero. Inspect the checks for the quantities used
-in your analysis and assess prior sensitivity when categories provide little
-information about attraction or optima.
-
-Separate 1,024-tip balanced and star runs verified execution and finite,
-normalized probabilities. Their deliberately short chains were not convergence
-tests. The [original OU study](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-ou.md) retains additional
-recovery, prior-sensitivity and scaling evidence.
+These records support the calculations used here and show why sampling budgets need to be assessed for each dataset. Inspect the diagnostics for the parameters and ancestral probabilities used in your conclusions, especially when a category is rarely sampled. The prior comparison and predictive checks in this tutorial address the separate question of how assumptions affect the scientific interpretation.
 
 ## References
 

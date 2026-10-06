@@ -1,23 +1,14 @@
 <div class="nb-md-page-hook" aria-hidden="true"></div>
 
-# Ordered traits in supplied evolutionary regimes
+<a id="ordered-traits-in-supplied-evolutionary-regimes"></a>
 
-A single optimum assumes that the same preferred liability applies across the
-tree. A **supplied-regime OU threshold model** allows that optimum to differ
-among environments or evolutionary contexts assigned to branches. Attraction
-strength, diffusion scale, and category boundaries remain shared.
+# Estimating different optima under known regimes
 
-For example, a low/middle/high expression trait might reflect an underlying
-propensity whose preferred level differs between two habitats. The question is
-whether those environments are associated with different liability optima, while
-accounting for ancestry and uncertainty in the unobserved liability. This follows
-the comparative OU framework of [Butler and King (2004)](#references), combined
-with the threshold interpretation of [Revell (2014)](#references).
+Given an environmental history, what do observed categories tell us about differences between liability optima? A **supplied-regime OU threshold model** estimates a preferred liability for each environment assigned to branches. Attraction strength, diffusion scale, and category boundaries remain shared.
 
-Here we supply two environments, visualize them and the simulated trait, estimate
-their optima, and examine the posterior optimum contrast. A smaller example fixes
-one optimum. Start with [single-optimum OU](pcm-fit-discrete-threshold-ou.md) for
-attraction, half-life, priors, and root conventions.
+We simulate a low/middle/high expression trait across background and exposed environments, then estimate the difference between their optima. Two exposed patches let us examine an association repeated on different parts of the tree. The example illustrates how an estimated contrast can remain uncertain even when the posterior is sampled adequately. We also reconstruct ancestral categories and examine a fit conditional on known background optimum, attraction, and cutpoints.
+
+The model combines the comparative OU framework of [Butler and King (2004)](#references) with the threshold interpretation of [Revell (2014)](#references). Start with [single-optimum OU](pcm-fit-discrete-threshold-ou.md#attraction-acts-on-liability) for attraction and half-life. Throughout this tutorial, the environmental history is supplied as an input.
 
 
 ```python
@@ -30,9 +21,7 @@ import toytree
 ## A regime belongs to an incoming edge
 
 A nonroot node's regime label applies to the entire branch leading into that node.
-It does not describe an instantaneous jump at the node. If an edge changes from
-one regime to another, subsequent evolution is attracted toward the new optimum;
-the parent's liability remains the starting value.
+When a lineage enters a branch assigned to a different regime, attraction acts toward that branch's optimum from the inherited liability. Liability remains continuous at the regime boundary.
 
 Provide regimes as a node feature or an identity-labeled Series. Every incoming
 edge needs a label, including edges of length zero. A zero edge transmits its
@@ -42,8 +31,13 @@ in `fit.regime_labels`.
 
 The default OU root equals the optimum of the root's declared regime. Therefore
 this root convention also requires a root label. A fixed numeric root or an
-independent Normal-prior root does not require one. Regimes are known inputs in
-this model: it does not infer unobserved habitat histories or locate regime shifts.
+independent Normal-prior root does not require one. See the [OU root choices](pcm-fit-discrete-threshold-ou.md#choose-the-root-and-the-identified-scale) for these alternatives. Here the root belongs to the background environment, with two exposed patches descending on different sides of the tree.
+
+## Simulate a trait across two exposed patches
+
+We generate a height-one tree with **36 tips**, then assign one small clade on each side of the root to the exposed environment. The generating optima are **−0.15 for background** and **1.1 for exposed**, with shared **alpha = 1.8** and cuts at 0 and 0.9. The root starts at the background optimum.
+
+The edge colors below show the supplied history. Circles show the tip categories used for fitting, and tiles show simulated liabilities that we withhold. This design lets us ask what a small categorical sample reveals about a known difference in preferred liability.
 
 
 ```python
@@ -226,25 +220,160 @@ modules["toyplot.coordinates.Axis"] = (
 })();</script></div></div>
 
 
-Green edges identify the background environment; orange edges identify the exposed environment. Shared ancestry can
-produce similar categories even without different optima. Repeated environment
-patches help separate an association with environment from a change confined to
-one ancestral lineage. They do not guarantee that a small categorical dataset
-can estimate every parameter precisely.
+Green edges identify the background environment and orange edges identify the exposed environment. The fit uses only tip categories from `trait_`. The two exposed patches provide separate historical occurrences of that environment, which we contrast with a single-clade arrangement below.
+
+<a id="compare-with-an-environment-confined-to-one-clade"></a>
+
+## When does the regime design provide information?
+
+Shared ancestry can produce similar categories even under a common optimum. Repeated environmental changes provide comparisons across different lineages, helping distinguish an environmental association from a trait pattern confined to one clade [Ho and Ané (2014)](#references).
+
+The alternative map below assigns the exposed environment to just one side of the root. All exposed tips then descend from a single change of environment. This is a drawing of an alternative design, not an additional fitted analysis.
+
+
+```python
+# A second drawing of the regime design, without changing the fitted tree.
+clade_tree = tree.copy()
+clade_regimes = pd.Series("background", index=range(clade_tree.nnodes))
+
+for node in clade_tree.treenode.children[0].traverse():
+    clade_regimes.loc[node.idx] = "exposed"
+clade_tree.set_node_data("environment", clade_regimes, inplace=True)
+
+canvas, axes, mark = clade_tree.draw(
+    width=650, height=340, layout="d", scale_bar=True,
+    edge_colors=("environment", "Dark2"),
+    label="One origin of the exposed environment",
+);
+```
+
+
+<div class="toyplot" id="t3f87ecd1c1dd4cbcbba1d88d19042dc9" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="650.0px" height="340.0px" viewBox="0 0 650.0 340.0" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="td6dbe540c2ab4cc8b2564cb624c33d07"><g class="toyplot-coordinates-Cartesian" id="t2407610722e44d8aa74df6d5fa1a21c4"><clipPath id="tc28c9ddbaf4e4306af6a5d26239513ad"><rect x="34.99987416252736" y="50.0" width="550.0" height="240.0"></rect></clipPath><g clip-path="url(#tc28c9ddbaf4e4306af6a5d26239513ad)"></g><g class="toyplot-coordinates-Axis" id="tfbbad1b7ae824b5c873f11fab1ddbba6" transform="translate(34.99987416252736,290.0)rotate(-90.0)"><line x1="32.265319017216385" y1="0" x2="239.00230924498405" y2="0" style=""></line><g><line x1="32.265319017216385" y1="0" x2="32.265319017216385" y2="5.0" style=""></line><line x1="94.2864160855467" y1="0" x2="94.2864160855467" y2="5.0" style=""></line><line x1="156.30751315387704" y1="0" x2="156.30751315387704" y2="5.0" style=""></line><line x1="218.32861022220735" y1="0" x2="218.32861022220735" y2="5.0" style=""></line></g><g><g transform="translate(32.265319017216385,-6.0)"><text x="-2.78" y="-4.440892098500626e-16" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:10.0px;font-weight:normal;stroke:none;vertical-align:baseline;white-space:pre">0</text></g><g transform="translate(94.2864160855467,-6.0)"><text x="-6.95" y="-4.440892098500626e-16" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:10.0px;font-weight:normal;stroke:none;vertical-align:baseline;white-space:pre">0.3</text></g><g transform="translate(156.30751315387704,-6.0)"><text x="-6.95" y="-4.440892098500626e-16" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:10.0px;font-weight:normal;stroke:none;vertical-align:baseline;white-space:pre">0.6</text></g><g transform="translate(218.32861022220735,-6.0)"><text x="-6.95" y="-4.440892098500626e-16" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:10.0px;font-weight:normal;stroke:none;vertical-align:baseline;white-space:pre">0.9</text></g></g></g></g><g class="toyplot-coordinates-Cartesian" id="t3d96cfbb942e4796a1ec419d8bb21aa1"><clipPath id="tb7bbb5ee08224060972c5d567e0ab072"><rect x="35.0" y="35.0" width="580.0" height="270.0"></rect></clipPath><g clip-path="url(#tb7bbb5ee08224060972c5d567e0ab072)"><g class="toytree-mark-Toytree" id="t78a0bd582bb04fd683cf4109b3a56ab2"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 64.9 218.8 L 57.2 218.8 L 57.2 257.7" id="36,0" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 64.9 218.8 L 72.5 218.8 L 72.5 257.7" id="36,1" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 101.2 160.4 L 87.8 160.4 L 87.8 257.7" id="39,2" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 114.6 200.1 L 103.1 200.1 L 103.1 257.7" id="38,3" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 126.1 253.1 L 118.4 253.1 L 118.4 257.7" id="37,4" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 126.1 253.1 L 133.7 253.1 L 133.7 257.7" id="37,5" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 116.0 114.0 L 149.0 114.0 L 149.0 257.7" id="41,6" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 175.8 159.3 L 164.3 159.3 L 164.3 257.7" id="43,7" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 187.3 239.9 L 179.6 239.9 L 179.6 257.7" id="42,8" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 187.3 239.9 L 194.9 239.9 L 194.9 257.7" id="42,9" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 217.9 255.0 L 210.2 255.0 L 210.2 257.7" id="45,10" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 217.9 255.0 L 225.5 255.0 L 225.5 257.7" id="45,11" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 248.5 225.7 L 240.8 225.7 L 240.8 257.7" id="47,12" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 248.5 225.7 L 256.1 225.7 L 256.1 257.7" id="47,13" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 282.9 211.1 L 271.4 211.1 L 271.4 257.7" id="49,14" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 294.4 222.2 L 286.7 222.2 L 286.7 257.7" id="48,15" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 294.4 222.2 L 302.0 222.2 L 302.0 257.7" id="48,16" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 325.0 203.9 L 317.3 203.9 L 317.3 257.7" id="50,17" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 325.0 203.9 L 332.7 203.9 L 332.7 257.7" id="50,18" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 355.6 233.5 L 348.0 233.5 L 348.0 257.7" id="51,19" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 355.6 233.5 L 363.3 233.5 L 363.3 257.7" id="51,20" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 386.2 196.8 L 378.6 196.8 L 378.6 257.7" id="55,21" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 386.2 196.8 L 393.9 196.8 L 393.9 257.7" id="55,22" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 397.7 105.6 L 409.2 105.6 L 409.2 257.7" id="56,23" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 437.9 157.3 L 424.5 157.3 L 424.5 257.7" id="60,24" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 451.2 196.8 L 439.8 196.8 L 439.8 257.7" id="59,25" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 462.7 229.1 L 455.1 229.1 L 455.1 257.7" id="58,26" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 462.7 229.1 L 470.4 229.1 L 470.4 257.7" id="58,27" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 461.8 151.1 L 485.7 151.1 L 485.7 257.7" id="61,28" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 515.3 205.4 L 501.0 205.4 L 501.0 257.7" id="65,29" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 529.7 233.4 L 516.3 233.4 L 516.3 257.7" id="64,30" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 543.1 241.8 L 531.6 241.8 L 531.6 257.7" id="63,31" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 554.5 248.5 L 546.9 248.5 L 546.9 257.7" id="62,32" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 554.5 248.5 L 562.2 248.5 L 562.2 257.7" id="62,33" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 546.4 203.2 L 577.5 203.2 L 577.5 257.7" id="66,34" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 507.1 59.6 L 592.8 59.6 L 592.8 257.7" id="69,35" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 83.0 127.2 L 64.9 127.2 L 64.9 218.8" id="40,36" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 114.6 200.1 L 126.1 200.1 L 126.1 253.1" id="38,37" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 101.2 160.4 L 114.6 160.4 L 114.6 200.1" id="39,38" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 83.0 127.2 L 101.2 127.2 L 101.2 160.4" id="40,39" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 116.0 114.0 L 83.0 114.0 L 83.0 127.2" id="41,40" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 145.9 88.4 L 116.0 88.4 L 116.0 114.0" id="44,41" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 175.8 159.3 L 187.3 159.3 L 187.3 239.9" id="43,42" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 145.9 88.4 L 175.8 88.4 L 175.8 159.3" id="44,43" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 181.9 60.9 L 145.9 60.9 L 145.9 88.4" id="46,44" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 181.9 60.9 L 217.9 60.9 L 217.9 255.0" id="46,45" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 344.5 51.0 L 181.9 51.0 L 181.9 60.9" id="70,46" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 280.0 141.0 L 248.5 141.0 L 248.5 225.7" id="54,47" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 282.9 211.1 L 294.4 211.1 L 294.4 222.2" id="49,48" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 311.6 143.2 L 282.9 143.2 L 282.9 211.1" id="53,49" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 340.3 170.5 L 325.0 170.5 L 325.0 203.9" id="52,50" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 340.3 170.5 L 355.6 170.5 L 355.6 233.5" id="52,51" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 311.6 143.2 L 340.3 143.2 L 340.3 170.5" id="53,52" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 280.0 141.0 L 311.6 141.0 L 311.6 143.2" id="54,53" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 338.9 78.6 L 280.0 78.6 L 280.0 141.0" id="57,54" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 397.7 105.6 L 386.2 105.6 L 386.2 196.8" id="56,55" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 338.9 78.6 L 397.7 78.6 L 397.7 105.6" id="57,56" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 421.5 76.7 L 338.9 76.7 L 338.9 78.6" id="68,57" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 451.2 196.8 L 462.7 196.8 L 462.7 229.1" id="59,58" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 437.9 157.3 L 451.2 157.3 L 451.2 196.8" id="60,59" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 461.8 151.1 L 437.9 151.1 L 437.9 157.3" id="61,60" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 504.1 146.2 L 461.8 146.2 L 461.8 151.1" id="67,61" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 543.1 241.8 L 554.5 241.8 L 554.5 248.5" id="63,62" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 529.7 233.4 L 543.1 233.4 L 543.1 241.8" id="64,63" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 515.3 205.4 L 529.7 205.4 L 529.7 233.4" id="65,64" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 546.4 203.2 L 515.3 203.2 L 515.3 205.4" id="66,65" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 504.1 146.2 L 546.4 146.2 L 546.4 203.2" id="67,66" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 421.5 76.7 L 504.1 76.7 L 504.1 146.2" id="68,67" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 507.1 59.6 L 421.5 59.6 L 421.5 76.7" id="69,68" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 344.5 51.0 L 507.1 51.0 L 507.1 59.6" id="70,69" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(57.1999,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r34</text></g><g class="toytree-TipLabel" transform="translate(72.5027,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r31</text></g><g class="toytree-TipLabel" transform="translate(87.8056,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r9</text></g><g class="toytree-TipLabel" transform="translate(103.108,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r5</text></g><g class="toytree-TipLabel" transform="translate(118.411,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r23</text></g><g class="toytree-TipLabel" transform="translate(133.714,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r20</text></g><g class="toytree-TipLabel" transform="translate(149.017,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r30</text></g><g class="toytree-TipLabel" transform="translate(164.32,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r35</text></g><g class="toytree-TipLabel" transform="translate(179.623,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r22</text></g><g class="toytree-TipLabel" transform="translate(194.926,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r19</text></g><g class="toytree-TipLabel" transform="translate(210.229,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r2</text></g><g class="toytree-TipLabel" transform="translate(225.531,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r33</text></g><g class="toytree-TipLabel" transform="translate(240.834,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r13</text></g><g class="toytree-TipLabel" transform="translate(256.137,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r32</text></g><g class="toytree-TipLabel" transform="translate(271.44,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r28</text></g><g class="toytree-TipLabel" transform="translate(286.743,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r4</text></g><g class="toytree-TipLabel" transform="translate(302.046,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r26</text></g><g class="toytree-TipLabel" transform="translate(317.349,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r24</text></g><g class="toytree-TipLabel" transform="translate(332.651,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r25</text></g><g class="toytree-TipLabel" transform="translate(347.954,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r14</text></g><g class="toytree-TipLabel" transform="translate(363.257,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r11</text></g><g class="toytree-TipLabel" transform="translate(378.56,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r7</text></g><g class="toytree-TipLabel" transform="translate(393.863,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r27</text></g><g class="toytree-TipLabel" transform="translate(409.166,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r3</text></g><g class="toytree-TipLabel" transform="translate(424.469,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r6</text></g><g class="toytree-TipLabel" transform="translate(439.771,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r17</text></g><g class="toytree-TipLabel" transform="translate(455.074,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r21</text></g><g class="toytree-TipLabel" transform="translate(470.377,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r18</text></g><g class="toytree-TipLabel" transform="translate(485.68,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r8</text></g><g class="toytree-TipLabel" transform="translate(500.983,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r1</text></g><g class="toytree-TipLabel" transform="translate(516.286,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r10</text></g><g class="toytree-TipLabel" transform="translate(531.589,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r16</text></g><g class="toytree-TipLabel" transform="translate(546.892,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r15</text></g><g class="toytree-TipLabel" transform="translate(562.194,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r0</text></g><g class="toytree-TipLabel" transform="translate(577.497,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r12</text></g><g class="toytree-TipLabel" transform="translate(592.8,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r29</text></g></g></g></g><g transform="translate(325.0,42.0)"><text x="-130.305" y="-4.823" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:14.0px;font-weight:bold;stroke:none;vertical-align:baseline;white-space:pre">One origin of the exposed environment</text></g></g></svg><div class="toyplot-behavior"><script>(function()
+{
+var modules={};
+modules["toyplot/canvas/id"] = "td6dbe540c2ab4cc8b2564cb624c33d07";
+modules["toyplot/canvas"] = (function(canvas_id)
+    {
+        return document.querySelector("#" + canvas_id);
+    })(modules["toyplot/canvas/id"]);
+modules["toyplot.coordinates.Axis"] = (
+        function(canvas)
+        {
+            function sign(x)
+            {
+                return x < 0 ? -1 : x > 0 ? 1 : 0;
+            }
+
+            function mix(a, b, amount)
+            {
+                return ((1.0 - amount) * a) + (amount * b);
+            }
+
+            function log(x, base)
+            {
+                return Math.log(Math.abs(x)) / Math.log(base);
+            }
+
+            function in_range(a, x, b)
+            {
+                var left = Math.min(a, b);
+                var right = Math.max(a, b);
+                return left <= x && x <= right;
+            }
+
+            function inside(range, projection)
+            {
+                for(var i = 0; i != projection.length; ++i)
+                {
+                    var segment = projection[i];
+                    if(in_range(segment.range.min, range, segment.range.max))
+                        return true;
+                }
+                return false;
+            }
+
+            function to_domain(range, projection)
+            {
+                for(var i = 0; i != projection.length; ++i)
+                {
+                    var segment = projection[i];
+                    if(in_range(segment.range.bounds.min, range, segment.range.bounds.max))
+                    {
+                        if(segment.scale == "linear")
+                        {
+                            var amount = (range - segment.range.min) / (segment.range.max - segment.range.min);
+                            return mix(segment.domain.min, segment.domain.max, amount)
+                        }
+                        else if(segment.scale[0] == "log")
+                        {
+                            var amount = (range - segment.range.min) / (segment.range.max - segment.range.min);
+                            var base = segment.scale[1];
+                            return sign(segment.domain.min) * Math.pow(base, mix(log(segment.domain.min, base), log(segment.domain.max, base), amount));
+                        }
+                    }
+                }
+            }
+
+            var axes = {};
+
+            function display_coordinates(e)
+            {
+                var current = canvas.createSVGPoint();
+                current.x = e.clientX;
+                current.y = e.clientY;
+
+                for(var axis_id in axes)
+                {
+                    var axis = document.querySelector("#" + axis_id);
+                    var coordinates = axis.querySelector(".toyplot-coordinates-Axis-coordinates");
+                    if(coordinates)
+                    {
+                        var projection = axes[axis_id];
+                        var local = current.matrixTransform(axis.getScreenCTM().inverse());
+                        if(inside(local.x, projection))
+                        {
+                            var domain = to_domain(local.x, projection);
+                            coordinates.style.visibility = "visible";
+                            coordinates.setAttribute("transform", "translate(" + local.x + ")");
+                            var text = coordinates.querySelector("text");
+                            text.textContent = domain.toFixed(2);
+                        }
+                        else
+                        {
+                            coordinates.style.visibility= "hidden";
+                        }
+                    }
+                }
+            }
+
+            canvas.addEventListener("click", display_coordinates);
+
+            var module = {};
+            module.show_coordinates = function(axis_id, projection)
+            {
+                axes[axis_id] = projection;
+            }
+
+            return module;
+        })(modules["toyplot/canvas"]);
+(function(axis, axis_id, projection)
+        {
+            axis.show_coordinates(axis_id, projection);
+        })(modules["toyplot.coordinates.Axis"],"tfbbad1b7ae824b5c873f11fab1ddbba6",[{"domain": {"bounds": {"max": Infinity, "min": -Infinity}, "max": 1.004825893778935, "min": -0.15606940481076376}, "range": {"bounds": {"max": Infinity, "min": -Infinity}, "max": 240.0, "min": 0.0}, "scale": "linear"}]);
+})();</script></div></div>
+
+
+Adding tips within the exposed clade gives more observations of one historical occurrence of the environment. The main example instead includes two separate patches. In either design, information about the optima depends on time spent in each regime relative to the half-life, the observed categories, and their distribution across the tree.
+
+We retain the two-patch history for fitting. Its limited exposed sample is one reason to examine the full uncertainty in the optimum contrast rather than interpret the fitted means alone. The fitter also rejects a free optimum with no possible influence on any observation, such as one assigned only to an unobserved terminal branch.
 
 ## Fit separate optima with shared attraction
 
-Use the same public fitter with `model="OU"` and `regime="environment"`.
-`optimum=None` estimates one optimum per declared regime. Alpha remains a single
-shared positive parameter. The first cut and diffusion variance retain their
-identified values, zero and one; the second cut is estimated here.
+Use `model="OU"` and `regime="environment"`. Omitting `optimum` estimates one optimum per declared regime. This fit also estimates one shared positive alpha and the second cut, with the root tied to the background optimum. The first cut and diffusion variance remain fixed at zero and one.
 
-We use the [recommended height-one tree](pcm-fit-discrete-threshold.md#recommended-normalize-the-tree-height), so optimum and gap priors are specified relative to the same evolutionary span. The optimum priors are independent Normal(0, 2²) by default. You can instead pass
-complete label-keyed mappings for `priors["optimum_mean"]` and
-`priors["optimum_sd"]`. This is not a hierarchical model: one regime's prior does
-not estimate the distribution of other regimes' optima.
+Each optimum has an independent Normal(0, 2²) prior. Complete label-keyed mappings for `priors["optimum_mean"]` and `priors["optimum_sd"]` let you specify different prior beliefs for each environment. The prior distribution of one optimum is not estimated from the others. The [OU priors](pcm-fit-discrete-threshold-ou.md#priors-and-branch-units) apply to shared attraction, and the [BM priors](pcm-fit-discrete-threshold.md#priors) apply to the gap.
 
-The shared [Bayesian threshold optimization guide](pcm-fit-discrete-threshold-optimization.md) explains sampler choice, joint moves, longer runs and continuation. The same controls apply to this supplied-regime model.
+Our tree is [normalized to height one](pcm-fit-discrete-threshold.md#recommended-normalize-the-tree-height), so these priors use the same units as the earlier tutorials. The [sampling guide](pcm-fit-discrete-threshold-optimization.md) covers sampling controls for all three threshold models.
 
 
 ```python
@@ -412,15 +541,13 @@ fit.parameter_summary[columns]
 
 
 
-Read each optimum against the cut locations. A posterior optimum above the second
-cut favors high liability in that environment; it does not mean that every lineage
-has reached that optimum or occupies the high category. Short branches retain
-more of their ancestral liability, and innovations can move a lineage into another
-category.
+## What do the data tell us about the optimum difference?
 
-`fit.optimum_draws` has axes `(chain, draw, regime)`. Use the saved labels to select
-columns. Do not assume that alphabetic order or the order of a separate dictionary
-matches this array. Each optimum draw is paired with that draw's alpha and cuts.
+The estimated background optimum has mean **−0.14** and the exposed optimum has mean **0.89**. Their difference directly addresses whether the exposed environment favors a higher liability. We calculate that contrast within each posterior draw so its uncertainty includes dependence between the two estimates.
+
+Read optima relative to the cuts and the attraction timescale. A high optimum describes the direction of attraction, while the liability reached along a branch also depends on its starting value, duration, and random change.
+
+`fit.optimum_draws` has axes `(chain, draw, regime)`. Select each environment using `fit.regime_labels`, as below, to preserve the stored identities and pairing.
 
 
 ```python
@@ -843,14 +970,9 @@ modules["toyplot.coordinates.Axis"] = (
 })();</script></div></div>
 
 
-The contrast is a difference in identified liability units. Its posterior sign
-probability is conditional on the supplied regime history, priors, and shared
-OU assumptions. It is not a frequentist p-value or a posterior probability that
-adaptation occurred. Inspect mixing before interpreting that fraction, and assess
-prior sensitivity when a regime covers few branches or few observed lineages.
+The exposed-minus-background contrast has posterior mean **1.03**, a 95% interval of **−1.76–3.90**, and probability **0.81** of being positive. The data favor a higher exposed optimum, with substantial uncertainty about both the sign and magnitude of the difference.
 
-In this realization the contrast has a posterior mean near 1.03, but its 95% interval extends from about -1.76 to 3.90. The chains pass their mixing checks while the optimum difference remains uncertain. The two small exposed patches provide limited information, and the example should not be read as establishing a difference between environments.
-
+These estimates are in identified liability units and conditional on the supplied history, priors, and shared OU assumptions. The sign probability describes an optimum difference within this model rather than the probability that adaptation occurred. The following diagnostics assess sampling and the mean design. Prior sensitivity is especially relevant for the exposed optimum because its two small patches contain limited information.
 
 
 ```python
@@ -985,12 +1107,13 @@ fit.identifiability
 
 
 
+The fit passes its reported coordinate checks. The mean design has rank two for the two free optima at the reference alpha of one. The [OU mean-design note](pcm-fit-discrete-threshold-ou.md#understanding-the-mean-design-check) explains this reference value and how to interpret the rank. For this example, the broad contrast interval is the central result: the supplied patches provide some support for a higher exposed optimum without determining its difference precisely.
+
 ## Reuse the fit for ancestral reconstruction
 
-The result stores a copy of the resolved incoming-edge regimes. Reconstruction
-reuses that map together with the posterior draws, even if a separate source
-Series was subsequently edited. Explicitly supplying a different regime map is
-an error; it would define a different model.
+Which expression categories are plausible for ancestors under this environmental history? Reconstruction averages over the fitted liabilities, optima, attraction, and cutpoints while retaining the supplied edge regimes. The pies below show those ancestral category probabilities.
+
+The fit stores the resolved regime map and reuses it automatically. Changing the map defines a new analysis requiring a new fit. See the [reconstruction tutorial](pcm-asr-discrete-threshold.md#read-the-category-probabilities) for general guidance on interpreting the pies.
 
 
 ```python
@@ -1135,20 +1258,27 @@ modules["toyplot.coordinates.Axis"] = (
 })();</script></div></div>
 
 
-The pies average over liability, optimum, attraction, and cutpoint uncertainty.
-The regime history is held fixed. If that history is uncertain, these pies do not
-include its uncertainty. An environment assigned to an ancestor is a model input,
-not an ancestral environment reconstructed from the expression trait.
+The pies describe ancestral expression conditional on the assigned environments. They include uncertainty in fitted parameters and liabilities, with the environmental history held fixed. Uncertainty about where or when the environments changed would require analyses under alternative histories. The [probability precision guide](pcm-asr-discrete-threshold.md#how-precisely-is-a-category-probability-estimated) explains the numerical diagnostics.
 
-## A smaller example: fix one optimum
+## Posterior prediction with a fixed regime history
 
-A complete optimum mapping can mix fixed values with `None` entries. Here the
-background optimum is externally fixed, while the exposed optimum is estimated.
-We also fix alpha and the cuts to show a conditional analysis with one free process
-parameter. A mapping must contain every declared label, including fixed regimes;
-extra or missing keys are errors.
-This smaller fit uses `sampler="blocked"`, described in the [optimization guide](pcm-fit-discrete-threshold-optimization.md#try-joint-moves-for-coupled-parameters). The fixed background optimum remains fixed.
+To assess whether the fitted process reproduces patterns within each environment, adapt the [OU predictive example](pcm-fit-discrete-threshold-ou.md#can-the-fitted-ou-model-reproduce-the-observed-categories). Keep the incoming-edge regime history fixed and draw every optimum together with alpha, the root and cuts. Within that example's loop, supply the simulator with:
 
+```python
+# Preserve the saved order and identity of the fitted environments.
+optimum = dict(zip(fit.regime_labels, fit.optimum_draws[chain, draw]))
+regime = pd.Series([fit.regime_labels[i] for i in fit.regime_codes])
+```
+
+Pass these as `optimum=optimum` and `regime=regime`. Compare category counts within environments as well as across the whole tree: a pooled match can hide a poor fit in one environment. Agreement among close relatives is another useful statistic when the question concerns clustering. For this example, summarizing the exposed tips separately would check whether a pooled match conceals a discrepancy in the two small patches.
+
+<a id="a-smaller-example-fix-one-optimum"></a>
+
+## Condition on a known background optimum, attraction, and cuts
+
+**Optional example.** How does the exposed optimum estimate change when the other process parameters and cuts are known? We fix the background optimum at −0.15, alpha at 1.8, and cuts at 0 and 0.9, using their generating values for illustration. Tying the root to the background optimum also fixes its liability at −0.15.
+
+A complete optimum mapping can mix fixed values with `None` entries, so `"exposed": None` leaves that optimum free. Include every regime label in the mapping. Empirical use requires independent justification for the fixed values. This example uses the [blocked sampler](pcm-fit-discrete-threshold-optimization.md#try-joint-moves-for-coupled-parameters).
 
 
 ```python
@@ -1296,217 +1426,19 @@ conditional_fit.parameter_summary[columns]
 
 
 
-## Posterior prediction with a fixed regime history
-
-The [OU predictive example](pcm-fit-discrete-threshold-ou.md#can-the-fitted-ou-model-reproduce-the-observed-categories) also applies to regime models. Keep the incoming-edge regime history fixed and draw every optimum together with alpha, the root and cuts. Within that example's loop, supply the simulator with:
-
-```python
-# Preserve the saved order and identity of the fitted environments.
-optimum = dict(zip(fit.regime_labels, fit.optimum_draws[chain, draw]))
-regime = pd.Series([fit.regime_labels[i] for i in fit.regime_codes])
-```
-
-Pass these as `optimum=optimum` and `regime=regime`. Compare category counts within environments as well as across the whole tree: a pooled match can hide a poor fit in one environment. Agreement among close relatives is another useful statistic when the question concerns clustering. These predictions condition on the supplied history; they do not integrate uncertainty about where regimes changed.
-
-## Compare with an environment confined to one clade
-
-For contrast, this map assigns the exposed environment to just one side of the
-root. All exposed tips then share the same ancestral change of environment. More
-tips in that clade provide additional observations, but they do not create new
-independent origins of the environment. Compare this history with the separated
-patches in the main example before deciding how strongly an optimum contrast can
-be interpreted.
-
-
-```python
-# A second drawing of the regime design, without changing the fitted tree.
-clade_tree = tree.copy()
-clade_regimes = pd.Series("background", index=range(clade_tree.nnodes))
-
-for node in clade_tree.treenode.children[0].traverse():
-    clade_regimes.loc[node.idx] = "exposed"
-clade_tree.set_node_data("environment", clade_regimes, inplace=True)
-
-canvas, axes, mark = clade_tree.draw(
-    width=650, height=340, layout="d", scale_bar=True,
-    edge_colors=("environment", "Dark2"),
-    label="One origin of the exposed environment",
-);
-```
-
-
-<div class="toyplot" id="t3f87ecd1c1dd4cbcbba1d88d19042dc9" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="650.0px" height="340.0px" viewBox="0 0 650.0 340.0" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="td6dbe540c2ab4cc8b2564cb624c33d07"><g class="toyplot-coordinates-Cartesian" id="t2407610722e44d8aa74df6d5fa1a21c4"><clipPath id="tc28c9ddbaf4e4306af6a5d26239513ad"><rect x="34.99987416252736" y="50.0" width="550.0" height="240.0"></rect></clipPath><g clip-path="url(#tc28c9ddbaf4e4306af6a5d26239513ad)"></g><g class="toyplot-coordinates-Axis" id="tfbbad1b7ae824b5c873f11fab1ddbba6" transform="translate(34.99987416252736,290.0)rotate(-90.0)"><line x1="32.265319017216385" y1="0" x2="239.00230924498405" y2="0" style=""></line><g><line x1="32.265319017216385" y1="0" x2="32.265319017216385" y2="5.0" style=""></line><line x1="94.2864160855467" y1="0" x2="94.2864160855467" y2="5.0" style=""></line><line x1="156.30751315387704" y1="0" x2="156.30751315387704" y2="5.0" style=""></line><line x1="218.32861022220735" y1="0" x2="218.32861022220735" y2="5.0" style=""></line></g><g><g transform="translate(32.265319017216385,-6.0)"><text x="-2.78" y="-4.440892098500626e-16" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:10.0px;font-weight:normal;stroke:none;vertical-align:baseline;white-space:pre">0</text></g><g transform="translate(94.2864160855467,-6.0)"><text x="-6.95" y="-4.440892098500626e-16" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:10.0px;font-weight:normal;stroke:none;vertical-align:baseline;white-space:pre">0.3</text></g><g transform="translate(156.30751315387704,-6.0)"><text x="-6.95" y="-4.440892098500626e-16" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:10.0px;font-weight:normal;stroke:none;vertical-align:baseline;white-space:pre">0.6</text></g><g transform="translate(218.32861022220735,-6.0)"><text x="-6.95" y="-4.440892098500626e-16" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:10.0px;font-weight:normal;stroke:none;vertical-align:baseline;white-space:pre">0.9</text></g></g></g></g><g class="toyplot-coordinates-Cartesian" id="t3d96cfbb942e4796a1ec419d8bb21aa1"><clipPath id="tb7bbb5ee08224060972c5d567e0ab072"><rect x="35.0" y="35.0" width="580.0" height="270.0"></rect></clipPath><g clip-path="url(#tb7bbb5ee08224060972c5d567e0ab072)"><g class="toytree-mark-Toytree" id="t78a0bd582bb04fd683cf4109b3a56ab2"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 64.9 218.8 L 57.2 218.8 L 57.2 257.7" id="36,0" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 64.9 218.8 L 72.5 218.8 L 72.5 257.7" id="36,1" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 101.2 160.4 L 87.8 160.4 L 87.8 257.7" id="39,2" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 114.6 200.1 L 103.1 200.1 L 103.1 257.7" id="38,3" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 126.1 253.1 L 118.4 253.1 L 118.4 257.7" id="37,4" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 126.1 253.1 L 133.7 253.1 L 133.7 257.7" id="37,5" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 116.0 114.0 L 149.0 114.0 L 149.0 257.7" id="41,6" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 175.8 159.3 L 164.3 159.3 L 164.3 257.7" id="43,7" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 187.3 239.9 L 179.6 239.9 L 179.6 257.7" id="42,8" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 187.3 239.9 L 194.9 239.9 L 194.9 257.7" id="42,9" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 217.9 255.0 L 210.2 255.0 L 210.2 257.7" id="45,10" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 217.9 255.0 L 225.5 255.0 L 225.5 257.7" id="45,11" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 248.5 225.7 L 240.8 225.7 L 240.8 257.7" id="47,12" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 248.5 225.7 L 256.1 225.7 L 256.1 257.7" id="47,13" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 282.9 211.1 L 271.4 211.1 L 271.4 257.7" id="49,14" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 294.4 222.2 L 286.7 222.2 L 286.7 257.7" id="48,15" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 294.4 222.2 L 302.0 222.2 L 302.0 257.7" id="48,16" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 325.0 203.9 L 317.3 203.9 L 317.3 257.7" id="50,17" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 325.0 203.9 L 332.7 203.9 L 332.7 257.7" id="50,18" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 355.6 233.5 L 348.0 233.5 L 348.0 257.7" id="51,19" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 355.6 233.5 L 363.3 233.5 L 363.3 257.7" id="51,20" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 386.2 196.8 L 378.6 196.8 L 378.6 257.7" id="55,21" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 386.2 196.8 L 393.9 196.8 L 393.9 257.7" id="55,22" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 397.7 105.6 L 409.2 105.6 L 409.2 257.7" id="56,23" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 437.9 157.3 L 424.5 157.3 L 424.5 257.7" id="60,24" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 451.2 196.8 L 439.8 196.8 L 439.8 257.7" id="59,25" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 462.7 229.1 L 455.1 229.1 L 455.1 257.7" id="58,26" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 462.7 229.1 L 470.4 229.1 L 470.4 257.7" id="58,27" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 461.8 151.1 L 485.7 151.1 L 485.7 257.7" id="61,28" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 515.3 205.4 L 501.0 205.4 L 501.0 257.7" id="65,29" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 529.7 233.4 L 516.3 233.4 L 516.3 257.7" id="64,30" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 543.1 241.8 L 531.6 241.8 L 531.6 257.7" id="63,31" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 554.5 248.5 L 546.9 248.5 L 546.9 257.7" id="62,32" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 554.5 248.5 L 562.2 248.5 L 562.2 257.7" id="62,33" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 546.4 203.2 L 577.5 203.2 L 577.5 257.7" id="66,34" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 507.1 59.6 L 592.8 59.6 L 592.8 257.7" id="69,35" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 83.0 127.2 L 64.9 127.2 L 64.9 218.8" id="40,36" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 114.6 200.1 L 126.1 200.1 L 126.1 253.1" id="38,37" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 101.2 160.4 L 114.6 160.4 L 114.6 200.1" id="39,38" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 83.0 127.2 L 101.2 127.2 L 101.2 160.4" id="40,39" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 116.0 114.0 L 83.0 114.0 L 83.0 127.2" id="41,40" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 145.9 88.4 L 116.0 88.4 L 116.0 114.0" id="44,41" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 175.8 159.3 L 187.3 159.3 L 187.3 239.9" id="43,42" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 145.9 88.4 L 175.8 88.4 L 175.8 159.3" id="44,43" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 181.9 60.9 L 145.9 60.9 L 145.9 88.4" id="46,44" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 181.9 60.9 L 217.9 60.9 L 217.9 255.0" id="46,45" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 344.5 51.0 L 181.9 51.0 L 181.9 60.9" id="70,46" style="stroke:rgb(85.1%,37.3%,0.8%);stroke-opacity:1.0"></path><path d="M 280.0 141.0 L 248.5 141.0 L 248.5 225.7" id="54,47" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 282.9 211.1 L 294.4 211.1 L 294.4 222.2" id="49,48" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 311.6 143.2 L 282.9 143.2 L 282.9 211.1" id="53,49" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 340.3 170.5 L 325.0 170.5 L 325.0 203.9" id="52,50" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 340.3 170.5 L 355.6 170.5 L 355.6 233.5" id="52,51" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 311.6 143.2 L 340.3 143.2 L 340.3 170.5" id="53,52" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 280.0 141.0 L 311.6 141.0 L 311.6 143.2" id="54,53" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 338.9 78.6 L 280.0 78.6 L 280.0 141.0" id="57,54" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 397.7 105.6 L 386.2 105.6 L 386.2 196.8" id="56,55" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 338.9 78.6 L 397.7 78.6 L 397.7 105.6" id="57,56" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 421.5 76.7 L 338.9 76.7 L 338.9 78.6" id="68,57" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 451.2 196.8 L 462.7 196.8 L 462.7 229.1" id="59,58" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 437.9 157.3 L 451.2 157.3 L 451.2 196.8" id="60,59" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 461.8 151.1 L 437.9 151.1 L 437.9 157.3" id="61,60" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 504.1 146.2 L 461.8 146.2 L 461.8 151.1" id="67,61" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 543.1 241.8 L 554.5 241.8 L 554.5 248.5" id="63,62" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 529.7 233.4 L 543.1 233.4 L 543.1 241.8" id="64,63" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 515.3 205.4 L 529.7 205.4 L 529.7 233.4" id="65,64" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 546.4 203.2 L 515.3 203.2 L 515.3 205.4" id="66,65" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 504.1 146.2 L 546.4 146.2 L 546.4 203.2" id="67,66" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 421.5 76.7 L 504.1 76.7 L 504.1 146.2" id="68,67" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 507.1 59.6 L 421.5 59.6 L 421.5 76.7" id="69,68" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path><path d="M 344.5 51.0 L 507.1 51.0 L 507.1 59.6" id="70,69" style="stroke:rgb(10.6%,62.0%,46.7%);stroke-opacity:1.0"></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(57.1999,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r34</text></g><g class="toytree-TipLabel" transform="translate(72.5027,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r31</text></g><g class="toytree-TipLabel" transform="translate(87.8056,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r9</text></g><g class="toytree-TipLabel" transform="translate(103.108,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r5</text></g><g class="toytree-TipLabel" transform="translate(118.411,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r23</text></g><g class="toytree-TipLabel" transform="translate(133.714,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r20</text></g><g class="toytree-TipLabel" transform="translate(149.017,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r30</text></g><g class="toytree-TipLabel" transform="translate(164.32,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r35</text></g><g class="toytree-TipLabel" transform="translate(179.623,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r22</text></g><g class="toytree-TipLabel" transform="translate(194.926,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r19</text></g><g class="toytree-TipLabel" transform="translate(210.229,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r2</text></g><g class="toytree-TipLabel" transform="translate(225.531,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r33</text></g><g class="toytree-TipLabel" transform="translate(240.834,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r13</text></g><g class="toytree-TipLabel" transform="translate(256.137,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r32</text></g><g class="toytree-TipLabel" transform="translate(271.44,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r28</text></g><g class="toytree-TipLabel" transform="translate(286.743,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r4</text></g><g class="toytree-TipLabel" transform="translate(302.046,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r26</text></g><g class="toytree-TipLabel" transform="translate(317.349,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r24</text></g><g class="toytree-TipLabel" transform="translate(332.651,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r25</text></g><g class="toytree-TipLabel" transform="translate(347.954,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r14</text></g><g class="toytree-TipLabel" transform="translate(363.257,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r11</text></g><g class="toytree-TipLabel" transform="translate(378.56,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r7</text></g><g class="toytree-TipLabel" transform="translate(393.863,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r27</text></g><g class="toytree-TipLabel" transform="translate(409.166,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r3</text></g><g class="toytree-TipLabel" transform="translate(424.469,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r6</text></g><g class="toytree-TipLabel" transform="translate(439.771,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r17</text></g><g class="toytree-TipLabel" transform="translate(455.074,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r21</text></g><g class="toytree-TipLabel" transform="translate(470.377,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r18</text></g><g class="toytree-TipLabel" transform="translate(485.68,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r8</text></g><g class="toytree-TipLabel" transform="translate(500.983,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r1</text></g><g class="toytree-TipLabel" transform="translate(516.286,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r10</text></g><g class="toytree-TipLabel" transform="translate(531.589,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r16</text></g><g class="toytree-TipLabel" transform="translate(546.892,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r15</text></g><g class="toytree-TipLabel" transform="translate(562.194,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r0</text></g><g class="toytree-TipLabel" transform="translate(577.497,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r12</text></g><g class="toytree-TipLabel" transform="translate(592.8,257.735)rotate(90)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r29</text></g></g></g></g><g transform="translate(325.0,42.0)"><text x="-130.305" y="-4.823" style="fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:helvetica;font-size:14.0px;font-weight:bold;stroke:none;vertical-align:baseline;white-space:pre">One origin of the exposed environment</text></g></g></svg><div class="toyplot-behavior"><script>(function()
-{
-var modules={};
-modules["toyplot/canvas/id"] = "td6dbe540c2ab4cc8b2564cb624c33d07";
-modules["toyplot/canvas"] = (function(canvas_id)
-    {
-        return document.querySelector("#" + canvas_id);
-    })(modules["toyplot/canvas/id"]);
-modules["toyplot.coordinates.Axis"] = (
-        function(canvas)
-        {
-            function sign(x)
-            {
-                return x < 0 ? -1 : x > 0 ? 1 : 0;
-            }
-
-            function mix(a, b, amount)
-            {
-                return ((1.0 - amount) * a) + (amount * b);
-            }
-
-            function log(x, base)
-            {
-                return Math.log(Math.abs(x)) / Math.log(base);
-            }
-
-            function in_range(a, x, b)
-            {
-                var left = Math.min(a, b);
-                var right = Math.max(a, b);
-                return left <= x && x <= right;
-            }
-
-            function inside(range, projection)
-            {
-                for(var i = 0; i != projection.length; ++i)
-                {
-                    var segment = projection[i];
-                    if(in_range(segment.range.min, range, segment.range.max))
-                        return true;
-                }
-                return false;
-            }
-
-            function to_domain(range, projection)
-            {
-                for(var i = 0; i != projection.length; ++i)
-                {
-                    var segment = projection[i];
-                    if(in_range(segment.range.bounds.min, range, segment.range.bounds.max))
-                    {
-                        if(segment.scale == "linear")
-                        {
-                            var amount = (range - segment.range.min) / (segment.range.max - segment.range.min);
-                            return mix(segment.domain.min, segment.domain.max, amount)
-                        }
-                        else if(segment.scale[0] == "log")
-                        {
-                            var amount = (range - segment.range.min) / (segment.range.max - segment.range.min);
-                            var base = segment.scale[1];
-                            return sign(segment.domain.min) * Math.pow(base, mix(log(segment.domain.min, base), log(segment.domain.max, base), amount));
-                        }
-                    }
-                }
-            }
-
-            var axes = {};
-
-            function display_coordinates(e)
-            {
-                var current = canvas.createSVGPoint();
-                current.x = e.clientX;
-                current.y = e.clientY;
-
-                for(var axis_id in axes)
-                {
-                    var axis = document.querySelector("#" + axis_id);
-                    var coordinates = axis.querySelector(".toyplot-coordinates-Axis-coordinates");
-                    if(coordinates)
-                    {
-                        var projection = axes[axis_id];
-                        var local = current.matrixTransform(axis.getScreenCTM().inverse());
-                        if(inside(local.x, projection))
-                        {
-                            var domain = to_domain(local.x, projection);
-                            coordinates.style.visibility = "visible";
-                            coordinates.setAttribute("transform", "translate(" + local.x + ")");
-                            var text = coordinates.querySelector("text");
-                            text.textContent = domain.toFixed(2);
-                        }
-                        else
-                        {
-                            coordinates.style.visibility= "hidden";
-                        }
-                    }
-                }
-            }
-
-            canvas.addEventListener("click", display_coordinates);
-
-            var module = {};
-            module.show_coordinates = function(axis_id, projection)
-            {
-                axes[axis_id] = projection;
-            }
-
-            return module;
-        })(modules["toyplot/canvas"]);
-(function(axis, axis_id, projection)
-        {
-            axis.show_coordinates(axis_id, projection);
-        })(modules["toyplot.coordinates.Axis"],"tfbbad1b7ae824b5c873f11fab1ddbba6",[{"domain": {"bounds": {"max": Infinity, "min": -Infinity}, "max": 1.004825893778935, "min": -0.15606940481076376}, "range": {"bounds": {"max": Infinity, "min": -Infinity}, "max": 240.0, "min": 0.0}, "scale": "linear"}]);
-})();</script></div></div>
-
-
-## When does the regime design provide information?
-
-A regime represented by a single clade has one historical realization of its
-association with the trait. A regime appearing repeatedly can provide more
-independent comparisons. Either design may remain weakly informative if branches
-are short relative to the half-life, if categories are nearly uniform, or if two
-optima have similar effects on observed nodes.
-
-`identifiability` reports conditional mean-design rank at the stated alpha. It
-identifies some confounded parameter combinations, but full rank does not guarantee
-precise estimation from categories. The fitter rejects a free optimum with no
-possible influence on any observation, such as a regime confined to an unobserved
-terminal branch. Proper priors can support other weakly identified fits, and their
-uncertainty should remain visible.
-
-This model deliberately shares alpha, diffusion scale, and cutpoints. It does not
-infer regimes, add regime-specific category boundaries, or model instantaneous
-liability jumps. Those are different scientific models requiring separate
-identification and validation.
+Under these fixed assumptions, the exposed optimum has posterior mean **0.66** and 95% interval **−0.34–1.66**, compared with **0.89 [−1.82, 3.68]** in the main fit. Its narrower interval reflects conditioning jointly on the background optimum, root, attraction, and cuts. The two fits answer different questions about the same observations, with the conditional fit excluding uncertainty in those supplied values.
 
 ## Validation
 
-Independent Gaussian calculations check the effect of each incoming-edge optimum,
-including the coupling caused by tying the root to one regime's optimum.
-Small-tree posterior integrals test estimated attraction, both optima and their
-cross moments. Gaussian conditioning targets also test internal ancestral
-liabilities. Stored R `mvtnorm` fixtures check fixed-parameter category
-probabilities and quantiles under matched assumptions.
+Independent Gaussian calculations check the effect of each incoming-edge optimum and the coupling caused by tying the root to one regime's optimum. Small-tree posterior integrals test attraction, both optima, their cross moments, and ancestral liabilities. Stored R `mvtnorm` fixtures check fixed-parameter category probabilities and quantiles under matched assumptions.
 
-Tests cover renamed and reordered regimes, reduction to a single optimum,
-exact zero edges, changed branch-time units, paired reconstruction draws, and
-checkpoint continuation. The joint updates have separate conditional-density,
-Jacobian and category-constraint checks. A **56-fit root-probability study**
-includes supplied regimes and estimated cuts: all 352 conditional and indicator
-comparisons passed independent-reference checks, with lower repeated-fit error
-from conditional averaging in every tested case.
+Regime-specific tests cover renamed and reordered labels, reduction to a single optimum, zero-length edges, and reuse of paired reconstruction draws. Shared root-probability calibration and sampling studies are summarized in the [OU validation section](pcm-fit-discrete-threshold-ou.md#validation) and [sampling guide](pcm-fit-discrete-threshold-optimization.md#validation-of-the-sampling-workflow).
 
-**The fresh regime confirmation panel completed all 24 fits.** At 20,000 sweeps
-per chain, 23 passed coordinate mixing checks and 20 passed every ancestral-
-probability check. Four cases selected by a rule fixed before examining the
-results were extended to 80,000 sweeps. All four then passed coordinate checks;
-one also passed every probability check. The other three retained root-category
-warnings, including probabilities extremely close to zero or one. Those warnings
-remain visible rather than being treated as certainty about the ancestor.
+**The regime confirmation panel completed all 24 fits.** At 20,000 sweeps per chain, 23 passed coordinate mixing checks and 20 passed every ancestral-probability check. Four cases selected by a rule fixed before examining the results were extended to 80,000 sweeps. All four then passed coordinate checks, and one passed every probability check. Three retained root-category warnings, including probabilities extremely close to zero or one.
 
-The [current validation record](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-root.md)
-retains initial and extended outcomes, posterior coverage, prior-generative ranks,
-and numerical precision results. Earlier [OU recovery and prior-sensitivity
-studies](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-ou.md) include poorly replicated environments,
-and the [paired sampler comparison](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-ou-alpha.md#completed-confirmation-comparisons)
-reports efficiency across both single-optimum and regime datasets.
+The [current validation record](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-root.md) retains initial and extended outcomes, coverage, prior-generative ranks, and numerical precision results. Earlier [OU recovery and prior-sensitivity studies](https://github.com/eaton-lab/toytree/blob/fix/pcm-inference-hardening/validation/pcm_inference/README-threshold-ou.md) include poorly replicated environments.
 
-These checks support the implemented calculations while preserving the practical
-limits of categorical data. Distinguishing optima may remain difficult with few
-independent environmental transitions or absent categories. Parameter mixing,
-ancestral-probability precision, and biological identifiability are distinct
-questions; passing one does not establish the others.
+For the analysis here, adequate parameter sampling allows us to describe the broad optimum contrast. The limited environmental replication and categorical observations leave its sign and magnitude uncertain. Ancestral conclusions should carry that uncertainty forward and report their dependence on the supplied history and priors.
 
 ## References
 
@@ -1514,4 +1446,3 @@ questions; passing one does not establish the others.
 - Revell, L. J. (2014). [Ancestral character estimation under the threshold model from quantitative genetics](https://doi.org/10.1111/evo.12300). *Evolution*, 68, 743–759.
 - Ho, L. S. T. and Ané, C. (2014). [Intrinsic inference difficulties for trait evolution with Ornstein–Uhlenbeck models](https://doi.org/10.1111/2041-210X.12285). *Methods in Ecology and Evolution*, 5, 1133–1146.
 - Yu, Y. and Meng, X.-L. (2011). [To center or not to center: that is not the question—an ancillarity–sufficiency interweaving strategy for boosting MCMC efficiency](https://doi.org/10.1198/jcgs.2011.203main). *Journal of Computational and Graphical Statistics*, 20, 531–570.
-

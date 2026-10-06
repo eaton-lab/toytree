@@ -144,11 +144,11 @@ nav:
               - ER, SYM, and ARD: pcm-fit-discrete.md
               - hidden-rate models: pcm-fit-discrete-hidden.md
               - correlated binary characters: pcm-fit-discrete-correlated.md
-              - ordered threshold characters:
-                  - Brownian liability: pcm-fit-discrete-threshold.md
-                  - OU liability: pcm-fit-discrete-threshold-ou.md
-                  - supplied OU regimes: pcm-fit-discrete-threshold-regime.md
-                  - Bayesian sampling optimization: pcm-fit-discrete-threshold-optimization.md
+              - Threshold models:
+                  - Brownian motion (BM): pcm-fit-discrete-threshold.md
+                  - Single-optimum OU: pcm-fit-discrete-threshold-ou.md
+                  - OU with known regimes: pcm-fit-discrete-threshold-regime.md
+                  - MCMC diagnostics and continuation: pcm-fit-discrete-threshold-optimization.md
           - regression and ANOVA:
               - PGLS (Gaussian): pgls.md
               - PGLM (non-Gaussian): pcm-pglm.md
