@@ -1,0 +1,38 @@
+         102312 function calls (102194 primitive calls) in 0.207 seconds
+
+   Ordered by: cumulative time
+   List reduced from 228 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.042    0.042    0.207    0.207 /home/deren/Documents/tools/toytree/validation/direct_branch/prototype.py:36(fit)
+      259    0.008    0.000    0.095    0.000 /home/deren/Documents/tools/toytree/validation/direct_branch/prototype.py:11(edge_data)
+      446    0.001    0.000    0.093    0.000 /home/deren/Documents/tools/toytree/validation/incremental_branch/prototype.py:18(_message)
+      446    0.018    0.000    0.092    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:89(_message)
+      518    0.002    0.000    0.086    0.000 /home/deren/Documents/tools/toytree/validation/incremental_branch/prototype.py:22(ensure)
+      852    0.011    0.000    0.044    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:16(_normalize)
+     3047    0.040    0.000    0.040    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      933    0.001    0.000    0.036    0.000 {method 'max' of 'numpy.ndarray' objects}
+      933    0.000    0.000    0.036    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/_methods.py:39(_amax)
+      889    0.002    0.000    0.024    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:79(transition)
+      280    0.005    0.000    0.021    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py:122(transition_matrix)
+      259    0.008    0.000    0.020    0.000 /home/deren/Documents/tools/toytree/validation/incremental_branch/prototype.py:38(change)
+        1    0.000    0.000    0.018    0.018 /home/deren/Documents/tools/toytree/validation/incremental_branch/prototype.py:14(__init__)
+        1    0.000    0.000    0.018    0.018 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:30(__init__)
+        9    0.000    0.000    0.012    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:239(_evaluate_category)
+        9    0.012    0.001    0.012    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_pruning_backend.py:50(evaluate)
+        8    0.000    0.000    0.012    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:177(evaluate)
+        2    0.001    0.000    0.012    0.006 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:93(__init__)
+      280    0.001    0.000    0.012    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/numeric.py:2170(allclose)
+      282    0.002    0.000    0.010    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/numeric.py:2249(isclose)
+        2    0.000    0.000    0.009    0.005 /home/deren/Documents/tools/toytree/toytree/infer/src/_prepared_alignment.py:58(pruning_data)
+        2    0.000    0.000    0.009    0.004 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/lib/arraysetops.py:138(unique)
+        2    0.001    0.000    0.009    0.004 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/lib/arraysetops.py:323(_unique1d)
+    28960    0.009    0.000    0.009    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_nni_state.py:65(edges)
+        2    0.007    0.004    0.007    0.004 {method 'argsort' of 'numpy.ndarray' objects}
+        1    0.001    0.001    0.007    0.007 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:28(__init__)
+     3206    0.003    0.000    0.006    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/_ufunc_config.py:33(seterr)
+      111    0.000    0.000    0.005    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:113(objective)
+      282    0.002    0.000    0.005    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/numeric.py:2330(within_tol)
+       75    0.002    0.000    0.005    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:9(_product)
+
+

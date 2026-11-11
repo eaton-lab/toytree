@@ -1,0 +1,14 @@
+[
+  {
+    "gamma": false,
+    "original": 0.11052957299398258,
+    "paired": 0.11013932398054749,
+    "reduction_percent": 0.3530720357133199
+  },
+  {
+    "gamma": true,
+    "original": 0.45403305598301813,
+    "paired": 0.4470788080361672,
+    "reduction_percent": 1.5316611544493042
+  }
+]

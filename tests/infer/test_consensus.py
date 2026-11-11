@@ -48,12 +48,14 @@ def test_get_majority_rule_topology_equal_freq_collapsed(
     assert tree.get_mrca_node("e", "d") == tree.get_mrca_node("c", "e", "d")
 
 
-def test_get_consensus_features_requires_requested_features(
+def test_get_consensus_features_without_features_maps_support(
     mtree_consensus_utrees: toytree.MultiTree,
 ) -> None:
     ctree = consensus_tree(mtree_consensus_utrees)
-    with pytest.raises(ValueError):
-        consensus_features(ctree, mtree_consensus_utrees, conditional=False)
+    result = consensus_features(ctree, mtree_consensus_utrees)
+    assert result is not ctree
+    assert result.write() == ctree.write()
+    assert result.features == ctree.features
 
 
 def test_get_consensus_features_edge_dist(

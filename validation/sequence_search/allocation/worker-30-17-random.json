@@ -1,0 +1,60 @@
+{
+  "taxa": 30,
+  "seed": 17,
+  "shape": "balanced",
+  "sites": 200,
+  "strategy": "random",
+  "proposal_budget": 324,
+  "refit_budget": 9,
+  "proposals_per_attempt": 108,
+  "refits_per_attempt": 3,
+  "max_rounds": 20,
+  "max_iter": 500,
+  "verify_neighbors": false,
+  "attempts": [
+    {
+      "log_likelihood": -5457.375481458468,
+      "search_complete": false,
+      "proposals": 108,
+      "full_refits": 3,
+      "stop_reason": "max_refits",
+      "errors": []
+    },
+    {
+      "log_likelihood": -5653.054521397005,
+      "search_complete": false,
+      "proposals": 108,
+      "full_refits": 3,
+      "stop_reason": "max_refits",
+      "errors": []
+    },
+    {
+      "log_likelihood": -5535.9766931073555,
+      "search_complete": false,
+      "proposals": 108,
+      "full_refits": 3,
+      "stop_reason": "max_refits",
+      "errors": []
+    }
+  ],
+  "full_refits": 9,
+  "proposals": 324,
+  "complete": false,
+  "initial_score": -5509.117356495783,
+  "score": -5457.375481458468,
+  "gain": 51.74187503731446,
+  "tree": "(r0:0.247597299044,(r16:0.284350627303,((r18:0.392306198516,(r22:0.239031517532,(r26:0.205663642752,(r1:0.538570171952,(r28:0.222233414402,(r20:0.388300574812,r23:0.274848866358):0.0140430304982):0):0):0):0):0,(r27:0.237691335681,(r25:0.307840835724,(r29:0.200336476219,((r15:0.400415167152,r14:0.271678800146):0,((r10:0.065615894324,r9:0.0414773381332):0.238749877877,(r17:0.342267065778,r11:0.227571097073):0):0):0.183391274394):0):0):0):0.0843901682896):0.154883495067,((((r13:0.334785815751,(r7:0.318371345321,r4:0.276707817899):0):0,(r19:0.425261572381,(r2:0.303187599253,r24:0.536164353341):0):0.00309168703913):0,(r5:0.133483654464,r3:0.157134375303):0.0976580463233):0,((r6:0.225438283972,r21:0.444245250073):0,(r12:0.272909702974,r8:0.292573730475):0.0758884863195):0):0.0152965384471);",
+  "rf": 0.9629629629629629,
+  "attempts_run": 3,
+  "gain_per_proposal": 0.15969714517689648,
+  "gain_per_full_refit": 5.749097226368273,
+  "warnings": [
+    "Sequence topology search stopped: max_refits; returning best verified tree.",
+    "Sequence topology search stopped: max_refits; returning best verified tree.",
+    "Sequence topology search stopped: max_refits; returning best verified tree."
+  ],
+  "seconds": 6.8534208530327305,
+  "peak_rss_kib": 132388,
+  "gain_per_second": 7.5497880761865055,
+  "process_seconds": 7.516732080024667
+}

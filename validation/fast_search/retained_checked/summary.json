@@ -1,0 +1,23 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "original": 3.6200254829600453,
+    "retained": 3.3998676619958133,
+    "saving_percent": 6.081664949612787,
+    "paired_checks": true
+  },
+  {
+    "dataset": "hky85-300-17",
+    "original": 11.610650075017475,
+    "retained": 10.430307620030362,
+    "saving_percent": 10.16603245607104,
+    "paired_checks": true
+  },
+  {
+    "dataset": "gtr-100-17",
+    "original": 17.564326608960982,
+    "retained": 16.46625152003253,
+    "saving_percent": 6.251734628802885,
+    "paired_checks": true
+  }
+]

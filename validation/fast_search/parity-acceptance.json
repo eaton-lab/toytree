@@ -1,0 +1,54 @@
+{
+  "goal_met": true,
+  "scope": "Predeclared practical parity: warmed, single-threaded compiled fast search on 100\u2013500-tip HKY and GTR+gamma primary workloads; not universal or cold-start parity.",
+  "timing": {
+    "geomean_ratio": 1.1344433940180558,
+    "maximum_ratio": 1.4536359159905903,
+    "limits": {
+      "geomean": 1.2,
+      "maximum": 1.5
+    },
+    "cases": 12,
+    "measured_runs": 120,
+    "failures": 0
+  },
+  "quality": {
+    "independent_primary_checks": 120,
+    "primary_rf_to_truth": 0,
+    "independent_control_checks": 40,
+    "recovery_cases": 24,
+    "same_topology_as_previous_toytree": 24,
+    "same_topology_as_phangorn": 23,
+    "lower_likelihood_than_either_reference": 0,
+    "exact_recovery": {
+      "toytree": 20,
+      "previous_toytree": 20,
+      "phangorn": 21
+    },
+    "known_exception": "short_missing-30-29: unchanged ToyTree RF 2 vs phangorn RF 0, with ToyTree higher likelihood; finite noisy data do not guarantee true-topology recovery."
+  },
+  "regressions": {
+    "passed": 4158,
+    "skipped": 1,
+    "deselected": 1,
+    "warnings": 4,
+    "log": "complete_vector_mixture/regressions.log",
+    "skipped_reason": "Alien-tree redesign",
+    "deselected_reason": "Existing public-documentation status assertion under documentation hold"
+  },
+  "provenance": {
+    "all_three_panels_same_source": true,
+    "current_source_hashes_verified": true,
+    "input_hashes_verified": true,
+    "snapshot": "complete_vector_mixture/implementation.json",
+    "source_archive": "complete_vector_mixture/implementation.zip"
+  },
+  "limitations": [
+    "Optional Numba backend, explicit fast configuration; default NumPy route not retimed.",
+    "Cold compilation and startup are excluded from warmed medians and retained separately.",
+    "Small woodmouse control remains 1.91x slower (0.14 vs 0.07 seconds).",
+    "Primary workloads are 2000 sites; long controls are 100 tips and 10000 sites.",
+    "No claim of universal topology recovery, global likelihood optimality, or hardware-independent parity."
+  ],
+  "public_docs_changed": false
+}

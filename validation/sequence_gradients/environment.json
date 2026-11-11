@@ -1,0 +1,12 @@
+{
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1365U",
+  "threads": 1,
+  "base_commit": "26be26c61729325e8f555997475b06d639ef7ab2",
+  "sha256": {
+    "toytree/infer/src/sequence_tree.py": "a61e61b9371c9daede4d93566ec64b1eef67a56ae8d193d0ca65e63d87f25ec9",
+    "toytree/infer/src/_sequence_parameters.py": "759c7eda78015f51f6a47795e09434b5ac024e98a1e3bf98475151d1f43bdc3a",
+    "validation/sequence_gradients/reference_sequence_tree.py": "2e46c29e6d9bbe08e6f2fec43fddc303a8498a39724e5b3435f70b56cfa8886e",
+    "validation/sequence_gradients/reference_sequence_parameters.py": "4e7e2bcbbaffe580c041a0c8e1647dbf3bbad9514ec0211eb822dab5e0abbbe8"
+  }
+}

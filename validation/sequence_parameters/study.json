@@ -1,0 +1,410 @@
+[
+  {
+    "model": "K80",
+    "seed": 12,
+    "sites": 500,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "kappa": 3.4222386928219355,
+    "frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "likelihood_gain": 25.05495500391544,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 24,
+      "evaluations": 30,
+      "total_likelihood_evaluations": 173,
+      "failed_starts": [],
+      "projected_gradient": 6.801666245337401e-09,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.08346072596032172
+  },
+  {
+    "model": "K80",
+    "seed": 12,
+    "sites": 5000,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "kappa": 3.998505298900182,
+    "frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "likelihood_gain": 345.5873120055221,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 25,
+      "evaluations": 31,
+      "total_likelihood_evaluations": 176,
+      "failed_starts": [],
+      "projected_gradient": 1.586539229947448e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.10412909201113507
+  },
+  {
+    "model": "K80",
+    "seed": 24,
+    "sites": 500,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "kappa": 3.5670920844427148,
+    "frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "likelihood_gain": 27.51687123591205,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 27,
+      "evaluations": 31,
+      "total_likelihood_evaluations": 176,
+      "failed_starts": [],
+      "projected_gradient": 8.355346902533256e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.08620928699383512
+  },
+  {
+    "model": "K80",
+    "seed": 24,
+    "sites": 5000,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "kappa": 4.050641950156439,
+    "frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "likelihood_gain": 350.5672694844543,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 26,
+      "evaluations": 31,
+      "total_likelihood_evaluations": 176,
+      "failed_starts": [],
+      "projected_gradient": 4.935110023325251e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.10988889302825555
+  },
+  {
+    "model": "K80",
+    "seed": 48,
+    "sites": 500,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "kappa": 4.814134722122075,
+    "frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "likelihood_gain": 52.09954451425256,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 29,
+      "evaluations": 34,
+      "total_likelihood_evaluations": 185,
+      "failed_starts": [],
+      "projected_gradient": 3.71005088908305e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.09416925202822313
+  },
+  {
+    "model": "K80",
+    "seed": 48,
+    "sites": 5000,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "kappa": 4.03601232087876,
+    "frequencies": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "likelihood_gain": 355.7998582549153,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 26,
+      "evaluations": 30,
+      "total_likelihood_evaluations": 173,
+      "failed_starts": [],
+      "projected_gradient": 6.154564749749624e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.11093703797087073
+  },
+  {
+    "model": "HKY85",
+    "seed": 12,
+    "sites": 500,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.35,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "kappa": 4.114540502835905,
+    "frequencies": [
+      0.3720650849408242,
+      0.1372940655273391,
+      0.17401812518579685,
+      0.31662272434603994
+    ],
+    "likelihood_gain": 95.95861772982198,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 56,
+      "evaluations": 64,
+      "total_likelihood_evaluations": 707,
+      "failed_starts": [],
+      "projected_gradient": 6.926704678278383e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.4407404190278612
+  },
+  {
+    "model": "HKY85",
+    "seed": 12,
+    "sites": 5000,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.35,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "kappa": 4.206235298598596,
+    "frequencies": [
+      0.3441717830346663,
+      0.15021264635430487,
+      0.20027637022450362,
+      0.30533920038652523
+    ],
+    "likelihood_gain": 758.4565957687446,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 54,
+      "evaluations": 61,
+      "total_likelihood_evaluations": 680,
+      "failed_starts": [],
+      "projected_gradient": 4.303679322674725e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.5065224879654124
+  },
+  {
+    "model": "HKY85",
+    "seed": 24,
+    "sites": 500,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.35,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "kappa": 4.368066440313177,
+    "frequencies": [
+      0.3724029865625261,
+      0.1417973373115112,
+      0.20583241815228356,
+      0.27996725797367933
+    ],
+    "likelihood_gain": 89.67242967643983,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 61,
+      "evaluations": 70,
+      "total_likelihood_evaluations": 761,
+      "failed_starts": [],
+      "projected_gradient": 7.341848977659992e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.46251272200606763
+  },
+  {
+    "model": "HKY85",
+    "seed": 24,
+    "sites": 5000,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.35,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "kappa": 3.89022441718414,
+    "frequencies": [
+      0.34514208114403455,
+      0.14801673387510017,
+      0.2037349311757818,
+      0.30310625380508355
+    ],
+    "likelihood_gain": 726.0434733780166,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 43,
+      "evaluations": 47,
+      "total_likelihood_evaluations": 554,
+      "failed_starts": [],
+      "projected_gradient": 4.02083876110737e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.3628820489975624
+  },
+  {
+    "model": "HKY85",
+    "seed": 48,
+    "sites": 500,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.35,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "kappa": 5.757204565990477,
+    "frequencies": [
+      0.3540108352231749,
+      0.13578472453076665,
+      0.2093616417220877,
+      0.3008427985239708
+    ],
+    "likelihood_gain": 110.959768949009,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 54,
+      "evaluations": 61,
+      "total_likelihood_evaluations": 680,
+      "failed_starts": [],
+      "projected_gradient": 4.23252049444045e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.3864994120085612
+  },
+  {
+    "model": "HKY85",
+    "seed": 48,
+    "sites": 5000,
+    "true_kappa": 4,
+    "true_frequencies": [
+      0.35,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "kappa": 3.9430730532830567,
+    "frequencies": [
+      0.3423636653047198,
+      0.15243876193305472,
+      0.19499106790987794,
+      0.3102065048523475
+    ],
+    "likelihood_gain": 718.7612324357578,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 59,
+      "evaluations": 65,
+      "total_likelihood_evaluations": 716,
+      "failed_starts": [],
+      "projected_gradient": 4.794822611984273e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "warnings": [],
+    "seconds": 0.46377806103555486
+  }
+]

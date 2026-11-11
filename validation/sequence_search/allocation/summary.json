@@ -1,0 +1,359 @@
+{
+  "cases": [
+    {
+      "taxa": 30,
+      "seed": 17,
+      "winner": "short",
+      "gains_vs_uncapped": {
+        "long": 4.904142002750632,
+        "random": -44.27769137699306,
+        "short": 11.723355171311596,
+        "uncapped": 0.0
+      },
+      "seconds": {
+        "long": 7.69113552098861,
+        "random": 6.8534208530327305,
+        "short": 7.021952259005047,
+        "uncapped": 5.625955656985752
+      },
+      "gains_per_second": {
+        "long": 13.122081666828507,
+        "random": 7.5497880761865055,
+        "short": 15.343727443809964,
+        "uncapped": 17.067245507895173
+      },
+      "rf": {
+        "long": 0.9629629629629629,
+        "random": 0.9629629629629629,
+        "short": 0.9629629629629629,
+        "uncapped": 0.9629629629629629
+      },
+      "attempts": {
+        "long": 3,
+        "random": 3,
+        "short": 3,
+        "uncapped": 1
+      },
+      "complete": {
+        "long": false,
+        "random": false,
+        "short": false,
+        "uncapped": false
+      },
+      "errors": {}
+    },
+    {
+      "taxa": 30,
+      "seed": 29,
+      "winner": "random",
+      "gains_vs_uncapped": {
+        "long": 3.8824722422577906,
+        "random": 75.46963646070071,
+        "short": 2.029753023752164,
+        "uncapped": 0.0
+      },
+      "seconds": {
+        "long": 9.377780325012282,
+        "random": 8.510854570020456,
+        "short": 8.47167920897482,
+        "uncapped": 7.598268701985944
+      },
+      "gains_per_second": {
+        "long": 7.33622671332501,
+        "random": 16.494781528167305,
+        "short": 7.902188180428556,
+        "uncapped": 8.543400192312793
+      },
+      "rf": {
+        "long": 1.0,
+        "random": 1.0,
+        "short": 1.0,
+        "uncapped": 1.0
+      },
+      "attempts": {
+        "long": 3,
+        "random": 3,
+        "short": 3,
+        "uncapped": 1
+      },
+      "complete": {
+        "long": false,
+        "random": false,
+        "short": false,
+        "uncapped": false
+      },
+      "errors": {}
+    },
+    {
+      "taxa": 60,
+      "seed": 17,
+      "winner": "uncapped",
+      "gains_vs_uncapped": {
+        "long": -66.00268126409355,
+        "random": -116.1645001791112,
+        "short": -4.786829106202276,
+        "uncapped": 0.0
+      },
+      "seconds": {
+        "long": 35.556582880963106,
+        "random": 26.218651199014857,
+        "short": 41.07977673102869,
+        "uncapped": 32.18066568498034
+      },
+      "gains_per_second": {
+        "long": 3.9014987152778287,
+        "random": 3.3778298831046345,
+        "short": 4.86711054679658,
+        "uncapped": 6.361790203407528
+      },
+      "rf": {
+        "long": 0.9824561403508771,
+        "random": 0.9824561403508771,
+        "short": 0.9649122807017544,
+        "uncapped": 0.9649122807017544
+      },
+      "attempts": {
+        "long": 3,
+        "random": 3,
+        "short": 3,
+        "uncapped": 1
+      },
+      "complete": {
+        "long": false,
+        "random": false,
+        "short": false,
+        "uncapped": false
+      },
+      "errors": {}
+    },
+    {
+      "taxa": 60,
+      "seed": 29,
+      "winner": "long",
+      "gains_vs_uncapped": {
+        "long": 6.327684607280389,
+        "random": -64.5943378859265,
+        "short": -7.275957614183426e-12,
+        "uncapped": 0.0
+      },
+      "seconds": {
+        "long": 33.69414916500682,
+        "random": 27.870674132951535,
+        "short": 24.783396878978238,
+        "uncapped": 20.287219593010377
+      },
+      "gains_per_second": {
+        "long": 3.619719104806238,
+        "random": 1.8313634150389353,
+        "short": 4.665852361165354,
+        "uncapped": 5.699927006524161
+      },
+      "rf": {
+        "long": 1.0,
+        "random": 1.0,
+        "short": 1.0,
+        "uncapped": 1.0
+      },
+      "attempts": {
+        "long": 3,
+        "random": 3,
+        "short": 3,
+        "uncapped": 1
+      },
+      "complete": {
+        "long": false,
+        "random": false,
+        "short": false,
+        "uncapped": false
+      },
+      "errors": {}
+    },
+    {
+      "taxa": 100,
+      "seed": 17,
+      "winner": "random",
+      "gains_vs_uncapped": {
+        "long": 22.778194974540384,
+        "random": 137.84571038400827,
+        "short": -8.022030379906937,
+        "uncapped": 0.0
+      },
+      "seconds": {
+        "long": 116.35878621897427,
+        "random": 56.600447315955535,
+        "short": 66.13932900998043,
+        "uncapped": 50.432038386992645
+      },
+      "gains_per_second": {
+        "long": 0.9503637666670164,
+        "random": 3.986729795715307,
+        "short": 1.2062860357924092,
+        "uncapped": 1.7410555311595861
+      },
+      "rf": {
+        "long": 0.9896907216494846,
+        "random": 0.9896907216494846,
+        "short": 0.9896907216494846,
+        "uncapped": 0.9896907216494846
+      },
+      "attempts": {
+        "long": 3,
+        "random": 3,
+        "short": 3,
+        "uncapped": 1
+      },
+      "complete": {
+        "long": false,
+        "random": false,
+        "short": false,
+        "uncapped": false
+      },
+      "errors": {}
+    },
+    {
+      "taxa": 100,
+      "seed": 29,
+      "winner": "long",
+      "gains_vs_uncapped": {
+        "long": 2.139135506329694,
+        "random": -67.89462454664317,
+        "short": -0.019628564612503396,
+        "uncapped": 0.0
+      },
+      "seconds": {
+        "long": 98.94269292498939,
+        "random": 65.68490678200033,
+        "short": 66.16932149900822,
+        "uncapped": 47.90556397201726
+      },
+      "gains_per_second": {
+        "long": 1.1499828095358566,
+        "random": 0.6660378781558753,
+        "short": 1.686939345806254,
+        "uncapped": 2.3304862990822217
+      },
+      "rf": {
+        "long": 1.0,
+        "random": 1.0,
+        "short": 1.0,
+        "uncapped": 1.0
+      },
+      "attempts": {
+        "long": 3,
+        "random": 3,
+        "short": 3,
+        "uncapped": 1
+      },
+      "complete": {
+        "long": false,
+        "random": false,
+        "short": false,
+        "uncapped": false
+      },
+      "errors": {}
+    }
+  ],
+  "profiles": [
+    {
+      "file": "profile-100-17-gamma.json",
+      "seconds": 41.49432524899021,
+      "error": null,
+      "fit_seconds": 41.494147262000006,
+      "optimizer_seconds": 19.682495275,
+      "preparation_seconds": 0.004380173,
+      "outside_optimizer_seconds": 21.811651987000005,
+      "pruning_seconds": 39.587814899,
+      "numerical_score_seconds": 0,
+      "solver": {
+        "success": true,
+        "method": "SLSQP (after L-BFGS-B)",
+        "iterations": 65,
+        "evaluations": 136,
+        "total_likelihood_evaluations": 3744,
+        "failed_starts": [],
+        "attempted_starts": 1,
+        "projected_gradient": 8.319273205614764e-07,
+        "optimality_tolerance": 1e-05,
+        "max_length": 10.0,
+        "message": "Optimization terminated successfully"
+      }
+    },
+    {
+      "file": "profile-100-17-homogeneous.json",
+      "seconds": 9.737538530025631,
+      "error": null,
+      "fit_seconds": 9.737373408,
+      "optimizer_seconds": 4.197439269,
+      "preparation_seconds": 0.004742782,
+      "outside_optimizer_seconds": 5.539934139,
+      "pruning_seconds": 8.989005084,
+      "numerical_score_seconds": 0,
+      "solver": {
+        "success": true,
+        "method": "SLSQP (after L-BFGS-B)",
+        "iterations": 98,
+        "evaluations": 143,
+        "total_likelihood_evaluations": 802,
+        "failed_starts": [],
+        "attempted_starts": 1,
+        "projected_gradient": 3.903640299174338e-07,
+        "optimality_tolerance": 1e-05,
+        "max_length": 10.0,
+        "message": "Optimization terminated successfully"
+      }
+    },
+    {
+      "file": "profile-30-17-gamma.json",
+      "seconds": 4.776075296977069,
+      "error": null,
+      "fit_seconds": 4.77594482,
+      "optimizer_seconds": 2.749618073,
+      "preparation_seconds": 0.001884236,
+      "outside_optimizer_seconds": 2.026326747,
+      "pruning_seconds": 4.6787980330000005,
+      "numerical_score_seconds": 0,
+      "solver": {
+        "success": true,
+        "method": "SLSQP (after L-BFGS-B)",
+        "iterations": 42,
+        "evaluations": 65,
+        "total_likelihood_evaluations": 1308,
+        "failed_starts": [],
+        "attempted_starts": 1,
+        "projected_gradient": 2.7195959786396884e-08,
+        "optimality_tolerance": 1e-05,
+        "max_length": 10.0,
+        "message": "Optimization terminated successfully"
+      }
+    },
+    {
+      "file": "profile-30-17-homogeneous.json",
+      "seconds": 0.9465258470154367,
+      "error": null,
+      "fit_seconds": 0.9463823570000001,
+      "optimizer_seconds": 0.39193201,
+      "preparation_seconds": 0.002259362,
+      "outside_optimizer_seconds": 0.5544503470000001,
+      "pruning_seconds": 0.887569865,
+      "numerical_score_seconds": 0,
+      "solver": {
+        "success": true,
+        "method": "L-BFGS-B",
+        "iterations": 41,
+        "evaluations": 45,
+        "total_likelihood_evaluations": 240,
+        "failed_starts": [],
+        "attempted_starts": 1,
+        "projected_gradient": 3.2853391797316167e-07,
+        "optimality_tolerance": 1e-05,
+        "max_length": 10.0,
+        "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+      }
+    }
+  ],
+  "recorded_workers": 24,
+  "recorded_profiles": 4,
+  "failed_workers": 0,
+  "incomplete_workers": 24,
+  "failed_attempts": 0
+}

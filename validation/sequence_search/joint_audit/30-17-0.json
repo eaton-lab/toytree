@@ -1,0 +1,236 @@
+{
+  "taxa": 30,
+  "seed": 17,
+  "gamma": false,
+  "seconds": 58.51569574896712,
+  "stop": "numerical_failure",
+  "baseline": -12680.459952789868,
+  "tree": "(((r22:0.219718755837,r29:0.218947702463):0.0855126048774,(r20:0.12168323506,r18:0.135727513623):0.12305750748):0.0141582065854,((r15:0.24574690267,(r19:0.216433978116,(r1:0.436928086876,(r21:0.190901282164,(r13:0.482465847164,r16:0.26288779863):0):0):0):0):0.0573222918418,((r0:0.244205821797,(r10:0.154520420034,r8:0.183901341459):0.133078467461):0,(r2:0.27125873461,((r7:0.279336243569,r6:0.297905388905):0,(r9:0.315177183784,r3:0.311620092502):0):0.00303800258594):0):0.143417305212):0.00532375748488,(((r17:0.367440429634,(r11:0.111924298315,r12:0.100136151469):0.369140214319):0,(r5:0.40084858948,(r27:0.233896401934,(r23:0.157840888078,(r24:0.0754776228484,r25:0.0811860832624):0.066976524704):0.0824729179775):0.101141224099):0):0,(r4:0.408822202251,(r14:0.427454293354,(r28:0.13265508877,r26:0.17815670163):0.170899199068):0):0):0.00742864015293);",
+  "neighbors": [
+    {
+      "topology": "0189d7f166ce7b169c8acf626f2a2437",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "088deef85f401a9c3315c82321b55ac3",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "08a44058e10a307b499c91252d35dff8",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "091242cc5311452706eb0d39c8df8a39",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "0d6f7bac38d449bc05b5bf0be4e869f2",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "0fa9f664a60d59939bcdfa7fd492d298",
+      "score": -12681.075580594365,
+      "gain": -0.6156278044963983
+    },
+    {
+      "topology": "162a52b9df2c09115ef439d50e05ade6",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "1c2ac5b4e45b5b8974a14ced2e9c3963",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "1ce9ccbb722852b511f077d4287c8208",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "1f160257cde12157f77a948d5d2e2d69",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "242e2e577561d01237246fe3fe14f7c2",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "24fb4f0b13b367c194fa7c78b680c7cd",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "29a2af55d70b79b01df2541507780a23",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "29fb93653085112327be8270e35b114a",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "2bc6eff0d0c0f0623c19fda7037153e1",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "2f7561f70eec1198dc6555cb75c0ef17",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "31fc1edbcc80ee059034732dbe422073",
+      "score": -12778.205984991402,
+      "gain": -97.74603220153404
+    },
+    {
+      "topology": "34007e5f9486bbcaf61f2a93a8ce750d",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "36bc7dcbb7cff1262d932b5df182a422",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "40b882452ddddbd25163af44250a7056",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "43e1fc2589ee7df782c93317d9ad449d",
+      "score": -12681.07558059428,
+      "gain": -0.6156278044127248
+    },
+    {
+      "topology": "615f1c4e2360c3c1b6ee2b675fbb57f2",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "740679d8a8793e4278857af1dee343ae",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "7c255342f43dcfa635174af91900cabf",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "855a8fe4007cffe8c12b1c997cdda042",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "89c9904d1002cb6e91f0ac8e18f01ecc",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "947fe90ae3b0048d03819e5bdbaef6f4",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "97a3c6d848b4169019c077c64b4f04e7",
+      "score": -12778.20598499131,
+      "gain": -97.74603220144127
+    },
+    {
+      "topology": "9d0954b9e8a1493e8f32ae7a15760a18",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "9f303e35af80d7ec30e4166834add0c6",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "a06a614a313b135bf8971a8bad9ce02f",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "a0a8524186e0fe16d15dd8ccf41f44bc",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "ab0ba8f9d847aca31b125e4308edf8e2",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "acd14f295a441182a956c23654cf3e22",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "b6d03a44fdab80c35433a1636a354000",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "b91c9201dde7b7771777373fbae95126",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "bc8d2701d0b992363e8b023e662e84de",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "bf1885277f8a4f753c61aac2de13ab18",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "c095a9ad5b10e1cd473cec2c3d682038",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "c0c0ad8049a3f84fb40c8e0191e6ccb6",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "c7eeecfd26b13071c351225c5b54a23a",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "cb0fcf8a89d0a204b6108fbe31958c00",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "cbce5d37c798acc1a0050a8fcc115cdd",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "cc74dad7f14b76336c5fcfaa4c8b690e",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "d4ae1c49f20364430e6bd735484a284b",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "db290721a6c57bec7953866598754d61",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "df8baa17b2cb0f782f870b90811eecb2",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "e10ec978ca64ae5d87435a8a8aab3089",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "e2f65177db7841f6bb7751045c27262c",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "e5336d928a7a2dafa792ddf0571c9103",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "e8427595db8a0ae308ee4c0a9bcadbcf",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "e9715e0b60aeb564ac1be96ded24fe46",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "eac591e547061094a42c5aded96efe6f",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    },
+    {
+      "topology": "ee40be219df2bb06929fa8526961419d",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+    }
+  ],
+  "audit_seconds": 172.1533303039614,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6",
+    "Sequence topology search stopped: max_rounds; returning best verified tree.; Alternating sequence search stopped: numerical_failure; returning best verified tree and model.; Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+  ]
+}

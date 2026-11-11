@@ -1,0 +1,218 @@
+[
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": "all",
+    "trial": 0,
+    "seconds": 0.04189835803117603,
+    "rmse": 0.004247757287689379
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": "all",
+    "trial": 1,
+    "seconds": 0.041468572919256985,
+    "rmse": 0.004247757287689379
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": "all",
+    "trial": 2,
+    "seconds": 0.04024881508667022,
+    "rmse": 0.004247757287689379
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": "all",
+    "trial": 0,
+    "seconds": 0.1695624990388751,
+    "rmse": 0.004247757287689379
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": "all",
+    "trial": 1,
+    "seconds": 0.15919718297664076,
+    "rmse": 0.004247757287689379
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": "all",
+    "trial": 2,
+    "seconds": 0.1935388600686565,
+    "rmse": 0.004247757287689379
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": [],
+    "trial": 0,
+    "seconds": 0.11420412000734359,
+    "rmse": 0.004382852247986973
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": [],
+    "trial": 1,
+    "seconds": 0.12606260203756392,
+    "rmse": 0.004382852247986973
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": [],
+    "trial": 2,
+    "seconds": 0.07401536090765148,
+    "rmse": 0.004382852247986973
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": [],
+    "trial": 0,
+    "seconds": 0.2059658650541678,
+    "rmse": 0.004382852247986973
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": [],
+    "trial": 1,
+    "seconds": 0.2920297710224986,
+    "rmse": 0.004382852247986973
+  },
+  {
+    "ntaxa": 4,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": [],
+    "trial": 2,
+    "seconds": 0.21146740904077888,
+    "rmse": 0.004382852247986973
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": "all",
+    "trial": 0,
+    "seconds": 0.35757935198489577,
+    "rmse": 0.006920020319193753
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": "all",
+    "trial": 1,
+    "seconds": 0.39699770393781364,
+    "rmse": 0.006920020319193753
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": "all",
+    "trial": 2,
+    "seconds": 0.37722671404480934,
+    "rmse": 0.006920020319193753
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": "all",
+    "trial": 0,
+    "seconds": 1.5892031979747117,
+    "rmse": 0.006920020319193753
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": "all",
+    "trial": 1,
+    "seconds": 2.5605895740445703,
+    "rmse": 0.006920020319193753
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": "all",
+    "trial": 2,
+    "seconds": 4.8674123439705,
+    "rmse": 0.006920020319193753
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": [],
+    "trial": 0,
+    "seconds": 1.1067956979386508,
+    "rmse": 0.007190296706053637
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": [],
+    "trial": 1,
+    "seconds": 1.3071070699952543,
+    "rmse": 0.007190296706053637
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 0,
+    "fixed": [],
+    "trial": 2,
+    "seconds": 1.351962274988182,
+    "rmse": 0.007190296706053637
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": [],
+    "trial": 0,
+    "seconds": 4.607516927062534,
+    "rmse": 0.007190296706053637
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": [],
+    "trial": 1,
+    "seconds": 4.479510034085251,
+    "rmse": 0.007190296706053637
+  },
+  {
+    "ntaxa": 16,
+    "nsites": 500,
+    "bootstrap_replicates": 3,
+    "fixed": [],
+    "trial": 2,
+    "seconds": 4.8164907589089125,
+    "rmse": 0.007190296706053637
+  }
+]

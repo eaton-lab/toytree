@@ -1,0 +1,24 @@
+{
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "toytree": "3.1.0.dev1",
+  "source_base": "26be26c61729325e8f555997475b06d639ef7ab2",
+  "source_note": "Working checkout includes prior inference development; evaluator baseline is frozen beside this record.",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "benchmark_limit_seconds": 300,
+  "repetitions": 3,
+  "warmup_processes": 1,
+  "source_sha256": {
+    "toytree/infer/src/sequence_tree.py": "43c269b560c598500c5723eaf2abd87bbed35002ea0ed646ab14f6e6189b0f0e",
+    "toytree/infer/src/_sequence_parameters.py": "4e7e2bcbbaffe580c041a0c8e1647dbf3bbad9514ec0211eb822dab5e0abbbe8",
+    "validation/sequence_parameters/reference_sequence_tree.py": "18a232818b7badfd653512397099eb0009330f2188e3b371b13f6312efa58f56",
+    "validation/sequence_parameters/initial_optimized_sequence_tree.py": "73aacc56a5300f4fe04b1cc04df8653af2c21a4d2a887349ce9342c006e8c67b"
+  },
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-1365U",
+  "logical_cpus": 12
+}

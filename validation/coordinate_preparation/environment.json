@@ -1,0 +1,25 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "numba": "0.61.0",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "validation/coordinate_preparation/benchmark.py": "5bee75d6fd8080686071bfdc4158d97a093ec28572d1da43d2e136190671ad28",
+    "validation/coordinate_preparation/check_fixed.py": "6e3edea07b768ba4f60b9e780ea2d703a9028259fa476b372c4f5c1f960acdfa",
+    "validation/coordinate_preparation/check_kernel.py": "a8f499e7609ac6319f72ef98f170dab306c1770824a1526cb0bee27024a3962d",
+    "validation/coordinate_preparation/search.py": "3807f64c69806755a01bb17b0fca24c22e75a29cef376dec6b8a2a66ab42c0a3",
+    "validation/coordinate_preparation/check_search.py": "b1919f57a48dd33d45d92c339980baa06a3bfe00012d282d5f19573cdbeb0197",
+    "validation/coordinate_preparation/reference.py": "c57a60b77c6afb3b4854fa4e763415f082c1465eb47901be1d63c0b52ffcde4b",
+    "validation/coordinate_preparation/memory.py": "f4286dc0aaa76f3c56b212c182ceee29d16b8ccc18d69aebc30e14bb645ddee5",
+    "validation/coordinate_preparation/check_updates.py": "67f1ee7f0b23e332cd76c8bfee8cbd234879a52f0e9f13403396653f61881f39",
+    "validation/coordinate_preparation/probe_counts.py": "9f2130d479b2ceb52cefb6e3f653a8203f8a85efeca40e4db1614da8bf2dd778",
+    "toytree/infer/src/_sequence_coordinate_numba.py": "9aac5702e1779e4effb0b7988937cee15e8586e326e309191c4f8817e92d71e0",
+    "toytree/infer/src/_sequence_coordinate.py": "b64d27fde95bdb8d2d8d24f35680cf3254fface2537df0698d1ce5951aef69e2",
+    "tests/infer/test_coordinate_preparation.py": "42a9e77ab5bbff025b8c5bf18113643fb6254d7093fc0fa384aeda01f358952f"
+  }
+}

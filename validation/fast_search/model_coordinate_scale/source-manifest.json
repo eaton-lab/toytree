@@ -1,0 +1,12 @@
+{
+  "production_snapshot": "validation/fast_search/complete_guarded_history/implementation.zip",
+  "files": {
+    "validation/fast_search/model_coordinate_scale/benchmark.py": "1133c87ea4335217f23d38730b140992befc6ddd8bdbee69e6326042e493da50",
+    "validation/fast_search/model_coordinate_scale/probe.py": "bbca7ee172177c2bdd4132b731dfd5240c802130c6b27f5ae04c593eaed60e1a"
+  },
+  "threads": 1,
+  "cpu_affinity": [
+    2
+  ],
+  "cache": "/tmp/toytree-vector-validation-v1"
+}

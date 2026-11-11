@@ -1,0 +1,194 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "rep": 0,
+    "mode": "blocked",
+    "seconds": 14.567311471968424,
+    "score": -60464.94456327343,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 14.816494076978415,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 14.842463159002364,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 1,
+    "mode": "blocked",
+    "seconds": 14.479675703973044,
+    "score": -60464.94456327343,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 2,
+    "mode": "blocked",
+    "seconds": 14.499701056978665,
+    "score": -60464.94456327343,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 15.351506422040984,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 0,
+    "mode": "blocked",
+    "seconds": 46.19757897104137,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 48.63918460899731,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 48.67706772999372,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 1,
+    "mode": "blocked",
+    "seconds": 47.25379400298698,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 2,
+    "mode": "blocked",
+    "seconds": 46.32450979598798,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 48.412130457989406,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  }
+]

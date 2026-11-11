@@ -1,0 +1,28 @@
+{
+  "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "llvmlite": "0.44.0",
+    "toytree": "3.1.0.dev1"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "validation/joint_conditioning/benchmark.py": "c5ff59b2be93dcf864d294b70e62922c0775c1df5b70a6cb80ee60ba4ffdd909",
+    "validation/joint_conditioning/reference_parameters.py": "393f219f5b490840db33f1ccceff19e5c8bed2f086cb0f350b150ac39bb7096d",
+    "validation/joint_conditioning/search.py": "c31c85f854d4c67b2c795233594b7e72e0e76d4192f4feffd5488234a59bdaf6",
+    "validation/joint_conditioning/check.py": "fcca66d851b7c060dc068a9fa2024e75e35982a7ae121190dee6a41d1b6954c2",
+    "validation/joint_conditioning/scaling.py": "7278bbc57b818c05205a6ef3b1c57cdbd7e086ca3aabd36e4c1cec5a91e6d2b4",
+    "validation/joint_conditioning/candidate.py": "080738fec8f53ee02746ce42a37a83551346adbda644b1204be67d1b351f2bfb",
+    "validation/joint_conditioning/reference.R": "fa84e208959ce7cffcd334f6cd2f3eea4e9bc475f5adf4782958b26c4c40ad65",
+    "toytree/infer/src/_sequence_parameters.py": "9c3e426f2f7982f3fa52c7bfea883b02deedc0662f5277142aa05c99edeae746",
+    "tests/infer/test_joint_conditioning.py": "24597d40e2a010a6998c94c1ec165dea9fd23988fb40496cac330b3af3c7d525",
+    "tests/infer/test_joint_verification.py": "9d72441f97c0bb723931ffdd91d749fcbf8c8bbd6339b20999e4f0115f8581a2"
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "retained_transforms": [
+    {
+      "case": "local-100",
+      "gradient_or_gamma": false,
+      "mode": "retained",
+      "median_seconds": 0.2167207829770632,
+      "repetitions": 5
+    },
+    {
+      "case": "local-100",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.225697725021746,
+      "repetitions": 5
+    },
+    {
+      "case": "local-100",
+      "gradient_or_gamma": true,
+      "mode": "retained",
+      "median_seconds": 1.059432847017888,
+      "repetitions": 5
+    },
+    {
+      "case": "local-100",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 1.0896304830093868,
+      "repetitions": 5
+    }
+  ],
+  "fused_forward": [
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "sensitivity",
+      "median_seconds": 0.0028906646999530493,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "fused",
+      "median_seconds": 0.004493010102305561,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.0028992923034820706,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "sensitivity",
+      "median_seconds": 0.013276546099223196,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "fused",
+      "median_seconds": 0.015536061697639525,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.014007903996389359,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "sensitivity",
+      "median_seconds": 0.024755179800558837,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "fused",
+      "median_seconds": 0.02946845080005005,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.024715917400317266,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "sensitivity",
+      "median_seconds": 0.055565298796864226,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "fused",
+      "median_seconds": 0.06285101220128127,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.05794306109892204,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "sensitivity",
+      "median_seconds": 0.017377189197577535,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "fused",
+      "median_seconds": 0.022700758103746922,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.017431162198772655,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "sensitivity",
+      "median_seconds": 0.08829427030286752,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "fused",
+      "median_seconds": 0.10336810550070367,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.08894216120243073,
+      "repetitions": 5
+    }
+  ],
+  "split_forward": [
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "split",
+      "median_seconds": 0.0033335521002300084,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.0028996307984925805,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "split",
+      "median_seconds": 0.014319007802987472,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.013974684796994551,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "split",
+      "median_seconds": 0.02609582180157304,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.024733778496738523,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "split",
+      "median_seconds": 0.0737841744965408,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.0724024561990518,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "split",
+      "median_seconds": 0.02314672979991883,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.02303477899986319,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "split",
+      "median_seconds": 0.09220238050329499,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.08810567319742404,
+      "repetitions": 5
+    }
+  ],
+  "blas_forward": [
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "blas",
+      "median_seconds": 0.0028346594015602024,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.002858233102597296,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "blas",
+      "median_seconds": 0.014362009096657857,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.014058064203709364,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "blas",
+      "median_seconds": 0.02472130979876965,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.024809436599025503,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "blas",
+      "median_seconds": 0.07466503519681282,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.07330583709990605,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "blas",
+      "median_seconds": 0.02161915129981935,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.022638907801592723,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "blas",
+      "median_seconds": 0.10162113570258953,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.08951372160227038,
+      "repetitions": 5
+    }
+  ],
+  "partial_restart": [
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "partial_restart",
+      "median_seconds": 0.002905572595773265,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.0028599712008144707,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "partial_restart",
+      "median_seconds": 0.01398717419942841,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-100-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.013967018999392167,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "partial_restart",
+      "median_seconds": 0.009162220801226795,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.024819479300640525,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "partial_restart",
+      "median_seconds": 0.042063640599371864,
+      "repetitions": 5
+    },
+    {
+      "case": "hky85-300-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.05788684680010192,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "partial_restart",
+      "median_seconds": 0.009709777898387983,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": false,
+      "mode": "original",
+      "median_seconds": 0.017414807103341444,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "partial_restart",
+      "median_seconds": 0.05566973200184293,
+      "repetitions": 5
+    },
+    {
+      "case": "gtr-100-17",
+      "gradient_or_gamma": true,
+      "mode": "original",
+      "median_seconds": 0.07149320649914444,
+      "repetitions": 5
+    }
+  ]
+}

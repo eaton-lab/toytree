@@ -1,0 +1,130 @@
+[
+  {
+    "experiment": "benchmark.json",
+    "dataset": "woodmouse",
+    "setting": 1,
+    "median": 0.17558205098612234,
+    "score": -1758.48051004223,
+    "warnings": []
+  },
+  {
+    "experiment": "benchmark.json",
+    "dataset": "woodmouse",
+    "setting": 10,
+    "median": 0.17728290800005198,
+    "score": -1758.48051004223,
+    "warnings": []
+  },
+  {
+    "experiment": "benchmark.json",
+    "dataset": "woodmouse",
+    "setting": 100,
+    "median": 0.1697518549626693,
+    "score": -1758.480510042271,
+    "warnings": []
+  },
+  {
+    "experiment": "benchmark.json",
+    "dataset": "laurasiatherian",
+    "setting": 1,
+    "median": 0.8885981619823724,
+    "score": -26738.726494089475,
+    "warnings": []
+  },
+  {
+    "experiment": "benchmark.json",
+    "dataset": "laurasiatherian",
+    "setting": 10,
+    "median": 0.8827763049630448,
+    "score": -26738.726494089475,
+    "warnings": []
+  },
+  {
+    "experiment": "benchmark.json",
+    "dataset": "laurasiatherian",
+    "setting": 100,
+    "median": 0.8687045050319284,
+    "score": -26738.726494089864,
+    "warnings": []
+  },
+  {
+    "experiment": "function_benchmark.json",
+    "dataset": "woodmouse",
+    "setting": 1e-14,
+    "median": 0.16825680201873183,
+    "score": -1758.48051004223,
+    "warnings": []
+  },
+  {
+    "experiment": "function_benchmark.json",
+    "dataset": "woodmouse",
+    "setting": 1e-12,
+    "median": 0.17380921996664256,
+    "score": -1758.4805100428632,
+    "warnings": []
+  },
+  {
+    "experiment": "function_benchmark.json",
+    "dataset": "woodmouse",
+    "setting": 1e-10,
+    "median": 0.26192770700436085,
+    "score": -1758.4805100422316,
+    "warnings": []
+  },
+  {
+    "experiment": "function_benchmark.json",
+    "dataset": "laurasiatherian",
+    "setting": 1e-14,
+    "median": 0.8703772219596431,
+    "score": -26738.726494089475,
+    "warnings": []
+  },
+  {
+    "experiment": "function_benchmark.json",
+    "dataset": "laurasiatherian",
+    "setting": 1e-12,
+    "median": 0.9665036650258116,
+    "score": -26738.72649408986,
+    "warnings": []
+  },
+  {
+    "experiment": "function_benchmark.json",
+    "dataset": "laurasiatherian",
+    "setting": 1e-10,
+    "median": 1.0607036180444993,
+    "score": -26738.726494089566,
+    "warnings": []
+  },
+  {
+    "experiment": "callback.json",
+    "dataset": "woodmouse",
+    "setting": "compiled",
+    "median": 0.17176472902065143,
+    "score": -1758.48051004223,
+    "warnings": []
+  },
+  {
+    "experiment": "callback.json",
+    "dataset": "woodmouse",
+    "setting": "reference",
+    "median": 0.17271653900388628,
+    "score": -1758.48051004223,
+    "warnings": []
+  },
+  {
+    "experiment": "callback.json",
+    "dataset": "laurasiatherian",
+    "setting": "compiled",
+    "median": 0.8638986340374686,
+    "score": -26738.726494089475,
+    "warnings": []
+  },
+  {
+    "experiment": "callback.json",
+    "dataset": "laurasiatherian",
+    "setting": "reference",
+    "median": 0.8725455689709634,
+    "score": -26738.726494089475,
+    "warnings": []
+  }
+]

@@ -57,7 +57,7 @@
     "tests/pcm/test_threshold_subtree_updates.py"
   ],
   [
-    "tests/pcm/test_cleanup_contracts.py",
+    "tests/pcm/test_pcm_cleanup_contracts.py",
     "tests/pcm/test_correlated_study_oracle.py",
     "tests/pcm/test_discrete_correlated_ctmc.py",
     "tests/pcm/test_fit_continuous_ml.py",

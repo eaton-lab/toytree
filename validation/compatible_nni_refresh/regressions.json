@@ -1,0 +1,9 @@
+{
+  "search_tests": "140 passed in 15.87s",
+  "initial_run": "Four NumPy fixture failures caused by inherited screen strategy; fixture isolated and selection rerun successfully",
+  "empirical_endpoints": 20,
+  "phangorn_endpoints": 6,
+  "noisy_simulated_endpoints": 12,
+  "ruff": "passed",
+  "production_changes": "none: compatible batching already implemented"
+}

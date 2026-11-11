@@ -1,0 +1,44 @@
+[
+  {
+    "experiment": "production.json",
+    "dataset": "woodmouse",
+    "reference": 0.17076393798924983,
+    "compiled": 0.1723416949971579,
+    "ratio": 1.0092394039777146
+  },
+  {
+    "experiment": "production.json",
+    "dataset": "laurasiatherian",
+    "reference": 0.9825516309938394,
+    "compiled": 1.004261875001248,
+    "ratio": 1.0220957793184353
+  },
+  {
+    "experiment": "derivative.json",
+    "dataset": "woodmouse",
+    "reference": 0.16884678095811978,
+    "compiled": 0.17100446001859382,
+    "ratio": 1.0127789173606407
+  },
+  {
+    "experiment": "derivative.json",
+    "dataset": "laurasiatherian",
+    "reference": 0.9894167140009813,
+    "compiled": 1.0799933550297283,
+    "ratio": 1.0915454931648316
+  },
+  {
+    "experiment": "allocating-derivative.json",
+    "dataset": "woodmouse",
+    "reference": 0.17143500602105632,
+    "compiled": 0.17289162299130112,
+    "ratio": 1.0084966134050002
+  },
+  {
+    "experiment": "allocating-derivative.json",
+    "dataset": "laurasiatherian",
+    "reference": 0.9735033390461467,
+    "compiled": 1.135012643004302,
+    "ratio": 1.1659052388216813
+  }
+]

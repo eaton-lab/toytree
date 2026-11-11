@@ -1,0 +1,46 @@
+30 taxa, 500 sites, JC69; log likelihood -4421.558771865843
+Solver: {'success': True, 'method': 'SLSQP (after L-BFGS-B)', 'iterations': 60, 'evaluations': 125, 'projected_gradient': 1.5843310369305641e-06, 'optimality_tolerance': 1e-05, 'max_length': 10.0, 'message': 'Optimization terminated successfully'}
+
+         2049880 function calls (2048305 primitive calls) in 3.890 seconds
+
+   Ordered by: cumulative time
+   List reduced from 612 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.002    0.002    3.890    3.890 sequence_tree.py:200(fit_sequence_tree)
+      319    0.034    0.000    3.807    0.012 sequence_tree.py:287(objective)
+      320    0.532    0.002    3.739    0.012 sequence_tree.py:95(evaluate)
+        2    0.000    0.000    2.239    1.120 _minimize.py:53(minimize)
+        1    0.040    0.040    2.196    2.196 _slsqp_py.py:215(_minimize_slsqp)
+      127    0.000    0.000    2.184    0.017 _differentiable_functions.py:292(_update_fun)
+      125    0.001    0.000    2.183    0.017 _differentiable_functions.py:15(wrapped)
+      187    0.001    0.000    2.182    0.012 _optimize.py:70(_compute_if_needed)
+      125    0.000    0.000    2.182    0.017 _optimize.py:77(__call__)
+      181    0.000    0.000    2.135    0.012 _optimize.py:300(eval)
+      122    0.001    0.000    2.129    0.017 _differentiable_functions.py:322(fun)
+    18560    0.398    0.000    1.564    0.000 nucleotide_model.py:122(transition_matrix)
+    46864    0.448    0.000    1.302    0.000 sequence_tree.py:61(_normalized)
+   168431    1.078    0.000    1.078    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    17698    0.044    0.000    0.874    0.000 numeric.py:2170(allclose)
+    46870    0.032    0.000    0.845    0.000 {method 'max' of 'numpy.ndarray' objects}
+    46870    0.017    0.000    0.813    0.000 _methods.py:39(_amax)
+    17698    0.138    0.000    0.753    0.000 numeric.py:2249(isclose)
+    17698    0.130    0.000    0.389    0.000 numeric.py:2330(within_tol)
+    67446    0.099    0.000    0.327    0.000 fromnumeric.py:71(_wrapreduction)
+   108554    0.129    0.000    0.272    0.000 _ufunc_config.py:33(seterr)
+    53285    0.047    0.000    0.262    0.000 fromnumeric.py:2421(all)
+    54277    0.037    0.000    0.179    0.000 _ufunc_config.py:430(__enter__)
+    54277    0.038    0.000    0.168    0.000 _ufunc_config.py:435(__exit__)
+    14152    0.016    0.000    0.132    0.000 fromnumeric.py:2177(sum)
+    35399    0.025    0.000    0.103    0.000 {method 'sum' of 'numpy.ndarray' objects}
+   108554    0.078    0.000    0.092    0.000 _ufunc_config.py:132(geterr)
+    35399    0.013    0.000    0.077    0.000 _methods.py:47(_sum)
+    16358    0.053    0.000    0.068    0.000 numeric.py:136(ones)
+    17698    0.025    0.000    0.061    0.000 {method 'all' of 'numpy.generic' objects}
+    17698    0.014    0.000    0.060    0.000 {method 'min' of 'numpy.ndarray' objects}
+    35396    0.019    0.000    0.054    0.000 {built-in method builtins.next}
+    17698    0.007    0.000    0.047    0.000 _methods.py:43(_amin)
+        1    0.000    0.000    0.043    0.043 _lbfgsb_py.py:250(_minimize_lbfgsb)
+      320    0.041    0.000    0.042    0.000 sequence_tree.py:281(expand)
+
+

@@ -1,0 +1,82 @@
+[
+  {
+    "dataset": "taxa30",
+    "program": "toytree",
+    "epsilon": null,
+    "seconds": 0.712020046019461,
+    "score": -10871.11429460865,
+    "projected_gradient": 1.1860574424815696e-08,
+    "largest_kind": "branch",
+    "passes_gradient_gate": true
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-08,
+    "seconds": 0.23,
+    "score": -10871.114323520404,
+    "projected_gradient": 0.00011651569192460887,
+    "largest_kind": "model",
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-10,
+    "seconds": 0.223,
+    "score": -10871.114323520404,
+    "projected_gradient": 0.00011651569192460887,
+    "largest_kind": "model",
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-12,
+    "seconds": 0.235,
+    "score": -10871.114323520047,
+    "projected_gradient": 0.00011653334698165008,
+    "largest_kind": "model",
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "toytree",
+    "epsilon": null,
+    "seconds": 2.660098598978948,
+    "score": -34540.67880328043,
+    "projected_gradient": 1.988113932550606e-07,
+    "largest_kind": "branch",
+    "passes_gradient_gate": true
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-08,
+    "seconds": 0.938,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_kind": "model",
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-10,
+    "seconds": 0.933000000000001,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_kind": "model",
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-12,
+    "seconds": 0.932,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_kind": "model",
+    "passes_gradient_gate": false
+  }
+]

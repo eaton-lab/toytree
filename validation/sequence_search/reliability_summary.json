@@ -1,0 +1,96 @@
+{
+  "cases": 16,
+  "starts": 96,
+  "stop_reasons": {
+    "no_improving_nni": 80,
+    "max_rounds": 14,
+    "numerical_failure": 2
+  },
+  "recovered_starts": 65,
+  "recovered_selected": 13,
+  "initial_fit_failures": 0,
+  "complete_cases": 8,
+  "max_process_peak_mib": 135.27734375,
+  "max_case_seconds": 42.207158315053675,
+  "max_start_seconds": 13.816431945946533,
+  "exhaustive_topology_counts": [
+    105,
+    105,
+    105,
+    105,
+    105,
+    105,
+    105,
+    105
+  ],
+  "max_absolute_exhaustive_gap": 1.546140993013978e-11,
+  "exhaustive_failures": 0,
+  "screening_starts": 16,
+  "screening_neighbors": 96,
+  "screening_failures": 0,
+  "screening_misses": [
+    {
+      "edge": [
+        7,
+        8
+      ],
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "local_gain": -124.1855059642121,
+      "full_gain": 12.87414644324599,
+      "screened_out": true,
+      "missed_improvement": true,
+      "missed_above_numerical_margin": true,
+      "warnings": []
+    }
+  ],
+  "terminal_neighbors": 18,
+  "terminal_misses": 0,
+  "terminal_errors": 0,
+  "original_terminal_scores": [
+    {
+      "start": 0,
+      "stop_reason": "max_rounds",
+      "log_likelihood": -1586.5527383872763
+    },
+    {
+      "start": 1,
+      "stop_reason": "no_improving_nni",
+      "log_likelihood": -1635.6109406922878
+    }
+  ],
+  "extended_terminal_scores": [
+    {
+      "start": 0,
+      "stop_reason": "no_improving_nni",
+      "log_likelihood": -1516.8850067560072
+    },
+    {
+      "start": 1,
+      "stop_reason": "no_improving_nni",
+      "log_likelihood": -1635.6109406922878
+    }
+  ],
+  "completed_suboptimal": [
+    {
+      "taxa": 6,
+      "shape": "unbalanced",
+      "scenario": "short_gamma",
+      "seed": 29,
+      "source": "random_1",
+      "gap": 1.0044191701404088
+    },
+    {
+      "taxa": 12,
+      "shape": "balanced",
+      "scenario": "short_gamma",
+      "seed": 17,
+      "source": "random_1",
+      "gap": 118.72593393628199
+    }
+  ]
+}

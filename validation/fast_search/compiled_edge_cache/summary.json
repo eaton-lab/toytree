@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "original": 2.1455602410132997,
+    "compiled": 2.0575586009654216,
+    "reduction_percent": 4.101569294848451,
+    "score_range": 0.0,
+    "complete": true
+  },
+  {
+    "dataset": "hky85-300-17",
+    "original": 8.640752784966026,
+    "compiled": 8.188536503002979,
+    "reduction_percent": 5.2335287586268375,
+    "score_range": 0.0,
+    "complete": true
+  },
+  {
+    "dataset": "gtr-100-17",
+    "original": 12.94973294402007,
+    "compiled": 12.986714063968975,
+    "reduction_percent": -0.2855743829526691,
+    "score_range": 0.0,
+    "complete": true
+  }
+]

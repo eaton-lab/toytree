@@ -1,0 +1,362 @@
+[
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 0,
+    "seconds": 0.15850212203804404,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 0,
+    "seconds": 0.15471648302627727,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 1,
+    "seconds": 0.14907050103647634,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 1,
+    "seconds": 0.28136769495904446,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 2,
+    "seconds": 0.17160113499267027,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 2,
+    "seconds": 0.13439867296256125,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 3,
+    "seconds": 0.13506077002966776,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 3,
+    "seconds": 0.14913518901448697,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 4,
+    "seconds": 0.15029463998507708,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 4,
+    "seconds": 0.14273114601382986,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 5,
+    "seconds": 0.13592048297869042,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 5,
+    "seconds": 0.14961681800195947,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 6,
+    "seconds": 0.15255523601081222,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 6,
+    "seconds": 0.13678345899097621,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 7,
+    "seconds": 0.13592442299705,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 7,
+    "seconds": 0.15129376901313663,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "before",
+    "rep": 8,
+    "seconds": 0.16840261896140873,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  },
+  {
+    "categories": 1,
+    "mode": "after",
+    "rep": 8,
+    "seconds": 0.13687922398094088,
+    "score": -44431.74965383366,
+    "solver": {
+      "success": true,
+      "method": "coordinate",
+      "iterations": 6,
+      "evaluations": 891,
+      "total_likelihood_evaluations": 1069,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.438678599946847e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Coordinate projected score converged"
+    }
+  }
+]

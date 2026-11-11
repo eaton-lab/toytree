@@ -1,0 +1,1874 @@
+[
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "JC69",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3494.9968773613664,
+        "verified": true
+      },
+      "seconds": 0.1688022610032931
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 5,
+        "evaluations": 214,
+        "violation": 3.616438243914111e-06,
+        "score": -3494.9968773625837,
+        "messages": 113
+      },
+      "seconds": 0.01947311294497922
+    },
+    "gap": -1.2173586583230644e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "JC69",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2948.4413724257083,
+        "verified": true
+      },
+      "seconds": 0.024328760977368802
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 352,
+        "violation": 4.2952575971710875e-06,
+        "score": -2948.4413724298092,
+        "messages": 185
+      },
+      "seconds": 0.05528330203378573
+    },
+    "gap": -4.1009116102941334e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "JC69",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -3188.730381343416,
+        "verified": true
+      },
+      "seconds": 0.030927246960345656
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 303,
+        "violation": 3.608775369212225e-06,
+        "score": -3188.730381349019,
+        "messages": 167
+      },
+      "seconds": 0.037158666003961116
+    },
+    "gap": -5.602942110272124e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "K80",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3470.5123166239805,
+        "verified": true
+      },
+      "seconds": 0.015574060962535441
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 5,
+        "evaluations": 214,
+        "violation": 3.9320286217812136e-06,
+        "score": -3470.512316627471,
+        "messages": 113
+      },
+      "seconds": 0.011343975027557462
+    },
+    "gap": -3.4906406654044986e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "K80",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2904.036151575913,
+        "verified": true
+      },
+      "seconds": 0.017644387029577047
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 350,
+        "violation": 3.872083876572674e-06,
+        "score": -2904.0361515842806,
+        "messages": 185
+      },
+      "seconds": 0.05533167003886774
+    },
+    "gap": -8.36735125631094e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "K80",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -3163.656591748626,
+        "verified": true
+      },
+      "seconds": 0.030326773005072027
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 304,
+        "violation": 6.351866141223184e-06,
+        "score": -3163.656591756829,
+        "messages": 167
+      },
+      "seconds": 0.037412534991744906
+    },
+    "gap": -8.203187462640926e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "F81",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3328.822984559845,
+        "verified": true
+      },
+      "seconds": 0.014904622046742588
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 6,
+        "evaluations": 241,
+        "violation": 1.6864373164446888e-06,
+        "score": -3328.8229845603987,
+        "messages": 131
+      },
+      "seconds": 0.011728280980605632
+    },
+    "gap": -5.538822733797133e-10
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "F81",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2731.0209682214972,
+        "verified": true
+      },
+      "seconds": 0.019239561981521547
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 351,
+        "violation": 5.629215462214176e-06,
+        "score": -2731.0209682359095,
+        "messages": 185
+      },
+      "seconds": 0.0540393220144324
+    },
+    "gap": -1.4412307791644707e-08
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "F81",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -2935.4381402250942,
+        "verified": true
+      },
+      "seconds": 0.029145423031877726
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 314,
+        "violation": 7.023228182767127e-06,
+        "score": -2935.438140234487,
+        "messages": 167
+      },
+      "seconds": 0.03608586598420516
+    },
+    "gap": -9.392806532559916e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "HKY85",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3270.8411671416266,
+        "verified": true
+      },
+      "seconds": 0.01831956097157672
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 5,
+        "evaluations": 214,
+        "violation": 7.040014023180774e-06,
+        "score": -3270.8411671562735,
+        "messages": 113
+      },
+      "seconds": 0.014393567980732769
+    },
+    "gap": -1.4646957424702123e-08
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "HKY85",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2693.3304309308924,
+        "verified": true
+      },
+      "seconds": 0.018163135973736644
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 11,
+        "evaluations": 407,
+        "violation": 4.386142536752402e-06,
+        "score": -2693.330430938086,
+        "messages": 221
+      },
+      "seconds": 0.061042797984555364
+    },
+    "gap": -7.193648343672976e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "HKY85",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -2887.7049063153386,
+        "verified": true
+      },
+      "seconds": 0.02917861199239269
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 7,
+        "evaluations": 276,
+        "violation": 7.232400973030906e-06,
+        "score": -2887.704906344633,
+        "messages": 149
+      },
+      "seconds": 0.03235044202301651
+    },
+    "gap": -2.9294369596755132e-08
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "TN93",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3270.8411671416266,
+        "verified": true
+      },
+      "seconds": 0.014188420958817005
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 5,
+        "evaluations": 214,
+        "violation": 7.040014023180774e-06,
+        "score": -3270.8411671562735,
+        "messages": 113
+      },
+      "seconds": 0.011185577022843063
+    },
+    "gap": -1.4646957424702123e-08
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "TN93",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2693.3304309308924,
+        "verified": true
+      },
+      "seconds": 0.018326522025745362
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 11,
+        "evaluations": 407,
+        "violation": 4.386142536752402e-06,
+        "score": -2693.330430938086,
+        "messages": 221
+      },
+      "seconds": 0.06136825098656118
+    },
+    "gap": -7.193648343672976e-09
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "TN93",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -2887.7049063153386,
+        "verified": true
+      },
+      "seconds": 0.029477175034116954
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 7,
+        "evaluations": 276,
+        "violation": 7.232400973030906e-06,
+        "score": -2887.704906344633,
+        "messages": 149
+      },
+      "seconds": 0.032564397959504277
+    },
+    "gap": -2.9294369596755132e-08
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "GTR",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3158.6154962252317,
+        "verified": true
+      },
+      "seconds": 0.014742464991286397
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 5,
+        "evaluations": 214,
+        "violation": 8.500210604057256e-06,
+        "score": -3158.6154962392116,
+        "messages": 113
+      },
+      "seconds": 0.011617165000643581
+    },
+    "gap": -1.397984306095168e-08
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "GTR",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2647.917215406008,
+        "verified": true
+      },
+      "seconds": 0.019274266960565
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 11,
+        "evaluations": 413,
+        "violation": 5.9474530991163735e-06,
+        "score": -2647.917215423657,
+        "messages": 221
+      },
+      "seconds": 0.061528043006546795
+    },
+    "gap": -1.764919943525456e-08
+  },
+  {
+    "size": 8,
+    "shape": "baltree",
+    "family": "GTR",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -2848.2474937480565,
+        "verified": true
+      },
+      "seconds": 0.028774908976629376
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 7,
+        "evaluations": 283,
+        "violation": 9.185011559921463e-06,
+        "score": -2848.2474937817065,
+        "messages": 149
+      },
+      "seconds": 0.03210654604481533
+    },
+    "gap": -3.3649939723545685e-08
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "JC69",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3540.5165653362806,
+        "verified": true
+      },
+      "seconds": 0.014821322984062135
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 5,
+        "evaluations": 192,
+        "violation": 6.4529077118038455e-06,
+        "score": -3540.5165653394547,
+        "messages": 114
+      },
+      "seconds": 0.010934057005215436
+    },
+    "gap": -3.1741365091875196e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "JC69",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2925.46142342305,
+        "verified": true
+      },
+      "seconds": 0.01912134198937565
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 12,
+        "evaluations": 441,
+        "violation": 5.197440651606655e-06,
+        "score": -2925.461423427327,
+        "messages": 241
+      },
+      "seconds": 0.0674805540475063
+    },
+    "gap": -4.2773535824380815e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "JC69",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -3107.1294795791678,
+        "verified": true
+      },
+      "seconds": 0.039218835008796304
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 330,
+        "violation": 7.679960486822068e-06,
+        "score": -3107.129479613504,
+        "messages": 169
+      },
+      "seconds": 0.03901594498893246
+    },
+    "gap": -3.433615347603336e-08
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "K80",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3513.1931176165476,
+        "verified": true
+      },
+      "seconds": 0.011792720993980765
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 279,
+        "violation": 2.3485649691092903e-06,
+        "score": -3513.1931176171356,
+        "messages": 166
+      },
+      "seconds": 0.013750933983828872
+    },
+    "gap": -5.879883246961981e-10
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "K80",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2908.7306151561293,
+        "verified": true
+      },
+      "seconds": 0.018354622006881982
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 359,
+        "violation": 4.0539996147330724e-06,
+        "score": -2908.730615159324,
+        "messages": 187
+      },
+      "seconds": 0.05369232699740678
+    },
+    "gap": -3.1946001399774104e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "K80",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -3104.629869120158,
+        "verified": true
+      },
+      "seconds": 0.038212131010368466
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 323,
+        "violation": 4.60989825472069e-06,
+        "score": -3104.629869130053,
+        "messages": 169
+      },
+      "seconds": 0.036186952027492225
+    },
+    "gap": -9.894847607938573e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "F81",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3321.8062708303155,
+        "verified": true
+      },
+      "seconds": 0.012637728999834508
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 303,
+        "violation": 4.696763255553016e-06,
+        "score": -3321.8062708326447,
+        "messages": 184
+      },
+      "seconds": 0.014526501996442676
+    },
+    "gap": -2.3292159312404692e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "F81",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2725.066399466985,
+        "verified": true
+      },
+      "seconds": 0.02021932095522061
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 11,
+        "evaluations": 421,
+        "violation": 9.619163504478224e-06,
+        "score": -2725.0663994911547,
+        "messages": 223
+      },
+      "seconds": 0.06393791199661791
+    },
+    "gap": -2.4169821699615568e-08
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "F81",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -2952.9758507677134,
+        "verified": true
+      },
+      "seconds": 0.035866830963641405
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 323,
+        "violation": 9.555293392857322e-06,
+        "score": -2952.9758508350574,
+        "messages": 169
+      },
+      "seconds": 0.03772223001578823
+    },
+    "gap": -6.734398994012736e-08
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "HKY85",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3229.04915081907,
+        "verified": true
+      },
+      "seconds": 0.01487496099434793
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 7,
+        "evaluations": 260,
+        "violation": 6.858050829819718e-06,
+        "score": -3229.049150823336,
+        "messages": 151
+      },
+      "seconds": 0.012775984010659158
+    },
+    "gap": -4.26598489866592e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "HKY85",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2704.725371634207,
+        "verified": true
+      },
+      "seconds": 0.01917119196150452
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 352,
+        "violation": 3.376060708312423e-06,
+        "score": -2704.725371637318,
+        "messages": 187
+      },
+      "seconds": 0.053045511012896895
+    },
+    "gap": -3.110926627414301e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "HKY85",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -2880.6947816935044,
+        "verified": true
+      },
+      "seconds": 0.03532376297516748
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 312,
+        "violation": 5.086853898280452e-06,
+        "score": -2880.694781706407,
+        "messages": 169
+      },
+      "seconds": 0.034488383040297776
+    },
+    "gap": -1.2902546586701646e-08
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "TN93",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3229.04915081907,
+        "verified": true
+      },
+      "seconds": 0.014659963024314493
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 7,
+        "evaluations": 260,
+        "violation": 6.858050829819718e-06,
+        "score": -3229.049150823336,
+        "messages": 151
+      },
+      "seconds": 0.014226105995476246
+    },
+    "gap": -4.26598489866592e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "TN93",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2704.725371634207,
+        "verified": true
+      },
+      "seconds": 0.02003238198813051
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 352,
+        "violation": 3.376060708312423e-06,
+        "score": -2704.725371637318,
+        "messages": 187
+      },
+      "seconds": 0.059199879004154354
+    },
+    "gap": -3.110926627414301e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "TN93",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -2880.6947816935044,
+        "verified": true
+      },
+      "seconds": 0.038206567987799644
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 312,
+        "violation": 5.086853898280452e-06,
+        "score": -2880.694781706407,
+        "messages": 169
+      },
+      "seconds": 0.040923906955868006
+    },
+    "gap": -1.2902546586701646e-08
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "GTR",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -3176.1773913854454,
+        "verified": true
+      },
+      "seconds": 0.012833266984671354
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 7,
+        "evaluations": 263,
+        "violation": 2.177758943246566e-06,
+        "score": -3176.1773913864854,
+        "messages": 150
+      },
+      "seconds": 0.013005251006688923
+    },
+    "gap": -1.0400071914773434e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "GTR",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -2678.4448502962136,
+        "verified": true
+      },
+      "seconds": 0.020064773969352245
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 11,
+        "evaluations": 404,
+        "violation": 5.610289030226312e-06,
+        "score": -2678.4448503050216,
+        "messages": 223
+      },
+      "seconds": 0.061131905997172
+    },
+    "gap": -8.808001439319924e-09
+  },
+  {
+    "size": 8,
+    "shape": "imbtree",
+    "family": "GTR",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -2866.08811104486,
+        "verified": true
+      },
+      "seconds": 0.03240884596016258
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 7,
+        "evaluations": 264,
+        "violation": 6.584484075544239e-06,
+        "score": -2866.0881110644955,
+        "messages": 151
+      },
+      "seconds": 0.03152597002917901
+    },
+    "gap": -1.9635535863926634e-08
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "JC69",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9724.033212924825,
+        "verified": true
+      },
+      "seconds": 0.08691442903364077
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 6,
+        "evaluations": 1020,
+        "violation": 1.512175666804172e-06,
+        "score": -9724.033212924925,
+        "messages": 609
+      },
+      "seconds": 0.05614696303382516
+    },
+    "gap": -1.000444171950221e-10
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "JC69",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7892.509620563508,
+        "verified": true
+      },
+      "seconds": 0.11711943801492453
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 1338,
+        "violation": 8.901896445635771e-06,
+        "score": -7892.509620574767,
+        "messages": 780
+      },
+      "seconds": 0.21603240998229012
+    },
+    "gap": -1.1258634913247079e-08
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "JC69",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -8599.064839675078,
+        "verified": true
+      },
+      "seconds": 0.29902900801971555
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1587,
+        "violation": 7.812764628340574e-06,
+        "score": -8599.06483970989,
+        "messages": 865
+      },
+      "seconds": 0.215560671989806
+    },
+    "gap": -3.48118192050606e-08
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "K80",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9659.311460228799,
+        "verified": true
+      },
+      "seconds": 0.08702139597153291
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 6,
+        "evaluations": 1015,
+        "violation": 4.990786345540066e-07,
+        "score": -9659.311460228846,
+        "messages": 610
+      },
+      "seconds": 0.05581402900861576
+    },
+    "gap": -4.729372449219227e-11
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "K80",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7807.681261691914,
+        "verified": true
+      },
+      "seconds": 0.11698409199016169
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 1344,
+        "violation": 9.923813090502166e-06,
+        "score": -7807.681261708723,
+        "messages": 781
+      },
+      "seconds": 0.22073683800408617
+    },
+    "gap": -1.6808371583465487e-08
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "K80",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -8593.142348029054,
+        "verified": true
+      },
+      "seconds": 0.15383953897980973
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 10,
+        "evaluations": 1728,
+        "violation": 6.9219403866398465e-06,
+        "score": -8593.14234805664,
+        "messages": 949
+      },
+      "seconds": 0.232324261975009
+    },
+    "gap": -2.7584974304772913e-08
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "F81",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9293.454200671566,
+        "verified": true
+      },
+      "seconds": 0.0878997789695859
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 6,
+        "evaluations": 1024,
+        "violation": 2.341836341296588e-06,
+        "score": -9293.454200671971,
+        "messages": 612
+      },
+      "seconds": 0.05636581702856347
+    },
+    "gap": -4.05634636990726e-10
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "F81",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7394.053454182091,
+        "verified": true
+      },
+      "seconds": 0.11805420502787456
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 10,
+        "evaluations": 1589,
+        "violation": 7.420501380739353e-06,
+        "score": -7394.05345419158,
+        "messages": 948
+      },
+      "seconds": 0.24980946397408843
+    },
+    "gap": -9.489667718298733e-09
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "F81",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -8157.921964476244,
+        "verified": true
+      },
+      "seconds": 0.14199645596090704
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 10,
+        "evaluations": 1708,
+        "violation": 4.423488926477148e-06,
+        "score": -8157.921964484428,
+        "messages": 949
+      },
+      "seconds": 0.2317640819819644
+    },
+    "gap": -8.183633326552808e-09
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "HKY85",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9064.825736040659,
+        "verified": true
+      },
+      "seconds": 0.08622533903690055
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 6,
+        "evaluations": 1030,
+        "violation": 1.055072495780962e-06,
+        "score": -9064.825736040797,
+        "messages": 610
+      },
+      "seconds": 0.056626942998263985
+    },
+    "gap": -1.382431946694851e-10
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "HKY85",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7210.999617496747,
+        "verified": true
+      },
+      "seconds": 0.12053434399422258
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1454,
+        "violation": 4.2221585781732075e-06,
+        "score": -7210.999617499346,
+        "messages": 859
+      },
+      "seconds": 0.2323217389639467
+    },
+    "gap": -2.598426362965256e-09
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "HKY85",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -7977.570520825902,
+        "verified": true
+      },
+      "seconds": 0.15062987798592076
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1618,
+        "violation": 8.125269227658106e-06,
+        "score": -7977.570520858967,
+        "messages": 865
+      },
+      "seconds": 0.21729272796073928
+    },
+    "gap": -3.3064679882954806e-08
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "TN93",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9064.825736040659,
+        "verified": true
+      },
+      "seconds": 0.08793678000802174
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 6,
+        "evaluations": 1030,
+        "violation": 1.055072495780962e-06,
+        "score": -9064.825736040797,
+        "messages": 610
+      },
+      "seconds": 0.05750138300936669
+    },
+    "gap": -1.382431946694851e-10
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "TN93",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7210.999617496747,
+        "verified": true
+      },
+      "seconds": 0.12154440203448758
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1454,
+        "violation": 4.2221585781732075e-06,
+        "score": -7210.999617499346,
+        "messages": 859
+      },
+      "seconds": 0.2336304759955965
+    },
+    "gap": -2.598426362965256e-09
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "TN93",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -7977.570520825902,
+        "verified": true
+      },
+      "seconds": 0.152724648010917
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1618,
+        "violation": 8.125269227658106e-06,
+        "score": -7977.570520858967,
+        "messages": 865
+      },
+      "seconds": 0.22144922596635297
+    },
+    "gap": -3.3064679882954806e-08
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "GTR",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -8790.734356021665,
+        "verified": true
+      },
+      "seconds": 0.09316523798042908
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 6,
+        "evaluations": 1040,
+        "violation": 1.3612951098711524e-06,
+        "score": -8790.734356021872,
+        "messages": 611
+      },
+      "seconds": 0.06288093101466075
+    },
+    "gap": -2.0736479200422764e-10
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "GTR",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7046.129131254682,
+        "verified": true
+      },
+      "seconds": 0.11287465505301952
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 8,
+        "evaluations": 1338,
+        "violation": 5.6838366165195e-06,
+        "score": -7046.129131260547,
+        "messages": 779
+      },
+      "seconds": 0.2165753100416623
+    },
+    "gap": -5.865331331733614e-09
+  },
+  {
+    "size": 30,
+    "shape": "baltree",
+    "family": "GTR",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -7815.147989551302,
+        "verified": true
+      },
+      "seconds": 0.28693257801933214
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1608,
+        "violation": 8.27679918019797e-06,
+        "score": -7815.1479895654,
+        "messages": 865
+      },
+      "seconds": 0.21526888600783423
+    },
+    "gap": -1.409807737218216e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "JC69",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -10188.204204039806,
+        "verified": true
+      },
+      "seconds": 0.1611247609835118
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 10,
+        "evaluations": 1354,
+        "violation": 4.075673059461042e-06,
+        "score": -10188.204204040047,
+        "messages": 892
+      },
+      "seconds": 0.0767312910174951
+    },
+    "gap": -2.4010660126805305e-10
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "JC69",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7998.427226953467,
+        "verified": true
+      },
+      "seconds": 0.17587137495866045
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 16,
+        "evaluations": 2189,
+        "violation": 6.700283084803971e-06,
+        "score": -7998.427226963124,
+        "messages": 1418
+      },
+      "seconds": 0.35348134400555864
+    },
+    "gap": -9.657014743424952e-09
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "JC69",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -9005.610011474988,
+        "verified": true
+      },
+      "seconds": 0.512076654995326
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 15,
+        "evaluations": 2470,
+        "violation": 8.19652336791421e-06,
+        "score": -9005.610011543196,
+        "messages": 1373
+      },
+      "seconds": 0.32808107003802434
+    },
+    "gap": -6.820846465416253e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "K80",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -10036.592991435116,
+        "verified": true
+      },
+      "seconds": 0.15826565999304876
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1226,
+        "violation": 2.866509610408352e-06,
+        "score": -10036.592991435333,
+        "messages": 825
+      },
+      "seconds": 0.06831732694990933
+    },
+    "gap": -2.1645973902195692e-10
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "K80",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7905.837201854621,
+        "verified": true
+      },
+      "seconds": 0.201112063950859
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 12,
+        "evaluations": 1754,
+        "violation": 4.671460469708677e-06,
+        "score": -7905.837201855754,
+        "messages": 1099
+      },
+      "seconds": 0.2805216789711267
+    },
+    "gap": -1.1332303984090686e-09
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "K80",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -8897.162459105864,
+        "verified": true
+      },
+      "seconds": 0.499585947021842
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 14,
+        "evaluations": 2343,
+        "violation": 7.480885381044189e-06,
+        "score": -8897.162459158582,
+        "messages": 1289
+      },
+      "seconds": 0.30889551603468135
+    },
+    "gap": -5.271795089356601e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "F81",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9685.990492918514,
+        "verified": true
+      },
+      "seconds": 0.15905798197491094
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1297,
+        "violation": 6.7546685927584175e-06,
+        "score": -9685.990492920422,
+        "messages": 833
+      },
+      "seconds": 0.07090567902196199
+    },
+    "gap": -1.9081198843196034e-09
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "F81",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7491.4755301298155,
+        "verified": true
+      },
+      "seconds": 0.16786970803514123
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 15,
+        "evaluations": 2022,
+        "violation": 8.306979395449332e-06,
+        "score": -7491.475530150952,
+        "messages": 1334
+      },
+      "seconds": 0.32365783903514966
+    },
+    "gap": -2.1136656869202852e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "F81",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -8502.689349563178,
+        "verified": true
+      },
+      "seconds": 0.48367509903619066
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 18,
+        "evaluations": 2867,
+        "violation": 6.746730945437207e-06,
+        "score": -8502.689349593898,
+        "messages": 1625
+      },
+      "seconds": 0.40395256504416466
+    },
+    "gap": -3.072091203648597e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "HKY85",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9457.492417528898,
+        "verified": true
+      },
+      "seconds": 0.15919238200876862
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1306,
+        "violation": 6.7118308360814e-06,
+        "score": -9457.492417530593,
+        "messages": 832
+      },
+      "seconds": 0.07070801901863888
+    },
+    "gap": -1.6952981241047382e-09
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "HKY85",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7304.396187126265,
+        "verified": true
+      },
+      "seconds": 0.17772576701827347
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 13,
+        "evaluations": 1846,
+        "violation": 6.457352776088499e-06,
+        "score": -7304.396187142422,
+        "messages": 1174
+      },
+      "seconds": 0.29775949800387025
+    },
+    "gap": -1.6156263882294297e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "HKY85",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -8392.254871028246,
+        "verified": true
+      },
+      "seconds": 0.4771511339931749
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 16,
+        "evaluations": 2533,
+        "violation": 6.84404567692809e-06,
+        "score": -8392.254871076835,
+        "messages": 1457
+      },
+      "seconds": 0.36581591196591035
+    },
+    "gap": -4.858884494751692e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "TN93",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9457.492417528898,
+        "verified": true
+      },
+      "seconds": 0.15767407498788089
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 9,
+        "evaluations": 1306,
+        "violation": 6.7118308360814e-06,
+        "score": -9457.492417530593,
+        "messages": 832
+      },
+      "seconds": 0.07081898499745876
+    },
+    "gap": -1.6952981241047382e-09
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "TN93",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7304.396187126265,
+        "verified": true
+      },
+      "seconds": 0.1762751879869029
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 13,
+        "evaluations": 1846,
+        "violation": 6.457352776088499e-06,
+        "score": -7304.396187142422,
+        "messages": 1174
+      },
+      "seconds": 0.2968475500238128
+    },
+    "gap": -1.6156263882294297e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "TN93",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -8392.254871028246,
+        "verified": true
+      },
+      "seconds": 0.47157048201188445
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 16,
+        "evaluations": 2533,
+        "violation": 6.84404567692809e-06,
+        "score": -8392.254871076835,
+        "messages": 1457
+      },
+      "seconds": 0.3417554519837722
+    },
+    "gap": -4.858884494751692e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "GTR",
+    "mixture": "single",
+    "current": {
+      "report": {
+        "score": -9299.586800340436,
+        "verified": true
+      },
+      "seconds": 0.14926846500020474
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 11,
+        "evaluations": 1456,
+        "violation": 3.3098780615321567e-06,
+        "score": -9299.586800341134,
+        "messages": 970
+      },
+      "seconds": 0.08046298200497404
+    },
+    "gap": -6.984919309616089e-10
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "GTR",
+    "mixture": "invariant",
+    "current": {
+      "report": {
+        "score": -7125.635076654852,
+        "verified": true
+      },
+      "seconds": 0.17320684000151232
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 13,
+        "evaluations": 1822,
+        "violation": 4.901687560668222e-06,
+        "score": -7125.63507666718,
+        "messages": 1170
+      },
+      "seconds": 0.3146748460130766
+    },
+    "gap": -1.2328200682532042e-08
+  },
+  {
+    "size": 30,
+    "shape": "imbtree",
+    "family": "GTR",
+    "mixture": "gamma",
+    "current": {
+      "report": {
+        "score": -8187.612534281912,
+        "verified": true
+      },
+      "seconds": 0.6087052780203521
+    },
+    "direct": {
+      "report": {
+        "converged": true,
+        "verified": true,
+        "sweeps": 14,
+        "evaluations": 2307,
+        "violation": 9.846808385006511e-06,
+        "score": -8187.612534360218,
+        "messages": 1289
+      },
+      "seconds": 0.43760515603935346
+    },
+    "gap": -7.830567483324558e-08
+  }
+]

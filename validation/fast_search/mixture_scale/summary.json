@@ -1,0 +1,14 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "original": 16.69924585602712,
+    "mixture_scale": 15.231355260009877,
+    "reduction_percent": 8.790160996925788
+  },
+  {
+    "dataset": "gtr-300-17",
+    "original": 53.48150454403367,
+    "mixture_scale": 50.08626249601366,
+    "reduction_percent": 6.348441535006854
+  }
+]

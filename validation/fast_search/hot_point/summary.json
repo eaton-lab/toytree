@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "original": 2.4632064449833706,
+    "hot": 2.101997090037912,
+    "reduction_percent": 14.66419331928539,
+    "score_difference": 0.0,
+    "complete": true
+  },
+  {
+    "dataset": "hky85-300-17",
+    "original": 9.688502283999696,
+    "hot": 8.53118530800566,
+    "reduction_percent": 11.94526194110842,
+    "score_difference": 0.0,
+    "complete": true
+  },
+  {
+    "dataset": "hky85-500-17",
+    "original": 16.404692579002585,
+    "hot": 14.260536232031882,
+    "reduction_percent": 13.070384200403407,
+    "score_difference": 0.0,
+    "complete": true
+  },
+  {
+    "dataset": "gtr-100-17",
+    "original": 14.129737275012303,
+    "hot": 13.099583427014295,
+    "reduction_percent": 7.290679422750346,
+    "score_difference": 0.0,
+    "complete": true
+  },
+  {
+    "dataset": "gtr-300-17",
+    "original": 45.776571694004815,
+    "hot": 42.017060826998204,
+    "reduction_percent": 8.21274011548353,
+    "score_difference": 0.0,
+    "complete": true
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "legacy": {
+    "recorded": -12680.459952789868,
+    "rescored": -12680.459952789868,
+    "absolute_error": 0.0
+  },
+  "current": {
+    "recorded": -12227.013663152247,
+    "rescored": -12227.013663152247,
+    "absolute_error": 0.0
+  }
+}

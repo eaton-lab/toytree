@@ -1,0 +1,9 @@
+{
+  "published": true,
+  "built": true,
+  "heading": true,
+  "strategy_text": true,
+  "validation_link": true,
+  "browser_inspection": false,
+  "browser_limitation": "Existing localhost server refused connection; sandbox prevented temporary server bind. No new figure or code output was changed."
+}

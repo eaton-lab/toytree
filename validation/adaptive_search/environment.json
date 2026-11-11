@@ -1,0 +1,14 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "toytree": "3.1.0.dev1",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "threads": 1,
+  "timeout_seconds": 300,
+  "heldout_seeds": [
+    41,
+    53
+  ],
+  "coordinator_resumed": true
+}

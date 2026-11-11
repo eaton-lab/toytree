@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "seconds": {
+      "blas": 0.01210930590168573,
+      "original": 0.012899812700925394
+    }
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "seconds": {
+      "blas": 0.0703127206012141,
+      "original": 0.06851536679896526
+    }
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "seconds": {
+      "blas": 0.002837779303081334,
+      "original": 0.0029191440029535443
+    }
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "seconds": {
+      "blas": 0.014370381203480064,
+      "original": 0.014048211503541097
+    }
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "seconds": {
+      "blas": 0.010830013599479571,
+      "original": 0.011616324295755476
+    }
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "seconds": {
+      "blas": 0.05590541239944287,
+      "original": 0.0549386962025892
+    }
+  }
+]

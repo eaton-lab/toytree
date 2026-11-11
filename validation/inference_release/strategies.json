@@ -1,0 +1,170 @@
+[
+  {
+    "n": 6,
+    "seed": 202621,
+    "strategy": "single",
+    "score": -1288.2683061149144,
+    "complete": true,
+    "stop": "no_improving_refitted_nni",
+    "proposals": 24,
+    "full_refits": 10,
+    "rf": 0.0,
+    "seconds": 0.5002661769976839,
+    "warnings": []
+  },
+  {
+    "n": 6,
+    "seed": 202621,
+    "strategy": "fixed",
+    "score": -1288.2683061149144,
+    "complete": true,
+    "stop": "attempts_finished",
+    "proposals": 60,
+    "full_refits": 28,
+    "rf": 0.0,
+    "seconds": 1.3125316229998134,
+    "warnings": []
+  },
+  {
+    "n": 6,
+    "seed": 202621,
+    "strategy": "adaptive",
+    "score": -1288.2683061149144,
+    "complete": true,
+    "stop": "attempts_finished",
+    "proposals": 60,
+    "full_refits": 28,
+    "rf": 0.0,
+    "seconds": 1.3485120499972254,
+    "warnings": []
+  },
+  {
+    "n": 6,
+    "seed": 202623,
+    "strategy": "single",
+    "score": -1356.7129546522672,
+    "complete": true,
+    "stop": "no_improving_refitted_nni",
+    "proposals": 24,
+    "full_refits": 10,
+    "rf": 1.0,
+    "seconds": 0.7722644839668646,
+    "warnings": []
+  },
+  {
+    "n": 6,
+    "seed": 202623,
+    "strategy": "fixed",
+    "score": -1356.7129546522672,
+    "complete": true,
+    "stop": "attempts_finished",
+    "proposals": 66,
+    "full_refits": 29,
+    "rf": 1.0,
+    "seconds": 1.3755442490219139,
+    "warnings": []
+  },
+  {
+    "n": 6,
+    "seed": 202623,
+    "strategy": "adaptive",
+    "score": -1356.7129546522672,
+    "complete": true,
+    "stop": "attempts_finished",
+    "proposals": 66,
+    "full_refits": 29,
+    "rf": 1.0,
+    "seconds": 1.358053725969512,
+    "warnings": []
+  },
+  {
+    "n": 12,
+    "seed": 202621,
+    "strategy": "single",
+    "score": -1888.8444678310395,
+    "complete": false,
+    "stop": "max_evaluations",
+    "proposals": 120,
+    "full_refits": 7,
+    "rf": 0.6666666666666666,
+    "seconds": 1.8740942669683136,
+    "warnings": [
+      "Sequence topology search stopped: max_evaluations; returning best verified tree."
+    ]
+  },
+  {
+    "n": 12,
+    "seed": 202621,
+    "strategy": "fixed",
+    "score": -1888.8444678310343,
+    "complete": false,
+    "stop": "max_evaluations",
+    "proposals": 120,
+    "full_refits": 12,
+    "rf": 0.6666666666666666,
+    "seconds": 2.3241864659939893,
+    "warnings": [
+      "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+    ]
+  },
+  {
+    "n": 12,
+    "seed": 202621,
+    "strategy": "adaptive",
+    "score": -1888.8444678310395,
+    "complete": false,
+    "stop": "max_evaluations",
+    "proposals": 120,
+    "full_refits": 7,
+    "rf": 0.6666666666666666,
+    "seconds": 3.2016097269952297,
+    "warnings": [
+      "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+    ]
+  },
+  {
+    "n": 12,
+    "seed": 202623,
+    "strategy": "single",
+    "score": -1950.2745125776617,
+    "complete": false,
+    "stop": "max_evaluations",
+    "proposals": 120,
+    "full_refits": 8,
+    "rf": 0.8888888888888888,
+    "seconds": 2.610344654007349,
+    "warnings": [
+      "Sequence topology search stopped: max_evaluations; returning best verified tree."
+    ]
+  },
+  {
+    "n": 12,
+    "seed": 202623,
+    "strategy": "fixed",
+    "score": -1955.6333537005096,
+    "complete": false,
+    "stop": "attempts_finished",
+    "proposals": 116,
+    "full_refits": 22,
+    "rf": 1.0,
+    "seconds": 3.1247984830406494,
+    "warnings": [
+      "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+    ]
+  },
+  {
+    "n": 12,
+    "seed": 202623,
+    "strategy": "adaptive",
+    "score": -1950.2745125776617,
+    "complete": false,
+    "stop": "max_evaluations",
+    "proposals": 120,
+    "full_refits": 8,
+    "rf": 0.8888888888888888,
+    "seconds": 2.575258250988554,
+    "warnings": [
+      "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "threads": 1,
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/adaptive_reverse_scale/benchmark.py": "3ab6aac0e0b561908860be290df92ebc5db37c78bede6797d33ddc45062e3bd6",
+    "/home/deren/Documents/tools/toytree/validation/adaptive_reverse_scale/check.py": "9e7625ac75a8ac22b0450ed3edabdd7a6804758a38925ae7be7c60aa5d85e35f",
+    "/home/deren/Documents/tools/toytree/validation/adaptive_reverse_scale/reference.py": "e5b9e6c1d816357e2052578bc209a9bea8444938fef2bedf92f7c05e2039e0a6",
+    "/home/deren/Documents/tools/toytree/validation/adaptive_reverse_scale/candidate.py": "21c3f7aa68613021410ff6077e27670e1c99fdb5767b51e23f1ca5cf5cc2cb71"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "compiled_inference_suite": {
+    "passed": 2130,
+    "skipped": 1,
+    "warnings": 2,
+    "seconds": 65.53,
+    "note": "Before adding three final joint-routing/boundary tests; SciPy-specific retry tests explicitly select that optimizer."
+  },
+  "default_inference_core_distance_rooting": {
+    "passed": 2623,
+    "skipped": 1,
+    "failed": 1,
+    "seconds": 137.41,
+    "failure": "New joint-routing test omitted required HKY85 base frequencies. Corrected test fixture; no production change."
+  },
+  "corrected_backend_module_default": {
+    "passed": 28,
+    "warnings": 1,
+    "seconds": 3.32
+  },
+  "corrected_backend_module_compiled": {
+    "passed": 28,
+    "warnings": 1,
+    "seconds": 3.12
+  },
+  "kernel_checks": {
+    "score_gradient_cases": 360,
+    "curvature": "finite differences at lengths 0.1, 1, 10",
+    "passed": true
+  },
+  "cache_updates": {
+    "arbitrary_updates": 180,
+    "passed": true
+  },
+  "documentation": {
+    "prose_only_publish": true,
+    "saved_outputs_preserved": true,
+    "build": "passed",
+    "desktop": "inspected",
+    "narrow_620px": "inspected"
+  },
+  "warnings": "Two existing deprecated-parsimony warnings in broader suites; one expected upper-bound warning in boundary tests.",
+  "remaining_test_failures": 0
+}

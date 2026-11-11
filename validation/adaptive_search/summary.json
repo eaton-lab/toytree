@@ -1,0 +1,528 @@
+[
+  {
+    "case": [
+      6,
+      "short_internal",
+      41,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "short_internal",
+      41,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "short_internal",
+      41,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "short_internal",
+      41,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "short_internal",
+      53,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "short_internal",
+      53,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "short_internal",
+      53,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "short_internal",
+      53,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "unequal_gamma",
+      41,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "unequal_gamma",
+      41,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "unequal_gamma",
+      41,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "unequal_gamma",
+      41,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "unequal_gamma",
+      53,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "unequal_gamma",
+      53,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "unequal_gamma",
+      53,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      6,
+      "unequal_gamma",
+      53,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "short_internal",
+      41,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "short_internal",
+      41,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "short_internal",
+      41,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 11.204452976909579,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      12,
+      "short_internal",
+      41,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 23.22917940085972,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      12,
+      "short_internal",
+      53,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "short_internal",
+      53,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "short_internal",
+      53,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "short_internal",
+      53,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 0.0,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "unequal_gamma",
+      41,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": -9.777068044058979e-12,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "unequal_gamma",
+      41,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 0.046864875474057044,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      12,
+      "unequal_gamma",
+      41,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 0.7739457663940357,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      12,
+      "unequal_gamma",
+      41,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 0.7739457664144993,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      12,
+      "unequal_gamma",
+      53,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 4.774847184307873e-11,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      12,
+      "unequal_gamma",
+      53,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 3.8336078291395097,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      12,
+      "unequal_gamma",
+      53,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 0.23439311670313145,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      12,
+      "unequal_gamma",
+      53,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 1.8665447775219945,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "short_internal",
+      41,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 0.25610503825828346,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "short_internal",
+      41,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 2.991633735495725,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "short_internal",
+      41,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 0.2856642489114165,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "short_internal",
+      41,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": 0.2494150449283552,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "short_internal",
+      53,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 2.7466739993542433e-10,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      30,
+      "short_internal",
+      53,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 1.1824573354442691,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "short_internal",
+      53,
+      "random"
+    ],
+    "baseline": "single",
+    "outcome": "failure"
+  },
+  {
+    "case": [
+      30,
+      "short_internal",
+      53,
+      "random"
+    ],
+    "baseline": "fixed",
+    "outcome": "failure"
+  },
+  {
+    "case": [
+      30,
+      "unequal_gamma",
+      41,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": 1.8237635574996602,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "unequal_gamma",
+      41,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 2.81382834349688,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "unequal_gamma",
+      41,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": 8.230927051045e-11,
+    "outcome": "tie"
+  },
+  {
+    "case": [
+      30,
+      "unequal_gamma",
+      41,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": -2.5264305790374237,
+    "outcome": "loss"
+  },
+  {
+    "case": [
+      30,
+      "unequal_gamma",
+      53,
+      "bionj"
+    ],
+    "baseline": "single",
+    "gain": -0.037477074898561114,
+    "outcome": "loss"
+  },
+  {
+    "case": [
+      30,
+      "unequal_gamma",
+      53,
+      "bionj"
+    ],
+    "baseline": "fixed",
+    "gain": 2.1960018026597936,
+    "outcome": "win"
+  },
+  {
+    "case": [
+      30,
+      "unequal_gamma",
+      53,
+      "random"
+    ],
+    "baseline": "single",
+    "gain": -6.6449181444882015,
+    "outcome": "loss"
+  },
+  {
+    "case": [
+      30,
+      "unequal_gamma",
+      53,
+      "random"
+    ],
+    "baseline": "fixed",
+    "gain": -1.3508632249640868,
+    "outcome": "loss"
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "n": 30,
+    "shape": "balanced",
+    "solver": {
+      "success": true,
+      "solver": "lsmr",
+      "status": 1,
+      "iterations": 65,
+      "optimality_violation": 3.9685241044831e-14,
+      "optimality_tolerance": 1e-09,
+      "design_shape": [
+        435,
+        57
+      ],
+      "design_nnz": 3540
+    },
+    "rmse": 1.5182448912618349e-13,
+    "max_abs_error": 1.798450277590291e-12
+  },
+  {
+    "n": 30,
+    "shape": "unbalanced",
+    "solver": {
+      "success": true,
+      "solver": "lsmr",
+      "status": 1,
+      "iterations": 62,
+      "optimality_violation": 5.367370022254271e-14,
+      "optimality_tolerance": 1e-09,
+      "design_shape": [
+        435,
+        57
+      ],
+      "design_nnz": 5307
+    },
+    "rmse": 1.5686820188513542e-13,
+    "max_abs_error": 5.632577737557654e-13
+  },
+  {
+    "n": 100,
+    "shape": "balanced",
+    "solver": {
+      "success": true,
+      "solver": "lsmr",
+      "status": 1,
+      "iterations": 299,
+      "optimality_violation": 1.4597660902731002e-14,
+      "optimality_tolerance": 1e-09,
+      "design_shape": [
+        4950,
+        197
+      ],
+      "design_nnz": 61593
+    },
+    "rmse": 5.259560143140356e-13,
+    "max_abs_error": 1.3364920281588866e-11
+  },
+  {
+    "n": 100,
+    "shape": "unbalanced",
+    "solver": {
+      "success": true,
+      "solver": "lsmr",
+      "status": 1,
+      "iterations": 223,
+      "optimality_violation": 1.3181319111406927e-13,
+      "optimality_tolerance": 1e-09,
+      "design_shape": [
+        4950,
+        197
+      ],
+      "design_nnz": 176352
+    },
+    "rmse": 1.425266061071317e-12,
+    "max_abs_error": 9.59640700237685e-12
+  },
+  {
+    "n": 300,
+    "shape": "balanced",
+    "solver": {
+      "success": true,
+      "solver": "lsmr",
+      "status": 1,
+      "iterations": 966,
+      "optimality_violation": 2.3112484303481786e-14,
+      "optimality_tolerance": 1e-09,
+      "design_shape": [
+        44850,
+        597
+      ],
+      "design_nnz": 737009
+    },
+    "rmse": 1.6548735383802e-12,
+    "max_abs_error": 7.769451748629308e-11
+  },
+  {
+    "n": 300,
+    "shape": "unbalanced",
+    "solver": {
+      "success": true,
+      "solver": "lsmr",
+      "status": 1,
+      "iterations": 922,
+      "optimality_violation": 3.187374877844732e-13,
+      "optimality_tolerance": 1e-09,
+      "design_shape": [
+        44850,
+        597
+      ],
+      "design_nnz": 4589052
+    },
+    "rmse": 9.765260808700122e-12,
+    "max_abs_error": 2.1799151372903225e-10
+  },
+  {
+    "n": 500,
+    "shape": "balanced",
+    "solver": {
+      "success": true,
+      "solver": "lsmr",
+      "status": 1,
+      "iterations": 1699,
+      "optimality_violation": 1.5906711263243983e-14,
+      "optimality_tolerance": 1e-09,
+      "design_shape": [
+        124750,
+        997
+      ],
+      "design_nnz": 2314598
+    },
+    "rmse": 3.2253971890454597e-12,
+    "max_abs_error": 1.6500628641225035e-10
+  },
+  {
+    "n": 500,
+    "shape": "unbalanced",
+    "error": "RecursionError: maximum recursion depth exceeded"
+  }
+]

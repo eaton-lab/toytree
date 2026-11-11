@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-09",
+  "focused_tests": {
+    "passed": 246,
+    "skipped": 1
+  },
+  "consensus_and_cli_tests": 54,
+  "broader_core_run": {
+    "passed": 372,
+    "failed": 1,
+    "skipped": 1,
+    "limitation": "Run before two additional consensus tests; existing test_node_height rejects an infeasible height assignment, reproduced in isolation."
+  },
+  "ape_version": "5.8.1",
+  "ape_comparisons": [
+    "unrooted strict topology/support",
+    "unrooted 0.5 topology/support (no boundary ties)"
+  ],
+  "notebook": "docs/src/infer-consensus.ipynb",
+  "executed_code_cells": 15,
+  "article_local_links": 5,
+  "legacy_anchors": 9,
+  "visual_review": {
+    "desktop": true,
+    "narrow_width": 600
+  }
+}

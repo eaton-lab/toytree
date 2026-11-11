@@ -1,0 +1,10 @@
+{
+  "broad_regressions": "2777 passed, 1 skipped, 3 warnings in 74.74s (0:01:14)",
+  "first_verified": "78 passed in 37.49s",
+  "deadline_harness": "4 passed after updating private-frame recognition",
+  "initial_broad_run": "2775 passed, 2 harness failures; corrected and rerun",
+  "ruff": "passed",
+  "independent_empirical_endpoints": 20,
+  "previous_R_endpoints_rechecked": 6,
+  "independent_scaling_endpoints": 12
+}

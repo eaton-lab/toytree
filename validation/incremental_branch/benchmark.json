@@ -1,0 +1,200 @@
+[
+  {
+    "case": "woodmouse",
+    "rep": 0,
+    "sweeps": 0,
+    "seconds": 0.010825173987541348,
+    "warm_seconds": 1.0399962775409222e-06,
+    "score": -1828.9444692524316,
+    "work": {}
+  },
+  {
+    "case": "woodmouse",
+    "rep": 0,
+    "sweeps": 1,
+    "seconds": 0.04049306898377836,
+    "warm_seconds": 0.030380238022189587,
+    "score": -1828.9444692524792,
+    "work": {
+      "evaluations": 201,
+      "messages": 89
+    }
+  },
+  {
+    "case": "woodmouse",
+    "rep": 0,
+    "sweeps": 2,
+    "seconds": 0.05726493202382699,
+    "warm_seconds": 0.04843401501420885,
+    "score": -1828.9444692524373,
+    "work": {
+      "evaluations": 320,
+      "messages": 128
+    }
+  },
+  {
+    "case": "woodmouse",
+    "rep": 1,
+    "sweeps": 2,
+    "seconds": 0.057718280993867666,
+    "warm_seconds": 0.049220788991078734,
+    "score": -1828.9444692524373,
+    "work": {
+      "evaluations": 320,
+      "messages": 128
+    }
+  },
+  {
+    "case": "woodmouse",
+    "rep": 1,
+    "sweeps": 1,
+    "seconds": 0.03896542900474742,
+    "warm_seconds": 0.029484161001164466,
+    "score": -1828.9444692524792,
+    "work": {
+      "evaluations": 201,
+      "messages": 89
+    }
+  },
+  {
+    "case": "woodmouse",
+    "rep": 1,
+    "sweeps": 0,
+    "seconds": 0.011046350002288818,
+    "warm_seconds": 6.990157999098301e-07,
+    "score": -1828.9444692524316,
+    "work": {}
+  },
+  {
+    "case": "woodmouse",
+    "rep": 2,
+    "sweeps": 0,
+    "seconds": 0.011069883010350168,
+    "warm_seconds": 1.1853990145027637e-05,
+    "score": -1828.9444692524316,
+    "work": {}
+  },
+  {
+    "case": "woodmouse",
+    "rep": 2,
+    "sweeps": 1,
+    "seconds": 0.03868872701423243,
+    "warm_seconds": 0.02902283100411296,
+    "score": -1828.9444692524792,
+    "work": {
+      "evaluations": 201,
+      "messages": 89
+    }
+  },
+  {
+    "case": "woodmouse",
+    "rep": 2,
+    "sweeps": 2,
+    "seconds": 0.057995898998342454,
+    "warm_seconds": 0.04913128697080538,
+    "score": -1828.9444692524373,
+    "work": {
+      "evaluations": 320,
+      "messages": 128
+    }
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 0,
+    "sweeps": 0,
+    "seconds": 0.09160002297721803,
+    "warm_seconds": 9.00996383279562e-07,
+    "score": -27313.461638048946,
+    "work": {}
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 0,
+    "sweeps": 1,
+    "seconds": 0.15631831996142864,
+    "warm_seconds": 0.08224296197295189,
+    "score": -27313.461638048906,
+    "work": {
+      "evaluations": 299,
+      "messages": 125
+    }
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 0,
+    "sweeps": 2,
+    "seconds": 0.19934962299885228,
+    "warm_seconds": 0.13405719900038093,
+    "score": -27313.46163804902,
+    "work": {
+      "evaluations": 502,
+      "messages": 179
+    }
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 1,
+    "sweeps": 2,
+    "seconds": 0.22188380896113813,
+    "warm_seconds": 0.1539790719980374,
+    "score": -27313.46163804902,
+    "work": {
+      "evaluations": 502,
+      "messages": 179
+    }
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 1,
+    "sweeps": 1,
+    "seconds": 0.15839456301182508,
+    "warm_seconds": 0.08428990701213479,
+    "score": -27313.461638048906,
+    "work": {
+      "evaluations": 299,
+      "messages": 125
+    }
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 1,
+    "sweeps": 0,
+    "seconds": 0.0886708099860698,
+    "warm_seconds": 1.1249794624745846e-06,
+    "score": -27313.461638048946,
+    "work": {}
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 2,
+    "sweeps": 0,
+    "seconds": 0.09385732398368418,
+    "warm_seconds": 9.799841791391373e-07,
+    "score": -27313.461638048946,
+    "work": {}
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 2,
+    "sweeps": 1,
+    "seconds": 0.1581294609932229,
+    "warm_seconds": 0.08177526295185089,
+    "score": -27313.461638048906,
+    "work": {
+      "evaluations": 299,
+      "messages": 125
+    }
+  },
+  {
+    "case": "laurasiatherian",
+    "rep": 2,
+    "sweeps": 2,
+    "seconds": 0.20194412401178852,
+    "warm_seconds": 0.13567057001637295,
+    "score": -27313.46163804902,
+    "work": {
+      "evaluations": 502,
+      "messages": 179
+    }
+  }
+]

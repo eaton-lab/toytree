@@ -1,0 +1,90 @@
+[
+  {
+    "taxa": 30,
+    "sites": 500,
+    "patterns": "repeated",
+    "previous_seconds": 1.168142581009306,
+    "current_seconds": 0.6090728139970452,
+    "reduction_percent": 47.8597198750524,
+    "previous_rss_mib": 94.37109375,
+    "current_rss_mib": 94.6796875,
+    "maximum_likelihood_difference": 0.0
+  },
+  {
+    "taxa": 30,
+    "sites": 500,
+    "patterns": "varied",
+    "previous_seconds": 1.5821848009945825,
+    "current_seconds": 1.0317433399613947,
+    "reduction_percent": 34.78996010372322,
+    "previous_rss_mib": 96.9609375,
+    "current_rss_mib": 99.5390625,
+    "maximum_likelihood_difference": 0.0
+  },
+  {
+    "taxa": 30,
+    "sites": 5000,
+    "patterns": "repeated",
+    "previous_seconds": 1.2092761670355685,
+    "current_seconds": 0.6691325830179267,
+    "reduction_percent": 44.66668563738878,
+    "previous_rss_mib": 95.03125,
+    "current_rss_mib": 95.28125,
+    "maximum_likelihood_difference": 0.0
+  },
+  {
+    "taxa": 30,
+    "sites": 5000,
+    "patterns": "varied",
+    "previous_seconds": 7.742836177989375,
+    "current_seconds": 5.7857052010367624,
+    "reduction_percent": 25.276667773446704,
+    "previous_rss_mib": 125.234375,
+    "current_rss_mib": 148.9609375,
+    "maximum_likelihood_difference": 0.0
+  },
+  {
+    "taxa": 100,
+    "sites": 500,
+    "patterns": "repeated",
+    "previous_seconds": 15.42839457001537,
+    "current_seconds": 9.106350674002897,
+    "reduction_percent": 40.97668015503816,
+    "previous_rss_mib": 97.4453125,
+    "current_rss_mib": 98.18359375,
+    "maximum_likelihood_difference": 0.0
+  },
+  {
+    "taxa": 100,
+    "sites": 500,
+    "patterns": "varied",
+    "previous_seconds": 16.313215204980224,
+    "current_seconds": 9.708291305985767,
+    "reduction_percent": 40.488179773280095,
+    "previous_rss_mib": 107.59765625,
+    "current_rss_mib": 115.99609375,
+    "maximum_likelihood_difference": 0.0
+  },
+  {
+    "taxa": 100,
+    "sites": 5000,
+    "patterns": "repeated",
+    "previous_seconds": 15.91504731203895,
+    "current_seconds": 8.585596431046724,
+    "reduction_percent": 46.053591530625596,
+    "previous_rss_mib": 98.7890625,
+    "current_rss_mib": 98.7890625,
+    "maximum_likelihood_difference": 0.0
+  },
+  {
+    "taxa": 100,
+    "sites": 5000,
+    "patterns": "varied",
+    "previous_seconds": 70.13892694597598,
+    "current_seconds": 51.43596918700496,
+    "reduction_percent": 26.66558867285901,
+    "previous_rss_mib": 209.58984375,
+    "current_rss_mib": 296.89453125,
+    "maximum_likelihood_difference": 0.0
+  }
+]

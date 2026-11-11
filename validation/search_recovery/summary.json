@@ -1,0 +1,567 @@
+{
+  "coverage": [
+    {
+      "scenario": "ladder_gamma",
+      "seed": 29,
+      "topologies": 105,
+      "failed_fits": 0
+    },
+    {
+      "scenario": "short_internal",
+      "seed": 19,
+      "topologies": 105,
+      "failed_fits": 0
+    },
+    {
+      "scenario": "short_internal",
+      "seed": 7,
+      "topologies": 105,
+      "failed_fits": 0
+    },
+    {
+      "scenario": "unequal_gamma",
+      "seed": 19,
+      "topologies": 105,
+      "failed_fits": 0
+    },
+    {
+      "scenario": "unequal_gamma",
+      "seed": 7,
+      "topologies": 105,
+      "failed_fits": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "case": [
+        6,
+        "ladder_gamma",
+        29,
+        "bionj",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "ladder_gamma",
+        29,
+        "random",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "ladder_gamma",
+        29,
+        "saved",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "short_internal",
+        7,
+        "bionj",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "short_internal",
+        7,
+        "random",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "short_internal",
+        19,
+        "bionj",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "short_internal",
+        19,
+        "random",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "unequal_gamma",
+        7,
+        "bionj",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "unequal_gamma",
+        7,
+        "random",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "unequal_gamma",
+        19,
+        "bionj",
+        1
+      ],
+      "gain": 6.821210263296962e-13,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        6,
+        "unequal_gamma",
+        19,
+        "random",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        12,
+        "ladder_gamma",
+        29,
+        "bionj",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        12,
+        "ladder_gamma",
+        29,
+        "random",
+        1
+      ],
+      "gain": -18.291714815377645,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        12,
+        "short_internal",
+        7,
+        "bionj",
+        1
+      ],
+      "gain": -1.747290442431222,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        12,
+        "short_internal",
+        7,
+        "bionj",
+        3
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        12,
+        "short_internal",
+        7,
+        "random",
+        1
+      ],
+      "gain": -5.84427747321206,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        12,
+        "short_internal",
+        7,
+        "random",
+        3
+      ],
+      "gain": -1.005633843515625,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        12,
+        "short_internal",
+        19,
+        "bionj",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        12,
+        "short_internal",
+        19,
+        "random",
+        1
+      ],
+      "gain": -18.36254869817003,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        12,
+        "unequal_gamma",
+        7,
+        "bionj",
+        1
+      ],
+      "gain": -0.10718796372270845,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        12,
+        "unequal_gamma",
+        7,
+        "bionj",
+        3
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        12,
+        "unequal_gamma",
+        7,
+        "random",
+        1
+      ],
+      "gain": -22.662788613768726,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        12,
+        "unequal_gamma",
+        7,
+        "random",
+        3
+      ],
+      "gain": -5.486596439865934,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        12,
+        "unequal_gamma",
+        19,
+        "bionj",
+        1
+      ],
+      "gain": 0.0,
+      "outcome": "tie"
+    },
+    {
+      "case": [
+        12,
+        "unequal_gamma",
+        19,
+        "random",
+        1
+      ],
+      "gain": -6.606111900931182,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        30,
+        "short_internal",
+        7,
+        "bionj",
+        1
+      ],
+      "gain": -0.769202288201086,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        30,
+        "short_internal",
+        7,
+        "random",
+        1
+      ],
+      "gain": -5.842441187726763,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        30,
+        "unequal_gamma",
+        7,
+        "bionj",
+        1
+      ],
+      "gain": -3.1631617388511586,
+      "outcome": "loss"
+    },
+    {
+      "case": [
+        30,
+        "unequal_gamma",
+        7,
+        "random",
+        1
+      ],
+      "gain": -9.259392745480454,
+      "outcome": "loss"
+    }
+  ],
+  "diagnoses": [
+    {
+      "file": "6-ladder_gamma-29-bionj-screened.json",
+      "reference_gap": 6.821210263296962e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-ladder_gamma-29-random-screened.json",
+      "reference_gap": 4.547473508864641e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-ladder_gamma-29-saved-screened.json",
+      "reference_gap": 1.0044191701394993,
+      "reference_matched": false,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "neighbors": [
+        {
+          "edge": [
+            6,
+            9
+          ],
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "local_gain": -3.7302525895134977,
+          "full_gain": -3.6634391625765375,
+          "screened_out": true,
+          "missed_improvement": false,
+          "missed_above_numerical_margin": false,
+          "warnings": []
+        },
+        {
+          "edge": [
+            6,
+            9
+          ],
+          "order": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "local_gain": -3.730252589513384,
+          "full_gain": -3.6634391625783564,
+          "screened_out": true,
+          "missed_improvement": false,
+          "missed_above_numerical_margin": false,
+          "warnings": []
+        },
+        {
+          "edge": [
+            7,
+            9
+          ],
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "local_gain": -0.7783705268617496,
+          "full_gain": -0.7766351650964225,
+          "screened_out": true,
+          "missed_improvement": false,
+          "missed_above_numerical_margin": false,
+          "warnings": []
+        },
+        {
+          "edge": [
+            7,
+            9
+          ],
+          "order": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "local_gain": -0.8094315945568269,
+          "full_gain": -0.8078863339497957,
+          "screened_out": true,
+          "missed_improvement": false,
+          "missed_above_numerical_margin": false,
+          "warnings": []
+        },
+        {
+          "edge": [
+            8,
+            9
+          ],
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "local_gain": -1.242526714479709,
+          "full_gain": -1.2356886186313432,
+          "screened_out": true,
+          "missed_improvement": false,
+          "missed_above_numerical_margin": false,
+          "warnings": []
+        },
+        {
+          "edge": [
+            8,
+            9
+          ],
+          "order": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "local_gain": -2.1334976077404235,
+          "full_gain": -2.1261937452936763,
+          "screened_out": true,
+          "missed_improvement": false,
+          "missed_above_numerical_margin": false,
+          "warnings": []
+        }
+      ],
+      "reference_neighbor_gain": -0.7766351650951719,
+      "classification": "inferior_nni_optimum"
+    },
+    {
+      "file": "6-short_internal-19-bionj-screened.json",
+      "reference_gap": 9.094947017729282e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-short_internal-19-random-screened.json",
+      "reference_gap": 4.547473508864641e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-short_internal-7-bionj-screened.json",
+      "reference_gap": 4.547473508864641e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-short_internal-7-random-screened.json",
+      "reference_gap": 9.094947017729282e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-unequal_gamma-19-bionj-screened.json",
+      "reference_gap": 4.547473508864641e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-unequal_gamma-19-random-screened.json",
+      "reference_gap": -2.2737367544323206e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-unequal_gamma-7-bionj-screened.json",
+      "reference_gap": -2.2737367544323206e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    },
+    {
+      "file": "6-unequal_gamma-7-random-screened.json",
+      "reference_gap": 6.821210263296962e-13,
+      "reference_matched": true,
+      "coverage": 105,
+      "stop": "no_improving_nni",
+      "errors": [],
+      "classification": "reference_matched"
+    }
+  ]
+}

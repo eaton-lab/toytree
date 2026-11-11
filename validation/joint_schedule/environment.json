@@ -1,0 +1,22 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "threads": 1,
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/joint_schedule/first_verified.py": "238d96d789d04223d00721af7043b534b67dd53284eb77c8d2090fe4f5ace0ba",
+    "/home/deren/Documents/tools/toytree/validation/joint_schedule/benchmark.py": "5ae959da282b53e606ddfbcfe1bf0fc23221d8a856450adb2c1912673faf02ee",
+    "/home/deren/Documents/tools/toytree/validation/joint_schedule/prototype_benchmark.py": "133e950061f7df37d4b930079060336c43d9818f490ee50754d0775cd1957451",
+    "/home/deren/Documents/tools/toytree/validation/joint_schedule/check.py": "f82be6b21429a092a267b510954c922a34754d4a40a90da23db2840e877a84ee",
+    "/home/deren/Documents/tools/toytree/validation/joint_schedule/trace.py": "69cbf899a134992afd5267902b1a3de735346ec30fc11f5bc041ffaebf287b47",
+    "/home/deren/Documents/tools/toytree/validation/joint_schedule/history.py": "3888b9fba54f09c65f2c6336133b7157fe6a1d29a318c453da0d870fb35869a9",
+    "/home/deren/Documents/tools/toytree/validation/joint_schedule/quality.py": "cdcace812fa946cccf5d5a579f026bebcf1804321ab0eba6cc6ba268b0b3f1dc",
+    "toytree/infer/src/_sequence_parameters.py": "5cee8454f0e532c6cd72b72b4dd857668c635ebee1a816da00dff9d176aac9fa",
+    "tests/infer/test_joint_start_policy.py": "4cde4c2606f40b2754616f0a95825f56910ec8f9363fd54749187fffa1290ed6"
+  }
+}

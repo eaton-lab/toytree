@@ -1,0 +1,16 @@
+[
+  {
+    "experiment": "production.json",
+    "dataset": "woodmouse",
+    "reference": 0.16882984299445525,
+    "compiled": 0.1687788349809125,
+    "ratio": 0.9996978732394817
+  },
+  {
+    "experiment": "production.json",
+    "dataset": "laurasiatherian",
+    "reference": 0.8846813309937716,
+    "compiled": 0.9076771889813244,
+    "ratio": 1.0259933799684926
+  }
+]

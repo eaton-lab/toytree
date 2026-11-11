@@ -1,0 +1,79 @@
+[
+  {
+    "file": "neighbors-current-18.json",
+    "config": {
+      "task": "neighbors",
+      "implementation": "current",
+      "n": 30,
+      "first": 18
+    },
+    "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py', 'worker', '{\"task\": \"neighbors\", \"implementation\": \"current\", \"n\": 30, \"first\": 18}']' returned non-zero exit status 1.",
+    "stderr": "  File \"/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py\", line 33\n    ids = np.flatnonzero(d[\"interior\"])\n    ^\nIndentationError: expected an indented block after function definition on line 32\n"
+  },
+  {
+    "file": "neighbors-current-27.json",
+    "config": {
+      "task": "neighbors",
+      "implementation": "current",
+      "n": 30,
+      "first": 27
+    },
+    "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py', 'worker', '{\"task\": \"neighbors\", \"implementation\": \"current\", \"n\": 30, \"first\": 27}']' returned non-zero exit status 1.",
+    "stderr": "  File \"/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py\", line 33\n    ids = np.flatnonzero(d[\"interior\"])\n    ^\nIndentationError: expected an indented block after function definition on line 32\n"
+  },
+  {
+    "file": "neighbors-current-9.json",
+    "config": {
+      "task": "neighbors",
+      "implementation": "current",
+      "n": 30,
+      "first": 9
+    },
+    "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py', 'worker', '{\"task\": \"neighbors\", \"implementation\": \"current\", \"n\": 30, \"first\": 9}']' returned non-zero exit status 1.",
+    "stderr": "  File \"/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py\", line 33\n    ids = np.flatnonzero(d[\"interior\"])\n    ^\nIndentationError: expected an indented block after function definition on line 32\n"
+  },
+  {
+    "file": "neighbors-current-36.json",
+    "config": {
+      "task": "neighbors",
+      "implementation": "current",
+      "n": 30,
+      "first": 36
+    },
+    "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py', 'worker', '{\"task\": \"neighbors\", \"implementation\": \"current\", \"n\": 30, \"first\": 36}']' returned non-zero exit status 1.",
+    "stderr": "  File \"/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py\", line 33\n    ids = np.flatnonzero(d[\"interior\"])\n    ^\nIndentationError: expected an indented block after function definition on line 32\n"
+  },
+  {
+    "file": "neighbors-legacy-45.json",
+    "config": {
+      "task": "neighbors",
+      "implementation": "legacy",
+      "n": 30,
+      "first": 45
+    },
+    "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py', 'worker', '{\"task\": \"neighbors\", \"implementation\": \"legacy\", \"n\": 30, \"first\": 45}']' returned non-zero exit status 1.",
+    "stderr": "  File \"/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py\", line 33\n    ids = np.flatnonzero(d[\"interior\"])\n    ^\nIndentationError: expected an indented block after function definition on line 32\n"
+  },
+  {
+    "file": "neighbors-current-0.json",
+    "config": {
+      "task": "neighbors",
+      "implementation": "current",
+      "n": 30,
+      "first": 0
+    },
+    "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py', 'worker', '{\"task\": \"neighbors\", \"implementation\": \"current\", \"n\": 30, \"first\": 0}']' returned non-zero exit status 1.",
+    "stderr": "  File \"/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py\", line 33\n    ids = np.flatnonzero(d[\"interior\"])\n    ^\nIndentationError: expected an indented block after function definition on line 32\n"
+  },
+  {
+    "file": "neighbors-current-45.json",
+    "config": {
+      "task": "neighbors",
+      "implementation": "current",
+      "n": 30,
+      "first": 45
+    },
+    "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py', 'worker', '{\"task\": \"neighbors\", \"implementation\": \"current\", \"n\": 30, \"first\": 45}']' returned non-zero exit status 1.",
+    "stderr": "  File \"/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py\", line 33\n    ids = np.flatnonzero(d[\"interior\"])\n    ^\nIndentationError: expected an indented block after function definition on line 32\n"
+  }
+]

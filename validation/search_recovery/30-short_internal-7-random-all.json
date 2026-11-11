@@ -1,0 +1,28 @@
+{
+  "score": -4247.235318525427,
+  "tree": "(((r0:0.12818394103082784,(r14:0.10218733126794555,((r16:0.055324861513081101,(r25:0.11118195052827595,(r3:0.092096424379754266,(r19:0.09209673169698189,(r28:0.076422293498894553,(r8:0.11530377235892814,r26:0.13438079651291529):0):0.0044216950517123581):0):0):0):0,(r23:0.062536458371947878,r21:0.080874785247603706):0):0.0078157552964173774):0):0,((((r22:0.10093995761746558,(r11:0.16397331184683475,r15:0.18794107521145825):0.0019628421530971337):0,(r9:0.12156518513853408,(r2:0.13741106451868587,r17:0.089585663028618298):0):0):0,(r27:0.085838804124107104,(r7:0.073483137780103638,((r5:0.12682167672051839,r24:0.092092998458947833):0,(r10:0.10733579849077192,r12:0.13078129902492264):0):0):0.0022306516148777808):0):0,(r18:0.12812141959438467,(r1:0.086394868707365138,r6:0.067743105886149291):0.0081262738628642001):0):0):0,(r20:0.06206741533483405,r13:0.13182406117677678):0.0017407433881354581,(r4:0.086045765742962396,r29:0.092304869267633302):0.0010282615757108524);",
+  "topology": "67aa67fde2357caaaa21320ce33c4240",
+  "rf": 1.0,
+  "proposals": 54,
+  "full_refits": 40,
+  "proposal_limit": 180,
+  "refit_limit": 40,
+  "stop": "max_refits",
+  "run_stops": [
+    "max_refits"
+  ],
+  "errors": [],
+  "neighborhood_verified": false,
+  "config": {
+    "n": 30,
+    "scenario": "short_internal",
+    "seed": 7,
+    "start": "random",
+    "strategy": "all"
+  },
+  "seconds": 7.918446636002045,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6",
+    "Sequence topology search stopped: max_refits; returning best verified tree."
+  ]
+}

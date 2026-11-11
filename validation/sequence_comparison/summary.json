@@ -1,0 +1,87 @@
+{
+  "study": {
+    "JC69": {
+      "comparisons": 3,
+      "failures": 0,
+      "winners": {
+        "AIC": {
+          "JC69": 3
+        },
+        "AICc": {
+          "JC69": 3
+        },
+        "BIC": {
+          "JC69": 3
+        }
+      }
+    },
+    "HKY85": {
+      "comparisons": 3,
+      "failures": 0,
+      "winners": {
+        "AIC": {
+          "HKY85": 3
+        },
+        "AICc": {
+          "HKY85": 3
+        },
+        "BIC": {
+          "HKY85": 3
+        }
+      }
+    },
+    "HKY85+G": {
+      "comparisons": 3,
+      "failures": 0,
+      "winners": {
+        "AIC": {
+          "HKY85+G": 3
+        },
+        "AICc": {
+          "HKY85+G": 3
+        },
+        "BIC": {
+          "HKY85+G": 3
+        }
+      }
+    },
+    "GTR+G": {
+      "comparisons": 3,
+      "failures": 0,
+      "winners": {
+        "AIC": {
+          "GTR+G": 3
+        },
+        "AICc": {
+          "GTR+G": 3
+        },
+        "BIC": {
+          "TN93+G": 2,
+          "GTR+G": 1
+        }
+      }
+    }
+  },
+  "benchmarks": [
+    {
+      "taxa": 4,
+      "repetitions": 3,
+      "failures": 0,
+      "incomplete": 0,
+      "median_seconds": 1.6285860920324922,
+      "peak_rss_mib": 95.23828125
+    },
+    {
+      "taxa": 30,
+      "repetitions": 3,
+      "failures": 0,
+      "incomplete": 0,
+      "median_seconds": 72.15410361799877,
+      "peak_rss_mib": 99.08203125
+    }
+  ],
+  "candidate_fits": 144,
+  "failed_fits": 0,
+  "boundary_fits": 30,
+  "locally_flat_fits": 0
+}

@@ -1,0 +1,42 @@
+{
+  "woodmouse": {
+    "nseqs": 15,
+    "nsites": 965,
+    "non_acgt_fraction": 0.007253886010362694,
+    "symbols": {
+      "A": 4405,
+      "C": 3755,
+      "G": 1811,
+      "N": 105,
+      "T": 4399
+    },
+    "mean_pairwise_p": 0.013167440511353407,
+    "max_pairwise_p": 0.02185792349726776
+  },
+  "yeast": {
+    "nseqs": 8,
+    "nsites": 2000,
+    "non_acgt_fraction": 0.0,
+    "symbols": {
+      "A": 4105,
+      "C": 3430,
+      "G": 3256,
+      "T": 5209
+    },
+    "mean_pairwise_p": 0.2648392857142857,
+    "max_pairwise_p": 0.404
+  },
+  "laurasiatherian": {
+    "nseqs": 20,
+    "nsites": 3179,
+    "non_acgt_fraction": 0.0,
+    "symbols": {
+      "A": 21119,
+      "C": 12738,
+      "G": 13016,
+      "T": 16707
+    },
+    "mean_pairwise_p": 0.14757702687041604,
+    "max_pairwise_p": 0.21579112928593897
+  }
+}

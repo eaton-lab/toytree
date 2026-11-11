@@ -1,0 +1,8 @@
+{
+  "toytree/infer/src/_sequence_parameters.py": "944d753cd115e9f26f2193553f08ca44a6969f0ec9d57af641a58025b7e1b954",
+  "toytree/infer/src/_sequence_verification.py": "c1618d66d4ad6e7da8e3fc9ccd6b6dd635ad7d8d3920940bb009098338a6a2a7",
+  "toytree/infer/src/sequence_tree.py": "e27e753527c0206edbf9b86523aadeb684b9fe10c00b54e5579b766c876f040e",
+  "validation/joint_fit_reliability/reference.py": "5f5ace19db154d492ac6b36a53631d0073f8faec3fdbdb362fb38358cf9ce739",
+  "toytree/infer/src/sequence_joint_search.py": "e8f3232f740b7a33c0dd03cc86f1aef23c6a2e67b730c959269d95a95f186d22",
+  "tests/infer/test_joint_verification.py": "0b0909bef2116a8b544d4543ffb9db8f8b931a858682672b7f797cbf2e89ee01"
+}

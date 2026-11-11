@@ -1,0 +1,19 @@
+{
+  "validation/inference_performance/reference/sequence_workflow.py": "fac55c440b1ab778a31bb590f4ea0c2ffcd4c8257145818810b3d50ce66a93b5",
+  "validation/inference_performance/reference/distance_fit.py": "509a424ada837d853db36da0ef197a0669110ca2f9c1d6f8a17ae9171b8b7c36",
+  "validation/inference_performance/reference/upgma.py": "b9102fa4c439c5bb5d570b96e8ca24133ab73289088dd7403c9e6d54e054fe5e",
+  "validation/inference_performance/reference/sequence_bootstrap.py": "0d7624d8e7f08836d5e9cb47f6217dae23ec5f4c9e1ef65c503fc8cde4d1cf14",
+  "validation/inference_performance/reference/_distance_inference.py": "9dd263298a64641e9adaffd6d47e8255e24dda95803ba703b9ff2526076dc9f4",
+  "validation/inference_performance/reference/distance_diagnostics.py": "2d8a4247304fd5a9a6a4122ffc9dac3a00b8530f717476f484d6fc52d6870512",
+  "validation/inference_performance/reference/sequence_distance.py": "5e899391161bcadd09359e9480f7c3d0a848f29452d1fd79149ad478b64258c1",
+  "validation/inference_performance/reference/sequence_likelihood.py": "f12bf367cf12b7e2a37c9457f71b4e7011f9c88b00dcbdcbde39f6cfc128cc54",
+  "toytree/infer/src/_distance_inference.py": "6b8abb24db96b4ae763488df3005ef4b0b016979479645e8a10654de90bf184b",
+  "toytree/infer/src/_prepared_alignment.py": "35db91c495b000fcabe1300b17c408b0ed574ffd4ccadcc9d374337dfadfe7cf",
+  "toytree/infer/src/sequence_distance.py": "3dafdec7913d5cd3a0ff305388beac3761c93959e126776d418aadb2f996aeaf",
+  "toytree/infer/src/sequence_likelihood.py": "16b58ef8e9be57908958522b38f96d46b41c9f158b8d50d65ea4ea0442e6d76e",
+  "toytree/infer/src/sequence_bootstrap.py": "fa05eb7c2cea4d3bcca9ac47994fef79a4c68b3c7223d672a003887370152378",
+  "toytree/infer/src/sequence_workflow.py": "6fb2387797d08c9bb9b4eb21cadd0ba5acaadca354ad196e85fb918be1e0e604",
+  "toytree/infer/src/distance_fit.py": "311caa3c4ad21683887f0824e1de91be8f36ec64c72cba1feb50c8ff18879f07",
+  "toytree/infer/src/distance_diagnostics.py": "04a8d363211ad27fff310eb45c3da91d238ad18a0276a36041a877016878425c",
+  "toytree/infer/src/upgma.py": "2b0adb00e8a099ce8edcd8a2108b44949164f49879ca8569eae3ef82d0108bbf"
+}

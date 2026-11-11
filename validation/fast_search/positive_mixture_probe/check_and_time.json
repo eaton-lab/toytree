@@ -1,0 +1,128 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "rep": 0,
+    "mode": "vector",
+    "seconds": 0.01576852099969983,
+    "probes": 591
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.01565214100992307,
+    "probes": 591
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.01555784500669688,
+    "probes": 591
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 1,
+    "mode": "vector",
+    "seconds": 0.015463648014701903,
+    "probes": 591
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 2,
+    "mode": "vector",
+    "seconds": 0.015403689001686871,
+    "probes": 591
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.015585684042889625,
+    "probes": 591
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 0,
+    "mode": "vector",
+    "seconds": 0.0795525920111686,
+    "probes": 2991
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.07948303903685883,
+    "probes": 2991
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.0796962070162408,
+    "probes": 2991
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 1,
+    "mode": "vector",
+    "seconds": 0.07939443597570062,
+    "probes": 2991
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 2,
+    "mode": "vector",
+    "seconds": 0.079040921991691,
+    "probes": 2991
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.07958032604074106,
+    "probes": 2991
+  },
+  {
+    "dataset": "gtr-500-29",
+    "rep": 0,
+    "mode": "vector",
+    "seconds": 0.2096468250383623,
+    "probes": 2991
+  },
+  {
+    "dataset": "gtr-500-29",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.6268989270320162,
+    "probes": 2991
+  },
+  {
+    "dataset": "gtr-500-29",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.6269512810395099,
+    "probes": 2991
+  },
+  {
+    "dataset": "gtr-500-29",
+    "rep": 1,
+    "mode": "vector",
+    "seconds": 0.2093267380259931,
+    "probes": 2991
+  },
+  {
+    "dataset": "gtr-500-29",
+    "rep": 2,
+    "mode": "vector",
+    "seconds": 0.20979201199952513,
+    "probes": 2991
+  },
+  {
+    "dataset": "gtr-500-29",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.696154834004119,
+    "probes": 2991
+  }
+]

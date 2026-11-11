@@ -1,0 +1,11 @@
+{
+  "dataset": "hky85-500-17",
+  "phangorn": "2.12.1",
+  "quartet_sweeps": 2988,
+  "likelihood_points": 68285,
+  "first_derivative_points": 51855,
+  "final_variance_points": 14940,
+  "unmodified_reference_exact_match": true,
+  "source_sha256": "d4a2111d63cf2258506bd236bbd112af7b1b0509d992820b612995cfb0255a9b",
+  "instrumented_runtime_is_not_a_benchmark": true
+}

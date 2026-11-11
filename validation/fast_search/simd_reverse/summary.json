@@ -1,0 +1,37 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "original": 0.03481509833363816,
+    "bounded": 0.03263179232211163,
+    "saving": 0.06271147048339754
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": true,
+    "original": 0.11779858800582588,
+    "bounded": 0.11070781267092873,
+    "saving": 0.06019406051409093
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "original": 0.00830228665533165,
+    "bounded": 0.007643475003230075,
+    "saving": 0.07935303603116295
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "original": 0.024616829662894208,
+    "bounded": 0.022526966330284875,
+    "saving": 0.08489571407968333
+  },
+  {
+    "dataset": "hky85-500-17",
+    "gradient": true,
+    "original": 0.04044641133320207,
+    "bounded": 0.03706902601212884,
+    "saving": 0.08350271902369666
+  }
+]

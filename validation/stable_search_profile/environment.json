@@ -1,0 +1,19 @@
+{
+  "decision": "candidate rejected; production scalar kernel restored",
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "numba": "0.61.0",
+  "threads": 1,
+  "hashes": {
+    "validation/stable_search_profile/benchmark.py": "71283e8742522eef2e5bf649c050f022146267d427da2231e81f410ca33287c1",
+    "validation/stable_search_profile/profile_search.py": "78f7ec9b008c87a66dda1e647f5fbebfcbb591442cd15f494a6bdd7e255464d0",
+    "validation/stable_search_profile/check.py": "b1919f57a48dd33d45d92c339980baa06a3bfe00012d282d5f19573cdbeb0197",
+    "validation/stable_search_profile/candidate_coordinate.py": "3b73129421464e6cae0737699bf5f6edeb9fe143b26a0b47a133a11822ff2aff",
+    "validation/stable_search_profile/scalar.py": "9d8e08c6b8ffa029a5e36353ecc8ea4d9a4d5440e262ddfbef84f0e91f667218",
+    "validation/stable_search_profile/fixed.py": "c59d0c877dcb442ae6700feb1224af300f4245c51f2cd241bceac3f957d6066d",
+    "validation/stable_search_profile/reference_coordinate.py": "9aac5702e1779e4effb0b7988937cee15e8586e326e309191c4f8817e92d71e0",
+    "validation/stable_search_profile/test_scalar_preparation.py": "f2a48ca534c9cbb6bfcca1bb3f7181b3a31deef9d1b811c784f7ecf45ba54475",
+    "toytree/infer/src/_sequence_coordinate_numba.py": "9aac5702e1779e4effb0b7988937cee15e8586e326e309191c4f8817e92d71e0"
+  }
+}

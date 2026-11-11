@@ -1,0 +1,436 @@
+{
+  "exhaustive": [
+    {
+      "seed": 0,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 7,
+      "seconds": 0.007623963989317417
+    },
+    {
+      "seed": 0,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 50,
+      "seconds": 0.07660609402228147
+    },
+    {
+      "seed": 1,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 1,
+      "score": 11,
+      "gap": 1,
+      "evaluations": 15,
+      "seconds": 0.034369737026281655
+    },
+    {
+      "seed": 1,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 1,
+      "score": 11,
+      "gap": 1,
+      "evaluations": 65,
+      "seconds": 0.0799531220109202
+    },
+    {
+      "seed": 2,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 11,
+      "gap": 1,
+      "evaluations": 11,
+      "seconds": 0.010580274974927306
+    },
+    {
+      "seed": 2,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 70,
+      "seconds": 0.09296978800557554
+    },
+    {
+      "seed": 3,
+      "nstarts": 1,
+      "optimum": 8,
+      "optimal_topologies": 1,
+      "score": 8,
+      "gap": 0,
+      "evaluations": 7,
+      "seconds": 0.006504783988930285
+    },
+    {
+      "seed": 3,
+      "nstarts": 10,
+      "optimum": 8,
+      "optimal_topologies": 1,
+      "score": 8,
+      "gap": 0,
+      "evaluations": 71,
+      "seconds": 0.08082468103384599
+    },
+    {
+      "seed": 4,
+      "nstarts": 1,
+      "optimum": 9,
+      "optimal_topologies": 4,
+      "score": 13,
+      "gap": 4,
+      "evaluations": 7,
+      "seconds": 0.007668167992960662
+    },
+    {
+      "seed": 4,
+      "nstarts": 10,
+      "optimum": 9,
+      "optimal_topologies": 4,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 64,
+      "seconds": 0.07243525999365374
+    },
+    {
+      "seed": 5,
+      "nstarts": 1,
+      "optimum": 11,
+      "optimal_topologies": 12,
+      "score": 12,
+      "gap": 1,
+      "evaluations": 11,
+      "seconds": 0.010586449992842972
+    },
+    {
+      "seed": 5,
+      "nstarts": 10,
+      "optimum": 11,
+      "optimal_topologies": 12,
+      "score": 11,
+      "gap": 0,
+      "evaluations": 63,
+      "seconds": 0.08088508900254965
+    },
+    {
+      "seed": 6,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 18,
+      "seconds": 0.01708023902028799
+    },
+    {
+      "seed": 6,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 60,
+      "seconds": 0.07348224602174014
+    },
+    {
+      "seed": 7,
+      "nstarts": 1,
+      "optimum": 11,
+      "optimal_topologies": 14,
+      "score": 11,
+      "gap": 0,
+      "evaluations": 15,
+      "seconds": 0.01417746499646455
+    },
+    {
+      "seed": 7,
+      "nstarts": 10,
+      "optimum": 11,
+      "optimal_topologies": 14,
+      "score": 11,
+      "gap": 0,
+      "evaluations": 65,
+      "seconds": 0.096070711966604
+    },
+    {
+      "seed": 8,
+      "nstarts": 1,
+      "optimum": 9,
+      "optimal_topologies": 1,
+      "score": 11,
+      "gap": 2,
+      "evaluations": 18,
+      "seconds": 0.0187804929446429
+    },
+    {
+      "seed": 8,
+      "nstarts": 10,
+      "optimum": 9,
+      "optimal_topologies": 1,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 64,
+      "seconds": 0.09563647100003436
+    },
+    {
+      "seed": 9,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 1,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 14,
+      "seconds": 0.013866557972505689
+    },
+    {
+      "seed": 9,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 1,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 74,
+      "seconds": 0.07401285297237337
+    },
+    {
+      "seed": 10,
+      "nstarts": 1,
+      "optimum": 9,
+      "optimal_topologies": 2,
+      "score": 12,
+      "gap": 3,
+      "evaluations": 11,
+      "seconds": 0.010845030017662793
+    },
+    {
+      "seed": 10,
+      "nstarts": 10,
+      "optimum": 9,
+      "optimal_topologies": 2,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 73,
+      "seconds": 0.12135375302750617
+    },
+    {
+      "seed": 11,
+      "nstarts": 1,
+      "optimum": 8,
+      "optimal_topologies": 1,
+      "score": 13,
+      "gap": 5,
+      "evaluations": 11,
+      "seconds": 0.01095253904350102
+    },
+    {
+      "seed": 11,
+      "nstarts": 10,
+      "optimum": 8,
+      "optimal_topologies": 1,
+      "score": 8,
+      "gap": 0,
+      "evaluations": 72,
+      "seconds": 0.10048028704477474
+    },
+    {
+      "seed": 12,
+      "nstarts": 1,
+      "optimum": 9,
+      "optimal_topologies": 2,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 11,
+      "seconds": 0.009893439942970872
+    },
+    {
+      "seed": 12,
+      "nstarts": 10,
+      "optimum": 9,
+      "optimal_topologies": 2,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 74,
+      "seconds": 0.10728005797136575
+    },
+    {
+      "seed": 13,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 11,
+      "gap": 1,
+      "evaluations": 15,
+      "seconds": 0.014269800973124802
+    },
+    {
+      "seed": 13,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 74,
+      "seconds": 0.08480762399267405
+    },
+    {
+      "seed": 14,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 6,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 11,
+      "seconds": 0.010341609944589436
+    },
+    {
+      "seed": 14,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 6,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 70,
+      "seconds": 0.07452492997981608
+    },
+    {
+      "seed": 15,
+      "nstarts": 1,
+      "optimum": 9,
+      "optimal_topologies": 1,
+      "score": 11,
+      "gap": 2,
+      "evaluations": 11,
+      "seconds": 0.010415318014565855
+    },
+    {
+      "seed": 15,
+      "nstarts": 10,
+      "optimum": 9,
+      "optimal_topologies": 1,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 75,
+      "seconds": 0.10269473900552839
+    },
+    {
+      "seed": 16,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 3,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 22,
+      "seconds": 0.02075957099441439
+    },
+    {
+      "seed": 16,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 3,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 81,
+      "seconds": 0.09570952598005533
+    },
+    {
+      "seed": 17,
+      "nstarts": 1,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 18,
+      "seconds": 0.01735627098241821
+    },
+    {
+      "seed": 17,
+      "nstarts": 10,
+      "optimum": 10,
+      "optimal_topologies": 4,
+      "score": 10,
+      "gap": 0,
+      "evaluations": 62,
+      "seconds": 0.08983980800257996
+    },
+    {
+      "seed": 18,
+      "nstarts": 1,
+      "optimum": 9,
+      "optimal_topologies": 1,
+      "score": 12,
+      "gap": 3,
+      "evaluations": 11,
+      "seconds": 0.010399946011602879
+    },
+    {
+      "seed": 18,
+      "nstarts": 10,
+      "optimum": 9,
+      "optimal_topologies": 1,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 80,
+      "seconds": 0.10320038301870227
+    },
+    {
+      "seed": 19,
+      "nstarts": 1,
+      "optimum": 9,
+      "optimal_topologies": 2,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 14,
+      "seconds": 0.01370700797997415
+    },
+    {
+      "seed": 19,
+      "nstarts": 10,
+      "optimum": 9,
+      "optimal_topologies": 2,
+      "score": 9,
+      "gap": 0,
+      "evaluations": 70,
+      "seconds": 0.0986303060199134
+    }
+  ],
+  "benchmarks": [
+    {
+      "ntips": 10,
+      "characters": 23,
+      "score": 40,
+      "seconds": 0.2260137170087546,
+      "evaluations": 207,
+      "completed_starts": 3,
+      "stopping_reason": "nni_local_optima",
+      "warnings": 0
+    },
+    {
+      "ntips": 20,
+      "characters": 61,
+      "score": 153,
+      "seconds": 3.824168346996885,
+      "evaluations": 1556,
+      "completed_starts": 3,
+      "stopping_reason": "nni_local_optima",
+      "warnings": 0
+    },
+    {
+      "ntips": 30,
+      "characters": 99,
+      "score": 312,
+      "seconds": 9.374152802978642,
+      "evaluations": 2000,
+      "completed_starts": 1,
+      "stopping_reason": "evaluation_budget",
+      "warnings": 1
+    }
+  ]
+}

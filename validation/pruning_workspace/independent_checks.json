@@ -1,0 +1,146 @@
+[
+  {
+    "file": "fit100-numba-0.json",
+    "status": "verified",
+    "reference_score": -129490.54718548874,
+    "difference": 0.0
+  },
+  {
+    "file": "fit100-numba-1.json",
+    "status": "verified",
+    "reference_score": -129490.54718548874,
+    "difference": 0.0
+  },
+  {
+    "file": "fit100-numba-2.json",
+    "status": "verified",
+    "reference_score": -129490.54718548874,
+    "difference": 0.0
+  },
+  {
+    "file": "fit100-numpy-0.json",
+    "status": "verified",
+    "reference_score": -129490.54718548874,
+    "difference": 0.0
+  },
+  {
+    "file": "fit100-numpy-1.json",
+    "status": "verified",
+    "reference_score": -129490.54718548874,
+    "difference": 0.0
+  },
+  {
+    "file": "fit100-numpy-2.json",
+    "status": "verified",
+    "reference_score": -129490.54718548874,
+    "difference": 0.0
+  },
+  {
+    "file": "gamma30-numba-0.json",
+    "status": "verified",
+    "reference_score": -37387.1211123414,
+    "difference": 0.0
+  },
+  {
+    "file": "gamma30-numba-1.json",
+    "status": "verified",
+    "reference_score": -37387.1211123414,
+    "difference": 0.0
+  },
+  {
+    "file": "gamma30-numba-2.json",
+    "status": "verified",
+    "reference_score": -37387.1211123414,
+    "difference": 0.0
+  },
+  {
+    "file": "gamma30-numpy-0.json",
+    "status": "verified",
+    "reference_score": -37387.12111234139,
+    "difference": 0.0
+  },
+  {
+    "file": "gamma30-numpy-1.json",
+    "status": "verified",
+    "reference_score": -37387.12111234139,
+    "difference": 0.0
+  },
+  {
+    "file": "gamma30-numpy-2.json",
+    "status": "verified",
+    "reference_score": -37387.12111234139,
+    "difference": 0.0
+  },
+  {
+    "file": "laurasiatherian-numba-0.json",
+    "status": "verified",
+    "reference_score": -26738.726494089457,
+    "difference": 1.8189894035458565e-11
+  },
+  {
+    "file": "laurasiatherian-numba-1.json",
+    "status": "verified",
+    "reference_score": -26738.726494089457,
+    "difference": 1.8189894035458565e-11
+  },
+  {
+    "file": "laurasiatherian-numba-2.json",
+    "status": "verified",
+    "reference_score": -26738.726494089457,
+    "difference": 1.8189894035458565e-11
+  },
+  {
+    "file": "laurasiatherian-numpy-0.json",
+    "status": "verified",
+    "reference_score": -26738.726494089467,
+    "difference": 0.0
+  },
+  {
+    "file": "laurasiatherian-numpy-1.json",
+    "status": "verified",
+    "reference_score": -26738.726494089467,
+    "difference": 0.0
+  },
+  {
+    "file": "laurasiatherian-numpy-2.json",
+    "status": "verified",
+    "reference_score": -26738.726494089467,
+    "difference": 0.0
+  },
+  {
+    "file": "woodmouse-numba-0.json",
+    "status": "verified",
+    "reference_score": -1758.4805100422254,
+    "difference": 0.0
+  },
+  {
+    "file": "woodmouse-numba-1.json",
+    "status": "verified",
+    "reference_score": -1758.4805100422254,
+    "difference": 0.0
+  },
+  {
+    "file": "woodmouse-numba-2.json",
+    "status": "verified",
+    "reference_score": -1758.4805100422254,
+    "difference": 0.0
+  },
+  {
+    "file": "woodmouse-numpy-0.json",
+    "status": "verified",
+    "reference_score": -1758.4805100422336,
+    "difference": 0.0
+  },
+  {
+    "file": "woodmouse-numpy-1.json",
+    "status": "verified",
+    "reference_score": -1758.4805100422336,
+    "difference": 0.0
+  },
+  {
+    "file": "woodmouse-numpy-2.json",
+    "status": "verified",
+    "reference_score": -1758.4805100422336,
+    "difference": 0.0
+  }
+]

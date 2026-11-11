@@ -1,0 +1,17 @@
+{
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "scipy": "1.15.1",
+  "ape": "5.8.1",
+  "threads": 1,
+  "hashes": {
+    "toytree/infer/__init__.py": "05cc35175eaf49354d5cdc7548cbb19b4f0739825641a58c484506c82df9dbbe",
+    "toytree/infer/src/sequence_ml_workflow.py": "c7eb7e5bc34f9983dd6ca818f969da953d34b08879f6a1673f5444321e38d985",
+    "toytree/infer/src/sequence_tree.py": "27ae3d4fe21576847b333ae5f533e60610c62cb251ebc384b0db20a055d4f4f1",
+    "validation/inference_release/woodmouse.fasta": "56e5d99bd9929ace3c4f140d2e68d46c7b44e9bc7e9306a299dc7b6abab35f41",
+    "validation/inference_release/pruning_reference.py": "245f724ce89feecf6e1da6a0788f4e60ff555b37950f2844e04ee5019cd9c9ce",
+    "validation/inference_release/study.py": "59bea6876a7c5c04bec53c52d7ab52fd4dd0a968c64663552fd3ddd2af1a09c4",
+    "validation/inference_release/strategies.py": "5b4c634dbb0aa35be770f643f3d920c393e782e3c0cf7216acee62c80f8517ab",
+    "validation/inference_release/benchmark_pruning.py": "102f89738f5245e9f873a04f56b82b9566a19581407fc651fe8bf6565d0c8319"
+  }
+}

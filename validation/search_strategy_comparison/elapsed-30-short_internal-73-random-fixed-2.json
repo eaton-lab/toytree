@@ -1,0 +1,36 @@
+{
+  "status": "deadline",
+  "time_limit": 2,
+  "proposal_limit": 180,
+  "refit_limit": 40,
+  "baseline_peak_rss_mib": 125.0859375,
+  "stop": "elapsed_limit",
+  "complete": false,
+  "captured_warnings": [],
+  "errors": [],
+  "search_seconds": 2.000064208987169,
+  "peak_process_rss_mib": 129.73828125,
+  "proposals": 11,
+  "full_refits": 1,
+  "local_seconds": 0.2792691840440966,
+  "refit_seconds": 1.6845117600169033,
+  "failures": [],
+  "chunks": [],
+  "score": -4479.039784903306,
+  "tree": "(((r27:0.09209720682883217,(r21:0.11885203579662799,(r18:0.098775396803588655,r13:0.12209918524510215):0.00086686337141495928):9.8650220269047088e-05):0,(r26:0.07717138057439471,(((r6:0.10485214475409559,(r4:0.08665276883573024,r14:0.088864509569990424):0):0.015467878195415355,(r22:0.14158304664485463,(r17:0.083400611365925373,(r24:0.10103528487648218,r12:0.1191525419911532):0.0046372486681340698):0.00055187734582695105):0.0010832971727925626):0,(r8:0.085555323972300881,r11:0.10110211024820025):0.018354311038777098):0):0):0,((r9:0.11118014360801785,(r20:0.1268088467099201,r5:0.12680664702219305):0):0,(r16:0.074383913274877825,(r19:0.10204896649597342,r29:0.11609135157934421):0.010550382346328879):0.007324289358140894):0,(((r10:0.084596078765380445,(r28:0.062536758580486865,(r15:0.13874546105930047,r25:0.10348989018202864):0):0):0,(r2:0.1549600596207264,(r23:0.12724078178727125,r7:0.13122359686608495):0.003721589624567949):0):0,(r1:0.081148541269486174,(r0:0.16960220346628016,r3:0.12941921602904888):0):0.034646044268472377):0);",
+  "topology": "0fbae5a4018067f4b6273b66616f5782",
+  "rf": 1.0,
+  "input_hash": "4723a726506df05ce0bf154d24f2c8eaf2711f6848aaf9d97be861b0e5165dbc",
+  "config": {
+    "n": 30,
+    "scenario": "short_internal",
+    "seed": 73,
+    "start": "random",
+    "strategy": "fixed",
+    "budget": "elapsed",
+    "repetition": 2
+  },
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6"
+  ]
+}

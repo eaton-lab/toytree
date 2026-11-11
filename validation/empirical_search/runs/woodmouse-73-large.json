@@ -1,0 +1,114 @@
+{
+  "status": "returned",
+  "score": -1759.4588502638585,
+  "rescored": -1759.4588502638585,
+  "tree": "(((No1114S:0.0099898883326075393,No305:0.0059039284826564748):0.0035501001554917003,((No1007S:0,(No1208S:0.0010470574328498173,No0909S:0.0010444000713842048):0.0010444002830800917):0.0073481722700566117,(No1103S:0.0010458204549355413,No0912S:0.0031393318633456402):3.0580606282963377e-16):0.0021023374063220204):0.0020873019094735882,(No1206S:0.0052734487814849185,No0908S:0.0042129902486213464):0.0010326091712342706,((No0906S:0.0052838488552964039,(No1202S:0.0010430084349004208,No0910S:0.0021008036073783929):0.0021009437439612187):0.0020946910780510891,(No306:3.5136959054874664e-16,(No304:0.0026194570163173966,No0913S:0.0031467798307399644):0.0026126229901349777):0.0020869065761444914):7.0606180781750986e-16);",
+  "topology_id": "885b86909a290ab981af2a655cd7b356",
+  "frequencies": [
+    0.3045351768426628,
+    0.26653940456021774,
+    0.13024234512287167,
+    0.29868307347424783
+  ],
+  "exchangeabilities": [
+    1.0,
+    21.49865259761645,
+    1.0,
+    1.0,
+    21.49865259761645,
+    1.0
+  ],
+  "complete": true,
+  "stop": "coordinate_stall",
+  "neighborhood_verified": true,
+  "joint_neighborhood_verified": false,
+  "proposals": 96,
+  "full_refits": 55,
+  "errors": [],
+  "history": [
+    {
+      "cycle": 0,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -1775.5951996515796,
+      "best_log_likelihood": -1775.5951996515796,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "topology",
+      "accepted": true,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -1759.5020474883634,
+      "best_log_likelihood": -1759.5020474883634,
+      "proposals": 72,
+      "full_refits": 27,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -1759.4588502638585,
+      "best_log_likelihood": -1759.4588502638585,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "topology",
+      "accepted": false,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -1759.4588502638585,
+      "best_log_likelihood": -1759.4588502638585,
+      "proposals": 24,
+      "full_refits": 25,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "parameters",
+      "accepted": false,
+      "status": "fitted",
+      "log_likelihood": -1759.4588502638583,
+      "best_log_likelihood": -1759.4588502638585,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    }
+  ],
+  "case": [
+    "woodmouse",
+    "73",
+    "large"
+  ],
+  "seconds": 21.024731756013352,
+  "options": {
+    "max_evaluations": 1000,
+    "max_refits": 300,
+    "max_cycles": 10,
+    "max_rounds": 30,
+    "verify_neighbors": true,
+    "fit_parameters": [
+      "kappa",
+      "base_frequencies"
+    ],
+    "full": true
+  },
+  "start_tree": "((((No1208S:0.0018842102611032227,No0909S:0.00020638342703659668):0.00063447745293668863,No1007S:0.00040755169967006795):0.0056615831308087818,((No1103S:0.00098142283329536372,No0912S:0.0031925009829788962):0.0011363222642980651,(No1114S:0.0089141864967881429,No305:0.0065616757825194506):0.0029439950159062178):0.0014224136504349979):0.0019911152296224043,(No1206S:0.0049596626152812176,No0908S:0.0044645451549922537):0.00087574170998211734,(((No1202S:0.00082573321296763207,No0910S:0.0023025299250360198):0.0018856301556817558,No0906S:0.0054479454326019743):0.0013034997120474061,(No304:0.0024576794282952369,(No0913S:0.0027742915622858987,No306:0.00058323287738530291):0.0020300181161496925):0.0014759985333083617):0.00038265793821321757);",
+  "start_topology_id": "784419531152c1dfb06424e3660d7575",
+  "warnings": [],
+  "nseqs": 15,
+  "nsites": 965,
+  "non_acgt_fraction": 0.007253886010362694
+}

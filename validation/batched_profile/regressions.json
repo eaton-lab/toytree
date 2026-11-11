@@ -1,0 +1,24 @@
+{
+  "runs": [
+    {
+      "scope": "tests/infer tests/core tests/distance tests/mod/test_root_unroot.py tests/mod/test_rooting_hardening.py",
+      "settings": "compiled pruning and NNI; coordinate branch fitter",
+      "passed": 2749,
+      "skipped": 1,
+      "warnings": 3,
+      "seconds": 72.66,
+      "skip_reason": "Alien-tree tests temporarily disabled pending redesign."
+    },
+    {
+      "scope": "tests/infer",
+      "settings": "default backends",
+      "passed": 2258,
+      "skipped": 1,
+      "warnings": 3,
+      "seconds": 127.07,
+      "skip_reason": "Alien-tree tests temporarily disabled pending redesign."
+    }
+  ],
+  "ruff": "passed for changed production, tests, and validation sources",
+  "threads": 1
+}

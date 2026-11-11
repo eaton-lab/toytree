@@ -1,0 +1,34 @@
+[
+  {
+    "ntips": 30,
+    "seed": 11,
+    "gamma": false,
+    "rf_to_truth": 0,
+    "off": 0.5863182150060311,
+    "compatible": 0.4431672320351936
+  },
+  {
+    "ntips": 30,
+    "seed": 19,
+    "gamma": true,
+    "rf_to_truth": 0,
+    "off": 2.1985498659778386,
+    "compatible": 1.6929695969447494
+  },
+  {
+    "ntips": 100,
+    "seed": 11,
+    "gamma": false,
+    "rf_to_truth": 0,
+    "off": 1.332223506004084,
+    "compatible": 1.441631403984502
+  },
+  {
+    "ntips": 100,
+    "seed": 23,
+    "gamma": false,
+    "rf_to_truth": 0,
+    "off": 2.4132142209564336,
+    "compatible": 1.4099360450054519
+  }
+]

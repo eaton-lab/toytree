@@ -1,0 +1,23 @@
+[
+  {
+    "method": "first_pass",
+    "score": 283,
+    "seconds": 61.56619583797874,
+    "evaluations": 10000,
+    "completed": 9
+  },
+  {
+    "method": "compact_random",
+    "score": 288,
+    "seconds": 0.9214368330431171,
+    "evaluations": 9387,
+    "completed": 10
+  },
+  {
+    "method": "new_default",
+    "score": 251,
+    "seconds": 2.513820509018842,
+    "evaluations": 11187,
+    "completed": 10
+  }
+]

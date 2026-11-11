@@ -1,0 +1,31 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "threads": 1,
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/local.py": "b9ef5afaf3ab0fe90b1d77c0abe2d44758ceb4b3c1e1ec387686d368cb6f53ad",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/production.py": "7a390e57c61e1488884d02375821d3b71c95a0bca98ec1bacde72dfa82baf31c",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/screen.py": "26c2b5810694911ca310e960e739d7310e37ddac67d7da9c95bd053056832aed",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/search.py": "d6139c4f84984ac94441aad4687e65bb3fea17f501905f82496c631cbc977432",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/check.py": "abdcd7c88929d1523d9f93ad672fa70b7bfa36007ec32fb4a9a0d79c8cb0fa28",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/instrument.py": "c17a3e62cbc254c609e02cd62bea027831feee0ded6f7ca3e1214c8c1dedc67b",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/test_kernel.py": "e55fac70de540dae9a12937b92010bba62d0f02d571fb3423f6116d51c7f4792",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/quality.py": "460d7f88d5102e84d0086c6199de5931adcad5bd9195c349188ee29c59528744",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/scaling.py": "d6ee72776cad60958fd200375eb7d4d350217134d9eafcc3c0b83704e349322a",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/candidate.py": "44a8faec11e301abc017190a75df75434fd5f56c9ee45c527be76bead6d69814",
+    "/home/deren/Documents/tools/toytree/validation/quartet_strategy/kernel.py": "517ff6284a5b25f33a22d6779d2f063af2ca2717242ee76a01ccb58bcc681faa",
+    "toytree/infer/src/_sequence_quartet_numba.py": "f035e9a94785bceeb9711bf1530d08e2256c23fc0e4d40533da0d3625c9fafe0",
+    "toytree/infer/src/_sequence_quartet.py": "490551bf8bf03269d764a5ba25a9389a5e2f6cc958ee67f5e2d0726c67445122",
+    "toytree/infer/src/_sequence_nni.py": "d92f3ebe9c2850f94d7dd4a23ce18fb23f9814809f290927be898a981284a09e",
+    "toytree/infer/src/sequence_search.py": "fbf5385345a70cf59da4c96e2b03af8a5098f45a3769a0c409eec168e7067f40",
+    "toytree/infer/src/_sequence_nni_backend.py": "8eb13dcb609a30f63631f6c17edbe8bec692fd247cfd049afbe9191b93934cd2",
+    "tests/infer/test_quartet_kernel.py": "fb22152f6f06db91bd8eeb41d2b05e13ad5f71bf1e55e47d397fbd668602cad8",
+    "tests/infer/test_quartet_screen.py": "33154e47cdc9acf230346793dc91b731767eb2a9504edf001f964f50cd9a5d84"
+  }
+}

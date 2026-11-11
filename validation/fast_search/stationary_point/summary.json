@@ -1,0 +1,14 @@
+[
+  {
+    "gamma": false,
+    "original": 0.1290127679822035,
+    "stationary": 0.1262767700245604,
+    "reduction_percent": 2.120718747791328
+  },
+  {
+    "gamma": true,
+    "original": 0.5329268890200183,
+    "stationary": 0.5357696380233392,
+    "reduction_percent": -0.5334219499692372
+  }
+]

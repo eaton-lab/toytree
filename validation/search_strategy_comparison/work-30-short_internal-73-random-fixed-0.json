@@ -1,0 +1,96 @@
+{
+  "status": "returned",
+  "time_limit": 120,
+  "proposal_limit": 180,
+  "refit_limit": 40,
+  "baseline_peak_rss_mib": 125.49609375,
+  "stop": "max_evaluations",
+  "complete": false,
+  "errors": [],
+  "search_seconds": 4.859134440019261,
+  "peak_process_rss_mib": 138.953125,
+  "proposals": 180,
+  "full_refits": 9,
+  "local_seconds": 2.1356809249846265,
+  "refit_seconds": 1.6662713660043664,
+  "failures": [],
+  "chunks": [
+    {
+      "attempt": 0,
+      "initial_topology": "0fbae5a4018067f4b6273b66616f5782",
+      "duplicate": false,
+      "walk": [],
+      "log_likelihood": -4458.963380805336,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 3,
+      "proposal_limit": 60,
+      "refit_limit": 13,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -4458.963380805336
+    },
+    {
+      "attempt": 1,
+      "initial_topology": "c86c0224cac17e5945edf37c6d7ce5be",
+      "duplicate": false,
+      "walk": [
+        "a0c6f6d5b340dd6e317b46bed7bc5277",
+        "d68b1b8714aff4c060a037e5fbb919b6",
+        "c86c0224cac17e5945edf37c6d7ce5be"
+      ],
+      "log_likelihood": -4448.204105901647,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 3,
+      "proposal_limit": 60,
+      "refit_limit": 13,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -4448.204105901647
+    },
+    {
+      "attempt": 2,
+      "initial_topology": "cefbdf25a80e11ad66d3e8f383105ec6",
+      "duplicate": false,
+      "walk": [
+        "7db4f9f430887ccf6571848387375556",
+        "f7756ca1af2e38c4e83ed0ef7ec6a6af",
+        "cefbdf25a80e11ad66d3e8f383105ec6"
+      ],
+      "log_likelihood": -4441.406839831523,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 3,
+      "proposal_limit": 60,
+      "refit_limit": 13,
+      "budget_scope": "total",
+      "best_log_likelihood": -4441.406839831523
+    }
+  ],
+  "score": -4441.406839831523,
+  "tree": "((((r10:0.08459622171602045,(r15:0.13874425305437713,(r28:0.052740561482414114,r25:0.093660519847337878):0.0097558272117416189):0):0,(r2:0.15496036404150854,(r23:0.12724001926770995,r7:0.13122476902004235):0.0037216465888940528):0):0,(r1:0.08114852910542826,(r0:0.16960222414249126,r3:0.12941921135252199):0):0.034646233201651042):0,(r9:0.11118129290496441,(r20:0.12680763071945084,r5:0.12680689282617297):0):0,((r19:0.10976338940982845,(r29:0.12354548723578244,r16:0.07413765296479545):0.00021395049130795959):0.0088665589964383555,((r13:0.1228698770828838,(r27:0.092097067457074397,(r21:0.10018026408000702,r18:0.08064885128039416):0.019992354984797553):0):0,(r26:0.077171229703345071,(r22:0.1427656326190184,((r24:0.10644660595388758,(r12:0.12289480848190083,r17:0.083821107938495704):0):0.0007856384643069223,((r6:0.078160931914074971,r4:0.059496170078077622):0.035867637067008747,(r14:0.073517933683502429,(r8:0.087103678405844043,r11:0.099223297278580036):0.0010123351544540637):0.0094724766688703364):0.00830927777911992):0):0):0):0):0);",
+  "topology": "a6239d094f700ff3cfdf2570a700a906",
+  "rf": 1.0,
+  "input_hash": "4723a726506df05ce0bf154d24f2c8eaf2711f6848aaf9d97be861b0e5165dbc",
+  "config": {
+    "n": 30,
+    "scenario": "short_internal",
+    "seed": 73,
+    "start": "random",
+    "strategy": "fixed",
+    "budget": "work",
+    "repetition": 0
+  },
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6",
+    "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+  ]
+}

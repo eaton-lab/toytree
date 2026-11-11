@@ -1,0 +1,25 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "numba": "0.61.0",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "validation/nni_probe_cache/benchmark.py": "17bf9b14b5ae4c1899318abf5aa6d187813c5114d34c20bcb0f0a1d820284b84",
+    "validation/nni_probe_cache/check.py": "b1919f57a48dd33d45d92c339980baa06a3bfe00012d282d5f19573cdbeb0197",
+    "validation/nni_probe_cache/local_fits.py": "dad82e1e346370f2204e90d296bae87717f484cfa3137a2bd643f9c7c9002e83",
+    "validation/nni_probe_cache/reference.py": "c415ed0c38a96c2ffd870d127e68aae775714c14be28e9ad4d8ce9cd481c6fc0",
+    "validation/nni_probe_cache/pilot-probes.py": "f5d0b1390802475e93fcdf2ab726192226c4fba065cad8c2892d2cc1e90d63e4",
+    "validation/nni_probe_cache/stress.py": "768d9f4c84d95fe3c1fd68a2def588c743af95eef7f4808702ee6e15e5625e3c",
+    "toytree/infer/src/_sequence_nni_numba.py": "040d916429ec377e733f8252001cfbd7f0f005f890a00f8deab60d8a3ea31dc5",
+    "toytree/infer/src/_sequence_nni_probe_numba.py": "229516ede528bf69e12a34d23220b52c56f1c989407d45a9e8853210f8883962",
+    "toytree/infer/src/_sequence_nni_backend.py": "d147063bf19c8d16102050752d222db5c3c071c710412d0e76fe5bc31e1cf4be",
+    "toytree/infer/src/_sequence_nni_probes.py": "c8197c3585ecdacc74367e761da76e65cb570c5805dc11948c4385001b0f193f",
+    "toytree/infer/src/_sequence_nni.py": "b0341ad2d1ca10ec653765cacbe15008661fbb99eb1ffc224e34121a5fb87077",
+    "tests/infer/test_nni_probe_cache.py": "460b7b7ea4bfa8342593fed55a781be7e8f1f8769c647cc0101e2cdefc88ced2"
+  }
+}

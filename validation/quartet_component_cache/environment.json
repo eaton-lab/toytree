@@ -1,0 +1,19 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "threads": 1,
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/quartet_component_cache/gamma_repeat.py": "0d42c65f1600749652e3976006b967274f83d904f6fc21b291f109a88d05f69e",
+    "/home/deren/Documents/tools/toytree/validation/quartet_component_cache/benchmark.py": "c573e1467b233801bcf3cc78461d3ddc98d2f517e294f621b70713507b1ceaf6",
+    "/home/deren/Documents/tools/toytree/validation/quartet_component_cache/check_kernels.py": "0e306aa5ea19f0f87d6bc323b341b4bff87c00e0b5b3cf48b711c8ce356d9776",
+    "/home/deren/Documents/tools/toytree/validation/quartet_component_cache/check.py": "cc9fba7019e9ca117207a6375d3b8e73a2876eeed373edf55a6df90a34123bcb",
+    "/home/deren/Documents/tools/toytree/validation/quartet_component_cache/scaling.py": "d9b39b1e49aed710141038b6f26b2c2c552c5d3a8358a41aff436a1d6283ea4c",
+    "/home/deren/Documents/tools/toytree/validation/quartet_component_cache/candidate.py": "df85f65214130ad610ba25d05774405ecb03ba71340a38a73a22b252f4891935"
+  }
+}

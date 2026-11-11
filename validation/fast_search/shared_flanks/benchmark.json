@@ -1,0 +1,112 @@
+[
+  {
+    "rep": 0,
+    "shared": true,
+    "seconds": 2.706809781026095,
+    "score": -68283.46497626693,
+    "complete": true,
+    "proposals": 582,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 0,
+    "shared": false,
+    "seconds": 3.1322733359993435,
+    "score": -68283.46497626723,
+    "complete": true,
+    "proposals": 776,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 1,
+    "shared": false,
+    "seconds": 3.125075183052104,
+    "score": -68283.46497626723,
+    "complete": true,
+    "proposals": 776,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 1,
+    "shared": true,
+    "seconds": 2.71378850605106,
+    "score": -68283.46497626693,
+    "complete": true,
+    "proposals": 582,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 2,
+    "shared": true,
+    "seconds": 2.674140412011184,
+    "score": -68283.46497626693,
+    "complete": true,
+    "proposals": 582,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 2,
+    "shared": false,
+    "seconds": 3.1441936579649337,
+    "score": -68283.46497626723,
+    "complete": true,
+    "proposals": 776,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 3,
+    "shared": false,
+    "seconds": 3.1351259729708545,
+    "score": -68283.46497626723,
+    "complete": true,
+    "proposals": 776,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 3,
+    "shared": true,
+    "seconds": 2.681118146982044,
+    "score": -68283.46497626693,
+    "complete": true,
+    "proposals": 582,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 4,
+    "shared": true,
+    "seconds": 2.7143360669724643,
+    "score": -68283.46497626693,
+    "complete": true,
+    "proposals": 582,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  },
+  {
+    "rep": 4,
+    "shared": false,
+    "seconds": 3.132763423025608,
+    "score": -68283.46497626723,
+    "complete": true,
+    "proposals": 776,
+    "refits": 3,
+    "rf": 0,
+    "errors": []
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "other:gradient=False": 3264,
+    "optimizer:gradient=True": 4599,
+    "other:gradient=True": 272,
+    "numerical_derivative:gradient=False": 10350
+  },
+  "score": -26738.72649408949,
+  "topology_id": "f14fd699915a7975db3d10202638e799",
+  "proposals": 272,
+  "full_refits": 79,
+  "stop": "coordinate_stall"
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "case": "6-tip-local-optimum",
+    "screen_score": -964.1210064327871,
+    "audit_gain": 0.0,
+    "perturbation_gain": 1.0044191701393856,
+    "proposals": 138,
+    "full_refits": 77,
+    "attempts": 9,
+    "complete": true,
+    "stop_reason": "attempts_finished",
+    "exhaustive_reference_score": -963.1165872626472,
+    "exhaustive_gap": 5.684341886080801e-13
+  },
+  {
+    "case": "30-tip-random-start",
+    "screen_score": -12691.339566317087,
+    "audit_gain": 0.0,
+    "perturbation_gain": 0.0,
+    "proposals": 2000,
+    "full_refits": 38,
+    "attempts": 1,
+    "complete": false,
+    "stop_reason": "max_evaluations"
+  },
+  {
+    "case": "12-tip-local-optimum",
+    "screen_score": -1635.610940692286,
+    "audit_gain": 0.0,
+    "perturbation_gain": 118.72593393627972,
+    "proposals": 738,
+    "full_refits": 200,
+    "attempts": 9,
+    "complete": false,
+    "stop_reason": "max_refits"
+  }
+]

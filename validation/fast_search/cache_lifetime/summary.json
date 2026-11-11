@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "rep": 0,
+      "variant": "before",
+      "seconds": 18.38518458296312,
+      "peak_process_mib": 1095.66796875,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 0,
+      "variant": "after",
+      "seconds": 15.438557746994775,
+      "peak_process_mib": 763.2734375,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 1,
+      "variant": "before",
+      "seconds": 18.197539305023383,
+      "peak_process_mib": 1126.91796875,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 1,
+      "variant": "after",
+      "seconds": 18.234193328011315,
+      "peak_process_mib": 763.21875,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 2,
+      "variant": "before",
+      "seconds": 18.698992868012283,
+      "peak_process_mib": 1099.33203125,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 2,
+      "variant": "after",
+      "seconds": 18.021469347004313,
+      "peak_process_mib": 822.89453125,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 3,
+      "variant": "before",
+      "seconds": 18.141640148998704,
+      "peak_process_mib": 1125.91796875,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 3,
+      "variant": "after",
+      "seconds": 18.038580939988606,
+      "peak_process_mib": 760.8203125,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 4,
+      "variant": "before",
+      "seconds": 18.50284502399154,
+      "peak_process_mib": 1126.26953125,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    },
+    {
+      "rep": 4,
+      "variant": "after",
+      "seconds": 18.70193564594956,
+      "peak_process_mib": 760.7890625,
+      "score": -340686.08691487426,
+      "independent_score": -340686.08691487426
+    }
+  ],
+  "medians": {
+    "before": {
+      "seconds": 18.38518458296312,
+      "peak_process_mib": 1125.91796875
+    },
+    "after": {
+      "seconds": 18.038580939988606,
+      "peak_process_mib": 763.21875
+    }
+  },
+  "memory_reduction": 0.32213645115964407,
+  "runtime_reduction": 0.018852334139505933,
+  "exact_paired_tree_scores_and_work": true
+}

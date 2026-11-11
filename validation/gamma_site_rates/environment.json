@@ -1,0 +1,10 @@
+{
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "sources": {
+    "toytree/infer/src/site_rates.py": "026ffa541aece2fae2697c901191981cd49eda701686571958ca8a28eeaf1f1a",
+    "toytree/infer/src/sequence_tree.py": "b0e7eed6d1e110349a193dd1182008a4ee391726d5d6c458f4cec8557a07db0b",
+    "toytree/infer/src/_sequence_parameters.py": "759c7eda78015f51f6a47795e09434b5ac024e98a1e3bf98475151d1f43bdc3a",
+    "toytree/infer/src/nucleotide_model.py": "0053f25716c28340f6a6e02a4df6f828ebb15b46fb81c841fa88c7aeb19ca597"
+  }
+}

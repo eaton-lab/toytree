@@ -1,0 +1,297 @@
+{
+  "fit": {
+    "taxa": 30,
+    "sites": 1000,
+    "mode": "joint",
+    "version": "current",
+    "seconds": 4.933108132041525,
+    "peak_rss_kib": 101132,
+    "log_likelihood": -16332.724462206284,
+    "parameters": [
+      3.1511047712440314,
+      0.35248439004489285,
+      0.15047785135369074,
+      0.19979318968967769,
+      0.29724456891173884
+    ],
+    "evaluations": 881,
+    "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "threads": "1"
+  },
+  "functions": [
+    {
+      "file": "src/sequence_tree.py",
+      "line": 280,
+      "function": "fit_sequence_tree",
+      "calls": 1,
+      "self_seconds": 0.0005731260000000001,
+      "cumulative_seconds": 4.932793974
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 208,
+      "function": "joint_fit",
+      "calls": 1,
+      "self_seconds": 0.006644171000000001,
+      "cumulative_seconds": 4.903475131
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 386,
+      "function": "objective",
+      "calls": 880,
+      "self_seconds": 0.023277211000000003,
+      "cumulative_seconds": 4.8669678130000005
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 153,
+      "function": "evaluate",
+      "calls": 881,
+      "self_seconds": 1.189354652,
+      "cumulative_seconds": 4.68882363
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 63,
+      "function": "_normalized",
+      "calls": 71258,
+      "self_seconds": 0.654372065,
+      "cumulative_seconds": 2.7956297230000002
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 199,
+      "function": "numerical_score",
+      "calls": 122,
+      "self_seconds": 0.001142732,
+      "cumulative_seconds": 0.977422675
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 104,
+      "function": "_transitions",
+      "calls": 881,
+      "self_seconds": 0.051024692,
+      "cumulative_seconds": 0.16307906800000002
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 116,
+      "function": "decode",
+      "calls": 1025,
+      "self_seconds": 0.0057030200000000005,
+      "cumulative_seconds": 0.077442355
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 102,
+      "function": "_decode",
+      "calls": 186,
+      "self_seconds": 0.0028605870000000004,
+      "cumulative_seconds": 0.067192824
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 380,
+      "function": "expand",
+      "calls": 881,
+      "self_seconds": 0.063953149,
+      "cumulative_seconds": 0.064640353
+    },
+    {
+      "file": "src/nucleotide_model.py",
+      "line": 47,
+      "function": "__init__",
+      "calls": 187,
+      "self_seconds": 0.009777523,
+      "cumulative_seconds": 0.058897275000000006
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 124,
+      "function": "_transition_derivatives",
+      "calls": 140,
+      "self_seconds": 0.016371467,
+      "cumulative_seconds": 0.024800889000000003
+    },
+    {
+      "file": "src/sequence_distance.py",
+      "line": 54,
+      "function": "_frequency_option",
+      "calls": 187,
+      "self_seconds": 0.0033252470000000004,
+      "cumulative_seconds": 0.017166835000000002
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 122,
+      "function": "derivatives",
+      "calls": 144,
+      "self_seconds": 0.007229054,
+      "cumulative_seconds": 0.016939166000000002
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 120,
+      "function": "<genexpr>",
+      "calls": 5125,
+      "self_seconds": 0.0045465110000000005,
+      "cumulative_seconds": 0.0045465110000000005
+    },
+    {
+      "file": "src/nucleotide_model.py",
+      "line": 122,
+      "function": "transition_matrix",
+      "calls": 58,
+      "self_seconds": 0.00089101,
+      "cumulative_seconds": 0.0034300290000000002
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 73,
+      "function": "__init__",
+      "calls": 1,
+      "self_seconds": 0.0009724730000000001,
+      "cumulative_seconds": 0.0030543500000000004
+    },
+    {
+      "file": "src/nucleotide_model.py",
+      "line": 13,
+      "function": "_positive_vector",
+      "calls": 187,
+      "self_seconds": 0.000779395,
+      "cumulative_seconds": 0.0016732810000000002
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 157,
+      "function": "table",
+      "calls": 1,
+      "self_seconds": 4.7512e-05,
+      "cumulative_seconds": 0.001572861
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 22,
+      "function": "_validate_tree_model",
+      "calls": 2,
+      "self_seconds": 0.000139954,
+      "cumulative_seconds": 0.000544351
+    },
+    {
+      "file": "src/_edge_groups.py",
+      "line": 4,
+      "function": "edge_groups",
+      "calls": 1,
+      "self_seconds": 0.000122161,
+      "cumulative_seconds": 0.00022217200000000003
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 273,
+      "function": "<genexpr>",
+      "calls": 122,
+      "self_seconds": 9.2576e-05,
+      "cumulative_seconds": 0.000137346
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 49,
+      "function": "<genexpr>",
+      "calls": 234,
+      "self_seconds": 8.094800000000001e-05,
+      "cumulative_seconds": 0.00011190000000000001
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 39,
+      "function": "<genexpr>",
+      "calls": 120,
+      "self_seconds": 8.930900000000001e-05,
+      "cumulative_seconds": 0.00010185700000000001
+    },
+    {
+      "file": "src/sequence_distance.py",
+      "line": 136,
+      "function": "_alignment",
+      "calls": 1,
+      "self_seconds": 8.092900000000001e-05,
+      "cumulative_seconds": 9.6891e-05
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 19,
+      "function": "__init__",
+      "calls": 1,
+      "self_seconds": 6.2508e-05,
+      "cumulative_seconds": 9.387700000000001e-05
+    },
+    {
+      "file": "src/nucleotide_model.py",
+      "line": 102,
+      "function": "name",
+      "calls": 376,
+      "self_seconds": 4.7567e-05,
+      "cumulative_seconds": 4.7567e-05
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 30,
+      "function": "<genexpr>",
+      "calls": 62,
+      "self_seconds": 1.8747000000000002e-05,
+      "cumulative_seconds": 2.7494e-05
+    },
+    {
+      "file": "src/sequence_tree.py",
+      "line": 91,
+      "function": "<genexpr>",
+      "calls": 117,
+      "self_seconds": 1.5683000000000002e-05,
+      "cumulative_seconds": 1.8669e-05
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 54,
+      "function": "<genexpr>",
+      "calls": 3,
+      "self_seconds": 1.8650000000000001e-06,
+      "cumulative_seconds": 2.408e-06
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 26,
+      "function": "<genexpr>",
+      "calls": 3,
+      "self_seconds": 1.5720000000000002e-06,
+      "cumulative_seconds": 1.7210000000000001e-06
+    },
+    {
+      "file": "src/nucleotide_model.py",
+      "line": 107,
+      "function": "base_frequencies",
+      "calls": 1,
+      "self_seconds": 1.038e-06,
+      "cumulative_seconds": 1.591e-06
+    },
+    {
+      "file": "src/nucleotide_model.py",
+      "line": 112,
+      "function": "exchangeabilities",
+      "calls": 1,
+      "self_seconds": 7.95e-07,
+      "cumulative_seconds": 1.215e-06
+    },
+    {
+      "file": "src/_sequence_parameters.py",
+      "line": 294,
+      "function": "<lambda>",
+      "calls": 2,
+      "self_seconds": 8.56e-07,
+      "cumulative_seconds": 8.56e-07
+    }
+  ]
+}

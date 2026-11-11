@@ -1,0 +1,650 @@
+[
+  {
+    "mode": "F81",
+    "seed": 12,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "log_likelihood": -21812.81996858726,
+    "fitted_frequencies": [
+      0.3230366695632733,
+      0.17788909030868524,
+      0.2151453039036445,
+      0.28392893622439697
+    ],
+    "fitted_rates": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.003482802893835124,
+    "rate_mae": 0.0,
+    "length_mae": 0.007570614853717529,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 27,
+      "evaluations": 32,
+      "total_likelihood_evaluations": 110,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.158537730196258e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "seconds": 0.13590360403759405,
+    "warnings": []
+  },
+  {
+    "mode": "F81",
+    "seed": 24,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "log_likelihood": -22071.42543408482,
+    "fitted_frequencies": [
+      0.3244276294940562,
+      0.17154118450055855,
+      0.22310192936210296,
+      0.28092925664328233
+    ],
+    "fitted_rates": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.0042294077497207205,
+    "rate_mae": 0.0,
+    "length_mae": 0.004069679776472288,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 26,
+      "evaluations": 31,
+      "total_likelihood_evaluations": 109,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 1.0320861653667635e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    "seconds": 0.132062268035952,
+    "warnings": []
+  },
+  {
+    "mode": "F81",
+    "seed": 48,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "log_likelihood": -22180.872126066995,
+    "fitted_frequencies": [
+      0.32690056530269435,
+      0.17410568936287515,
+      0.21137534159145652,
+      0.28761840374297404
+    ],
+    "fitted_rates": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.007259484522834168,
+    "rate_mae": 0.0,
+    "length_mae": 0.005726847170021964,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 27,
+      "evaluations": 32,
+      "total_likelihood_evaluations": 110,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 1.0147119402859062e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    "seconds": 0.13537718204315752,
+    "warnings": []
+  },
+  {
+    "mode": "TN93",
+    "seed": 12,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.0,
+      4.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0
+    ],
+    "log_likelihood": -20827.834223906426,
+    "fitted_frequencies": [
+      0.31753773611959357,
+      0.18176045991434361,
+      0.217115644253776,
+      0.2835861597122869
+    ],
+    "fitted_rates": [
+      1.0,
+      3.967372532221362,
+      1.0,
+      1.0,
+      1.9680208237208257,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.0026733098133152333,
+    "rate_mae": 0.010767774009635356,
+    "length_mae": 0.009864667039071918,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 43,
+      "evaluations": 49,
+      "total_likelihood_evaluations": 139,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 1.2175491761041712e-06,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    "seconds": 0.17572875501355156,
+    "warnings": []
+  },
+  {
+    "mode": "TN93",
+    "seed": 24,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.0,
+      4.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0
+    ],
+    "log_likelihood": -21017.05473360278,
+    "fitted_frequencies": [
+      0.32334067326824645,
+      0.1717662835507504,
+      0.22488827751143436,
+      0.2800047656695689
+    ],
+    "fitted_rates": [
+      1.0,
+      3.9450492033528803,
+      1.0,
+      1.0,
+      2.117554139214187,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.004116858224624813,
+    "rate_mae": 0.02875082264355111,
+    "length_mae": 0.007271203192511986,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 45,
+      "evaluations": 52,
+      "total_likelihood_evaluations": 142,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 1.4232254540669232e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    "seconds": 0.17880345898447558,
+    "warnings": []
+  },
+  {
+    "mode": "TN93",
+    "seed": 48,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.0,
+      4.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0
+    ],
+    "log_likelihood": -21084.22486641926,
+    "fitted_frequencies": [
+      0.3257322300927011,
+      0.17094133861848565,
+      0.21512616280789362,
+      0.2882002684809197
+    ],
+    "fitted_rates": [
+      1.0,
+      4.3851827046517275,
+      1.0,
+      1.0,
+      2.0227077083856027,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.006966249286810361,
+    "rate_mae": 0.0679817355062217,
+    "length_mae": 0.006908160840877776,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 41,
+      "evaluations": 47,
+      "total_likelihood_evaluations": 137,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 1.3684188638762863e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    "seconds": 0.3269113459973596,
+    "warnings": []
+  },
+  {
+    "mode": "GTR",
+    "seed": 12,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.25,
+      5.0,
+      1.875,
+      0.625,
+      2.5,
+      1.0
+    ],
+    "log_likelihood": -20707.20081675797,
+    "fitted_frequencies": [
+      0.31478928063473754,
+      0.18356052060087008,
+      0.2147285065880204,
+      0.28692169217637203
+    ],
+    "fitted_rates": [
+      1.4192491403130036,
+      5.698960153454154,
+      2.0869109912679003,
+      0.5963305193912644,
+      2.825975837909036,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.0052411063886210404,
+    "rate_mae": 0.23912760059213825,
+    "length_mae": 0.00934849392048922,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 117,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 231,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.1191655901020568e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    "seconds": 0.4385261840070598,
+    "warnings": []
+  },
+  {
+    "mode": "GTR",
+    "seed": 24,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.25,
+      5.0,
+      1.875,
+      0.625,
+      2.5,
+      1.0
+    ],
+    "log_likelihood": -20974.60628455966,
+    "fitted_frequencies": [
+      0.322711467228683,
+      0.16955880654753425,
+      0.22619916781176727,
+      0.28153055841201546
+    ],
+    "fitted_rates": [
+      1.524212179669865,
+      5.478762926473215,
+      2.3219029216079172,
+      0.7981406164519734,
+      2.915645211071375,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.0052205967262328595,
+    "rate_mae": 0.29811064254572434,
+    "length_mae": 0.005003977213638784,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 113,
+      "evaluations": 125,
+      "total_likelihood_evaluations": 233,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 1.0807735711182432e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    "seconds": 0.36913856101455167,
+    "warnings": []
+  },
+  {
+    "mode": "GTR",
+    "seed": 48,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.25,
+      5.0,
+      1.875,
+      0.625,
+      2.5,
+      1.0
+    ],
+    "log_likelihood": -21060.861245975804,
+    "fitted_frequencies": [
+      0.3247318899130628,
+      0.17129624879309902,
+      0.21385889792443263,
+      0.2901129633694057
+    ],
+    "fitted_rates": [
+      1.377845304513345,
+      5.585162590162254,
+      1.9775135489865092,
+      0.7155176262997375,
+      2.5515105940848377,
+      1.0
+    ],
+    "fitted_alpha": null,
+    "frequency_mae": 0.0074224266412341935,
+    "rate_mae": 0.1595916106744472,
+    "length_mae": 0.006900681400549442,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 109,
+      "evaluations": 117,
+      "total_likelihood_evaluations": 225,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 7.17259345623944e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "seconds": 0.35090599401155487,
+    "warnings": []
+  },
+  {
+    "mode": "GTR_gamma",
+    "seed": 12,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.25,
+      5.0,
+      1.875,
+      0.625,
+      2.5,
+      1.0
+    ],
+    "log_likelihood": -18910.87299137469,
+    "fitted_frequencies": [
+      0.32182429089287545,
+      0.18112777548483003,
+      0.21071676033718256,
+      0.286331173285112
+    ],
+    "fitted_rates": [
+      1.4361686367409563,
+      6.103727598543434,
+      2.257955025302816,
+      0.6605204992136444,
+      2.820158321870244,
+      1.0
+    ],
+    "fitted_alpha": 0.7439288521974246,
+    "frequency_mae": 0.004641619831408719,
+    "rate_mae": 0.33808834694518247,
+    "length_mae": 0.006635553212034527,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 114,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1444,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 8.44610602275253e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "seconds": 1.6175771279959008,
+    "warnings": []
+  },
+  {
+    "mode": "GTR_gamma",
+    "seed": 24,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.25,
+      5.0,
+      1.875,
+      0.625,
+      2.5,
+      1.0
+    ],
+    "log_likelihood": -19202.62168757652,
+    "fitted_frequencies": [
+      0.322956566913833,
+      0.1740943459258634,
+      0.22453055754050347,
+      0.2784185296198001
+    ],
+    "fitted_rates": [
+      1.3869276373941628,
+      5.102728322193298,
+      2.0796808559379203,
+      0.8408361892449654,
+      2.698691594589893,
+      1.0
+    ],
+    "fitted_alpha": 0.7618090988497423,
+    "frequency_mae": 0.0037435622271682414,
+    "rate_mae": 0.1431440998933732,
+    "length_mae": 0.007775276707837314,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 122,
+      "evaluations": 131,
+      "total_likelihood_evaluations": 1508,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 9.545153432555242e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "seconds": 1.730775166011881,
+    "warnings": []
+  },
+  {
+    "mode": "GTR_gamma",
+    "seed": 48,
+    "sites": 4000,
+    "taxa": 6,
+    "generating_frequencies": [
+      0.32,
+      0.18,
+      0.22,
+      0.28
+    ],
+    "generating_rates": [
+      1.25,
+      5.0,
+      1.875,
+      0.625,
+      2.5,
+      1.0
+    ],
+    "log_likelihood": -19024.412044055312,
+    "fitted_frequencies": [
+      0.31856314970728966,
+      0.1746746258738302,
+      0.2195785817899014,
+      0.28718364262897883
+    ],
+    "fitted_rates": [
+      1.32833560649913,
+      5.572262406890989,
+      1.7920742058889845,
+      0.6270365584880864,
+      2.4846660247651497,
+      1.0
+    ],
+    "fitted_alpha": 0.7151074237992473,
+    "frequency_mae": 0.003591821314489388,
+    "rate_mae": 0.12514905687067848,
+    "length_mae": 0.006673197803287748,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 148,
+      "evaluations": 156,
+      "total_likelihood_evaluations": 1708,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 7.122485554056368e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    },
+    "seconds": 2.0829848080174997,
+    "warnings": []
+  }
+]

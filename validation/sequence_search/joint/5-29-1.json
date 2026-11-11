@@ -1,0 +1,162 @@
+{
+  "taxa": 5,
+  "sites": 500,
+  "seed": 29,
+  "gamma": true,
+  "shape": "ladder",
+  "seconds": 2.3841182150063105,
+  "log_likelihood": -2282.2385759477484,
+  "initial_log_likelihood": -2290.232237616801,
+  "stop_reason": "coordinate_stall",
+  "complete": true,
+  "proposals": 12,
+  "full_refits": 11,
+  "cycles": 2,
+  "errors": [],
+  "history": [
+    {
+      "cycle": 0,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -2290.232237616801,
+      "best_log_likelihood": -2290.232237616801,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "topology",
+      "accepted": true,
+      "status": "max_rounds",
+      "log_likelihood": -2283.701260401773,
+      "best_log_likelihood": -2283.701260401773,
+      "proposals": 8,
+      "full_refits": 3,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -2282.2385759477484,
+      "best_log_likelihood": -2282.2385759477484,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "topology",
+      "accepted": false,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -2282.2385759477456,
+      "best_log_likelihood": -2282.2385759477484,
+      "proposals": 4,
+      "full_refits": 5,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "parameters",
+      "accepted": false,
+      "status": "fitted",
+      "log_likelihood": -2282.238575947745,
+      "best_log_likelihood": -2282.2385759477484,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    }
+  ],
+  "frequencies": [
+    0.3100846125476377,
+    0.19599926128320408,
+    0.2210761229619304,
+    0.27284000320722784
+  ],
+  "exchangeabilities": [
+    1.0,
+    2.6561503095222454,
+    1.0,
+    1.0,
+    2.6561503095222454,
+    1.0
+  ],
+  "alpha": 0.9641287174587141,
+  "rf": 0.0,
+  "rescored": -2282.2385759477484,
+  "exhaustive": [
+    {
+      "topology": "7f6bd7f295ba1e897e247b83c5c9a98d",
+      "log_likelihood": -2290.2322376168013
+    },
+    {
+      "topology": "39153550669be524f571bf87e5aef60d",
+      "log_likelihood": -2288.801039826376
+    },
+    {
+      "topology": "643be028ef970533679376cf27953998",
+      "log_likelihood": -2290.2322376168013
+    },
+    {
+      "topology": "96616a716dd1aff7d94ee2f50e8ec35c",
+      "log_likelihood": -2290.23223761682
+    },
+    {
+      "topology": "b90685bb39949f7e8e493f854d257b4c",
+      "log_likelihood": -2287.9590439807876
+    },
+    {
+      "topology": "095eb4b2ca3030cb952bfd90dd963632",
+      "log_likelihood": -2288.8010398263764
+    },
+    {
+      "topology": "5664ced4317f601588bd7002280f9275",
+      "log_likelihood": -2283.367236370323
+    },
+    {
+      "topology": "c45f762923ade1130cd0b02694e61698",
+      "log_likelihood": -2290.2322376168013
+    },
+    {
+      "topology": "d057a541c365cdf9ea68a04ad7a87b97",
+      "log_likelihood": -2287.859287022465
+    },
+    {
+      "topology": "16757ff8417625289d5bec62f97a01ff",
+      "log_likelihood": -2287.859287022467
+    },
+    {
+      "topology": "9ac5a86e4cbba928df10562aeebb1d38",
+      "log_likelihood": -2290.0696722568846
+    },
+    {
+      "topology": "6655858708c2d6f01ecbee9e0f28388c",
+      "log_likelihood": -2287.8084380527644
+    },
+    {
+      "topology": "aaecb984027d2c0083269962500e450d",
+      "log_likelihood": -2282.238575947762
+    },
+    {
+      "topology": "4a0f247b99d8aed3dbd304f2b2432f25",
+      "log_likelihood": -2290.069672256884
+    },
+    {
+      "topology": "49dadb45f873388db8d68630efce2321",
+      "log_likelihood": -2283.4220388240715
+    }
+  ],
+  "exhaustive_gap": -1.3642420526593924e-11,
+  "warnings": [
+    "Sequence topology search stopped: max_rounds; returning best verified tree."
+  ],
+  "peak_mib": 127.015625
+}

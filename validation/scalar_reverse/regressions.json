@@ -1,0 +1,11 @@
+{
+  "accelerated_inference_core_distance_rooting": {
+    "passed": 2709,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 80.41
+  },
+  "skip_reason": "Alien-tree tests temporarily disabled pending redesign",
+  "independent_search_endpoints": 6,
+  "documentation_build": "passed"
+}

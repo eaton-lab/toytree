@@ -1,0 +1,10 @@
+{
+  "accelerated_regressions": "2806 passed, 1 skipped, 3 warnings in 84.65s (0:01:24)",
+  "default_search_selection": "160 passed in 48.73s",
+  "initial_run": "2805 passed; one failure-injection ordinal updated to target the first real cache; full selection rerun",
+  "new_normalization_tests": 8,
+  "independent_new_endpoints": 32,
+  "previous_R_endpoints_rechecked": 6,
+  "memory_repetitions": 3,
+  "ruff": "passed"
+}

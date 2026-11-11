@@ -1,0 +1,3 @@
+infer-sequence-workflow: generated content, budget table/anchor links checked
+infer-sequence-bootstrap: generated content, budget table/anchor links checked
+Build passed. Visual desktop/narrow inspection unavailable: browser connection lost.

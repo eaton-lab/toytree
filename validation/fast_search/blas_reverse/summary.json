@@ -1,0 +1,34 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "original_seconds": 2.69170306698652,
+    "blas_seconds": 2.55582128604874,
+    "reduction_percent": 5.048171271354429,
+    "all_complete": true,
+    "all_rf_zero": true
+  },
+  {
+    "dataset": "hky85-300-17",
+    "original_seconds": 10.565145311993547,
+    "blas_seconds": 9.663092718983535,
+    "reduction_percent": 8.53800460260592,
+    "all_complete": true,
+    "all_rf_zero": true
+  },
+  {
+    "dataset": "hky85-500-17",
+    "original_seconds": 17.673969872004818,
+    "blas_seconds": 16.588964501977898,
+    "reduction_percent": 6.13900203454315,
+    "all_complete": true,
+    "all_rf_zero": true
+  },
+  {
+    "dataset": "gtr-100-17",
+    "original_seconds": 15.656759436998982,
+    "blas_seconds": 14.528720756992698,
+    "reduction_percent": 7.204803040791319,
+    "all_complete": true,
+    "all_rf_zero": true
+  }
+]

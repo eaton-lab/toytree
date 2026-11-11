@@ -1,0 +1,20 @@
+{
+  "accelerated": {
+    "passed": 2711,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 91.89
+  },
+  "default_inference": {
+    "passed": 2220,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 137.13
+  },
+  "focused": {
+    "passed": 23,
+    "seconds": 0.26
+  },
+  "skip_reason": "Alien-tree tests temporarily disabled pending redesign",
+  "documentation": "Build passed; rendered heading and validation link checked"
+}

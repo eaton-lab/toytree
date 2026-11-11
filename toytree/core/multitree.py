@@ -393,31 +393,35 @@ class MultiTree:
     def get_consensus_features(
         self,
         tree: ToyTree,
-        features: list[str] | None = None,
-        edge_features: list[str] | None = None,
+        features: list[str] | str | None = None,
+        edge_features: list[str] | str | None = None,
         ultrametric: bool = False,
-        conditional: bool = True,
+        conditional: bool = False,
     ) -> ToyTree:
         """Map summary feature data from the collection onto one tree.
 
         The supplied tree is typically a consensus tree, but any tree
-        sharing relevant bipartitions can be used.
+        sharing the same unique tip labels can be used. Without requested
+        features, map support alone. See ``toytree.infer.consensus_features``
+        for metadata validation and reserved summary output names.
 
         Parameters
         ----------
         tree : ToyTree
             Tree that will receive the summarized feature annotations.
-        features : list[str] or None, default=None
-            Node features to summarize across matching bipartitions.
-        edge_features : list[str] or None, default=None
+        features : list[str] or str or None, default=None
+            Node features to summarize; declared edge ownership is routed
+            automatically, as in the module-level function.
+        edge_features : list[str] or str or None, default=None
             Edge features to summarize across matching bipartitions.
         ultrametric : bool, default=False
-            If True, treat the input trees as rooted ultrametric trees
-            when summarizing edge-related values.
-        conditional : bool, default=True
-            If True, summarize values only over trees containing the
-            matching bipartition. If False, include all trees where the
-            feature is defined.
+            Require a rooted target and rooted ultrametric sources; add height
+            summaries by rooted clade without replacing target ages.
+        conditional : bool, default=False
+            In unrooted mapping, require matching local tip attachment for
+            terminal edge-feature samples. Internal edges always require a
+            matching split. Has no extra effect in rooted mapping. Both this
+            wrapper and the module-level function default to False.
 
         Returns
         -------

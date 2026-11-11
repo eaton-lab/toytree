@@ -1,0 +1,86 @@
+{
+  "score": -4115.360223598617,
+  "topology": "e41423f8901c30307a44bcb64484d562",
+  "tree": "(r1:0.077121209692694176,(r6:0.090427157640801434,r5:0.079334748968197324):0.0017263094147645119,((r2:0.058880762180253773,((r0:0.2112831661740549,((((r29:0.088735751102593102,r28:0.044070725277308313):0.015470848199947424,(r27:0.083789422539885305,r26:0.08730256157288846):0.0045405204764954786):0.010263022527057344,(r23:0.060391086183752045,(r22:0.11389457440970024,(r25:0.0988177932582152,r24:0.072260845709022331):0.0097537950995790195):0.0069134281361363618):0.01271719544750346):0.010139016612231308,((r15:0.11811719701264407,((r21:0.071324908905518083,r20:0.082625858383617676):0.011025423283376561,(r19:0.084601729714183838,r18:0.087166548589152515):0.010652543784714868):0.011832502195128063):0.0052383955841710942,(r17:0.10252444527752069,r16:0.098856963307728252):0.0088317028551779496):0.013446467541959262):0.010803682337195832):0.0028325289395254097,((r8:0.11118456883691646,(r7:0.073893492052275106,((r14:0.071174766377784873,r13:0.067393911200864395):0.0076925050542113972,(r12:0.080745847381224256,r11:0.0774362621804289):0.0054743450824453598):0.012278248621306477):0.0031359990795167317):0,(r10:0.068009897865098437,r9:0.075428126350036429):0.015908804783935512):0.0068353940994488431):0.0099359002211100774):0,(r4:0.071250227820014639,r3:0.078920663790236142):0.0094853004889529167):0.0037323941434729527);",
+  "rf": 0.2962962962962963,
+  "proposals": 180,
+  "full_refits": 9,
+  "proposal_limit": 180,
+  "refit_limit": 40,
+  "chunks": [
+    {
+      "attempt": 0,
+      "initial_topology": "c4d0ec468fe5d1ed3893a8504ae3688f",
+      "duplicate": false,
+      "walk": [],
+      "log_likelihood": -4115.360223598617,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 3,
+      "proposal_limit": 60,
+      "refit_limit": 13,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -4115.360223598617
+    },
+    {
+      "attempt": 1,
+      "initial_topology": "4a2445b53de979df00f66f956f13266f",
+      "duplicate": false,
+      "walk": [
+        "28c874a567bf5e077a11ddfcee7b09c1",
+        "d4d38b801535b45a57d98718d033a165",
+        "4a2445b53de979df00f66f956f13266f"
+      ],
+      "log_likelihood": -4115.360223598481,
+      "accepted": false,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 3,
+      "proposal_limit": 60,
+      "refit_limit": 13,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -4115.360223598617
+    },
+    {
+      "attempt": 2,
+      "initial_topology": "c5f6f93256a13922213785245aef62ae",
+      "duplicate": false,
+      "walk": [
+        "152a5bddb6510d13d52019d54187f301",
+        "124ded4a1e936aa9a17f3812a3cd877f",
+        "c5f6f93256a13922213785245aef62ae"
+      ],
+      "log_likelihood": -4117.917305909403,
+      "accepted": false,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 3,
+      "proposal_limit": 60,
+      "refit_limit": 13,
+      "budget_scope": "total",
+      "best_log_likelihood": -4115.360223598617
+    }
+  ],
+  "stop": "max_evaluations",
+  "best_stop": "max_evaluations",
+  "neighborhood_verified": false,
+  "config": {
+    "n": 30,
+    "scenario": "short_internal",
+    "seed": 53,
+    "start": "bionj",
+    "strategy": "fixed"
+  },
+  "seconds": 5.715152187040076,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6",
+    "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+  ]
+}

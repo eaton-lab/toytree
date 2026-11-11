@@ -1,0 +1,4 @@
+Follow-up full regression run, 2026-10-11, after compiled-likelihood experiments and restart fallback fix:
+1827 inference tests passed, 1 intentional alien-tree skip.
+535 related tests passed.
+Full output: ../compiled_likelihood/regressions.txt

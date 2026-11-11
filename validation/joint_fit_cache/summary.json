@@ -1,0 +1,38 @@
+[
+  {
+    "tips": 30,
+    "gamma": false,
+    "full_seconds": 1.9809516399982385,
+    "cached_seconds": 0.8058593610185198,
+    "percent_faster": 59.319584347892686,
+    "full_mib": 127.265625,
+    "cached_mib": 128.06640625
+  },
+  {
+    "tips": 30,
+    "gamma": true,
+    "full_seconds": 18.193661085970234,
+    "cached_seconds": 8.951457331015263,
+    "percent_faster": 50.79903220843196,
+    "full_mib": 127.45703125,
+    "cached_mib": 132.7734375
+  },
+  {
+    "tips": 100,
+    "gamma": false,
+    "full_seconds": 17.98951768799452,
+    "cached_seconds": 1.8208215829799883,
+    "percent_faster": 89.87843023609726,
+    "full_mib": 132.703125,
+    "cached_mib": 139.25
+  },
+  {
+    "tips": 100,
+    "gamma": true,
+    "full_seconds": 135.89825574797578,
+    "cached_seconds": 18.438444085011724,
+    "percent_faster": 86.432170167654,
+    "full_mib": 132.4765625,
+    "cached_mib": 156.1171875
+  }
+]

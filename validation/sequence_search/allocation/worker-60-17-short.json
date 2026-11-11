@@ -1,0 +1,90 @@
+{
+  "taxa": 60,
+  "seed": 17,
+  "shape": "balanced",
+  "sites": 200,
+  "strategy": "short",
+  "proposal_budget": 684,
+  "refit_budget": 9,
+  "proposals_per_attempt": 228,
+  "refits_per_attempt": 3,
+  "max_rounds": 20,
+  "max_iter": 500,
+  "verify_neighbors": false,
+  "attempts": [
+    {
+      "attempt": 0,
+      "initial_topology": "cfe6748f6b884eb3cdd137aa8853844a",
+      "duplicate": false,
+      "walk": [],
+      "log_likelihood": -11112.636392192242,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 228,
+      "full_refits": 3,
+      "proposal_limit": 228,
+      "refit_limit": 3,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -11112.636392192242
+    },
+    {
+      "attempt": 1,
+      "initial_topology": "cd1894ef273718bad41ac07049ca497c",
+      "duplicate": false,
+      "walk": [
+        "cd1894ef273718bad41ac07049ca497c"
+      ],
+      "log_likelihood": -11051.762374735794,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 228,
+      "full_refits": 3,
+      "proposal_limit": 228,
+      "refit_limit": 3,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -11051.762374735794
+    },
+    {
+      "attempt": 2,
+      "initial_topology": "d19dd564a4ec8534eab7ffbbd0ffd754",
+      "duplicate": false,
+      "walk": [
+        "d19dd564a4ec8534eab7ffbbd0ffd754"
+      ],
+      "log_likelihood": -11001.258721119333,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 228,
+      "full_refits": 3,
+      "proposal_limit": 228,
+      "refit_limit": 3,
+      "budget_scope": "total",
+      "best_log_likelihood": -11001.258721119333
+    }
+  ],
+  "full_refits": 9,
+  "proposals": 684,
+  "complete": false,
+  "stop_reason": "max_refits",
+  "initial_score": -11201.198535706972,
+  "score": -11001.258721119333,
+  "gain": 199.93981458763847,
+  "tree": "((((r5:0.371358061781,r17:0.294417204578):0,(r4:0.339047875121,((((r18:0.198388489595,(r16:0.289736531879,r34:0.484736400873):0):0.0304633137365,(r55:0.174256344704,r57:0.157853028298):0.251158410606):0.0105486120629,(r11:0.0661550624171,r12:0.0520812342376):0.230066582611):0,((r47:0.387882296258,(r27:0.268570888139,r30:0.523153865108):0):0,(r28:0.259821182447,r52:0.450236753734):0):0.0179098069999):0):0):0,(r51:0.426198819503,(r8:0.070333507555,r10:0.135546568061):0.219478855519):0):0.00189262518648,((r59:0.29775179974,(r41:0.406431895438,(r14:0.429610844276,r50:0.311900833209):0):0.00221057095701):0,((((r19:0.321623189523,(r37:0.353593208058,(r3:0.403289443112,r31:0.410071444098):0):0):0.00100906855819,(((r53:0.340442312337,r15:0.366609633551):0,(r36:0.407003434659,r56:0.300674909081):0):0.0101745130307,(r25:0.415772093392,(r38:0.172871790493,r40:0.102298780133):0.215748125098):7.27336523217e-06):0):0,(r23:0.361603632922,(r43:0.329786861713,(r35:0.107915386364,r33:0.115865887765):0.197427556622):0.0959929876285):0):0.0244607141149,(r58:0.310430621683,(r7:0.378576337886,r54:0.303663532277):0):0.0139873999493):0):0.0872991318497,(((((r44:0.219652305244,r39:0.200922903401):0.25972835889,(r21:0.0342745535521,r20:0.110092615856):0.191741197547):0.000832828441045,((r42:0.410635095359,r2:0.387049218257):0,(r49:0.473321232287,r26:0.337087307647):0):0):0.0155092646251,(r9:0.31064355633,(r48:0.484900344024,(r32:0.471894977105,r22:0.323303462626):0):0):0):0,(((r29:0.282824856108,(r6:0.257748155344,r46:0.442667213294):0):0.00806856126951,(r13:0.324195097499,(r1:0.291756955796,r24:0.392312438825):0):0):0,(r45:0.547937461803,r0:0.246955084671):0.0305432807347):0.0367081492871):0);",
+  "rf": 0.9649122807017544,
+  "attempts_run": 3,
+  "gain_per_proposal": 0.29230967044976386,
+  "gain_per_full_refit": 22.21553495418205,
+  "warnings": [
+    "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+  ],
+  "seconds": 41.07977673102869,
+  "peak_rss_kib": 146048,
+  "gain_per_second": 4.86711054679658,
+  "process_seconds": 42.74256796296686
+}

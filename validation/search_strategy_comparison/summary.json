@@ -1,0 +1,1902 @@
+{
+  "expected": 194,
+  "saved": 194,
+  "comparisons": {
+    "work-adaptive-vs-fixed": {
+      "counts": {
+        "win": 6,
+        "loss": 4,
+        "tie": 6
+      },
+      "details": [
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 7.0186561676091515,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": -5.19813741865255,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 3.115361041380311,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": -7.275957614183426e-12,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": -5.687767808568424,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 1.738801299723491,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": -2.0046636346769446,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 5.416654665907117,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 9.27206247760023,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 3.4307466854943414,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": -0.5403921248480401,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "work-adaptive-vs-single": {
+      "counts": {
+        "loss": 10,
+        "tie": 3,
+        "win": 3
+      },
+      "details": [
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": -3.122306727735122,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": -8.214529943143134,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": -0.07322877394108218,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": -4.457495035448119,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": -0.2298303765142009,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": -0.743800522771835,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.7000616998416263,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 3.2006348139618694,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 3.2006348139625516,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": -0.3517112764129706,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": -2.1143119073185517,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": -0.07562989241341711,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": -0.933932281592206,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "elapsed-adaptive-vs-fixed": {
+      "counts": {
+        "tie": 5,
+        "missing_pair": 8,
+        "loss": 3
+      },
+      "details": [
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": -0.15034637383269,
+          "outcome": "loss",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": -5.2137963047089215,
+          "outcome": "loss",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": -0.1189730320520539,
+          "outcome": "loss",
+          "repetitions": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    "elapsed-adaptive-vs-single": {
+      "counts": {
+        "tie": 7,
+        "missing_pair": 8,
+        "win": 1
+      },
+      "details": [
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.7000616998416263,
+          "outcome": "win",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "rf_comparisons": {
+    "work-adaptive-vs-fixed": {
+      "counts": {
+        "win": 1,
+        "tie": 15
+      },
+      "details": [
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": -0.02061855670103091,
+          "outcome": "win",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "work-adaptive-vs-single": {
+      "counts": {
+        "loss": 6,
+        "tie": 10
+      },
+      "details": [
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.010309278350515483,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            100,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            30,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.6666666666666666,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.33333333333333337,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.33333333333333337,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.017543859649122806,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.01754385964912286,
+          "outcome": "loss",
+          "repetitions": [
+            1,
+            1
+          ]
+        },
+        {
+          "case": [
+            60,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "elapsed-adaptive-vs-fixed": {
+      "counts": {
+        "tie": 7,
+        "missing_pair": 8,
+        "loss": 1
+      },
+      "details": [
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.017543859649122806,
+          "outcome": "loss",
+          "repetitions": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    "elapsed-adaptive-vs-single": {
+      "counts": {
+        "tie": 7,
+        "missing_pair": 8,
+        "loss": 1
+      },
+      "details": [
+        {
+          "case": [
+            100,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            30,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "short_internal",
+            73,
+            "random"
+          ],
+          "difference": 0.6666666666666666,
+          "outcome": "loss",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            6,
+            "unequal_gamma",
+            97,
+            "random"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        },
+        {
+          "case": [
+            60,
+            "short_internal",
+            73,
+            "bionj"
+          ],
+          "difference": 0.0,
+          "outcome": "tie",
+          "repetitions": [
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "references": [
+    {
+      "scenario": "short_internal",
+      "seed": 73,
+      "best_score": -1523.7473262820408,
+      "successful_fits": 210,
+      "fits": 210,
+      "topologies_with_fit": 105,
+      "recoveries": {
+        "work-single": {
+          "matched": 1,
+          "scored": 2,
+          "runs": 2,
+          "above_reference": 0
+        },
+        "work-fixed": {
+          "matched": 2,
+          "scored": 2,
+          "runs": 2,
+          "above_reference": 0
+        },
+        "work-adaptive": {
+          "matched": 2,
+          "scored": 2,
+          "runs": 2,
+          "above_reference": 0
+        },
+        "elapsed-single": {
+          "matched": 3,
+          "scored": 6,
+          "runs": 6,
+          "above_reference": 0
+        },
+        "elapsed-fixed": {
+          "matched": 6,
+          "scored": 6,
+          "runs": 6,
+          "above_reference": 0
+        },
+        "elapsed-adaptive": {
+          "matched": 6,
+          "scored": 6,
+          "runs": 6,
+          "above_reference": 0
+        }
+      }
+    },
+    {
+      "scenario": "unequal_gamma",
+      "seed": 97,
+      "best_score": -1157.7239306184003,
+      "successful_fits": 210,
+      "fits": 210,
+      "topologies_with_fit": 105,
+      "recoveries": {
+        "work-single": {
+          "matched": 0,
+          "scored": 2,
+          "runs": 2,
+          "above_reference": 0
+        },
+        "work-fixed": {
+          "matched": 2,
+          "scored": 2,
+          "runs": 2,
+          "above_reference": 0
+        },
+        "work-adaptive": {
+          "matched": 2,
+          "scored": 2,
+          "runs": 2,
+          "above_reference": 0
+        },
+        "elapsed-single": {
+          "matched": 0,
+          "scored": 6,
+          "runs": 6,
+          "above_reference": 0
+        },
+        "elapsed-fixed": {
+          "matched": 0,
+          "scored": 6,
+          "runs": 6,
+          "above_reference": 0
+        },
+        "elapsed-adaptive": {
+          "matched": 0,
+          "scored": 6,
+          "runs": 6,
+          "above_reference": 0
+        }
+      }
+    }
+  ],
+  "aggregate": [
+    {
+      "budget": "work",
+      "n": 6,
+      "strategy": "single",
+      "runs": 4,
+      "scored": 4,
+      "complete": 4,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 0.6231887680187356,
+      "rss": 126.791015625,
+      "rf": 0.6666666666666666,
+      "refit_fraction": 0.5727722374690374,
+      "local_fraction": 0.38871331844329704
+    },
+    {
+      "budget": "work",
+      "n": 6,
+      "strategy": "fixed",
+      "runs": 4,
+      "scored": 4,
+      "complete": 4,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 2.048528813495068,
+      "rss": 127.2421875,
+      "rf": 0.8333333333333333,
+      "refit_fraction": 0.5147475662414702,
+      "local_fraction": 0.4396795261113998
+    },
+    {
+      "budget": "work",
+      "n": 6,
+      "strategy": "adaptive",
+      "runs": 4,
+      "scored": 4,
+      "complete": 4,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 2.070931055030087,
+      "rss": 127.28515625,
+      "rf": 0.8333333333333333,
+      "refit_fraction": 0.5170636875666571,
+      "local_fraction": 0.43695730938197697
+    },
+    {
+      "budget": "work",
+      "n": 30,
+      "strategy": "single",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 9.72159610450035,
+      "rss": 133.84765625,
+      "rf": 0.8703703703703703,
+      "refit_fraction": 0.5764237269211451,
+      "local_fraction": 0.40681044404878436
+    },
+    {
+      "budget": "work",
+      "n": 30,
+      "strategy": "fixed",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 10.521740873518866,
+      "rss": 141.533203125,
+      "rf": 0.8703703703703703,
+      "refit_fraction": 0.5328391729967642,
+      "local_fraction": 0.3599733892517133
+    },
+    {
+      "budget": "work",
+      "n": 30,
+      "strategy": "adaptive",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 9.293835631513502,
+      "rss": 134.02734375,
+      "rf": 0.8703703703703703,
+      "refit_fraction": 0.5496463934882082,
+      "local_fraction": 0.43198759627004085
+    },
+    {
+      "budget": "work",
+      "n": 60,
+      "strategy": "single",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 18.0850478055072,
+      "rss": 143.5234375,
+      "rf": 0.8771929824561403,
+      "refit_fraction": 0.6053186102849328,
+      "local_fraction": 0.3831473885873939
+    },
+    {
+      "budget": "work",
+      "n": 60,
+      "strategy": "fixed",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 29.063536375033436,
+      "rss": 162.546875,
+      "rf": 0.8859649122807017,
+      "refit_fraction": 0.5087428976487463,
+      "local_fraction": 0.2451613474728128
+    },
+    {
+      "budget": "work",
+      "n": 60,
+      "strategy": "adaptive",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 16.798176897515077,
+      "rss": 144.5859375,
+      "rf": 0.8859649122807017,
+      "refit_fraction": 0.5669833286832003,
+      "local_fraction": 0.42030327426641956
+    },
+    {
+      "budget": "work",
+      "n": 100,
+      "strategy": "single",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 35.264618268527556,
+      "rss": 159.216796875,
+      "rf": 0.865979381443299,
+      "refit_fraction": 0.6512105574001658,
+      "local_fraction": 0.3387875918041027
+    },
+    {
+      "budget": "work",
+      "n": 100,
+      "strategy": "fixed",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 63.95341096949414,
+      "rss": 192.0625,
+      "rf": 0.865979381443299,
+      "refit_fraction": 0.38288681008921505,
+      "local_fraction": 0.17238198395711662
+    },
+    {
+      "budget": "work",
+      "n": 100,
+      "strategy": "adaptive",
+      "runs": 4,
+      "scored": 4,
+      "complete": 0,
+      "deadlines": 0,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 31.70747406303417,
+      "rss": 158.6953125,
+      "rf": 0.865979381443299,
+      "refit_fraction": 0.64032868377365,
+      "local_fraction": 0.3489074999620572
+    },
+    {
+      "budget": "elapsed",
+      "n": 6,
+      "strategy": "single",
+      "runs": 12,
+      "scored": 12,
+      "complete": 6,
+      "deadlines": 6,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 0.8111580924887676,
+      "rss": 126.361328125,
+      "rf": 0.6666666666666666,
+      "refit_fraction": 0.4852487671312201,
+      "local_fraction": 0.47698253709126937
+    },
+    {
+      "budget": "elapsed",
+      "n": 6,
+      "strategy": "fixed",
+      "runs": 12,
+      "scored": 12,
+      "complete": 1,
+      "deadlines": 11,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 1.0000491779937875,
+      "rss": 126.94921875,
+      "rf": 0.6666666666666666,
+      "refit_fraction": 0.4675941069104344,
+      "local_fraction": 0.48037490360908175
+    },
+    {
+      "budget": "elapsed",
+      "n": 6,
+      "strategy": "adaptive",
+      "runs": 12,
+      "scored": 12,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 1.0000594070297666,
+      "rss": 126.81640625,
+      "rf": 0.6666666666666666,
+      "refit_fraction": 0.46139147154700666,
+      "local_fraction": 0.48563185756158284
+    },
+    {
+      "budget": "elapsed",
+      "n": 30,
+      "strategy": "single",
+      "runs": 12,
+      "scored": 6,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 2.000055345502915,
+      "rss": 132.0234375,
+      "rf": 0.537037037037037,
+      "refit_fraction": 0.6444753580720637,
+      "local_fraction": 0.33859033692222706
+    },
+    {
+      "budget": "elapsed",
+      "n": 30,
+      "strategy": "fixed",
+      "runs": 12,
+      "scored": 6,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 2.000058026489569,
+      "rss": 133.53515625,
+      "rf": 0.537037037037037,
+      "refit_fraction": 0.7074520479036636,
+      "local_fraction": 0.21021263746585922
+    },
+    {
+      "budget": "elapsed",
+      "n": 30,
+      "strategy": "adaptive",
+      "runs": 12,
+      "scored": 6,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 2.000061964034103,
+      "rss": 131.9609375,
+      "rf": 0.537037037037037,
+      "refit_fraction": 0.6674447270584405,
+      "local_fraction": 0.31449121954420484
+    },
+    {
+      "budget": "elapsed",
+      "n": 60,
+      "strategy": "single",
+      "runs": 12,
+      "scored": 3,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 3.000053174502682,
+      "rss": 140.40234375,
+      "rf": 0.19298245614035087,
+      "refit_fraction": 0.8180742097042628,
+      "local_fraction": 0.16619953648640057
+    },
+    {
+      "budget": "elapsed",
+      "n": 60,
+      "strategy": "fixed",
+      "runs": 12,
+      "scored": 3,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 3.0000799630070105,
+      "rss": 140.361328125,
+      "rf": 0.17543859649122806,
+      "refit_fraction": 0.8421722854587032,
+      "local_fraction": 0.13041804031928284
+    },
+    {
+      "budget": "elapsed",
+      "n": 60,
+      "strategy": "adaptive",
+      "runs": 12,
+      "scored": 3,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 3.0000722324766684,
+      "rss": 140.470703125,
+      "rf": 0.19298245614035087,
+      "refit_fraction": 0.8094875150497128,
+      "local_fraction": 0.17295542038364994
+    },
+    {
+      "budget": "elapsed",
+      "n": 100,
+      "strategy": "single",
+      "runs": 12,
+      "scored": 3,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 5.000067830987973,
+      "rss": 152.728515625,
+      "rf": 0.31958762886597936,
+      "refit_fraction": 0.829069917857141,
+      "local_fraction": 0.15534896419182784
+    },
+    {
+      "budget": "elapsed",
+      "n": 100,
+      "strategy": "fixed",
+      "runs": 12,
+      "scored": 3,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 5.0000876470294315,
+      "rss": 153.119140625,
+      "rf": 0.31958762886597936,
+      "refit_fraction": 0.8453109056270861,
+      "local_fraction": 0.11788343065158391
+    },
+    {
+      "budget": "elapsed",
+      "n": 100,
+      "strategy": "adaptive",
+      "runs": 12,
+      "scored": 3,
+      "complete": 0,
+      "deadlines": 12,
+      "failures": 0,
+      "numerical_failures": 0,
+      "seconds": 5.000073367496952,
+      "rss": 152.451171875,
+      "rf": 0.31958762886597936,
+      "refit_fraction": 0.8149920605415651,
+      "local_fraction": 0.16558824655861099
+    }
+  ]
+}

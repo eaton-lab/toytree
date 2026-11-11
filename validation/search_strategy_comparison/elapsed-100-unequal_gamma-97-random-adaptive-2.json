@@ -1,0 +1,33 @@
+{
+  "status": "deadline",
+  "time_limit": 5,
+  "proposal_limit": 600,
+  "refit_limit": 80,
+  "baseline_peak_rss_mib": 125.53125,
+  "stop": "elapsed_limit",
+  "complete": false,
+  "captured_warnings": [],
+  "errors": [],
+  "search_seconds": 5.00012369803153,
+  "peak_process_rss_mib": 161.0625,
+  "proposals": 0,
+  "full_refits": 1,
+  "local_seconds": 0.0,
+  "refit_seconds": 4.893362259026617,
+  "failures": [],
+  "chunks": [],
+  "no_incumbent": true,
+  "input_hash": "5c8a66bdcdefbf613368dd9f5a2a3b2e1fa942896a29d8d4e294e983d44aaa07",
+  "config": {
+    "n": 100,
+    "scenario": "unequal_gamma",
+    "seed": 97,
+    "start": "random",
+    "strategy": "adaptive",
+    "budget": "elapsed",
+    "repetition": 2
+  },
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6"
+  ]
+}

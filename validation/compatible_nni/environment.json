@@ -1,0 +1,23 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "threads": 1,
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/compatible_nni/benchmark.py": "1dea58340353289fb0ee260e0b3051cd97ba511c5149b0d51ca02507d07e7939",
+    "/home/deren/Documents/tools/toytree/validation/compatible_nni/check.py": "59fadf6292049183563364ba10c43f34671d43f88860d25422a747ba320eac39",
+    "/home/deren/Documents/tools/toytree/validation/compatible_nni/quality.py": "ad9cda56d6352f93a6e8307d835e657f0bda7de75e6f93d28219f1d3881416ca",
+    "/home/deren/Documents/tools/toytree/validation/compatible_nni/control.py": "565eaa2d4809aa927104d585878ddcb0a93fb7368db3e00a70c8790756541c72",
+    "/home/deren/Documents/tools/toytree/validation/compatible_nni/scaling.py": "d9e5df6826b4e9b96e3ea75aefa0996269fc48f3e223f30605ffda31a586b3c0",
+    "toytree/infer/src/_nni_state.py": "d036e4907c2678cb2a101355ebb7caa0b6d9827e11891ad87b27a0bd2dcfd611",
+    "toytree/infer/src/_sequence_nni_batch.py": "39a778ce951002089f728698fda3958daf6e66f405e1d934d35a782c5786d263",
+    "toytree/infer/src/_sequence_nni.py": "4ec59699ada1197cc6503cb7748ee95a09937e362c435bbbacc14dae06b0d3f8",
+    "toytree/infer/src/sequence_search.py": "e53094f72beb84cdb3352975a790e3afe1995eece98e4cd483e356abbfbe4669",
+    "tests/infer/test_nni_batch.py": "df06248d4a7574ab9248cd8704cc1ce39528efbbaccb0ae367c2e49b4ee342e3"
+  }
+}

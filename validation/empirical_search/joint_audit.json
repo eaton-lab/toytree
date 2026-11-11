@@ -1,0 +1,33 @@
+{
+  "log_likelihood": -1758.4805100422288,
+  "complete": false,
+  "stop_reason": "numerical_failure",
+  "neighborhood_verified": false,
+  "joint_neighborhood_verified": false,
+  "proposals": 0,
+  "full_refits": 2,
+  "errors": [
+    "Sequence branch fitting did not converge: ABNORMAL_TERMINATION_IN_LNSRCH"
+  ],
+  "rescored": -1758.4805100422288,
+  "tree": "((No306:6.8037039681938104e-16,(No0913S:0.0031470109851785269,No304:0.002619617428048514):0.0026127002739496788):0.002085644254452236,(No0908S:0.0052442958703971436,(No1206S:0.0052589277092954098,(No0906S:0.0052791739712032791,(No1202S:0.001043087281497371,No0910S:0.0021008610399603695):0.002106061881878341):0.0010455456312898645):0.0010428494638586724):4.195875084526969e-16,(((No1007S:2.3569597321738621e-16,(No1208S:0.0010471792994612449,No0909S:0.0010444905287250229):0.0010444907251783363):0.0073487012702684405,(No1103S:0.0010458680054716244,No0912S:0.003139525776775837):0):0.0021024627571088086,(No1114S:0.0099900017402230704,No305:0.0059042490274421877):0.0035501274676198367):0.0020860375729127869);",
+  "frequencies": [
+    0.3045413555847455,
+    0.2674709719756925,
+    0.13025134771168176,
+    0.2977363247278802
+  ],
+  "exchangeabilities": [
+    1.0,
+    21.486362978718685,
+    1.0,
+    1.0,
+    21.486362978718685,
+    1.0
+  ],
+  "seconds": 10.73971504101064,
+  "warnings": [
+    "Alternating sequence search stopped: numerical_failure; returning best verified tree and model.; Sequence branch fitting did not converge: ABNORMAL_TERMINATION_IN_LNSRCH",
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6"
+  ]
+}

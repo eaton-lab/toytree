@@ -1,0 +1,2918 @@
+[
+  {
+    "path": "docs/pages/pcm-parsimony-CI-RI.md",
+    "change": "modified"
+  },
+  {
+    "path": "docs/src/consensus2.ipynb",
+    "change": "modified"
+  },
+  {
+    "path": "docs/src/infer-alien-tree.ipynb",
+    "change": "modified"
+  },
+  {
+    "path": "docs/src/pcm-parsimony-CI-RI.ipynb",
+    "change": "modified"
+  },
+  {
+    "path": "tests/core/test_alignment.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/core/test_update_hardening.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_adaptive_pruning_scale.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_automatic_model.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_batched_model_scores.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_blas_reverse.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_blocked_mixture.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_blocked_vector.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_bounded_pruning.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_branch_fit_reliability.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_branch_linesearch_fallback.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_clade_trial_seeds.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_combined_final_fit.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_compiled_edge_cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_compiled_likelihood_prototypes.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_compiled_sweep.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_compiled_transitions.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_compiled_verification.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_consensus_hardening.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_coordinate_backend.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_coordinate_disk_cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_coordinate_preparation.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_deferred_pruning_fallback.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_distance_inference_hardening.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_fast_local.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_fast_search.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_fast_sweep.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_fisher_proposals.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_fused_factors.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_gamma_site_rates.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_guarded_factors.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_hoisted_edge_probes.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_hot_point.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_hot_refinement.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_inference_performance.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_inference_public_api.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_initial_fit_reuse.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_joint_cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_joint_conditioning.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_joint_history_policy.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_joint_pruning.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_joint_start_policy.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_joint_verification.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_local_nni_verification.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_mixture_coordinate_scale.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_mrp.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_mrp_search.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_nni_batch.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_nni_engine.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_nni_message_accumulation.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_nni_probe_cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_node_scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_paired_flanks.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_parsimony.py",
+    "change": "deleted"
+  },
+  {
+    "path": "tests/infer/test_partial_pruning_restart.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_pattern_scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_persistent_nni_cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_prepared_edge_probes.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_pruning_workspace.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_quartet_kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_quartet_screen.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_release_pruning.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_result_json.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_retained_quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_reverse_normalization.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_reversible_parameters.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_search_config.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_search_normalization.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_search_preparation.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_adaptive_allocation.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_comparison.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_composition.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_distance_fit.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_edge.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_gradients.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_joint_search.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_likelihood.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_ml_workflow.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_multistart.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_parameters.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_perturb.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_perturbation.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_profile.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_refit_all.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_resume.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_search.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_search_allocation.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_tree.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_sequence_workflow.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_short_transitions.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_simd_edge.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_simd_factors.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_simd_strides.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_single_edge_mapping.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_site_rates.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_site_vector_point.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_site_vector_refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_tip_lookup.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_transfer_support.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/infer/test_verified_fit_reuse.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/mod/test_nni_fast_walk.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/pcm/test_ctmc_state_labels.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/pcm/test_inference_hardening.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/pcm/test_parsimony_indices.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/pcm/test_parsimony_utilities.py",
+    "change": "added"
+  },
+  {
+    "path": "tests/pcm/test_pgls_anova.py",
+    "change": "modified"
+  },
+  {
+    "path": "tests/pcm/test_threshold_model.py",
+    "change": "modified"
+  },
+  {
+    "path": "toytree/infer/ARCHITECTURE.md",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/__init__.py",
+    "change": "modified"
+  },
+  {
+    "path": "toytree/infer/src/__init__.py",
+    "change": "modified"
+  },
+  {
+    "path": "toytree/infer/src/_distance_inference.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_edge_groups.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_mrp_search.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_nni_state.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_prepared_alignment.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_result_json.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_adaptive.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_coordinate.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_coordinate_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_edge.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_edge_cache_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_edge_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_fast_local.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_fast_local_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_fast_search.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_fast_sweep.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_mixture_coordinate_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_mixture_workspace.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_nni.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_nni_backend.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_nni_batch.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_nni_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_nni_probe_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_nni_probes.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_parameters.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_perturbation.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_pruning_backend.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_pruning_blas_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_pruning_block_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_pruning_bounded_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_pruning_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_pruning_simd_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_pruning_vector_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_quartet.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_quartet_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_resume.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_search_config.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_site_vector_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_sweep.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_sweep_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_transition_numba.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_sequence_verification.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_shared/__init__.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/_shared/_edge_groups.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/_shared/_prepared_alignment.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/_shared/_sequence_search_config.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/_shared/_sequence_verification.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/_split_support.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/_workflow_model.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/alien_tree.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/bionj.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/clade_probabilities.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/consensus.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/distance.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/distance/__init__.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance/_distance_inference.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance/bionj.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance/distance_diagnostics.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance/distance_fit.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance/neighbor_joining.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance/sequence_distance.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance/sequence_likelihood.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance/upgma.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/distance_diagnostics.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/distance_fit.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/experimental/__init__.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/experimental/alien_tree.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/__init__.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_coordinate.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_coordinate_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_edge.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_edge_cache_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_edge_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_mixture_coordinate_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_mixture_workspace.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_parameters.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_pruning_backend.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_pruning_blas_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_pruning_block_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_pruning_bounded_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_pruning_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_pruning_simd_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_pruning_vector_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_site_vector_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/_sequence_transition_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/sequence_comparison.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/sequence_profile.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/likelihood/sequence_tree.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/maxcut.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/maximum_likelihood.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/models/__init__.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/models/nucleotide_model.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/models/site_rates.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/mrp.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/mul_trees.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/neighbor_joining.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/nucleotide_model.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/otol_backup.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/parse_tree_from_table.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/parsimony.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/qrt_steel_1999.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/search/__init__.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_nni_state.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_adaptive.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_fast_local.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_fast_local_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_fast_search.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_fast_sweep.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_nni.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_nni_backend.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_nni_batch.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_nni_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_nni_probe_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_nni_probes.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_perturbation.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_quartet.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_quartet_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_resume.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_sweep.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/_sequence_sweep_numba.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/sequence_joint_search.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/sequence_multistart.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/sequence_perturb.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/search/sequence_search.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/sequence_bootstrap.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_comparison.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_distance.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_joint_search.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_likelihood.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_ml_workflow.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_multistart.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_perturb.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_profile.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_search.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_tree.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/sequence_workflow.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/site_rates.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/supertrees.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/trees/__init__.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/trees/_mrp_search.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/trees/_split_support.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/trees/consensus.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/trees/mrp.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/upgma.py",
+    "change": "deleted"
+  },
+  {
+    "path": "toytree/infer/src/workflows/__init__.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/workflows/_bootstrap.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/workflows/_result_json.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/workflows/_workflow_model.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/workflows/sequence_bootstrap.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/workflows/sequence_ml_workflow.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/infer/src/workflows/sequence_workflow.py",
+    "change": "added"
+  },
+  {
+    "path": "toytree/pcm/src/sim/sim_sequence.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_pruning_scale/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_pruning_scale/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_pruning_scale/guarded.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_pruning_scale/guarded_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_pruning_scale/production_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_pruning_scale/scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_reverse_scale/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_reverse_scale/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/adaptive_search/policy.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/alignment/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/automatic_model/validate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/batched_profile/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/batched_profile/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/batched_profile/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/batched_profile/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/batched_profile/scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/branch_fit_reliability/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compatible_nni/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compatible_nni/quality.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compatible_nni_refresh/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compatible_nni_refresh/quality.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_likelihood/adapters.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_likelihood/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_likelihood/cold.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_likelihood/diagnose.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_likelihood/pilot/buffer-contract/adapters.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_sweeps/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_sweeps/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_sweeps/check_fixed.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_sweeps/fixed.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_sweeps/large.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_sweeps/memory.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/compiled_sweeps/repeat.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_backend/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_backend/check_fixed.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_backend/check_kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_backend/check_updates.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_preparation/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_preparation/check_fixed.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_preparation/check_kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_preparation/check_search.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_preparation/check_updates.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_preparation/memory.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_preparation/probe_counts.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_preparation/search.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_roundoff/coverage.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/coordinate_roundoff/pilot.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/direct_branch/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/direct_branch/check_updates.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/direct_branch/compare.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/direct_branch/fixtures.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/direct_branch/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/direct_branch/prototype.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/adaptive/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/adaptive/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/adaptive_reverse/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/adaptive_reverse/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/adaptive_reverse/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/alternating_start/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/alternating_start/probe.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/batched_model_scores/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/binary_reverse/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas_forward/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas_forward/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas_outside/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas_outside/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas_partial/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas_reverse/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas_reverse/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blas_reverse/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_local_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_local_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_local_point/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_local_point/test_point.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_local_point/test_refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_mixture/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_mixture/check_large.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_mixture/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_mixture/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_vector/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_vector/check_budgets.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_vector/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/blocked_vector/kernel_v1.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/bounded_pruning/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/bounded_pruning/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/bounded_pruning/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/bounded_reverse/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/bounded_reverse/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/bounded_reverse/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/cache_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/cache_budget/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/cache_budget/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/cache_lifetime/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/cache_lifetime/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/check_complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/clade_trials/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/clade_trials/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/column_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/column_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/column_point/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/combined_acceleration/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/combined_final_fit/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/combined_final_fit/fast.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/combined_final_fit/joint.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/compiled_edge_cache/cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/compiled_edge_cache/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/compiled_verification/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/compiled_verification/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/complete_worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/constant_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/constant_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/constant_point/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/contracted/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/contracted/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/contracted/mixture.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/contracted/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/curvature_scale/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/curvature_scale/experiment.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/deferred_pruning_fallback/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/deferred_pruning_fallback/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/final_pass/audit.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fisher/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fisher/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fisher/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fused_factors/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fused_factors/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fused_factors/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fused_forward/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fused_forward/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fused_projection/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/fused_projection/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/guarded_factors/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/guarded_factors/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/guarded_factors/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hky_fisher/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hky_followup/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hky_index_mapping/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hky_verification/results/_sequence_verification_numba.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hky_verification/results/test_cached_derivative.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hky_verification/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hoisted_edge_probes/cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hot_fisher/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hot_fisher/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hot_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hot_point/check_invariant.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hot_point/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hot_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/hot_point/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/invariants/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/invariants/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/invariants/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/joint_warm_start/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/joint_warm_start/probe.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/lbfgs_history/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/lbfgs_history/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/literal_local/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/literal_local/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/literal_local/test_refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/literal_pruning/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/literal_pruning/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/local_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/local_phases/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/local_phases/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/local_point_comparison/inprocess.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/local_point_comparison/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/mixture_reuse/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/mixture_scale/cached_derivatives.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/mixture_scale/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/mixture_scale/check_shared.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/mixture_scale/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/mixture_scale/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/mixture_scale/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/mixture_scale/uncached_derivatives.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/model_coordinate_scale/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/model_coordinate_scale/probe.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/native_point/adapter.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/native_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/native_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/native_point/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/newton_counts/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/newton_counts/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/newton_counts/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/node_scaling/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/node_scaling/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/paired_flanks/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/paired_flanks/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/partial_restart/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/partial_restart/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/pattern_scaling/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/pattern_scaling/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/persistent_soa/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/persistent_soa/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/persistent_soa/workspace.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/point_counts/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/point_counts/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/point_counts/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/point_counts/mixture.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/positive_mixture_probe/cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/positive_mixture_probe/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/positive_mixture_probe/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/prepared_local_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/prepared_local_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/prepared_local_point/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/prepared_local_point/test_refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/profile_complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/quality/compare_current.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/recheck_local/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/reciprocal_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/reciprocal_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/reciprocal_point/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/retained_checked/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/retained_transforms/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/retained_transforms/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/scaling_fallback/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/scan_reuse/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/scan_reuse/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/shared_flanks/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_edge/cache.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_edge/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_edge/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_factors/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_factors/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_pruning/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_pruning/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_pruning/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_reverse/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_reverse/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_scaled/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/simd_scaled/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/site_vector_integration/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/sized_model_scale/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/soa_pruning/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/soa_pruning/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/soa_pruning/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/specialized_pruning/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/specialized_pruning/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/specialized_pruning/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/split_forward/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/split_forward/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/stationary_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/stationary_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/stationary_point/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/tip_lookup/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/vector_point/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/vector_point/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/vector_point/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/vector_pruning/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/vector_pruning/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/vector_pruning/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/warm_trials/complete.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/warm_trials/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/zero_aware_local/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/zero_aware_local/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/zero_aware_local/test_derivatives.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/zero_aware_local/test_guards.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/zero_aware_local/test_refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/zero_aware_local/worker.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/zero_guarded_factors/check_and_time.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/fast_search/zero_guarded_factors/refine.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/first_fit_profile/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/first_fit_profile/cached_quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/first_fit_profile/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/first_fit_profile/check_kernels.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/first_fit_profile/coordinate_allocating.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/first_fit_profile/coordinate_cached.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/first_fit_profile/derivative_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/first_fit_profile/derivative_quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/gamma_profiles/summarize.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/gamma_site_rates/summarize.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/incremental_branch/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/incremental_branch/prototype.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/inference_cleanup/README.md",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/audit_snapshot.py",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/benchmark.py",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/check_installation.py",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/differential.py",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/file-manifest.json",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/full-report-differences.json",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/import_snapshot.py",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/module-map.json",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_cleanup/results.json",
+    "change": "added"
+  },
+  {
+    "path": "validation/inference_parity/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/inference_parity/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/inference_parity/transitions.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/inference_performance/baseline.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/inference_performance/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/inference_release/benchmark_pruning.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/inference_release/public_api.json",
+    "change": "modified"
+  },
+  {
+    "path": "validation/initial_fit_reuse/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/initial_fit_reuse/final_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/initial_fit_reuse/final_scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/initial_fit_reuse/prototype.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/initial_fit_reuse/scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_conditioning/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_conditioning/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_conditioning/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_conditioning/scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_conditioning/search.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_fit_cache/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_fit_reliability/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_pruning/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_schedule/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_schedule/first_verified.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_schedule/history.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_schedule/prototype_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_schedule/quality.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_schedule/trace.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_stopping/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_stopping/callback_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_stopping/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_stopping/function_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/joint_stopping/trace_repeated_fits.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_optimizer/callback.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_optimizer/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_optimizer/diagonal_kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_optimizer/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_optimizer/probe.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_optimizer/search.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_optimizer/strict_kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_optimizer/test_objective.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_products/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/local_products/test_candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/mrp/exact_second_pass.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/mrp/first_pass_reference.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/mrp/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_engine/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_engine/search_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_fma/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_fma/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_fma/check_local.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_fma/check_sweep.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_fma/check_sweep_endpoints.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_fma/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_fma/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_fma/sweep_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_message_accumulation/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_message_accumulation/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_message_accumulation/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_message_accumulation/final_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_message_accumulation/scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_probe_cache/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_probe_cache/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_probe_cache/local_fits.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/nni_probe_cache/stress.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/parity_scaling/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/parity_scaling/optimality.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/pcm_inference/analysis/audit_multivariate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/pcm_inference/multivariate_validation.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/pcm_inference/run_validation.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/perturbation_sampling/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/perturbation_sampling/replay.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/pruning_workspace/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/pruning_workspace/check_results.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/pruning_workspace/pilot.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_component_cache/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_component_cache/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_component_cache/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_component_cache/check_kernels.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_component_cache/gamma_repeat.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_component_cache/scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_factor_pruning/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_factor_pruning/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_factor_pruning/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_factor_pruning/check_kernels.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/instrument.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/local.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/quality.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/screen.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/search.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_strategy/test_kernel.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_transition_reuse/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_transition_reuse/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_transition_reuse/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/quartet_transition_reuse/check_kernels.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/resumable_search/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/reverse_contraction/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/reverse_contraction/binary_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/reverse_contraction/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/reverse_contraction/scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/reverse_contraction/test_candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_reverse/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_reverse/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_reverse/search.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_reverse/test_candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_single_rate/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_single_rate/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_single_rate/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_single_rate/check_kernels.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/scalar_single_rate/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_effort/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_effort/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_effort/coordinate2.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_effort/coordinate4.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_effort/instrumented.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_effort/profile.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_effort/quartet2.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_effort/quartet4.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/check_boundaries.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/check_kernels.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/check_pinned.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/check_production.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/check_production_boundaries.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/pilot-candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/pinned_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/production_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/production_scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/quartet.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/scaling.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_score_reuse/screen_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_warm_start/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/screen_warm_start/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_audit_cost/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_normalization/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_normalization/cache_counts.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_normalization/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_normalization/default_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_normalization/memory.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_preparation/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_preparation/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_preparation/preparation_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_recovery/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_strategy_comparison/profile_restarts.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/search_strategy_comparison/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/sequence_comparison/summarize.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/sequence_gradients/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/sequence_parameters/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/sequence_parameters/fit_memory.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/sequence_search/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/sequence_search/edge_cache/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/sequence_search/reliability.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/sequence_search/study.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/short_branch_transitions/local_stress.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/short_branch_transitions/probe.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/short_branch_transitions/timing.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/single_rate_nni/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/single_rate_nni/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/site_rates/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/stable_search_profile/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/stable_search_profile/candidate_coordinate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/stable_search_profile/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/stable_search_profile/fixed.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/stable_search_profile/scalar.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/stable_search_profile/test_scalar_preparation.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/tip_lookup/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/tip_lookup/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/tip_lookup/combined_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/tip_pruning/benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/tip_pruning/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/tip_pruning/search.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/tip_pruning/test_candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/verified_fit_reuse/candidate.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/verified_fit_reuse/check.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/verified_fit_reuse/final_benchmark.py",
+    "change": "modified"
+  },
+  {
+    "path": "validation/verified_fit_reuse/scaling.py",
+    "change": "modified"
+  }
+]

@@ -1,0 +1,454 @@
+[
+  {
+    "case": "6-tip-local-optimum",
+    "strategy": "screen",
+    "complete": true,
+    "log_likelihood": -964.1210064327871,
+    "stop_reason": "no_improving_nni",
+    "proposals": 6,
+    "full_refits": 1,
+    "tree": "((r0:0.0799026386622,r1:0.0474497879143):0.0636511143413,(r3:0.253950646307,r5:0.456767335002):0.0828386750287,(r2:0.0951854051275,r4:0.301776147255):0.0666689940648);",
+    "warnings": [],
+    "seconds": 0.2548697220045142
+  },
+  {
+    "case": "6-tip-local-optimum",
+    "strategy": "audit",
+    "complete": true,
+    "log_likelihood": -964.1210064327871,
+    "stop_reason": "no_improving_refitted_nni",
+    "proposals": 6,
+    "full_refits": 7,
+    "tree": "((r0:0.0799026386622,r1:0.0474497879143):0.0636511143413,(r3:0.253950646307,r5:0.456767335002):0.0828386750287,(r2:0.0951854051275,r4:0.301776147255):0.0666689940648);",
+    "warnings": [],
+    "seconds": 1.0314136570086703
+  },
+  {
+    "case": "6-tip-local-optimum",
+    "strategy": "perturb",
+    "attempts": [
+      {
+        "attempt": 0,
+        "initial_topology": "7ea83885213f26d555fe1b7c10b971d0",
+        "duplicate": false,
+        "walk": [],
+        "log_likelihood": -964.1210064327871,
+        "accepted": true,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 6,
+        "full_refits": 7,
+        "best_log_likelihood": -964.1210064327871
+      },
+      {
+        "attempt": 1,
+        "initial_topology": "4f84f59791c6e284377f5b18fda87865",
+        "duplicate": false,
+        "walk": [
+          "c7c414a2defa05dce832a57ea58f5004",
+          "b14c3fa40d2c1d5327d45accc740209c",
+          "4f84f59791c6e284377f5b18fda87865"
+        ],
+        "log_likelihood": -963.1165872626477,
+        "accepted": true,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 18,
+        "full_refits": 9,
+        "best_log_likelihood": -963.1165872626477
+      },
+      {
+        "attempt": 2,
+        "initial_topology": "4e972e98aa1dfb61876b6c840143cb54",
+        "duplicate": false,
+        "walk": [
+          "4e972e98aa1dfb61876b6c840143cb54",
+          "61a6247baa5bb5e82e3ff5961b4dd922",
+          "4e972e98aa1dfb61876b6c840143cb54"
+        ],
+        "log_likelihood": -963.1165872626482,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 12,
+        "full_refits": 8,
+        "best_log_likelihood": -963.1165872626477
+      },
+      {
+        "attempt": 3,
+        "initial_topology": "4e972e98aa1dfb61876b6c840143cb54",
+        "duplicate": true,
+        "walk": [
+          "fd194607d2beab2c4763d77264b6d726",
+          "6b84e6c4acea14a545a19b057bbaa0dd",
+          "4e972e98aa1dfb61876b6c840143cb54"
+        ],
+        "log_likelihood": -963.1165872626482,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 12,
+        "full_refits": 8,
+        "best_log_likelihood": -963.1165872626477
+      },
+      {
+        "attempt": 4,
+        "initial_topology": "3235d52702042e97d356021e5e8ff065",
+        "duplicate": false,
+        "walk": [
+          "61a6247baa5bb5e82e3ff5961b4dd922",
+          "46650fb0ca17c492e9af7f063f6f4058",
+          "3235d52702042e97d356021e5e8ff065"
+        ],
+        "log_likelihood": -963.1165872626489,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 24,
+        "full_refits": 10,
+        "best_log_likelihood": -963.1165872626477
+      },
+      {
+        "attempt": 5,
+        "initial_topology": "c7c414a2defa05dce832a57ea58f5004",
+        "duplicate": false,
+        "walk": [
+          "ff44fa69817b3bed9406bf661caa9e7f",
+          "6b84e6c4acea14a545a19b057bbaa0dd",
+          "c7c414a2defa05dce832a57ea58f5004"
+        ],
+        "log_likelihood": -963.1165872626491,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 12,
+        "full_refits": 8,
+        "best_log_likelihood": -963.1165872626477
+      },
+      {
+        "attempt": 6,
+        "initial_topology": "c7c414a2defa05dce832a57ea58f5004",
+        "duplicate": true,
+        "walk": [
+          "c7c414a2defa05dce832a57ea58f5004",
+          "6a66f4cebc6f8f07ab7e1debe3ae149c",
+          "c7c414a2defa05dce832a57ea58f5004"
+        ],
+        "log_likelihood": -963.1165872626491,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 12,
+        "full_refits": 8,
+        "best_log_likelihood": -963.1165872626477
+      },
+      {
+        "attempt": 7,
+        "initial_topology": "7ef60d292c2660051425c7b6994a4762",
+        "duplicate": false,
+        "walk": [
+          "4e972e98aa1dfb61876b6c840143cb54",
+          "36974188cbc1dc8505730ef8d622419e",
+          "7ef60d292c2660051425c7b6994a4762"
+        ],
+        "log_likelihood": -963.116587262648,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 24,
+        "full_refits": 10,
+        "best_log_likelihood": -963.1165872626477
+      },
+      {
+        "attempt": 8,
+        "initial_topology": "396253e6e05ca57b9bacf9b82384ff79",
+        "duplicate": false,
+        "walk": [
+          "61a6247baa5bb5e82e3ff5961b4dd922",
+          "46650fb0ca17c492e9af7f063f6f4058",
+          "396253e6e05ca57b9bacf9b82384ff79"
+        ],
+        "log_likelihood": -963.1165872626484,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 18,
+        "full_refits": 9,
+        "best_log_likelihood": -963.1165872626477
+      }
+    ],
+    "complete": true,
+    "log_likelihood": -963.1165872626477,
+    "stop_reason": "attempts_finished",
+    "proposals": 138,
+    "full_refits": 77,
+    "tree": "(r4:0.187348929306,r5:0.446282520068,(r2:0.114629016685,(r3:0.343712432311,(r0:0.0807217976334,r1:0.0487187040257):0.0635810284827):0.0480502505795):0.135043015794);",
+    "warnings": [],
+    "seconds": 20.624707252020016
+  },
+  {
+    "case": "30-tip-random-start",
+    "strategy": "screen",
+    "complete": false,
+    "log_likelihood": -12691.339566317087,
+    "stop_reason": "max_evaluations",
+    "proposals": 2000,
+    "full_refits": 38,
+    "tree": "((r10:0.28026518154,((r6:0.229977142654,(r0:0.143594535368,r1:0.172210647582):0.0811165747087):0.0835205913281,(r24:0.368177820265,(r20:0.230521147718,r17:0.256925275046):0.0778956841642):0.15211924501):0):0,((r2:0.288387100681,((r12:0.10147744186,r13:0.188337343076):0.148750830638,(r4:0.310829737126,((r28:0.189593949245,((r26:0.110540843545,r27:0.0838667806838):0.100515340011,(r25:0.143715377976,(r23:0.102237833263,r22:0.0857749524655):0.0964905332524):0.131248465125):0):0.116099746939,((r19:0.0782913261809,r18:0.0785238915172):0.159488201135,(r16:0.141717329598,r15:0.152293667267):0.106519610843):0.0833103572546):0.138777331274):0):0):0,(r21:0.445976700924,((r5:0.172912042535,r3:0.17683575508):0.155842415912,(r14:0.229404684656,(r9:0.162328856759,(r7:0.0713449299978,r8:0.0776604195912):0.0735422222201):0.0776767799504):0.0514715925104):0):0):0,(r29:0.475910270545,r11:0.283737477482):0);",
+    "warnings": [
+      "Sequence topology search stopped: max_evaluations; returning best verified tree."
+    ],
+    "seconds": 74.2287982890266
+  },
+  {
+    "case": "30-tip-random-start",
+    "strategy": "audit",
+    "complete": false,
+    "log_likelihood": -12691.339566317087,
+    "stop_reason": "max_evaluations",
+    "proposals": 2000,
+    "full_refits": 38,
+    "tree": "((r10:0.28026518154,((r6:0.229977142654,(r0:0.143594535368,r1:0.172210647582):0.0811165747087):0.0835205913281,(r24:0.368177820265,(r20:0.230521147718,r17:0.256925275046):0.0778956841642):0.15211924501):0):0,((r2:0.288387100681,((r12:0.10147744186,r13:0.188337343076):0.148750830638,(r4:0.310829737126,((r28:0.189593949245,((r26:0.110540843545,r27:0.0838667806838):0.100515340011,(r25:0.143715377976,(r23:0.102237833263,r22:0.0857749524655):0.0964905332524):0.131248465125):0):0.116099746939,((r19:0.0782913261809,r18:0.0785238915172):0.159488201135,(r16:0.141717329598,r15:0.152293667267):0.106519610843):0.0833103572546):0.138777331274):0):0):0,(r21:0.445976700924,((r5:0.172912042535,r3:0.17683575508):0.155842415912,(r14:0.229404684656,(r9:0.162328856759,(r7:0.0713449299978,r8:0.0776604195912):0.0735422222201):0.0776767799504):0.0514715925104):0):0):0,(r29:0.475910270545,r11:0.283737477482):0);",
+    "warnings": [
+      "Sequence topology search stopped: max_evaluations; returning best verified tree."
+    ],
+    "seconds": 52.58594963996438
+  },
+  {
+    "case": "30-tip-random-start",
+    "strategy": "perturb",
+    "attempts": [
+      {
+        "attempt": 0,
+        "initial_topology": "6854e9e2006c255fb28d58e17749e7e3",
+        "duplicate": false,
+        "walk": [],
+        "log_likelihood": -12691.339566317087,
+        "accepted": true,
+        "search_complete": false,
+        "stop_reason": "max_evaluations",
+        "error": "",
+        "proposals": 2000,
+        "full_refits": 38,
+        "best_log_likelihood": -12691.339566317087
+      }
+    ],
+    "complete": false,
+    "log_likelihood": -12691.339566317087,
+    "stop_reason": "max_evaluations",
+    "proposals": 2000,
+    "full_refits": 38,
+    "tree": "((r10:0.28026518154,((r6:0.229977142654,(r0:0.143594535368,r1:0.172210647582):0.0811165747087):0.0835205913281,(r24:0.368177820265,(r20:0.230521147718,r17:0.256925275046):0.0778956841642):0.15211924501):0):0,((r2:0.288387100681,((r12:0.10147744186,r13:0.188337343076):0.148750830638,(r4:0.310829737126,((r28:0.189593949245,((r26:0.110540843545,r27:0.0838667806838):0.100515340011,(r25:0.143715377976,(r23:0.102237833263,r22:0.0857749524655):0.0964905332524):0.131248465125):0):0.116099746939,((r19:0.0782913261809,r18:0.0785238915172):0.159488201135,(r16:0.141717329598,r15:0.152293667267):0.106519610843):0.0833103572546):0.138777331274):0):0):0,(r21:0.445976700924,((r5:0.172912042535,r3:0.17683575508):0.155842415912,(r14:0.229404684656,(r9:0.162328856759,(r7:0.0713449299978,r8:0.0776604195912):0.0735422222201):0.0776767799504):0.0514715925104):0):0):0,(r29:0.475910270545,r11:0.283737477482):0);",
+    "warnings": [
+      "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+    ],
+    "seconds": 53.073031204985455
+  },
+  {
+    "case": "12-tip-local-optimum",
+    "strategy": "screen",
+    "complete": true,
+    "log_likelihood": -1635.610940692286,
+    "stop_reason": "no_improving_nni",
+    "proposals": 18,
+    "full_refits": 1,
+    "tree": "(r9:0.15059103884,(r4:0.289959337951,(r7:0.254533599726,r10:0.126032624116):0):0,((r11:0.152233235104,((r3:0.275083123523,(r2:0.0943306328068,r1:0.0790065372175):0.274587202579):0.105737512868,(r6:0.121935855195,r8:0.191087277415):0.0856988042562):0):0.0107024974418,(r0:0.411225564717,r5:0.138987560832):0.126189381299):0);",
+    "warnings": [],
+    "seconds": 0.5537774299737066
+  },
+  {
+    "case": "12-tip-local-optimum",
+    "strategy": "audit",
+    "complete": true,
+    "log_likelihood": -1635.610940692286,
+    "stop_reason": "no_improving_refitted_nni",
+    "proposals": 18,
+    "full_refits": 19,
+    "tree": "(r9:0.15059103884,(r4:0.289959337951,(r7:0.254533599726,r10:0.126032624116):0):0,((r11:0.152233235104,((r3:0.275083123523,(r2:0.0943306328068,r1:0.0790065372175):0.274587202579):0.105737512868,(r6:0.121935855195,r8:0.191087277415):0.0856988042562):0):0.0107024974418,(r0:0.411225564717,r5:0.138987560832):0.126189381299):0);",
+    "warnings": [],
+    "seconds": 5.360548423952423
+  },
+  {
+    "case": "12-tip-local-optimum",
+    "strategy": "perturb",
+    "attempts": [
+      {
+        "attempt": 0,
+        "initial_topology": "eb474b6f119b1e5335002496669d7227",
+        "duplicate": false,
+        "walk": [],
+        "log_likelihood": -1635.610940692286,
+        "accepted": true,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 18,
+        "full_refits": 19,
+        "best_log_likelihood": -1635.610940692286
+      },
+      {
+        "attempt": 1,
+        "initial_topology": "15548852129c934dc53eba0a0b38a1a1",
+        "duplicate": false,
+        "walk": [
+          "b31d7e251cc4533ae8ed5b9a8eb2a3a7",
+          "d3ec4e4fac0c6b234407cd2d1b45b94e",
+          "15548852129c934dc53eba0a0b38a1a1"
+        ],
+        "log_likelihood": -1635.610940692282,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 54,
+        "full_refits": 21,
+        "best_log_likelihood": -1635.610940692286
+      },
+      {
+        "attempt": 2,
+        "initial_topology": "838c6b59fcf6a697af47f3da1d9944fa",
+        "duplicate": false,
+        "walk": [
+          "15575f26bdb384f9d2475365facc3bcd",
+          "a15b43825b2a2d1ec3bdef07a21720ce",
+          "838c6b59fcf6a697af47f3da1d9944fa"
+        ],
+        "log_likelihood": -1516.8850067560063,
+        "accepted": true,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 216,
+        "full_refits": 30,
+        "best_log_likelihood": -1516.8850067560063
+      },
+      {
+        "attempt": 3,
+        "initial_topology": "0b33bd01e9477bc9507e83155c299171",
+        "duplicate": false,
+        "walk": [
+          "cdebf395a16cebe8234b86d4ba721804",
+          "4d68ace2faaeca7ccc19c10a1c3f148f",
+          "0b33bd01e9477bc9507e83155c299171"
+        ],
+        "log_likelihood": -1516.8850067560074,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 72,
+        "full_refits": 22,
+        "best_log_likelihood": -1516.8850067560063
+      },
+      {
+        "attempt": 4,
+        "initial_topology": "6aabc5aeb32a8c80149d899f60f746bd",
+        "duplicate": false,
+        "walk": [
+          "46f2cc4fff26bd8fbf55d44825863d3e",
+          "8d9d5edab5cc14a8f0a2728f9f668782",
+          "6aabc5aeb32a8c80149d899f60f746bd"
+        ],
+        "log_likelihood": -1516.8850067560063,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 72,
+        "full_refits": 22,
+        "best_log_likelihood": -1516.8850067560063
+      },
+      {
+        "attempt": 5,
+        "initial_topology": "8c1afa212827cfb7fc53c6b328c43358",
+        "duplicate": false,
+        "walk": [
+          "f7f9c0b90270f66a54cb51646110800f",
+          "4846925e6d90d2eebea82b757d51dbae",
+          "8c1afa212827cfb7fc53c6b328c43358"
+        ],
+        "log_likelihood": -1516.8850067560063,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 72,
+        "full_refits": 22,
+        "best_log_likelihood": -1516.8850067560063
+      },
+      {
+        "attempt": 6,
+        "initial_topology": "bca15a8fcdad83c05f7b85ea24e62fe8",
+        "duplicate": false,
+        "walk": [
+          "aac6743545da38ca6b79461e5a395920",
+          "0ee656345a6092129833d47721f09e85",
+          "bca15a8fcdad83c05f7b85ea24e62fe8"
+        ],
+        "log_likelihood": -1516.8850067560077,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 90,
+        "full_refits": 23,
+        "best_log_likelihood": -1516.8850067560063
+      },
+      {
+        "attempt": 7,
+        "initial_topology": "96a1cbbd207202260ebd67cd66e85912",
+        "duplicate": false,
+        "walk": [
+          "27253cc002e20db3f81d22dcc70405ed",
+          "00a0b10c2230ac695f9999be82ae3892",
+          "96a1cbbd207202260ebd67cd66e85912"
+        ],
+        "log_likelihood": -1516.8850067560072,
+        "accepted": false,
+        "search_complete": true,
+        "stop_reason": "no_improving_refitted_nni",
+        "error": "",
+        "proposals": 72,
+        "full_refits": 22,
+        "best_log_likelihood": -1516.8850067560063
+      },
+      {
+        "attempt": 8,
+        "initial_topology": "aeb82d7bcac1a1a8622fd9497f3a1e35",
+        "duplicate": false,
+        "walk": [
+          "4bb13a3434655de489d63db8e2965754",
+          "2ad96ea4c502156e817633b982a28456",
+          "aeb82d7bcac1a1a8622fd9497f3a1e35"
+        ],
+        "log_likelihood": -1516.885006756006,
+        "accepted": false,
+        "search_complete": false,
+        "stop_reason": "max_refits",
+        "error": "",
+        "proposals": 72,
+        "full_refits": 19,
+        "best_log_likelihood": -1516.8850067560063
+      }
+    ],
+    "complete": false,
+    "log_likelihood": -1516.8850067560063,
+    "stop_reason": "max_refits",
+    "proposals": 738,
+    "full_refits": 200,
+    "tree": "(r4:0.0964932448585,r5:0.0836491216212,(((r9:0.123366488021,(r11:0.10040348653,r10:0.0762641574657):0.04974843909):0.0419034589729,(r6:0.128385761326,(r7:0.0947612679599,r8:0.0911226206152):0.110569099285):0.0643806193263):0.153723826774,(r3:0.164352192793,(r0:0.154431168767,(r2:0.0910470834405,r1:0.0835063062875):0.105287630265):0.197426207638):0.0427103311655):0.0353071742801);",
+    "warnings": [
+      "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+    ],
+    "seconds": 108.81844596000155
+  }
+]

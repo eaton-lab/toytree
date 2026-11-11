@@ -1,0 +1,6 @@
+{
+  "publication": "passed; prose-only, retained verified outputs",
+  "isolated_build": "passed",
+  "html_checks": "passed",
+  "live_browser_inspection": false
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "dataset": "woodmouse",
+    "toytree_seconds": 0.44296980602666736,
+    "phangorn_seconds": 0.04,
+    "ratio": 11.074245150666684
+  },
+  {
+    "dataset": "laurasiatherian",
+    "toytree_seconds": 3.387311596015934,
+    "phangorn_seconds": 0.252,
+    "ratio": 13.441712682602912
+  }
+]

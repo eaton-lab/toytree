@@ -1,0 +1,16 @@
+[
+  {
+    "gamma": false,
+    "seconds": {
+      "retained": 0.21094829798676074,
+      "original": 0.21676991996355355
+    }
+  },
+  {
+    "gamma": true,
+    "seconds": {
+      "retained": 1.00848960300209,
+      "original": 1.006039439002052
+    }
+  }
+]

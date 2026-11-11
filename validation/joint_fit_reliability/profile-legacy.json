@@ -1,0 +1,375 @@
+{
+  "result": {
+    "config": {
+      "task": "benchmark",
+      "n": 30,
+      "wrong": false,
+      "implementation": "legacy"
+    },
+    "log_likelihood": -9790.68994012314,
+    "topology": "7f0be65792c442effe5aa00ab49b2394",
+    "tree": "(((r0:0.10803120715309589,(r1:0.064825576427672824,r2:0.065225198117988201):0.085680749395447772):0.080067547851897528,((r3:0.088996308340458269,r4:0.082337239997017669):0.09607924052368752,(r5:0.093427645936630874,r6:0.084636589308765109):0.090225653065747508):0.075667843033582607):0.07080336235057777,(((r7:0.066040723539095306,r8:0.083064869145215436):0.089251806414587923,(r9:0.082168248424100185,r10:0.05595076828642525):0.11062638583555474):0.074334315875422524,((r11:0.12165797314130358,r12:0.091850489612325351):0.09883965509879751,(r13:0.081065457246213585,r14:0.080333948275330594):0.078204423626309527):0.10504663486015567):0.079146325808583828,(((r15:0.11806005723557124,(r16:0.066860880463956399,r17:0.10263264777738884):0.079350031081824021):0.10810396431653234,((r18:0.075523670022496797,r19:0.080968942578077685):0.062602284035307182,(r20:0.071559016924304011,r21:0.077920030426468792):0.040785736530995355):0.065791815501311315):0.069809295605642016,(((r22:0.069210351453293378,r23:0.090824753168872951):0.068693957940763162,(r24:0.080581671197175658,r25:0.07645403054436177):0.07117961691029058):0.072278634381929358,((r26:0.086244901038452809,r27:0.057750548721130307):0.10473657815260978,(r28:0.062713823791736567,r29:0.089344729351111013):0.059065592788284292):0.079295032301159293):0.10100209496537579):0.14306987185879344);",
+    "projected_gradient": 9.766229076602073e-08,
+    "evaluations": 444,
+    "verification_evaluations": null,
+    "verification_passed": null,
+    "max_derivative_error": null,
+    "failed_starts": [],
+    "seconds": 2.7723958999849856,
+    "peak_mib": 130.953125,
+    "warnings": []
+  },
+  "functions": [
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 353,
+      "function": "fit_sequence_tree",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.0006763930000000001,
+      "cumulative_seconds": 2.758477978
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 520,
+      "function": "objective",
+      "primitive_calls": 443,
+      "total_calls": 443,
+      "self_seconds": 0.020927285,
+      "cumulative_seconds": 2.7029207
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 157,
+      "function": "evaluate",
+      "primitive_calls": 445,
+      "total_calls": 445,
+      "self_seconds": 0.0013834650000000002,
+      "cumulative_seconds": 2.5557740100000004
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 201,
+      "function": "_evaluate_category",
+      "primitive_calls": 445,
+      "total_calls": 445,
+      "self_seconds": 0.695763953,
+      "cumulative_seconds": 2.554390545
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 66,
+      "function": "_normalized",
+      "primitive_calls": 35305,
+      "total_calls": 35305,
+      "self_seconds": 0.416881541,
+      "cumulative_seconds": 1.36355716
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 108,
+      "function": "_transitions",
+      "primitive_calls": 445,
+      "total_calls": 445,
+      "self_seconds": 0.035852311000000005,
+      "cumulative_seconds": 0.112701068
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 155,
+      "function": "decode",
+      "primitive_calls": 517,
+      "total_calls": 517,
+      "self_seconds": 0.0034747030000000004,
+      "cumulative_seconds": 0.059552887000000006
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 136,
+      "function": "_decode",
+      "primitive_calls": 95,
+      "total_calls": 95,
+      "self_seconds": 0.0017593900000000002,
+      "cumulative_seconds": 0.053123439
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 514,
+      "function": "expand",
+      "primitive_calls": 444,
+      "total_calls": 444,
+      "self_seconds": 0.052537559000000005,
+      "cumulative_seconds": 0.053025044
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py",
+      "line": 47,
+      "function": "__init__",
+      "primitive_calls": 97,
+      "total_calls": 97,
+      "self_seconds": 0.007910351000000001,
+      "cumulative_seconds": 0.04696455
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 161,
+      "function": "derivatives",
+      "primitive_calls": 73,
+      "total_calls": 73,
+      "self_seconds": 0.0073958470000000005,
+      "cumulative_seconds": 0.021586495
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 128,
+      "function": "_transition_derivatives",
+      "primitive_calls": 70,
+      "total_calls": 70,
+      "self_seconds": 0.014102193,
+      "cumulative_seconds": 0.020690668000000002
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_distance.py",
+      "line": 54,
+      "function": "_frequency_option",
+      "primitive_calls": 97,
+      "total_calls": 97,
+      "self_seconds": 0.0025329000000000003,
+      "cumulative_seconds": 0.013688919
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 289,
+      "function": "sequence_tree_loglikelihood",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 3.5411000000000004e-05,
+      "cumulative_seconds": 0.006235335000000001
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 76,
+      "function": "__init__",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 0.001144288,
+      "cumulative_seconds": 0.005223041
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py",
+      "line": 122,
+      "function": "transition_matrix",
+      "primitive_calls": 57,
+      "total_calls": 57,
+      "self_seconds": 0.001234618,
+      "cumulative_seconds": 0.00480782
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 159,
+      "function": "<genexpr>",
+      "primitive_calls": 2585,
+      "total_calls": 2585,
+      "self_seconds": 0.0029547450000000004,
+      "cumulative_seconds": 0.0029547450000000004
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 199,
+      "function": "table",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 7.537e-05,
+      "cumulative_seconds": 0.002097279
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 130,
+      "function": "_rates_at",
+      "primitive_calls": 168,
+      "total_calls": 168,
+      "self_seconds": 0.0018166990000000002,
+      "cumulative_seconds": 0.002057719
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py",
+      "line": 13,
+      "function": "_positive_vector",
+      "primitive_calls": 97,
+      "total_calls": 97,
+      "self_seconds": 0.000707661,
+      "cumulative_seconds": 0.0015805320000000002
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 25,
+      "function": "_validate_tree_model",
+      "primitive_calls": 3,
+      "total_calls": 3,
+      "self_seconds": 0.00031183400000000004,
+      "cumulative_seconds": 0.001305572
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/site_rates.py",
+      "line": 110,
+      "function": "_validate_mixture",
+      "primitive_calls": 3,
+      "total_calls": 3,
+      "self_seconds": 1.1767000000000001e-05,
+      "cumulative_seconds": 0.000524175
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/site_rates.py",
+      "line": 34,
+      "function": "__init__",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 0.00016279,
+      "cumulative_seconds": 0.0005122950000000001
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_edge_groups.py",
+      "line": 4,
+      "function": "edge_groups",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.000167915,
+      "cumulative_seconds": 0.00031817600000000004
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 52,
+      "function": "<genexpr>",
+      "primitive_calls": 345,
+      "total_calls": 345,
+      "self_seconds": 0.000185305,
+      "cumulative_seconds": 0.000274701
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 42,
+      "function": "<genexpr>",
+      "primitive_calls": 177,
+      "total_calls": 177,
+      "self_seconds": 0.00021493100000000002,
+      "cumulative_seconds": 0.000252283
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_distance.py",
+      "line": 136,
+      "function": "_alignment",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 0.000168715,
+      "cumulative_seconds": 0.00021009700000000002
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 24,
+      "function": "__init__",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 7.4468e-05,
+      "cumulative_seconds": 0.00011879800000000001
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 33,
+      "function": "<genexpr>",
+      "primitive_calls": 93,
+      "total_calls": 93,
+      "self_seconds": 4.189e-05,
+      "cumulative_seconds": 6.3945e-05
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 95,
+      "function": "<genexpr>",
+      "primitive_calls": 230,
+      "total_calls": 230,
+      "self_seconds": 3.9025e-05,
+      "cumulative_seconds": 5.1266e-05
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py",
+      "line": 102,
+      "function": "name",
+      "primitive_calls": 292,
+      "total_calls": 292,
+      "self_seconds": 4.8794e-05,
+      "cumulative_seconds": 4.8794e-05
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/site_rates.py",
+      "line": 71,
+      "function": "<genexpr>",
+      "primitive_calls": 4,
+      "total_calls": 4,
+      "self_seconds": 1.4171e-05,
+      "cumulative_seconds": 1.4171e-05
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 83,
+      "function": "<genexpr>",
+      "primitive_calls": 3,
+      "total_calls": 3,
+      "self_seconds": 2.78e-06,
+      "cumulative_seconds": 3.576e-06
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/site_rates.py",
+      "line": 72,
+      "function": "<genexpr>",
+      "primitive_calls": 4,
+      "total_calls": 4,
+      "self_seconds": 3.2290000000000003e-06,
+      "cumulative_seconds": 3.2290000000000003e-06
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 38,
+      "function": "<genexpr>",
+      "primitive_calls": 3,
+      "total_calls": 3,
+      "self_seconds": 1.8850000000000002e-06,
+      "cumulative_seconds": 2.2990000000000004e-06
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py",
+      "line": 107,
+      "function": "base_frequencies",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 1.4620000000000001e-06,
+      "cumulative_seconds": 2.233e-06
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 100,
+      "function": "<genexpr>",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 2.133e-06,
+      "cumulative_seconds": 2.133e-06
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py",
+      "line": 112,
+      "function": "exchangeabilities",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 8.66e-07,
+      "cumulative_seconds": 1.3970000000000001e-06
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 91,
+      "function": "<genexpr>",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 1.306e-06,
+      "cumulative_seconds": 1.306e-06
+    }
+  ]
+}

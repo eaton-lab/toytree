@@ -1,0 +1,1622 @@
+[
+  {
+    "seed": 0,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.8870162890012254e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 0,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.671491062691557e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 0,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 1.0467283057891834e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 0,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.245363358116832e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 0,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.9305150697690357e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 0,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 6.0,
+    "rmse": 0.2673187106859638,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 0,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 4.0,
+    "rmse": 0.14132122354687657,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 0,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 4.0,
+    "rmse": 0.14610124106747438,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 0,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 6.0,
+    "rmse": 0.33658527147812595,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.7395501457467453e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.421089585672239e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 3.074068356504136e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 3.568867705432764e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.14363787748268939,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 2.0,
+    "rmse": 0.11377181305676075,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.1161201304558199,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 1,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 4.0,
+    "rmse": 0.18425605832151004,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 5.73316704659901e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 5.73316704659901e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.145154682951613e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.965217053231662e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.11680628685887243,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.145247116502501,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.14775245965696687,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 2,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.2352262007723387,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.2388733033809317e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 4.084252835585228e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 1.146633409319802e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.068778461039394e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.649329101152075e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 6.0,
+    "rmse": 0.2553139966599044,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 2.0,
+    "rmse": 0.14895513864695573,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 2.0,
+    "rmse": 0.15018562036771207,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 3,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 6.0,
+    "rmse": 0.3465312153447688,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.1702778228589004e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.0725773414758065e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 1.578791098425998e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 3.342982125383114e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 3.1314500328051913e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.12566151485799337,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 2.0,
+    "rmse": 0.14916576978679952,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 2.0,
+    "rmse": 0.1445610536548945,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 4,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.1746612763095799,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.727894498582683e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.1259152388627147e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.251074338154753e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.439404751927091e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.2902813099713412,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 2.0,
+    "rmse": 0.15212730567446212,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 2.0,
+    "rmse": 0.15645313582852774,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 5,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 4.0,
+    "rmse": 0.2628717200230852,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 5.233641528945917e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 3.166244990076367e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 3.3224350215411986e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 3.243169037060329e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.18255615125037264,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.1700640651263095,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.17383211468414245,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 6,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.23638515584695782,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 3.510833468576701e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.579925170969555e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 1.1819226651219085e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 3.038217936757003e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.0934566115783667e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 10.0,
+    "rmse": 0.26421671038636985,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 4.0,
+    "rmse": 0.18347736657241814,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 4.0,
+    "rmse": 0.18642562981285835,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 7,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 12.0,
+    "rmse": 0.29548810912810725,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.6550227688315154e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.6958936828758672e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 4.397504812888349e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 4.3850295967943206e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.4224647141053575,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.2282221572040911,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 2.0,
+    "rmse": 0.2442478833856664,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 8,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.5273761259161501,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.6550227688315154e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.790180836524724e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 3.9789445977202613e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 4.736373295277994e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.278766207657321,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.17451865637982936,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.17298938807498074,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 9,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.37198898855376356,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.2388733033809317e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 7.401486830834377e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 7.401486830834377e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.0934566115783667e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.220446049250313e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.08624384861737922,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.13869434468259226,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.13146478453456395,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 10,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.16121708707489973,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.9371544854581184e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.34639973882435e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.6941818736268434e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.073737585520563e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.2226824252656349,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.18487529673857656,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.1827139050787863,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 11,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.32092974113288636,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 8.107922592650823e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 3.2049378106392735e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.1893893302388653e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.2121726314501903,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.1641452386557136,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.1692181340258705,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 12,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 4.0,
+    "rmse": 0.3058132342998881,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 9.507381976999465e-17,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.727894498582683e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.946684265095572e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.1956358174836952e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.2141974916357616,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 2.0,
+    "rmse": 0.1679945698390249,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 2.0,
+    "rmse": 0.1664696191269148,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 13,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 4.0,
+    "rmse": 0.24523755734496352,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.0597316404608299e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.204874762635474e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.132347674860322e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.2142695531433872e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.1741528385138481,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 2.0,
+    "rmse": 0.16305026947879728,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.16216738536087102,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 14,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.2449261128134006,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.8280323973408943e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.2812914531392954e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 1.146633409319802e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.9104411830248605e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.729533475477815e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 4.0,
+    "rmse": 0.2921051939477181,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.14665057539480583,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.15141633165349813,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 15,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.2951758072752383,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.879744522881354e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.992911320093939e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.779255841100109e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.946684265095572e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.21460119275578157,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.2064563548947255,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.22713012520548947,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 16,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.3564865811340189,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.879744522881354e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.5045039102890584e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.769017288613431e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.4261072965499198e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 2.0,
+    "rmse": 0.1474487225247709,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.18161819438794205,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.17917600793342303,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 17,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 6.0,
+    "rmse": 0.2744943222186099,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.2342807379225456e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.9709848413182363e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.2523698667941243,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 2.0,
+    "rmse": 0.13167423781557175,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 2.0,
+    "rmse": 0.13858386985974622,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 18,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.33105260298719574,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "clock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 1.2495147891281317e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "clock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 1.204874762635474e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "clock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.0,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "nonclock",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 2.4394047519270914e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "nonclock",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 2.740799655570321e-16,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "nonclock",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.10151511553004837,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "perturbed",
+    "method": "neighbor_joining_tree",
+    "rf": 0.0,
+    "rmse": 0.09923965457960876,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "perturbed",
+    "method": "bionj_tree",
+    "rf": 0.0,
+    "rmse": 0.0992607746595514,
+    "negatives": 0,
+    "warnings": 0
+  },
+  {
+    "seed": 19,
+    "scenario": "perturbed",
+    "method": "upgma_tree",
+    "rf": 0.0,
+    "rmse": 0.15391309473677592,
+    "negatives": 0,
+    "warnings": 0
+  }
+]

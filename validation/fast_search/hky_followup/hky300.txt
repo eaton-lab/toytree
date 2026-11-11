@@ -1,0 +1,106 @@
+         7235219 function calls (6823996 primitive calls) in 8.913 seconds
+
+   Ordered by: internal time
+   List reduced from 3159 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      172    1.626    0.009    1.627    0.009 /home/deren/Documents/tools/toytree/validation/fast_search/profile_complete.py:30(call)
+     1782    1.619    0.001    1.634    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_local.py:8(refine_local)
+    10438    1.365    0.000    1.463    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/binding/ffi.py:195(__call__)
+    13732    0.391    0.000    0.420    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:132(objective)
+        1    0.247    0.247    3.670    3.670 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_sweep.py:149(_refine)
+       16    0.146    0.009    0.242    0.015 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:94(__init__)
+    26012    0.140    0.000    0.145    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/ir/builder.py:351(_insert)
+     3010    0.129    0.000    0.202    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:116(_message)
+      129    0.102    0.001    0.102    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:605(expand)
+866589/866575    0.081    0.000    0.099    0.000 {built-in method builtins.isinstance}
+        2    0.076    0.038    0.107    0.054 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:28(__init__)
+    17856    0.072    0.000    0.072    0.000 {method 'copy' of 'numpy.ndarray' objects}
+97309/17638    0.068    0.000    0.102    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/ir.py:321(_rec_list_vars)
+157387/72921    0.065    0.000    0.227    0.000 {method 'format' of 'str' objects}
+   206971    0.055    0.000    0.090    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/targetconfig.py:111(getter)
+      138    0.054    0.000    1.843    0.013 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:249(_evaluate_category)
+290896/290667    0.051    0.000    0.141    0.000 {built-in method builtins.getattr}
+ 80739/16    0.044    0.000    0.127    0.008 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/copy.py:118(deepcopy)
+   395259    0.044    0.000    0.055    0.000 {method 'get' of 'dict' objects}
+      135    0.040    0.000    1.741    0.013 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_pruning_backend.py:52(evaluate)
+     3582    0.039    0.000    0.045    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/numeric.py:136(ones)
+      125    0.037    0.000    1.870    0.015 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:611(objective)
+     1791    0.034    0.000    0.034    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:72(_normalized)
+    26297    0.033    0.000    0.181    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/ir/values.py:544(_to_string)
+     1202    0.031    0.000    0.672    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_verification.py:6(adaptive_derivative)
+        2    0.030    0.015    2.457    1.228 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:305(joint_fit)
+     9257    0.028    0.000    0.151    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/targetconfig.py:197(values)
+83850/37525    0.028    0.000    0.208    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/ir/_utils.py:44(__str__)
+    26012    0.026    0.000    0.108    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/ir/instructions.py:13(__init__)
+66896/66851    0.025    0.000    0.054    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/ir/_utils.py:54(get_reference)
+     3573    0.023    0.000    0.059    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_nni_state.py:82(proposal)
+58359/29977    0.023    0.000    0.043    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/types/abstract.py:121(__hash__)
+        1    0.023    0.023    0.026    0.026 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_sweep.py:52(prepare)
+     4768    0.023    0.000    0.027    0.000 {built-in method builtins.sum}
+    22128    0.023    0.000    0.023    0.000 {built-in method numpy.core._multiarray_umath.c_einsum}
+       37    0.022    0.001    0.028    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:153(_transition_derivatives)
+11515/1232    0.022    0.000    0.176    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/runtime/context.py:343(get_meminfos)
+    32712    0.022    0.000    0.041    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/ir/_utils.py:24(deduplicate)
+     4439    0.021    0.000    0.021    0.000 {built-in method numpy.zeros}
+   163135    0.021    0.000    0.021    0.000 {method 'append' of 'list' objects}
+    14701    0.019    0.000    0.019    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+        8    0.018    0.002    0.041    0.005 /home/deren/Documents/tools/toytree/toytree/core/_copy.py:33(copy_node_graph)
+     1207    0.018    0.000    0.071    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py:122(transition_matrix)
+    20014    0.018    0.000    0.021    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_nni_state.py:59(neighbors)
+    14290    0.017    0.000    0.233    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/ir/builder.py:968(extract_value)
+
+
+         7235219 function calls (6823996 primitive calls) in 8.913 seconds
+
+   Ordered by: cumulative time
+   List reduced from 3159 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    8.920    8.920 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_search_config.py:89(wrapped)
+        1    0.000    0.000    8.920    8.920 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_joint_search.py:34(search_sequence_tree_joint)
+        2    0.001    0.000    7.186    3.593 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_joint_search.py:292(combined_search)
+        2    0.013    0.006    7.185    3.592 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_search.py:33(fast_search)
+        1    0.000    0.000    3.670    3.670 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_sweep.py:140(refine)
+        1    0.247    0.247    3.670    3.670 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_sweep.py:149(_refine)
+        2    0.000    0.000    3.357    1.679 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/dispatcher.py:344(_compile_for_args)
+     43/2    0.001    0.000    3.356    1.678 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/dispatcher.py:858(compile)
+      7/2    0.000    0.000    3.308    1.654 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/dispatcher.py:79(compile)
+      7/2    0.000    0.000    3.308    1.654 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/dispatcher.py:86(_compile_cached)
+      7/2    0.001    0.000    3.308    1.654 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/dispatcher.py:101(_compile_core)
+      7/2    0.000    0.000    3.308    1.654 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/compiler.py:713(compile_extra)
+      8/2    0.000    0.000    3.306    1.653 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/compiler.py:433(compile_extra)
+      8/2    0.000    0.000    3.305    1.652 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/compiler.py:500(_compile_bytecode)
+      8/2    0.000    0.000    3.305    1.652 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/compiler.py:456(_compile_core)
+      8/2    0.001    0.000    3.304    1.652 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/compiler_machinery.py:342(run)
+   402/58    0.001    0.000    3.304    0.057 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/compiler_lock.py:32(_acquire_compile_lock)
+   216/54    0.005    0.000    3.303    0.061 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/compiler_machinery.py:267(_runPass)
+  648/162    0.001    0.000    3.294    0.020 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/compiler_machinery.py:271(check)
+      8/7    0.001    0.000    2.620    0.374 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typed_passes.py:437(run_pass)
+        2    0.005    0.003    2.612    1.306 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:427(fit_sequence_tree)
+        2    0.030    0.015    2.457    1.228 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:305(joint_fit)
+      125    0.037    0.000    1.870    0.015 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:611(objective)
+      138    0.054    0.000    1.843    0.013 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:249(_evaluate_category)
+      136    0.000    0.000    1.830    0.013 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:182(evaluate)
+      117    0.000    0.000    1.798    0.015 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:325(evaluate)
+      135    0.040    0.000    1.741    0.013 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_pruning_backend.py:52(evaluate)
+     1782    1.619    0.001    1.634    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_local.py:8(refine_local)
+      172    1.626    0.009    1.627    0.009 /home/deren/Documents/tools/toytree/validation/fast_search/profile_complete.py:30(call)
+        1    0.001    0.001    1.548    1.548 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_joint_search.py:245(parameter_fit)
+    10438    1.365    0.000    1.463    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/llvmlite/binding/ffi.py:195(__call__)
+      8/3    0.000    0.000    1.423    0.474 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typed_passes.py:105(run_pass)
+      8/3    0.000    0.000    1.423    0.474 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typed_passes.py:68(type_inference_stage)
+      8/3    0.000    0.000    1.416    0.472 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typeinfer.py:1055(propagate)
+     20/8    0.003    0.000    1.415    0.177 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typeinfer.py:147(propagate)
+  630/393    0.001    0.000    1.364    0.003 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typing/context.py:188(resolve_function_type)
+  400/230    0.003    0.000    1.355    0.006 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typeinfer.py:568(resolve)
+  400/230    0.000    0.000    1.348    0.006 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typeinfer.py:1522(resolve_call)
+  630/393    0.001    0.000    1.348    0.003 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typing/context.py:232(_resolve_user_function_type)
+    76/51    0.000    0.000    1.257    0.025 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/codegen.py:565(_ensure_finalized)
+        8    0.000    0.000    1.256    0.157 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/codegen.py:747(finalize)
+        7    0.000    0.000    1.253    0.179 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/cpu.py:225(get_executable)
+        7    0.000    0.000    1.252    0.179 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/codegen.py:983(get_pointer_to_function)
+   125/83    0.001    0.000    1.247    0.015 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/typeinfer.py:558(__call__)
+    41/35    0.000    0.000    1.225    0.035 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numba/core/types/functions.py:531(get_call_type)
+
+

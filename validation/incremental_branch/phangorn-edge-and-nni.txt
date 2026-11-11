@@ -1,0 +1,64 @@
+function (tree, data, rooted, ...) 
+{
+    if (rooted) {
+        res <- optimRooted(tree, data, ...)
+    }
+    else {
+        res <- optimEdge(tree, data, ...)
+    }
+    res
+}
+<bytecode: 0x61b67ddb3f08>
+<environment: namespace:phangorn>
+function (tree, data, rooted, iter_max, trace, ll, RELL = NULL, 
+    ...) 
+{
+    swap <- 0
+    iter <- 0
+    llstart <- ll
+    while (iter < iter_max) {
+        if (!rooted) {
+            tmp <- pml.nni(tree, data, ll = ll, RELL = RELL, 
+                ...)
+            res <- optimEdge(tmp$tree, data, ...)
+        }
+        else {
+            tmp <- rooted.nni(tree, data, RELL = RELL, ...)
+            res <- optimRooted(tmp$tree, data, ...)
+        }
+        if (!is.null(RELL)) 
+            RELL <- tmp$RELL
+        ll2 <- res$logLik
+        if (ll2 > (ll + 1e-08)) 
+            tree <- res$tree
+        else {
+            res$logLik <- ll
+            res$tree <- tree
+            tmp$swap <- 0
+            ll2 <- ll
+        }
+        swap <- swap + tmp$swap
+        if (trace > 1) 
+            cat("optimize topology: ", ll, "-->", ll2, " NNI moves: ", 
+                tmp$swap, "\n")
+        ll <- ll2
+        iter <- iter + 1
+        if (tmp$swap == 0) {
+            (break)()
+            iter <- iter_max
+        }
+    }
+    if (!rooted) 
+        res <- optimEdge(tmp$tree, data, ...)
+    else res <- optimRooted(tmp$tree, data, ...)
+    ll2 <- res$logLik
+    if (trace > 0) 
+        cat("optimize topology: ", llstart, "-->", ll2, " NNI moves: ", 
+            swap, "\n")
+    res$iter <- iter
+    res$swap <- swap
+    res$RELL <- RELL
+    res
+}
+<bytecode: 0x61b67ddbce58>
+<environment: namespace:phangorn>

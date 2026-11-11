@@ -1,0 +1,57 @@
+{
+  "accelerated_regressions": {
+    "passed": 2655,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 90.95,
+    "scope": [
+      "inference",
+      "core",
+      "distance",
+      "rooting"
+    ],
+    "backends": {
+      "pruning": "numba",
+      "nni": "numba",
+      "branch": "coordinate"
+    }
+  },
+  "default_inference": {
+    "passed": 2164,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 124.11,
+    "backends": {
+      "pruning": "numpy",
+      "nni": "numpy",
+      "branch": "scipy"
+    },
+    "earlier_parallel_attempt": {
+      "exit_code": 143,
+      "result": "terminated before completion; no reported assertion failure; cause undetermined"
+    }
+  },
+  "focused_probe_and_verification": {
+    "passed": 29
+  },
+  "benchmark_endpoints": {
+    "checked": 12,
+    "result": "unchanged topology, scores within 1e-7, proposal/refit counts, stopping and audit flags; independently rescored"
+  },
+  "stress_cases": {
+    "checked": 9,
+    "result": "cached versus complete scorer within 2e-10 mean negative log likelihood",
+    "limitation": "Preexisting complete compiled versus NumPy differences reach approximately 3.6e-6 on extreme rare-base/short-branch inputs; unresolved."
+  },
+  "lint": "passed",
+  "documentation": {
+    "published": "infer-sequence-search, prose only; existing executed outputs retained",
+    "build": "passed",
+    "visual_inspection": [
+      "desktop",
+      "620 x 860 narrow"
+    ],
+    "links": "cached-probe record link verified"
+  },
+  "skip_reason": "Alien-tree tests temporarily disabled pending redesign."
+}

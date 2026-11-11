@@ -1,0 +1,452 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 0,
+    "seconds": 0.015564368048217148
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 0,
+    "seconds": 0.043615192000288516
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 1,
+    "seconds": 0.043484622961841524
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 1,
+    "seconds": 0.0122018150286749
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 2,
+    "seconds": 0.012332780985161662
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 2,
+    "seconds": 0.043236647034063935
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 3,
+    "seconds": 0.04364994401112199
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 3,
+    "seconds": 0.012689397961366922
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 4,
+    "seconds": 0.01245889498386532
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 4,
+    "seconds": 0.04306010605068877
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 0,
+    "seconds": 0.030974081018939614,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 0,
+    "seconds": 0.03793925099307671,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 1,
+    "seconds": 0.037623523036018014,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 1,
+    "seconds": 0.030574209988117218,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 2,
+    "seconds": 0.03051806299481541,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 2,
+    "seconds": 0.03780911996727809,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 3,
+    "seconds": 0.03783889202168211,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 3,
+    "seconds": 0.0303798170061782,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 4,
+    "seconds": 0.03066604002378881,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 4,
+    "seconds": 0.03774049901403487,
+    "evaluations": 1284
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 0,
+    "seconds": 0.04767800698755309
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 0,
+    "seconds": 0.14400015003047884
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 1,
+    "seconds": 0.148899034014903
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 1,
+    "seconds": 0.05387968698050827
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 2,
+    "seconds": 0.04770229401765391
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 2,
+    "seconds": 0.1444568780134432
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 3,
+    "seconds": 0.14920658600749448
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 3,
+    "seconds": 0.05543764599133283
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 4,
+    "seconds": 0.04793630103813484
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 4,
+    "seconds": 0.14244302205042914
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 0,
+    "seconds": 0.09450118202948943,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 0,
+    "seconds": 0.1160259340540506,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 1,
+    "seconds": 0.11630993703147396,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 1,
+    "seconds": 0.0944260370451957,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 2,
+    "seconds": 0.09473980398615822,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 2,
+    "seconds": 0.11655533197335899,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 3,
+    "seconds": 0.11690803698729724,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 3,
+    "seconds": 0.09472806699341163,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 4,
+    "seconds": 0.09457771701272577,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "hky85-300-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 4,
+    "seconds": 0.11599406797904521,
+    "evaluations": 3916
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 0,
+    "seconds": 0.04884737601969391
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 0,
+    "seconds": 0.14327362400945276
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 1,
+    "seconds": 0.14370302995666862
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 1,
+    "seconds": 0.048895147047005594
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 2,
+    "seconds": 0.04990185797214508
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 2,
+    "seconds": 0.14190724398940802
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 3,
+    "seconds": 0.15962161403149366
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 3,
+    "seconds": 0.04956030601169914
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "compiled",
+    "rep": 4,
+    "seconds": 0.049766559968702495
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "cache",
+    "mode": "original",
+    "rep": 4,
+    "seconds": 0.14362955995602533
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 0,
+    "seconds": 0.21042924805078655,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 0,
+    "seconds": 0.2209508009837009,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 1,
+    "seconds": 0.22194420703453943,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 1,
+    "seconds": 0.21140435995766893,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 2,
+    "seconds": 0.2111840739962645,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 2,
+    "seconds": 0.22140646498883143,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 3,
+    "seconds": 0.22266594303073362,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 3,
+    "seconds": 0.21152901405002922,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "compiled",
+    "rep": 4,
+    "seconds": 0.21178617799887434,
+    "evaluations": 1270
+  },
+  {
+    "dataset": "gtr-100-17",
+    "phase": "derivative",
+    "mode": "original",
+    "rep": 4,
+    "seconds": 0.221886606013868,
+    "evaluations": 1270
+  }
+]

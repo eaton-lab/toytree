@@ -1,0 +1,13 @@
+{
+  "config": {
+    "task": "fit",
+    "n": 100,
+    "shape": "ladder",
+    "wrong": true,
+    "sites": 2000,
+    "gamma": true,
+    "seed": 29
+  },
+  "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/joint_fit_reliability/study.py', 'worker', '{\"task\": \"fit\", \"n\": 100, \"shape\": \"ladder\", \"wrong\": true, \"sites\": 2000, \"gamma\": true, \"seed\": 29}']' timed out after 300 seconds",
+  "stderr": "None"
+}

@@ -1,0 +1,12 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "threads": 1,
+  "hashes": {
+    "toytree/infer/src/_sequence_perturbation.py": "027fe8e8f6516ea98c7c57f4867e80d3c8e0d11997f8b98ea8ab3d32ebbb0111",
+    "toytree/infer/src/_sequence_adaptive.py": "1faa2151770c5579e0ca1d2ab37f7cdf3b24687b8613cbb371d508b6903f8417",
+    "toytree/infer/src/sequence_perturb.py": "47cfdffec24b8cd17e0d6f106982873e786c583c3263d41a929f54770a3691a4",
+    "toytree/mod/_src/tree_move.py": "48c9f45b08bcdc50ae5dabab52751fe966caf14e8e0c39502ce5648f1a42b758"
+  }
+}

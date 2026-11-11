@@ -1,0 +1,28 @@
+         154242 function calls in 0.479 seconds
+
+   Ordered by: cumulative time
+   List reduced from 75 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.000    0.000    0.479    0.024 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:167(evaluate)
+       20    0.181    0.009    0.479    0.024 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:229(_evaluate_category)
+    13780    0.165    0.000    0.166    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:69(_normalized)
+     7880    0.006    0.000    0.090    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/fromnumeric.py:2177(sum)
+     7940    0.006    0.000    0.084    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/fromnumeric.py:71(_wrapreduction)
+     8040    0.077    0.000    0.077    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     5880    0.012    0.000    0.015    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/numeric.py:136(ones)
+     8000    0.006    0.000    0.012    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/_ufunc_config.py:33(seterr)
+     4000    0.002    0.000    0.008    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/_ufunc_config.py:430(__enter__)
+     4000    0.002    0.000    0.007    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/_ufunc_config.py:435(__exit__)
+       20    0.001    0.000    0.005    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:118(_transitions)
+     8000    0.004    0.000    0.004    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/_ufunc_config.py:132(geterr)
+       20    0.003    0.000    0.003    0.000 {method 'fill' of 'numpy.ndarray' objects}
+     5920    0.002    0.000    0.002    0.000 {built-in method numpy.empty}
+     3980    0.002    0.000    0.002    0.000 {built-in method numpy.zeros}
+     8000    0.002    0.000    0.002    0.000 {built-in method numpy.seterrobj}
+       20    0.000    0.000    0.001    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/numeric.py:2170(allclose)
+       20    0.000    0.000    0.001    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/numeric.py:2249(isclose)
+       20    0.000    0.000    0.001    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/lib/arraysetops.py:138(unique)
+    16000    0.001    0.000    0.001    0.000 {built-in method numpy.geterrobj}
+
+

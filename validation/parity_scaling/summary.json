@@ -1,0 +1,44 @@
+[
+  {
+    "dataset": "taxa30",
+    "taxa": 30,
+    "sites": 1000,
+    "toytree_seconds": 0.712020046019461,
+    "phangorn_seconds": 0.23,
+    "ratio": 3.0957393305193954,
+    "toytree_score": -10871.114294608647,
+    "phangorn_score": -10871.1143235204,
+    "toytree_rf": 0,
+    "phangorn_rf": [
+      0,
+      0,
+      0
+    ],
+    "between_rf": 0,
+    "start_rf": 6,
+    "proposals": 216,
+    "full_refits": 7,
+    "stop": "coordinate_stall"
+  },
+  {
+    "dataset": "taxa100",
+    "taxa": 100,
+    "sites": 1000,
+    "toytree_seconds": 2.660098598978948,
+    "phangorn_seconds": 0.938,
+    "ratio": 2.835926011704635,
+    "toytree_score": -34540.67880328043,
+    "phangorn_score": -34540.6788606659,
+    "toytree_rf": 0,
+    "phangorn_rf": [
+      0,
+      0,
+      0
+    ],
+    "between_rf": 0,
+    "start_rf": 6,
+    "proposals": 776,
+    "full_refits": 7,
+    "stop": "coordinate_stall"
+  }
+]

@@ -1,0 +1,522 @@
+{
+  "config": {
+    "task": "neighbors",
+    "implementation": "legacy",
+    "n": 30,
+    "first": 27
+  },
+  "neighbors": [
+    {
+      "neighbor": 27,
+      "topology": "97a3c6d848b4169019c077c64b4f04e7",
+      "log_likelihood": -12778.20598499131,
+      "tree": "(((r22:0.22547623267808514,r29:0.21312852252037917):0.076534135666194214,(r20:0.12493005994878285,r18:0.13235660473734367):0.13699437892145591):0.052669446840794665,((r2:0.27284597340689148,((r7:0.29216026786199706,r6:0.29362948546502526):0,(r9:0.32589377826077193,r3:0.30704715634237933):0):0.0085977486748540621):0.020344215370985311,((r0:0.25233874125659084,(r10:0.14804707796862693,r8:0.18966199922770957):0.15739224607454608):0,(r15:0.25159010679653221,(r19:0.21548387500833199,(r1:0.43409028145540385,(r21:0.18530417925793344,(r13:0.47301820903413461,r16:0.26562030075559473):0):0):0):0):0.13991251243609629):0):0.066199199332515557,(((r17:0.41250697778626733,(r11:0.1026383434839961,r12:0.10947098734556343):0.33377815668132443):0,(r5:0.34437846412132211,(r27:0.23428640480383453,(r23:0.16428296985145965,(r24:0.076052382479977948,r25:0.080858945174071106):0.060861739011550273):0.088054325738781553):0.12497229040953521):0):0,(r4:0.36126263300408062,(r14:0.38491003236170873,(r28:0.14124823896874744,r26:0.1696234256135635):0.19908425501524094):0):0):0);",
+      "projected_gradient": 1.101315011362125e-06,
+      "evaluations": 825,
+      "verification_evaluations": null,
+      "verification_passed": null,
+      "max_derivative_error": null,
+      "failed_starts": [],
+      "seconds": 4.738106899021659
+    },
+    {
+      "neighbor": 28,
+      "topology": "9d0954b9e8a1493e8f32ae7a15760a18",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003074375560612721,
+            "derivative_error": 2.9360296414514248e-05,
+            "analytic": 1.7438805936840218e-06,
+            "numeric": -2.7616415820830227e-05,
+            "projected_gradient": 1.7438805936840218e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003074375560612721,
+            "derivative_error": 2.9360296414514248e-05,
+            "analytic": 1.7438805936840218e-06,
+            "numeric": -2.7616415820830227e-05,
+            "projected_gradient": 1.7438805936840218e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003074359660874961,
+            "derivative_error": 2.9360743997894824e-05,
+            "analytic": -3.9294884496499094e-07,
+            "numeric": -2.9753692842859813e-05,
+            "projected_gradient": 5.798525619780115e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003074359660874961,
+            "derivative_error": 2.9360743997894824e-05,
+            "analytic": -3.9294884496499094e-07,
+            "numeric": -2.9753692842859813e-05,
+            "projected_gradient": 5.798525619780115e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      },
+      "seconds": 4.851566869998351
+    },
+    {
+      "neighbor": 29,
+      "topology": "9f303e35af80d7ec30e4166834add0c6",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003073782775021326,
+            "derivative_error": 2.8128781873749822e-05,
+            "analytic": 2.956149913759809e-07,
+            "numeric": -2.7833166882373842e-05,
+            "projected_gradient": 3.170692170542111e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003073782775021326,
+            "derivative_error": 2.8128781873749822e-05,
+            "analytic": 2.956149913759809e-07,
+            "numeric": -2.7833166882373842e-05,
+            "projected_gradient": 3.170692170542111e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.00307378688796913,
+            "derivative_error": 2.8128653073518013e-05,
+            "analytic": 8.041282085380352e-07,
+            "numeric": -2.7324524864979978e-05,
+            "projected_gradient": 8.041282085380352e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.00307378688796913,
+            "derivative_error": 2.8128653073518013e-05,
+            "analytic": 8.041282085380352e-07,
+            "numeric": -2.7324524864979978e-05,
+            "projected_gradient": 8.041282085380352e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      },
+      "seconds": 8.005846398009453
+    },
+    {
+      "neighbor": 30,
+      "topology": "a06a614a313b135bf8971a8bad9ce02f",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.00304413620604574,
+            "derivative_error": 3.025069766086289e-05,
+            "analytic": 1.0357738473931732e-06,
+            "numeric": -2.9214923813469717e-05,
+            "projected_gradient": 1.0357738473931732e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.00304413620604574,
+            "derivative_error": 3.025069766086289e-05,
+            "analytic": 1.0357738473931732e-06,
+            "numeric": -2.9214923813469717e-05,
+            "projected_gradient": 1.0357738473931732e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003044156352204089,
+            "derivative_error": 3.025015941406066e-05,
+            "analytic": 3.961925602049998e-06,
+            "numeric": -2.6288233812010663e-05,
+            "projected_gradient": 3.961925602049998e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003044156352204089,
+            "derivative_error": 3.025015941406066e-05,
+            "analytic": 3.961925602049998e-06,
+            "numeric": -2.6288233812010663e-05,
+            "projected_gradient": 3.961925602049998e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      },
+      "seconds": 16.462537745013833
+    },
+    {
+      "neighbor": 31,
+      "topology": "a0a8524186e0fe16d15dd8ccf41f44bc",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 29,
+            "value": 0.0006523180277666185,
+            "derivative_error": 4.6136300449283386e-05,
+            "analytic": 3.0468217974468636e-06,
+            "numeric": -4.308947865183652e-05,
+            "projected_gradient": 3.0468217974468636e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 29,
+            "value": 0.0006523180277666185,
+            "derivative_error": 4.6136300449283386e-05,
+            "analytic": 3.0468217974468636e-06,
+            "numeric": -4.308947865183652e-05,
+            "projected_gradient": 3.0468217974468636e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 29,
+            "value": 0.0006522986868780015,
+            "derivative_error": 4.6137107801858405e-05,
+            "analytic": 2.7317292969941674e-07,
+            "numeric": -4.5863934872158986e-05,
+            "projected_gradient": 1.0935932245592639e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 29,
+            "value": 0.0006522986868780015,
+            "derivative_error": 4.6137107801858405e-05,
+            "analytic": 2.7317292969941674e-07,
+            "numeric": -4.5863934872158986e-05,
+            "projected_gradient": 1.0935932245592639e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      },
+      "seconds": 15.637746703985613
+    },
+    {
+      "neighbor": 32,
+      "topology": "ab0ba8f9d847aca31b125e4308edf8e2",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003050101860826324,
+            "derivative_error": 2.5074463464154584e-05,
+            "analytic": -1.1501057187319752e-06,
+            "numeric": -2.6224569182886558e-05,
+            "projected_gradient": 1.1501057187319752e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003050101860826324,
+            "derivative_error": 2.5074463464154584e-05,
+            "analytic": -1.1501057187319752e-06,
+            "numeric": -2.6224569182886558e-05,
+            "projected_gradient": 1.1501057187319752e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.0030501048224933756,
+            "derivative_error": 2.507434178680994e-05,
+            "analytic": -4.780539680475648e-07,
+            "numeric": -2.5552395754857503e-05,
+            "projected_gradient": 4.780539680475648e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.0030501048224933756,
+            "derivative_error": 2.507434178680994e-05,
+            "analytic": -4.780539680475648e-07,
+            "numeric": -2.5552395754857503e-05,
+            "projected_gradient": 4.780539680475648e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      },
+      "seconds": 13.689144186966587
+    },
+    {
+      "neighbor": 33,
+      "topology": "acd14f295a441182a956c23654cf3e22",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.0015311737340106464,
+            "derivative_error": 6.979530630017207e-05,
+            "analytic": 1.1215640517789892e-06,
+            "numeric": -6.867374224839308e-05,
+            "projected_gradient": 1.2413498788284016e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.0015311737340106464,
+            "derivative_error": 6.979530630017207e-05,
+            "analytic": 1.1215640517789892e-06,
+            "numeric": -6.867374224839308e-05,
+            "projected_gradient": 1.2413498788284016e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.0015311809536431252,
+            "derivative_error": 6.979452712418965e-05,
+            "analytic": 3.844401763375416e-06,
+            "numeric": -6.595012536081424e-05,
+            "projected_gradient": 3.844401763375416e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.0015311809536431252,
+            "derivative_error": 6.979452712418965e-05,
+            "analytic": 3.844401763375416e-06,
+            "numeric": -6.595012536081424e-05,
+            "projected_gradient": 3.844401763375416e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      },
+      "seconds": 10.565358377003577
+    },
+    {
+      "neighbor": 34,
+      "topology": "b6d03a44fdab80c35433a1636a354000",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 29,
+            "value": 0.0038849307579793845,
+            "derivative_error": 1.7353624177623715e-05,
+            "analytic": 3.208845144873074e-07,
+            "numeric": -1.703273966313641e-05,
+            "projected_gradient": 4.653199523407814e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 29,
+            "value": 0.0038849307579793845,
+            "derivative_error": 1.7353624177623715e-05,
+            "analytic": 3.208845144873074e-07,
+            "numeric": -1.703273966313641e-05,
+            "projected_gradient": 4.653199523407814e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 29,
+            "value": 0.003884985199353413,
+            "derivative_error": 1.7352974222642783e-05,
+            "analytic": 5.2272782198024e-06,
+            "numeric": -1.2125696002840382e-05,
+            "projected_gradient": 5.2272782198024e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 29,
+            "value": 0.003884985199353413,
+            "derivative_error": 1.7352974222642783e-05,
+            "analytic": 5.2272782198024e-06,
+            "numeric": -1.2125696002840382e-05,
+            "projected_gradient": 5.2272782198024e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      },
+      "seconds": 8.408387219998986
+    },
+    {
+      "neighbor": 35,
+      "topology": "b91c9201dde7b7771777373fbae95126",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 25,
+            "value": 0.001149231581684214,
+            "derivative_error": 4.2124400690443395e-05,
+            "analytic": -5.27454690438578e-07,
+            "numeric": -4.265185538088197e-05,
+            "projected_gradient": 5.363923439301033e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 25,
+            "value": 0.001149231581684214,
+            "derivative_error": 4.2124400690443395e-05,
+            "analytic": -5.27454690438578e-07,
+            "numeric": -4.265185538088197e-05,
+            "projected_gradient": 5.363923439301033e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 25,
+            "value": 0.0011492355107937488,
+            "derivative_error": 4.212426110458719e-05,
+            "analytic": 2.0078308213289376e-07,
+            "numeric": -4.1923478022454294e-05,
+            "projected_gradient": 1.1798800948339405e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 25,
+            "value": 0.0011492355107937488,
+            "derivative_error": 4.212426110458719e-05,
+            "analytic": 2.0078308213289376e-07,
+            "numeric": -4.1923478022454294e-05,
+            "projected_gradient": 1.1798800948339405e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      },
+      "seconds": 5.087058138975408
+    }
+  ],
+  "seconds": 87.68784451496322,
+  "peak_mib": 130.1015625,
+  "warnings": []
+}

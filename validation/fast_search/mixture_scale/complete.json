@@ -1,0 +1,194 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "rep": 0,
+    "mode": "mixture_scale",
+    "seconds": 12.681749403011054,
+    "score": -60464.94456327344,
+    "independent_score": -60464.94456327344,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 15.950073993997648,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 17.031247721984982,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 1,
+    "mode": "mixture_scale",
+    "seconds": 15.254564985982142,
+    "score": -60464.94456327344,
+    "independent_score": -60464.94456327344,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 2,
+    "mode": "mixture_scale",
+    "seconds": 15.231355260009877,
+    "score": -60464.94456327344,
+    "independent_score": -60464.94456327344,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 16.69924585602712,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 0,
+    "mode": "mixture_scale",
+    "seconds": 50.08626249601366,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 53.48150454403367,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 54.65508110396331,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 1,
+    "mode": "mixture_scale",
+    "seconds": 52.55183611495886,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 2,
+    "mode": "mixture_scale",
+    "seconds": 49.66389126499416,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 53.29983124899445,
+    "score": -177176.67833690476,
+    "independent_score": -177176.67833690476,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "version": "before",
+    "warmup": true,
+    "seconds": 1.7715825630002655,
+    "score": -3529.5789438731254,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 61,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1748,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.413623187713654e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "version": "after",
+    "warmup": true,
+    "seconds": 1.8066828210139647,
+    "score": -3529.5789438731254,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 61,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1756,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.413623187713654e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "version": "after",
+    "warmup": false,
+    "seconds": 1.7863347280072048,
+    "score": -3529.5789438731254,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 61,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1756,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.413623187713654e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "version": "before",
+    "warmup": false,
+    "seconds": 1.7696609400445595,
+    "score": -3529.5789438731254,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 61,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1748,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.413623187713654e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "version": "before",
+    "warmup": false,
+    "seconds": 1.7689765649847686,
+    "score": -3529.5789438731254,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 61,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1748,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.413623187713654e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "version": "after",
+    "warmup": false,
+    "seconds": 1.7773932779673487,
+    "score": -3529.5789438731254,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 61,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1756,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.413623187713654e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "version": "after",
+    "warmup": false,
+    "seconds": 2.0784497180138715,
+    "score": -3529.5789438731254,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 61,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1756,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.413623187713654e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "version": "before",
+    "warmup": false,
+    "seconds": 2.212997058988549,
+    "score": -3529.5789438731254,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 61,
+      "evaluations": 123,
+      "total_likelihood_evaluations": 1748,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.413623187713654e-07,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  }
+]

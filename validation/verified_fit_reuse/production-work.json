@@ -1,0 +1,626 @@
+[
+  {
+    "dataset": "woodmouse",
+    "mode": "reference",
+    "work": {
+      "joint_optimizer": {
+        "calls": 3,
+        "seconds": 0.04654755396768451,
+        "iterations": 54,
+        "evaluations": 68
+      },
+      "local_objective": {
+        "calls": 215,
+        "seconds": 0.005645342462230474,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "local_fit": {
+        "calls": 72,
+        "seconds": 0.030712336767464876,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "reference_scipy": {
+        "calls": 13,
+        "seconds": 0.004700517165474594,
+        "iterations": 13,
+        "evaluations": 32
+      },
+      "local_probe": {
+        "calls": 916,
+        "seconds": 0.007946607016492635,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "local_derivative_check": {
+        "calls": 65,
+        "seconds": 0.0093473547603935,
+        "iterations": 0,
+        "evaluations": 0
+      }
+    },
+    "result": {
+      "status": "returned",
+      "score": -1758.48051004223,
+      "rescored": -1758.48051004223,
+      "tree": "((No306:0,(No0913S:0.0031470109201242893,No304:0.0026196172101608144):0.0026127002283125398):0.002085643905338845,(No0908S:0.005244295991688205,(No1206S:0.0052589284271486181,(No0906S:0.0052791743552544441,(No1202S:0.001043087050665468,No0910S:0.0021008609784422183):0.0021060616773922484):0.0010455456799217022):0.0010428489738333092):0,(((No1007S:0,(No1208S:0.0010471794477566402,No0909S:0.0010444904225598659):0.0010444904225595504):0.0073487020218494072,(No1103S:0.0010458675108466844,No0912S:0.0031395255371713749):0):0.0021024625694239627,(No1114S:0.0099900013769359287,No305:0.0059042495957956076):0.0035501276409646626):0.0020860372509280594);",
+      "topology_id": "9680b14ecabf011d54d5d6159fa028a2",
+      "frequencies": [
+        0.30454135086683753,
+        0.26747096739526344,
+        0.13025135495975257,
+        0.2977363267781464
+      ],
+      "exchangeabilities": [
+        1.0,
+        21.486369524443454,
+        1.0,
+        1.0,
+        21.486369524443454,
+        1.0
+      ],
+      "complete": true,
+      "stop": "coordinate_stall",
+      "neighborhood_verified": false,
+      "joint_neighborhood_verified": false,
+      "proposals": 72,
+      "full_refits": 6,
+      "errors": [],
+      "history": [
+        {
+          "cycle": 0,
+          "stage": "parameters",
+          "accepted": true,
+          "status": "fitted",
+          "log_likelihood": -1759.4588502638626,
+          "best_log_likelihood": -1759.4588502638626,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        },
+        {
+          "cycle": 1,
+          "stage": "topology",
+          "accepted": true,
+          "status": "no_improving_nni",
+          "log_likelihood": -1758.4837780373423,
+          "best_log_likelihood": -1758.4837780373423,
+          "proposals": 48,
+          "full_refits": 2,
+          "search_complete": true,
+          "error": ""
+        },
+        {
+          "cycle": 1,
+          "stage": "parameters",
+          "accepted": true,
+          "status": "fitted",
+          "log_likelihood": -1758.48051004223,
+          "best_log_likelihood": -1758.48051004223,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        },
+        {
+          "cycle": 2,
+          "stage": "topology",
+          "accepted": false,
+          "status": "no_improving_nni",
+          "log_likelihood": -1758.4805100422298,
+          "best_log_likelihood": -1758.48051004223,
+          "proposals": 24,
+          "full_refits": 1,
+          "search_complete": true,
+          "error": ""
+        },
+        {
+          "cycle": 2,
+          "stage": "parameters",
+          "accepted": false,
+          "status": "fitted",
+          "log_likelihood": -1758.4805100422295,
+          "best_log_likelihood": -1758.48051004223,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        }
+      ],
+      "case": [
+        "woodmouse",
+        "distance",
+        "small"
+      ],
+      "seconds": 0.17143297201255336,
+      "options": {
+        "max_evaluations": 100,
+        "max_refits": 30,
+        "max_cycles": 10,
+        "max_rounds": 30,
+        "verify_neighbors": false,
+        "fit_parameters": [
+          "kappa",
+          "base_frequencies"
+        ],
+        "full": true
+      },
+      "start_tree": "(((No0913S:0.0027742915622858987,No304:0.0024576794282952369):0.0020300181161496925,No306:0.00058323287738530291):0.0014759985333083617,((No1206S:0.0049596626152812176,No0908S:0.0044645451549922537):0.00087574170998211734,((No1202S:0.00082573321296763207,No0910S:0.0023025299250360198):0.0018856301556817558,No0906S:0.0054479454326019743):0.0013034997120474061):0.00038265793821321757,((((No1208S:0.0018842102611032227,No0909S:0.00020638342703659668):0.00063447745293668863,No1007S:0.00040755169967006795):0.0056615831308087818,(No1103S:0.00098142283329536372,No0912S:0.0031925009829788962):0.0011363222642980651):0.0014224136504349979,(No1114S:0.0089141864967881429,No305:0.0065616757825194506):0.0029439950159062178):0.0019911152296224043);",
+      "start_topology_id": "258c4cae5fd8d67be86d825ec43c36e5",
+      "warnings": [],
+      "nseqs": 15,
+      "nsites": 965,
+      "non_acgt_fraction": 0.007253886010362694
+    }
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "compiled",
+    "work": {
+      "joint_optimizer": {
+        "calls": 2,
+        "seconds": 0.044625032984185964,
+        "iterations": 53,
+        "evaluations": 66
+      },
+      "local_objective": {
+        "calls": 215,
+        "seconds": 0.005534587311558425,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "local_fit": {
+        "calls": 72,
+        "seconds": 0.029893516330048442,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "reference_scipy": {
+        "calls": 13,
+        "seconds": 0.004674013878684491,
+        "iterations": 13,
+        "evaluations": 32
+      },
+      "local_probe": {
+        "calls": 916,
+        "seconds": 0.007899091870058328,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "local_derivative_check": {
+        "calls": 65,
+        "seconds": 0.009306174237281084,
+        "iterations": 0,
+        "evaluations": 0
+      }
+    },
+    "result": {
+      "status": "returned",
+      "score": -1758.48051004223,
+      "rescored": -1758.48051004223,
+      "tree": "((No306:0,(No0913S:0.0031470109201242893,No304:0.0026196172101608144):0.0026127002283125398):0.002085643905338845,(No0908S:0.005244295991688205,(No1206S:0.0052589284271486181,(No0906S:0.0052791743552544441,(No1202S:0.001043087050665468,No0910S:0.0021008609784422183):0.0021060616773922484):0.0010455456799217022):0.0010428489738333092):0,(((No1007S:0,(No1208S:0.0010471794477566402,No0909S:0.0010444904225598659):0.0010444904225595504):0.0073487020218494072,(No1103S:0.0010458675108466844,No0912S:0.0031395255371713749):0):0.0021024625694239627,(No1114S:0.0099900013769359287,No305:0.0059042495957956076):0.0035501276409646626):0.0020860372509280594);",
+      "topology_id": "9680b14ecabf011d54d5d6159fa028a2",
+      "frequencies": [
+        0.30454135086683753,
+        0.26747096739526344,
+        0.13025135495975257,
+        0.2977363267781464
+      ],
+      "exchangeabilities": [
+        1.0,
+        21.486369524443454,
+        1.0,
+        1.0,
+        21.486369524443454,
+        1.0
+      ],
+      "complete": true,
+      "stop": "coordinate_stall",
+      "neighborhood_verified": false,
+      "joint_neighborhood_verified": false,
+      "proposals": 72,
+      "full_refits": 5,
+      "errors": [],
+      "history": [
+        {
+          "cycle": 0,
+          "stage": "parameters",
+          "accepted": true,
+          "status": "fitted",
+          "log_likelihood": -1759.4588502638626,
+          "best_log_likelihood": -1759.4588502638626,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        },
+        {
+          "cycle": 1,
+          "stage": "topology",
+          "accepted": true,
+          "status": "no_improving_nni",
+          "log_likelihood": -1758.4837780373423,
+          "best_log_likelihood": -1758.4837780373423,
+          "proposals": 48,
+          "full_refits": 2,
+          "search_complete": true,
+          "error": ""
+        },
+        {
+          "cycle": 1,
+          "stage": "parameters",
+          "accepted": true,
+          "status": "fitted",
+          "log_likelihood": -1758.48051004223,
+          "best_log_likelihood": -1758.48051004223,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        },
+        {
+          "cycle": 2,
+          "stage": "topology",
+          "accepted": false,
+          "status": "no_improving_nni",
+          "log_likelihood": -1758.4805100422298,
+          "best_log_likelihood": -1758.48051004223,
+          "proposals": 24,
+          "full_refits": 1,
+          "search_complete": true,
+          "error": ""
+        },
+        {
+          "cycle": 2,
+          "stage": "parameters",
+          "accepted": false,
+          "status": "reused_verified",
+          "log_likelihood": -1758.48051004223,
+          "best_log_likelihood": -1758.48051004223,
+          "proposals": 0,
+          "full_refits": 0,
+          "search_complete": false,
+          "error": ""
+        }
+      ],
+      "case": [
+        "woodmouse",
+        "distance",
+        "small"
+      ],
+      "seconds": 0.1528245930094272,
+      "options": {
+        "max_evaluations": 100,
+        "max_refits": 30,
+        "max_cycles": 10,
+        "max_rounds": 30,
+        "verify_neighbors": false,
+        "fit_parameters": [
+          "kappa",
+          "base_frequencies"
+        ],
+        "full": true
+      },
+      "start_tree": "(((No0913S:0.0027742915622858987,No304:0.0024576794282952369):0.0020300181161496925,No306:0.00058323287738530291):0.0014759985333083617,((No1206S:0.0049596626152812176,No0908S:0.0044645451549922537):0.00087574170998211734,((No1202S:0.00082573321296763207,No0910S:0.0023025299250360198):0.0018856301556817558,No0906S:0.0054479454326019743):0.0013034997120474061):0.00038265793821321757,((((No1208S:0.0018842102611032227,No0909S:0.00020638342703659668):0.00063447745293668863,No1007S:0.00040755169967006795):0.0056615831308087818,(No1103S:0.00098142283329536372,No0912S:0.0031925009829788962):0.0011363222642980651):0.0014224136504349979,(No1114S:0.0089141864967881429,No305:0.0065616757825194506):0.0029439950159062178):0.0019911152296224043);",
+      "start_topology_id": "258c4cae5fd8d67be86d825ec43c36e5",
+      "warnings": [],
+      "nseqs": 15,
+      "nsites": 965,
+      "non_acgt_fraction": 0.007253886010362694
+    }
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "reference",
+    "work": {
+      "joint_optimizer": {
+        "calls": 3,
+        "seconds": 0.11406164593063295,
+        "iterations": 43,
+        "evaluations": 48
+      },
+      "local_objective": {
+        "calls": 571,
+        "seconds": 0.10197520913789049,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "reference_scipy": {
+        "calls": 13,
+        "seconds": 0.058329701074399054,
+        "iterations": 147,
+        "evaluations": 192
+      },
+      "local_probe": {
+        "calls": 618,
+        "seconds": 0.01824981131358072,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "local_derivative_check": {
+        "calls": 65,
+        "seconds": 0.016175292839761823,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "local_fit": {
+        "calls": 170,
+        "seconds": 0.33560805005254224,
+        "iterations": 0,
+        "evaluations": 0
+      }
+    },
+    "result": {
+      "status": "returned",
+      "score": -26738.726494089475,
+      "rescored": -26738.726494089475,
+      "tree": "(((Vole:0.096086919010970467,GuineaPig:0.087644226793821597):0.019272744549549872,(Pika:0.080094608930510805,(Possum:0.086153501203724572,Platypus:0.12959197953156204):0.048732518789311043):0.012107065467229386):0.01004410174651614,(Cebus:0.074587530021402407,Human:0.072610456112433941):0.044263576883235421,((Shrew:0.062067561013471467,(((Donkey:0.041637275194101535,RyFlyFox:0.060306361877819153):0.011851501388325778,(Pig:0.048156352447923406,(Cow:0.053310787574162785,(SpermWhale:0.036961442813314087,FinWhale:0.031091103740293027):0.033650218432413802):0.012810000829857881):0.013235606887753415):0.010067795331037807,((GraySeal:0.0072037632387931582,HarbSeal:0.0025755281260069242):0.053266821019836597,(Gymnure:0.10670893471722824,LongTBat:0.089932329414876069):0.014231752147746609):0.0078245277519317976):0.0060444154447417461):0.01048446361940503,(Aardvark:0.074790498044578227,Armadillo:0.093460634814255913):0.019528985739435623):0.012143354586626021);",
+      "topology_id": "f14fd699915a7975db3d10202638e799",
+      "frequencies": [
+        0.3215370964119218,
+        0.23113550638437205,
+        0.17220060953286775,
+        0.2751267876708384
+      ],
+      "exchangeabilities": [
+        1.0,
+        4.973189693165574,
+        1.0,
+        1.0,
+        4.973189693165574,
+        1.0
+      ],
+      "complete": true,
+      "stop": "coordinate_stall",
+      "neighborhood_verified": false,
+      "joint_neighborhood_verified": false,
+      "proposals": 170,
+      "full_refits": 8,
+      "errors": [],
+      "history": [
+        {
+          "cycle": 0,
+          "stage": "parameters",
+          "accepted": true,
+          "status": "fitted",
+          "log_likelihood": -26821.224750282126,
+          "best_log_likelihood": -26821.224750282126,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        },
+        {
+          "cycle": 1,
+          "stage": "topology",
+          "accepted": true,
+          "status": "no_improving_nni",
+          "log_likelihood": -26738.86458739734,
+          "best_log_likelihood": -26738.86458739734,
+          "proposals": 136,
+          "full_refits": 4,
+          "search_complete": true,
+          "error": ""
+        },
+        {
+          "cycle": 1,
+          "stage": "parameters",
+          "accepted": true,
+          "status": "fitted",
+          "log_likelihood": -26738.726494089475,
+          "best_log_likelihood": -26738.726494089475,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        },
+        {
+          "cycle": 2,
+          "stage": "topology",
+          "accepted": false,
+          "status": "no_improving_nni",
+          "log_likelihood": -26738.726494089475,
+          "best_log_likelihood": -26738.726494089475,
+          "proposals": 34,
+          "full_refits": 1,
+          "search_complete": true,
+          "error": ""
+        },
+        {
+          "cycle": 2,
+          "stage": "parameters",
+          "accepted": false,
+          "status": "fitted",
+          "log_likelihood": -26738.72649408947,
+          "best_log_likelihood": -26738.726494089475,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        }
+      ],
+      "case": [
+        "laurasiatherian",
+        "73",
+        "large"
+      ],
+      "seconds": 0.8812391399987973,
+      "options": {
+        "max_evaluations": 1000,
+        "max_refits": 300,
+        "max_cycles": 10,
+        "max_rounds": 30,
+        "verify_neighbors": false,
+        "fit_parameters": [
+          "kappa",
+          "base_frequencies"
+        ],
+        "full": true
+      },
+      "start_tree": "((((Vole:0.091071834280938013,GuineaPig:0.084648574501782703):0.0011636275608398869,(Possum:0.085290818847530647,Platypus:0.12003202681409871):0.026458625481828563):0.0038171692172844604,Pika:0.080914955360077645):0.0032403682926732363,(Cebus:0.070720162052126972,Human:0.073084677743709345):0.022819331612209417,((Gymnure:0.094628040866173754,(LongTBat:0.082788716739272586,((GraySeal:0.0063677730007592453,HarbSeal:0.0034476705230114678):0.053109888688775732,((Cow:0.050798388373184088,(((SpermWhale:0.036179778751012449,FinWhale:0.031936718913614236):0.026022227539999644,Pig:0.048020430413495171):0.0015967317035923499,(Donkey:0.046633362127261796,RyFlyFox:0.053503947984967687):0.0046263822584517592):0.0060588625043881969):0.0027020832551267978,Shrew:0.054870118970312055):0.0011751286279881152):0.0020074878425348744):0.0038891878268964785):0.0014820888551178343,(Aardvark:0.073883203593906599,Armadillo:0.08961135276663236):0.0022116867893714007):0.0018309030356235246);",
+      "start_topology_id": "edd47141ddbb617c1651fcbfd91bca5d",
+      "warnings": [],
+      "nseqs": 20,
+      "nsites": 3179,
+      "non_acgt_fraction": 0.0
+    }
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "compiled",
+    "work": {
+      "joint_optimizer": {
+        "calls": 2,
+        "seconds": 0.10831844195490703,
+        "iterations": 42,
+        "evaluations": 46
+      },
+      "local_objective": {
+        "calls": 571,
+        "seconds": 0.10241754096932709,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "reference_scipy": {
+        "calls": 13,
+        "seconds": 0.05940725695108995,
+        "iterations": 147,
+        "evaluations": 192
+      },
+      "local_probe": {
+        "calls": 618,
+        "seconds": 0.018377176660578698,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "local_derivative_check": {
+        "calls": 65,
+        "seconds": 0.016334293875843287,
+        "iterations": 0,
+        "evaluations": 0
+      },
+      "local_fit": {
+        "calls": 170,
+        "seconds": 0.3358339924016036,
+        "iterations": 0,
+        "evaluations": 0
+      }
+    },
+    "result": {
+      "status": "returned",
+      "score": -26738.726494089475,
+      "rescored": -26738.726494089475,
+      "tree": "(((Vole:0.096086919010970467,GuineaPig:0.087644226793821597):0.019272744549549872,(Pika:0.080094608930510805,(Possum:0.086153501203724572,Platypus:0.12959197953156204):0.048732518789311043):0.012107065467229386):0.01004410174651614,(Cebus:0.074587530021402407,Human:0.072610456112433941):0.044263576883235421,((Shrew:0.062067561013471467,(((Donkey:0.041637275194101535,RyFlyFox:0.060306361877819153):0.011851501388325778,(Pig:0.048156352447923406,(Cow:0.053310787574162785,(SpermWhale:0.036961442813314087,FinWhale:0.031091103740293027):0.033650218432413802):0.012810000829857881):0.013235606887753415):0.010067795331037807,((GraySeal:0.0072037632387931582,HarbSeal:0.0025755281260069242):0.053266821019836597,(Gymnure:0.10670893471722824,LongTBat:0.089932329414876069):0.014231752147746609):0.0078245277519317976):0.0060444154447417461):0.01048446361940503,(Aardvark:0.074790498044578227,Armadillo:0.093460634814255913):0.019528985739435623):0.012143354586626021);",
+      "topology_id": "f14fd699915a7975db3d10202638e799",
+      "frequencies": [
+        0.3215370964119218,
+        0.23113550638437205,
+        0.17220060953286775,
+        0.2751267876708384
+      ],
+      "exchangeabilities": [
+        1.0,
+        4.973189693165574,
+        1.0,
+        1.0,
+        4.973189693165574,
+        1.0
+      ],
+      "complete": true,
+      "stop": "coordinate_stall",
+      "neighborhood_verified": false,
+      "joint_neighborhood_verified": false,
+      "proposals": 170,
+      "full_refits": 7,
+      "errors": [],
+      "history": [
+        {
+          "cycle": 0,
+          "stage": "parameters",
+          "accepted": true,
+          "status": "fitted",
+          "log_likelihood": -26821.224750282126,
+          "best_log_likelihood": -26821.224750282126,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        },
+        {
+          "cycle": 1,
+          "stage": "topology",
+          "accepted": true,
+          "status": "no_improving_nni",
+          "log_likelihood": -26738.86458739734,
+          "best_log_likelihood": -26738.86458739734,
+          "proposals": 136,
+          "full_refits": 4,
+          "search_complete": true,
+          "error": ""
+        },
+        {
+          "cycle": 1,
+          "stage": "parameters",
+          "accepted": true,
+          "status": "fitted",
+          "log_likelihood": -26738.726494089475,
+          "best_log_likelihood": -26738.726494089475,
+          "proposals": 0,
+          "full_refits": 1,
+          "search_complete": false,
+          "error": ""
+        },
+        {
+          "cycle": 2,
+          "stage": "topology",
+          "accepted": false,
+          "status": "no_improving_nni",
+          "log_likelihood": -26738.726494089475,
+          "best_log_likelihood": -26738.726494089475,
+          "proposals": 34,
+          "full_refits": 1,
+          "search_complete": true,
+          "error": ""
+        },
+        {
+          "cycle": 2,
+          "stage": "parameters",
+          "accepted": false,
+          "status": "reused_verified",
+          "log_likelihood": -26738.726494089475,
+          "best_log_likelihood": -26738.726494089475,
+          "proposals": 0,
+          "full_refits": 0,
+          "search_complete": false,
+          "error": ""
+        }
+      ],
+      "case": [
+        "laurasiatherian",
+        "73",
+        "large"
+      ],
+      "seconds": 0.8336146270157769,
+      "options": {
+        "max_evaluations": 1000,
+        "max_refits": 300,
+        "max_cycles": 10,
+        "max_rounds": 30,
+        "verify_neighbors": false,
+        "fit_parameters": [
+          "kappa",
+          "base_frequencies"
+        ],
+        "full": true
+      },
+      "start_tree": "((((Vole:0.091071834280938013,GuineaPig:0.084648574501782703):0.0011636275608398869,(Possum:0.085290818847530647,Platypus:0.12003202681409871):0.026458625481828563):0.0038171692172844604,Pika:0.080914955360077645):0.0032403682926732363,(Cebus:0.070720162052126972,Human:0.073084677743709345):0.022819331612209417,((Gymnure:0.094628040866173754,(LongTBat:0.082788716739272586,((GraySeal:0.0063677730007592453,HarbSeal:0.0034476705230114678):0.053109888688775732,((Cow:0.050798388373184088,(((SpermWhale:0.036179778751012449,FinWhale:0.031936718913614236):0.026022227539999644,Pig:0.048020430413495171):0.0015967317035923499,(Donkey:0.046633362127261796,RyFlyFox:0.053503947984967687):0.0046263822584517592):0.0060588625043881969):0.0027020832551267978,Shrew:0.054870118970312055):0.0011751286279881152):0.0020074878425348744):0.0038891878268964785):0.0014820888551178343,(Aardvark:0.073883203593906599,Armadillo:0.08961135276663236):0.0022116867893714007):0.0018309030356235246);",
+      "start_topology_id": "edd47141ddbb617c1651fcbfd91bca5d",
+      "warnings": [],
+      "nseqs": 20,
+      "nsites": 3179,
+      "non_acgt_fraction": 0.0
+    }
+  }
+]

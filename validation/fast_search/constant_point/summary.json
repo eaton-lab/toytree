@@ -1,0 +1,22 @@
+{
+  "existing-cache.json": {
+    "False": {
+      "original": 0.18340599397197366,
+      "specialized": 0.3104201600071974
+    },
+    "True": {
+      "original": 0.8733210309874266,
+      "specialized": 1.0502590240212157
+    }
+  },
+  "check_and_time.json": {
+    "False": {
+      "original": 0.22449900303035975,
+      "specialized": 0.309772722015623
+    },
+    "True": {
+      "original": 1.0429656440392137,
+      "specialized": 1.0477764580282383
+    }
+  }
+}

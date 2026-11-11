@@ -1,0 +1,19 @@
+{
+  "default_inference": {
+    "passed": 2173,
+    "skipped": 1,
+    "warnings": 3
+  },
+  "experimental_scalar_differentials": {
+    "passed": 18
+  },
+  "combined_run": {
+    "passed": 2191,
+    "seconds": 131.09
+  },
+  "initial_harness_failure": "profile.py shadowed standard profile module; renamed and main-guarded; clean full rerun passed",
+  "complete_search_endpoints": 12,
+  "precision_endpoint_checks": 2,
+  "production_scalar_kernel": "restored, candidate rejected",
+  "lint": "passed"
+}
