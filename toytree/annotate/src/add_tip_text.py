@@ -8,23 +8,24 @@ from typing import Any, Callable, Mapping, Sequence, Tuple, TypeVar, Union
 import numpy as np
 import toyplot.units
 
-from toytree.annotate.src.checks import (
+from toytree.annotate.src._shared.checks import (
     assert_tree_matches_mark,
     get_last_toytree_mark_for_tree,
-    invalidate_cartesian_fit_cache,
     normalize_tip_mask,
 )
 from toytree.color import ToyColor
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
 from toytree.drawing import Cartesian, Mark
-from toytree.drawing.src.mark_annotation import AnnotationTipLabelMark
-from toytree.drawing.src.validate_data import (
+from toytree.drawing.src.axes.lifecycle import invalidate_cartesian_fit_cache
+from toytree.drawing.src.geometry._tip_orientation import radial_tip_orientation
+from toytree.drawing.src.marks.mark_tip_tracks import AnnotationTipLabelMark
+from toytree.drawing.src.validation.validate_data import (
     validate_colors,
     validate_labels,
     validate_numeric,
 )
-from toytree.drawing.src.validate_utils import substyle_dict_to_css_dict
+from toytree.drawing.src.validation.validate_utils import substyle_dict_to_css_dict
 from toytree.utils import ToytreeError
 
 Color = TypeVar("Color", str, tuple, np.ndarray)
@@ -335,7 +336,7 @@ def add_tip_text(
     if layout in ("l", "u"):
         flip[:] = True
     elif layout not in ("r", "d"):
-        flip = (angles > 90.0) & (angles < 270.0)
+        angles, flip = radial_tip_orientation(angles)
 
     for idx in range(labels.size):
         if offset_span is None:
@@ -349,9 +350,6 @@ def add_tip_text(
         if flip[idx]:
             styles[idx]["text-anchor"] = "end"
             styles[idx]["-toyplot-anchor-shift"] = -anchor
-
-    if layout not in ("r", "l", "u", "d"):
-        angles[flip] = angles[flip] - 180.0
 
     amark = AnnotationTipLabelMark(
         ntable=coords,
@@ -367,7 +365,3 @@ def add_tip_text(
     axes.add_mark(amark)
     invalidate_cartesian_fit_cache(axes)
     return amark
-
-
-if __name__ == "__main__":
-    pass

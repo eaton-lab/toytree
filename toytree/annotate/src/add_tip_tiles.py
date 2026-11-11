@@ -9,22 +9,24 @@ from typing import Any, Mapping, Sequence, Tuple, TypeVar, Union
 import numpy as np
 from toyplot.mark import Mark
 
-from toytree.annotate.src.checks import (
+from toytree.annotate.src._shared.checks import (
     assert_tree_matches_mark,
     get_last_toytree_mark_for_tree,
     normalize_tip_mask,
 )
+from toytree.annotate.src._shared.style import _annotation_numeric, _check_style
+from toytree.annotate.src._shared.tips import _insert_mark_below_tree
 from toytree.color import ToyColor
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
 from toytree.drawing import Cartesian
-from toytree.drawing.src.mark_annotation import AnnotationTipTileMark
-from toytree.drawing.src.mark_toytree import set_tip_label_extents
-from toytree.drawing.src.validate_data import (
+from toytree.drawing.src.axes.lifecycle import invalidate_cartesian_fit_cache
+from toytree.drawing.src.marks.mark_tip_tracks import AnnotationTipTileMark
+from toytree.drawing.src.marks.mark_toytree import set_tip_label_extents
+from toytree.drawing.src.validation.validate_data import (
     validate_colors,
-    validate_numeric,
 )
-from toytree.drawing.src.validate_utils import substyle_dict_to_css_dict
+from toytree.drawing.src.validation.validate_utils import substyle_dict_to_css_dict
 from toytree.utils import ToytreeError
 
 Color = TypeVar("Color", str, tuple, np.ndarray)
@@ -92,6 +94,11 @@ def add_tip_tiles(
     mask: Union[np.ndarray, Tuple[int, int, int], None, bool] = None,
     style: Mapping[str, Any] | None = None,
     below: bool = True,
+    *,
+    label: str | None = None,
+    label_angle: float | None = None,
+    label_gap: float = 8.0,
+    label_style: Mapping[str, Any] | None = None,
 ) -> Mark:
     """Add tip-aligned rectangular / annular tiles to an existing tree drawing.
 
@@ -120,12 +127,13 @@ def add_tip_tiles(
         Distance from the tip edge in pixel units along the depth direction.
     opacity : float or sequence, default=1.0
         Fill opacity as a scalar or per-tip sequence.
+        Explicit opacity values must be finite and between zero and one.
     mask : bool, tuple[int, int, int], np.ndarray, or None, default=None
         Controls shown tips. Accepted values are:
         - None: show all tips
         - bool: True shows all tips, False shows none
         - tuple: (show_tips, show_internal, show_root) shortcut
-        - np.ndarray: boolean array of size ntips
+        - np.ndarray: one-dimensional boolean array of size ntips
     style : Mapping[str, Any] or None, default=None
         Optional CSS-style mapping for the tile paths. Use this to set
         properties such as ``stroke``, ``stroke-width``,
@@ -134,6 +142,17 @@ def add_tip_tiles(
     below : bool, default=True
         If True, place the tile mark below the associated tree mark in
         scenegraph render order.
+
+    label : str or None, default=None
+        Heading attached to this tile strip. Rectangular layouts only. Headings
+        appear above columns in r/l layouts and left of rows in u/d layouts.
+        A fully masked strip has no heading.
+    label_angle : float or None, default=None
+        Text rotation in degrees; defaults to 90 for r/l and zero for u/d.
+    label_gap : float, default=8
+        Nonnegative pixel gap between the heading and tile boundary.
+    label_style : Mapping or None, default=None
+        Independent text style, e.g. font-size, font-weight and fill.
 
     Returns
     -------
@@ -163,8 +182,23 @@ def add_tip_tiles(
             "layouts (c*)."
         )
 
+    from toytree.annotate.src._shared.keys import TEXT_STYLE, css, finite
+
+    if label is not None and not isinstance(label, str):
+        raise ToytreeError("label must be a string or None.")
+    if label is not None and layout not in ("r", "l", "u", "d"):
+        raise ToytreeError("Tile labels currently support rectangular layouts only.")
+    label_gap = finite(label_gap, "label_gap", nonnegative=True)
+    label_angle = (
+        (90.0 if layout in ("r", "l") else 0.0)
+        if label_angle is None
+        else finite(label_angle, "label_angle")
+    )
+    label_style = css(label_style, {**TEXT_STYLE, "text-anchor": "middle"})
+
     style = {} if style is None else substyle_dict_to_css_dict(dict(style))
     style.setdefault("stroke", "none")
+    _check_style(style)
     color_mapping = {}
     colors, fill_color = validate_colors(
         tree,
@@ -181,16 +215,14 @@ def add_tip_tiles(
         else:
             fill_color = ToyColor("lightgrey")
 
-    opacity_all = validate_numeric(
-        tree,
-        key="opacity",
-        size=tree.ntips,
-        style={"opacity": opacity},
-    ).astype(float)
+    opacity_all = _annotation_numeric(tree, "opacity", opacity, tree.ntips)
 
     amark = AnnotationTipTileMark(
-        ntable=np.asarray(tmark.ttable[: tree.ntips], dtype=float),
-        root_xy=np.asarray(tmark.ntable[tree.treenode.idx], dtype=float),
+        ntable=np.array(tmark.ttable[: tree.ntips], dtype=float, copy=True),
+        root_xy=np.asarray(
+            getattr(tmark, "layout_center", tmark.ntable[tree.treenode.idx]),
+            dtype=float,
+        ),
         layout=layout,
         depth=depth,
         offset=offset,
@@ -200,26 +232,17 @@ def add_tip_tiles(
         opacity=opacity_all,
         style=style,
     )
+    amark.label = label
+    amark.label_angle = label_angle
+    amark.label_gap = label_gap
+    amark.label_style = label_style
+    # Validate text markup/style before adding anything to the axes.
+    amark.label_geometry()
     amark._toytree_source_tree = tree
     amark._color_mapping = color_mapping
     amark._legend_shape = "s"
     axes.add_mark(amark)
     if below:
-        # Keep render/map relationships synchronized when reordering the mark
-        # beneath the tree mark.
-        render_targets = axes._scenegraph._relationships["render"]._targets[axes]
-        map_x_targets = axes._scenegraph._relationships["map"]._targets[axes.x]
-        map_y_targets = axes._scenegraph._relationships["map"]._targets[axes.y]
-        if amark in render_targets and tmark in render_targets:
-            tree_index = render_targets.index(tmark)
-            render_targets.remove(amark)
-            render_targets.insert(tree_index, amark)
-        if amark in map_x_targets and tmark in map_x_targets:
-            tree_index = map_x_targets.index(tmark)
-            map_x_targets.remove(amark)
-            map_x_targets.insert(tree_index, amark)
-        if amark in map_y_targets and tmark in map_y_targets:
-            tree_index = map_y_targets.index(tmark)
-            map_y_targets.remove(amark)
-            map_y_targets.insert(tree_index, amark)
+        _insert_mark_below_tree(axes, tmark, amark)
+    invalidate_cartesian_fit_cache(axes)
     return amark

@@ -1,50 +1,13 @@
 #!/usr/bin/env python
 
-"""Add additional Marks to annotate toytree drawings.
+"""Annotate existing ToyTree drawings with data, labels, and scales.
 
-Add annotations to drawings to show data or highlight sections
-of a toytree drawing. This module is available as both a package-level
-module as well as from ToyTree instances as an API.
+Use ``tree.annotate.add_tip_markers(axes, ...)`` or the equivalent
+``toytree.annotate.add_tip_markers(tree, axes, ...)``. Tree-bound methods
+select the latest drawing of that tree on the supplied Cartesian axes.
 
-Examples
---------
->>> tree = toytree.rtree.birth_death_conditioned_tree(10, crown_age=1.0, seed=123)
->>> c, a, m = tree.draw(layout='d')
->>> toytree.annotate.add_node_pie_markers(axes=a, **kwargs)
-
->>> tree = toytree.rtree.birth_death_conditioned_tree(10, crown_age=1.0, seed=123)
->>> c, a, m = tree.draw(layout='d', xbaseline=10)
->>> tree.annotate.node_pie_charts(axes=a, layout='d', xbaseline=10)
-
->>> # other idea, pass the tree Mark as an arg
->>> c, a, m = tree.draw(layout='d', xbaseline=10)
->>> toytree.annotate.node_pie_charts(mark=m)
-
-Functions
----------
-- add_node_markers()
-- add_node_labels()
-- add_node_pie_markers()
-
-- add_edge_markers()
-- add_edge_labels()
-- add_edge_pie_markers()
-- add_edge_root()
-- add_edge_stochastic_map()
-
-- add_axes_scale_bar_to_tree()
-- add_axes_scale_bar_to_mark()
-- add_confidence_intervals()
-- get_toytree_scale_cartesian()
-
-- add_tip_markers()
-- add_tip_bars()
-- add_tip_text()
-- add_tip_heatmap()
-
-- add_image_markers(xpos, ypos, image[s], size, **style)
-
-- radial_...
+Feature modules load on first access. Experimental image-placement tools
+are isolated from this public API and its optional dependencies.
 """
 
 from __future__ import annotations
@@ -106,7 +69,7 @@ _MODULE_EXPORTS = {
     "toytree.annotate.src.add_tip_tiles": [
         "add_tip_tiles",
     ],
-    "toytree.annotate.src.checks": [
+    "toytree.annotate.src._shared.checks": [
         "get_toytree_scale_cartesian",
     ],
 }

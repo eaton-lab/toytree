@@ -12,7 +12,7 @@ from conftest import PytestCompat
 import toytree
 from toytree.annotate.src.add_tip_tiles import add_tip_tiles
 from toytree.color import ToyColor
-from toytree.drawing.src.mark_toytree import set_tip_label_extents
+from toytree.drawing.src.marks.mark_toytree import set_tip_label_extents
 from toytree.utils import ToytreeError
 
 

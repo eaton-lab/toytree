@@ -533,7 +533,7 @@ def test_normalized_scale_helper_export_and_docstrings():
 @pytest.mark.parametrize("overrides", [{}, {"baseline_shift": -9, "anchor_shift": 11}])
 def test_tick_label_bounds_track_svg_style_displacement(tree, orientation, overrides):
     """Style offsets move SVG glyphs and fitting bounds by the same distance."""
-    from toytree.drawing.src.mark_annotation_key import primitive_bounds
+    from toytree.drawing.src.marks.mark_annotation_key import primitive_bounds
 
     canvas, axes, _ = tree.draw(width=700, height=500)
     scale = tree.annotate.add_color_scale(
@@ -593,7 +593,10 @@ def test_node_marker_legend_for_simulated_er_states():
     original_colors = source.colors.copy()
     # The legend must describe the existing drawing even after data changes.
     tree.set_node_data(
-        "state_er", {i: "replacement" for i in range(tree.nnodes)}, metadata={}, inplace=True
+        "state_er",
+        {i: "replacement" for i in range(tree.nnodes)},
+        metadata={},
+        inplace=True,
     )
     legend = tree.annotate.add_legend_from_annotation_marker(axes, source)
     labels = [p[1][2] for p in legend.primitives if p[0] == "text"]
@@ -623,7 +626,7 @@ def test_node_marker_scale_keeps_full_node_domain_under_mask(tree):
 def test_source_without_annotation_metadata_has_actionable_error(tree):
     """Unsupported or older marks should not be mistaken for another tree."""
     _, axes, tree_mark = tree.draw()
-    from toytree.drawing.src.mark_annotation import AnnotationMarker
+    from toytree.drawing.src.marks.mark_annotation import AnnotationMarker
 
     source = AnnotationMarker(
         ntable=tree_mark.ttable,
@@ -735,8 +738,14 @@ def test_node_pie_legend_uses_filled_state_symbols(tree, source_kind, layout):
     elif source_kind == "binary":
         data = probabilities[:, 0]  # Expanded in pie-column order: p, 1-p.
     source = tree.annotate.add_node_pie_markers(
-        axes, data, colors="Set2", mask=(False, True, True),
-        ostroke="purple", ostroke_width=2.5, istroke="red", istroke_width=4,
+        axes,
+        data,
+        colors="Set2",
+        mask=(False, True, True),
+        ostroke="purple",
+        ostroke_width=2.5,
+        istroke="red",
+        istroke_width=4,
     )
     original_colors = source.colors.copy()
     original_data = source.data.copy()
@@ -744,7 +753,10 @@ def test_node_pie_legend_uses_filled_state_symbols(tree, source_kind, layout):
     # Explicit names must preserve the caller's order, not sort alphabetically.
     labels = ["Z", "A", "M"][:nstates]
     legend = tree.annotate.add_legend_from_annotation_marker(
-        axes, source, labels=labels, label=None,
+        axes,
+        source,
+        labels=labels,
+        label=None,
     )
     symbols = [p for p in legend.primitives if p[0] == "symbol"]
     assert len(symbols) == nstates
@@ -776,7 +788,8 @@ def test_node_pie_legend_default_order_and_snapshot(tree):
     tree.set_node_data("posterior", {0: (1.0, 0.0)}, inplace=True)
     legend = tree.annotate.add_legend_from_annotation_marker(axes, source)
     assert [p[1][2] for p in legend.primitives if p[0] == "text"] == [
-        *map(str, range(11)), "posterior"
+        *map(str, range(11)),
+        "posterior",
     ]
     for symbol, color in zip(
         (p for p in legend.primitives if p[0] == "symbol"), original_colors
@@ -791,11 +804,16 @@ def test_node_pie_legend_explicit_palette_and_style_overrides(tree, shape):
     _, axes, _ = tree.draw()
     colors = [toytree.color.ToyColor(value) for value in ["blue", "red", "blue"]]
     source = tree.annotate.add_node_pie_markers(
-        axes, np.tile([0.2, 0.3, 0.5], (tree.nnodes, 1)),
-        colors=colors, ostroke_width=0,
+        axes,
+        np.tile([0.2, 0.3, 0.5], (tree.nnodes, 1)),
+        colors=colors,
+        ostroke_width=0,
     )
     legend = tree.annotate.add_legend_from_annotation_marker(
-        axes, source, marker=shape, marker_style={"stroke": "black"},
+        axes,
+        source,
+        marker=shape,
+        marker_style={"stroke": "black"},
     )
     symbols = [p for p in legend.primitives if p[0] == "symbol"]
     assert len(symbols) == 3

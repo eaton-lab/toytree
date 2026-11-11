@@ -1,29 +1,6 @@
 #!/usr/bin/env python
 
-"""
-Custom toyplot Mark to create SVG pie charts on nodes, and a
-user-facing annotation function for plotting pie charts from
-... data.
-
-A standard CSS way to do piecharts is with many circle elements
-piled up and using stroke-dasharray and stroke-offset. Its an
-ugly hack, we're not using it.
-
-An alternative is to draw filled path arcs in SVG. This is not so
-different from what we already do to draw the tree edges, so I
-preferred to use this.
-
-<g class='pie-0'b style='stroke: black; stroke-width: 1'>
-    <path d="M 1 0 A 1 1 0 0 1 0.8 0.5 L 0 0" style='fill:red'><path>
-    <path d="M 1 0 A 0 1 0 0 1 0.8 0.5 L 0 0" style='fill:pink'><path>
-</g>           |    |                  |
-               move to start position on arc.
-                    |                  |
-                    arc: rx ry x-axis-rotation large-arc-floag sweep-flag x y
-                         radius    always 0        %>50 or no    always 1  end
-                                       |
-                                       move to center of circle.
-"""
+"""Render pie-chart marks as filled SVG arc paths."""
 
 import functools
 import xml.etree.ElementTree as xml
@@ -37,7 +14,7 @@ from toyplot.mark import Mark
 
 from toytree.color import ToyColor
 from toytree.color.src.concat import concat_style_fix_color
-from toytree.drawing.src.mark_pie import PieChartMark
+from toytree.drawing.src.marks.mark_pie import PieChartMark
 
 # Register multipledispatch to use the toyplot.html namespace
 dispatch = functools.partial(dispatch, namespace=toyplot.html._namespace)
@@ -170,19 +147,3 @@ def _get_radial_coordinates_for_percents(percent):
     xpos = round(np.cos(2 * np.pi * percent), 7)
     ypos = round(np.sin(2 * np.pi * percent), 7)
     return xpos, ypos
-
-
-if __name__ == "__main__":
-    import toyplot
-
-    import toytree
-
-    TREE = toytree.rtree.birth_death_conditioned_tree(30, crown_age=1.0, seed=123)
-    c, a, m = TREE.draw(width=400, height=600, node_sizes=5)
-    DATA = np.array([[0.5, 0.3, 0.2]] * (TREE.nnodes))
-    COLORS = toytree.color.COLORS1
-    TREE.annotate.add_node_pie_markers(axes=a, data=DATA, colors="Greys", mask=False)
-
-    import toyplot.browser
-
-    toyplot.browser.show(c)

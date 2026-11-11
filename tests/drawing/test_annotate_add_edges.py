@@ -7,11 +7,12 @@ import re
 import xml.etree.ElementTree as xml
 
 import numpy as np
+import pytest
 import toyplot.html
 from conftest import PytestCompat
 
 import toytree
-from toytree.drawing.src.path_edges import get_tree_edge_polylines
+from toytree.drawing.src.geometry.path_edges import get_tree_edge_polylines
 
 
 class TestAnnotateAddEdges(PytestCompat):
@@ -285,3 +286,134 @@ class TestAnnotateAddEdges(PytestCompat):
             unwrapped = np.unwrap(ang)
             span = float(np.abs(unwrapped[-1] - unwrapped[0]))
             self.assertLessEqual(span, np.pi + 1e-6)
+
+
+# Contracts shared with feature-mapped node and tip annotations.
+
+
+@pytest.mark.parametrize("gradient", [False, True])
+def test_edge_legend_retains_full_mapping_after_mask_and_mutation(gradient):
+    """Keep legend categories and colors stable after masking and data edits."""
+    tree = toytree.rtree.unittree(4, seed=2)
+    tree.set_node_data(
+        "regime",
+        {i: "slow" if i < 4 else "fast" for i in range(tree.nnodes)},
+        inplace=True,
+    )
+    canvas, axes, _ = tree.draw()
+    mark = tree.annotate.add_edges(
+        axes,
+        color=("regime", ["pink", "blue"]),
+        mask=(True, False, False),
+        use_color_gradient=gradient,
+    )
+    saved = mark._color_mapping["colors"].copy()
+    tree.set_node_data(
+        "regime", {i: "changed" for i in range(tree.nnodes)}, inplace=True
+    )
+    legend = tree.annotate.add_legend_from_annotation_marker(axes, mark)
+    labels = [p[1][2] for p in legend.primitives if p[0] == "text"]
+    assert "fast" in labels and "slow" in labels and "changed" not in labels
+    np.testing.assert_array_equal(mark._color_mapping["colors"], saved)
+    assert "toytree-Annotation" in xml.tostring(
+        toyplot.html.render(canvas), encoding="unicode"
+    )
+
+
+def test_edge_continuous_scale_and_source_ownership():
+    """Support continuous scales and reject marks from another tree or axes."""
+    tree = toytree.rtree.unittree(4)
+    canvas, axes, _ = tree.draw()
+    mark = tree.annotate.add_edges(axes, color=("idx", "BlueRed"))
+    tree.annotate.add_color_scale_from_annotation_marker(axes, mark)
+    with pytest.raises(ValueError, match="Continuous"):
+        tree.annotate.add_legend_from_annotation_marker(axes, mark)
+    other = tree.copy()
+    with pytest.raises(toytree.ToytreeError, match="supplied tree"):
+        other.annotate.add_edges(axes)
+    _, elsewhere, _ = tree.draw()
+    with pytest.raises(ValueError, match="Cartesian"):
+        tree.annotate.add_color_scale_from_annotation_marker(elsewhere, mark)
+    toyplot.html.render(canvas)
+
+
+@pytest.mark.parametrize("layout", ["r", "l", "u", "d", "c"])
+def test_shifted_gradient_keeps_parent_to_child_orientation(layout):
+    """Preserve gradient direction under large offsets in every layout."""
+    tree = toytree.rtree.unittree(4)
+    _, axes, drawing = tree.draw(layout=layout)
+    shift = np.array([100.0, -100.0])
+    mark = tree.annotate.add_edges(
+        axes,
+        color=("idx", "BlueRed"),
+        use_color_gradient=True,
+        xshift=shift[0],
+        yshift=shift[1],
+    )
+    for i, (child, parent) in enumerate(drawing.etable[: tree.nnodes - 1]):
+        np.testing.assert_allclose(
+            [mark.xpaths[i][0], mark.ypaths[i][0]], drawing.ntable[parent] + shift
+        )
+        np.testing.assert_allclose(
+            [mark.xpaths[i][-1], mark.ypaths[i][-1]], drawing.ntable[child] + shift
+        )
+
+
+def test_edge_length_arrays_and_empty_mask():
+    """Align edge arrays and report unrendered or unlabeled sources clearly."""
+    tree = toytree.rtree.unittree(4)
+    canvas, axes, _ = tree.draw()
+    count = tree.nnodes - 1
+    show = np.arange(count) % 2 == 0
+    widths = np.arange(count, dtype=float)
+    mark = tree.annotate.add_edges(
+        axes,
+        color=["red"] * count,
+        width=widths,
+        opacity=np.full(count, 0.3),
+        mask=show,
+    )
+    np.testing.assert_array_equal(mark.widths, widths[show])
+    assert len(mark.xpaths) == show.sum()
+    assert tree.annotate.add_edges(axes, mask=True) is None
+    with pytest.raises(ValueError, match="root"):
+        tree.annotate.add_edges(axes, color=["red"] * count, use_color_gradient=True)
+    with pytest.raises(ValueError, match="mapping"):
+        tree.annotate.add_legend_from_annotation_marker(axes, mark)
+    toyplot.html.render(canvas)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"width": -1},
+        {"width": np.nan},
+        {"width": np.inf},
+        {"width": True},
+        {"width": []},
+        {"width": [[1, 2]]},
+        {"opacity": -0.1},
+        {"opacity": 1.1},
+        {"opacity": [np.nan]},
+        {"opacity": True},
+        {"opacity": np.inf},
+        {"xshift": np.inf},
+        {"yshift": False},
+        {"use_color_gradient": "yes"},
+        {"mask": (True,)},
+        {"mask": [1, 0]},
+        {"stroke_linecap": []},
+        {"stroke_linejoin": {}},
+        {"stroke_dasharray": "-1,2"},
+        {"stroke_dasharray": "nan,2"},
+        {"stroke_dasharray": "bad"},
+    ],
+)
+def test_invalid_edge_controls_fail_before_adding_a_mark(kwargs):
+    """Reject invalid controls without partially mutating the drawing."""
+    tree = toytree.rtree.unittree(4)
+    _, axes, _ = tree.draw()
+    before = list(axes._scenegraph.targets(axes, "render"))
+    with pytest.raises(ValueError):
+        tree.annotate.add_edges(axes, **kwargs)
+    assert axes._scenegraph.targets(axes, "render") == before

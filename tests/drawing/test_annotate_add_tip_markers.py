@@ -61,7 +61,7 @@ class TestAnnotateAddTipMarkers(PytestCompat):
         shown = self.tree.annotate.add_tip_markers(a, mask=True)
         hidden = self.tree.annotate.add_tip_markers(a, mask=False)
         self.assertEqual(shown.ntable.shape[0], self.tree.ntips)
-        self.assertEqual(hidden.ntable.shape[0], 0)
+        self.assertIsNone(hidden)
 
     def test_add_tip_markers_mask_rejects_nnodes_array(self):
         c, a, m = self.tree.draw(layout="d", edge_type="p")

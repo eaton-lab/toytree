@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from copy import deepcopy
 from typing import Any, Optional, Sequence, TypeVar
 
@@ -63,32 +63,47 @@ def get_color_mapped_feature(
     Parameters
     ----------
     tree: ToyTree
-        A ToyTree used to extract values when `data` is a feature name.
+        A ToyTree from which to read raw values and scientific metadata.
     feature: str
         Name of a feature to extract from tree nodes.
     cmap: str or toyplot.color.Map
-        A toyplot colormap object or a str name of a colormap.
+        A named map, Toyplot Map or Palette, or ordered sequence of colors.
+        Reusable objects are copied; mapping never changes their domain or colors.
     domain_min: float or None
-        If None the domain will be automatically fit to the data min.
+        Finite lower bound. Precedence is this argument, the map's configured
+        endpoint, then the observed minimum. Explicit/configured bounds must
+        increase strictly. Numeric bounds are invalid for categorical mapping.
     domain_max: float or None
-        If None the domain will be automatically fit to the data max.
+        Finite upper bound, resolved with the same precedence as domain_min.
+        Values outside a fixed domain receive the endpoint colors.
     nan_value: float or None
-        A value to substitute for any missing (NaN) values. If None
-        then NaN values will be mapped to 'transparent'.
+        None gives transparent missing colors. Otherwise supply a finite numeric
+        coordinate for continuous mapping, or an in-range integer category
+        index for categorical mapping. Replacements never expand the domain.
     tips_only: bool
-        If True then data is only projected and returned for tip Nodes.
+        Python/NumPy Boolean: restrict extraction and mapping to tip Nodes.
     reverse: bool
-        Reverse the order of the colormap.
+        Python/NumPy Boolean: reverse the color curve without changing its domain.
 
     Returns
     -------
     np.ndarray
-        Colors mapped to the entered values.
+        Colors in node-index order with the standard structured RGBA dtype.
 
     Raises
     ------
     ToytreeError
-        If `feature` is not a str name or does not exist on the tree.
+        If the feature, observations, metadata, or mapping controls are invalid.
+
+    Notes
+    -----
+    Strings are categorical, including numeric-looking strings. Numeric values
+    are quantitative with continuous maps and categorical with palettes. Declared
+    state order takes precedence, including unused states. Probability-valued
+    features require scalar extraction/summary or pie markers. Missing attributes,
+    None, NaN, and pandas missing sentinels share the missing-color policy.
+    Automatic constant data maps to the midpoint. Masks do not change domains.
+    See get_color_mapped_values for the input and category contracts.
 
     Examples
     --------
@@ -100,21 +115,28 @@ def get_color_mapped_feature(
     >>> len(tip_colors) == tree.ntips
     True
     """
-    if not isinstance(feature, str):
+    values = _get_color_feature(tree, feature, tips_only)
+    return _map_color_values(values, cmap, domain_min, domain_max, nan_value, reverse)
+
+
+def _get_color_feature(tree, feature, tips_only=False):
+    """Extract raw values with metadata, without pandas numeric inference."""
+    if not isinstance(tree, ToyTree):
+        raise ToytreeError("Feature color mapping requires a ToyTree.")
+    if not isinstance(tips_only, (bool, np.bool_)):
+        raise ToytreeError("tips_only must be a Boolean.")
+    if not isinstance(feature, str) or not feature:
         raise ToytreeError(
-            "get_color_mapped_feature() requires feature as a str name. "
-            "Use get_color_mapped_values(data=...) for direct value mapping."
+            "feature must be a nonempty str name; "
+            "use get_color_mapped_values for direct values."
         )
-    try:
-        if tips_only:
-            values = tree.get_tip_data(feature)
-        else:
-            values = tree.get_node_data(feature)
-    except Exception as exc:
-        raise ToytreeError(f"feature '{feature}' not in tree.features.") from exc
-    return get_color_mapped_values(
-        values, cmap, domain_min, domain_max, nan_value, reverse
-    )
+    metadata = tree.feature_metadata
+    if feature not in tree.features and feature not in metadata:
+        raise ToytreeError(f"Feature {feature!r} not in tree.features.")
+    nodes = tree[: tree.ntips] if tips_only else tree
+    values = pd.Series([getattr(n, feature, None) for n in nodes], dtype=object)
+    values.attrs["metadata"] = metadata.get(feature, {})
+    return values
 
 
 def get_color_mapped_values(
@@ -134,16 +156,21 @@ def get_color_mapped_values(
         labels and values are placed into an array of size max(idx)+1.
         If a Sequence, values are interpreted in positional order.
     cmap: str or toyplot.color.Map
-        A toyplot colormap object or a str name of a colormap.
+        A named map, Toyplot Map or Palette, or ordered sequence of colors.
+        Reusable objects are copied; mapping never changes their domain or colors.
     domain_min: float or None
-        If None the domain will be automatically fit to the data min.
+        Finite lower bound. Precedence is this argument, the map's configured
+        endpoint, then the observed minimum. Explicit/configured bounds must
+        increase strictly. Numeric bounds are invalid for categorical mapping.
     domain_max: float or None
-        If None the domain will be automatically fit to the data max.
+        Finite upper bound, resolved with the same precedence as domain_min.
+        Values outside a fixed domain receive the endpoint colors.
     nan_value: float or None
-        A value to substitute for any missing (NaN) values. If None
-        then NaN values will be mapped to 'transparent'.
+        None gives transparent missing colors. Otherwise supply a finite numeric
+        coordinate for continuous mapping, or an in-range integer category
+        index for categorical mapping. Replacements never expand the domain.
     reverse: bool
-        Reverse the order of the colormap.
+        Python/NumPy Boolean: reverse the color curve without changing its domain.
 
     Returns
     -------
@@ -154,7 +181,26 @@ def get_color_mapped_values(
     ------
     ToytreeError
         If `data` is a plain str or Mapping, if Series index labels are not
-        integer-valued, or if colormap input is invalid.
+        unique nonnegative Python/NumPy integers, or if colormap input is invalid.
+
+    Notes
+    -----
+    Inputs must be one-dimensional real numbers or strings; mixed string/numeric
+    observations, Booleans, complex values, infinities, and nested containers are
+    rejected. Nullable numeric Series remain quantitative. Series gaps, None, NaN,
+    and pandas missing sentinels are missing; indices are never coerced.
+
+    Metadata and pandas categorical order include unused states. Without declared
+    states, strings sort lexically and numeric categories numerically, preserving
+    identities. Palettes need a color for every category; missing values consume
+    no slot. Continuous maps sampled for categories span the curve, with one
+    category at its midpoint. Probability metadata is rejected: extract a scalar
+    probability/summary into a plain sequence, or use pie markers.
+
+    Automatic numeric constants use the gradient midpoint. All-missing inputs
+    remain transparent unless a replacement is requested, which requires domain
+    or category information. Empty input validates arguments and returns an empty
+    RGBA array. Source values, metadata, and reusable maps are never modified.
 
     Examples
     --------
@@ -181,6 +227,101 @@ def get_color_mapped_values(
     return _map_color_values(data, cmap, domain_min, domain_max, nan_value, reverse)
 
 
+def _prepare_color_values(data):
+    """Validate metadata, observations, and sparse placement before allocating."""
+    from toytree.data._src.map_values import _numeric_value
+    from toytree.data._src.metadata import metadata_from_data, validate_feature_values
+
+    if isinstance(data, (str, bytes, Mapping, Set)):
+        raise ToytreeError("Color data must be a one-dimensional sequence or Series.")
+    # Scientific state metadata allows string/integer labels. Pandas categories
+    # also allow real-valued identities; validate those as color observations
+    # without broadening the scientific metadata vocabulary.
+    if isinstance(getattr(data, "dtype", None), pd.CategoricalDtype):
+        source = metadata_from_data(data.astype(object))
+        if source is None:
+            states, _, _, _, _ = _prepare_color_values(list(data.cat.categories))
+            source = {"type": "categorical", "state_labels": states}
+    else:
+        source = metadata_from_data(data)
+    source = source or {}
+    if source.get("type") == "probabilities":
+        raise ToytreeError(
+            "Cannot color-map probability vectors; extract a scalar probability "
+            "or summary, or use pie markers."
+        )
+    positions = None
+    if isinstance(data, pd.Series):
+        indices = list(data.index)
+        if any(
+            isinstance(i, (bool, np.bool_)) or not isinstance(i, (int, np.integer))
+            for i in indices
+        ):
+            raise ToytreeError("Series index must contain integer node idx labels.")
+        indices = [int(i) for i in indices]
+        if any(i < 0 for i in indices) or len(set(indices)) != len(indices):
+            raise ToytreeError("Series indices must be unique and nonnegative.")
+        length = max(indices) + 1 if indices else 0
+        # RGBA output alone needs four doubles at every dense index.
+        if length > np.iinfo(np.intp).max // 32:
+            raise ToytreeError("Series index exceeds dense array index capacity.")
+        positions = np.asarray(indices, dtype=np.intp)
+    try:
+        raw = np.asarray(data, dtype=object)
+    except (TypeError, ValueError) as exc:
+        raise ToytreeError("Color data must be one-dimensional.") from exc
+    if raw.ndim != 1:
+        raise ToytreeError("Color data must be one-dimensional.")
+    values = []
+    for value in raw:
+        if isinstance(value, str):
+            values.append(value)
+        else:
+            try:
+                values.append(_numeric_value(value))
+            except ToytreeError as exc:
+                raise ToytreeError(
+                    "Color values must be real numbers or strings, not Booleans, "
+                    "complex values, infinities, or containers."
+                ) from exc
+    observed = [v for v in values if v is not None]
+    if any(isinstance(v, str) for v in observed) and not all(
+        isinstance(v, str) for v in observed
+    ):
+        raise ToytreeError("Color data cannot mix strings and numeric observations.")
+    validate_feature_values(values, source)
+    if positions is None:
+        positions, length = np.arange(len(values), dtype=np.intp), len(values)
+    return values, observed, positions, length, source
+
+
+def _resolve_map(cmap):
+    """Resolve a named map or copy a caller-owned map/palette."""
+    toyplot = _load_toyplot()
+    cmap = "Spectral" if cmap is None else cmap
+    if isinstance(cmap, str):
+        for library in (
+            toyplot.color.brewer,
+            toyplot.color.linear,
+            toyplot.color.diverging,
+        ):
+            try:
+                return library.map(cmap)
+            except KeyError:
+                pass
+        raise ToytreeError("Invalid colormap. " + CMAP_ERROR)
+    if isinstance(cmap, (toyplot.color.Map, toyplot.color.Palette)):
+        return deepcopy(cmap)
+    if isinstance(cmap, (Mapping, Set)):
+        raise ToytreeError(
+            "Colormap must be a map name, Map, Palette, or ordered color sequence."
+        )
+    try:
+        return toyplot.color.Palette(cmap)
+    except Exception as exc:
+        raise ToytreeError("Invalid colormap. " + CMAP_ERROR) from exc
+
+
 def _map_color_values(
     data,
     cmap=None,
@@ -191,246 +332,195 @@ def _map_color_values(
     *,
     metadata=None,
 ):
-    """Map once, optionally retaining a snapshot for annotation keys."""
-    if isinstance(data, str):
-        raise ToytreeError(
-            "get_color_mapped_values() does not accept plain str data. "
-            "Use get_color_mapped_feature(tree, data='feature_name', ...)."
-        )
-    if isinstance(data, Mapping):
-        raise ToytreeError(
-            "get_color_mapped_values() does not accept Mapping data. "
-            "Enter a Series or Sequence."
-        )
+    """Map once and optionally retain an independent snapshot for keys."""
+    from toytree.data._src._color_map import StableColorMap, color_number, validate_rgba
+    from toytree.data._src.map_values import _fraction
 
-    from toytree.data._src.metadata import metadata_from_data, validate_feature_values
-
-    source_metadata = metadata_from_data(data) or {}
-    state_labels = source_metadata.get("state_labels")
-    if source_metadata.get("type") == "probabilities":
-        state_labels = None
-    values = _coerce_values_data(data)
-    if state_labels is not None:
-        validate_feature_values(values, source_metadata)
-    values = np.asarray(values, dtype=object)
-    if values.size == 0:
-        return np.array([], dtype=object)
-
-    missing_mask = pd.isna(values)
-    valid_mask = ~missing_mask
-    if cmap is None:
-        cmap = "Spectral"
-    cmap_orig = cmap
-    if metadata is not None:
-        cmap = deepcopy(cmap)
-    categories = None
-
+    if not isinstance(reverse, (bool, np.bool_)):
+        raise ToytreeError("reverse must be a Boolean.")
+    low = None if domain_min is None else color_number(domain_min, "domain_min")
+    high = None if domain_max is None else color_number(domain_max, "domain_max")
+    replacement = None if nan_value is None else color_number(nan_value, "nan_value")
+    values, observed, positions, length, source = _prepare_color_values(data)
+    resolved = _resolve_map(cmap)
     toyplot = _load_toyplot()
-    ToyColor = _load_toycolor()
-
-    if isinstance(cmap, str):
-        try:
-            cmap = toyplot.color.brewer.map(
-                cmap, domain_min=domain_min, domain_max=domain_max, reverse=reverse
+    palette = (
+        resolved
+        if isinstance(resolved, toyplot.color.Palette)
+        else getattr(resolved, "_palette", None)
+    )
+    if palette is not None:
+        if not len(palette):
+            raise ToytreeError("Colormap palette cannot be empty.")
+        validate_rgba(np.array([palette.color(i) for i in range(len(palette))]))
+    if isinstance(resolved, toyplot.color.Map) and not callable(
+        getattr(resolved, "colors", None)
+    ):
+        raise ToytreeError("Colormap must provide a colors() method.")
+    if hasattr(resolved, "_stops"):
+        stops = np.asarray(resolved._stops)
+        if not np.isfinite(stops).all() or (np.diff(stops) <= 0).any():
+            raise ToytreeError("Colormap stops must be finite and strictly increasing.")
+    discrete = isinstance(
+        resolved, (toyplot.color.CategoricalMap, toyplot.color.Palette)
+    )
+    states = source.get("state_labels")
+    categorical = bool(
+        discrete or states is not None or (observed and isinstance(observed[0], str))
+    )
+    categories, category_colors = None, None
+    if categorical:
+        if low is not None or high is not None:
+            raise ToytreeError(
+                "Numeric domain bounds are not valid for categorical mappings."
             )
-        except KeyError:
-            try:
-                cmap = toyplot.color.linear.map(
-                    cmap, domain_min=domain_min, domain_max=domain_max
-                )
-            except KeyError:
+        # Exact numeric keys prevent NumPy comparisons from rounding large integers.
+        identity = (
+            (lambda v: v) if observed and isinstance(observed[0], str) else _fraction
+        )
+        if states is not None:
+            categories = list(states)
+            identity = (
+                (lambda v: v) if states and isinstance(states[0], str) else _fraction
+            )
+        else:
+            unique = {identity(v): v for v in observed}
+            categories = [unique[k] for k in sorted(unique)]
+        if discrete:
+            if isinstance(cmap, str) and categories:
                 try:
-                    cmap = toyplot.color.diverging.map(
-                        cmap,
-                        domain_min=domain_min,
-                        domain_max=domain_max,
-                        reverse=reverse,
+                    resolved = toyplot.color.brewer.map(
+                        cmap, count=max(3, len(categories))
                     )
                 except KeyError as exc:
-                    msg = "Invalid colormap arg for (feature, colormap) input.\n"
-                    raise ToytreeError(msg + CMAP_ERROR) from exc
-
-    if not isinstance(cmap, (toyplot.color.Map, toyplot.color.Palette)):
-        try:
-            cmap = toyplot.color.Palette(cmap, reverse=reverse)
-            cmap += toyplot.color.Palette(["transparent"])
-        except Exception as exc:
-            msg = "Invalid colormap arg for (feature, colormap) input.\n"
-            raise ToytreeError(msg + CMAP_ERROR) from exc
-
-    def category_codes(valid_values):
-        if state_labels is not None:
-            lookup = {value: i for i, value in enumerate(state_labels)}
-            return (
-                np.asarray([str(v) for v in state_labels], dtype=object),
-                np.asarray([lookup[v] for v in valid_values], dtype=int),
+                    raise ToytreeError(CATEGORICAL_TOO_FEW_CATEGORIES) from exc
+            palette = (
+                resolved
+                if isinstance(resolved, toyplot.color.Palette)
+                else resolved._palette
             )
-        return np.unique(
-            np.asarray([str(v) for v in valid_values], dtype=object),
-            return_inverse=True,
-        )
-
-    if isinstance(cmap, toyplot.color.CategoricalMap):
-        valid_values = np.asarray(values[valid_mask], dtype=object)
-        if valid_values.size or state_labels is not None:
-            categories, valid_codes = category_codes(valid_values)
+            if not len(palette) or len(categories) > len(palette):
+                raise ToytreeError(PALETTE_TOO_FEW_CATEGORIES)
+            palette_colors = np.array([palette.color(i) for i in range(len(palette))])
+            if reverse:
+                palette_colors = palette_colors[::-1]
+            validate_rgba(palette_colors)
+            category_colors = palette_colors[: len(categories)].copy()
+            resolved = (
+                toyplot.color.Palette(palette_colors)
+                if isinstance(resolved, toyplot.color.Palette)
+                else toyplot.color.CategoricalMap(toyplot.color.Palette(palette_colors))
+            )
         else:
-            categories = np.array([], dtype=object)
-            valid_codes = np.array([], dtype=int)
+            # Categories occupy the whole color curve, independent of measurement units.
+            curve = deepcopy(resolved)
+            configured_low = curve.domain.min
+            configured_high = curve.domain.max
+            if configured_low is not None:
+                configured_low = color_number(configured_low, "domain_min")
+            if configured_high is not None:
+                configured_high = color_number(configured_high, "domain_max")
+            if (
+                configured_low is not None
+                and configured_high is not None
+                and _fraction(configured_low) >= _fraction(configured_high)
+            ):
+                raise ToytreeError("Continuous map domain must be increasing.")
+            if getattr(curve, "_center", None) is not None:
+                from toytree.data._src._color_map import normalize
 
-        if (cmap.domain.max is not None) and (cmap.domain.max < len(categories)):
-            raise ToytreeError(CATEGORICAL_TOO_FEW_CATEGORIES)
-
-        if isinstance(cmap_orig, str) and len(categories):
-            try:
-                cmap = toyplot.color.brewer.map(
-                    cmap_orig,
-                    count=len(categories),
-                    domain_min=domain_min,
-                    domain_max=domain_max,
-                    reverse=reverse,
-                )
-            except KeyError:
-                cmap = toyplot.color.brewer.map(
-                    cmap_orig,
-                    count=max(3, len(categories)),
-                    domain_min=domain_min,
-                    domain_max=domain_max,
-                    reverse=reverse,
-                )
-
-        cvalues = np.zeros(values.size, dtype=int)
-        cvalues[valid_mask] = valid_codes
-        colors = cmap.colors(cvalues)
-
-    elif isinstance(cmap, toyplot.color.Palette):
-        valid_values = np.asarray(values[valid_mask], dtype=object)
-        if valid_values.size or state_labels is not None:
-            categories, valid_codes = category_codes(valid_values)
-        else:
-            categories = np.array([], dtype=object)
-            valid_codes = np.array([], dtype=int)
-
-        if len(cmap) < len(categories):
-            raise ToytreeError(PALETTE_TOO_FEW_CATEGORIES)
-
-        cvalues = np.zeros(values.size, dtype=int)
-        cvalues[valid_mask] = valid_codes
-        colors = np.array([cmap.color(int(i)) for i in cvalues])
-
-    else:
-        try:
-            if state_labels is not None:
-                raise TypeError("Declared categorical states use their stored order.")
-            cvalues = np.asarray(values, dtype=float)
-        except (TypeError, ValueError):
-            valid_values = np.asarray(values[valid_mask], dtype=object)
-            if valid_values.size or state_labels is not None:
-                categories, valid_codes = category_codes(valid_values)
-            else:
-                categories = np.array([], dtype=object)
-                valid_codes = np.array([], dtype=int)
-            cvalues = np.zeros(values.size, dtype=int)
-            cvalues[valid_mask] = valid_codes
-
-            try:
-                if isinstance(cmap_orig, str) and len(categories):
-                    cmap = toyplot.color.brewer.map(
-                        cmap_orig,
-                        count=len(categories),
-                        domain_min=domain_min,
-                        domain_max=domain_max,
-                        reverse=reverse,
+                if configured_low is None or configured_high is None:
+                    raise ToytreeError(
+                        "A centered map needs a configured domain "
+                        "when sampled for categories."
                     )
-            except KeyError:
-                cmap = toyplot.color.brewer.map(
-                    cmap_orig,
-                    count=max(3, len(categories)),
-                    domain_min=domain_min,
-                    domain_max=domain_max,
-                    reverse=reverse,
-                )
-
-        if state_labels is not None:
-            if cmap.domain.min is None:
-                cmap.domain.min = 0
-            if cmap.domain.max is None:
-                cmap.domain.max = max(1, len(state_labels) - 1)
-        valid_cvalues = np.asarray(cvalues[valid_mask])
-        if valid_cvalues.size:
-            if cmap.domain.min is None:
-                cmap.domain.min = np.nanmin(valid_cvalues)
-            if cmap.domain.max is None:
-                cmap.domain.max = np.nanmax(valid_cvalues)
-        colors = cmap.colors(cvalues)
-
-    if nan_value is None:
-        colors[missing_mask] = ToyColor((0, 0, 0, 0))
-    else:
-        colors[missing_mask] = cmap.color(nan_value)
-    if metadata is not None:
-        category_colors = None
-        if categories is not None:
-            category_colors = (
-                np.asarray([cmap.color(i) for i in range(len(categories))])
-                if isinstance(cmap, toyplot.color.Palette)
-                else cmap.colors(np.arange(len(categories)))
+                center = color_number(curve._center, "colormap center")
+                if (
+                    not _fraction(configured_low)
+                    < _fraction(center)
+                    < _fraction(configured_high)
+                ):
+                    raise ToytreeError("Colormap center must lie inside its domain.")
+                curve._center = normalize([center], configured_low, configured_high)[0]
+            resolved = StableColorMap(curve, 0.0, 1.0, reverse)
+            coordinates = (
+                np.linspace(0.0, 1.0, len(categories))
+                if len(categories) > 1
+                else [0.5] * len(categories)
             )
+            category_colors = resolved.colors(coordinates)
+        validate_rgba(category_colors)
+        lookup = {identity(v): i for i, v in enumerate(categories)}
+        if replacement is not None:
+            if not isinstance(
+                replacement, (int, np.integer)
+            ) or not 0 <= replacement < len(categories):
+                raise ToytreeError(
+                    "Categorical nan_value must be an in-range integer category index."
+                )
+        observed_colors = category_colors[[lookup[identity(v)] for v in observed]]
+        missing_color = (
+            (0.0, 0.0, 0.0, 0.0)
+            if replacement is None
+            else category_colors[replacement]
+        )
+    else:
+        low = low if low is not None else resolved.domain.min
+        high = high if high is not None else resolved.domain.max
+        configured = low is not None or high is not None
+        low = None if low is None else color_number(low, "domain_min")
+        high = None if high is None else color_number(high, "domain_max")
+        if observed:
+            low = min(observed, key=_fraction) if low is None else low
+            high = max(observed, key=_fraction) if high is None else high
+        if (
+            low is not None
+            and high is not None
+            and (
+                _fraction(low) > _fraction(high)
+                or (configured and _fraction(low) == _fraction(high))
+            )
+        ):
+            raise ToytreeError(
+                "Continuous domain must be increasing; "
+                "use reverse=True to reverse colors."
+            )
+        resolved = StableColorMap(resolved, low, high, reverse)
+        observed_colors = resolved.colors(observed)
+        missing_color = (
+            (0.0, 0.0, 0.0, 0.0)
+            if replacement is None or not length
+            else resolved.color(replacement)
+        )
+    try:
+        colors = np.empty(length, dtype=toyplot.color.dtype)
+        colors[:] = missing_color
+        dense_values = np.full(length, None, dtype=object)
+        dense_values[positions] = values
+    except (MemoryError, ValueError) as exc:
+        raise ToytreeError(
+            "Cannot allocate the dense node-indexed color result."
+        ) from exc
+    mask = np.array([v is not None for v in values])
+    colors[positions[mask.astype(bool)]] = observed_colors
+    validate_rgba(colors)
+    if metadata is not None:
         metadata.update(
-            category_colors=category_colors,
-            colormap=deepcopy(cmap),
-            categorical=categories is not None,
-            categories=None if categories is None else categories.copy(),
-            values=values.copy(),
+            category_colors=deepcopy(category_colors),
+            colormap=deepcopy(resolved),
+            categorical=bool(categorical),
+            categories=None
+            if categories is None
+            else np.asarray(categories, dtype=object),
+            values=dense_values,
             colors=colors.copy(),
-            missing=missing_mask.copy(),
+            missing=np.array([v is None for v in dense_values], dtype=bool),
         )
     return colors
 
 
-def _coerce_values_data(data: pd.Series | Sequence[Any]) -> np.ndarray:
-    """Return object array from Series or Sequence input."""
-    if isinstance(data, pd.Series):
-        if data.empty:
-            return np.array([], dtype=float)
-
-        idx = np.asarray(data.index)
-        if np.issubdtype(idx.dtype, np.integer):
-            idx = idx.astype(int, copy=False)
-        else:
-            try:
-                idxf = pd.to_numeric(data.index, errors="raise").to_numpy(dtype=float)
-            except Exception as exc:
-                raise ToytreeError(
-                    "Series index must contain integer node idx labels."
-                ) from exc
-            if np.any(~np.isfinite(idxf)) or np.any(idxf != np.floor(idxf)):
-                raise ToytreeError("Series index must contain integer node idx labels.")
-            idx = idxf.astype(int)
-        if np.any(idx < 0):
-            raise ToytreeError("Series index cannot contain negative idx labels.")
-        if np.unique(idx).size != idx.size:
-            raise ToytreeError("Series index contains duplicate idx labels.")
-
-        values = np.full(int(idx.max()) + 1, np.nan, dtype=object)
-        values[idx] = data.to_numpy(dtype=object)
-        return values
-
-    values = np.asarray(data, dtype=object)
-    if values.ndim != 1:
-        raise ToytreeError("data must be one-dimensional.")
-    return values
-
-
 def _load_toyplot():
-    """Import toyplot only when a color-mapping helper is actually called."""
+    """Import plotting dependencies only when colors are requested."""
     import toyplot
 
     return toyplot
-
-
-def _load_toycolor():
-    """Import ToyColor only when a color-mapping helper is actually called."""
-    from toytree.color import ToyColor
-
-    return ToyColor

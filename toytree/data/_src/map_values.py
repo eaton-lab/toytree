@@ -4,23 +4,23 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
+from fractions import Fraction
 from typing import Any, Optional, Sequence, TypeVar
 
 import numpy as np
 import pandas as pd
-from pandas.api.types import is_numeric_dtype
-from scipy.interpolate import interp1d
 
 from toytree import ToyTree
 from toytree.core.apis import add_toytree_method
 from toytree.utils import ToytreeError
 
 ToyTreeType = TypeVar("ToyTreeType")
-NAN_NOT_ALLOWED = (
-    "NaN values are not allowed in feature range mapping when nan_values=None"
+NAN_NOT_ALLOWED = "Missing values are not allowed when nan_value=None."
+ONLY_NUMERIC_ALLOWED = (
+    "Range mapping requires real numeric values, excluding Booleans, strings, "
+    "complex values, and infinities."
 )
-ONLY_NUMERIC_ALLOWED = "Only numeric dtypes can be used w/ tuple format (feature, ...)"
 
 
 @add_toytree_method(ToyTree)
@@ -41,14 +41,21 @@ def get_range_mapped_feature(
     feature: str
         Name of a feature to extract from one or more Nodes in the tree.
     min_value: float
-        The minimum value (min of the range).
+        Output endpoint for the smallest observed value; must be finite.
     max_value: float
-        The maximum values (max of the range).
+        Output endpoint for the largest observed value; may be below min_value.
     nan_value: float or None
-        A value to return for nan values. If None then nan values will
-        raise a ValueError.
+        Finite output replacement for missing observations (default 0).
+        None rejects missing values; an empty input still returns an empty array.
     tips_only: bool
         If True then data is only projected and returned for tip Nodes.
+
+    Notes
+    -----
+    Constant data maps to the output midpoint. Missing attributes, None, NaN,
+    and pandas missing sentinels use nan_value. Categorical and probability
+    metadata are rejected even if stored values are numeric. Extraction preserves
+    integer precision and never changes the tree or its metadata.
 
     Raises
     ------
@@ -68,20 +75,7 @@ def get_range_mapped_feature(
     >>> len(tip_vals) == tree.ntips
     True
     """
-    if not isinstance(feature, str):
-        raise ToytreeError(
-            "get_range_mapped_feature() requires feature as a str name. "
-            "Use get_range_mapped_values(data=...) for direct value mapping."
-        )
-    try:
-        if tips_only:
-            values = tree.get_tip_data(feature).values
-        else:
-            values = tree.get_node_data(feature).values
-    except Exception as exc:
-        raise ToytreeError(f"feature '{feature}' not in tree.features.") from exc
-    if not is_numeric_dtype(values):
-        raise ToytreeError(ONLY_NUMERIC_ALLOWED)
+    values = _get_numeric_feature(tree, feature, tips_only)
     return get_range_mapped_values(values, min_value, max_value, nan_value)
 
 
@@ -107,12 +101,24 @@ def get_range_mapped_values(
         idx labels and values are placed into an array of size max(idx)+1.
         If a Sequence, values are interpreted in positional order.
     min_value: float
-        The minimum value (min of the range).
+        Output endpoint for the smallest observed value; must be finite.
     max_value: float
-        The maximum values (max of the range).
+        Output endpoint for the largest observed value; may be below min_value.
     nan_value: float or None
-        A value to return for nan values. If None then nan values will
-        raise a ValueError.
+        Finite output replacement for missing observations (default 0).
+        None rejects missing values; an empty input still returns an empty array.
+
+    Notes
+    -----
+    Values must be real numeric scalars, excluding Booleans, strings, complex
+    values, and infinities. Constant data maps to the output midpoint. Equal
+    endpoints give a constant output; reversed endpoints give an inverse map.
+    Missing observations include None, NaN, pandas missing sentinels, and Series
+    index gaps. Empty inputs return an empty float array. Series indices must be
+    actual unique nonnegative integers; labels are never coerced. Metadata-bearing
+    categorical/probability Series must be explicitly transformed to plain numeric
+    values first. Results are floating-point plotting coordinates, not lossless
+    storage of the source measurements.
 
     Raises
     ------
@@ -134,75 +140,209 @@ def get_range_mapped_values(
     >>> toytree.data.get_range_mapped_values([1.0, np.nan, 2.0], 1, 2, nan_value=None)
     Traceback (most recent call last):
     ...
-    toytree.utils.src.exceptions.ToytreeError: NaN values are not allowed...
+    toytree.utils.src.exceptions.ToytreeError: Missing values are not allowed...
     """
-    if isinstance(data, str):
-        raise ToytreeError(
-            "get_range_mapped_values() does not accept plain str data. "
-            "Use get_range_mapped_feature(tree, data='feature_name', ...)."
+    lower = _output_number(min_value, "min_value")
+    upper = _output_number(max_value, "max_value")
+    replacement = None if nan_value is None else _output_number(nan_value, "nan_value")
+    values, positions, length = _prepare_values(data)
+    observed = [i for i, value in enumerate(values) if value is not None]
+    if len(observed) < length and replacement is None:
+        raise ToytreeError(NAN_NOT_ALLOWED)
+    mapped = _map_observed([values[i] for i in observed], lower, upper)
+    try:
+        result = np.full(
+            length, 0.0 if replacement is None else replacement, dtype=float
         )
-    if isinstance(data, Mapping):
+    except (MemoryError, ValueError) as exc:
         raise ToytreeError(
-            "get_range_mapped_values() does not accept Mapping data. "
-            "Enter a Series or Sequence."
-        )
-
-    values = _coerce_numeric_values_data(data)
-    assert isinstance(min_value, (float, int)), "min_values must be int or float"
-    assert isinstance(max_value, (float, int)), "min_values must be int or float"
-
-    nan_mask = np.isnan(values)
-    if all(nan_mask):
-        if nan_value is None:
-            raise ToytreeError(NAN_NOT_ALLOWED)
-        return np.repeat(nan_value, len(values))
-
-    mapper = interp1d(
-        x=(np.nanmin(values), np.nanmax(values)),
-        y=(min_value, max_value),
-    )
-    mvalues = np.array([mapper(i) for i in values])
-
-    if nan_mask.sum():
-        if nan_value is None:
-            raise ToytreeError(NAN_NOT_ALLOWED)
-        mvalues[nan_mask] = nan_value
-    return mvalues
+            "Cannot allocate the dense node-indexed mapping result."
+        ) from exc
+    if observed:
+        result[positions[observed]] = mapped
+    return result
 
 
-def _coerce_numeric_values_data(data: pd.Series | Sequence[Any]) -> np.ndarray:
-    """Return a 1D float array from Series or Sequence numeric input."""
-    if isinstance(data, pd.Series):
-        if data.empty:
-            return np.array([], dtype=float)
-
-        idx = np.asarray(data.index)
-        if not np.issubdtype(idx.dtype, np.integer):
-            try:
-                idx = idx.astype(int)
-            except Exception as exc:
-                raise ToytreeError(
-                    "Series index must contain integer node idx labels."
-                ) from exc
-        if np.any(idx < 0):
-            raise ToytreeError("Series index cannot contain negative idx labels.")
-        if np.unique(idx).size != idx.size:
-            raise ToytreeError("Series index contains duplicate idx labels.")
-
-        values = np.full(int(idx.max()) + 1, np.nan, dtype=float)
-        try:
-            series_values = pd.to_numeric(data, errors="raise").to_numpy(dtype=float)
-        except Exception as exc:
-            raise ToytreeError(ONLY_NUMERIC_ALLOWED) from exc
-        values[idx] = series_values
-    else:
-        try:
-            values = np.asarray(data, dtype=float)
-        except (TypeError, ValueError) as exc:
-            raise ToytreeError(ONLY_NUMERIC_ALLOWED) from exc
-        if values.ndim != 1:
-            raise ToytreeError("data must be one-dimensional.")
-
-    if not is_numeric_dtype(values):
+def _numeric_value(value):
+    """Keep integers exact and distinguish missing scalars from invalid data."""
+    if value is None or value is pd.NA or value is pd.NaT:
+        return None
+    if isinstance(value, (bool, np.bool_)):
         raise ToytreeError(ONLY_NUMERIC_ALLOWED)
-    return values
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    if isinstance(value, (float, np.floating)):
+        if np.isnan(value):
+            return None
+        if np.isfinite(value):
+            return value
+    raise ToytreeError(ONLY_NUMERIC_ALLOWED)
+
+
+def _output_number(value, name):
+    """Output controls must be representable as finite plotting coordinates."""
+    try:
+        number = _numeric_value(value)
+        if number is None:
+            raise ValueError
+        result = float(number)
+        if not np.isfinite(result):
+            raise ValueError
+    except (ToytreeError, ValueError, OverflowError) as exc:
+        raise ToytreeError(
+            f"{name} must be a finite real number, not a Boolean."
+        ) from exc
+    return result
+
+
+def _check_interpretation(metadata):
+    if metadata.get("type") in {"categorical", "probabilities"}:
+        raise ToytreeError(
+            f"Cannot range-map a feature declared {metadata['type']!r}. "
+            "Extract or transform numeric values explicitly and pass a plain "
+            "sequence to get_range_mapped_values()."
+        )
+
+
+def _get_numeric_feature(tree, feature, tips_only=False):
+    """Read raw node values without pandas inference or loss of integer precision."""
+    if not isinstance(tips_only, (bool, np.bool_)):
+        raise ToytreeError("tips_only must be a Boolean.")
+    if not isinstance(feature, str) or not feature:
+        raise ToytreeError(
+            "get_range_mapped_feature() requires feature as a nonempty str name. "
+            "Use get_range_mapped_values(data=...) for direct value mapping."
+        )
+    metadata = tree.feature_metadata
+    if feature not in tree.features and feature not in metadata:
+        raise ToytreeError(f"Feature {feature!r} not in tree.features.")
+    _check_interpretation(metadata.get(feature, {}))
+    nodes = tree[: tree.ntips] if tips_only else tree
+    return [_numeric_value(getattr(node, feature, None)) for node in nodes]
+
+
+def _get_raw_numeric_feature(tree, feature, tips_only=False):
+    """Drawing names use original values, with missing observations hidden by zero."""
+    values = _get_numeric_feature(tree, feature, tips_only)
+    return np.array(
+        [
+            0.0 if value is None else _output_number(value, f"feature {feature!r}")
+            for value in values
+        ],
+        dtype=float,
+    )
+
+
+def _prepare_values(data):
+    """Validate sparse placement and all observations before dense allocation."""
+    from toytree.data._src.metadata import metadata_from_data
+
+    if isinstance(data, (str, bytes, Mapping, Set)):
+        raise ToytreeError("data must be a one-dimensional numeric sequence or Series.")
+    positions = None
+    if isinstance(data, pd.Series):
+        _check_interpretation(metadata_from_data(data) or {})
+        indices = list(data.index)
+        if any(
+            isinstance(i, (bool, np.bool_)) or not isinstance(i, (int, np.integer))
+            for i in indices
+        ):
+            raise ToytreeError("Series index must contain integer node idx labels.")
+        indices = [int(i) for i in indices]
+        if any(i < 0 for i in indices):
+            raise ToytreeError("Series index cannot contain negative idx labels.")
+        if len(set(indices)) != len(indices):
+            raise ToytreeError("Series index contains duplicate idx labels.")
+        length = max(indices) + 1 if indices else 0
+        if length > np.iinfo(np.intp).max // np.dtype(float).itemsize:
+            raise ToytreeError("Series index exceeds dense array index capacity.")
+        positions = np.asarray(indices, dtype=np.intp)
+    try:
+        raw = np.asarray(data, dtype=object)
+    except (TypeError, ValueError) as exc:
+        raise ToytreeError("data must be a one-dimensional numeric sequence.") from exc
+    if raw.ndim != 1:
+        raise ToytreeError("data must be one-dimensional.")
+    values = [_numeric_value(value) for value in raw]
+    if positions is None:
+        positions = np.arange(len(values), dtype=np.intp)
+        length = len(values)
+    return values, positions, length
+
+
+def _fraction(value):
+    """Represent input numbers exactly for exceptional-range interpolation."""
+    if isinstance(value, int):
+        return Fraction(value)
+    return Fraction(*value.as_integer_ratio())
+
+
+def _map_exact(values, lower, upper):
+    """Fallback avoids overflow, underflow, and premature integer rounding."""
+    numbers = [_fraction(value) for value in values]
+    low, high = min(numbers), max(numbers)
+    start, end = _fraction(lower), _fraction(upper)
+    if low == high:
+        return np.full(len(values), float((start + end) / 2))
+    span = high - low
+    return np.array(
+        [
+            float(((high - value) * start + (value - low) * end) / span)
+            for value in numbers
+        ]
+    )
+
+
+def _map_observed(values, lower, upper):
+    if not values:
+        return np.array([], dtype=float)
+    if lower == upper:
+        return np.full(len(values), lower)
+    if any(0 < abs(bound) < np.finfo(float).tiny for bound in (lower, upper)):
+        return _map_exact(values, lower, upper)
+    # The usual float path is vectorized. Large integers and extended precision
+    # stay exact until interpolation rather than collapsing during float casting.
+    if any(
+        (isinstance(value, int) and abs(value) > 2**53)
+        or (isinstance(value, np.floating) and value.dtype.itemsize > 8)
+        for value in values
+    ):
+        return _map_exact(values, lower, upper)
+    array = np.asarray(values, dtype=float)
+    low, high = array.min(), array.max()
+    if low == high:
+        return np.full(len(values), float((_fraction(lower) + _fraction(upper)) / 2))
+    try:
+        with np.errstate(over="raise", invalid="raise", divide="raise", under="ignore"):
+            if low < 0 < high:
+                scale = max(-low, high)
+                fractions = (array / scale - low / scale) / (high / scale - low / scale)
+            else:
+                fractions = (array - low) / (high - low)
+            if (lower >= 0 and upper >= 0) or (lower <= 0 and upper <= 0):
+                # Same-sign endpoints have a finite difference. This form is
+                # monotone even when endpoints are adjacent representable floats.
+                result = lower + fractions * (upper - lower)
+            else:
+                result = (1 - fractions) * lower + fractions * upper
+    except FloatingPointError:
+        return _map_exact(values, lower, upper)
+    interior = (array > low) & (array < high)
+    collapsed = interior & ((fractions == 0) | (fractions == 1))
+    # Near cancellation of output terms can erase meaningful source differences.
+    # Use exact interpolation for these exceptional cases, including a ratio
+    # that underflowed before a large output scale could restore its magnitude.
+    scale = max(abs(lower), abs(upper))
+    cancellation = (
+        interior
+        & (lower < 0 < upper or upper < 0 < lower)
+        & (np.abs(result) / scale < 1e-8)
+    )
+    if np.any(collapsed | cancellation):
+        return _map_exact(values, lower, upper)
+    # Correct harmless rounding at endpoints; never let plotting values escape
+    # the requested interval. Missing replacements are applied separately.
+    result = np.clip(result, min(lower, upper), max(lower, upper))
+    result[array == low] = lower
+    result[array == high] = upper
+    return result

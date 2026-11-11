@@ -10,16 +10,20 @@ import numpy as np
 import pandas as pd
 import toyplot
 
-from toytree.annotate.src.checks import (
+from toytree.annotate.src._shared.checks import (
     assert_tree_matches_mark,
     get_last_toytree_mark_for_tree,
 )
+from toytree.annotate.src._shared.style import _finite_number
+from toytree.annotate.src.add_edge_markers import _coerce_edge_mask, _coerce_edge_values
+from toytree.annotate.src.add_edges import _coerce_dasharray
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
 from toytree.data import get_color_mapped_values
 from toytree.drawing import Cartesian, Mark
-from toytree.drawing.src.mark_annotation import AnnotationStochasticMapLine
-from toytree.drawing.src.validate_data import validate_mask, validate_numeric
+from toytree.drawing.src.axes.lifecycle import invalidate_cartesian_fit_cache
+from toytree.drawing.src.marks.mark_annotation import AnnotationStochasticMapLine
+from toytree.drawing.src.validation.validate_data import validate_numeric
 from toytree.utils import ToytreeError
 
 Color = TypeVar("Color", str, tuple, np.ndarray)
@@ -39,6 +43,21 @@ def _validate_data_frame(data: pd.DataFrame) -> None:
     if missing:
         names = ", ".join(sorted(missing))
         raise ToytreeError(f"data is missing required columns: {names}")
+
+    if not data.columns.is_unique:
+        raise ToytreeError("segment-table column names must be unique.")
+    for name in ("map_id", "edge_id", "t_start", "t_end"):
+        values = data[name].to_numpy()
+        if values.size and (
+            values.dtype.kind not in "iuf" or not np.isfinite(values).all()
+        ):
+            raise ToytreeError(f"{name} must contain finite numeric values.")
+        if (
+            name in ("map_id", "edge_id")
+            and values.size
+            and np.any(values != np.floor(values))
+        ):
+            raise ToytreeError(f"{name} must contain integers.")
 
     if ("state" not in data.columns) and ("state_idx" not in data.columns):
         raise ToytreeError("data must include a 'state' or 'state_idx' column")
@@ -77,7 +96,7 @@ def _get_branch_axis_endpoint(
     if layout in ("l", "r"):
         return float(px), float(cy)
     if str(layout).startswith("c"):
-        rootx, rooty = mark.ntable[-1]
+        rootx, rooty = getattr(mark, "layout_center", mark.ntable[-1])
         dx = float(cx - rootx)
         dy = float(cy - rooty)
         norm = np.hypot(dx, dy)
@@ -87,8 +106,8 @@ def _get_branch_axis_endpoint(
         rp = np.hypot(float(px - rootx), float(py - rooty))
         return float(rootx + (rp * ux)), float(rooty + (rp * uy))
 
-    # Unrooted/default fallback to rectangular left-right interpretation.
-    return float(px), float(cy)
+    # Unrooted edges are straight links between their node coordinates.
+    return float(px), float(py)
 
 
 def _select_state_column(data: pd.DataFrame) -> str:
@@ -113,12 +132,16 @@ def add_edge_stochastic_map(
     stroke_linecap: Literal["round", "butt", "square"] = "butt",
     stroke_linejoin: Literal["miter", "round", "bevel"] | None = None,
     stroke_dasharray: str | tuple[int, int] | None = None,
-) -> Mark:
+) -> Mark | None:
     """Add stochastic-map state segments on drawn tree edges.
 
     This overlays a single stochastic map replicate on top of a tree already
     drawn on ``axes``. Segment colors are mapped from state labels (``state``),
-    or from ``state_idx`` when ``state`` is unavailable.
+    or from ``state_idx`` when ``state`` is unavailable. Colors are fixed
+    across all replicates in the supplied result, and the returned mark
+    supports add_legend_from_annotation_marker. Partial edge tables are
+    allowed, but overlapping or out-of-bounds segments are rejected.
+    All-hidden selections and empty tables return None.
 
     Parameters
     ----------
@@ -182,10 +205,16 @@ def add_edge_stochastic_map(
     >>> c, a, m = tree.draw(edge_type="p")
     >>> tree.annotate.add_edge_stochastic_map(a, maps, map_id=1, color="Dark2", width=4)
     """
+    state_labels = getattr(data, "state_labels", None)
     data = _coerce_stochastic_map_data(data)
     _validate_data_frame(data)
-    map_id = int(map_id)
-    width = float(width)
+    raw_map_id = _finite_number(map_id, "map_id")
+    if raw_map_id != int(raw_map_id):
+        raise ToytreeError("map_id must be an integer.")
+    map_id = int(raw_map_id)
+    width = _finite_number(width, "width")
+    xshift = _finite_number(xshift, "xshift")
+    yshift = _finite_number(yshift, "yshift")
     if not np.isfinite(width) or width <= 0.0:
         raise ToytreeError("width must be a finite value > 0")
 
@@ -200,26 +229,28 @@ def add_edge_stochastic_map(
             "Redraw with edge_type='c' or edge_type='p'."
         )
 
-    subset = data[data["map_id"] == map_id].copy()
-    if subset.empty:
-        max_map_id = int(np.nanmax(data["map_id"].to_numpy(dtype=float)))
-        raise ToytreeError(
-            f"map_id={map_id} not found in data. Valid range is 0..{max_map_id}."
-        )
-
     line_style = _make_line_style(
         stroke_linecap=stroke_linecap,
         stroke_linejoin=stroke_linejoin,
         stroke_dasharray=stroke_dasharray,
     )
-    state_col = _select_state_column(subset)
+    state_col = _select_state_column(data)
     etable = tree.get_edges("idx")
     nedge = int(etable.shape[0])
     dists = tree.get_node_data("dist").to_numpy(dtype=float)
-    show = validate_mask(tree, style={"node_mask": mask})[:nedge]
-    edge_opacity = validate_numeric(
-        tree, key="opacity", size=tree.nnodes, style={"opacity": opacity}
-    )[:nedge]
+    show = _coerce_edge_mask(tree, mask, nedge)
+    edge_opacity = _coerce_edge_values(
+        tree, "opacity", opacity, validate_numeric, nedge
+    )
+
+    subset = data[data["map_id"] == map_id].copy()
+    if subset.empty:
+        if data.empty:
+            return None
+        valid_ids = sorted(data["map_id"].unique().tolist())
+        raise ToytreeError(
+            f"map_id={map_id} not found in data. Available map IDs: {valid_ids}."
+        )
 
     if not np.all(np.isfinite(subset["t_start"])) or not np.all(
         np.isfinite(subset["t_end"])
@@ -246,6 +277,21 @@ def add_edge_stochastic_map(
     if np.any(ends < starts):
         raise ToytreeError("t_end values must be >= t_start for every segment")
 
+    # Validate every supplied segment in this replicate before display masking.
+    branch_lengths = dists[etable[eids_int, 0]]
+    if not np.isfinite(branch_lengths).all() or (branch_lengths < 0).any():
+        raise ToytreeError("mapped branch lengths must be finite and nonnegative.")
+    if np.any(ends > branch_lengths + 1e-8):
+        raise ToytreeError("segment times exceed branch length.")
+    for _, group in subset.groupby("edge_id"):
+        ordered = group.sort_values(["t_start", "t_end"])
+        if np.any(
+            ordered["t_start"].to_numpy()[1:] < ordered["t_end"].to_numpy()[:-1] - 1e-8
+        ):
+            raise ToytreeError("stochastic-map segments on one edge must not overlap.")
+    if data[state_col].isna().any():
+        raise ToytreeError("state labels must not contain missing values.")
+
     xpaths: list[np.ndarray] = []
     ypaths: list[np.ndarray] = []
     colors_by_path: list[np.void] = []
@@ -253,9 +299,19 @@ def add_edge_stochastic_map(
     rows = subset.sort_values(["edge_id", "t_start"]).reset_index(drop=True)
     rows["_color_idx"] = np.arange(rows.shape[0], dtype=int)
     cmap = "Set2" if color is None else color
-    seg_colors = np.asarray(
-        get_color_mapped_values(rows[state_col].tolist(), cmap=cmap)
+    # Use the full result's palette, not just states present in one replicate.
+    labels = (
+        list(state_labels)
+        if state_labels is not None and state_col == "state"
+        else sorted(data[state_col].unique().tolist())
     )
+    palette_values = pd.Series(labels)
+    palette_values.attrs["metadata"] = {"state_labels": tuple(labels)}
+    palette = np.asarray(get_color_mapped_values(palette_values, cmap=cmap))
+    lookup = {state: idx for idx, state in enumerate(labels)}
+    if not set(data[state_col]).issubset(lookup):
+        raise ToytreeError("segment states must belong to the declared state labels.")
+    seg_colors = palette[[lookup[state] for state in rows[state_col]]]
 
     for edge_id, edf in rows.groupby("edge_id", sort=True):
         edge_id = int(edge_id)
@@ -340,7 +396,19 @@ def add_edge_stochastic_map(
         map_id=map_id,
         style=line_style,
     )
+    outmark._toytree_source_tree = tree
+    categories = [str(label) for label in labels]
+    outmark._color_mapping = {
+        "categorical": True,
+        "categories": categories,
+        "values": np.array(categories),
+        "missing": np.zeros(len(categories), dtype=bool),
+        "colors": palette.copy(),
+        "feature": "State",
+    }
+    outmark._legend_shape = "s"
     axes.add_mark(outmark)
+    invalidate_cartesian_fit_cache(axes)
     return outmark
 
 
@@ -371,20 +439,3 @@ def _make_line_style(
     if dash is not None:
         style["stroke-dasharray"] = dash
     return style
-
-
-def _coerce_dasharray(value: str | tuple[int, int] | None) -> str | None:
-    """Normalize dasharray to SVG string syntax or None."""
-    if value is None:
-        return None
-    if isinstance(value, str):
-        return value
-    if not isinstance(value, tuple) or len(value) != 2:
-        raise ValueError(
-            "stroke_dasharray must be a string like '2,2' or a tuple[int, int]."
-        )
-    if not all(isinstance(i, int) for i in value):
-        raise ValueError("stroke_dasharray tuple values must be integers.")
-    if (value[0] < 0) or (value[1] < 0):
-        raise ValueError("stroke_dasharray tuple values must be non-negative.")
-    return f"{value[0]},{value[1]}"

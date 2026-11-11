@@ -9,7 +9,7 @@ import functools
 import toyplot
 from multipledispatch import dispatch
 
-from toytree.drawing.src.mark_tree_domain import (
+from toytree.drawing.src.marks.mark_tree_domain import (
     HostDomainMark,
     HostVisibleDomainMark,
     TreeDomainMark,

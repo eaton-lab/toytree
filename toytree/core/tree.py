@@ -1156,7 +1156,9 @@ class ToyTree(metaclass=ToyTreeMeta):
         node_style: Mapping[str, Any] | None = None,
         node_hover: bool | str | Sequence[str] | None = None,
         node_markers: str | Sequence[Any] | None = None,
-        node_as_edge_data: bool = False,
+        edge_mask: bool | Sequence[bool] | tuple[bool, bool, bool] | None = None,
+        edge_labels: bool | str | Sequence[Any] | tuple[str, Any] | None = None,
+        edge_labels_style: Mapping[str, Any] | None = None,
         edge_colors: ColorType
         | Sequence[ColorType]
         | str
@@ -1181,6 +1183,7 @@ class ToyTree(metaclass=ToyTreeMeta):
         fixed_position: Sequence[int | float] | None = None,
         interior_algorithm: int = 0,
         label: str | None = None,
+        root_stem: bool = True,
         **kwargs,
     ) -> tuple[Canvas, Cartesian, ToyTreeMark]:
         """Return a drawing of the tree as a Toyplot figure.
@@ -1199,6 +1202,9 @@ class ToyTree(metaclass=ToyTreeMeta):
 
         Parameters
         ----------
+        root_stem: bool
+            Show positive root distances as stems. Ignored by unrooted layouts.
+            With edge lengths disabled, a positive stem occupies one unit.
         tree_style: str or None
             Select a builtin base TreeStyle on top of which to add other
             style modifications. Options include "n", "s", "p", "o",
@@ -1226,9 +1232,10 @@ class ToyTree(metaclass=ToyTreeMeta):
             drawn. Options are 'r' 'l', 'u', 'd' for 'right', 'left',
             'up', or 'down' respectively. 'c' draws circular trees from
             angle 0-360 degrees, or cX-Y draws circular trees on an arc
-            from X degrees to Y degrees. Strings beginning with 'un'
-            (e.g., 'un', 'unrooted') draw an unrooted layout, and any
-            other unrecognized string also falls back to unrooted.
+            from X degrees to Y degrees, wrapping across 360 if needed.
+            Unambiguous prefixes of 'unrooted' (at least 'un') select
+            unrooted layouts. Case and surrounding whitespace are ignored;
+            unknown strings and invalid circular spans raise errors.
             None means no draw-time override, so the base tree style
             layout is used.
         tip_labels: bool or Sequence[str]
@@ -1238,7 +1245,9 @@ class ToyTree(metaclass=ToyTreeMeta):
             ntips and is applied in Node idx order (0-ntips).
         tip_labels_colors: Color, Sequence[Color], str, tuple, or dict
             A valid toyplot Color or Sequence[Color] of len=ntips, or
-            a feature-to-color mapping. Feature mapping can be entered
+            a feature-to-color mapping. Declared categorical state order takes
+            precedence over literal color names; probability features require
+            scalar extraction or pie markers. Feature mapping can be entered
             as a feature-name string, tuple format
             ``(feature, colormap[, domain_min, domain_max, nan_value])``,
             or dict format
@@ -1270,8 +1279,10 @@ class ToyTree(metaclass=ToyTreeMeta):
             Controls node marker sizes. Options from simple to complex:
             - scalar number: apply one size to all nodes.
             - numeric sequence: per-node sizes in node idx order.
-            - feature name (str): map a node feature to a size range.
-            - tuple: `(feature, min, max[, nan])` for explicit mapping.
+            - feature name (str): use raw numeric values, with missing values zero.
+            - tuple: `(feature[, min[, max[, nan]]])` for rescaling (defaults 5–20).
+            Constant measurements map to the midpoint. Numeric strings, Booleans,
+            infinities, and categorical/probability features are rejected.
             Node size 0 is hidden. Nodes hidden by `node_mask` are not
             drawn regardless of size.
         node_colors: Color, Sequence[Color], str, tuple, or dict
@@ -1305,19 +1316,38 @@ class ToyTree(metaclass=ToyTreeMeta):
             The shape of node markers: 'o'=circle, 's'=square. See
             toyplot documentation for all available options:
             https://toyplot.readthedocs.io/en/stable/markers.html
-        node_as_edge_data: bool
-            If True then node markers / labels are drawn at edge midpoints
-            instead of node coordinates. For separate edge annotation marks
-            see `toytree.annotate.add_edge_markers` and
-            `toytree.annotate.add_edge_labels`.
+        edge_labels: bool, str, tuple, or Sequence
+            Text at edge midpoints. True labels child indices; a feature name
+            or (feature, formatter[, *args]) tuple reads node data. Explicit
+            arrays have length nnodes-1 or nnodes in child-node index order.
+            The last entry of a full array can label a visible root stem.
+            Missing values are blank and are skipped before formatting.
+        edge_labels_style: Mapping[str, Any]
+            Independent text styling, with the same keys as node_labels_style.
+        edge_mask: bool, tuple, Sequence[bool], or None
+            Select edge annotations without hiding branch paths. None shows
+            internal edges and labels equal finite root-adjacent support once
+            (retaining the smaller child index). This applies only to named
+            support inputs, including formatted tuples. False shows all
+            ordinary edges; True hides all. A tuple selects
+            (show_tips, show_internal, show_root_stem). Boolean arrays of
+            length nnodes-1 or nnodes select edges by child index. Explicit
+            masks override support deduplication. A stem requires explicit
+            root selection and a feature or full-length label array.
         edge_colors: Color, Sequence[Color], str, tuple, or dict
-            A color or collection of colors nnodes in length to apply
-            to edges in node idx order. Feature mapping can be entered
+            A color or collection of nnodes - 1 or nnodes colors in child-node
+            index order. The last entry of a full array styles a visible
+            root stem; a short array leaves it using edge_style.
+            Feature mapping can be entered
             as a feature-name string, tuple format, or dict format as
             described for `node_colors`.
-        edge_widths: float or Sequence[float]
-            A width arg in px units, or collection of widths to apply
-            to edges in node idx order.
+        edge_widths: float, Sequence[float], str, or tuple
+            A width in pixels, or nnodes - 1 or nnodes widths in child-node
+            index order. Full arrays include the stem last; shorter arrays
+            use edge_style for it. Both lengths are accepted even when the
+            stem is absent or hidden. A feature name uses raw numeric values;
+            `(feature[, min[, max[, nan]]])` rescales measurements, defaulting
+            to 2–5 pixels. The node_sizes measurement and missing-value rules apply.
         edge_type: str
             Edges can be phylogram ('p') or cladogram ('c') type.
         edge_style: Dict[str, Any]
@@ -1387,6 +1417,7 @@ class ToyTree(metaclass=ToyTreeMeta):
         kwargs = dict(
             # toytree=self,
             tree_style=tree_style,
+            root_stem=root_stem,
             axes=axes,
             height=height,
             width=width,
@@ -1404,7 +1435,9 @@ class ToyTree(metaclass=ToyTreeMeta):
             node_style=node_style,
             node_colors=node_colors,
             node_markers=node_markers,
-            node_as_edge_data=node_as_edge_data,
+            edge_mask=edge_mask,
+            edge_labels=edge_labels,
+            edge_labels_style=edge_labels_style,
             edge_type=edge_type,
             edge_colors=edge_colors,
             edge_widths=edge_widths,

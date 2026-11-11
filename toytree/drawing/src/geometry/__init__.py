@@ -1,0 +1,1 @@
+"""Private drawing geometry implementation."""

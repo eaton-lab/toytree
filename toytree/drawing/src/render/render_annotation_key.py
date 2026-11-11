@@ -10,7 +10,7 @@ from multipledispatch import dispatch
 
 from toytree.color import ToyColor
 from toytree.color.src.concat import concat_style_fix_color
-from toytree.drawing.src.mark_annotation_key import AnnotationKeyMark
+from toytree.drawing.src.marks.mark_annotation_key import AnnotationKeyMark
 
 from .render_marker import render_marker
 from .svg_defs import LinearGradient, LinearGradientStop, ensure_linear_gradients

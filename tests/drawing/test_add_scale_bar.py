@@ -13,14 +13,16 @@ import toyplot.text
 from conftest import PytestCompat
 
 import toytree
-import toytree.annotate.src.add_scale_bar as add_scale_bar_mod
-from toytree.annotate.src.add_scale_bar import (
+import toytree.drawing.src.axes.scale_bar as add_scale_bar_mod
+from toytree.drawing.src.axes.scale_bar import (
     _get_linear_tip_bar_scale_bounds_finalized,
+)
+from toytree.annotate.src.add_scale_bar import (
     add_axes_scale_bar_to_mark,
     add_axes_scale_bar_to_tree,
 )
-from toytree.annotate.src.checks import get_last_toytree_mark_for_tree
-from toytree.drawing.src.scale_axes import (
+from toytree.annotate.src._shared.checks import get_last_toytree_mark_for_tree
+from toytree.drawing.src.axes.scale_axes import (
     get_mark_scale_cartesian,
     get_toytree_scale_cartesian,
 )
@@ -1336,8 +1338,10 @@ class TestAddScaleBar(PytestCompat):
             opacity=0.25,
             style={"stroke": "black"},
         )
-        self.bar_tree.annotate.add_axes_scale_bar_to_tree(axes, padding=20)
-        self.bar_tree.annotate.add_axes_scale_bar_to_mark(axes, bmark, padding=20)
+        self.bar_tree.annotate.add_axes_scale_bar_to_tree(axes, padding=20, align=False)
+        self.bar_tree.annotate.add_axes_scale_bar_to_mark(
+            axes, bmark, padding=20, align=False
+        )
         tree_saxes = self._scale_axes(axes)
         mark_saxes = self._mark_scale_axes(axes, bmark)
         _, _, _, tree_bottom = self._projected_bounds(axes, tmark)

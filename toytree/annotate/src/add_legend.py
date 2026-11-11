@@ -9,9 +9,9 @@ import toyplot.text
 
 from toytree.color import ToyColor
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
-from toytree.drawing.src.mark_pie import PieChartMark
+from toytree.drawing.src.marks.mark_pie import PieChartMark
 
-from ._keys import TEXT_STYLE, add_key, css, finite, source_mapping
+from ._shared.keys import TEXT_STYLE, add_key, css, finite, source_mapping
 
 
 @add_subpackage_method(AnnotationAPI)
@@ -232,7 +232,7 @@ def add_legend(
         primitives.append(("text", (text_x, y, name), dict(text_style)))
         y += row_height / 2 + spacing
     if label is not None:
-        from toytree.drawing.src.mark_annotation_key import primitive_bounds
+        from toytree.drawing.src.marks.mark_annotation_key import primitive_bounds
 
         bounds = primitive_bounds(primitives)
         title_ext = toyplot.text.extents([str(label)], [0], title_style)
@@ -270,10 +270,12 @@ def add_legend_from_annotation_marker(tree, axes, mark, *, labels=None, **kwargs
         Existing axes containing both the tree drawing and the source mark.
         The latest drawing of this tree supplies placement coordinates.
     mark : annotation Mark
-        Feature-mapped node markers or tip tiles, bars, paths, markers, or
+        Feature-mapped edge overlays, node markers, or tip tiles, bars, paths,
+        markers, or
         text with a saved categorical color mapping. Includes categories hidden
         by a display mask; missing values are omitted. The original mapping's sorted
-        string category order is retained, even for numeric categories.
+        declared state order is retained, including unused states. Otherwise strings
+        sort lexically and numeric categories numerically; identities remain typed.
         Continuous mappings require a color scale. Plain arrays of preassigned
         colors do not contain enough information to infer category labels.
         Node pie markers are also supported: each pie-data column contributes

@@ -20,7 +20,6 @@ from typing import Tuple
 import numpy as np
 
 from toytree.layout.src.layout_base import BaseLayout
-from toytree.utils import ToytreeError
 
 
 def _parse_circular_layout(layout: str) -> tuple[int, int, int, bool]:
@@ -46,41 +45,9 @@ def _parse_circular_layout(layout: str) -> tuple[int, int, int, bool]:
         If ``layout`` is not a supported circular layout string or if the
         requested angular span is not in ``(0, 360]``.
     """
-    msg = "circular style malformed. Should be, e.g., 'c', 'c90', 'c0-180'"
-    if not layout or layout[0] != "c":
-        raise ToytreeError(msg)
+    from toytree.utils.src.layout_validation import parse_circular_layout
 
-    angles = str(layout[1:]).strip()
-    if not angles:
-        start = 0
-        span = 360
-    elif "-" not in angles:
-        try:
-            span = int(angles)
-        except ValueError as exc:
-            raise ToytreeError(msg) from exc
-        start = 0
-    else:
-        try:
-            raw_start_str, raw_end_str = angles.split("-", 1)
-            raw_start = int(raw_start_str)
-            raw_end = int(raw_end_str)
-        except ValueError as exc:
-            raise ToytreeError(msg) from exc
-        if raw_start < 0 or raw_end < 0 or raw_start == raw_end:
-            raise ToytreeError(msg)
-        start = raw_start % 360
-        # Convert wrapped fans such as ``c350-10`` into a strictly increasing
-        # angular interval so descendant clades occupy contiguous tip spans.
-        while raw_end <= raw_start:
-            raw_end += 360
-        span = raw_end - raw_start
-
-    if not 0 < span <= 360:
-        raise ToytreeError(msg)
-
-    end = start + span
-    return start, end, span, span == 360
+    return parse_circular_layout(layout)
 
 
 class CircularLayout(BaseLayout):
@@ -105,8 +72,11 @@ class CircularLayout(BaseLayout):
         are disabled or all dists are zero, fall back to unit cladogram
         heights without mutating the tree.
         """
-        if self.style.use_edge_lengths and not np.isclose(
-            self.tree.treenode.height, 0.0
+        from toytree.drawing.src.geometry.root_stem import stem_length
+
+        if self.style.use_edge_lengths and (
+            stem_length(self.tree, self.style) > 0
+            or not np.isclose(self.tree.treenode.height, 0.0)
         ):
             node_heights = np.fromiter(
                 (node.height for node in self.tree),
@@ -135,7 +105,10 @@ class CircularLayout(BaseLayout):
         self.angles = angles
         theta = np.full(self.tree.nnodes, np.nan, dtype=float)
         theta[: self.tree.ntips] = np.deg2rad(angles)
-        radii = root_height - node_heights
+        from toytree.drawing.src.geometry.root_stem import stem_length
+
+        stem = stem_length(self.tree, self.style)
+        radii = root_height - node_heights + stem
 
         # Tip coordinates are the dominant work for large trees, so compute
         # those in one vectorized pass instead of per-tip Python loops.
@@ -160,3 +133,14 @@ class CircularLayout(BaseLayout):
             theta[idx] = theta[[child.idx for child in node.children]].mean()
             self.coords[idx, 0] = hub[0] + radii[idx] * np.cos(theta[idx])
             self.coords[idx, 1] = hub[1] + radii[idx] * np.sin(theta[idx])
+        if stem:
+            root_idx = self.tree.treenode.idx
+            children = self.tree.treenode.children
+            if children:
+                theta[root_idx] = np.mean([theta[c.idx] for c in children])
+            elif not np.isfinite(theta[root_idx]):
+                theta[root_idx] = 0.0
+            self.coords[root_idx] = hub + stem * np.array(
+                [np.cos(theta[root_idx]), np.sin(theta[root_idx])]
+            )
+        self.node_angles = theta

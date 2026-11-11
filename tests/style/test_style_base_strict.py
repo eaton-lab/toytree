@@ -10,11 +10,11 @@ import pytest
 
 import toytree
 from toytree.core.style_base import NodeStyle, TipLabelStyle, TreeStyle
-from toytree.drawing.src.validate_edges import (
+from toytree.drawing.src.validation.validate_edges import (
     validate_edge_align_style,
     validate_edge_style,
 )
-from toytree.drawing.src.validate_utils import (
+from toytree.drawing.src.validation.validate_utils import (
     substyle_dict_to_css_dict,
     tree_style_to_css_dict,
 )
@@ -105,8 +105,9 @@ def test_validate_edge_style_rejects_invalid_linejoin() -> None:
         validate_edge_style(tree, stroke_linejoin="diagonal")
 
 
-def test_draw_signature_drops_edge_marker_edge_label_args() -> None:
-    """Draw API should not expose stale edge marker/label params."""
+def test_draw_signature_exposes_edge_labels_without_legacy_markers() -> None:
+    """Draw exposes independent edge labels and drops the old relocation flag."""
     params = inspect.signature(toytree.ToyTree.draw).parameters
     assert "edge_markers" not in params
-    assert "edge_labels" not in params
+    assert "node_as_edge_data" not in params
+    assert {"edge_labels", "edge_labels_style", "edge_mask"} <= params.keys()

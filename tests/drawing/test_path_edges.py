@@ -10,7 +10,10 @@ import numpy as np
 import toyplot.html
 
 import toytree
-from toytree.drawing.src.path_edges import _get_edge_data, get_tree_edge_svg_paths
+from toytree.drawing.src.geometry.path_edges import (
+    _get_edge_data,
+    get_tree_edge_svg_paths,
+)
 
 
 def test_circular_phylogram_svg_sweep_matches_shortest_delta_on_wrapped_fan() -> None:

@@ -9,26 +9,27 @@ from typing import Any, Mapping, Sequence, Tuple, TypeVar, Union
 import numpy as np
 from toyplot.mark import Mark
 
-from toytree.annotate.src.add_scale_bar import (
-    _install_host_fit_invalidation_add_mark_hook,
-)
-from toytree.annotate.src.add_tip_bars import (
-    _insert_mark_below_tree,
-)
-from toytree.annotate.src.checks import (
+from toytree.annotate.src._shared.checks import (
     assert_tree_matches_mark,
-    finalize_cartesian_with_tip_bar_domains,
     get_last_toytree_mark_for_tree,
-    invalidate_cartesian_fit_cache,
     normalize_tip_mask,
 )
+from toytree.annotate.src._shared.style import _resolve_tip_opacity
+from toytree.annotate.src._shared.tips import _insert_mark_below_tree
 from toytree.color import ToyColor
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
 from toytree.drawing import Cartesian
-from toytree.drawing.src.mark_annotation import AnnotationTipPathMark
-from toytree.drawing.src.validate_data import validate_colors
-from toytree.drawing.src.validate_utils import substyle_dict_to_css_dict
+from toytree.drawing.src.axes.lifecycle import (
+    finalize_cartesian_with_tip_bar_domains,
+    invalidate_cartesian_fit_cache,
+)
+from toytree.drawing.src.axes.scale_bar import (
+    _install_host_fit_invalidation_add_mark_hook,
+)
+from toytree.drawing.src.marks.mark_tip_tracks import AnnotationTipPathMark
+from toytree.drawing.src.validation.validate_data import validate_colors
+from toytree.drawing.src.validation.validate_utils import substyle_dict_to_css_dict
 from toytree.utils import ToytreeError
 
 __all__ = ["add_tip_paths"]
@@ -66,7 +67,7 @@ def _coerce_tip_path_ends(
         raise ToytreeError("'ends' must contain numeric tip data.") from exc
     if np.any(~np.isfinite(arr)):
         raise ToytreeError("'ends' must contain only finite numeric data.")
-    return np.asarray(arr, dtype=float)
+    return np.array(arr, dtype=float, copy=True)
 
 
 def _coerce_tip_path_spans(
@@ -99,7 +100,7 @@ def _coerce_tip_path_spans(
         raise ToytreeError("'spans' must contain numeric tip data.") from exc
     if np.any(~np.isfinite(arr)):
         raise ToytreeError("'spans' must contain only finite numeric data.")
-    return np.asarray(arr, dtype=float)
+    return np.array(arr, dtype=float, copy=True)
 
 
 def _resolve_tip_path_bezier_fractions(
@@ -180,47 +181,6 @@ def _build_tip_path_hover_labels(
     return np.asarray(labels, dtype=str)
 
 
-def _resolve_tip_path_opacity(
-    tree: ToyTree,
-    style: Mapping[str, Any],
-    opacity: float | Sequence[float] | None,
-) -> tuple[dict[str, Any], np.ndarray | None]:
-    """Resolve shared or per-tip stroke opacity for tip-path rendering."""
-    style = dict(style)
-    if opacity is None:
-        return style, None
-
-    if np.isscalar(opacity):
-        try:
-            value = float(opacity)
-        except (TypeError, ValueError) as exc:
-            raise ToytreeError(
-                "'opacity' must be numeric or a tip-sized sequence."
-            ) from exc
-        if not np.isfinite(value):
-            raise ToytreeError("'opacity' must contain only finite numeric values.")
-        style["stroke-opacity"] = value
-        return style, None
-
-    values = np.asarray(opacity)
-    if values.ndim == 0:
-        raise ToytreeError("'opacity' must be numeric or a tip-sized sequence.")
-    if values.ndim != 1:
-        raise ToytreeError("'opacity' sequence must be one-dimensional.")
-    if values.size != tree.ntips:
-        raise ToytreeError(
-            f"'opacity' sequence must be size ntips ({tree.ntips}), not {values.size}."
-        )
-    try:
-        values = values.astype(float, copy=False)
-    except (TypeError, ValueError) as exc:
-        raise ToytreeError("'opacity' must contain numeric values.") from exc
-    if np.any(~np.isfinite(values)):
-        raise ToytreeError("'opacity' must contain only finite numeric values.")
-    style.pop("stroke-opacity", None)
-    return style, np.asarray(values, dtype=float)
-
-
 @add_subpackage_method(AnnotationAPI)
 def add_tip_paths(
     tree: ToyTree,
@@ -283,12 +243,13 @@ def add_tip_paths(
         visible stroke opacity. A scalar sets one shared stroke opacity for
         all paths. A tip-sized sequence applies per-path stroke opacity and
         overrides any shared style opacity.
+        Explicit opacity values must be finite and between zero and one.
     mask : bool, tuple[int, int, int], np.ndarray, or None, default=None
         Controls shown tips. Accepted values are:
         - None: show all tips
         - bool: True shows all tips, False shows none
         - tuple: (show_tips, show_internal, show_root) shortcut
-        - np.ndarray: boolean array of size ntips
+        - np.ndarray: one-dimensional boolean array of size ntips
     style : Mapping[str, Any] or None, default=None
         Optional CSS-style mapping for the path lines. By default paths use a
         black round-capped stroke of width 2 pixels with no fill. Explicit
@@ -397,11 +358,11 @@ def add_tip_paths(
         else:
             stroke_color = ToyColor("black")
 
-    style, opacity_all = _resolve_tip_path_opacity(tree, style, opacity)
+    style, opacity_all = _resolve_tip_opacity(tree, style, opacity, "stroke")
     hover_labels = _build_tip_path_hover_labels(tree, values, hover)
 
     amark = AnnotationTipPathMark(
-        ntable=np.asarray(tmark.ttable[: tree.ntips], dtype=float),
+        ntable=np.array(tmark.ttable[: tree.ntips], dtype=float, copy=True),
         host_tree_mark=tmark,
         layout=layout,
         ends=None if raw_ends is None else np.asarray(raw_ends, dtype=float),

@@ -228,8 +228,10 @@ class TreeStyle:
     """: Node hover creates a tooltip for interactive data inspection."""
     node_labels: LabelArg | None = False
     """: Node labels are str plotted on top of Node markers."""
-    node_as_edge_data: bool = False
-    """: Node markers and labels are shown as edge markers and labels."""
+    edge_mask: NodeMask | None = None
+    """: Select edge annotations independently of node markers and labels."""
+    edge_labels: LabelArg | None = False
+    """: Labels at edge midpoints in child-node index order."""
 
     tip_labels: LabelArg | None = True
     """: Tip labels are str plotted below leaf Node markers."""
@@ -246,11 +248,15 @@ class TreeStyle:
     """: SubStyle dict for setting Node fill, stroke, opacity, etc."""
     node_labels_style: NodeLabelStyle = field(default_factory=NodeLabelStyle)
     """: SubStyle dict for setting Node label font, size, fill, etc."""
+    edge_labels_style: NodeLabelStyle = field(default_factory=NodeLabelStyle)
+    """: Independent text styling for edge labels."""
     tip_labels_style: TipLabelStyle = field(default_factory=TipLabelStyle)
     """: SubStyle dict for setting Tip label font, size, fill, etc."""
     edge_align_style: EdgeAlignStyle = field(default_factory=EdgeAlignStyle)
     """: SubStyle dict for setting Aligned tip labels edges stroke, etc."""
 
+    root_stem: bool = True
+    """: Show a positive stored root distance as an incoming stem."""
     use_edge_lengths: bool = True
     """: Plot topology with transformed edge lengths for easier viewing."""
     scale_bar: bool | int | float = False

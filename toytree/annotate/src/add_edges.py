@@ -4,11 +4,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+from numbers import Real
 from typing import Literal, Sequence, Tuple, TypeVar, Union
 
 import numpy as np
 
-from toytree.annotate.src.checks import (
+from toytree.annotate.src._shared.checks import (
     assert_tree_matches_mark,
     get_last_toytree_mark_for_tree,
 )
@@ -16,9 +18,12 @@ from toytree.color import ToyColor
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
 from toytree.drawing import Cartesian, Mark
-from toytree.drawing.src.mark_annotation import AnnotationGradientLine, AnnotationLine
-from toytree.drawing.src.path_edges import get_tree_edge_polylines
-from toytree.drawing.src.validate_data import (
+from toytree.drawing.src.geometry.path_edges import get_tree_edge_polylines
+from toytree.drawing.src.marks.mark_annotation import (
+    AnnotationGradientLine,
+    AnnotationLine,
+)
+from toytree.drawing.src.validation.validate_data import (
     validate_colors,
     validate_mask,
     validate_numeric,
@@ -44,8 +49,8 @@ def add_edges(
     use_color_gradient: bool = False,
     stroke_linecap: Literal["round", "butt", "square"] = "round",
     stroke_linejoin: Literal["miter", "round", "bevel"] | None = None,
-    stroke_dasharray: str | tuple[int, int] | None = None,
-) -> Mark:
+    stroke_dasharray: str | tuple[float, float] | None = None,
+) -> Mark | None:
     """Add line overlays on top of currently drawn tree edges.
 
     This method draws a second set of edges over an existing tree mark on
@@ -66,16 +71,27 @@ def add_edges(
     color: str, tuple, np.ndarray, Sequence, or None
         Edge color specification. Can be a single color, a feature mapping
         tuple (e.g., ``("X", "Dark2")``), or a per-node/edge sequence.
-        If None, a default dark stroke is used.
+        Solid edges use the child node's color. Arrays can have nnodes or
+        nnodes - 1 entries in child-node idx order. Gradients require nnodes
+        colors, including the root. If None, a default dark stroke is used.
+        Feature mappings retain their full-node colors and domain for
+        add_legend_from_annotation_marker and add_color_scale_from_annotation_marker,
+        including masked categories and root values. Plain color arrays do
+        not supply category identities for automatic legends.
     width: float or Sequence[float]
-        Line width in px, as a scalar or per-edge sequence.
+        Finite nonnegative line width in px, as a scalar or node/edge sequence.
     opacity: float, Sequence[float], or None
         Line opacity. If a single value (or None), opacity is applied at the
         group level so overlapping segments do not become visually darker.
+        Numeric values must be finite and between zero and one.
         If a multi-valued sequence is provided, opacity is applied per edge.
     mask: np.ndarray, tuple[int, int, int], or None
         Boolean show-mask for nodes / edges. A 3-item tuple is interpreted as
-        ``(show_tips, show_internal, show_root)``. True values are shown.
+        ``(show_tips, show_internal, show_root)``. Array True values are shown.
+        False shows all edges; True hides all. None shows internal edges.
+        Arrays may have nnodes or nnodes - 1 entries. A visible stem needs
+        an explicitly enabled root mask and scalar, mapped, or full-length
+        values. Short arrays never annotate it; hidden stems ignore it.
     xshift: float
         Horizontal offset applied in data units.
     yshift: float
@@ -90,19 +106,27 @@ def add_edges(
     stroke_linejoin: {"miter", "round", "bevel"} or None, default=None
         SVG line-join style applied to all rendered edge overlay paths.
         If None, renderer defaults are used.
-    stroke_dasharray: str or tuple[int, int] or None, default=None
+    stroke_dasharray: str or tuple[float, float] or None, default=None
         SVG dash pattern applied to all rendered edge overlay paths.
         A tuple is converted to ``"on,off"`` string format.
 
     Returns
     -------
     Mark
-        The added annotation line mark.
+        The added annotation line mark, or None when no edges are shown.
 
     Raises
     ------
     ValueError
-        If a stroke style argument is invalid.
+        If numeric controls, gradient settings, or stroke styles are invalid.
+
+    Notes
+    -----
+    A solid color labels the entire edge by its child node's value. A gradient
+    interpolates endpoint colors for display. Neither representation locates
+    evolutionary events along a branch; use add_edge_stochastic_map for histories.
+    Offsets retain the data-unit convention of this line method, unlike the
+    pixel offsets used by node and tip marker annotations.
 
     Examples
     --------
@@ -127,19 +151,60 @@ def add_edges(
     mark = get_last_toytree_mark_for_tree(axes, tree)
     assert_tree_matches_mark(tree, mark)
 
+    # Reject malformed controls before constructing or attaching an overlay.
+    if not isinstance(use_color_gradient, (bool, np.bool_)):
+        raise ValueError("use_color_gradient must be Boolean.")
+    xshift = _finite_shift(xshift, "xshift")
+    yshift = _finite_shift(yshift, "yshift")
+    if isinstance(mask, tuple) and (
+        len(mask) != 3 or any(v not in (0, 1) for v in mask)
+    ):
+        raise ValueError("mask tuple must contain three Boolean show flags.")
+    if isinstance(mask, np.bool_):
+        mask = bool(mask)
+    if isinstance(mask, (list, np.ndarray)):
+        arr = np.asarray(mask)
+        if arr.ndim != 1 or arr.dtype != np.bool_:
+            raise ValueError("mask must be a one-dimensional Boolean array.")
+        if arr.size not in (tree.nnodes - 1, tree.nnodes):
+            raise ValueError("mask must have nnodes or nnodes - 1 entries.")
+        if arr.size == tree.nnodes - 1:
+            mask = np.append(arr, False)
+
     # Number of drawable edges represented in mark.etable excludes only the
     # pseudo-root self-edge; rooted trees still draw both root-adjacent edges.
-    nedges = tree.nnodes - 1
-    etable = mark.etable[:nedges]
+    from toytree.drawing.src.geometry.root_stem import annotation_count, color_vector
+
+    nedges = annotation_count(tree, mark, mask, color_vector(color), width, opacity)
+    etable = mark.etable
+    if nedges == tree.nnodes:
+        etable = np.vstack([etable, [tree.nnodes - 1, tree.nnodes - 1]])
     # Resolve edge visibility from show-mask (True=show, False=hide)
     show = validate_mask(tree, style={"node_mask": mask})[:nedges]
 
     # Resolve color channels (scalar vs per-edge sequence) via style validators.
+    # Plain edge colors have no root entry. Gradients require that endpoint.
+    if (
+        color is not None
+        and not isinstance(color, (str, Mapping))
+        and not (isinstance(color, tuple) and color and isinstance(color[0], str))
+    ):
+        expanded = ToyColor.color_expander(color)
+        if not isinstance(expanded, ToyColor) and len(expanded) == tree.nnodes - 1:
+            if use_color_gradient:
+                raise ValueError(
+                    "Gradient colors require one color per node, including the root."
+                )
+            color = list(expanded) + [
+                expanded[-1] if len(expanded) else ToyColor("#262626")
+            ]
+    color_mapping = {}
     colors, single_color = validate_colors(
         tree,
         key="color",
         size=tree.nnodes,
         style={"color": color},
+        color_mapping=color_mapping,
     )
     node_colors = colors
     if colors is not None:
@@ -152,13 +217,10 @@ def add_edges(
         per_edge_color = False
 
     # Resolve width and opacity as per-edge arrays and trim to shown edges.
-    opacity_input, use_group_opacity, group_opacity = _coerce_opacity_mode(opacity)
-    widths = validate_numeric(
-        tree, key="size", size=tree.nnodes, style={"size": width}
-    )[:nedges][show]
-    opacs = validate_numeric(
-        tree, key="opacity", size=tree.nnodes, style={"opacity": opacity_input}
-    )[:nedges][show]
+    all_opacities = _edge_numeric(tree, opacity, "opacity", upper=1)[:nedges]
+    _, use_group_opacity, group_opacity = _coerce_opacity_mode(opacity)
+    widths = _edge_numeric(tree, width, "width", upper=None)[:nedges][show]
+    opacs = all_opacities[show]
     if use_group_opacity and (group_opacity is None):
         # None means "do not set opacity" on either group or individual paths.
         opacs = np.full(opacs.shape[0], np.nan, dtype=float)
@@ -193,8 +255,8 @@ def add_edges(
         for idx, (cidx, pidx) in enumerate(shown_edges):
             xdat = xshow[idx]
             ydat = yshow[idx]
-            cx, cy = mark.ntable[cidx]
-            px, py = mark.ntable[pidx]
+            cx, cy = mark.ntable[cidx] + [xshift, yshift]
+            px, py = mark.ntable[pidx] + [xshift, yshift]
             dstart_parent = (xdat[0] - px) ** 2 + (ydat[0] - py) ** 2
             dstart_child = (xdat[0] - cx) ** 2 + (ydat[0] - cy) ** 2
             if dstart_parent > dstart_child:
@@ -252,6 +314,9 @@ def add_edges(
             group_opacity=group_opacity,
             style=solid_style,
         )
+    outmark._toytree_source_tree = tree
+    outmark._color_mapping = color_mapping
+    outmark._legend_shape = "s"
     axes.add_mark(outmark)
     return outmark
 
@@ -259,10 +324,13 @@ def add_edges(
 def _make_line_style(
     stroke_linecap: str,
     stroke_linejoin: str | None,
-    stroke_dasharray: str | tuple[int, int] | None,
+    stroke_dasharray: str | tuple[float, float] | None,
 ) -> dict[str, str]:
     """Return validated line-style keys for edge overlay marks."""
-    if stroke_linecap not in ALLOWED_STROKE_LINECAP:
+    if (
+        not isinstance(stroke_linecap, str)
+        or stroke_linecap not in ALLOWED_STROKE_LINECAP
+    ):
         allowed = ", ".join(sorted(ALLOWED_STROKE_LINECAP))
         raise ValueError(
             f"Invalid 'stroke_linecap' value '{stroke_linecap}'. "
@@ -270,7 +338,8 @@ def _make_line_style(
         )
 
     if (stroke_linejoin is not None) and (
-        stroke_linejoin not in ALLOWED_STROKE_LINEJOIN
+        not isinstance(stroke_linejoin, str)
+        or stroke_linejoin not in ALLOWED_STROKE_LINEJOIN
     ):
         allowed = ", ".join(sorted(ALLOWED_STROKE_LINEJOIN))
         raise ValueError(
@@ -288,23 +357,78 @@ def _make_line_style(
     return style
 
 
-def _coerce_dasharray(value: str | tuple[int, int] | None) -> str | None:
+def _coerce_dasharray(value: str | tuple[float, float] | None) -> str | None:
     """Normalize a dasharray value to SVG string syntax or None."""
     if value is None:
         return None
 
     if isinstance(value, str):
-        return value
+        if value.strip() == "none":
+            return value
+        try:
+            numbers = [float(i) for i in value.replace(",", " ").split()]
+        except ValueError as exc:
+            raise ValueError(
+                "stroke_dasharray must contain numeric dash lengths."
+            ) from exc
+    elif isinstance(value, tuple) and len(value) == 2:
+        if any(
+            isinstance(i, (bool, np.bool_)) or not isinstance(i, Real) for i in value
+        ):
+            raise ValueError("stroke_dasharray tuple values must be numeric.")
+        numbers = list(value)
+    else:
+        raise ValueError("stroke_dasharray must be an SVG string or a pair of lengths.")
+    if not numbers or not np.isfinite(numbers).all() or min(numbers) < 0:
+        raise ValueError("stroke_dasharray lengths must be finite and nonnegative.")
+    return value if isinstance(value, str) else ",".join(str(i) for i in value)
 
-    if not isinstance(value, tuple) or len(value) != 2:
-        raise ValueError(
-            "stroke_dasharray must be a string like '2,2' or a tuple[int, int]."
-        )
-    if not all(isinstance(i, int) for i in value):
-        raise ValueError("stroke_dasharray tuple values must be integers.")
-    if value[0] < 0 or value[1] < 0:
-        raise ValueError("stroke_dasharray tuple values must be non-negative.")
-    return f"{value[0]},{value[1]}"
+
+def _finite_shift(value, name):
+    """Keep data-unit offsets finite and reject Boolean / nonscalar inputs."""
+    if (
+        isinstance(value, (bool, np.bool_))
+        or not isinstance(value, Real)
+        or not np.isfinite(value)
+    ):
+        raise ValueError(f"{name} must be a finite number in data units.")
+    return float(value)
+
+
+def _edge_numeric(tree, value, name, upper):
+    """Resolve node/edge values before masking, retaining feature mappings."""
+    mapped = isinstance(value, str) or (
+        isinstance(value, tuple) and value and isinstance(value[0], str)
+    )
+    if not mapped and value is not None:
+        arr = np.asarray(value)
+        if arr.dtype.kind not in "iuf" or arr.ndim > 1:
+            raise ValueError(
+                f"{name} must contain numeric scalars or a one-dimensional array."
+            )
+        if arr.ndim == 1 and arr.size not in (1, tree.nnodes - 1, tree.nnodes):
+            raise ValueError(f"{name} must have nnodes or nnodes - 1 entries.")
+        if arr.ndim == 0 or arr.size == 1:
+            value = float(arr.reshape(-1)[0])
+        elif arr.size == tree.nnodes - 1:
+            value = np.append(arr, 0.0)
+    values = np.asarray(
+        validate_numeric(
+            tree,
+            key=name,
+            size=tree.nnodes,
+            style={name: value},
+        ),
+        dtype=float,
+    )
+    if (
+        not np.isfinite(values).all()
+        or np.any(values < 0)
+        or (upper is not None and np.any(values > upper))
+    ):
+        limit = "nonnegative" if upper is None else "between zero and one"
+        raise ValueError(f"{name} values must be finite and {limit}.")
+    return values
 
 
 def _coerce_opacity_mode(

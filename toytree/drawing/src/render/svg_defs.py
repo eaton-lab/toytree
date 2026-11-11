@@ -8,8 +8,6 @@ import xml.etree.ElementTree as xml
 from dataclasses import dataclass, field
 from typing import Sequence
 
-# from toytree.color.src.concat import concat_style_fix_color
-
 
 @dataclass(frozen=True)
 class LinearGradientStop:

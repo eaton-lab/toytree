@@ -17,9 +17,6 @@ class TestDrawArgs(PytestCompat):
         self.rtree = toytree.tree(nwk)
         self.utree = self.rtree.unroot()
 
-    def test_docs(self):
-        """Ensure that ... in docs ..."""
-
         # all annotated args to draw()
         # self.rtree.draw.__func__.__annotations__
         # the docstring for draw()
@@ -55,10 +52,6 @@ class TestDrawMarkETable(PytestCompat):
         c, a, m = self.utree.draw()
         self.assertEqual(self.utree.nedges, m.etable.shape[0])
 
-    def test_mark_etable_root_edge(self):
-        """Drawing the root edge."""
-        c, a, m = self.rtree.draw()
-
 
 class TestDrawMarkDomainExtent(PytestCompat):
     def setUp(self):
@@ -75,7 +68,7 @@ class TestDrawMarkDomainExtent(PytestCompat):
         c, a, m = self.rtree.draw(layout="r")  # default
         xmin, xmax = m.domain("x")
         ymin, ymax = m.domain("y")
-        self.assertEqual(xmin, -self.rtree.treenode.height)
+        self.assertEqual(xmin, -(self.rtree.treenode.height + self.rtree.treenode.dist))
         self.assertEqual(xmax, 0.0)
         self.assertEqual(ymin, 0.0)
         self.assertEqual(ymax, self.rtree.ntips - 1)
@@ -88,7 +81,7 @@ class TestDrawMarkDomainExtent(PytestCompat):
         self.assertEqual(xmin, 0.0)
         self.assertEqual(xmax, self.rtree.ntips - 1)
         self.assertEqual(ymin, 0.0)
-        self.assertEqual(ymax, self.rtree.treenode.height)
+        self.assertEqual(ymax, self.rtree.treenode.height + self.rtree.treenode.dist)
 
     def test_domain_layout_up(self):
         # down-facing tree
@@ -97,7 +90,7 @@ class TestDrawMarkDomainExtent(PytestCompat):
         ymin, ymax = m.domain("y")
         self.assertEqual(xmin, 0.0)
         self.assertEqual(xmax, self.rtree.ntips - 1)
-        self.assertEqual(ymin, -self.rtree.treenode.height)
+        self.assertEqual(ymin, -(self.rtree.treenode.height + self.rtree.treenode.dist))
         self.assertEqual(ymax, 0.0)
 
     def test_domain_layout_left(self):
@@ -106,9 +99,9 @@ class TestDrawMarkDomainExtent(PytestCompat):
         xmin, xmax = m.domain("x")
         ymin, ymax = m.domain("y")
         self.assertEqual(xmin, 0.0)
-        self.assertEqual(xmax, self.rtree.ntips - 1)
+        self.assertEqual(xmax, self.rtree.treenode.height + self.rtree.treenode.dist)
         self.assertEqual(ymin, 0.0)
-        self.assertEqual(ymax, self.rtree.treenode.height)
+        self.assertEqual(ymax, self.rtree.ntips - 1)
 
     def test_domain_layout_circular_full_is_symmetric(self):
         """Full-circle layouts use symmetric square domain."""
@@ -178,9 +171,7 @@ class TestDrawMarkDomainExtent(PytestCompat):
 
         # Larger font size should increase tip-node extents in the
         # right, up, and down directions.
-        self.assertTrue(
-            np.all(ext3[0][:ntips] == ext2[0][:ntips])
-        )  # not in left dir
+        self.assertTrue(np.all(ext3[0][:ntips] == ext2[0][:ntips]))  # not in left dir
         self.assertTrue(np.all(ext3[1][:ntips] > ext2[1][:ntips]))
         self.assertTrue(np.all(ext3[1][ntips:] == ext2[1][ntips:]))
         self.assertTrue(

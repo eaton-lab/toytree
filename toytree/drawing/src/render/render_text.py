@@ -1,10 +1,6 @@
 #!/usr/bin/env python
 
-"""A replacement for toyplot.html._draw_text() function that allows
-for simplifying styles.
-
-This is used in `render_tree` to add tip labels and node labels.
-"""
+"""Render text with normalized styles for tree and annotation labels."""
 
 from typing import Dict, Union
 from xml.etree import ElementTree as xml
@@ -70,7 +66,7 @@ def render_text(
     if xpos or ypos:
         transform += f"translate({xpos:.6g},{ypos:.6g})"  # %r,%r)" % (x, y)
     if angle:
-        transform += f"rotate({-angle:.6g})"  # %r)" % (-angle) # pylint: disable=invalid-unary-operand-type
+        transform += f"rotate({-angle:.6g})"
     if transform:
         group.set("transform", transform)
 
@@ -116,18 +112,3 @@ def render_text(
 
             elif isinstance(box, toyplot.text.PopHyperlink):
                 group = hyperlink.pop()
-
-
-if __name__ == "__main__":
-    root_ = xml.Element("root")
-    group_ = xml.SubElement(root_, "g", attrib={"class": "Labels"})
-    render_text(
-        root=group_,
-        text="hello",
-        xpos=0,
-        ypos=0,
-        angle=0,
-        attributes={"class": "Label"},
-        style={"font-size": "12px", "fill": "red"},
-    )
-    print(xml.tostring(group_))

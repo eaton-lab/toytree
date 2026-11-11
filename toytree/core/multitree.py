@@ -54,6 +54,7 @@ def _require_non_empty_treelist(
     action: str,
 ) -> None:
     """Raise a clear error if a method requires at least one tree."""
+    _validate_members(treelist)
     if not treelist:
         raise ToytreeError(f"Cannot {action} on an empty MultiTree.")
 
@@ -63,6 +64,7 @@ def _normalize_tree_indices(
     ntrees: int,
     *,
     caller: str,
+    allow_empty: bool = False,
 ) -> list[int]:
     """Return validated tree indices for selection-based methods."""
     if idxs is None:
@@ -80,7 +82,7 @@ def _normalize_tree_indices(
                 f"{caller} idxs must be an int or an iterable of ints."
             ) from exc
 
-    if not raw_indices:
+    if not raw_indices and not allow_empty:
         raise ToytreeError(f"{caller} requires at least one selected tree.")
 
     indices = []
@@ -534,8 +536,9 @@ class MultiTree:
             If True, linear layouts share the same rendered tree-depth span.
             Visible scale bars remain controlled by ``scale_bar``.
         idxs : int or Sequence[int] or None
-            Optional tree indices to draw. If more indices are supplied than
-            grid cells, extra indices are ignored. ``idxs=[]`` returns a
+            Optional integer tree indices; negative and repeated indices retain
+            their requested order. All indices are validated before truncation
+            to available grid cells. ``idxs=[]`` returns a
             blank grid with no rendered marks.
         width : float or int or None
             Canvas width in px. Must be > 0 when provided. If omitted,
@@ -577,7 +580,10 @@ class MultiTree:
             Raised if drawing inputs are invalid or if ``shared_axes=True``
             is requested on a non-linear layout.
         """
-        from toytree.drawing.src.draw_multitree import draw_multitree
+        from toytree.drawing.src.draw.draw_multitree import draw_multitree
+
+        _validate_members(self.treelist)
+        _boolean(shared_axes, "shared_axes")
 
         return draw_multitree(
             mtree=self,
@@ -616,7 +622,8 @@ class MultiTree:
         jitter : float, default=0.0
             Random baseline jitter forwarded to the cloud-tree renderer.
         idxs : int, Sequence[int], or None, default=None
-            Optional tree indices to render. Negative indices are allowed.
+            Integer tree indices to render, in requested order; negative and
+            repeated indices are allowed.
             Unlike ``MultiTree.draw()``, an empty selection is invalid.
         interior_algorithm : int, default=1
             Interior-node positioning algorithm forwarded to each tree draw.
@@ -639,8 +646,8 @@ class MultiTree:
         ToytreeError
             If the MultiTree is empty or if ``idxs`` is invalid.
         """
-        from toytree.drawing.src.draw_cloudtree import draw_cloudtree
-        from toytree.drawing.src.setup_canvas import get_canvas_and_axes
+        from toytree.drawing.src.axes.setup_canvas import get_canvas_and_axes
+        from toytree.drawing.src.draw.draw_cloudtree import draw_cloudtree
 
         _require_non_empty_treelist(self.treelist, "draw a cloud tree")
         indices = _normalize_tree_indices(
@@ -669,10 +676,8 @@ class MultiTree:
             axes.add_mark(mark)
 
         if draw_kwargs.get("scale_bar", False):
-            from toytree.annotate.src.add_scale_bar import (
-                _add_axes_scale_bar_impl,
-                _normalize_draw_scale_factor,
-            )
+            from toytree.annotate.src.add_scale_bar import _add_axes_scale_bar_impl
+            from toytree.drawing.src.axes.scale_bar import _normalize_draw_scale_factor
 
             tallest_idx = max(
                 range(len(selected)),

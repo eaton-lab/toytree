@@ -1,6 +1,1 @@
-#!/usr/bin/env python
-
-"""..."""
-
-# from .cartesian import Cart
-# from .cartesian_funcs import *
+"""Private drawing implementation; use ToyTree.draw and toytree.drawing."""

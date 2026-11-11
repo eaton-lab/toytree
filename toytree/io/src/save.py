@@ -375,7 +375,7 @@ def _warn_reportlab_unsupported_features(suffix: str, unsupported: list[str]) ->
 
 def _canvas_has_toytree_linear_gradients(canvas: Any) -> bool:
     """Return True if the canvas scenegraph contains gradient edge marks."""
-    from toytree.drawing.src.mark_annotation import AnnotationGradientLine
+    from toytree.drawing.src.marks.mark_annotation import AnnotationGradientLine
 
     scenegraph = canvas._scenegraph
     stack = [canvas]

@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 import toytree
-from toytree.drawing.src.scale_axes import get_toytree_scale_cartesian
+from toytree.drawing.src.axes.scale_axes import get_toytree_scale_cartesian
 
 
 def _make_mtree(ntrees: int = 3) -> toytree.MultiTree:

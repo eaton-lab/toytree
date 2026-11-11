@@ -9,24 +9,30 @@ from typing import Any, Mapping, Sequence, Tuple, TypeVar, Union
 import numpy as np
 from toyplot.mark import Mark
 
-from toytree.annotate.src.add_scale_bar import (
-    _install_host_fit_invalidation_add_mark_hook,
-)
-from toytree.annotate.src.checks import (
+from toytree.annotate.src._shared.checks import (
     assert_tree_matches_mark,
-    finalize_cartesian_with_tip_bar_domains,
     get_last_toytree_mark_for_tree,
-    invalidate_cartesian_fit_cache,
     normalize_tip_mask,
+)
+from toytree.annotate.src._shared.style import _resolve_tip_opacity
+from toytree.annotate.src._shared.tips import (
+    _insert_mark_below_tree,
+    _resolve_tip_overlay_auto_offset,
 )
 from toytree.color import ToyColor
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
 from toytree.drawing import Cartesian
-from toytree.drawing.src.mark_annotation import AnnotationTipBarMark
-from toytree.drawing.src.mark_toytree import set_marker_extents, set_tip_label_extents
-from toytree.drawing.src.validate_data import validate_colors
-from toytree.drawing.src.validate_utils import substyle_dict_to_css_dict
+from toytree.drawing.src.axes.lifecycle import (
+    finalize_cartesian_with_tip_bar_domains,
+    invalidate_cartesian_fit_cache,
+)
+from toytree.drawing.src.axes.scale_bar import (
+    _install_host_fit_invalidation_add_mark_hook,
+)
+from toytree.drawing.src.marks.mark_tip_tracks import AnnotationTipBarMark
+from toytree.drawing.src.validation.validate_data import validate_colors
+from toytree.drawing.src.validation.validate_utils import substyle_dict_to_css_dict
 from toytree.utils import ToytreeError
 
 Color = TypeVar("Color", str, tuple, np.ndarray)
@@ -68,180 +74,7 @@ def _coerce_tip_metric_data(
         raise ToytreeError("'data' must contain only finite numeric data.")
     if np.any(arr < 0.0):
         raise ToytreeError("'data' must be non-negative.")
-    return np.asarray(arr, dtype=float)
-
-
-def _resolve_tip_bar_opacity(
-    tree: ToyTree,
-    style: Mapping[str, Any],
-    opacity: float | Sequence[float] | None,
-) -> tuple[dict[str, Any], np.ndarray | None]:
-    """Resolve shared or per-tip fill opacity for tip-bar rendering."""
-    style = dict(style)
-    if opacity is None:
-        return style, None
-
-    if np.isscalar(opacity):
-        try:
-            value = float(opacity)
-        except (TypeError, ValueError) as exc:
-            raise ToytreeError(
-                "'opacity' must be numeric or a tip-sized sequence."
-            ) from exc
-        if not np.isfinite(value):
-            raise ToytreeError("'opacity' must contain only finite numeric values.")
-        style["fill-opacity"] = value
-        return style, None
-
-    values = np.asarray(opacity)
-    if values.ndim == 0:
-        raise ToytreeError("'opacity' must be numeric or a tip-sized sequence.")
-    if values.ndim != 1:
-        raise ToytreeError("'opacity' sequence must be one-dimensional.")
-    if values.size != tree.ntips:
-        raise ToytreeError(
-            f"'opacity' sequence must be size ntips ({tree.ntips}), not {values.size}."
-        )
-    try:
-        values = values.astype(float, copy=False)
-    except (TypeError, ValueError) as exc:
-        raise ToytreeError("'opacity' must contain numeric values.") from exc
-    if np.any(~np.isfinite(values)):
-        raise ToytreeError("'opacity' must contain only finite numeric values.")
-    style.pop("fill-opacity", None)
-    return style, np.asarray(values, dtype=float)
-
-
-def _insert_mark_below_tree(axes: Cartesian, tree_mark: Mark, mark: Mark) -> None:
-    """Move an added annotation mark beneath the tree mark in scenegraph order."""
-    render_targets = axes._scenegraph._relationships["render"]._targets[axes]
-    map_x_targets = axes._scenegraph._relationships["map"]._targets[axes.x]
-    map_y_targets = axes._scenegraph._relationships["map"]._targets[axes.y]
-    if mark in render_targets and tree_mark in render_targets:
-        tree_index = render_targets.index(tree_mark)
-        render_targets.remove(mark)
-        render_targets.insert(tree_index, mark)
-    if mark in map_x_targets and tree_mark in map_x_targets:
-        tree_index = map_x_targets.index(tree_mark)
-        map_x_targets.remove(mark)
-        map_x_targets.insert(tree_index, mark)
-    if mark in map_y_targets and tree_mark in map_y_targets:
-        tree_index = map_y_targets.index(tree_mark)
-        map_y_targets.remove(mark)
-        map_y_targets.insert(tree_index, mark)
-
-
-def _project_bbox_outward(
-    left: np.ndarray,
-    right: np.ndarray,
-    top: np.ndarray,
-    bottom: np.ndarray,
-    unit_x: np.ndarray,
-    unit_y: np.ndarray,
-) -> np.ndarray:
-    """Return the furthest bbox reach along one outward unit vector."""
-    projections = np.column_stack(
-        (
-            left * unit_x + top * unit_y,
-            left * unit_x + bottom * unit_y,
-            right * unit_x + top * unit_y,
-            right * unit_x + bottom * unit_y,
-        )
-    )
-    return np.max(projections, axis=1)
-
-
-def _get_tip_outward_unit_vectors(
-    tree: ToyTree,
-    tmark: Mark,
-    show: np.ndarray,
-    use_label_angles: bool,
-) -> tuple[np.ndarray, np.ndarray]:
-    """Return outward unit vectors for shown tips in circular layouts."""
-    ntips = tree.ntips
-    if use_label_angles and getattr(tmark, "tip_labels_angles", None) is not None:
-        angles = np.deg2rad(np.asarray(tmark.tip_labels_angles[:ntips], dtype=float))
-        angles = angles[show]
-        return np.cos(angles), -np.sin(angles)
-
-    root_xy = np.asarray(tmark.ntable[tree.treenode.idx], dtype=float)
-    tips_xy = np.asarray(tmark.ttable[:ntips], dtype=float)[show]
-    vectors = tips_xy - root_xy[None, :]
-    norms = np.linalg.norm(vectors, axis=1)
-    norms[norms == 0.0] = 1.0
-    return vectors[:, 0] / norms, vectors[:, 1] / norms
-
-
-def _resolve_outward_extent(
-    tree: ToyTree,
-    tmark: Mark,
-    show: np.ndarray,
-    left: np.ndarray,
-    right: np.ndarray,
-    top: np.ndarray,
-    bottom: np.ndarray,
-    *,
-    use_label_angles: bool,
-) -> np.ndarray:
-    """Return outward extent for shown tips in the current tree layout."""
-    layout = str(tmark.layout)
-    if layout == "r":
-        return right
-    if layout == "l":
-        return -left
-    if layout == "u":
-        return -top
-    if layout == "d":
-        return bottom
-    if layout.startswith("c"):
-        unit_x, unit_y = _get_tip_outward_unit_vectors(
-            tree,
-            tmark,
-            show,
-            use_label_angles,
-        )
-        return _project_bbox_outward(left, right, top, bottom, unit_x, unit_y)
-    return np.zeros(int(np.sum(show)), dtype=float)
-
-
-def _resolve_tip_overlay_auto_offset(
-    tree: ToyTree,
-    tmark: Mark,
-    show: np.ndarray,
-) -> float:
-    """Return a default outward gap from the rendered tree tip geometry."""
-    if not np.any(show):
-        return 10.0
-
-    ntips = tree.ntips
-    if tmark.tip_labels is not None:
-        extents = [np.zeros(tmark.nnodes, dtype=float) for _ in range(4)]
-        left, right, top, bottom = set_tip_label_extents(tmark, extents)
-        outward = _resolve_outward_extent(
-            tree,
-            tmark,
-            show,
-            left[:ntips][show],
-            right[:ntips][show],
-            top[:ntips][show],
-            bottom[:ntips][show],
-            use_label_angles=True,
-        )
-    else:
-        extents = [np.zeros(tmark.nnodes, dtype=float) for _ in range(4)]
-        left, right, top, bottom = set_marker_extents(tmark, extents)
-        outward = _resolve_outward_extent(
-            tree,
-            tmark,
-            show,
-            left[:ntips][show],
-            right[:ntips][show],
-            top[:ntips][show],
-            bottom[:ntips][show],
-            use_label_angles=False,
-        )
-
-    return float(np.max(np.maximum(outward, 0.0)) + 10.0)
+    return np.array(arr, dtype=float, copy=True)
 
 
 def _build_tip_hover_labels(tree: ToyTree, values: np.ndarray) -> np.ndarray:
@@ -306,12 +139,13 @@ def add_tip_bars(
         provided and otherwise use the default visible fill opacity. A scalar
         sets one shared fill opacity for all bars. A tip-sized sequence
         applies per-bar fill opacity and overrides any shared style opacity.
+        Explicit opacity values must be finite and between zero and one.
     mask : bool, tuple[int, int, int], np.ndarray, or None, default=None
         Controls shown tips. Accepted values are:
         - None: show all tips
         - bool: True shows all tips, False shows none
         - tuple: (show_tips, show_internal, show_root) shortcut
-        - np.ndarray: boolean array of size ntips
+        - np.ndarray: one-dimensional boolean array of size ntips
     style : Mapping[str, Any] or None, default=None
         Optional CSS-style mapping for the bar paths. Use this to set
         properties such as ``stroke``, ``stroke-width``,
@@ -405,12 +239,15 @@ def add_tip_bars(
         else:
             fill_color = ToyColor("lightgrey")
 
-    style, opacity_all = _resolve_tip_bar_opacity(tree, style, opacity)
+    style, opacity_all = _resolve_tip_opacity(tree, style, opacity, "fill")
     hover_labels = _build_tip_hover_labels(tree, raw_data) if hover else None
 
     amark = AnnotationTipBarMark(
-        ntable=np.asarray(tmark.ttable[: tree.ntips], dtype=float),
-        root_xy=np.asarray(tmark.ntable[tree.treenode.idx], dtype=float),
+        ntable=np.array(tmark.ttable[: tree.ntips], dtype=float, copy=True),
+        root_xy=np.asarray(
+            getattr(tmark, "layout_center", tmark.ntable[tree.treenode.idx]),
+            dtype=float,
+        ),
         host_tree_mark=tmark,
         layout=layout,
         offset=offset,

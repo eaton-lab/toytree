@@ -1,45 +1,41 @@
 #!/usr/bin/env python
 
-"""Annotation methods for adding tip markers to tree drawings.
-
-Examples
---------
-...
-"""
+"""Add tip symbols with optional alignment and feature-based color keys."""
 
 from typing import Any, Mapping, Sequence, Tuple, TypeVar, Union
 
 import numpy as np
 from toyplot.mark import Mark
 
-from toytree.annotate.src.checks import (
+from toytree.annotate.src._shared.checks import (
     assert_tree_matches_mark,
     get_last_toytree_mark_for_tree,
+)
+from toytree.annotate.src._shared.style import (
+    _annotation_numeric,
+    _check_style,
+    _finite_number,
 )
 from toytree.color import ToyColor
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
 from toytree.drawing import Cartesian
-
-# WORK IN PROGRESS...
-from toytree.drawing.src.mark_annotation import AnnotationMarker
-from toytree.drawing.src.validate_data import (
+from toytree.drawing.src.axes.lifecycle import invalidate_cartesian_fit_cache
+from toytree.drawing.src.marks.mark_annotation import AnnotationMarker
+from toytree.drawing.src.validation.validate_data import (
     validate_colors,
     validate_markers,
-    validate_numeric,
 )
-from toytree.drawing.src.validate_nodes import (
+from toytree.drawing.src.validation.validate_nodes import (
     validate_node_style,
 )
-from toytree.drawing.src.validate_utils import substyle_dict_to_css_dict
+from toytree.drawing.src.validation.validate_utils import substyle_dict_to_css_dict
+from toytree.utils import ToytreeError
 
 Color = TypeVar("Color", str, tuple, np.ndarray)
 
 __all__ = [
     "add_tip_markers",
-    # "add_node_bars",
-    # "add_node_histograms",
-    # "add_node_densigrams",
 ]
 
 
@@ -47,7 +43,7 @@ __all__ = [
 def add_tip_markers(
     tree: ToyTree,
     axes: Cartesian,
-    align: bool = None,  # default=None and use T/F to override ts?
+    align: bool = None,
     marker: Union[str, Sequence[str]] = "o",
     size: Union[int, Sequence[int]] = 8,
     color: Union[Color, Sequence[Color]] = None,
@@ -56,14 +52,13 @@ def add_tip_markers(
     style: Mapping[str, Any] = None,
     xshift: int = 0,
     yshift: int = 0,
-    # label: Optional[str] = None,
-    # label_angle: int = 45,
-) -> Mark:
+) -> Mark | None:
     """Return toyplot Mark of markers aligned with tips of tree plot.
 
-    This adds node markers to the rendered tree associated with ``tree``
-    on the Cartesian axes using the coordinates of plotted Nodes. The
-    shape, size, color, and style of markers can be modified.
+    Symbols use actual tip coordinates unless alignment is requested.
+    Feature-based colors retain their mapping for automatic legends and
+    color scales. Returns None when no tips are selected, after validating
+    all inputs. Per-tip arrays use tip-index order and have length ntips.
 
     Parameters
     ----------
@@ -73,12 +68,16 @@ def add_tip_markers(
         If True markers align at the farthest tip position; if False
         markers align at each tip's position; if None markers align
         according to the tip_labels_align arg used during tree drawing.
+        Circular alignment makes a constant-radius ring. Unrooted layouts
+        support only align=False.
     marker: str or toyplot.marker.Marker or Sequence
         Marker shape, e.g., "o", "s", "^", "r2x1". See toyplot Markers.
     size: int or Sequence[int]
         Size of markers as single int or Sequence of ints, in px units.
     color: str, tuple, or array, or Sequence
-        Color of markers as single color or Sequence of colors.
+        A single color, ntips colors, or a feature mapping such as
+        ("state", "Set2"). The saved mapping includes all tips before masking.
+        Numeric categories require a categorical map for a category legend.
     opacity: float or Sequence[float]
         Opacity of markers (fill & stroke) as a float or Sequence
         of floats. Note: fill and stroke opacities can be set
@@ -92,17 +91,17 @@ def add_tip_markers(
     style: dict
         Marker style dict. See `toytree.core.NodeStyle` for options.
     xshift: int
-        Marker shift in px. On linear layouts this shifts along canvas x.
+        Marker shift in px. On linear layouts positive values move right.
         On circular layouts this shifts along arc span (tangential direction).
     yshift: int
-        Marker shift in px. On linear layouts this shifts along canvas y.
-        On circular layouts this shifts along arc depth (radial direction).
+        Marker shift in px. On linear layouts positive values move down.
+        On circular layouts positive values move radially outward.
 
     Example
     -------
     >>> tree = toytree.rtree.unittree(6, seed=123)
     >>> canvas, axes, m0 = tree.draw()
-    >>> # add markers to all Nodes
+    >>> # add markers to all tips
     >>> m1 = tree.annotate.add_tip_markers(
     >>>     axes,
     >>>     marker='s',
@@ -111,17 +110,23 @@ def add_tip_markers(
     >>>     style={'stroke': 'white', 'stroke-width': 2.5}
     >>> )
     >>>
-    >>> # add markers to only a few Nodes
+    >>> # add markers to selected tips
     >>> m2 = tree.annotate.add_tip_markers(
-    >>>     axes, marker=">", size=20, mask=tree.get_node_mask(9)
+    >>>     axes, marker=">", size=20, mask=tree.get_tip_mask("r0", "r1")
     >>> )
     """
     # get mark for coordinates on plotted tree.
     mark = get_last_toytree_mark_for_tree(axes, tree)
     assert_tree_matches_mark(tree, mark)
+    xshift = _finite_number(xshift, "xshift")
+    yshift = _finite_number(yshift, "yshift")
+    if style is not None and not isinstance(style, Mapping):
+        raise TypeError("style must be a mapping.")
+    if align is not None and not isinstance(align, (bool, np.bool_)):
+        raise ToytreeError("align must be True, False, or None.")
 
     # get coordinates of the tip Nodes
-    coords = mark.ttable.copy()
+    coords = mark.ntable[: tree.ntips].copy()
     layout = str(mark.layout)
 
     # align tips: if mark.tip_labels_align == True this is already done
@@ -138,7 +143,10 @@ def add_tip_markers(
         elif layout.startswith("c"):
             # In circular layouts, align means equalize radial distance from
             # the root so markers form a constant-radius ring.
-            root_xy = np.asarray(mark.ntable[tree.treenode.idx], dtype=float)
+            root_xy = np.asarray(
+                getattr(mark, "layout_center", mark.ntable[tree.treenode.idx]),
+                dtype=float,
+            )
             dxy = coords - root_xy
             radii = np.sqrt(np.sum(dxy * dxy, axis=1))
             max_radius = float(np.max(radii))
@@ -150,7 +158,10 @@ def add_tip_markers(
             )
             coords = root_xy + unit * max_radius
         else:
-            raise NotImplementedError(f"Unsupported layout for tip markers: {layout}")
+            raise ToytreeError(
+                "Aligned tip markers require a linear or circular layout; "
+                "use align=False for unrooted trees."
+            )
 
     # Normalize mask to a tip-level boolean array.
     if mask is None:
@@ -158,10 +169,8 @@ def add_tip_markers(
     elif isinstance(mask, (bool, np.bool_)):
         mask_arr = tree.get_tip_mask(show_tips=bool(mask))
     elif isinstance(mask, tuple):
-        if len(mask) != 3:
-            raise ValueError(
-                "mask tuple must be length 3: " "(show_tips, show_internal, show_root)."
-            )
+        if len(mask) != 3 or any(v not in (0, 1) for v in mask):
+            raise ValueError("mask tuple must contain three Boolean show flags.")
         mask_arr = tree.get_node_mask(
             show_tips=bool(mask[0]),
             show_internal=bool(mask[1]),
@@ -169,11 +178,11 @@ def add_tip_markers(
         )[: tree.ntips]
     else:
         arr = np.asarray(mask)
-        if arr.size != tree.ntips:
+        if arr.ndim != 1 or arr.size != tree.ntips or arr.dtype != np.bool_:
             raise ValueError(
-                "mask array must be size ntips " f"({tree.ntips}), not {arr.size}."
+                "mask must be a one-dimensional Boolean array of length ntips."
             )
-        mask_arr = arr.astype(bool)
+        mask_arr = arr.copy()
 
     # update node_style setting
     style = {} if style is None else style
@@ -207,12 +216,11 @@ def add_tip_markers(
         size=tree.ntips,
         style={"node_markers": marker},
     )[mask_arr]
-    sizes = validate_numeric(tree, key="size", size=tree.ntips, style={"size": size})[
-        mask_arr
-    ]
-    opacity = validate_numeric(
-        tree, key="opacity", size=tree.ntips, style={"opacity": opacity}
-    )[mask_arr]
+    sizes = _annotation_numeric(tree, "size", size, tree.ntips)[mask_arr]
+    opacity = _annotation_numeric(tree, "opacity", opacity, tree.ntips)[mask_arr]
+    _check_style(style)
+    if not mask_arr.any():
+        return None
 
     # On circular layouts, interpret xshift/yshift in local arc axes:
     # xshift follows tangential span and yshift follows radial depth.
@@ -221,7 +229,9 @@ def add_tip_markers(
         yshift_mark = 0.0
         local_span = np.repeat(float(xshift), mask_arr.sum())
         local_depth = np.repeat(float(yshift), mask_arr.sum())
-        root_xy = np.asarray(mark.ntable[tree.treenode.idx], dtype=float)
+        root_xy = np.asarray(
+            getattr(mark, "layout_center", mark.ntable[tree.treenode.idx]), dtype=float
+        )
     else:
         xshift_mark = float(xshift)
         yshift_mark = float(yshift)
@@ -247,39 +257,5 @@ def add_tip_markers(
     mark._color_mapping = color_mapping
     mark._legend_shape = "o"
     axes.add_mark(mark)
+    invalidate_cartesian_fit_cache(axes)
     return mark
-
-    # add label for the data column
-    # if label:
-    #     label = axes.text(
-    #         coords[0, 0] + xoffset,
-    #         tree.ntips,
-    #         label,
-    #         angle=label_angle,
-    #         style={'text-anchor': 'start', 'fill': "#252525"},
-    #     )
-
-
-if __name__ == "__main__":
-    import toytree
-
-    # base tree drawing
-    tree = toytree.rtree.unittree(6)
-    c, a, m = tree.draw(layout="d")
-
-    # annotate with edge labels
-    # add_edge_labels(tree, axes=a, labels=tree.get_node_data("idx"))
-    # add_node_markers(
-    #     tree, axes=a, size=10, marker='s', color=("idx", "BlueRed"))
-    # add_node_labels(tree, axes=a, labels='idx')
-    data = np.array([[0.5, 0.3, 0.2]] * tree.nnodes)
-    m = tree.annotate.add_tip_markers(
-        a,
-        mask=tree.get_node_mask(1, 2, 3),
-        color=("name", "Spectral"),
-        opacity=1.0,
-        size=10,
-        # xshift=0, yshift=10,
-    )
-    # print(m.extents(['x', 'y']))
-    toytree.utils.show(c, tmpdir="~")

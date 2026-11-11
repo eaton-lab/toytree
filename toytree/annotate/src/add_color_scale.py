@@ -1,18 +1,16 @@
 """Continuous color scales on an existing tree Cartesian."""
 
-from copy import deepcopy
-
 import numpy as np
 import toyplot.color
 import toyplot.locator
 import toyplot.text
 
-from toytree.annotate.src.checks import get_last_toytree_mark_for_tree
+from toytree.annotate.src._shared.checks import get_last_toytree_mark_for_tree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
-from toytree.data._src.map_colors import _map_color_values
-from toytree.drawing.src.mark_annotation_key import AnnotationColorScaleMark
+from toytree.data._src.map_colors import _map_color_values, _resolve_map
+from toytree.drawing.src.marks.mark_annotation_key import AnnotationColorScaleMark
 
-from ._keys import TEXT_STYLE, add_key, css, finite, resolve_side, source_mapping
+from ._shared.keys import TEXT_STYLE, add_key, css, finite, resolve_side, source_mapping
 
 
 @add_subpackage_method(AnnotationAPI)
@@ -152,7 +150,10 @@ def add_color_scale(
     canvas; Canvas width/height are not changed. Fixed domains or a canvas
     smaller than the key can clip it. No label collision avoidance is done.
     Constant or all-missing source traits need an explicit, meaningful
-    domain supplied to this method rather than an inferred scale.
+    domain supplied to this method rather than an inferred scale. Scales reject
+    bounds whose conversion to floating-point coordinates loses information;
+    rescale such features before drawing a quantitative key. Sampling and tick
+    placement avoid overflowing finite domain spans.
 
     An explicit scale cannot check that another mark uses the same mapping.
     Match domain endpoints and colormap between them. A scale explains colors;
@@ -179,6 +180,15 @@ def add_color_scale(
     """
     # Validate the original mapping independently of the interval displayed
     # by this scale. Cropping must never renormalize the source colors.
+    from toytree.data._src._color_map import normalize, sample_domain
+
+    # Check endpoint representability before conversion can collapse large integers.
+    from toytree.utils import ToytreeError
+
+    try:
+        sample_domain(domain_min, domain_max, 2)
+    except ToytreeError as exc:
+        raise ValueError(str(exc)) from exc
     low = finite(domain_min, "domain_min")
     high = finite(domain_max, "domain_max")
     if low >= high:
@@ -187,7 +197,11 @@ def add_color_scale(
             "supply an explicit meaningful domain for constant traits."
         )
     # Work on a copy so assigning a domain cannot alter another annotation.
-    cmap = deepcopy(colormap)
+    cmap = _resolve_map(colormap)
+    if isinstance(cmap, (toyplot.color.CategoricalMap, toyplot.color.Palette)):
+        raise ValueError(
+            "A color scale requires a continuous colormap; use add_legend()."
+        )
     if isinstance(cmap, toyplot.color.Map):
         cmap.domain.min, cmap.domain.max = low, high
     metadata = {}
@@ -237,7 +251,7 @@ def add_color_scale(
     # Tick positions are trait values, distinct from tree coordinates or px.
     auto_labels = None
     if ticks is None:
-        locations = np.linspace(*visible, 5)
+        locations = np.unique(sample_domain(*visible, 5))
     elif isinstance(ticks, toyplot.locator.TickLocator):
         locations, auto_labels, _ = ticks.ticks(*visible)
         locations = np.asarray(locations, dtype=float)
@@ -256,6 +270,9 @@ def add_color_scale(
     labels = (
         [f"{i:.4g}" for i in locations] if auto_labels is None else list(auto_labels)
     )
+    if auto_labels is None and len(set(labels)) != len(labels):
+        # Nearby distinct coordinates must not display identical rounded labels.
+        labels = [repr(float(i)) for i in locations]
     if tick_labels is not None:
         labels = list(tick_labels)
         if len(labels) != len(locations):
@@ -284,11 +301,11 @@ def add_color_scale(
     # the renderer combines those anchors with pixel thickness and padding.
     pixel_length = 0 if length is None else length
     width, height = (thickness, pixel_length) if vertical else (pixel_length, thickness)
-    colors = cmap.colors(np.linspace(*visible, 256))
+    colors = cmap.sample_colors(*visible, 256)
     primitives = [("gradient", (0, 0, width, height), border, colors, vertical)]
     fractions = [(0, 1)]
     for value, text in zip(locations, labels):
-        fraction = (value - visible[0]) / (visible[1] - visible[0])
+        fraction = normalize([value], *visible)[0]
         if vertical:
             y = pixel_length * (1 - fraction)
             line = (width, y, width + tick_length, y)
@@ -305,7 +322,7 @@ def add_color_scale(
         fractions.extend([(screen_fraction, screen_fraction), (screen_fraction,)])
     if label is not None:
         # Clear topmost endpoint labels as well as the color rectangle.
-        from toytree.drawing.src.mark_annotation_key import primitive_bounds
+        from toytree.drawing.src.marks.mark_annotation_key import primitive_bounds
 
         bounds = primitive_bounds(primitives)
         ext = toyplot.text.extents([str(label)], [0], title_css)
@@ -478,7 +495,10 @@ def add_color_scale_from_annotation_marker(
     canvas; Canvas width/height are not changed. Fixed domains or a canvas
     smaller than the key can clip it. No label collision avoidance is done.
     Constant or all-missing source traits need an explicit, meaningful
-    domain supplied to this method rather than an inferred scale.
+    domain supplied to this method rather than an inferred scale. Scales reject
+    bounds whose conversion to floating-point coordinates loses information;
+    rescale such features before drawing a quantitative key. Sampling and tick
+    placement avoid overflowing finite domain spans.
 
     This helper retrieves saved colors and domain, not mapped marker size,
     shape, or opacity. To update the scale after recoloring a trait, create a

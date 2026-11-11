@@ -10,11 +10,11 @@ import toytree
 
 # from toytree.color import ToyColor
 from toytree.core import TreeStyle
-from toytree.drawing.src.validate_data import (
+from toytree.drawing.src.validation.validate_data import (
     validate_mask,
     validate_numeric,
 )
-from toytree.drawing.src.validate_style import validate_style
+from toytree.drawing.src.validation.validate_style import validate_style
 from toytree.utils import ToytreeError
 
 

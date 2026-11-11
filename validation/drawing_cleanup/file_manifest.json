@@ -1,0 +1,833 @@
+{
+  "baseline_snapshot": "/tmp/toytree-drawing-cleanup/pre-cleanup.tar.gz",
+  "files": [
+    {
+      "path": "docs/pages/color-mapping.md",
+      "change": "modified",
+      "before_sha256": "b680df23fa4e6f68005a55734b7f4fd7022c226d9791057c4025ce5de5881eec",
+      "after_sha256": "040f5f092941a89e98d1c2c44e29e28c1e52ebe5f97c91fb7b1a7f08a0a6770b"
+    },
+    {
+      "path": "docs/pages/range-mapping.md",
+      "change": "modified",
+      "before_sha256": "4412b223a819c67048f4435be9d826c27d8e737e7e2b5da6395320e9a0e8cd0a",
+      "after_sha256": "369a36e11e35ee60476d8e567c1c4a6edb5238283757c4bfa54dc6fc35ee0cb6"
+    },
+    {
+      "path": "docs/src/color-mapping.ipynb",
+      "change": "modified",
+      "before_sha256": "ccd3413969b690a4047a1a5f38ebab6f2793d7186dc34781a3b2a86861d23020",
+      "after_sha256": "b6a27ca28027f658f43b39d769f3f99b86f210ada3ea267d2f6e216d3ebe0590"
+    },
+    {
+      "path": "docs/src/range-mapping.ipynb",
+      "change": "modified",
+      "before_sha256": "8851bc79148b4e17665352ccf560163e2cec9e28aaf1753185ce5cb1790cb784",
+      "after_sha256": "be67cd1503c6b4b8bc07fa12d5db8ca85f207b3cb136098da73600472ca23112"
+    },
+    {
+      "path": "tests/cli/test_cli_lazy_imports.py",
+      "change": "modified",
+      "before_sha256": "66c2b7352ccbd412c17a571c7934697192aa3e796bf1edf9220402388cdbef8a",
+      "after_sha256": "cdabf544d76850ca52c2e0378c2c3ed87dda344e3348fc3a6cab9d1b4f201f8c"
+    },
+    {
+      "path": "tests/core/test_multitree.py",
+      "change": "modified",
+      "before_sha256": "e3612769f13c3144eec05b4b8ef614aa1b6e7d11ac01f7ff43263862d01ef01b",
+      "after_sha256": "7ad847a369f2715e57d607b510974e2c4f01aaa1d5d7a9b0e9ccf6b535550296"
+    },
+    {
+      "path": "tests/drawing/test_add_scale_bar.py",
+      "change": "modified",
+      "before_sha256": "8fb775693898bb3c6044d071daa30d257624f345083e514c77b1a78795275552",
+      "after_sha256": "a60934b91c2fc82fdb8edcc6593bbd186ccdcf03f39345c9853fb7de7512e1db"
+    },
+    {
+      "path": "tests/drawing/test_annotate_add_edges.py",
+      "change": "modified",
+      "before_sha256": "cc7eddd00a7120f8505500739f2d3019f31cc094d42e1b6dcf3fe2ece4fc85e6",
+      "after_sha256": "db0468c21815a1de4c6193f7fef2731297e86764dfdb5f0557be7836407775ff"
+    },
+    {
+      "path": "tests/drawing/test_annotate_add_tip_bars.py",
+      "change": "modified",
+      "before_sha256": "4c21243d94247b9e2c5222af2d08a4fcff512b109adcfe850fb7c4f890f602bf",
+      "after_sha256": "a358b7855db71eaa9b73d67bbec9e6b6ce3dbf488251ebd33bff5158ac1bd98c"
+    },
+    {
+      "path": "tests/drawing/test_annotate_add_tip_tiles.py",
+      "change": "modified",
+      "before_sha256": "55985cb1f0a427bdadbc33565af24fbb3daf4136dae096a0686b02f0ac769b6b",
+      "after_sha256": "04c0132e960de7f9b7c7acd96d220f4b6188e8a8732a46e30d79b53382e6dd62"
+    },
+    {
+      "path": "tests/drawing/test_annotate_keys.py",
+      "change": "modified",
+      "before_sha256": "763c2210c184c9488ab67c77213526854ed988828d6a1394967ffddd7b3d5d73",
+      "after_sha256": "567203e84dfc2a67e7de1b0e09ea1c029f2ca378ef06d359aaf830f155a8b2ae"
+    },
+    {
+      "path": "tests/drawing/test_cleanup_contracts.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ccea33f51e536ec496dc3caaae028814f407acb36f4950366c272ba0b0386a66"
+    },
+    {
+      "path": "tests/drawing/test_container.py",
+      "change": "removed",
+      "before_sha256": "2fdd4871e901b1c97e05d9a489a847bb4e1390288f33d3c768ce20ea7a9c8614",
+      "after_sha256": null
+    },
+    {
+      "path": "tests/drawing/test_draw_basics.py",
+      "change": "modified",
+      "before_sha256": "e65b17e6c86d57b1cc45e94ec3a50c35132e74c35993574dc3fd077b6990d978",
+      "after_sha256": "8e3d4e1bdf14bd884691b876f564fecf4e531bab25f88095d43dd8f85ae5ec94"
+    },
+    {
+      "path": "tests/drawing/test_draw_multitree.py",
+      "change": "modified",
+      "before_sha256": "6706022263bfdb9ca6e44a6b534b8b65d8257f6c8ba4bcecec77f08427e448e0",
+      "after_sha256": "672bc0da755de4e79863fb69ee3bd314add6e2049b0406feb9d14c5d0a9ad214"
+    },
+    {
+      "path": "tests/drawing/test_path_edges.py",
+      "change": "modified",
+      "before_sha256": "0c4f6f85b56dff941bce6a6eba30e0acab8e8f4101c266a35fa292f55ae3c275",
+      "after_sha256": "87b53ae7089d9414d2e4a4f4496a49869fcca2886bc0ced4c440095085d546da"
+    },
+    {
+      "path": "tests/drawing/test_radial_tip_orientation.py",
+      "change": "modified",
+      "before_sha256": "04a9c5fc29f8d5a64e95db63b39f02ca708bf1939c9b5f277092b0a9eaffea91",
+      "after_sha256": "1108e1d1cf0c0b9bbcd7ea0bbaa7e3e12a53022add4722461ffa9aaad45c0f94"
+    },
+    {
+      "path": "tests/drawing/test_root_stems.py",
+      "change": "modified",
+      "before_sha256": "d2a47f39d0f00a5a4b20571581c97afb7751969c1bd325ca45096d71a84ccde6",
+      "after_sha256": "fcbdc8642689bed57bbc96dd2f9b2a93fc7d58e326e3acac29804411a2bee949"
+    },
+    {
+      "path": "tests/drawing/test_scale_alignment.py",
+      "change": "modified",
+      "before_sha256": "54cfd3e38eeeda4797ed8881b2b82d1a05df9965163ddb0cc70e881c74e36c5e",
+      "after_sha256": "ca284754b4abecae00be6330037a1249df73a4ddcdc932f08ab61ea318dd6790"
+    },
+    {
+      "path": "tests/drawing/test_setup_canvas.py",
+      "change": "modified",
+      "before_sha256": "d4265af2f046b9c79ebf42e83cb097c1c921d8f90723b5ec0ec1f60ea46014eb",
+      "after_sha256": "c352f4ec820af6daa175ba9eab2a9b7edd67f399254de78ffe94b6932d3146fe"
+    },
+    {
+      "path": "tests/style/test_style_base_strict.py",
+      "change": "modified",
+      "before_sha256": "0dda16c6bf9a931342c9586e0b14131c529464a1aa4dc85d4f02a99e3d9fbdd7",
+      "after_sha256": "dba830ce0510f9cb9fc837872d26432f6be2e2897a11ae1b35b71aa8b7394f55"
+    },
+    {
+      "path": "tests/style/test_styles.py",
+      "change": "modified",
+      "before_sha256": "4807fefeda597eefa2fdf6a6489cadbf66825c9584f49f9358c56494e1e2d207",
+      "after_sha256": "7e9ab0a3a54dd784b5dce7d6b3b325dede4bf45ddff278a2282668744eb9b77f"
+    },
+    {
+      "path": "tests/style/test_validator.py",
+      "change": "modified",
+      "before_sha256": "266b820f5cc518fcca5cb6ba956f7e7c45c346f35b1ec9ae098176f857f610d8",
+      "after_sha256": "acc5965e5e31a35d8f341ec5ba9b86ce7f4c0fd82d58f8521a68a107f6c39576"
+    },
+    {
+      "path": "toytree/annotate/__init__.py",
+      "change": "modified",
+      "before_sha256": "93a5bc76f8c50190d7eca31ad63d4a660942cff6cb66743bed31fc30cb9a5bdd",
+      "after_sha256": "c9e73496fad0f9b184d4ed1acc14d7e323c77d30321d4c79ef11447a7b636a01"
+    },
+    {
+      "path": "toytree/annotate/src/__init__.py",
+      "change": "modified",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "d4254a321debee02406543f7408fbfe9b36f2c45d39328e12326fd3c318796a5"
+    },
+    {
+      "path": "toytree/annotate/src/_keys.py",
+      "change": "removed",
+      "before_sha256": "c6553a65bf8e5440ddfcba5211fff6b214a13bba842426804133799615cf3c1a",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/annotate/src/_shared/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "07458679ee6be8be28bab5fb978aaa931724d255fe935a6c907f990e7944957f"
+    },
+    {
+      "path": "toytree/annotate/src/_shared/checks.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ba3d65e52bce83108d65d972ed8fe7e1f8c2fe96e2a9863892cf20fd0cb1de77"
+    },
+    {
+      "path": "toytree/annotate/src/_shared/keys.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "4a31122e28b07fa044bdf4cabcf6d3ce95c0a17e8e4a402c10c3083cd35bb3b8"
+    },
+    {
+      "path": "toytree/annotate/src/_shared/style.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "19abf3bff4b8a8189ca3efacb70beacf5b5a821008f1faefaf3132d3c0031431"
+    },
+    {
+      "path": "toytree/annotate/src/_shared/tips.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "c4f2977c906485b7dc4946ab5bac4a175edbebdafffd1bd5e015fd34d95060af"
+    },
+    {
+      "path": "toytree/annotate/src/_style_validation.py",
+      "change": "removed",
+      "before_sha256": "35dc11fd40a0e2eb12953b62e0d8aa7181ca03bc10a6ddd2d5b5032128ebcd2a",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/annotate/src/add_admixture_edge.py",
+      "change": "removed",
+      "before_sha256": "a5fb4157ef06619e1cdf639b3d29539f137019e15bdcb436afd1d5901a9fd415",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/annotate/src/add_axes_box_outline.py",
+      "change": "modified",
+      "before_sha256": "5f9f5faf57fb2f0aa1531e785ca62814e14851055c71b8599c2e4537ee0ff23d",
+      "after_sha256": "f87dcd235c891a038e7e7f3512f03f8e6b74fc045b9e687cdee4c173ea0b0b85"
+    },
+    {
+      "path": "toytree/annotate/src/add_color_scale.py",
+      "change": "modified",
+      "before_sha256": "be3767f933b6697d170bcf1fe4ed039f5f3b758b5fd9a7ddd47d4494f9cc48c8",
+      "after_sha256": "94855b0991178be8aef13d3cbc39f6f5f12ae41cbf2200ad8d598d0ed968912f"
+    },
+    {
+      "path": "toytree/annotate/src/add_edge_markers.py",
+      "change": "modified",
+      "before_sha256": "4cfb4d1f6976e3fc2cffc490f0a8907f2f5593a9ed2a2710d53f8cec4cf6480a",
+      "after_sha256": "5e3a679f65dbb8426aed7307b6adb6665a9242264e9e2e1266c06d53e54aac02"
+    },
+    {
+      "path": "toytree/annotate/src/add_edge_stochastic_map.py",
+      "change": "modified",
+      "before_sha256": "28072f98cbaab8f80c3b6b5cef88fbd64d1a51cf1285d68fad887be4539d9868",
+      "after_sha256": "6f22b669c74d25f7986599da5899800867d49f523286a6392c2205e79cc0bb55"
+    },
+    {
+      "path": "toytree/annotate/src/add_edges.py",
+      "change": "modified",
+      "before_sha256": "6a9c971cb280f73fd21f14efa676aad5156bd7cf306bf7fb8617d072292645fb",
+      "after_sha256": "fbbd527fae16abfbdee0b4191d4e43356d21de8832dd30ec916ee22675be0605"
+    },
+    {
+      "path": "toytree/annotate/src/add_legend.py",
+      "change": "modified",
+      "before_sha256": "e2fe2b01f7990a03e6063e200e06567a64b38298bff6f1508ca42c180eba4003",
+      "after_sha256": "7d3f15febd1d857a804a52000a4744db70b00e7414246868fe3e6f83fa70308a"
+    },
+    {
+      "path": "toytree/annotate/src/add_node_markers.py",
+      "change": "modified",
+      "before_sha256": "7800e1ca5a0231d5670af806a9b0334e51178350a281b9e0ad557b379557f446",
+      "after_sha256": "7d4cf74e0d04f92e7a04689f986a655685a41148d7c15b843fcd71d31ae6bd32"
+    },
+    {
+      "path": "toytree/annotate/src/add_pie_markers.py",
+      "change": "modified",
+      "before_sha256": "fa1e2632108c23d5c086440d2f1c08a50d041a17ccf393e9108118dee7e0ad12",
+      "after_sha256": "bd79d5a806c770d59938c898844a3faf10249c3c659f287bcfd006d4445953c8"
+    },
+    {
+      "path": "toytree/annotate/src/add_scale_bar.py",
+      "change": "modified",
+      "before_sha256": "f12047b3920340fa031cf45a255ed3979eb35d20b2069e2e715ff2a1bc5936ca",
+      "after_sha256": "138da59118fa4944caa753d70c69de89b4da94cc1a552d30114944e292683e8e"
+    },
+    {
+      "path": "toytree/annotate/src/add_tip_bars.py",
+      "change": "modified",
+      "before_sha256": "ad3f05f9e37a0b80497732b45080b454dd007fe618dd0e48807d093ed03c6fc8",
+      "after_sha256": "ddcdf898bab2551ff3b3087596b41189c4d5be073163fb3066ad7579cab94000"
+    },
+    {
+      "path": "toytree/annotate/src/add_tip_markers.py",
+      "change": "modified",
+      "before_sha256": "535a4e59c7fc82a0a277ca0a740a9953b19e2575a43a9708b80c17725380bb10",
+      "after_sha256": "4f7782916556fc1a362a29d96d7716dc76956865667ff920dc2ecf847ef5b4e2"
+    },
+    {
+      "path": "toytree/annotate/src/add_tip_paths.py",
+      "change": "modified",
+      "before_sha256": "c7c43bb820a49aef4200b71d56c87160c38033081e147248482426526af534fb",
+      "after_sha256": "cdd69dbeda63435e02b288a7921369bdcc8a09d3b2e8dbf191e19672883348c5"
+    },
+    {
+      "path": "toytree/annotate/src/add_tip_text.py",
+      "change": "modified",
+      "before_sha256": "4ac7b8e7e15a4f16857c13bc2a574092e9b78b181e6477029e6d77418a39ea7a",
+      "after_sha256": "eef9f9030706c8b9fcb4fe324f73dc2b52cddca9dea8ead3a9b16ec9ed4ecc7b"
+    },
+    {
+      "path": "toytree/annotate/src/add_tip_tiles.py",
+      "change": "modified",
+      "before_sha256": "dbe71049d592b75cccfef5810ceabaa7f182a95e355353fb79766a99fc0b2824",
+      "after_sha256": "ceb045976b431c887d851ea6f5a07777fa3654b425cfa6bbfbe6bf1f53e4e481"
+    },
+    {
+      "path": "toytree/annotate/src/checks.py",
+      "change": "removed",
+      "before_sha256": "53c88c02e6e9095acd3feb2ce6956a7b373d8bc2ac751967eeea4e67204049c4",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/annotate/src/experimental/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "534536e2d648ca3b7ea999142b13fe41ce6680d23525d8a0fda9f508aa04843a"
+    },
+    {
+      "path": "toytree/annotate/src/experimental/image_api.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "9a57da0e865b1d1d6313ebd89376d635610b755380e798e43c98774dcb85842a"
+    },
+    {
+      "path": "toytree/annotate/src/image_api.py",
+      "change": "removed",
+      "before_sha256": "9a57da0e865b1d1d6313ebd89376d635610b755380e798e43c98774dcb85842a",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/core/multitree.py",
+      "change": "modified",
+      "before_sha256": "039a4f62d1d9dada9acc53fa140e55ff48c989f848ce524027998587710e28f7",
+      "after_sha256": "afa934b0934778457e4e6d728e57a630c4a3be2cb54c7ee53c1234421993cf32"
+    },
+    {
+      "path": "toytree/drawing/ARCHITECTURE.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "aab378b426cca56fdaa0b1f89eed20cbb975013045639096520ea169aa4567f2"
+    },
+    {
+      "path": "toytree/drawing/__init__.py",
+      "change": "modified",
+      "before_sha256": "ced8e75ba2776490390cf5c22136c6622cf1ecf9e88b77ee823f78d76dd4b58d",
+      "after_sha256": "2aab7105d3320665ba11b17a5f6776226ee1de20ad6f6941ff4f661a5e4a773b"
+    },
+    {
+      "path": "toytree/drawing/src/__init__.py",
+      "change": "modified",
+      "before_sha256": "90578452dcafc9f447d1f725f2f7df7dff85988f61728be2e5affeb3e04c77f4",
+      "after_sha256": "82206d43ac18887c5dd31b4c6716ff74a60075ef3195b3d583fa751847afd912"
+    },
+    {
+      "path": "toytree/drawing/src/_tip_orientation.py",
+      "change": "removed",
+      "before_sha256": "464dc099c840e85366d0a5a84bd9a8efe9decd521fc0bc6deac2f2a48c8c8f14",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/axes/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "da2f9961296e9a3dd773cfd95ebc932e711b4ed1c53ee0b049132616b91db555"
+    },
+    {
+      "path": "toytree/drawing/src/axes/lifecycle.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0bc4c5a97b98de110735365fd35055f64408ff7a90da49d04b1f68e8bfcfe767"
+    },
+    {
+      "path": "toytree/drawing/src/axes/scale_axes.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "c57603a470c6f72bf62f660f03c94e8de9e7bf52438319c2dac04aa27bb70de0"
+    },
+    {
+      "path": "toytree/drawing/src/axes/scale_bar.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b716cb0705ab0f3e62d25d98008d4832a7bfc954ab3436ff5d77eae2c5ccdb85"
+    },
+    {
+      "path": "toytree/drawing/src/axes/setup_canvas.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0e38361bd38ab9e347a1949b00da2c3fc2561213394d475d77c0d9de86eee1f1"
+    },
+    {
+      "path": "toytree/drawing/src/axes/setup_grid.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "428e2f0cee9a6c896b29d53aab9bcf6c028a1989efe66df379ff1dc22f0ff70d"
+    },
+    {
+      "path": "toytree/drawing/src/draw/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d733e29d97d0b53762f75384f5919e0c2744a833011470f6df592bb49b91f82a"
+    },
+    {
+      "path": "toytree/drawing/src/draw/draw_cloudtree.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "c431f76c53d83d02d7b09a862ba24769aacf5f75d02b504a00b11100982b184a"
+    },
+    {
+      "path": "toytree/drawing/src/draw/draw_multitree.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7cc8f27212d8a7b2171b31ff7ebc7a21557fca15147b9047759dcf49bbbfaf39"
+    },
+    {
+      "path": "toytree/drawing/src/draw/draw_toytree.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "c85383dc2f3ecd4ebd21ac95423c87baa0c91ee5dc63fb82c60cbc7b0583afe2"
+    },
+    {
+      "path": "toytree/drawing/src/draw_cloudtree.py",
+      "change": "removed",
+      "before_sha256": "80d1098d1a1d25029c4a36dbd475d71efb41697c1aa5c27ac55f68889543f04a",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/draw_demography.py",
+      "change": "removed",
+      "before_sha256": "f0fbbcdc21ce4b46ce55612e06be968a577549e7d3f17c3fbb674145000da999",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/draw_multitree.py",
+      "change": "removed",
+      "before_sha256": "7f00652be6b8865c437524cecfb8253b2d11c0c4b2460f236c34a82438bb3cf5",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/draw_toytree.py",
+      "change": "removed",
+      "before_sha256": "077a986a6f0ebe479e4a914e5a529ea14c76bcaae8f07e70b35e3a34d52175bc",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/experimental/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d9c62cec68331889ea3da81376ca29a8e49c7758650843b7e88a6488cd800087"
+    },
+    {
+      "path": "toytree/drawing/src/experimental/draw_demography.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bc14bc6c7207eced29b421a4bd546ec73cc820a1e4faaebd84273d9c1fecfd37"
+    },
+    {
+      "path": "toytree/drawing/src/fixed_order.py",
+      "change": "removed",
+      "before_sha256": "53bf5c9a9ad84d9821d6465def8c8e3578aa19581d79b2739c3b80134b9320cc",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/geometry/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "74f41b7887ae0edeb669923e5d6d942af07ad0d375b038fde27a126f2339eda1"
+    },
+    {
+      "path": "toytree/drawing/src/geometry/_tip_orientation.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "464dc099c840e85366d0a5a84bd9a8efe9decd521fc0bc6deac2f2a48c8c8f14"
+    },
+    {
+      "path": "toytree/drawing/src/geometry/fixed_order.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "53bf5c9a9ad84d9821d6465def8c8e3578aa19581d79b2739c3b80134b9320cc"
+    },
+    {
+      "path": "toytree/drawing/src/geometry/path_edges.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6a6c4c2635ade887208d9bcf9c3c934a092e84b4041b4da7a98ca77227c12988"
+    },
+    {
+      "path": "toytree/drawing/src/geometry/root_stem.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "9e4e714fab93e34e39262cb925d2ee19f0227e5061739a1166e8a16e371aeb98"
+    },
+    {
+      "path": "toytree/drawing/src/geometry/tip_paths.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7316c44d6163421e8e4a13f8ce0ede5245e07f609f69dc02f37f341d639c34bc"
+    },
+    {
+      "path": "toytree/drawing/src/geometry/tip_slots.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "af087bb3bede8d5e85a25cdf3bd1ee540d6c41d2d88618468d45ece046dca52a"
+    },
+    {
+      "path": "toytree/drawing/src/mark_annotation.py",
+      "change": "removed",
+      "before_sha256": "c36607f9fcf7a20c1dbaa3fdc1c91b4542a8eca16f285d96f4a260a5944964ef",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/mark_annotation_key.py",
+      "change": "removed",
+      "before_sha256": "97a77430e76623bd61d212078eea38fbad448c19f7a61e2225433b81efdf8979",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/mark_pie.py",
+      "change": "removed",
+      "before_sha256": "fbb06319e6640e26ad52b5f96a7e9e6d74a941d3e5e4e520a7d822ec668be313",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/mark_polygon.py",
+      "change": "removed",
+      "before_sha256": "8b6266e8b98df4df6df89d049fd08dbfd762c9a03362d7f054426f934b1f8994",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/mark_toytree.py",
+      "change": "removed",
+      "before_sha256": "198f2eb79cf62c4458f2e6c6d3786b1fc5e9b62c3c749a2cebf23f0fc038612f",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/mark_tree_domain.py",
+      "change": "removed",
+      "before_sha256": "1eee06fa969da4a4d85ad6783cda813a7d01c56003e912742484684ae9491716",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/marks/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ae5d91db95bf8aaf46f17ce395f1b91d1f1a7c0e4901f0edbe167d09af50c521"
+    },
+    {
+      "path": "toytree/drawing/src/marks/mark_annotation.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "25daae8db39a749eac507ecfe4efcf5c40f6b8e36a85020619844c724ebeeff5"
+    },
+    {
+      "path": "toytree/drawing/src/marks/mark_annotation_key.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "97a77430e76623bd61d212078eea38fbad448c19f7a61e2225433b81efdf8979"
+    },
+    {
+      "path": "toytree/drawing/src/marks/mark_pie.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ea436e03139408d25ec163af99bc6561bb1bc63fa95842263fbfdd0d5f3f3da9"
+    },
+    {
+      "path": "toytree/drawing/src/marks/mark_polygon.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "8c9e18381d9659a963de47643d54c4ee4a3f1d5428776496d74ea0fc2bf30114"
+    },
+    {
+      "path": "toytree/drawing/src/marks/mark_tip_tracks.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "31b4dc57328981efc8181cddcaa8790368ccac01fa7c79587bfe138809acf3ef"
+    },
+    {
+      "path": "toytree/drawing/src/marks/mark_toytree.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "00e672bd450a039f04289d125beab127ef5e5b772db0ef4bdbbf8e2f9fe5526d"
+    },
+    {
+      "path": "toytree/drawing/src/marks/mark_tree_domain.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1eee06fa969da4a4d85ad6783cda813a7d01c56003e912742484684ae9491716"
+    },
+    {
+      "path": "toytree/drawing/src/path_edges.py",
+      "change": "removed",
+      "before_sha256": "5d330a29967c5135dc56bc270f1f5d2efffaccee4e770d6ba8f6ba5c1d6b0466",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/render/__init__.py",
+      "change": "modified",
+      "before_sha256": "b1263bc7738be1d007736e7f6b9157d585b7ea90093cc7b3eb5eeb793cc95af2",
+      "after_sha256": "254da0a7e17f150fb64fd2a8e4521ec5970455911417862c4cb7c8e5cd9829d2"
+    },
+    {
+      "path": "toytree/drawing/src/render/add_admixture_edge_xml.py",
+      "change": "removed",
+      "before_sha256": "5f4e01782fcdab71f9b15cd5abe840affc273c9aa5e963839672af53a1ab0b04",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/render/render_annotation.py",
+      "change": "modified",
+      "before_sha256": "a532b14b764fd1c3e10f2ae029bd0eaa3ed6d0387cd6cfd301643048e1704651",
+      "after_sha256": "17749284bada1643954ae8b290b8911e874d5062eaa7109499afb36258216257"
+    },
+    {
+      "path": "toytree/drawing/src/render/render_annotation_key.py",
+      "change": "modified",
+      "before_sha256": "4b1763a7d89f57c9b12e7e99f732f02fb7047311bda331192223b22aefcb1e13",
+      "after_sha256": "3d2db367447d6413087838c3afb79bca62e624c1bbe61e1977ea9a89a425c616"
+    },
+    {
+      "path": "toytree/drawing/src/render/render_pie.py",
+      "change": "modified",
+      "before_sha256": "6083af3bbfb0e1c8b5ad0816432e6fdaa4cb45b29d78229464d2c686d22398ee",
+      "after_sha256": "0cf3dcf9169c303be1964c428af7222057f10c318a19385cb43d2f69cf442e24"
+    },
+    {
+      "path": "toytree/drawing/src/render/render_text.py",
+      "change": "modified",
+      "before_sha256": "b2eaca78de44b08cdc8c5ab2fa31e5f382b56d9ee0a313d29be1efcafcbb2801",
+      "after_sha256": "f167e33f5a23dd355c340dd6af67e4f8b2f0cb4fa997ee4b3811acbf803ae6b3"
+    },
+    {
+      "path": "toytree/drawing/src/render/render_tip_tracks.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ea48b79ad1508ac22ca94511d10a5d712d78900c20e0a5cea27c7d9c5b4738d6"
+    },
+    {
+      "path": "toytree/drawing/src/render/render_tree.py",
+      "change": "modified",
+      "before_sha256": "bc20c49198cfd25c42e6e0403bedfb374602a860fe27e4c86130e9927511b2e9",
+      "after_sha256": "a246c7db7902eabd7112d9a3a6a77d613893f9f7d3e543151490c696c1bcf48a"
+    },
+    {
+      "path": "toytree/drawing/src/render/render_tree_domain.py",
+      "change": "modified",
+      "before_sha256": "2a848368c9283d9b83f77803089a6cc0be1e746247d8ea4619de994d9a5ba624",
+      "after_sha256": "06ffb36956c73d1ba7d98c007559e64903ede9a22969900b0ef2a47cd2b03d47"
+    },
+    {
+      "path": "toytree/drawing/src/render/svg_defs.py",
+      "change": "modified",
+      "before_sha256": "7574e0257301b391fbbdd92b238145f01f84d29f898842808ac46e8ebd1ca6d9",
+      "after_sha256": "a63f86e868b2fa7fee4ba20622ff281530676e72735e41bada63ec1156cda021"
+    },
+    {
+      "path": "toytree/drawing/src/root_stem.py",
+      "change": "removed",
+      "before_sha256": "9e4e714fab93e34e39262cb925d2ee19f0227e5061739a1166e8a16e371aeb98",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/scale_axes.py",
+      "change": "removed",
+      "before_sha256": "f063012f05960665e61d6175affc549cea2460802cc8691454827a253ef08da7",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/setup_canvas.py",
+      "change": "removed",
+      "before_sha256": "83aedd30b795a82f149188058f8ed1c27bdf485a749c777c96368ef8edd204d4",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/setup_grid.py",
+      "change": "removed",
+      "before_sha256": "8ac4b92e3ffed9deb0605049b53f81964058697e96000c566a1400a88aaeb155",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/validate_data.py",
+      "change": "removed",
+      "before_sha256": "1da9bd50b61de06597cf7663240ea528ddca38c48b06fe7032066575475e7f63",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/validate_edges.py",
+      "change": "removed",
+      "before_sha256": "231d2c627c2e891d337077dfceb91c7a85adf678a82a5316d0724303e72f191c",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/validate_node_labels.py",
+      "change": "removed",
+      "before_sha256": "b7e9e1b05a77358416f90a7d7c99b298809a12dbdb7c8b16252f67906be0be55",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/validate_nodes.py",
+      "change": "removed",
+      "before_sha256": "f1feb6cdcb92ad997fd2459ed1c4e8714a3bdb0ced605a951d025cd2f1bd4292",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/validate_style.py",
+      "change": "removed",
+      "before_sha256": "8cc9188e8c597f3115cde8aea78358165128188826c9bdc5591e76c598b7f468",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/validate_tips.py",
+      "change": "removed",
+      "before_sha256": "bac00788852f6326af6f90c36aa8cb155f683ebbd36597c9b49338bd89c9243c",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/validate_utils.py",
+      "change": "removed",
+      "before_sha256": "238463eae9fe99ca1b83a64b987430cb17f888b479373f29ca176c3dc4994170",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/drawing/src/validation/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f96a44f65c807d03ffb9fb5cb16548bee1bcbbc92bc6ce737c1e85a1e37a9121"
+    },
+    {
+      "path": "toytree/drawing/src/validation/validate_data.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "73dc8005ce22bc8cb8f2c5f1f9ba7c818b12793567ae348cc65f0252142d00dd"
+    },
+    {
+      "path": "toytree/drawing/src/validation/validate_edges.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "849354e521a955abca16baa0b5e00a7ffc4ec8c6fb7ecab57c5f1814824f89cb"
+    },
+    {
+      "path": "toytree/drawing/src/validation/validate_node_labels.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "9a259e76fecca8a0af8d31d9aa139d0f10107843ea2a3278eda97d4c68b6330a"
+    },
+    {
+      "path": "toytree/drawing/src/validation/validate_nodes.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d4a33964e6db1dfa82da6753b16067040e40cc3357f3873358007cf73677c356"
+    },
+    {
+      "path": "toytree/drawing/src/validation/validate_style.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "a5ad15affe0a905aba52c6d999f3587f1963b3ef3ae69d9d53ae133353a28c05"
+    },
+    {
+      "path": "toytree/drawing/src/validation/validate_tips.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b26eb1d3e24d87c406769a61096d2cf169d1811b17d1b5e7833513fb4801b75e"
+    },
+    {
+      "path": "toytree/drawing/src/validation/validate_utils.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "168ae6a0209a6d085c054c371f2d3c6c919a656a0a9279d8a8a435bb8fa87d25"
+    },
+    {
+      "path": "toytree/io/src/save.py",
+      "change": "modified",
+      "before_sha256": "ee274c7e1bb83434052e0205f6f7e61ee55d0fb41685f11cd79e33350078146f",
+      "after_sha256": "f6a32092b7d7e6ca2891b992b071909761694c1accd1cb2b3ab81385c15a881e"
+    },
+    {
+      "path": "toytree/layout/src/layout_circular.py",
+      "change": "modified",
+      "before_sha256": "41ce621eb90d04c8576326feb6dfa50d9b05092665831bff32192f2e79f958cf",
+      "after_sha256": "86de672e06d28bd5c83b6c0e5acd3a2962b1ec7f85d22755d0f8cd0470e7ae89"
+    },
+    {
+      "path": "toytree/style/__init__.py",
+      "change": "removed",
+      "before_sha256": "92421eea23ecdb61b76e124275eed06da6b8518a5be067e42eff9e750216eb98",
+      "after_sha256": null
+    },
+    {
+      "path": "validation/drawing_cleanup/README.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "380d8d372c352da19df11fa78f8f19f4063eceeffdae719e657fc85ede083c97"
+    },
+    {
+      "path": "validation/drawing_cleanup/clean-wheel.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2471b4909156e0deb7ae413b75e12339626ae204e57746e2456471bc20b961d2"
+    },
+    {
+      "path": "validation/drawing_cleanup/docs-build.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1160af38fc30221c597f4579d62d8ad540021a1bcff61f150bae0afde7d2be26"
+    },
+    {
+      "path": "validation/drawing_cleanup/installed-min.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "3c3b5c6efbe967bef365a924c69ffb31396e954a1fae36d3a2053fa946decdd9"
+    },
+    {
+      "path": "validation/drawing_cleanup/moves.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b43153596afe692702a4ee5fb2b1a11d3d78bda717b58c56fb256c162bc03195"
+    },
+    {
+      "path": "validation/drawing_cleanup/probe.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "5d1c9254fbee41ea60fa9c4fb695ca014cabd05058d6b574222ecb0e9ca32f54"
+    },
+    {
+      "path": "validation/drawing_cleanup/public_api.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "cf764f0cfc1e0d341a0dba5ac611493140edc81a9965a75a3664d5ea61635faf"
+    },
+    {
+      "path": "validation/drawing_cleanup/regression.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0ff63ce9a92cb7cf15204c29d26ecee1ce60fdfbf097d451b9e89622b235b11b"
+    },
+    {
+      "path": "validation/drawing_cleanup/results.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e30ee8036278047f45054d002c65d5b19ee257c17c1a8bc344d6bc1e4ebcefaf"
+    },
+    {
+      "path": "validation/drawing_cleanup/root-distance.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "96a2e25d28fc366038bfe227f67e278f881ed7b04bf990942b5085d46f19213b"
+    },
+    {
+      "path": "validation/drawing_cleanup/file_manifest.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": null
+    }
+  ]
+}

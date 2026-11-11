@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 import toytree
 
 
@@ -66,10 +68,10 @@ def test_draw_layout_u_is_up_not_unrooted() -> None:
     assert mark.layout == "u"
 
 
-def test_draw_unrooted_layout_from_un_prefix_and_unmatched() -> None:
-    """un-prefixed and unmatched layouts should map to unrooted."""
+def test_draw_unrooted_layout_from_un_prefix_and_reject_unmatched() -> None:
+    """Keep unrooted abbreviations but reject misspelled layouts."""
     tree = toytree.rtree.unittree(8, seed=5)
     _, _, mark_un = tree.draw(layout="un")
-    _, _, mark_other = tree.draw(layout="layout-not-recognized")
+    with pytest.raises(toytree.utils.ToytreeError, match="Unknown layout"):
+        tree.draw(layout="layout-not-recognized")
     assert mark_un.layout == "unrooted"
-    assert mark_other.layout == "unrooted"

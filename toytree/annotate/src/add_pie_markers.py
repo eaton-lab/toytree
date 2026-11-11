@@ -1,125 +1,179 @@
-#!/usr/bin/env python
+"""Add probability or proportion pies at nodes and branch midpoints."""
 
-"""Add Pie Chart Marks at nodes or edges."""
-
-from typing import Mapping, Optional, Sequence, TypeVar, Union
+from typing import Mapping, Sequence, TypeVar, Union
 
 import numpy as np
 import pandas as pd
 
-from toytree.annotate.src.add_edge_markers import get_edge_midpoints
-from toytree.annotate.src.checks import (
-    assert_tree_matches_mark,
-    get_last_toytree_mark_for_tree,
-)
+from toytree.annotate.src._shared.style import _annotation_numeric, _finite_number
+from toytree.annotate.src.add_edge_markers import _coerce_edge_mask, _coerce_edge_values
+from toytree.annotate.src.add_node_markers import _node_drawing, _node_mask
+from toytree.color import ToyColor
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
-from toytree.data._src.expand_node_mapping import expand_node_mapping
-from toytree.drawing import Cartesian, Mark
-from toytree.drawing.src.mark_pie import PieChartMark
 from toytree.data import get_color_mapped_values
+from toytree.data._src.expand_node_mapping import expand_node_mapping
 from toytree.data._src.metadata import metadata_from_data
-from toytree.drawing.src.validate_data import (
-    validate_mask,
-    validate_numeric,
-)
-from toytree.drawing.src.validate_utils import check_arr
+from toytree.drawing import Cartesian, Mark
+from toytree.drawing.src.axes.lifecycle import invalidate_cartesian_fit_cache
+from toytree.drawing.src.geometry.root_stem import annotation_count, edge_midpoints
+from toytree.drawing.src.marks.mark_pie import PieChartMark
+from toytree.drawing.src.validation.validate_data import validate_numeric
 
 Color = TypeVar("Color", str, tuple, np.ndarray)
-__all__ = [
-    "add_node_pie_markers",
-    "add_edge_pie_markers",
-]
+__all__ = ["add_node_pie_markers", "add_edge_pie_markers"]
 
 
-def validate_pie_data(
-    tree: ToyTree,
-    data: Union[np.ndarray, Sequence, Mapping],
-    mask: Optional[np.ndarray] = None,
-    # min_size: float = 1e-9,
-    # mask: np.ndarray = None,
-) -> np.ndarray:
-    """Return cleaned pie chart data.
+def validate_pie_data(tree, data, mask=None, *, size=None, ncategories=None):
+    """Validate finite nonnegative proportions on selected nodes or edges.
 
-    Checks pie chart data for correct shape and type, and that the row
-    values sum to 1.
-
-    Formats
-    -------
-    - 1-D array -> 2-D array
-    - 2-D array -> 2-D array sums to 1
+    Arrays retain index order. Mappings may omit unselected nodes. One
+    probability per row expands to (p, 1-p); rows are never renormalized.
     """
+    size = tree.nnodes if size is None else size
+    show = np.ones(size, dtype=bool) if mask is None else np.asarray(mask, dtype=bool)
+    if show.shape != (size,):
+        raise ValueError("pie mask must match the number of nodes or edges.")
     if isinstance(data, pd.Series):
         data = data.to_dict()
-
     if isinstance(data, Mapping):
         mapping = expand_node_mapping(tree, dict(data))
-        if mask is None and len(mapping) != tree.nnodes:
-            raise ValueError(
-                f"pie chart data dict must include all nnodes={tree.nnodes} "
-                f"when no mask is provided; found {len(mapping)} entries."
-            )
-        rows = []
+        rows = {}
         ncols = None
-        for node in tree:
-            if mask is not None and not mask[node._idx]:
-                rows.append(None)
-                continue
-            value = mapping.get(node)
+        for idx in np.flatnonzero(show):
+            value = mapping.get(tree[int(idx)])
             if value is None:
+                raise ValueError("pie data must include every selected node or edge.")
+            row = np.asarray(value, dtype=float)
+            if row.ndim == 0:
+                row = np.array([row.item(), 1 - row.item()])
+            if row.ndim != 1 or not row.size:
                 raise ValueError(
-                    "pie chart data dict is missing values for masked nodes. "
-                    "Provide values for all nodes included by the mask."
+                    "each pie must contain a one-dimensional probability vector."
                 )
-            if np.isscalar(value):
-                if value > 1:
-                    raise ValueError(
-                        "scalar pie chart values must be <= 1 to infer two categories."
-                    )
-                row = [value, 1 - value]
-            else:
-                row = list(value)
-            if ncols is None:
-                ncols = len(row)
-            rows.append(row)
-        if ncols is None:
-            raise ValueError("pie chart data dict contained no usable values.")
-        rows = [([np.nan] * ncols) if row is None else row for row in rows]
-        data = np.array(rows, dtype=float)
+            if ncols is not None and row.size != ncols:
+                raise ValueError("all pies must have the same number of categories.")
+            ncols = row.size
+            rows[idx] = row
+        if ncols is None and ncategories is None and mapping:
+            first = np.asarray(next(iter(mapping.values())), dtype=float)
+            ncols = 2 if first.ndim == 0 else first.size
+        arr = np.full((size, ncols or ncategories or 2), np.nan)
+        for idx, row in rows.items():
+            arr[idx] = row
     else:
-        data = np.array(data, dtype=float)
+        arr = np.asarray(data, dtype=float)
+        allowed = (size, tree.nnodes) if size == tree.nnodes - 1 else (size,)
+        if arr.ndim not in (1, 2) or arr.shape[0] not in allowed:
+            raise ValueError(f"pie data must have {size} rows in index order.")
+        arr = arr[:size].copy()
+        if arr.ndim == 1:
+            arr = np.column_stack([arr, 1 - arr])
+        if not arr.shape[1]:
+            raise ValueError("pie data must contain at least one category.")
+    selected = arr[show]
+    if not np.isfinite(selected).all() or (selected < 0).any():
+        raise ValueError("selected pie values must be finite and nonnegative.")
+    if not np.allclose(selected.sum(axis=1), 1, rtol=1e-7, atol=1e-8):
+        raise ValueError("selected pie rows must sum to 1.")
+    return arr
 
-    if mask is None:
-        assert data.min() >= 0, "negative values are not allowed in pie chart data."
+
+def _add_pies(
+    tree,
+    axes,
+    data,
+    size,
+    colors,
+    ostroke,
+    ostroke_width,
+    istroke,
+    istroke_width,
+    rotate,
+    mask,
+    xshift,
+    yshift,
+    *,
+    edge,
+):
+    """Share validated palettes and rendering controls across pie annotations."""
+    drawing = _node_drawing(tree, axes, xshift, yshift, None)
+    count = annotation_count(tree, drawing, mask, data, size) if edge else tree.nnodes
+    show = _coerce_edge_mask(tree, mask, count) if edge else _node_mask(tree, mask)
+    for name, val in (
+        ("ostroke_width", ostroke_width),
+        ("istroke_width", istroke_width),
+    ):
+        if _finite_number(val, name) < 0:
+            raise ValueError(f"{name} must be nonnegative.")
+    rotate = _finite_number(rotate, "rotate")
+    ToyColor(ostroke)
+    ToyColor(istroke)
+    feature = data if isinstance(data, str) else None
+    if feature is not None:
+        data = tree.get_node_data(feature)
+    metadata = metadata_from_data(data) or {}
+    labels = metadata.get("state_labels")
+    if labels is None and isinstance(data, pd.DataFrame):
+        labels = list(data.columns)
+    values = validate_pie_data(
+        tree,
+        data,
+        show,
+        size=count,
+        ncategories=None if labels is None else len(labels),
+    )
+    if labels is not None and len(labels) != values.shape[1]:
+        raise ValueError(
+            "pie state_labels must match the number of probability columns."
+        )
+    labels = list(range(values.shape[1])) if labels is None else list(labels)
+    if colors is None:
+        colors = "Set2" if edge else "Spectral"
+    if isinstance(colors, (list, tuple, np.ndarray)):
+        palette = np.array([ToyColor(c) for c in colors])
     else:
-        assert (
-            np.nanmin(data) >= 0
-        ), "negative values are not allowed in pie chart data."
-    assert data.shape[0] in (
-        tree.nnodes,
-        tree.nnodes - 1,
-    ), f"pie chart data must be shape (nnodes, nvalues), your data is {data.shape}."
-
-    # allow single value arrays in [0, 1] to represent two categories
-    if data.ndim == 1:
-        if data.max() > 1:
-            raise ValueError(
-                "1 dimensional array data for pie charts must be < 1 to "
-                "be expanded to 2 categories: (value, 1 - value)."
-            )
-        return np.column_stack([data, 1 - data])
-
-    # 2D arrays represent (ntips, ntraits) data.
+        palette_values = pd.Series(labels)
+        # Retain column order even when state names sort differently.
+        palette_values.attrs["metadata"] = {"state_labels": tuple(labels)}
+        palette = np.asarray(get_color_mapped_values(palette_values, colors))
+    if palette.ndim != 1 or len(palette) != values.shape[1]:
+        raise ValueError("colors must contain one color per pie category.")
+    if edge:
+        sizes = _coerce_edge_values(tree, "size", size, validate_numeric, count)
+        coords = edge_midpoints(drawing)[:count]
     else:
-        if mask is None:
-            assert np.allclose(
-                data.sum(axis=1), 1
-            ), "pie chart data row values must sum to 1."
-        else:
-            rowsum = np.nansum(data, axis=1)
-            rowsum = rowsum[mask]
-            assert np.allclose(rowsum, 1), "pie chart data row values must sum to 1."
-    return data
+        sizes = _annotation_numeric(tree, "size", size, count)
+        coords = drawing.ntable
+    if not show.any():
+        return None
+    mark = PieChartMark(
+        coordinates=coords[show],
+        data=values[show].copy(),
+        sizes=sizes[show].copy(),
+        colors=palette.copy(),
+        ostroke=ostroke,
+        ostroke_width=ostroke_width,
+        istroke=istroke,
+        istroke_width=istroke_width,
+        rotate=rotate,
+        xshift=xshift,
+        yshift=yshift,
+    )
+    categories = [str(label) for label in labels]
+    mark._toytree_source_tree = tree
+    mark._color_mapping = {
+        "categorical": True,
+        "categories": categories,
+        "values": np.array(categories),
+        "missing": np.zeros(len(categories), dtype=bool),
+        "colors": palette.copy(),
+        "feature": feature,
+    }
+    mark._legend_shape = "o"
+    axes.add_mark(mark)
+    invalidate_cartesian_fit_cache(axes)
+    return mark
 
 
 @add_subpackage_method(AnnotationAPI)
@@ -137,7 +191,7 @@ def add_node_pie_markers(
     mask: Union[bool, np.ndarray, tuple] = False,
     xshift: int = 0,
     yshift: int = 0,
-) -> Mark:
+) -> Mark | None:
     """Return a toyplot Mark of node pie markers added to a tree plot.
 
     This adds node markers to the rendered tree associated with ``tree``
@@ -148,6 +202,7 @@ def add_node_pie_markers(
     including categories with zero weight. State labels are read from feature
     or pandas metadata; unlabeled data use ``"0"``, ``"1"``, ... . The legend's
     ``labels`` argument can replace display names without changing their order.
+    Returns None when no nodes are selected.
 
     Parameters
     ----------
@@ -156,7 +211,9 @@ def add_node_pie_markers(
     data: numpy.ndarray, Sequence, Mapping, or str
         Array / sequence of shape (nnodes, ncategories) with rows summing to 1,
         or a mapping of node queries -> category weights. A str is treated
-        as a node feature name.
+        as a node feature name. Only selected rows must be finite,
+        nonnegative and sum to one. Unselected mapping entries may be omitted.
+        A one-dimensional array expands each value p to (p, 1-p).
     size: int or Sequence[int]
         Size of markers as single int or Sequence of ints, in px units.
     colors: None, str, tuple, or array, or Sequence
@@ -172,7 +229,9 @@ def add_node_pie_markers(
     rotate: int
         Rotate the starting point of the wedges.
     mask: bool, np.ndarray, or tuple
-        Node mask to hide/show some or all Nodes.
+        False shows all; None shows internal nodes (and the root for node
+        pies); True hides all. Boolean arrays use True to show an entry.
+        Tuples select (tips, internal, root).
     xshift: int
         Shift marker horizontally by px units (+=right, -=left).
     yshift: int
@@ -195,84 +254,22 @@ def add_node_pie_markers(
     >>>     istroke_width=0.75, istroke="black", rotate=-45,
     >>> )
     """
-    # get mark for coordinates on plotted tree.
-    mark = get_last_toytree_mark_for_tree(axes, tree)
-    assert_tree_matches_mark(tree, mark)
-
-    # get mask
-    mask = validate_mask(tree, style={"node_mask": mask})
-
-    # Retain the feature's declared tuple order before converting to arrays.
-    # Unlabeled inputs continue using positional category identities.
-    feature = data if isinstance(data, str) else None
-
-    # check and cleanup data input.
-    # TODO: option to collapse categories below a minimum percentage
-    if isinstance(data, str):
-        data = tree.get_node_data(data, missing=float("nan"))
-    feature_metadata = metadata_from_data(data) or {}
-    state_labels = feature_metadata.get("state_labels")
-    data = validate_pie_data(tree, data, mask=mask)
-    if state_labels is not None and len(state_labels) != data.shape[1]:
-        raise ValueError("pie state_labels must match the number of probability columns.")
-
-    # expand colormap to an array of colors
-    if colors is None:
-        colors = "Spectral"
-    if isinstance(colors, (tuple, list, np.ndarray)):
-        pass
-    else:
-        palette_values = range(data.shape[1])
-        if state_labels is not None:
-            palette_values = pd.Series(state_labels)
-            palette_values.attrs["metadata"] = {"state_labels": state_labels}
-        colors = get_color_mapped_values(palette_values, colors)
-
-    # ensure conversion of colors to array type and size=ncategories
-    colors = check_arr(
-        values=colors,
-        label="colors (pie chart category colors)",
-        size=data.shape[1],
-        ctype=np.void,
+    return _add_pies(
+        tree,
+        axes,
+        data,
+        size,
+        colors,
+        ostroke,
+        ostroke_width,
+        istroke,
+        istroke_width,
+        rotate,
+        mask,
+        xshift,
+        yshift,
+        edge=False,
     )
-    sizes = validate_numeric(tree, key="size", size=tree.nnodes, style={"size": size})[
-        mask
-    ]
-
-    # mask some Nodes
-    data = data[mask, :]
-    coords = mark.ntable[mask, :]
-
-    # plot edge markers as scatterplot markers (see render_pie.py)
-    mark = PieChartMark(
-        coordinates=coords,
-        data=data,
-        sizes=sizes,
-        colors=colors,
-        ostroke=ostroke,
-        ostroke_width=ostroke_width,
-        istroke=istroke,
-        istroke_width=istroke_width,
-        rotate=rotate,
-        xshift=xshift,
-        yshift=yshift,
-    )
-    # Save one mapping entry per category, rather than per node or wedge.
-    # This keeps every category in the legend even if masking or zero weights
-    # make it absent from the visible pies. Copy the palette to retain its order.
-    categories = [str(value) for value in (state_labels if state_labels is not None else range(len(colors)))]
-    mark._toytree_source_tree = tree
-    mark._color_mapping = {
-        "categorical": True,
-        "categories": categories,
-        "values": np.array(categories),
-        "missing": np.zeros(len(categories), dtype=bool),
-        "colors": colors.copy(),
-        "feature": feature,
-    }
-    mark._legend_shape = "o"
-    axes.add_mark(mark)
-    return mark
 
 
 @add_subpackage_method(AnnotationAPI)
@@ -290,11 +287,16 @@ def add_edge_pie_markers(
     mask: Union[bool, np.ndarray, tuple] = False,
     xshift: int = 0,
     yshift: int = 0,
-) -> Mark:
+) -> Mark | None:
     """Return a toyplot Mark of edge pie markers added to a tree plot.
 
     This adds edge pie chart markers to the rendered tree associated
-    with ``tree`` on the Cartesian axes.
+    with ``tree`` on the Cartesian axes. All non-root child edges are
+    eligible, including both root-adjacent branches. Arrays may have nnodes
+    or nnodes - 1 rows. A visible stem uses its midpoint and requires an
+    explicitly enabled root mask and a supplied root data row. Category order and colors
+    are retained for add_legend_from_annotation_marker. Returns None when
+    no edges are selected.
 
     Parameters
     ----------
@@ -303,7 +305,9 @@ def add_edge_pie_markers(
     data: numpy.ndarray, Sequence, Mapping, or str
         Array / sequence of shape (nnodes, ncategories) with rows summing to 1,
         or a mapping of node queries -> category weights. A str is treated
-        as a node feature name.
+        as a node feature name. Only selected rows must be finite,
+        nonnegative and sum to one. Unselected mapping entries may be omitted.
+        A one-dimensional array expands each value p to (p, 1-p).
     size: int or Sequence[int]
         Size of markers as single int or Sequence of ints, in px units.
     colors: None, str, tuple, or array, or Sequence
@@ -319,7 +323,9 @@ def add_edge_pie_markers(
     rotate: int
         Rotate the starting point of the wedges.
     mask: bool, np.ndarray, or tuple
-        Node mask to hide/show some or all Nodes.
+        False shows all; None shows internal nodes (and the root for node
+        pies); True hides all. Boolean arrays use True to show an entry.
+        Tuples select (tips, internal, root).
     xshift: int
         Shift marker horizontally by px units (+=right, -=left).
     yshift: int
@@ -342,89 +348,19 @@ def add_edge_pie_markers(
     >>>     istroke_width=0.75, istroke="black", rotate=-45,
     >>> )
     """
-    # get mark for coordinates on plotted tree.
-    mark = get_last_toytree_mark_for_tree(axes, tree)
-    assert_tree_matches_mark(tree, mark)
-
-    # get coordinates of all real edges
-    nedges = tree.nnodes - 2 if tree.is_rooted() else tree.nnodes - 1
-    # coords = _get_edge_midpoints(tree, mark.ntable, mark.layout, mark.edge_type)
-    coords = get_edge_midpoints(mark.etable, mark.ntable, mark.layout, mark.edge_type)
-
-    full_mask = validate_mask(tree, style={"node_mask": mask})
-    mask = full_mask[:nedges]
-
-    # validate data.
-    # TODO: option to collapse categories below a minimum percentage
-    if isinstance(data, str):
-        data = tree.get_node_data(data, missing=float("nan"))
-    data = validate_pie_data(tree, data, mask=full_mask)
-
-    # expand colormap to ncolor (note: not nedges)
-    if colors is None:
-        colors = "Set2"
-    if isinstance(colors, (tuple, list, np.ndarray)):
-        pass
-    else:
-        colors = get_color_mapped_values(range(data.shape[1]), colors)
-
-    # ensure conversion of colors to array type and size=ncategories
-    colors = check_arr(
-        values=colors,
-        label="colors (pie chart category colors)",
-        size=data.shape[1],
-        ctype=np.void,
+    return _add_pies(
+        tree,
+        axes,
+        data,
+        size,
+        colors,
+        ostroke,
+        ostroke_width,
+        istroke,
+        istroke_width,
+        rotate,
+        mask,
+        xshift,
+        yshift,
+        edge=True,
     )
-
-    # mask some Nodes
-    data = data[:nedges][mask, :]
-    sizes = validate_numeric(tree, key="size", size=tree.nnodes, style={"size": size})[
-        :nedges
-    ][mask]
-
-    coords = coords[:nedges][mask, :]
-
-    # plot edge markers as scatterplot markers
-    mark = PieChartMark(
-        coordinates=coords,
-        data=data,
-        sizes=sizes,
-        colors=colors,
-        ostroke=ostroke,
-        ostroke_width=ostroke_width,
-        istroke=istroke,
-        istroke_width=istroke_width,
-        rotate=rotate,
-        xshift=xshift,
-        yshift=yshift,
-    )
-    axes.add_mark(mark)
-    return mark
-
-
-if __name__ == "__main__":
-    import toytree
-
-    tree = toytree.rtree.unittree(6, seed=123)
-    canvas, axes, m0 = tree.draw()
-    # generate random pie-like (proportion) data array
-    import numpy as np
-
-    ncategories = 3
-    arr = np.random.random(size=(tree.nnodes, ncategories))
-    arr = (arr.T / arr.sum(axis=1)).T
-
-    # add pie charts to all internal Nodes
-    tree.annotate.add_node_pie_markers(
-        axes=axes,
-        data=arr,
-        size=20,
-        mask=False,
-        istroke_width=0.75,
-        istroke="black",
-        rotate=0,
-        colors="Greys",
-    )
-
-    # Backwards-compatible aliases with warnings
-    toytree.utils.show(canvas)
