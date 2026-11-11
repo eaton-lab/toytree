@@ -1,0 +1,18 @@
+{
+  "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "measured_python": "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "timestamp": "2026-10-09T23:39:50.256445+00:00",
+  "git_head": "26be26c61729325e8f555997475b06d639ef7ab2",
+  "working_tree": "contains pre-existing changes",
+  "sha256": {
+    "toytree/core/tree.py": "57076195ba2b56de10674644a1944fa99197da930077221af8ea934305cc8047",
+    "toytree/core/node.py": "c2dbdb141c68b4e56197f90b13ec0086025e4130f68a81c624665e7744cefce6",
+    "toytree/mod/_src/mod_topo.py": "cfae9caa2d7c984ff924b316694b9fed34f7b851f67a57f76e2c8eb0297c4b2a",
+    "toytree/mod/_src/root_unroot.py": "d12c69d0dafde25f47222fc438cbeba1090a84cf58d1e86133068cc4843b9190",
+    "validation/tree_update/reference.json": "ee7185c29350f9f7dcbbcb2f5d243af6d07abf222fd857aa87445b1b433fe260"
+  }
+}

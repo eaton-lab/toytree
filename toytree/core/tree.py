@@ -430,8 +430,18 @@ class ToyTree(metaclass=ToyTreeMeta):
         heights = [i._height for i in self[: self.ntips]]
         return np.allclose(heights, 0.0, atol=tol)
 
+    def __deepcopy__(self, memo):
+        """Copy nodes without recursion proportional to tree depth."""
+        from toytree.core._copy import copy_tree
+
+        return copy_tree(self, memo)
+
     def copy(self) -> ToyTree:
-        """Return a deepcopy of the ToyTree."""
+        """Return an independent tree, deeply copying mutable features.
+
+        Structural copying is iterative; nested custom feature objects retain
+        Python's usual deepcopy behavior. Node order and cached values persist.
+        """
         return deepcopy(self)
 
     #####################################################
@@ -490,6 +500,9 @@ class ToyTree(metaclass=ToyTreeMeta):
         idxorder traversal is used to fill the ToyTree._idx_dict to
         make Nodes easily indexable. While doing this it also calculates
         Node heights and spacing (_x) and counts nnodes and ntips.
+        Parent links are checked before any cached values change. This is
+        a cache refresh, not a comprehensive graph validator; duplicate
+        sibling entries are not checked. Invalid parent links raise ToytreeError.
 
         If a topology has been modified then idx labels must be
         updated. This function is called by all internal `toytree.mod`
@@ -497,61 +510,39 @@ class ToyTree(metaclass=ToyTreeMeta):
         rotate, etc) but not if users modify Nodes adhoc. This is why
         Node objects are immutable.
         """
-        # clear depth counters used to get heights during traversal
-        # Node hashes depend on mutable display metadata, so use object ids for
-        # temporary traversal bookkeeping. This also prevents the collision
-        # cascade among newly constructed Nodes whose idx values are all -1.
-        depths = {id(self.treenode): 0.0}
+        # Cheap parent-link guards prevent invalid paths and cycles without
+        # maintaining a visited-node set on every refresh.
+        root = self.treenode
+        if not isinstance(root, Node) or root._up is not None:
+            raise ToytreeError("Tree root must be a Node with no parent.")
+        pending = [(root, 0.0)]
+        outer_stack = []
+        inner_stack = []
+        max_depth = 0.0
+        while pending:
+            node, depth = pending.pop()
+            if depth > max_depth:
+                max_depth = depth
+            children = node._children
+            (inner_stack if children else outer_stack).append((node, depth))
+            # Right-first depth-first traversal, reversed below to retain
+            # left-to-right tips followed by internal nodes in postorder.
+            for child in children:
+                if child._up is not node:
+                    raise ToytreeError("Tree child has an inconsistent parent pointer.")
+                pending.append((child, depth + child._dist))
 
-        # queue starts with root children, and stack starts with root.
-        queue = list(self.treenode._children)
-
-        # start w/ root on stack, as either an inner or a tip.
-        if queue:
-            inner_stack = [self.treenode]
-            outer_stack = []
-        else:
-            inner_stack = []
-            outer_stack = [self.treenode]
-
-        # traverse left then right subtrees to fill and pull from queue
-        while queue:
-            # get node from start of queue to proceed levelorder
-            node = queue.pop()
-
-            # set depth of this node from the root
-            depths[id(node)] = depths[id(node._up)] + node._dist
-
-            # if leaf add to output stack and update farthest depth
-            if node.is_leaf():
-                outer_stack.append(node)
-            else:
-                inner_stack.append(node)
-
-            # add node's children to the queue (left child on end)
-            queue.extend(node._children)
-
-        # get max_depth from root, height is measured relative to this.
-        max_depth = max(depths.values())
-
-        # clear idx cache and counter to be filled next
-        idx = 0
         self._idx_dict.clear()
-
-        # return nodes in reverse order they were added to stack
-        while outer_stack:
-            node = outer_stack.pop()
-            node._height = max_depth - depths[id(node)]
+        idx = 0
+        for node, depth in reversed(outer_stack):
+            node._height = max_depth - depth
             node._x = idx
             node._idx = idx
             self._idx_dict[idx] = node
             idx += 1
         self.ntips = idx
-
-        # return internal nodes, or just root if only a single Node.
-        while inner_stack:
-            node = inner_stack.pop()
-            node._height = max_depth - depths[id(node)]
+        for node, depth in reversed(inner_stack):
+            node._height = max_depth - depth
             node._x = sum(i._x for i in node._children) / len(node._children)
             node._idx = idx
             self._idx_dict[idx] = node

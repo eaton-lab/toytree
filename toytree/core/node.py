@@ -38,7 +38,6 @@ import math
 import sys
 import warnings
 from collections import deque
-from copy import deepcopy
 from functools import total_ordering
 from typing import Iterator, List, Optional, Tuple, Union  # Set, Any
 
@@ -252,10 +251,15 @@ class Node:
         r"""Return a deepcopy of this Node (and its connected Nodes).
 
         All connected Nodes (ancestral and descendant) are also copied
-        and the can be referenced from the returned Node. The Node
+        and they can be referenced from the returned Node. The Node
         that calls .copy() can optionally be detached from its
         ancestors and returned as the root of its subtree. This is
-        slightly faster since only descendant Nodes are copied.
+        faster since only descendant Nodes are structurally copied. Copying
+        never temporarily detaches the source. Mutable custom features are
+        deep-copied with shared references preserved; features referencing
+        objects outside the subtree can cause those objects to be copied too.
+        Tree depth does not consume Python recursion, but arbitrary nested
+        feature objects retain their usual deepcopy behavior.
 
                 4   when .copy called from Node 3   n4
                / \    all connected Nodes are       / \
@@ -282,30 +286,15 @@ class Node:
         >>> cnode = node.copy(detach=True)
         >>> subtree = toytree.tree(cnode)
         """
-        # return a deepcopy of this Node and its descendants detached
-        # from any ancestor Nodes.
-        if detach:
-            # save connection to ancestors and remove it from this Node
-            saved_connection = self.up
-            self._up = None
-            # create deepcopy of this Node and descendants (not ancestors)
-            copied_node = deepcopy(self)
-            # restore connection to ancestors for the original Node
-            self._up = saved_connection
-            return copied_node
+        from toytree.core._copy import copy_node_graph
 
-        # get connected root Node
-        treenode = self.get_treenode()
+        return copy_node_graph(self, {}, detach=detach)
 
-        # make a deepcopy of root, otherwise only nested are copied.
-        # TODO: is it still necessary to do this?
-        copied_treenode = deepcopy(treenode)
+    def __deepcopy__(self, memo):
+        """Copy connected nodes iteratively, preserving feature ownership."""
+        from toytree.core._copy import copy_node_graph
 
-        # find focal node to be returned
-        for node in copied_treenode.traverse():
-            if (node.idx == self.idx) and (node.name == self.name):
-                return node
-        raise TreeNodeError("copy failed, tree structure is broken.")
+        return copy_node_graph(self, memo)
 
     #################################################
     # DUNDERS
@@ -406,7 +395,7 @@ class Node:
         """
         # get parent node
         grandparent = self.up
-        if not grandparent:
+        if grandparent is None:
             print(
                 "cannot delete root Node. It was retained as a unary node",
                 file=sys.stderr,
@@ -468,7 +457,7 @@ class Node:
         >>> node = tree.get_mrca_node('1', '2')
         >>> subtree_node = node._detach()
         """
-        if self._up:
+        if self._up is not None:
             self._up._children = self.get_sisters()
             self._up = None
         return self
