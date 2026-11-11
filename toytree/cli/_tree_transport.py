@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 TEXT_TREE_SUFFIXES = frozenset({".nwk", ".newick", ".tre", ".tree", ".nex", ".nexus"})
 BINARY_TREE_MAGIC_V1 = b"TOYTREE_BIN_V1\n"
-BINARY_TREE_MAGIC = b"TOYTREE_BIN_V2\n"
+BINARY_TREE_MAGIC = b"TOYTREE_BIN_V3\n"
 
 
 def resolve_input_arg(input_arg: str | None) -> str:
@@ -60,52 +60,10 @@ def _bytes_look_like_text_tree(data: bytes) -> bool:
     return bool(stripped) and stripped[0:1] in (b"(", b"[", b"#")
 
 
-def is_binary_tree_payload(data: bytes) -> bool:
-    """Return True when bytes are in toytree CLI binary transport format."""
-    return data.startswith((BINARY_TREE_MAGIC, BINARY_TREE_MAGIC_V1))
 
 
-def serialize_tree_binary(tree: "ToyTree") -> bytes:
-    """Return a versioned binary payload for CLI tree transport.
-
-    Notes
-    -----
-    V2 stores the root Node and feature metadata, avoiding the full ToyTree
-    API object graph. Readers also accept V1 root-only payloads.
-    """
-    payload = pickle.dumps({"root": tree.treenode, "feature_metadata": tree.feature_metadata}, protocol=pickle.HIGHEST_PROTOCOL)
-    return BINARY_TREE_MAGIC + payload
 
 
-def deserialize_tree_binary(data: bytes) -> "ToyTree":
-    """Return a ``ToyTree`` from binary payload bytes."""
-    from toytree.core.node import Node
-    from toytree.core.tree import ToyTree
-
-    if not is_binary_tree_payload(data):
-        raise ToytreeError("binary payload is not in toytree transport format.")
-    legacy = data.startswith(BINARY_TREE_MAGIC_V1)
-    raw_payload = data[len(BINARY_TREE_MAGIC_V1 if legacy else BINARY_TREE_MAGIC) :]
-    if not raw_payload:
-        raise ToytreeError("binary payload is empty.")
-    try:
-        node = pickle.loads(raw_payload)
-    except Exception as exc:
-        raise ToytreeError("could not decode binary tree payload.") from exc
-    metadata = {}
-    if not legacy:
-        if not isinstance(node, dict) or not isinstance(node.get("feature_metadata"), dict):
-            raise ToytreeError("binary V2 payload must contain root and feature_metadata.")
-        metadata = node["feature_metadata"]
-        if not all(isinstance(key, str) for key in metadata):
-            raise ToytreeError("binary feature metadata keys must be strings.")
-        node = node.get("root")
-    if not isinstance(node, Node):
-        raise ToytreeError("binary payload does not contain a Node tree object.")
-    from toytree.data._src.metadata import validate_metadata
-    tree = ToyTree(node)
-    tree._feature_metadata = {key: validate_metadata(value) for key, value in metadata.items()}
-    return tree
 
 
 def _select_tree_index(
@@ -114,7 +72,7 @@ def _select_tree_index(
 ) -> "ToyTree":
     """Return one tree, optionally selecting from a parsed ``MultiTree``."""
     from toytree.core.multitree import MultiTree
-    from toytree.io.src.parse import _warn_multiple_trees
+    from toytree.io.src.trees.parse import _warn_multiple_trees
 
     if isinstance(tree, MultiTree):
         if tree_index is None:
@@ -145,7 +103,7 @@ def _parse_tree_from_bytes(
     prefer_text: bool = False,
 ) -> "ToyTree | MultiTree":
     """Parse bytes as binary transport payload or text tree data."""
-    from toytree.io.src.parse import parse_tree_object
+    from toytree.io.src.trees.parse import parse_tree_object
 
     if prefer_text:
         try:
@@ -200,7 +158,7 @@ def read_tree_auto(
     tree_index: int | None = None,
 ) -> "ToyTree":
     """Read tree from CLI input, auto-detecting binary or text for stdin/path."""
-    from toytree.io.src.parse import parse_tree_object
+    from toytree.io.src.trees.parse import parse_tree_object
 
     stripped = input_arg.strip()
 
@@ -287,7 +245,7 @@ def write_tree_output(
         return
 
     kwargs = dict(newick_write_kwargs or {})
-    from toytree.io.src.writer import write as write_newick
+    from toytree.io.src.trees.writer import write as write_newick
 
     newick = write_newick(tree, None, features=features, **kwargs)
     if output:
@@ -295,3 +253,7 @@ def write_tree_output(
     else:
         sys.stdout.write(newick + "\n")
         sys.stdout.flush()
+
+from toytree.io.src.transport.binary import (
+    is_binary_tree_payload, serialize_tree_binary, deserialize_tree_binary,
+)

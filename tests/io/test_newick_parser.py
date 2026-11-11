@@ -7,7 +7,7 @@ from __future__ import annotations
 import pytest
 
 import toytree
-from toytree.io.src.newick import meta_parser, parse_newick_string_custom
+from toytree.io.src.trees.newick import meta_parser, parse_newick_string_custom
 from toytree.utils import ToytreeError
 
 
@@ -25,7 +25,7 @@ def test_parse_internal_names_and_distances() -> None:
     assert tree.ntips == 3
     assert list(tree.get_node_data("name")[-2:]) == ["A", "B"]
     assert all(tree.get_node_data("dist")[:-1] == 2.0)
-    assert tree.treenode.dist == 0.0
+    assert tree.treenode.dist == 2.0
 
 
 def test_parse_edge_metadata_marks_edge_features() -> None:

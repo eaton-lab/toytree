@@ -800,7 +800,7 @@ def infer_ancestral_states_discrete_ctmc(
             data=prob_mapping,
             metadata={
                 "state_labels": result.state_labels,
-                "value_kind": "probabilities",
+                "type": "probabilities",
             },
             inplace=True,
         )
@@ -818,7 +818,7 @@ def infer_ancestral_states_discrete_ctmc(
         f"{trait_name}_anc": {"state_labels": result.state_labels},
         f"{trait_name}_anc_posterior": {
             "state_labels": result.state_labels,
-            "value_kind": "probabilities",
+            "type": "probabilities",
         },
     }
     return {"model_fit": result, "data": df}

@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.cli._tree_transport import (
+from toytree.io.src.transport.binary import (
     BINARY_TREE_MAGIC_V1,
     deserialize_tree_binary,
     serialize_tree_binary,
@@ -23,17 +23,17 @@ def tree():
 
 def test_single_feature_metadata_roundtrip_and_copy(tree):
     """Copies and pandas transfers preserve independent metadata."""
-    metadata = {"state_labels": ("wet", "dry"), "description": ["habitat"]}
+    metadata = {"state_labels": ("wet", "dry"), "notes": {"description": ["habitat"]}}
     series = pd.Series(["wet", "dry", "wet"], index=["a", "b", "c"], name="X")
     result = tree.set_node_data("X", series, metadata=metadata)
     assert "X" not in tree.features
-    metadata["description"].append("changed")
+    metadata["notes"]["description"].append("changed")
     fetched = result.get_tip_data("X")
-    assert fetched.attrs["metadata"]["description"] == ["habitat"]
+    assert fetched.attrs["metadata"]["notes"]["description"] == ["habitat"]
     copied = tree.set_node_data("X", fetched)
     assert copied.feature_metadata == result.feature_metadata
     inspection = copied.feature_metadata
-    inspection["X"]["description"].append("other")
+    inspection["X"]["notes"]["description"].append("other")
     assert copied.feature_metadata == result.feature_metadata
     cloned = copied.copy()
     cloned.set_node_data("X", metadata={}, inplace=True)
@@ -46,13 +46,13 @@ def test_dataframe_transfer_rename_column_extraction_and_clear(tree):
     source = tree.set_node_data(
         "X", {"a": "wet", "b": "dry"}, metadata={"state_labels": ("wet", "dry")}
     )
-    source = source.set_node_data("mass", default=2, metadata={"units": "g"})
+    source = source.set_node_data("mass", default=2, metadata={"notes": {"units": "g"}})
     frame = source.get_node_data(["X", "mass"])
     result = tree.set_node_data_from_dataframe(
         frame, query_column="index", table_headers=["habitat", "weight"]
     )
     assert result.feature_metadata["habitat"] == source.feature_metadata["X"]
-    assert result.feature_metadata["weight"] == {"units": "g"}
+    assert result.feature_metadata["weight"] == {"notes": {"units": "g"}}
     extracted = tree.set_node_data("X", frame["X"])
     assert extracted.feature_metadata["X"] == source.feature_metadata["X"]
     result = result.set_node_data_from_dataframe(
@@ -74,7 +74,10 @@ def test_categorical_dtype_import_retains_unobserved_categories(tree):
     result = tree.set_node_data_from_dataframe(
         pd.DataFrame({"X": column}), query_column="index"
     )
-    assert result.feature_metadata["X"]["state_labels"] == ("dry", "wet", "unknown")
+    assert result.feature_metadata["X"] == {
+        "state_labels": ("dry", "wet", "unknown"),
+        "type": "categorical",
+    }
 
 
 @pytest.mark.parametrize("inplace", [False, True])
@@ -97,7 +100,7 @@ def test_failed_dataframe_update_is_atomic(tree, inplace):
 
 def test_tuple_dataframe_import_and_posterior_relabel_guard(tree):
     """Tuple imports preserve labels; partial updates cannot relabel retained rows."""
-    metadata = {"state_labels": ("wet", "dry"), "value_kind": "probabilities"}
+    metadata = {"state_labels": ("wet", "dry"), "type": "probabilities"}
     frame = pd.DataFrame({"p": [(0.2, 0.8), (1.0, 0.0)]}, index=["a", "b"])
     result = tree.set_node_data_from_dataframe(
         frame, query_column="index", metadata={"p": metadata}
@@ -122,7 +125,7 @@ def test_invalid_probability_values_leave_tree_unchanged(tree, value):
         tree.set_node_data(
             "p",
             {"a": value},
-            metadata={"state_labels": ("a", "b"), "value_kind": "probabilities"},
+            metadata={"state_labels": ("a", "b"), "type": "probabilities"},
             inplace=True,
         )
     assert "p" not in tree.features
@@ -164,14 +167,14 @@ def test_removal_and_topology_operations_preserve_feature_metadata(tree):
 
 
 def test_binary_metadata_roundtrip_and_legacy_reader(tree):
-    """V2 carries tuple labels and V1 root-only payloads remain readable."""
+    """V3 carries tuple labels and V1 root-only payloads remain readable."""
     tree = tree.set_node_data(
         "p",
         default=(0.2, 0.8),
-        metadata={"state_labels": ("wet", "dry"), "value_kind": "probabilities"},
+        metadata={"state_labels": ("wet", "dry"), "type": "probabilities"},
     )
     payload = serialize_tree_binary(tree)
-    assert payload.startswith(b"TOYTREE_BIN_V2\n")
+    assert payload.startswith(b"TOYTREE_BIN_V3\n")
     restored = deserialize_tree_binary(payload)
     assert restored.feature_metadata == tree.feature_metadata
     assert restored[0].p == tree[0].p
@@ -195,15 +198,17 @@ def test_renaming_does_not_borrow_another_columns_metadata(tree):
 
 def test_explicit_metadata_replaces_carried_and_retained_entries(tree):
     """Explicit metadata wins without retaining unrelated old descriptive keys."""
-    tree = tree.set_node_data("X", default="wet", metadata={"description": "old"})
+    tree = tree.set_node_data(
+        "X", default="wet", metadata={"notes": {"description": "old"}}
+    )
     incoming = pd.Series(["wet"], index=["a"])
-    incoming.attrs["metadata"] = {"description": "carried"}
+    incoming.attrs["metadata"] = {"notes": {"description": "carried"}}
     result = tree.set_node_data(
         "X", incoming, metadata={"state_labels": ("wet", "dry")}
     )
     assert result.feature_metadata["X"] == {"state_labels": ("wet", "dry")}
     assert tree.set_node_data("X", incoming).feature_metadata["X"] == {
-        "description": "carried"
+        "notes": {"description": "carried"}
     }
 
 

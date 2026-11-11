@@ -27,7 +27,6 @@ from typing import (
     Literal,
     Mapping,
     Sequence,
-    Set,
     TextIO,
     Tuple,
     TypeAlias,
@@ -91,12 +90,13 @@ _TOYTREE_METHOD_MODULES = (
     "toytree.data._src",
     "toytree.enum.src",
     "toytree.mod._src",
-    "toytree.io.src.writer",
+    "toytree.io.src.trees.writer",
 )
 _TOYTREE_METHOD_MODULES_BY_ATTR = {
     "get_node_data": "toytree.data._src.get_node_data",
     "get_tip_data": "toytree.data._src.get_node_data",
     "set_node_data": "toytree.data._src.set_node_data",
+    "load_data": "toytree.data._src.load_data",
     "set_node_data_from_dataframe": "toytree.data._src.set_node_data",
     "relabel": "toytree.data._src.relabel",
     "get_color_mapped_feature": "toytree.data._src.map_colors",
@@ -205,7 +205,6 @@ class ToyTree(metaclass=ToyTreeMeta):
         self.treenode = treenode
         self.nnodes: int = 0
         self.ntips: int = 0
-        self.edge_features: Set = set(("dist", "support"))
         self._feature_metadata: dict = {}
         self._idx_dict: Dict[int, Node] = {}
         """Private dict mapping Node idx labels to Node instances."""
@@ -364,13 +363,40 @@ class ToyTree(metaclass=ToyTreeMeta):
         return defaults + tuple(sorted(feats))
 
     @property
+    def edge_features(self):
+        """Live set-like view of edge associations in feature metadata.
+
+        dist/support are mandatory. Assignment and set mutations update custom
+        ownership only; there is no separately stored edge registry.
+        """
+        from toytree.data._src.metadata.ownership import EdgeFeatureView
+
+        return EdgeFeatureView(self)
+
+    @edge_features.setter
+    def edge_features(self, values):
+        self.edge_features.replace(values)
+
+    def __setstate__(self, state):
+        """Restore current trees and migrate legacy ownership/descriptive tags."""
+        from toytree.data._src.metadata import restore_metadata
+
+        state = dict(state)
+        edges = state.pop("edge_features", ())
+        metadata = state.pop("_feature_metadata", {})
+        self.__dict__.update(state)
+        self._feature_metadata = {}
+        restore_metadata(self, metadata, legacy=True, edge_features=edges)
+
+    @property
     def feature_metadata(self) -> dict:
         """Return a defensive copy of metadata keyed by node feature name.
 
         Set metadata through set_node_data or set_node_data_from_dataframe.
         State labels describe categorical values or probability tuple positions;
-        descriptive fields may include units and provenance. Copies and native
-        binary transport preserve metadata; text tree formats do not.
+        descriptive fields belong under notes and do not control calculations.
+        Copies and native transport preserve metadata. Text output preserves
+        schemas when write(include_metadata=True) is requested.
         Direct Node attribute assignment bypasses metadata validation.
         """
         return deepcopy(getattr(self, "_feature_metadata", {}))

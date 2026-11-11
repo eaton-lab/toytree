@@ -1,0 +1,110 @@
+[
+  {
+    "tips": 4,
+    "field": "data",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 4,
+    "field": "n",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 4,
+    "field": "native",
+    "equal": false,
+    "expected_difference": "V3 retains custom edge ownership; V2 did not."
+  },
+  {
+    "tips": 4,
+    "field": "newick",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 4,
+    "field": "rooted",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 4,
+    "field": "unrooted",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 16,
+    "field": "data",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 16,
+    "field": "n",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 16,
+    "field": "native",
+    "equal": false,
+    "expected_difference": "V3 retains custom edge ownership; V2 did not."
+  },
+  {
+    "tips": 16,
+    "field": "newick",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 16,
+    "field": "rooted",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 16,
+    "field": "unrooted",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 128,
+    "field": "data",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 128,
+    "field": "n",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 128,
+    "field": "native",
+    "equal": false,
+    "expected_difference": "V3 retains custom edge ownership; V2 did not."
+  },
+  {
+    "tips": 128,
+    "field": "newick",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 128,
+    "field": "rooted",
+    "equal": true,
+    "expected_difference": null
+  },
+  {
+    "tips": 128,
+    "field": "unrooted",
+    "equal": true,
+    "expected_difference": null
+  }
+]

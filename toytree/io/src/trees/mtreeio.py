@@ -55,7 +55,7 @@ def _parse_collection_input(items: list[Any], **kwargs) -> MultiTree:
     """Return a `MultiTree` parsed from an ordered collection input."""
     from toytree.core.multitree import MultiTree
     from toytree.core.tree import ToyTree
-    from toytree.io.src.parse import parse_tree
+    from toytree.io.src.trees.parse import parse_tree
 
     has_trees = False
     has_serialized = False
@@ -126,10 +126,10 @@ def mtree(
     See Also
     --------
     toytree.tree
-    toytree.io.src.parse.parse_multitree
-    toytree.io.src.parse.parse_tree_object
+    toytree.io.src.trees.parse.parse_multitree
+    toytree.io.src.trees.parse.parse_tree_object
     """
-    from toytree.io.src.parse import parse_multitree
+    from toytree.io.src.trees.parse import parse_multitree
 
     if isinstance(data, str):
         if not data.strip():

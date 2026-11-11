@@ -7,6 +7,7 @@ from __future__ import annotations
 import importlib
 
 __all__ = [
+    "read_alignment",
     "parse_newick_string",
     "parse_newick_string_custom",
     "tree",
@@ -15,14 +16,15 @@ __all__ = [
 ]
 
 _LAZY_ATTRS = {
-    "parse_newick_string": ("toytree.io.src.newick", "parse_newick_string"),
+    "read_alignment": ("toytree.io.src.alignment", "read_alignment"),
+    "parse_newick_string": ("toytree.io.src.trees.newick", "parse_newick_string"),
     "parse_newick_string_custom": (
-        "toytree.io.src.newick",
+        "toytree.io.src.trees.newick",
         "parse_newick_string_custom",
     ),
-    "tree": ("toytree.io.src.treeio", "tree"),
-    "mtree": ("toytree.io.src.mtreeio", "mtree"),
-    "write": ("toytree.io.src.writer", "write"),
+    "tree": ("toytree.io.src.trees.treeio", "tree"),
+    "mtree": ("toytree.io.src.trees.mtreeio", "mtree"),
+    "write": ("toytree.io.src.trees.writer", "write"),
 }
 
 

@@ -49,14 +49,33 @@ def validate_metadata(metadata):
         isinstance(k, str) for k in metadata
     ):
         raise ToytreeError("metadata must be a mapping with string keys.")
+    from .schema import METADATA_TAGS
+
+    if "value_kind" in metadata or "value-kind" in metadata:
+        raise ToytreeError("Obsolete metadata key: declare interpretation with 'type'.")
+    unknown = set(metadata) - set(METADATA_TAGS)
+    if unknown:
+        raise ToytreeError(
+            f"Unknown metadata tags {sorted(unknown)}; "
+            "put descriptive fields under notes."
+        )
     result = deepcopy(dict(metadata))
+    if "association" in result and result["association"] not in ("node", "edge"):
+        raise ToytreeError("association must be 'node' or 'edge'.")
+    if "notes" in result:
+        if not isinstance(result["notes"], Mapping) or not all(
+            isinstance(k, str) for k in result["notes"]
+        ):
+            raise ToytreeError("notes must be a mapping with string keys.")
+        result["notes"] = dict(result["notes"])
+
     if "state_labels" in result:
         result["state_labels"] = validate_state_labels(result["state_labels"])
-    if "value_kind" in result:
-        if result["value_kind"] not in ("categorical", "probabilities"):
-            raise ToytreeError("value_kind must be 'categorical' or 'probabilities'.")
+    if "type" in result:
+        if result["type"] not in ("categorical", "probabilities"):
+            raise ToytreeError("type must be 'categorical' or 'probabilities'.")
         if "state_labels" not in result:
-            raise ToytreeError("value_kind requires state_labels.")
+            raise ToytreeError("type requires state_labels.")
     return result
 
 
@@ -64,7 +83,10 @@ def metadata_from_data(data, feature=None):
     """Read a Series dictionary or its inherited DataFrame feature mapping.
 
     Return None when no metadata is carried, distinguishing it from an
-    explicitly empty dictionary. Model-wide state attributes are deliberately
+    explicitly empty dictionary. Otherwise a categorical dtype declares both
+    categorical values and the full state space, including unused categories.
+    Category order identifies states; it does not imply an ordinal model.
+    Model-wide state attributes are deliberately
     ignored here: DataFrame columns inherit them, including liability columns
     and distinct characters with different state spaces. CTMC fitters read
     model-wide state labels separately when interpreting a complete model.
@@ -79,7 +101,10 @@ def metadata_from_data(data, feature=None):
     if found is not None:
         return validate_metadata(found)
     if isinstance(getattr(data, "dtype", None), pd.CategoricalDtype):
-        return validate_metadata({"state_labels": tuple(data.cat.categories)})
+        return validate_metadata({
+            "state_labels": tuple(data.cat.categories),
+            "type": "categorical",
+        })
     return None
 
 
@@ -88,7 +113,7 @@ def validate_feature_values(values, metadata):
     labels = metadata.get("state_labels")
     if labels is None:
         return
-    probabilities = metadata.get("value_kind") == "probabilities"
+    probabilities = metadata.get("type") == "probabilities"
     for value in values:
         if is_missing_scalar(value):
             continue

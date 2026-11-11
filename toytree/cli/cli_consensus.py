@@ -27,8 +27,8 @@ def _read_multitree_text(input_arg: str) -> str:
 def _parse_multitree_text(text: str, internal_labels: str | None = None):
     """Parse raw multi-tree text into a `MultiTree` instance."""
     from toytree.core.multitree import MultiTree
-    from toytree.io.src.newick import parse_newick_string
-    from toytree.io.src.parse import (
+    from toytree.io.src.trees.newick import parse_newick_string
+    from toytree.io.src.trees.parse import (
         parse_data_from_str,
         parse_generic_to_str,
         translate_node_names,

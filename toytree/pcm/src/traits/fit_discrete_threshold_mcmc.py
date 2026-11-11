@@ -1205,7 +1205,7 @@ def infer_ancestral_states_discrete_threshold(
     inplace : bool, default=False
         Also add output columns as node features on the supplied tree. Category
         and posterior features carry state_labels in increasing liability order,
-        with value_kind="categorical" and "probabilities", respectively. MCSE
+        with type="categorical" and "probabilities", respectively. MCSE
         tuples carry descriptive component_labels; liabilities stay continuous.
         The returned DataFrame carries the same per-feature metadata.
 
@@ -1345,12 +1345,12 @@ def infer_ancestral_states_discrete_threshold(
     frame.attrs["feature_metadata"] = {column: {} for column in frame}
     frame.attrs["feature_metadata"].update(
         {
-            f"{name}_anc": {"state_labels": model.labels, "value_kind": "categorical"},
+            f"{name}_anc": {"state_labels": model.labels, "type": "categorical"},
             f"{name}_anc_posterior": {
                 "state_labels": model.labels,
-                "value_kind": "probabilities",
+                "type": "probabilities",
             },
-            f"{name}_anc_mcse": {"component_labels": model.labels},
+            f"{name}_anc_mcse": {"notes": {"component_labels": list(model.labels)}},
         }
     )
     if inplace:

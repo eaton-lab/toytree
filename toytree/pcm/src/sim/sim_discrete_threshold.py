@@ -93,7 +93,7 @@ def simulate_discrete_threshold_trait(
     inplace : bool, default=False
         Also store both output columns as node features. Missing internal
         values are set to NaN when tips_only is True. The category feature
-        stores state_labels in increasing liability order and value_kind=
+        stores state_labels in increasing liability order and type=
         "categorical"; the liability feature has no categorical metadata.
     seed : int, numpy.random.Generator, numpy.random.SeedSequence, or None
         Simulation RNG contract. A Generator advances in place. An integer
@@ -189,7 +189,7 @@ def simulate_discrete_threshold_trait(
     # Keep declarations local to each column: pandas propagates DataFrame attrs
     # to both Series, but continuous liabilities must never inherit state labels.
     frame.attrs["feature_metadata"] = {
-        name: {"state_labels": labels, "value_kind": "categorical"},
+        name: {"state_labels": labels, "type": "categorical"},
         liability_name: {},
     }
     if inplace:

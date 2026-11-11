@@ -67,13 +67,13 @@ def tree(
     toytree.mtree
     toytree.io.parse_newick_string
     toytree.io.parse_newick_string_custom
-    toytree.io.src.parse.parse_tree
+    toytree.io.src.trees.parse.parse_tree
     """
     if isinstance(data, Node):
         return ToyTree(data.copy(detach=True))
 
     if isinstance(data, (str, Path)):
-        from toytree.io.src.parse import parse_tree
+        from toytree.io.src.trees.parse import parse_tree
 
         return parse_tree(
             data,

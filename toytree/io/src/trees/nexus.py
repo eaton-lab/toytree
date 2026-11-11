@@ -9,54 +9,56 @@ from collections.abc import Iterator
 
 __all__ = ["get_newicks_and_translation_from_nexus"]
 
-_TREES_BLOCK = re.compile(
-    r"(?<=begin trees;).*?(?=end;)",
-    flags=re.IGNORECASE | re.DOTALL,
-)
-_TRANSLATE_BLOCK = re.compile(r"translate\s*([\s\S]*?);", flags=re.IGNORECASE)
-_TREE_RECORD = re.compile(r"\s*TREE\s", flags=re.IGNORECASE)
-
 
 def _extract_trees_block(data: str) -> str:
-    """Return the first `begin trees; ... end;` block from NEXUS text."""
-    match = _TREES_BLOCK.search(data)
-    if not match:
-        raise IOError("NEXUS file must contain a 'begin trees' block.")
-    return match.group(0).strip()
+    """Read the first trees block independently of line formatting."""
+    from ._text import split_outside
+
+    active = False
+    records = []
+    for command in list(split_outside(data, ";"))[::2]:
+        command = command.strip()
+        if not active:
+            if re.search(r"\bbegin\s+trees$", command, flags=re.I):
+                active = True
+        elif command.lower() in ("end", "endblock"):
+            return ";".join(records) + ";"
+        else:
+            records.append(command)
+    raise IOError("NEXUS file must contain a complete 'begin trees' block.")
 
 
 def _extract_translate_map(trees_block: str) -> dict[str, str]:
-    """Return the optional translation table from a NEXUS trees block."""
-    match = _TRANSLATE_BLOCK.search(trees_block)
-    if not match:
-        return {}
+    from ._text import split_outside
 
-    translated: dict[str, str] = {}
-    for raw_line in match.group(1).strip().splitlines():
-        line = raw_line.strip()
-        if not line:
+    translated = {}
+    for command in list(split_outside(trees_block, ";"))[::2]:
+        match = re.match(r"\s*translate\s+([\s\S]*)", command, flags=re.I)
+        if not match:
             continue
-        label, value = line.split(None, 1)
-        translated[label] = _unquote_nexus_label(value.rstrip(",").strip())
+        for entry in list(split_outside(match[1], ","))[::2]:
+            if not entry.strip():
+                continue
+            parts = entry.strip().split(None, 1)
+            if len(parts) != 2 or parts[0] in translated:
+                raise IOError("Invalid or duplicate NEXUS translation entry.")
+            translated[parts[0]] = _unquote_nexus_label(parts[1].strip())
     return translated
 
 
 def _iter_newick_strings(trees_block: str) -> Iterator[str]:
-    """Yield serialized Newick strings from a NEXUS trees block."""
-    iter_lines = iter(trees_block.splitlines())
-    for line in iter_lines:
-        if not _TREE_RECORD.match(line):
+    from ._text import protected_end, split_outside
+
+    for command in list(split_outside(trees_block, ";"))[::2]:
+        parts = list(split_outside(command, "="))
+        if len(parts) != 3 or not re.match(
+            r"\s*(?:tree|utree)\s+", parts[0], flags=re.I
+        ):
             continue
-
-        tree_lines = [line.strip()]
-        while not line.strip().endswith(";"):
-            line = next(iter_lines)
-            tree_lines.append(line.strip())
-
-        tree_record = "".join(tree_lines)
-        _, data_parts = tree_record.split("=", 1)
-        start = data_parts.find("(")
-        yield data_parts[start:]
+        data = parts[2].strip()
+        while data.startswith("["):
+            data = data[protected_end(data, 0) + 1 :].lstrip()
+        yield data + ";"
 
 
 def _unquote_nexus_label(value: str) -> str:
@@ -96,7 +98,7 @@ def get_newicks_and_translation_from_nexus(
 
     See Also
     --------
-    toytree.io.src.parse.parse_data_from_str
+    toytree.io.src.trees.parse.parse_data_from_str
     toytree.tree
     """
     trees_block = _extract_trees_block(data)

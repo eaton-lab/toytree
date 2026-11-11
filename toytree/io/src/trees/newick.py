@@ -25,6 +25,7 @@ from toytree.core.node import Node
 from toytree.core.tree import ToyTree
 from toytree.utils.src.exceptions import ToytreeError
 
+_BLOCK_CHAR = re.compile(r"[()[\]{}]")
 OPEN_TO_CLOSE = {"(": ")", "[": "]", "{": "}"}
 CLOSE_TO_OPEN = {value: key for key, value in OPEN_TO_CLOSE.items()}
 BLOCK_ERRORS = {
@@ -64,18 +65,18 @@ def _find_balanced_end(text: str, start: int, error_message: str) -> int:
     """Return the matching closing index for one nested block."""
     opener = text[start]
     expected = [OPEN_TO_CLOSE[opener]]
-    idx = start + 1
-    while idx < len(text):
-        char = text[idx]
+    # Search in C between structural characters, rather than visiting every
+    # byte of potentially large typed-value tokens in Python.
+    for match in _BLOCK_CHAR.finditer(text, start + 1):
+        char = match.group()
         if char in OPEN_TO_CLOSE:
             expected.append(OPEN_TO_CLOSE[char])
-        elif char in CLOSE_TO_OPEN:
+        else:
             if char != expected[-1]:
                 raise ToytreeError(error_message)
             expected.pop()
             if not expected:
-                return idx
-        idx += 1
+                return match.start()
     raise ToytreeError(error_message)
 
 
@@ -89,6 +90,11 @@ def _iter_split_non_nested(text: str, delim: str = ",") -> Iterator[str]:
     idx = 0
     while idx < len(text):
         char = text[idx]
+        if char == "'":
+            from ._text import quoted_end
+
+            idx = quoted_end(text, idx) + 1
+            continue
         if char in OPEN_TO_CLOSE:
             idx = _find_balanced_end(text, idx, BLOCK_ERRORS[char]) + 1
             continue
@@ -111,6 +117,11 @@ def _split_label_and_meta(text: str) -> Tuple[str, Optional[str]]:
     idx = 0
     while idx < len(text):
         char = text[idx]
+        if char == "'":
+            from ._text import quoted_end
+
+            idx = quoted_end(text, idx) + 1
+            continue
         if char == "[":
             end = _find_balanced_end(text, idx, BLOCK_ERRORS[char])
             if end != len(text) - 1:
@@ -132,6 +143,11 @@ def _strip_root_edge_comment_without_colon(text: str) -> str:
     idx = 0
     while idx < len(text):
         char = text[idx]
+        if char == "'":
+            from ._text import quoted_end
+
+            idx = quoted_end(text, idx) + 1
+            continue
         if char == "[":
             first_end = _find_balanced_end(text, idx, BLOCK_ERRORS[char])
             next_idx = first_end + 1
@@ -174,6 +190,42 @@ def _node_str_to_data(
     return label, dist, node_meta, edge_meta
 
 
+def _node_tokens_to_data(tokens):
+    """Reuse the protected tokens already checked by the topology scanner.
+
+    Each item is one unprotected character or an entire quoted label/comment.
+    Curly trait labels and historical doubled comments use the general parser.
+    """
+    if any(token.startswith("{") for token in tokens):
+        return _node_str_to_data("".join(tokens))
+    segments = [[]]
+    for token in tokens:
+        if token == ":":
+            if len(segments) == 2:
+                raise ToytreeError("Newick node data contains multiple ':' separators")
+            segments.append([])
+        else:
+            segments[-1].append(token)
+    if len(segments) == 1 and sum(t.startswith("[") for t in tokens) > 1:
+        return _node_str_to_data("".join(tokens))
+
+    def split(segment):
+        for idx, token in enumerate(segment):
+            if token.startswith("["):
+                if idx != len(segment) - 1:
+                    raise ToytreeError(
+                        "Newick metadata blocks must terminate node or edge data"
+                    )
+                return "".join(segment[:idx]), token[1:-1]
+        return "".join(segment), None
+
+    label, node_meta = split(segments[0])
+    if len(segments) == 1:
+        return label, None, node_meta, None
+    dist, edge_meta = split(segments[1])
+    return label, dist, node_meta, edge_meta
+
+
 def distance_parser(dist: str) -> Optional[float]:
     """Parse one Newick branch-length token.
 
@@ -208,6 +260,8 @@ def distance_parser(dist: str) -> Optional[float]:
 def _coerce_meta_value(value: str) -> Any:
     """Return one metadata value coerced to float when possible."""
     sval = value.strip()
+    if len(sval) >= 2 and sval.startswith("'") and sval.endswith("'"):
+        return sval[1:-1].replace("''", "'")
     try:
         return float(sval)
     except ValueError:
@@ -451,10 +505,11 @@ def _finalize_subtree_builder(
     aggregator: Callable[[str, Any, float, Any], Any],
     dist_formatter: Callable[[str], float],
     feat_formatter: Callable[[str], Dict[str, Any]],
+    root: bool = False,
 ) -> Tuple[Any, Set[str]]:
     """Convert one completed builder into the aggregator result."""
-    label, dist, node_meta_text, edge_meta_text = _node_str_to_data(
-        "".join(builder.payload_parts)
+    label, dist, node_meta_text, edge_meta_text = _node_tokens_to_data(
+        builder.payload_parts
     )
 
     child_data = []
@@ -464,7 +519,7 @@ def _finalize_subtree_builder(
             child_data.append(child_obj)
             edge_features.update(child_features)
 
-    distance = 1.0 if dist is None else dist_formatter(dist)
+    distance = (0.0 if root else 1.0) if dist is None else dist_formatter(dist)
     node_meta = {} if node_meta_text is None else feat_formatter(node_meta_text)
     edge_meta = {} if edge_meta_text is None else feat_formatter(edge_meta_text)
     edge_features.update(edge_meta)
@@ -486,6 +541,13 @@ def _walk_newick_subtrees(
 
     while idx < len(newick):
         char = newick[idx]
+        if char == "'":
+            from ._text import quoted_end
+
+            end = quoted_end(newick, idx)
+            current.payload_parts.append(newick[idx : end + 1])
+            idx = end + 1
+            continue
         if char in "[{":
             end = _find_balanced_end(newick, idx, BLOCK_ERRORS[char])
             current.payload_parts.append(newick[idx : end + 1])
@@ -534,6 +596,7 @@ def _walk_newick_subtrees(
 
     return _finalize_subtree_builder(
         current,
+        root=True,
         aggregator=aggregator,
         dist_formatter=dist_formatter,
         feat_formatter=feat_formatter,
@@ -591,7 +654,27 @@ def parse_newick_string_custom(
     meta_parser
     toytree.tree
     """
-    newick = newick.strip()
+    from ._schema import apply_schema, extract_schema
+    from ._text import compact_text
+
+    newick, feature_schema, hints = extract_schema(newick.strip())
+    hinted_label = hints.get("internal_labels")
+    if hinted_label is not None:
+        from toytree.data._src.metadata.ownership import canonical_feature
+
+        canonical_feature(hinted_label)
+        if hinted_label.startswith("_") or hinted_label in {
+            "idx",
+            "up",
+            "children",
+            "height",
+            "dist",
+        }:
+            raise ToytreeError("Invalid schema internal_labels hint.")
+        if internal_labels is not None and internal_labels != hinted_label:
+            raise ToytreeError("internal_labels conflicts with the serialized schema.")
+        internal_labels = hinted_label
+    newick = compact_text(newick)
     if not newick.endswith(";"):
         raise ToytreeError("Newick string must end with ';'")
     newick = newick[:-1]
@@ -603,6 +686,52 @@ def parse_newick_string_custom(
     if aggregator is None:
         aggregator = node_aggregator
 
+    restored_values = []
+    if hints.get("typed_values"):
+        # V2 containers have their own typed encoding; do not unpack them.
+        if feat_formatter is meta_parser or (
+            isinstance(feat_formatter, partial) and feat_formatter.func is meta_parser
+        ):
+            feat_formatter = partial(feat_formatter, feature_unpack=None)
+        from ._values import decode
+
+        original_aggregator = aggregator
+
+        def typed_aggregator(label, children, distance, features):
+            decoded = {key: decode(value) for key, value in features.items()}
+            node = original_aggregator(label, children, distance, decoded)
+            # A caller may omit lengths while retaining support as labels.
+            if children and hinted_label == "support" and "support" not in decoded:
+                try:
+                    node.support = float(label)
+                except ValueError:
+                    pass
+            # Compact v2 writers may use the internal label for support and
+            # omit an empty name. Legacy comments still override this default.
+            if (
+                children
+                and "internal_labels" in hints
+                and hinted_label != "name"
+                and "name" not in decoded
+            ):
+                node.name = ""
+            restored_values.append((node, decoded))
+            return node
+
+        aggregator = typed_aggregator
+    else:
+        original_aggregator = aggregator
+
+        def annotated_aggregator(label, children, distance, features):
+            # Explicit support annotations take precedence over inferred labels,
+            # including missing values and support on a named zero-stem root.
+            node = original_aggregator(label, children, distance, features)
+            if "support" in features:
+                restored_values.append((node, {"support": features["support"]}))
+            return node
+
+        aggregator = annotated_aggregator
+
     treenode, edge_features = _walk_newick_subtrees(
         newick,
         aggregator=aggregator,
@@ -610,11 +739,32 @@ def parse_newick_string_custom(
         feat_formatter=feat_formatter,
     )
 
-    treenode._dist = 0.0
     tree = ToyTree(treenode)
     tree.edge_features.update(edge_features)
-    _extract_curly_trait_labels(tree)
-    return _infer_internal_label_type(tree, internal_labels)
+    if not hints.get("typed_values"):
+        _extract_curly_trait_labels(tree)
+        tree = _infer_internal_label_type(tree, internal_labels)
+    if not hints.get("typed_values") and hinted_label not in (None, "name", "support"):
+        for node in tree[tree.ntips :]:
+            setattr(node, hinted_label, _coerce_meta_value(getattr(node, hinted_label)))
+        if (
+            isinstance(feature_schema.get(hinted_label), dict)
+            and feature_schema[hinted_label].get("association") == "edge"
+        ):
+            tree.edge_features.add(hinted_label)
+    for node in tree:
+        if (
+            len(node.name) >= 2
+            and node.name.startswith("'")
+            and node.name.endswith("'")
+        ):
+            node.name = node.name[1:-1].replace("''", "'")
+    for node, values in restored_values:
+        for key, value in values.items():
+            setattr(node, key, value)
+    return apply_schema(
+        tree, feature_schema, typed_values=hints.get("typed_values", False)
+    )
 
 
 def node_aggregator(
@@ -668,15 +818,12 @@ def node_aggregator(
     return node
 
 
-def _dict_aggregator(label, children, distance, features):
-    """Return parsed subtree data as a plain dict for ad hoc tests."""
-    return dict(label=label, children=children, features=(distance, features))
-
-
 def _infer_internal_label_type(
     tree: ToyTree, internal_labels: Optional[str]
 ) -> ToyTree:
     """Return a `ToyTree` with internal labels assigned to a feature."""
+    if tree.nnodes == 1:
+        return tree
     if internal_labels == "support":
         for idx in range(tree.ntips, tree.nnodes):
             node = tree[idx]

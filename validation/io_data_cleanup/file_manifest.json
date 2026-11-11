@@ -1,0 +1,470 @@
+[
+  {
+    "path": "docs/pages/core-data.md",
+    "status": "modified",
+    "before_sha256": "40720469109f0bcc670853dfbfb2004933b07851b23c751a66d8ea06a9c7afce",
+    "after_sha256": "cafaee95185a6ca8497693b2feee689b1be9b91e46b749450f36798c35ddf5b7"
+  },
+  {
+    "path": "docs/src/core-data.ipynb",
+    "status": "modified",
+    "before_sha256": "422f2d28eaef0fc8d5991f2bdbf80a3c38f4b40885c62c9d16ebb0e780f30dc3",
+    "after_sha256": "257b7ff67599f644d90efde31cb83915ad11ce36d5950c994b6103b1b1694ebf"
+  },
+  {
+    "path": "tests/cli/test_cli_lazy_imports.py",
+    "status": "modified",
+    "before_sha256": "ed523635f4757c44aafdb59667f201026be9ebb5c209a876b97a464fb5ac5661",
+    "after_sha256": "cc3119fd95fb4f60d8d10b9ee0abe4499fac0a21d28b7894b73906be3bd394b2"
+  },
+  {
+    "path": "tests/cli/test_io_cli.py",
+    "status": "modified",
+    "before_sha256": "967341ee808bb692dc591daaa1657c64c8ce61fbf1ae31eb292f9a20986f1006",
+    "after_sha256": "93561666848ea5e6c9fe785167ff211f0806f657e2a8f583a3a5fa3063c78903"
+  },
+  {
+    "path": "tests/core/test_feature_metadata.py",
+    "status": "modified",
+    "before_sha256": "9a2079df1170831e0d4ccb5186163e7ffd24ad78881aeeb5c6c367dce7e8bd4b",
+    "after_sha256": "22e3046650117f058bb0e3ac34c521137fc1c7009cbb2f3f454698e6dde5e662"
+  },
+  {
+    "path": "tests/core/test_metadata_ownership.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "95f19bc143796f27c1c4ea0513edb5e6edd079fab070ae418185f86d19c03063"
+  },
+  {
+    "path": "tests/infer/test_result_json.py",
+    "status": "modified",
+    "before_sha256": "d5d0c68fe1570e2828b4b8abbf55ec3d1eac8b4d426ff5969375d163fd1a263f",
+    "after_sha256": "a8506688984f289ad56cf93edc429c11c8225b86af72e8ccbae6546c5de8700f"
+  },
+  {
+    "path": "tests/io/test_metadata_schema.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "e194aa9b20db2632735bc23c3c4edd8e99eef89105601195c534ab8e1e6b0f37"
+  },
+  {
+    "path": "tests/io/test_newick_parser.py",
+    "status": "modified",
+    "before_sha256": "b1439d6509f62a99c0a33c741af2d50269625bf3a12d5c67417d93aaf1449a62",
+    "after_sha256": "66fa0fc9c6453cc09bc38252a2b5a5c78d4cc19166398ae0e026348f4deffe0f"
+  },
+  {
+    "path": "tests/io/test_treeio_parse.py",
+    "status": "modified",
+    "before_sha256": "89496be3c7fd33af38859196ff06e1265087f6535a7ac1763100d1131a994149",
+    "after_sha256": "d00a93c042e4c53e1387e4eec28d3c61a355c23b8d902490c8cbdc346787a0c5"
+  },
+  {
+    "path": "tests/io/test_writer_single_feature.py",
+    "status": "modified",
+    "before_sha256": "34d8e9711c855988d50c3be2f5ada9eb9d77fe605af276a026fed00f137bdd7d",
+    "after_sha256": "77a9e2ac1ecaef96da94134c850efc6811cb28c08e8bb91a328f655ee84e041f"
+  },
+  {
+    "path": "tests/pcm/test_threshold_metadata.py",
+    "status": "modified",
+    "before_sha256": "f08420fd3470b806e12b7292ce346afd6f15e6e20f12c05e84d2c4c8e71d1c19",
+    "after_sha256": "3a12912d19131835ae901d0467c95a1a62f71e173a8a3ab53809ba1ca71280c6"
+  },
+  {
+    "path": "toytree/__init__.py",
+    "status": "modified",
+    "before_sha256": "44c9d1e5b6a549e0af2b501ea8300d6b6633fc752d602a4eb20055de6ebc80f3",
+    "after_sha256": "f2523eead3db1d7f6bcbdaa2acae7947e358de2b8b6c7a8bdac33f761fb5ab58"
+  },
+  {
+    "path": "toytree/cli/_tree_transport.py",
+    "status": "modified",
+    "before_sha256": "fbf116c2824a1cb87f8a095ed7aa82b66f3ac59b4ab6fea51b592e42d593570b",
+    "after_sha256": "c2fe0d2b7d9358d8836df98b9af4599e345ce6a9c62fb8de794d1dfe185c9309"
+  },
+  {
+    "path": "toytree/cli/cli_consensus.py",
+    "status": "modified",
+    "before_sha256": "47acb58024967cb0a2e5ef25a40e050ac7a857058d835d9abea1e2d84be009ff",
+    "after_sha256": "865d6562d1d88c56bebe5026261068d88da2cc3689456811c6c988a7301509e9"
+  },
+  {
+    "path": "toytree/cli/cli_distance.py",
+    "status": "modified",
+    "before_sha256": "7e8ffdacfeae33050f14617a314114720b477a06f0c24a18e3b8ccf51d483a7d",
+    "after_sha256": "4d8c9a518cf85b97804912ed78901b4dc0f12c1c49124dd6621d575fc735ee0f"
+  },
+  {
+    "path": "toytree/core/multitree.py",
+    "status": "modified",
+    "before_sha256": "afa934b0934778457e4e6d728e57a630c4a3be2cb54c7ee53c1234421993cf32",
+    "after_sha256": "0889e90d49212ed9e068f8b2503fbb8ec307857144a2c217bc72ff019cd233bf"
+  },
+  {
+    "path": "toytree/core/tree.py",
+    "status": "modified",
+    "before_sha256": "e4f494cd308f8e813a2ef9524719391fd970be713843da899d5ea47b91939cde",
+    "after_sha256": "ab034909da31b97b1968af1512189502fda72562ea3df2728db4039f3cf1fcf9"
+  },
+  {
+    "path": "toytree/data/ARCHITECTURE.md",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "22351d240bb55ef0904cb1e278522a0f94675e37250f18fd525f9f43b590c58b"
+  },
+  {
+    "path": "toytree/data/__init__.py",
+    "status": "modified",
+    "before_sha256": "e5d491ddaca120261d9d637a150b18be71d9864f24d8f293146b3ac27bce03ea",
+    "after_sha256": "ec75fc1450a8f66a379b3258b030078746863f031a79508f1ac692b26d8ae914"
+  },
+  {
+    "path": "toytree/data/_src/get_node_data.py",
+    "status": "modified",
+    "before_sha256": "f8ec5733a7e36a11f0fc42fa9941ddaee2cf0abb55d58dc0e2192e5e5df9833d",
+    "after_sha256": "6535288fb48f9805165f395fcf894015a493061f2718b596ee18526993b0f45b"
+  },
+  {
+    "path": "toytree/data/_src/metadata.py",
+    "status": "deleted",
+    "before_sha256": "f173e462330472686957af715be326b674342a2ad7252d584b4f63d68a33ad7d",
+    "after_sha256": null
+  },
+  {
+    "path": "toytree/data/_src/metadata/__init__.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "fd456fa865e595d8982c9ce85d8f2549c4778a91d1f7e6b70d233f87ba25d2ba"
+  },
+  {
+    "path": "toytree/data/_src/metadata/ownership.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "6559dcfcc1b7bdf83eecb17b2342523b0a2931e352d8529f752b3acc7529ae3c"
+  },
+  {
+    "path": "toytree/data/_src/metadata/schema.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "4d24dfedb0a3032a5651007d0b51beb1ff54ced18d1bde61906e36827e731f09"
+  },
+  {
+    "path": "toytree/data/_src/metadata/validation.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "8de003879916b05f802ff8d82a8574c97442b5f3556d0b0b530565664fb95525"
+  },
+  {
+    "path": "toytree/data/_src/set_node_data.py",
+    "status": "modified",
+    "before_sha256": "3c6ee4be26e8afbf5829a18b35c28785e0ee3f43cbb2b58086c959d9bacfdccd",
+    "after_sha256": "acc28cd526eeca3494da36fe3b057df3afb899c3199b4727aa140680316ab1f3"
+  },
+  {
+    "path": "toytree/infer/src/workflows/_result_json.py",
+    "status": "modified",
+    "before_sha256": "c967abb761d33acf689482ad627dce08b464d58001373739001baa5442c71f7a",
+    "after_sha256": "6f717d188cf1229e827665f70ee31f9bab9d90a4c8ae06553e17b9dfcfe880f7"
+  },
+  {
+    "path": "toytree/io/ARCHITECTURE.md",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "88df96e183f7d5b8f815fc30abe09d9187e6347b24a1653db7a95d2076452f2f"
+  },
+  {
+    "path": "toytree/io/__init__.py",
+    "status": "modified",
+    "before_sha256": "5fc3253d8f0e28245deca5aa7447fffebdd2e3c48c204c444bd7f0b4d22eb955",
+    "after_sha256": "cc809419edc2bbd69384ad091a1ca04c833a049ff4baef96ffa7e491e39a0393"
+  },
+  {
+    "path": "toytree/io/src/mtreeio.py",
+    "status": "deleted",
+    "before_sha256": "33efa346a7b9fc37437ebb7ec845a16d882179889206723505666413a37caa04",
+    "after_sha256": null
+  },
+  {
+    "path": "toytree/io/src/newick.py",
+    "status": "deleted",
+    "before_sha256": "c2899aacee9fbd4c19ca997b9519fc65f2773b6a7a4b868e94f1ee0e444bdc04",
+    "after_sha256": null
+  },
+  {
+    "path": "toytree/io/src/nexus.py",
+    "status": "deleted",
+    "before_sha256": "c889d4bebe278205f774cd777861ba53b45ec906c13811839f74b177d6de01b9",
+    "after_sha256": null
+  },
+  {
+    "path": "toytree/io/src/parse.py",
+    "status": "deleted",
+    "before_sha256": "11c502a4f316a31dae711201895ddf3a6659134a42cdb08a8ef6eddf43c4d81a",
+    "after_sha256": null
+  },
+  {
+    "path": "toytree/io/src/transport/__init__.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "1032a1e8b74ff4b17714fe63bc45f2b143767595eec3bc3e3cc6cfe7ffdd176b"
+  },
+  {
+    "path": "toytree/io/src/transport/binary.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "a7fe55975a65524c239c9337b49e73caa734c7e68f9c45996bd76add4a362f2d"
+  },
+  {
+    "path": "toytree/io/src/treeio.py",
+    "status": "deleted",
+    "before_sha256": "be8679bfc1e0d94ae34f3e50b3c5a103b109f13dbbced53aa06bcad6f2166285",
+    "after_sha256": null
+  },
+  {
+    "path": "toytree/io/src/trees/__init__.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "008b4d72870180e2d2d36dfeb6c38d187cac3a773552ab575094e40d3dd6ca6d"
+  },
+  {
+    "path": "toytree/io/src/trees/_schema.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "bdfd8f564eba2d751eace4885e608b41c35f4303662ab0afabf16f5ae76db0a4"
+  },
+  {
+    "path": "toytree/io/src/trees/_text.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "6d818c3f612a73ed430943cb250f656110374c7a7f5208d6d675543ad1f8a819"
+  },
+  {
+    "path": "toytree/io/src/trees/mtreeio.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "a7cec91c4cc194dbd7ac4df5c028ffdfa1e0ea397b036f56a7d42bd29989a1ce"
+  },
+  {
+    "path": "toytree/io/src/trees/newick.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "734802af6aedba2879db7bc70592b49feeb4ee8e52d43b089410b4a0e8e6201e"
+  },
+  {
+    "path": "toytree/io/src/trees/nexus.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "558267593a0669b5cdbb52bef686cd175a4fb3b7d44fa5042c17296b09db1483"
+  },
+  {
+    "path": "toytree/io/src/trees/parse.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "3d1bca13bf3463d4d0516dc822b77f0515aaf81813002bd36f70b8213cea28f0"
+  },
+  {
+    "path": "toytree/io/src/trees/treeio.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "a9ce22d3fb5f6859658f6dcad10ffe739b8b701ad92aeeea92ae46f348ae2f44"
+  },
+  {
+    "path": "toytree/io/src/trees/writer.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "4531e627d3773652a2801302774001cbe44ed38e29fc2ca23b8ccaa6f2b19837"
+  },
+  {
+    "path": "toytree/io/src/writer.py",
+    "status": "deleted",
+    "before_sha256": "2e7c7ec58cd52905c2ba3489ee472d03321439f2f75631d58ccfd5786511bbd9",
+    "after_sha256": null
+  },
+  {
+    "path": "toytree/mod/_src/_validation.py",
+    "status": "modified",
+    "before_sha256": "6ad3781e1138c138a459443fcb2a95c84a2ba6ed692c54c6d0f99c9fb67dc18c",
+    "after_sha256": "e1c2f131885dc73e31dc078e9a7a22a71accc6e664609e14b79deb3bfa2f9d9b"
+  },
+  {
+    "path": "toytree/mod/_src/mod_topo.py",
+    "status": "modified",
+    "before_sha256": "cfae9caa2d7c984ff924b316694b9fed34f7b851f67a57f76e2c8eb0297c4b2a",
+    "after_sha256": "c5f040b57aae81734849e1bdf602d7cd4a78b626b45b8da49d7775bb6e3b2fae"
+  },
+  {
+    "path": "toytree/mod/_src/root_funcs.py",
+    "status": "modified",
+    "before_sha256": "6f47232ad43c5a8e87cf82dbf56078b212da57f27826c5fad89491896416e63f",
+    "after_sha256": "dbbd09dbfd44265b16d13f05b5191b3c912e5ea90fa434129ffe97c31c1a6906"
+  },
+  {
+    "path": "toytree/mod/_src/tree_move.py",
+    "status": "modified",
+    "before_sha256": "25668bc8f4cf2b8c57c73f2a3effdf7c1ed41fe7b8abd14c0c9ebba7d1a3216e",
+    "after_sha256": "5cd8a2eff4bec2b77b284221681e3475cbf10358d35e44ff3b7fac4ac823bf82"
+  },
+  {
+    "path": "toytree/network/src/_newick.py",
+    "status": "modified",
+    "before_sha256": "a2555cc824a23b494be3ee34253ce187cb94cb30ea622ed6d8a07e37b48a3234",
+    "after_sha256": "e50835b402662cdd3c0996c5644c19b596c4c1b92c5fdfca89a02ac24fc6b0ab"
+  },
+  {
+    "path": "toytree/network/src/parse_network.py",
+    "status": "modified",
+    "before_sha256": "25a52ff49a3fbbceb095ea31200d5a73be164e401e2467a0c2edbd9826053d3c",
+    "after_sha256": "f44d34f52804d1de715bda33743bc7a63892e4866f8e510c89575efb2b76a994"
+  },
+  {
+    "path": "toytree/pcm/src/threshold/fit_discrete_threshold_mcmc.py",
+    "status": "modified",
+    "before_sha256": "f91a3c26aa496188ff0186b524e2d16e8cba1b370ce594af51ce262a76690bb3",
+    "after_sha256": "b9bddf0590b7ac856c3f3b4c0f5921505af9b40290a9a62aa4fde464eb1bb3ef"
+  },
+  {
+    "path": "validation/io_data_cleanup/README.md",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "69246bad1ae575d5464e93f7e4ba9367a29b125fe32376141e29fc7cde3cfd33"
+  },
+  {
+    "path": "validation/io_data_cleanup/after-probe.json",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "801f3531185bf3870ae7e8b3815f541d7c62153c5c04e7ac8772e84600371b2e"
+  },
+  {
+    "path": "validation/io_data_cleanup/api_smoke.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "cc295919c006c950bab8a484068a7409b5b4d4f412ff37ad9b72865a9ae4c0a5"
+  },
+  {
+    "path": "validation/io_data_cleanup/before-probe.json",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "5448c1bdeed5c5f865f6be063ea98c364bffc50b2fa3ca44af2156dce97ab52c"
+  },
+  {
+    "path": "validation/io_data_cleanup/benchmark.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "d00537d65392a51716c8b66bfec2a81d4ef3b878f12e4b5afa46377239c71ce9"
+  },
+  {
+    "path": "validation/io_data_cleanup/differential.json",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "7b9f3f01b946ca0a18f7c8404184d1d34c7e0883a1eea60d5c16727102c7b3c2"
+  },
+  {
+    "path": "validation/io_data_cleanup/installed-final-smoke.json",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "bafdf0552112857efa685dc0d43ecb0c5fcf4619b88d1146c9cefd22ca56c1e5"
+  },
+  {
+    "path": "validation/io_data_cleanup/installed-no-acceleration.json",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "bafdf0552112857efa685dc0d43ecb0c5fcf4619b88d1146c9cefd22ca56c1e5"
+  },
+  {
+    "path": "validation/io_data_cleanup/installed_probe.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "f6783ed0619f49d8fb8e47841de477f64777432db70c925af93f54f9007c9003"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/acceptance-final.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "d54a777a9f882ca521ce5a74943b81d30c6583576b3a3605e14fe41dc3eb8af0"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/baseline.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "bba8559e9ac088b44643bceb84ddd3280e97cc458a9abdbf9765734bcbd679f4"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/build-docs.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "76ace5dae8fee31794e9d1213974bb86396706d037d777e6501341278abae101"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/docs.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "3275d09c168831644fc68e30140781e22eb0e3dcdfe4c9f8d42c1a902535955b"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/final-regressions.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "c6fcc290068deb810e56d3c258e8e13bb3fba207e112967624f35d3850cccfc2"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/install-final.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "51f68fae5ec60ad9f257c22e0da8e2c7a59fabdc1527d536236941b8fcc4b580"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/lint.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/preexisting-failure.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "f39ecacf8c0e3d38fda0a2ad579f7e52eb3c99694ee889197fa89551ddd7fb61"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/rooting-final.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "8683c7cead663d86227473899e8a73b5953dcddd19e8355bf6b219e55a89fb48"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/targeted-final.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "f2a8194b90f6dfd7b52b3bec28e6feddbcd7c77b49f9d074d07f92d4cfeb0158"
+  },
+  {
+    "path": "validation/io_data_cleanup/logs/wheel-final.log",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "9b9251c448375c13216909d3ee4d066ea6c009fc073bbd7b1fc3e8b318ec7bd6"
+  },
+  {
+    "path": "validation/io_data_cleanup/moves.json",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "00f0f3e73f2bfae4071d6935bcb13bc54d7b60058f041c0e4cad6d111b2440dd"
+  },
+  {
+    "path": "validation/io_data_cleanup/performance.json",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "a6cb8246889041b26b7e8a299429230573a4f2e4e42482b90db55a612fc7578c"
+  },
+  {
+    "path": "validation/io_data_cleanup/probe.py",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "bacba529be4aae060eac8d8b04e6a2d65eee45155cbcc5e301f8c58064b98b50"
+  },
+  {
+    "path": "validation/io_data_cleanup/public_api.json",
+    "status": "added",
+    "before_sha256": null,
+    "after_sha256": "cb988124779d5594091035559cfc80fa28f8b5f6dfe11f3ecc30320c685a4525"
+  }
+]

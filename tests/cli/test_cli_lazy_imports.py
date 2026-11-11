@@ -229,7 +229,7 @@ print("JSON:" + json.dumps(sorted(mods)))
     assert heavy == [
         "toytree.io",
         "toytree.io.src",
-        "toytree.io.src.writer",
+        "toytree.io.src.trees.writer",
     ]
 
 
@@ -251,7 +251,7 @@ def test_import_io_writer_does_not_import_parse_stack():
     code = r"""
 import json
 import sys
-import toytree.io.src.writer  # noqa: F401
+import toytree.io.src.trees.writer  # noqa: F401
 mods = [i for i in sys.modules if i.startswith("toytree.io")]
 print("JSON:" + json.dumps(sorted(mods)))
 """
@@ -259,7 +259,7 @@ print("JSON:" + json.dumps(sorted(mods)))
     assert mods == [
         "toytree.io",
         "toytree.io.src",
-        "toytree.io.src.writer",
+        "toytree.io.src.trees.writer",
     ]
 
 
@@ -323,7 +323,7 @@ mods = [
         i.startswith("numpy")
         or i.startswith("pandas")
         or i.startswith("toyplot")
-        or i == "toytree.io.src.nexus"
+        or i == "toytree.io.src.trees.nexus"
         or i == "toytree.utils.src.browser"
         or i == "toytree.utils.src.logger_setup"
         or i == "toytree.utils.src.scrollable_canvas"

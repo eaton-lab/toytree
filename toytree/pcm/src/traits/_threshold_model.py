@@ -79,7 +79,7 @@ def resolve_ordered_labels(data, nstates, state_labels):
     declarations = []
     if state_labels is not None:
         declarations.append(ordered_labels(nstates, state_labels))
-    if carried and carried.get("value_kind") == "probabilities":
+    if carried and carried.get("type") == "probabilities":
         raise ToytreeError(
             "Threshold observations must be categories, not probabilities."
         )

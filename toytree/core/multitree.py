@@ -23,6 +23,23 @@ Node = TypeVar("Node")
 Query = TypeVar("Query", str, int, Node)
 
 
+def _validate_members(treelist):
+    """Catch malformed members, including edits through the public list."""
+    from toytree.core.tree import ToyTree
+
+    for idx, tree in enumerate(treelist):
+        if not isinstance(tree, ToyTree):
+            raise ToytreeError(f"MultiTree member at index {idx} must be a ToyTree.")
+
+
+def _boolean(value, name):
+    """Validate scientific switches without truthiness coercion."""
+    from numpy import bool_
+
+    if not isinstance(value, (bool, bool_)):
+        raise ToytreeError(f"{name} must be a Boolean.")
+
+
 def _warn_deprecated_kwargs(name: str, kwargs: dict) -> None:
     """Print a deprecated-kwargs warning for a public method."""
     if kwargs:
@@ -253,13 +270,17 @@ class MultiTree:
     def write(
         self,
         path: str | None = None,
-        dist_formatter: str | None = "%.12g",
+        dist_formatter: str | None = "auto",
         internal_labels: str | None = "support",
-        internal_labels_formatter: str | None = "%.12g",
+        internal_labels_formatter: str | None = "auto",
         features: Sequence[str] | None = None,
         features_prefix: str = "&",
         features_delim: str = ",",
         features_assignment: str = "=",
+        features_pack: str | None = "|",
+        features_formatter: str | None = "auto",
+        include_metadata: bool = False,
+        nexus: bool = False,
         **kwargs,
     ) -> str | None:
         """Return serialized tree text or write it to a file.
@@ -269,13 +290,13 @@ class MultiTree:
         path : str or None, default=None
             Filepath to write the combined tree text. If None, the text is
             returned instead of written.
-        dist_formatter : str or None, default="%.12g"
+        dist_formatter : str or None, default="auto"
             Format string for edge lengths. Set to None to suppress edge
             lengths in the serialized output.
         internal_labels : str or None, default="support"
             Node feature to write as internal labels. Set to None to
             suppress internal node labels.
-        internal_labels_formatter : str or None, default="%.12g"
+        internal_labels_formatter : str or None, default="auto"
             Format string applied to internal label values before writing.
         features : Sequence[str] or None, default=None
             Additional node features to write inside comment blocks.
@@ -285,6 +306,15 @@ class MultiTree:
             Delimiter used between serialized feature assignments.
         features_assignment : str, default="="
             Separator used between serialized feature keys and values.
+        features_pack : str or None, default="|"
+            Separator for ordinary packed feature values.
+        features_formatter : str or None, default="auto"
+            Numeric feature formatting. Auto preserves floats exactly.
+        include_metadata : bool, default=False
+            Preserve each tree's serialized feature schema in a versioned
+            root comment. Notes must contain JSON-compatible values.
+        nexus : bool, default=False
+            Wrap all records in one NEXUS trees block.
         **kwargs : dict
             Deprecated extra arguments accepted for backward compatibility.
             Any provided values are ignored with a warning to ``stderr``.
@@ -295,6 +325,7 @@ class MultiTree:
             Newline-joined serialized tree text if ``path`` is None.
             Otherwise writes to ``path`` and returns None.
         """
+        _validate_members(self.treelist)
         _warn_deprecated_kwargs("write", kwargs)
         newicks = [
             tree.write(
@@ -306,10 +337,22 @@ class MultiTree:
                 features_prefix=features_prefix,
                 features_delim=features_delim,
                 features_assignment=features_assignment,
+                features_pack=features_pack,
+                features_formatter=features_formatter,
+                include_metadata=include_metadata,
             )
             for tree in self.treelist
         ]
         text = "\n".join(newicks)
+        if nexus:
+            text = (
+                "#NEXUS\nbegin trees;\n"
+                + "\n".join(
+                    f"tree t{idx} = {newick}" for idx, newick in enumerate(newicks)
+                )
+                + "\nend;"
+            )
+
         if path is None:
             return text
         with open(path, "w", encoding="utf-8") as out:

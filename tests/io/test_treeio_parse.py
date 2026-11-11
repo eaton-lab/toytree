@@ -11,8 +11,8 @@ import pytest
 import toytree
 from toytree.core.multitree import MultiTree
 from toytree.core.node import Node
-from toytree.io.src.nexus import get_newicks_and_translation_from_nexus
-from toytree.io.src.parse import parse_data_from_str, parse_tree, parse_tree_object
+from toytree.io.src.trees.nexus import get_newicks_and_translation_from_nexus
+from toytree.io.src.trees.parse import parse_data_from_str, parse_tree, parse_tree_object
 from toytree.utils import ToytreeError
 
 

@@ -207,7 +207,7 @@ def _map_color_values(
 
     source_metadata = metadata_from_data(data) or {}
     state_labels = source_metadata.get("state_labels")
-    if source_metadata.get("value_kind") == "probabilities":
+    if source_metadata.get("type") == "probabilities":
         state_labels = None
     values = _coerce_values_data(data)
     if state_labels is not None:

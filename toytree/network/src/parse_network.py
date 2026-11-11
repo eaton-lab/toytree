@@ -27,7 +27,7 @@ class AdmixtureEvent:
 
 def _load_network_string(net: Union[str, Path]) -> str:
     """Return the extended-newick network string from a file or string."""
-    from toytree.io.src.parse import replace_whitespace
+    from toytree.io.src.trees.parse import replace_whitespace
 
     if ";" not in str(net):
         net = Path(net)
@@ -92,7 +92,7 @@ def parse_network(
     keep_src_edges: bool = True,
 ) -> Tuple[ToyTree, Dict[str, AdmixtureEvent]]:
     """Return the major tree and admixture events parsed from a network."""
-    from toytree.io.src.treeio import tree as treeio
+    from toytree.io.src.trees.treeio import tree as treeio
 
     # load nwk from str or file and convert '#HX:DIST::GAMMA' to '#HX-GAMMA:DIST'
     net_string = _load_network_string(newick)

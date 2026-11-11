@@ -34,7 +34,7 @@ def run_distance(args) -> None:
         get_treedist_rfi,
     )
     from toytree.distance._src.quartet_dist import get_quartet_metric
-    from toytree.io.src.treeio import tree
+    from toytree.io.src.trees.treeio import tree
     from toytree.utils import ToytreeError
 
     if args.tree1 == "-" and args.tree2 == "-":

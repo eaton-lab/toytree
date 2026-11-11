@@ -1,0 +1,56 @@
+[
+  {
+    "nseqs": 10,
+    "nsites": 1000,
+    "sequence_bytes": 10000,
+    "seconds": {
+      "construction": 0.0001673349761404097,
+      "writing": 0.0007666979799978435,
+      "parsing": 0.0003014350077137351,
+      "taxon_selection": 8.495099609717727e-05,
+      "site_selection": 0.00011020596139132977,
+      "encoding": 0.0003479819861240685,
+      "text_preview": 0.00023753196001052856,
+      "html_preview": 0.0003088210360147059
+    },
+    "peak_process_rss_bytes": 95887360,
+    "text_characters": 771,
+    "html_characters": 19955
+  },
+  {
+    "nseqs": 100,
+    "nsites": 10000,
+    "sequence_bytes": 1000000,
+    "seconds": {
+      "construction": 0.003668491030111909,
+      "writing": 0.007242103980388492,
+      "parsing": 0.010319479973986745,
+      "taxon_selection": 0.00026733503909781575,
+      "site_selection": 0.001979533990379423,
+      "encoding": 0.0031252990011125803,
+      "text_preview": 0.0001541430247016251,
+      "html_preview": 0.00018860597629100084
+    },
+    "peak_process_rss_bytes": 99078144,
+    "text_characters": 779,
+    "html_characters": 19969
+  },
+  {
+    "nseqs": 1000,
+    "nsites": 100000,
+    "sequence_bytes": 100000000,
+    "seconds": {
+      "construction": 0.31029217201285064,
+      "writing": 0.5618584820185788,
+      "parsing": 0.9374923510476947,
+      "taxon_selection": 0.02624660899164155,
+      "site_selection": 0.15056419401662424,
+      "encoding": 0.21517846203641966,
+      "text_preview": 0.00014773098519071937,
+      "html_preview": 0.00018939899746328592
+    },
+    "peak_process_rss_bytes": 499621888,
+    "text_characters": 786,
+    "html_characters": 19982
+  }
+]

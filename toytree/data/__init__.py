@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 
-"""Example datasets for testing and demonstration.
-
-toytree.data.newick
-toytree.data.newick_multitree
-toytree.data.nexus
-toytree.data.nexus_multitree
-toytree.data.nhx
-toytree.data.nhx_mb
-toytree.data.nhx_beast
-toytree.data.distance_matrix
-toytree.data.sequence_alignment
-"""
+"""Set, retrieve, label, and map tree features with validated metadata."""
 
 from __future__ import annotations
 
@@ -21,6 +10,8 @@ __all__ = [
     "get_node_data",
     "get_tip_data",
     "set_node_data",
+    "load_data",
+    "set_node_data_from_dataframe",
     "relabel",
     "expand_node_mapping",
     "get_color_mapped_feature",
@@ -30,6 +21,8 @@ __all__ = [
 ]
 
 _LAZY_ATTRS = {
+    "load_data": ("toytree.data._src.load_data", "load_data"),
+    "set_node_data_from_dataframe": ("toytree.data._src.set_node_data", "set_node_data_from_dataframe"),
     "get_node_data": ("toytree.data._src.get_node_data", "get_node_data"),
     "get_tip_data": ("toytree.data._src.get_node_data", "get_tip_data"),
     "set_node_data": ("toytree.data._src.set_node_data", "set_node_data"),

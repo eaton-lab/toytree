@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, Mapping
@@ -14,9 +13,6 @@ from toytree.utils.src.exceptions import ToytreeError
 if TYPE_CHECKING:
     from toytree.core.multitree import MultiTree
     from toytree.core.tree import ToyTree
-
-ILLEGAL_NEWICK_CHARS = re.compile(r"[:;(),\[\]\t\n\r=]")
-WHITE_SPACE = re.compile(r"[\n\r\t ]+")
 
 
 def _read_tree_path(path: Path) -> str:
@@ -42,41 +38,12 @@ def _warn_multiple_trees(count: int) -> None:
 
 def _parse_trees(data: str | Path | bytes, **kwargs) -> list[ToyTree]:
     """Return parsed trees with any NEXUS tip translation applied."""
-    from toytree.io.src.newick import parse_newick_string
+    from toytree.io.src.trees.newick import parse_newick_string
 
     strdata = parse_generic_to_str(data)
     nwks, tdict = parse_data_from_str(strdata)
     trees = [parse_newick_string(nwk, **kwargs) for nwk in nwks]
     return [translate_node_names(tree, tdict) for tree in trees]
-
-
-def replace_whitespace(nwk: str, sub: str = "") -> str:
-    r"""Replace intra-tree whitespace while preserving tree boundaries.
-
-    Parameters
-    ----------
-    nwk : str
-        Serialized Newick text that may contain embedded whitespace.
-    sub : str, default=""
-        Replacement text inserted for matched whitespace.
-
-    Returns
-    -------
-    str
-        Tree text with whitespace removed except for separators between
-        distinct serialized trees.
-
-    Examples
-    --------
-    >>> replace_whitespace("((a, b), c);\\n((a,c),b);")
-    '((a,b),c);\\n((a,c),b);'
-
-    See Also
-    --------
-    parse_data_from_str
-    """
-    pattern = r"(?<!;)\s"
-    return re.sub(pattern, sub, nwk).strip()
 
 
 def parse_generic_to_str(data: str | Path | bytes) -> str:
@@ -189,15 +156,13 @@ def parse_data_from_str(strdata: str) -> tuple[list[str], Mapping[str, str]]:
         raise ToytreeError("No trees were found in the input data.")
 
     if strdata[:6].upper() == "#NEXUS":
-        from toytree.io.src.nexus import get_newicks_and_translation_from_nexus
+        from toytree.io.src.trees.nexus import get_newicks_and_translation_from_nexus
 
         nwks, tdict = get_newicks_and_translation_from_nexus(strdata)
     else:
-        if not any(char in strdata for char in "\n\r\t "):
-            nwks = [strdata]
-        else:
-            strdata = replace_whitespace(strdata)
-            nwks = [item for item in strdata.split("\n") if item]
+        from ._text import tree_records
+
+        nwks = tree_records(strdata)
         tdict = {}
 
     if not nwks:
@@ -246,7 +211,7 @@ def translate_node_names(tree: ToyTree, tdict: Mapping[str, str]) -> ToyTree:
             continue
         label = str(node.name)
         if label in tdict:
-            node.name = ILLEGAL_NEWICK_CHARS.sub("_", tdict[label])
+            node.name = tdict[label]
         elif label.isdigit():
             raise ToytreeError(
                 f"NEXUS translate block is missing a tip label for token '{label}'."

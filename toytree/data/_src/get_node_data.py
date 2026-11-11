@@ -23,6 +23,10 @@ def get_node_data(
     tree: ToyTree,
     feature: Union[str, Sequence[str], None] = None,
     missing: Union[Any, Sequence[Any], None] = None,
+    *,
+    view: str = "values",
+    nodes=None,
+    dtype=None,
 ) -> Union[pd.DataFrame, pd.Series]:
     """Return a Mapping of one or more selected features in the tree.
 
@@ -52,6 +56,21 @@ def get_node_data(
         or by entering 0, or you can enter a list of values to
         set default missing for all features.
 
+    view : {"values", "metadata", "long"}, keyword-only
+        Values retains the usual Series/DataFrame behavior. Metadata returns a
+        feature-indexed table of declarations and selected-node coverage. Long
+        returns node/state/probability rows in declared state order and requires
+        probability features. Inspection views always return DataFrames. The
+        metadata view's dtype column lists observed value representations (which
+        can be mixed); type reports scientific interpretation, such as categorical
+        or probabilities. Neither column changes the stored values.
+    nodes : query or sequence of queries, optional
+        Existing Python node queries; selected rows remain in node-index order.
+        An empty sequence selects no nodes. Metadata remains feature-wide.
+    dtype : pandas dtype, optional
+        Values view only. Pass object to avoid numeric coercion. This preserves
+        value types but does not encode attribute absence like typed JSON does.
+
     Returns
     -------
     pd.DataFrame or pd.Series
@@ -61,9 +80,13 @@ def get_node_data(
         is copied into ``Series.attrs["metadata"]``. For multiple features,
         ``DataFrame.attrs["feature_metadata"]`` is keyed by feature name.
         If multiple features are selected (or None, which selects
-        all features) then a pd.DataFrame is returned with tip
+        all features) then a pd.DataFrame is returned with all
         node 'idx' attributes as the index and feature names as
-        the column labels.
+        the column labels. Metadata copies are independent of the tree.
+        Pandas infers output dtypes from values; categorical dtypes are not
+        reconstructed from metadata, and missing values can promote integers
+        to floats. Pass the returned object to a setter to retain its metadata;
+        CSV export does not preserve these attrs or categorical declarations.
 
     See Also
     --------
@@ -78,6 +101,48 @@ def get_node_data(
     >>> data1 = tree.get_tip_data(feature="trait1", missing="C")
     >>> data2 = tree.get_tip_data(feature="trait2")
     """
+    from toytree.utils import ToytreeError
+
+    if view not in {"values", "metadata", "long"}:
+        raise ToytreeError("view must be 'values', 'metadata', or 'long'.")
+    if nodes is None:
+        selected = list(tree)
+    else:
+        queries = (
+            [nodes] if isinstance(nodes, (str, int, np.integer, Node)) else list(nodes)
+        )
+        indices = {n.idx for n in tree.get_nodes(*queries)} if queries else set()
+        selected = [n for n in tree if n.idx in indices]
+    if view != "values":
+        from .inspection import long_rows, metadata_rows
+        from .interchange import selected_features
+
+        if dtype is not None or missing is not None:
+            raise ToytreeError("dtype and missing apply only to the values view.")
+        features = selected_features(
+            tree, [feature] if isinstance(feature, str) else feature
+        )
+        if view == "metadata":
+            columns = [
+                "feature",
+                "association",
+                "dtype",
+                "type",
+                "state_labels",
+                "present",
+                "missing",
+                "absent",
+                "notes",
+            ]
+            return pd.DataFrame(
+                metadata_rows(tree, selected, features), columns=columns
+            ).set_index("feature")
+        return pd.DataFrame(
+            long_rows(tree, selected, features),
+            columns=["idx", "name", "feature", "state", "probability"],
+            dtype=object,
+        )
+
     # Note: tried storing missing as pd.NA which allows not having to
     # convert the dtype of other values from e.g., int to float. BUT, if
     # <NA> gets converted to a string for plottig it causes total havoc
@@ -112,6 +177,7 @@ def get_node_data(
             raise ValueError(f"feature '{feature}' not in tree.features.")
 
     # store as ordered lists, and let pd.Series convert to dtype
+    metadata_snapshot = tree.feature_metadata
     data = {}
     for fidx, feat in enumerate(features):
         # fill ordered list with Node value or missing value
@@ -126,8 +192,8 @@ def get_node_data(
         #     types = [type(i) for i in values if i is not None]
 
         # get value or set to missing
-        for nidx in range(tree.nnodes):
-            value = getattr(tree[nidx], feat, miss)
+        for node in selected:
+            value = getattr(node, feat, miss)
 
             # if the actual value is nan then replace with miss
             try:
@@ -138,8 +204,10 @@ def get_node_data(
             ofeat.append(value)
 
         # allow pandas to infer dtype
-        series = pd.Series(ofeat, name=feat)
-        metadata = tree.feature_metadata.get(feat)
+        series = pd.Series(
+            ofeat, name=feat, index=[n.idx for n in selected], dtype=dtype
+        )
+        metadata = metadata_snapshot.get(feat)
         if metadata is not None:
             series.attrs["metadata"] = metadata
 
@@ -151,7 +219,7 @@ def get_node_data(
         return data[features[0]]
     frame = pd.DataFrame(data)
     frame.attrs["feature_metadata"] = {
-        key: val for key, val in tree.feature_metadata.items() if key in features
+        key: val for key, val in metadata_snapshot.items() if key in features
     }
     return frame
 
@@ -172,8 +240,7 @@ def get_tip_data(
     missing: Any
         A value to use for missing data (nodes that do not have
         the feature). Default arg is None which will automatically
-        select a missing value based on the data type. Example:
-        "" for str type, np.nan for numeric or complex types.
+        use np.nan for missing scalar values.
         Any value can be entered here to replace missing data.
     names: bool
         Use tip label names as the index. A ValueError is raised if
@@ -186,7 +253,8 @@ def get_tip_data(
         returned with tip node 'idx' attributes as the index, unless
         names=True is used. If multiple features are selected (or None,
         which selects all features) then a pd.DataFrame is returned
-        with feature names as column labels.
+        with feature names as column labels. Metadata is copied into pandas
+        attrs as in get_node_data; categorical dtypes are not reconstructed.
 
     Examples
     --------

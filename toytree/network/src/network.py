@@ -9,7 +9,7 @@ from typing import Tuple, Union
 
 import toytree
 
-# from toytree.io.src.parse import WHITE_SPACE
+# from toytree.io.src.trees.parse import WHITE_SPACE
 
 
 class Network:
