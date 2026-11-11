@@ -15,6 +15,7 @@ plugins:
 extra_css:
   - css/notebook-markdown.css
   - css/notebook-overrides.css
+  - css/cli-guides.css
   - https://unpkg.com/katex@0/dist/katex.min.css
 
 extra_javascript:
@@ -48,6 +49,7 @@ nav:
       - 'Tree I/O':
           - parsing tree data: parse_trees.md
           - writing tree data: write_trees.md
+          - Tabular data and pandas: data-pandas.md
 
       - 'Core Concepts':
           - Node: core-node.md
@@ -62,20 +64,24 @@ nav:
           - drawing options: drawing-options.md
           - built-in tree styles: drawing-tree-styles.md
           - coordinates and axes: drawing-coordinates.md
-          - save/export drawings: drawing-save.md
-          - range-mapping data: drawing-range-mapping.md
-          - color-mapping data: drawing-color-mapping.md
-          - toytree + toyplot: drawing-toytree-toyplot.md
-          - multitree draw grid: drawing-mtree-grid.md
-          - multitree draw cloud: drawing-mtree-cloud.md
+          - save/export drawings: rendering.md
+          - range-mapping data: range-mapping.md
+          - Map data to colors: color-mapping.md
+          - toytree + toyplot: drawing-coordinates.md
+          - multitree draw grid: drawing-tree-grids.md
           # - demographic models: drawing-demography.md
           # - tree sequences: drawing-tree-sequences.md
 
       - '[rtree]':
-          - trees and branch rates: random-trees.md
+          - Choose a tree generator: random-trees.md
+          - Tree shapes and topologies: rtree-topologies.md
+          - Birth–death trees: rtree-birth-death.md
+          - Coalescent genealogies: rtree-coalescent.md
+          - Branch rates: rtree-branch-rates.md
 
       - '[annotate]':
           - tip annotations:
+            - add_tip_markers: anno-add-tip-markers.md
             - add_tip_text: anno-add-tip-text.md
             - add_tip_tiles: anno-add-tip-tiles.md
             - add_tip_bars: anno-add-tip-bars.md
@@ -87,93 +93,144 @@ nav:
             - add_edges: anno-add-edges.md
             - add_edge_markers: anno-add-edge-markers.md
             - add_edge_labels: anno-add-edge-labels.md
-            # - add_edge_...
+            - add_edge_pie_markers: anno-add-edge-pie-markers.md
+            - add_edge_stochastic_map: anno-add-edge-stochastic-map.md
           - node annotations:
-            - add_node_markers: ...
-            - add_node_labels: ...
-            - add_node_bars: ...
+            - add_node_markers: anno-add-node-markers.md
+            - add_node_labels: anno-add-node-labels.md
+            - add_node_bars: anno-add-node-bars.md
+            - add_node_pie_markers: anno-add-node-pie-markers.md
             # - add_node_histograms: ...
           - axes/scale annotations:
             - color scales: anno-add-color-scale.md
             - legends: anno-add-legend.md
-            - add_axes_scale_bar_to_tree: ...
-            - add_axes_scale_bar_to_mark: ...
+            - add_axes_scale_bar_to_tree: anno-add-axes-scale-bar-to-tree.md
+            - add_axes_scale_bar_to_mark: anno-add-axes-scale-bar-to-mark.md
+            - axes styling: anno-axes-styling.md
             # - add_axes_color_scale_to_mark: ...
 
       - '[mod]':
-          - rooting:
-            - outgroup: mod-rooting-outgroup.md
-            - mad - minimal ancestor deviation: mod-rooting-mad.md
-            - dlc - duplication loss coalescence: mod-rooting-dlc.md
-          - topology changes: mod-topology.md
-          - edge/dist changes: mod-edges.md
-          - make ultrametric: make-ultrametric.md
+          - Modify trees: mod.md
+          - Rooting trees:
+            - Rooting basics: rooting.md
+            - Outgroup rooting: mod-rooting-outgroup.md
+            - Midpoint rooting: mod-rooting-midpoint.md
+            - MAD rooting: mod-rooting-mad.md
+            - Gene-tree rooting: mod-rooting-dlc.md
+            - Rooting and branch data: mod-rooting-data.md
+          - Topology:
+            - Topology changes: mod-topology.md
+            - Order branches: mod-order.md
+            - Prune and extract: mod-prune.md
+            - Collapse and simplify: mod-collapse.md
+            - Resolve polytomies: mod-resolve.md
+            - Add nodes and subtrees: mod-add.md
+            - Rearrange trees: mod-rearrange.md
+          - Branch lengths:
+            - Change branch lengths: mod-edges.md
+            - Perturb branch lengths: mod-perturb.md
+          - Time trees:
+            - Make trees ultrametric: make-ultrametric.md
+            - Calibrations and fit results: mod-calibrations.md
+            - Strict-clock dating: mod-clock.md
+            - Discrete-rate dating: mod-discrete.md
+            - Uncorrelated-rate dating: mod-uncorrelated.md
+            - Correlated-rate dating: mod-correlated.md
 
       - '[distance]':
-          - tree distances: distance-tree.md
-          - node distances: distance-node.md
+          - Distances: distance.md
+          - Within a tree:
+              - Node distances: distance-node.md
+              - Distance matrices: distance-matrices.md
+              - Descendants and farthest nodes: distance-descendants.md
+          - Between trees:
+              - Compare trees: distance-tree.md
+              - Robinson–Foulds distances: distance-rf.md
+              - Generalized split distances: distance-generalized.md
+              - Quartet comparisons: distance-quartets.md
+              - Branch-score distance: distance-branch-score.md
 
       - '[infer]':
-          - consensus trees: infer-consensus.md
-          - neighbor joining: infer-neighbor-joining.md
-          - upgma: infer-upgma.md
-          - duplication loss coalescence: infer-dlc.md
-
+          - Phylogenetic inference: infer.md
+          - Distance trees: infer-distance-trees.md
+          - Likelihood trees: infer-likelihood-trees.md
+          - Parsimony trees: infer-parsimony-trees.md
+          - Consensus trees: infer-consensus.md
+          - Supertrees: infer-mrp.md
+          - Alignments: infer-alignments.md
+          - Tutorial:
+              - Models and simulation:
+                  - Substitution models and simulation: infer-sequence-models.md
+                  - Rate variation among sites: infer-site-rates.md
+              - Sequence distances:
+                  - Mismatch and corrected distances: infer-sequence-distances.md
+                  - Likelihood-based distances: infer-sequence-likelihood.md
+              - Matrix-to-tree methods:
+                  - Neighbor joining: infer-neighbor-joining.md
+                  - BIONJ: infer-bionj.md
+                  - UPGMA: infer-upgma.md
+              - Branch lengths and model fitting:
+                  - Fit branch lengths to distances: infer-distance-fit.md
+                  - Tree likelihood and fitting: infer-sequence-tree.md
+                  - Compare substitution models: infer-sequence-comparison.md
+              - Search and support:
+                  - Topology search by likelihood: infer-sequence-search.md
+                  - Bootstrap branch support: infer-sequence-bootstrap.md
+              - MRP matrix encoding: infer-mrp-matrix.md
       - '[pcm]':
-          - overview: pcm.md
-          - simulate traits:
-              - overview: pcm-simulate-traits.md
-              - continuous traits: pcm-simulate-continuous.md
-              - discrete traits: pcm-simulate-discrete.md
-              - threshold characters: pcm-simulate-discrete-threshold.md
-              - hidden-state characters: pcm-simulate-discrete-hidden.md
-              - correlated binary characters: pcm-simulate-discrete-correlated.md
-              - multivariate continuous traits: pcm-simulate-multivariate.md
-              - PGLS responses: pcm-simulate-pgls.md
-              - PGLM responses: pcm-simulate-pglm.md
-          - trait patterns and covariance:
-              - phylogenetic signal: phylogenetic_signal.md
-              - independent contrasts: pcm-pic.md
-              - parsimony indices: pcm-parsimony-CI-RI.md
-              - covariance matrices: pcm-covariance.md
-          - continuous trait models:
-              - BM, OU, and EB: pcm-fit-continuous.md
-              - supplied evolutionary regimes: pcm-fit-continuous-regime.md
-              - multivariate traits: pcm-fit-multivariate-continuous.md
-          - discrete trait models:
-              - ER, SYM, and ARD: pcm-fit-discrete.md
-              - hidden-rate models: pcm-fit-discrete-hidden.md
-              - correlated binary characters: pcm-fit-discrete-correlated.md
-              - Threshold models:
-                  - Brownian motion (BM): pcm-fit-discrete-threshold.md
-                  - Single-optimum OU: pcm-fit-discrete-threshold-ou.md
-                  - OU with known regimes: pcm-fit-discrete-threshold-regime.md
+          - Choose a comparative method: pcm.md
+          - Explore trait patterns:
+              - Resemblance among relatives: phylogenetic_signal.md
+              - Independent contrasts: pcm-pic.md
+              - Homoplasy and parsimony indices: pcm-parsimony-CI-RI.md
+              - Phylogenetic covariance: pcm-covariance.md
+          - Continuous trait evolution:
+              - Diffusion, attraction, and rate trends: pcm-fit-continuous.md
+              - Rates and optima under known regimes: pcm-fit-continuous-regime.md
+              - Joint evolution of continuous traits: pcm-fit-multivariate-continuous.md
+          - Discrete trait evolution:
+              - 'Transition rates: ER, SYM, and ARD': pcm-fit-discrete.md
+              - Unobserved rate variation: pcm-fit-discrete-hidden.md
+              - Dependence between binary characters: pcm-fit-discrete-correlated.md
+              - Ordered categories and latent liability:
+                  - Brownian liability: pcm-fit-discrete-threshold.md
+                  - OU liability with one optimum: pcm-fit-discrete-threshold-ou.md
+                  - OU liability under known regimes: pcm-fit-discrete-threshold-regime.md
                   - MCMC diagnostics and continuation: pcm-fit-discrete-threshold-optimization.md
-          - regression and ANOVA:
-              - PGLS (Gaussian): pgls.md
-              - PGLM (non-Gaussian): pcm-pglm.md
-              - phylogenetic ANOVA: pcm-anova.md
-          - ancestral states and histories:
-              - overview: pcm-ancestral-state-reconstruction.md
-              - discrete CTMC: pcm-asr-discrete-ctmc.md
-              - continuous BM, OU, and EB: pcm-asr-continuous.md
-              - PGLS responses: pcm-asr-pgls.md
-              - supplied continuous regimes: pcm-asr-continuous-regime.md
-              - multivariate continuous traits: pcm-asr-multivariate-continuous.md
-              - hidden states: pcm-asr-discrete-hidden.md
-              - correlated binary characters: pcm-asr-discrete-correlated.md
-              - threshold categories and liabilities: pcm-asr-discrete-threshold.md
-              - stochastic mapping: pcm-stochastic-mapping.md
-
-      - '[enum]':
-          - bipartitions: ...
-          - quartets: ...
-          - quadripartitions: ...
-          - enumerations: ...
-
-      - '[network]':
-          - parse networks: ...
-          - draw networks: ...
+          # These sections describe scientific tasks, not a fixed list of estimators.
+          # Expand a method into a tutorial group when additional pages are available.
+          - Regression and group comparisons:
+              - 'Gaussian regression: PGLS': pgls.md
+              - Bayesian PGLS: pgls-bayesian.md
+              - 'Non-Gaussian regression: PGLM': pcm-pglm.md
+              - Phylogenetic ANOVA: pcm-anova.md
+          - Ancestral states and histories:
+              - Choose a reconstruction method: pcm-ancestral-state-reconstruction.md
+              - 'Continuous traits: BM, OU, and EB': pcm-asr-continuous.md
+              - Continuous traits under known regimes: pcm-asr-continuous-regime.md
+              - Multivariate continuous traits: pcm-asr-multivariate-continuous.md
+              - Conjunctive clade labels: pcm-asr-conjunctive.md
+              - Discrete states under CTMC models: pcm-asr-discrete-ctmc.md
+              - Observed states and hidden regimes: pcm-asr-discrete-hidden.md
+              - Joint states of binary characters: pcm-asr-discrete-correlated.md
+              - Threshold categories and liabilities: pcm-asr-discrete-threshold.md
+              - Ancestral prediction with PGLS: pcm-asr-pgls.md
+              - Gains, losses, and stochastic histories: pcm-stochastic-mapping.md
+          - Simulation:
+              - Choose an experiment: pcm-simulate-traits.md
+              - Design a simulation study: pcm-simulation-study.md
+              - Trait evolution:
+                  - Continuous traits: pcm-simulate-continuous.md
+                  - Multivariate traits: pcm-simulate-multivariate.md
+                  - Discrete CTMC traits: pcm-simulate-discrete.md
+                  - Threshold characters: pcm-simulate-discrete-threshold.md
+                  - Hidden-rate characters: pcm-simulate-discrete-hidden.md
+                  - Correlated binary characters: pcm-simulate-discrete-correlated.md
+              - Regression responses:
+                  - Gaussian responses (PGLS): pcm-simulate-pgls.md
+                  - Non-Gaussian responses (PGLM): pcm-simulate-pglm.md
+              - Conditional histories:
+                  - Stochastic character maps: pcm-simulate-stochastic-map.md
 
       - '[otol]':
           - overview: otol.md
@@ -182,7 +239,13 @@ nav:
           - taxonomy and synthesis trees: otol-trees.md
           - TimeTree ages: otol-timetree.md
 
-  - 'Command Line': command-line.md
+  - 'Command Line':
+      - Getting started: command-line.md
+      - Working with trees: cli-trees.md
+      - Loading and inspecting data: cli-data.md
+      - Drawing and annotating: cli-figures.md
+      - Running analyses: cli-analysis.md
+      - Automation and AI tools: cli-for-agents.md
 
     # - Species/Demographic Trees: ...
     # - Admixture/Networks: ... # TO DO
@@ -190,7 +253,11 @@ nav:
 
 
   - Cookbooks:
-      - CLI pipelines: cli-pipelines.md
+      - Comparative genomics:
+          - Multivariate PGLS: cookbook-pgls-multivariate-pigments.md
+          - Hierarchical PGLS: cookbook-pgls-replicate-uncertainty.md
+          - Threshold regression: cookbook-pgls-threshold-switches.md
+          - Nonlinear PGLS with uncertain means: cookbook-pgls-nonlinear-uncertainty.md
       - Debug canvas: debug-canvas.md
       # - Tree-to-tree: co-phylogeny-plot.md
 

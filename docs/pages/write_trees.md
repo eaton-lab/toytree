@@ -6,9 +6,13 @@
 
 In most cases you will either call `tree.write()` to get a string or `tree.write(path=...)` to save a file. The same method can also include branch lengths, internal labels, extra metadata, or a NEXUS wrapper when you need them.
 
+For CSV/TSV trait tables, categorical types, and metadata transfer, see [Tabular data and pandas](data-pandas.md).
+
+
 
 ```python
 import numpy as np
+
 import toytree
 ```
 
@@ -92,7 +96,7 @@ tree.get_node_data()
       <td>0.0</td>
       <td>0.5</td>
       <td>NaN</td>
-      <td>-3.351227</td>
+      <td>-2.032557</td>
     </tr>
     <tr>
       <th>1</th>
@@ -101,7 +105,7 @@ tree.get_node_data()
       <td>0.0</td>
       <td>0.5</td>
       <td>NaN</td>
-      <td>2.830278</td>
+      <td>-1.803867</td>
     </tr>
     <tr>
       <th>2</th>
@@ -110,7 +114,7 @@ tree.get_node_data()
       <td>0.0</td>
       <td>0.5</td>
       <td>NaN</td>
-      <td>1.277740</td>
+      <td>0.429509</td>
     </tr>
     <tr>
       <th>3</th>
@@ -119,7 +123,7 @@ tree.get_node_data()
       <td>0.0</td>
       <td>0.5</td>
       <td>NaN</td>
-      <td>1.365754</td>
+      <td>3.454235</td>
     </tr>
     <tr>
       <th>4</th>
@@ -128,7 +132,7 @@ tree.get_node_data()
       <td>0.5</td>
       <td>0.5</td>
       <td>100.0</td>
-      <td>-0.719738</td>
+      <td>2.456072</td>
     </tr>
     <tr>
       <th>5</th>
@@ -137,7 +141,7 @@ tree.get_node_data()
       <td>0.5</td>
       <td>0.5</td>
       <td>90.0</td>
-      <td>1.806481</td>
+      <td>1.206592</td>
     </tr>
     <tr>
       <th>6</th>
@@ -146,7 +150,7 @@ tree.get_node_data()
       <td>1.0</td>
       <td>0.0</td>
       <td>NaN</td>
-      <td>-0.279087</td>
+      <td>-3.981078</td>
     </tr>
   </tbody>
 </table>
@@ -346,14 +350,14 @@ tree.write(dist_formatter=None, internal_labels="X")
 
 
 
-    '((r0,r1)-0.719738299649,(r2,r3)1.80648078256)-0.2790872575;'
+    '((r0,r1)2.4560721398228735,(r2,r3)1.206592371274097)-3.9810784287213568;'
 
 
 
 ### Format labels
 If your internal labels are numeric, such as 'support' values, you can format how they are stored.
 
-String labels are written as strings, so this option mainly matters for numeric values. The default ("%.12g") write 12 floating points. Setting `internal_labels_formatter=None` hides numeric internal labels while still allowing string labels to be written if you selected a string-valued feature.
+String labels are written as strings, so this option mainly matters for numeric values. The default (`"auto"`) writes the shortest decimal that restores the same floating-point value. Explicit formats such as `"%.12g"` intentionally round to a chosen number of significant digits. Setting `internal_labels_formatter=None` hides numeric internal labels while still allowing string labels to be written if you selected a string-valued feature.
 
 
 ```python
@@ -448,7 +452,7 @@ tree.edge_features
 
 
 
-    {'dist', 'support'}
+    {'support', 'dist'}
 
 
 
@@ -461,7 +465,7 @@ tree.write(features=["X"])
 
 
 
-    '((r0[&X=-3.35122656592]:0.5,r1[&X=2.83027759993]:0.5)100[&X=-0.719738299649]:0.5,(r2[&X=1.27774016632]:0.5,r3[&X=1.36575371172]:0.5)90[&X=1.80648078256]:0.5)[&X=-0.2790872575];'
+    '((r0[&X=-2.0325570797747234]:0.5,r1[&X=-1.8038667263720785]:0.5)100[&X=2.4560721398228735]:0.5,(r2[&X=0.42950888374543605]:0.5,r3[&X=3.4542352890939294]:0.5)90[&X=1.206592371274097]:0.5)[&X=-3.9810784287213568];'
 
 
 
@@ -483,14 +487,14 @@ If a feature contains numeric values, `features_formatter` lets you shorten or t
 
 
 ```python
-# write NHX string with one node metadata feature  
+# write NHX string with one node metadata feature
 tree.write(features=["X"], features_formatter="%.3f")
 ```
 
 
 
 
-    '((r0[&X=-3.351]:0.5,r1[&X=2.830]:0.5)100[&X=-0.720]:0.5,(r2[&X=1.278]:0.5,r3[&X=1.366]:0.5)90[&X=1.806]:0.5)[&X=-0.279];'
+    '((r0[&X=-2.033]:0.5,r1[&X=-1.804]:0.5)100[&X=2.456]:0.5,(r2[&X=0.430]:0.5,r3[&X=3.454]:0.5)90[&X=1.207]:0.5)[&X=-3.981];'
 
 
 
@@ -540,7 +544,9 @@ print(nexus)
 
 ```python
 # write tree in NHX format wrapped in Nexus
-nexus = tree.write(features=["support", "name", "X"], nexus=True, features_formatter="%.2f")
+nexus = tree.write(
+    features=["support", "name", "X"], nexus=True, features_formatter="%.2f"
+)
 print(nexus)
 ```
 
@@ -552,7 +558,7 @@ print(nexus)
             2 r2,
             3 r3,
         ;
-        tree 0 = [&R] ((0[&name=r0,X=-3.35]:0.5,1[&name=r1,X=2.83]:0.5)100[&name=A,X=-0.72]:0.5[&support=100.00],(2[&name=r2,X=1.28]:0.5,3[&name=r3,X=1.37]:0.5)90[&name=B,X=1.81]:0.5[&support=90.00])[&name=C,X=-0.28];
+        tree 0 = [&R] ((0[&name=r0,X=-2.03]:0.5,1[&name=r1,X=-1.80]:0.5)100[&name=A,X=2.46]:0.5[&support=100.00],(2[&name=r2,X=0.43]:0.5,3[&name=r3,X=3.45]:0.5)90[&name=B,X=1.21]:0.5[&support=90.00])[&name=C,X=-3.98];
     end;
 
 
@@ -588,7 +594,7 @@ print(mtree.write())
 
 `write_single_feature` is a compact alternative to NHX metadata. Instead of writing a full metadata block such as `[&trait=Test]`, it appends one feature value to each node label as a `{value}` suffix. This style is used by some phylogenetics tools, including HyPhy and RAxML-NG, when they expect one categorical label per node.
 
-This option is helpful when you want one simple annotation on every node and you need the output to stay easy to read. The selected feature must exist on every node, and its values cannot be empty or NaN. This mode is only for plain tree text, so it is not available together with `nexus=True`.
+This option is helpful when you want one simple annotation on every node and you need the output to stay easy to read. The selected feature must exist on the tree. Nodes with absent, null, empty-string, or NaN values receive no tag, leaving those branches unclassified. This mode is only for plain tree text, so it is not available together with `nexus=True`.
 
 
 ```python
@@ -717,4 +723,213 @@ toytree.tree(text).get_node_data()
 </table>
 </div>
 
+
+
+## Preserve values and feature interpretation
+
+Use `include_metadata=True` when the tree will be read back by ToyTree.
+Version 2 metadata retains supported scalar and container types, missing
+entries, feature ownership, categorical state order, and notes. Ordinary
+Newick is still useful for exchange with other programs; those programs may
+not interpret ToyTree's typed metadata. This format is new and unreleased;
+current ToyTree APIs and commands share its reader and writer.
+
+The default `"auto"` numeric formatting preserves floating-point values
+exactly. Explicit formats can intentionally round values. Branch lengths
+written on the root are now restored as a stem; an omitted stem remains zero.
+Select exported features explicitly, as with ordinary metadata output.
+
+
+```python
+# Store a category spelling and a vector with a missing entry.
+roundtrip_tree = toytree.tree("(a:0.1,b:1.2345678901234567)root:0.25;")
+roundtrip_tree = roundtrip_tree.set_node_data(
+    "group", {0: "001", 1: "002"}, default="001",
+    metadata={"state_labels": ("001", "002"), "notes": {"source": "example"}},
+)
+roundtrip_tree[0].posterior = (0.2, None, 0.8)
+
+text = roundtrip_tree.write(features=["group", "posterior"], include_metadata=True)
+restored = toytree.tree(text)
+
+assert restored[0].group == "001"
+assert restored[0].posterior == (0.2, None, 0.8)
+assert restored[1].dist == roundtrip_tree[1].dist
+assert restored.treenode.dist == 0.25
+assert restored.feature_metadata == roundtrip_tree.feature_metadata
+restored.get_node_data(["name", "dist", "group"])
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>name</th>
+      <th>dist</th>
+      <th>group</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>a</td>
+      <td>0.100000</td>
+      <td>001</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>b</td>
+      <td>1.234568</td>
+      <td>002</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>root</td>
+      <td>0.250000</td>
+      <td>001</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+The same metadata option works for `MultiTree.write()` and NEXUS output.
+Python lists, tuples, and string-keyed dictionaries retain their structure;
+NumPy arrays become sequences, and pandas missing sentinels become `None`.
+Unsupported Python objects raise an error before a destination is replaced.
+NaNs retain missingness, and infinities retain their sign.
+
+Tree-producing CLI commands use this representation by default, so ordinary
+shell pipelines preserve supported data without extra flags. `toytree io`
+also preserves metadata by default. Use `io -m` for extended NHX without
+ToyTree encoding, or `io -x` for plain Newick retaining support and lengths.
+Binary CLI transport has been removed.
+See the [tree workflows](cli-trees.md).
+[Figure pipelines](cli-figures.md#compose-and-replay-a-figure) embed it
+automatically, together with drawing and annotation instructions.
+
+## Compact metadata-preserving output
+
+Metadata-preserving Newick combines ordinary tree labels and branch lengths,
+feature comments, and one final `&&TOYTREE:metadata_v2` envelope. The envelope
+records feature interpretation (ownership, ordered states, and notes) plus
+reader settings. It describes the whole tree, even though it appears next to
+the root.
+
+Ordinary tip names are written once. Empty internal names and default missing
+support values need no comments. Finite internal support can occupy the normal
+internal-label position without a duplicate support comment. A simple tree
+therefore retains its familiar Newick structure followed by the envelope.
+
+
+
+```python
+simple = toytree.tree("((a:1,b:1):1,c:2);")
+compact = simple.write(include_metadata=True)
+print(compact)
+
+assert "[&name=" not in compact
+assert "[&support=" not in compact
+assert toytree.tree(compact).get_tip_labels() == simple.get_tip_labels()
+
+```
+
+    ((a:1,b:1):1,c:2):0[&&TOYTREE:metadata_v2=eyJmZWF0dXJlcyI6e30sImludGVybmFsX2xhYmVscyI6InN1cHBvcnQiLCJ0eXBlZF92YWx1ZXMiOnRydWV9];
+
+
+A node can have both an internal name and support, but Newick provides one
+internal-label position. If support occupies that position, a name comment
+preserves the internal name. If the name occupies it, explicitly select
+`support` to retain support in an edge comment. Terminal-edge support also
+needs a comment. Comments remain authoritative when separate label and
+feature formatters produce different values.
+
+
+
+```python
+named = toytree.tree("((a,b)Primates,c)Root;", internal_labels="name")
+named = named.set_node_data("support", {3: 98.5})
+
+# Support labels with internal names in comments.
+support_labels = named.write(include_metadata=True)
+print(support_labels)
+
+# Name labels with selected support in comments.
+name_labels = named.write(
+    include_metadata=True, internal_labels="name", features=["support"],
+)
+print(name_labels)
+
+for text in (support_labels, name_labels):
+    restored_named = toytree.tree(text)
+    assert restored_named[-2].name == "Primates"
+    assert restored_named[-2].support == 98.5
+
+```
+
+    ((a:1,b:1)98.5[&name=Primates]:1,c:1)[&name=Root]:0[&&TOYTREE:metadata_v2=eyJmZWF0dXJlcyI6e30sImludGVybmFsX2xhYmVscyI6InN1cHBvcnQiLCJ0eXBlZF92YWx1ZXMiOnRydWV9];
+    ((a:1,b:1)Primates:1[&support=98.5],c:1)Root:0[&&TOYTREE:metadata_v2=eyJmZWF0dXJlcyI6e30sImludGVybmFsX2xhYmVscyI6Im5hbWUiLCJ0eXBlZF92YWx1ZXMiOnRydWV9];
+
+
+Unambiguous strings such as `forest` and finite floats remain readable in
+feature comments. A `TT2_` token contains hexadecimal, type-tagged JSON for
+values that need it: numeric-looking strings, empty strings, nulls, Boolean
+and integer features, nonfinite floats, and containers. This distinguishes
+`"001"` from a number, an absent feature from explicit null, and lists from
+tuples. Strings that conflict with custom delimiters also use typed encoding.
+
+This metadata format is new and unreleased. Its contract is exact restoration
+of supported values and scientific metadata, and reliable exchange between
+current ToyTree methods. Earlier development spellings are not a compatibility
+requirement. Ordinary output without `include_metadata=True` is unchanged.
+
+Exchange tests pass the format through table loading, metadata edits, rate
+simulation, rooting, relabeling, pruning, text previews and NEXUS
+conversion, ancestral reconstruction, JSON data export/import, and annotated
+figure specifications. Each tree operation is compared with the equivalent
+Python operation. Default `io` output retains this transport contract; use `io -x` to
+export plain Newick for other programs.
+
+
+## CLI export and discovery
+
+The [tree export workflow](cli-trees.md#export-for-other-tools) demonstrates
+metadata-preserving intermediates, extended NHX (`io -m`), plain Newick (`io -x`),
+internal names (`io -x -L name`), and topology-only output (`io -x -s -l`).
+`-I` controls input label interpretation; `-L` chooses output internal labels.
+Unlike `MultiTree.write()`, `io` exports one record: use a nonnegative `--index`
+to select from a collection. Without it, choosing the first tree emits a warning.
+
+`io --schema` provides lightweight discovery of flags, defaults, export modes,
+and restrictions. File suffixes `.nex` and `.nexus` select NEXUS; on stdout,
+request `--nexus` explicitly. `-o -` selects stdout. File paths are used exactly.
+CLI output is fully serialized before atomic replacement, so input and output
+can safely use the same path and failed serialization or temporary writes leave
+the destination unchanged. This publication contract applies to the CLI shared
+writer, including `root` and `rtree`; Python writer file-output semantics are
+unchanged.
+
+Custom CLI delimiters and assignments must be nonempty and different. Output
+packing must also be nonempty and differ from both. Empty prefixes are supported,
+and empty input unpack disables list unpacking. These checks do not replace the
+metadata writer's validation of values, scientific interpretation, or custom-syntax
+round trips.
 

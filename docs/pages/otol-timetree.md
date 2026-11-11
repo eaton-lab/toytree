@@ -15,11 +15,16 @@ You can start with an OpenTree builder or your own topology. The OpenTree builde
 import pandas as pd
 import toytree
 
+```
+
+
+```python
 otol = toytree.otol
 tree = toytree.tree("((human,chimp),gorilla);").set_node_data(
     "ncbi_id", {"human": 9606, "chimp": 9598, "gorilla": 9593},
 )
 tree.get_node_data()[["idx", "name", "ncbi_id"]]
+
 ```
 
 
@@ -417,6 +422,10 @@ The following example uses **synthetic API responses**, not TimeTree data. Mocki
 ```python
 from unittest.mock import patch
 
+```
+
+
+```python
 demo_tree = toytree.tree("(((A,B)X,C)Y,D)R;").set_node_data(
     "ncbi_id", {"A": 1, "B": 2, "C": 3, "D": 4, "X": 11, "Y": 12},
 )
@@ -441,6 +450,7 @@ pd.DataFrame({
     "retrieval_status": interpolated["status"],
     "method": interpolated["age_set_method"],
 })
+
 ```
 
 
@@ -778,12 +788,17 @@ CSV preserves age values and indices but not DataFrame attributes. Tables withou
 from io import StringIO
 import warnings
 
+```
+
+
+```python
 restored = pd.read_csv(StringIO(pairwise.to_csv()), index_col=0)
 with warnings.catch_warnings(record=True) as captured:
     warnings.simplefilter("always", UserWarning)
     restored_tree = otol.apply_timetree_node_ages(tree, restored)
 print(str(captured[0].message))
 restored_tree.get_node_data()[["idx", "name", "height", "dist"]]
+
 ```
 
     Age table lacks tree-identity metadata; original topology correspondence cannot be verified. Confirm that these indices refer to the original tree.
@@ -862,6 +877,10 @@ restored_tree.get_node_data()[["idx", "name", "height", "dist"]]
 ```python
 import toyplot
 
+```
+
+
+```python
 canvas = toyplot.Canvas(width=680, height=350)
 axes = canvas.cartesian(margin=(40, 110, 95, 45))
 _, axes, mark = dated.draw(
@@ -874,6 +893,7 @@ dated.annotate.add_axes_scale_bar_to_tree(
     axes, label="Divergence time (Ma)", padding=30,
 )
 canvas
+
 ```
 
 

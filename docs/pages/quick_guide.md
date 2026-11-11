@@ -17,7 +17,12 @@ To begin, let's import the package.
 ```python
 import toytree
 
+```
+
+
+```python
 toytree.__version__
+
 ```
 
 
@@ -361,7 +366,7 @@ modules["toyplot.coordinates.Axis"] = (
 
 ## Class objects
 
-The core `toytree` objects form a simple hierarchy. A [`Node`](node.md) stores local tree data and relationships. A collection of connected nodes is wrapped by a [`ToyTree`](tree.md), which is the main object most users work with. A collection of trees can then be grouped into a [`MultiTree`](multitree.md).
+The core `toytree` objects form a simple hierarchy. A [`Node`](node.md) stores local tree data and relationships. A collection of connected nodes is wrapped by a [`ToyTree`](core-toytree.md), which is the main object most users work with. A collection of trees can then be grouped into a [`MultiTree`](core-multitree.md).
 
 You do not need to memorize the full class structure to get started. In practice, most work begins with a `ToyTree`, and `Node` or `MultiTree` objects become important when you need direct access to one part of a tree or to many trees at once.
 
@@ -2025,26 +2030,46 @@ Toyplot also exposes lower-level save functions. `toytree.save()` is mainly a co
 ```python
 import toyplot
 
+```
+
+
+```python
 toyplot.html.render(canvas, "/tmp/tree-plot.html")
+
 ```
 
 
 ```python
 import toyplot.svg
 
+```
+
+
+```python
 toyplot.svg.render(canvas, "/tmp/tree-plot.svg")
+
 ```
 
 
 ```python
 import toyplot.pdf
 
+```
+
+
+```python
 toyplot.pdf.render(canvas, "/tmp/tree-plot.pdf")
+
 ```
 
 
 ```python
 import toyplot.png
 
+```
+
+
+```python
 toyplot.png.render(canvas, "/tmp/tree-plot.png")
+
 ```

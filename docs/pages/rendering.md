@@ -109,20 +109,45 @@ Direct `toyplot.pdf.render()` and `toyplot.png.render()` calls use Toyplot’s o
 # the default option
 toyplot.html.render(canvas, "/tmp/tree-plot.html")
 
+```
+
+
+```python
 # to save to SVG
 import toyplot.svg
 
+```
+
+
+```python
 toyplot.svg.render(canvas, "/tmp/tree-plot.svg")
 
+```
+
+
+```python
 # to save to PDF
 import toyplot.pdf
 
+```
+
+
+```python
 toyplot.pdf.render(canvas, "/tmp/tree-plot.pdf")
 
+```
+
+
+```python
 # to save to PNG
 import toyplot.png
 
+```
+
+
+```python
 toyplot.png.render(canvas, "/tmp/tree-plot.png")
+
 ```
 
 ### Formats
@@ -138,3 +163,28 @@ The SVG figure can be embedded in a PDF for easier sharing with people who do no
 
 #### PNG 
 PNG is a raster format. Instead of saving the instructions for the drawing it reduces it to pixels. This can be convenient for reducing the size of a drawing, especially if it contains tons of data (millions of points). 
+
+## Notebook display
+
+Toyplot normally renders newly created canvases automatically as HTML in notebooks. `toyplot.config.autoformat` selects the display format, and `toyplot.config.autorender` controls automatic rendering. Use a temporary change when you need an explicit PNG display; restore the configuration afterwards so later cells keep their usual behavior.
+
+```python
+import toyplot
+
+# Set notebook-wide display preferences.
+toyplot.config.autoformat = "png"
+toyplot.config.autorender = False
+
+# With autorender disabled, return the canvas to display it explicitly.
+canvas, axes, mark = tree.draw()
+canvas
+```
+
+After inspecting the output in that cell, restore the defaults in a separate cell:
+
+```python
+toyplot.config.autoformat = "html"
+toyplot.config.autorender = True
+```
+
+These are notebook display preferences. Use `toytree.save()` to choose an exported file's format independently.

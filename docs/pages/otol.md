@@ -19,6 +19,10 @@ This worked example uses four extant great apes. The displayed results were gene
 ```python
 import toytree
 
+```
+
+
+```python
 otol = toytree.otol
 
 names = ["Homo sapiens", "Pan troglodytes", "Gorilla gorilla", "Pongo abelii"]
@@ -26,6 +30,7 @@ resolved = otol.resolve_taxonomic_names(
     names, on_ambiguous="raise", on_unresolved="raise", on_duplicate="raise",
 )
 resolved[["query", "taxon_name", "ott_id", "ncbi_id"]]
+
 ```
 
 
@@ -294,6 +299,10 @@ Branch lengths now measure elapsed millions of years. The labels at branching ev
 ```python
 import toyplot
 
+```
+
+
+```python
 canvas = toyplot.Canvas(width=780, height=410)
 axes = canvas.cartesian(margin=(55, 175, 95, 55))
 _, axes, mark = timetree.draw(
@@ -315,6 +324,7 @@ timetree.annotate.add_axes_scale_bar_to_tree(
     padding=35, tick_labels_style={"font-size": "12px"},
 )
 canvas
+
 ```
 
 

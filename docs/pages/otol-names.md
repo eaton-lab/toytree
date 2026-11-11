@@ -13,6 +13,10 @@ Name resolution connects your labels to the OpenTree taxonomy. A string that loo
 import pandas as pd
 import toytree
 
+```
+
+
+```python
 otol = toytree.otol
 
 queries = {"human": "Homo sapiens", "chimp": "Pan troglodytes", "gorilla": "Gorilla gorilla"}
@@ -20,6 +24,7 @@ reviewed = otol.resolve_taxonomic_names(
     queries, on_ambiguous="raise", on_unresolved="raise", on_duplicate="raise",
 )
 reviewed
+
 ```
 
 

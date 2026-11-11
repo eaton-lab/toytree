@@ -6,12 +6,20 @@ By assigning data to nodes in a ``ToyTree`` you can enable many new approaches f
 
 This section focuses on recommended workflows for assigning data to a tree and fetching the data back in tabular format. We recommend using `ToyTree` objects themselves as the primary data storage object.
 
+For CSV/TSV trait tables, categorical types, and metadata transfer, see [Tabular data and pandas](data-pandas.md).
+
+
 
 ```python
 import toytree
 
+```
+
+
+```python
 # an example tree
 tree = toytree.rtree.unittree(ntips=5, seed=123)
+
 ```
 
 ## Simple Example
@@ -77,9 +85,9 @@ tree.set_node_data("X", data=data).get_node_data("X")
 ## Features
 In `toytree` terminology a "feature" is a named trait stored to one or more nodes in a tree. Each `ToyTree` object has several data features by default: ``idx``, ``name``, ``height``, ``dist``, and ``support``.
 
-You can create and store additional features under almost any name (except for a few disallowed names and characters). When you load a tree from a newick, NHX, or NEXUS formatted data file it will often contain additional metadata that are stored as features. Several examples are shown in the [tree parsing documentation](parse_trees).
+You can create and store additional features under almost any name (except for a few disallowed names and characters). When you load a tree from a newick, NHX, or NEXUS formatted data file it will often contain additional metadata that are stored as features. Several examples are shown in the [tree parsing documentation](parse_trees.md).
 
-A `ToyTree` contains a dynamic propery `.features` that lists all features currently assigned one or more Nodes in the tree.
+A `ToyTree` contains a dynamic property `.features` that lists all features currently assigned one or more Nodes in the tree.
 
 
 ```python
@@ -96,7 +104,7 @@ tree.features
 
 ### Data as Node attributes
 
-Data stored to a ``ToyTree`` is actually stored to its underlying `Node` objects as [Node attributes](core_node#attributes).
+Data stored to a ``ToyTree`` is actually stored to its underlying `Node` objects as [Node attributes](core-node.md#attributes).
 
 This is demonstrated below where data is assigned to a feature named "Z" for two Nodes in the tree. Setting and retrieving data directly from Nodes as attributes like this is allowed. However, for general `toytree` usage, we recommend using the helper functions `set_node_data` and `get_node_data` to set and retrieve data as they provide a number of benefits, especially in terms of dealing with missing values, checking data types, and ordering data values.
 
@@ -251,7 +259,7 @@ A related function is also available, `set_node_data_from_dataframe`, which allo
 
 ### data: mapping
 
-Enter data as a mapping (e.g., ``dict``) where the keys are valid [Node Queries](data-query), such as a node name, idx label, or regular expression.
+Enter data as a mapping (e.g., ``dict``) where the keys are valid [Node Queries](core-query.md), such as a node name, idx label, or regular expression.
 
 You do not have to assign a value to every node in a tree. You can enter ``data`` as a dict selecting only a subset of Nodes and all others will not have their feature value assigned or modified.
 
@@ -782,7 +790,13 @@ Across all methods in ``toytree`` missing data is specified by any of the follow
 # all objects that return True by np.isnan() are valid missing values in toytree
 import numpy as np
 import math
+
+```
+
+
+```python
 print([np.isnan(i) for i in [float('nan'), math.nan, np.nan]])
+
 ```
 
     [True, True, True]
@@ -810,7 +824,7 @@ metadata_tree = metadata_tree.set_node_data(
     data={"a": "aquatic", "b": "terrestrial", "c": "aquatic"},
     metadata={
         "state_labels": ("aquatic", "terrestrial"),
-        "description": "Primary adult habitat",
+        "notes": {"description": "Primary adult habitat"},
     },
 )
 
@@ -823,7 +837,7 @@ metadata_tree.feature_metadata
 
 
     {'habitat': {'state_labels': ('aquatic', 'terrestrial'),
-      'description': 'Primary adult habitat'}}
+      'notes': {'description': 'Primary adult habitat'}}}
 
 
 
@@ -837,6 +851,10 @@ validated before an in-place update, including tuple-valued probability cells.
 ```python
 import pandas as pd
 
+```
+
+
+```python
 observations = pd.DataFrame(
     {
         "habitat": ["aquatic", "terrestrial", "aquatic"],
@@ -849,7 +867,7 @@ metadata_tree = metadata_tree.set_node_data_from_dataframe(
     query_column="index",
     metadata={
         "habitat": {"state_labels": ("aquatic", "terrestrial")},
-        "body_mass": {"units": "g", "description": "Mean adult body mass"},
+        "body_mass": {"notes": {"units": "g", "description": "Mean adult body mass"}},
     },
 )
 
@@ -861,19 +879,21 @@ metadata_tree.feature_metadata
 
 
     {'habitat': {'state_labels': ('aquatic', 'terrestrial')},
-     'body_mass': {'units': 'g', 'description': 'Mean adult body mass'}}
+     'body_mass': {'notes': {'units': 'g', 'description': 'Mean adult body mass'}}}
 
 
 
 Getters carry metadata with the pandas object: a Series uses
 `attrs["metadata"]`, and a multi-feature DataFrame uses
 `attrs["feature_metadata"]`. Passing those objects to the setters preserves it.
-An explicit metadata dictionary replaces the corresponding entry; an empty
-one clears it. With `metadata=None`, carried pandas metadata takes precedence
-over existing tree metadata. Metadata for an existing feature is otherwise
+An explicit metadata dictionary replaces interpretation and notes; an empty
+one clears them. Both preserve the feature's node or edge association unless
+`association` is explicitly changed. With `metadata=None`, carried pandas metadata takes precedence
+over categorical dtype inference, which supplies `state_labels` and
+`type="categorical"`. Metadata for an existing feature is otherwise
 retained and its new values are validated.
 
-For a posterior feature, use `value_kind="probabilities"` with `state_labels`.
+For a posterior feature, use `type="probabilities"` with `state_labels`.
 Each nonmissing tuple must have one nonnegative finite entry per state and sum
 to one. Reconstruction methods do this automatically. A partial update cannot
 change the label order of probability tuples retained on other nodes.
@@ -887,7 +907,7 @@ metadata_tree = metadata_tree.set_node_data(
     data={3: (0.3, 0.7), 4: (0.4, 0.6)},
     metadata={
         "state_labels": ("aquatic", "terrestrial"),
-        "value_kind": "probabilities",
+        "type": "probabilities",
     },
 )
 
@@ -900,13 +920,60 @@ posterior.attrs
 
 
     {'metadata': {'state_labels': ('aquatic', 'terrestrial'),
-      'value_kind': 'probabilities'}}
+      'type': 'probabilities'}}
 
 
 
-Tree copies and native binary transport preserve this metadata. Newick/NHX
-text export does not yet carry it, so retain labels separately when exchanging
-text trees. Removing a feature removes its metadata. Direct assignment such as
+### Ownership and descriptive notes
+
+The supported tags have distinct roles:
+
+| Tag | What ToyTree uses it for |
+| --- | --- |
+| `association` | `"node"` (the default) or `"edge"`; edge values follow their edges when rooting changes. |
+| <code style="white-space: nowrap">state_labels</code> | Ordered state identities, checked by setters and used by PCM and categorical drawing. |
+| `type` | `"categorical"` or `"probabilities"`; probability tuples must match the state order and sum to one. |
+| `notes` | Descriptions, units, provenance, or other information for readers. These do not change calculations or convert units. |
+
+Unknown top-level tags raise an error. Put descriptive information under `notes`.
+`edge=True` is a convenience for `metadata={"association": "edge"}`.
+The existing `tree.edge_features` interface is a live set-like view of this
+association: adding or removing a custom feature there updates its metadata.
+`dist` and `support` always belong to edges; `name`, `idx`, and `height` belong
+to nodes.
+
+### Preserve metadata in saved trees
+
+Tree copies preserve the full schema. CLI tree output preserves metadata by
+default. For Python Newick or NEXUS writers, request `include_metadata=True` to add a versioned root comment.
+Only features written to the text receive schema entries. Notes must contain
+JSON-compatible values, and numeric values still use the requested format
+precision. Default text output remains ordinary Newick/NHX.
+
+
+
+```python
+# Save both values and their interpretation, then restore them together.
+text = metadata_tree.write(
+    features=["habitat", "body_mass", "habitat_anc_posterior"],
+    include_metadata=True,
+)
+restored = toytree.tree(text)
+restored.feature_metadata
+
+```
+
+
+
+
+    {'body_mass': {'notes': {'description': 'Mean adult body mass', 'units': 'g'}},
+     'habitat': {'state_labels': ('aquatic', 'terrestrial')},
+     'habitat_anc_posterior': {'state_labels': ('aquatic', 'terrestrial'),
+      'type': 'probabilities'}}
+
+
+
+Removing a feature removes its metadata. Direct assignment such as
 `node.habitat = ...` bypasses validation; use the setters when updating a
 feature whose labels or probability structure should be checked.
 
@@ -916,23 +983,23 @@ feature whose labels or probability structure should be checked.
 See ``range_mapping``, ``color_mapping``, ``annotations``, and many ``pcm`` methods, such as ``simulate``, to see many examples of feature data being used for visualizations or statistical analyses.
 
 ## Node vs Edge features
-Some data stored to a tree are intended to represent information about the edges (splits) in a tree, rather than information about the nodes. This is important as these types of data must be treated differently when doing things like re-rooting a tree, and in some cases, for visualization. (See the [rooting](/toytree/rooting) tutorial for an example of how this is automatically handled in `toytree`.) Any feature can be optionally plotted as a marker and/or label on edges of a tree rather than on nodes. This can be done in a simple way within the `.draw` function by using the argument `node_as_edge_data=True`, or, it can be done with many more options by using functions in the `toytree.annotate` subpackage.
 
-Examples of plotted edge features are shown below. These have a few key features in visualization: (1) values are plotted on the midpoint of edges; (2) No value is shown for the root edge, since it does not represent a true split in the tree; and (3) only one of the two edges descended from the root show a value, since these are actually the same edge, but on which the root node has been placed. As an example of this last point, a value such as a support score, or edge length, is a feature of this entire edge. Thus, the value is the same whether the tree is rooted or unrooted, as shown below.
+Some features describe nodes; others describe their incoming edges. This distinction matters when [rooting](mod-rooting-data.md), because edge-associated values must follow the same branch as its direction changes. Use `edge_labels` to display a feature at branch midpoints, independently of `node_labels`. The annotation methods add further label and marker layers after drawing.
+
+Edges are indexed by their child nodes. The examples below label every parent–child edge with its child index, including both branches below a bifurcating root. A visible root stem requires explicit selection. For named support inputs with the default mask, equal finite support on the two root-adjacent branches is labeled once because it describes one split. Branch lengths remain separate values and are never deduplicated. See [edge-label options](drawing-options.md#edge_labels) for selection and formatting.
 
 
 ```python
 # draw a feature as EDGE data
 tree.draw(
-    node_mask=False,
-    node_labels="idx",
-    node_labels_style={"font-size": 18},
-    node_as_edge_data=True,
+    edge_mask=False,
+    edge_labels="idx",
+    edge_labels_style={"font-size": 18},
 );
 ```
 
 
-<div class="toyplot" id="t6953c80d57a244f1bc409b25b28590ac" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="300.0px" height="275.0px" viewBox="0 0 300.0 275.0" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="t07bc5235e2a24927a542fbf80a5e39a9"><g class="toyplot-coordinates-Cartesian" id="t2020183783f444dcb560a63204745c38"><clipPath id="t67715126d6af4ff2b90491e51da9ea00"><rect x="35.0" y="35.0" width="230.0" height="205.0"></rect></clipPath><g clip-path="url(#t67715126d6af4ff2b90491e51da9ea00)"><g class="toytree-mark-Toytree" id="t830819cd5d6d48269080b651e0201aca"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 97.3 171.1 L 97.3 214.2 L 224.4 214.2" id="7,0" style=""></path><path d="M 182.1 156.7 L 182.1 175.9 L 224.4 175.9" id="5,1" style=""></path><path d="M 182.1 156.7 L 182.1 137.5 L 224.4 137.5" id="5,2" style=""></path><path d="M 139.7 127.9 L 139.7 99.1 L 224.4 99.1" id="6,3" style=""></path><path d="M 55.0 115.9 L 55.0 60.8 L 224.4 60.8" id="8,4" style=""></path><path d="M 139.7 127.9 L 139.7 156.7 L 182.1 156.7" id="6,5" style=""></path><path d="M 97.3 171.1 L 97.3 127.9 L 139.7 127.9" id="7,6" style=""></path><path d="M 55.0 115.9 L 55.0 171.1 L 97.3 171.1" id="8,7" style=""></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-NodeLabels" style="font-family:Helvetica;font-size:18px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-NodeLabel" transform="translate(160.877,214.218)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">0</text></g><g class="toytree-NodeLabel" transform="translate(203.233,175.859)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">1</text></g><g class="toytree-NodeLabel" transform="translate(203.233,137.5)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">2</text></g><g class="toytree-NodeLabel" transform="translate(182.055,99.1411)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">3</text></g><g class="toytree-NodeLabel" transform="translate(139.7,60.7822)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">4</text></g><g class="toytree-NodeLabel" transform="translate(160.877,156.679)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">5</text></g><g class="toytree-NodeLabel" transform="translate(118.522,127.91)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">6</text></g></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(224.41,214.218)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r0</text></g><g class="toytree-TipLabel" transform="translate(224.41,175.859)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r1</text></g><g class="toytree-TipLabel" transform="translate(224.41,137.5)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r2</text></g><g class="toytree-TipLabel" transform="translate(224.41,99.1411)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r3</text></g><g class="toytree-TipLabel" transform="translate(224.41,60.7822)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r4</text></g></g></g></g></g></svg><div class="toyplot-behavior"><script>(function()
+<div class="toyplot" id="t6ed4c2831d3b4f63bd007119f22408bd" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="300.0px" height="381.5199999999999px" viewBox="0 0 300.0 381.5199999999999" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="tda69afe2c6a2476eb9898015d6c302a1"><g class="toyplot-coordinates-Cartesian" id="td8719248e663445988b8b83580aefefa"><clipPath id="tedfbed22a9074cd3b9ed7ee4aa49d44e"><rect x="35.0" y="35.0" width="230.0" height="311.5199999999999"></rect></clipPath><g clip-path="url(#tedfbed22a9074cd3b9ed7ee4aa49d44e)"><g class="toytree-mark-Toytree" id="t8c2389b14b8246b09c9dac1364a38f14"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 94.4 247.6 L 94.4 320.8 L 224.7 320.8" id="7,0" style=""></path><path d="M 181.3 223.3 L 181.3 255.8 L 224.7 255.8" id="5,1" style=""></path><path d="M 181.3 223.3 L 181.3 190.8 L 224.7 190.8" id="5,2" style=""></path><path d="M 137.9 174.5 L 137.9 125.8 L 224.7 125.8" id="6,3" style=""></path><path d="M 51.0 154.2 L 51.0 60.7 L 224.7 60.7" id="8,4" style=""></path><path d="M 137.9 174.5 L 137.9 223.3 L 181.3 223.3" id="6,5" style=""></path><path d="M 94.4 247.6 L 94.4 174.5 L 137.9 174.5" id="7,6" style=""></path><path d="M 51.0 154.2 L 51.0 247.6 L 94.4 247.6" id="8,7" style=""></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-EdgeLabels"><g class="toytree-EdgeLabel" transform="translate(159.574,320.779)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">0</text></g><g class="toytree-EdgeLabel" transform="translate(203.01,255.769)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">1</text></g><g class="toytree-EdgeLabel" transform="translate(203.01,190.76)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">2</text></g><g class="toytree-EdgeLabel" transform="translate(181.292,125.751)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">3</text></g><g class="toytree-EdgeLabel" transform="translate(137.857,60.7413)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">4</text></g><g class="toytree-EdgeLabel" transform="translate(159.574,223.265)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">5</text></g><g class="toytree-EdgeLabel" transform="translate(116.139,174.508)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">6</text></g><g class="toytree-EdgeLabel" transform="translate(72.7025,247.643)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">7</text></g></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(224.728,320.779)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r0</text></g><g class="toytree-TipLabel" transform="translate(224.728,255.769)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r1</text></g><g class="toytree-TipLabel" transform="translate(224.728,190.76)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r2</text></g><g class="toytree-TipLabel" transform="translate(224.728,125.751)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r3</text></g><g class="toytree-TipLabel" transform="translate(224.728,60.7413)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r4</text></g></g></g></g></g></svg><div class="toyplot-behavior"><script>(function()
 {
 var modules={};
 })();</script></div></div>
@@ -942,15 +1009,14 @@ var modules={};
 ```python
 # draw a feature as EDGE data for the same tree, unrooted.
 tree.unroot().draw(
-    node_mask=False,
-    node_labels="idx",
-    node_labels_style={"font-size": 18},
-    node_as_edge_data=True,
+    edge_mask=False,
+    edge_labels="idx",
+    edge_labels_style={"font-size": 18},
 );
 ```
 
 
-<div class="toyplot" id="tc932c2339c3c4061980d7e2a2484aaad" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="300.0px" height="275.0px" viewBox="0 0 300.0 275.0" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="ta4965e112f1e44758e0e13be0063ec23"><g class="toyplot-coordinates-Cartesian" id="t150b8c487e9b417092a3cf4c2e708007"><clipPath id="t6c4336ac44ea441ab908ed3a8093ca8b"><rect x="35.0" y="35.0" width="230.0" height="205.0"></rect></clipPath><g clip-path="url(#t6c4336ac44ea441ab908ed3a8093ca8b)"><g class="toytree-mark-Toytree" id="t9d514136250348ec84e51b5dae62e5c5"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 55.0 134.3 L 55.0 214.2 L 156.6 214.2" id="7,0" style=""></path><path d="M 122.8 156.7 L 122.8 175.9 L 156.6 175.9" id="5,1" style=""></path><path d="M 122.8 156.7 L 122.8 137.5 L 156.6 137.5" id="5,2" style=""></path><path d="M 88.9 127.9 L 88.9 99.1 L 156.6 99.1" id="6,3" style=""></path><path d="M 55.0 134.3 L 55.0 60.8 L 224.4 60.8" id="7,4" style=""></path><path d="M 88.9 127.9 L 88.9 156.7 L 122.8 156.7" id="6,5" style=""></path><path d="M 55.0 134.3 L 55.0 127.9 L 88.9 127.9" id="7,6" style=""></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-NodeLabels" style="font-family:Helvetica;font-size:18px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-NodeLabel" transform="translate(105.815,214.218)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">0</text></g><g class="toytree-NodeLabel" transform="translate(139.7,175.859)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">1</text></g><g class="toytree-NodeLabel" transform="translate(139.7,137.5)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">2</text></g><g class="toytree-NodeLabel" transform="translate(122.757,99.1411)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">3</text></g><g class="toytree-NodeLabel" transform="translate(139.7,60.7822)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">4</text></g><g class="toytree-NodeLabel" transform="translate(105.815,156.679)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">5</text></g><g class="toytree-NodeLabel" transform="translate(71.9309,127.91)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">6</text></g></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(156.642,214.218)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r0</text></g><g class="toytree-TipLabel" transform="translate(156.642,175.859)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r1</text></g><g class="toytree-TipLabel" transform="translate(156.642,137.5)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r2</text></g><g class="toytree-TipLabel" transform="translate(156.642,99.1411)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r3</text></g><g class="toytree-TipLabel" transform="translate(224.41,60.7822)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r4</text></g></g></g></g></g></svg><div class="toyplot-behavior"><script>(function()
+<div class="toyplot" id="t392ee8cb62934324902e24d5493bfc5b" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="300.0px" height="356.68px" viewBox="0 0 300.0 356.68" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="t8fffe6a480974490946d8a784cf9c5cf"><g class="toyplot-coordinates-Cartesian" id="tdc4c38fdc0554da0bbbf3a2658e529a6"><clipPath id="t61d9d38ed68e46a0b738cf728c8f9a1a"><rect x="35.0" y="35.0" width="230.0" height="286.68"></rect></clipPath><g clip-path="url(#t61d9d38ed68e46a0b738cf728c8f9a1a)"><g class="toytree-mark-Toytree" id="t0e937876e06f4c558d9199f28ddc0af7"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 51.0 173.4 L 51.0 296.0 L 155.2 296.0" id="7,0" style=""></path><path d="M 120.5 207.7 L 120.5 237.1 L 155.2 237.1" id="5,1" style=""></path><path d="M 120.5 207.7 L 120.5 178.3 L 155.2 178.3" id="5,2" style=""></path><path d="M 85.7 163.6 L 85.7 119.5 L 155.2 119.5" id="6,3" style=""></path><path d="M 51.0 173.4 L 51.0 60.7 L 224.7 60.7" id="7,4" style=""></path><path d="M 85.7 163.6 L 85.7 207.7 L 120.5 207.7" id="6,5" style=""></path><path d="M 51.0 173.4 L 51.0 163.6 L 85.7 163.6" id="7,6" style=""></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-EdgeLabels"><g class="toytree-EdgeLabel" transform="translate(103.108,295.95)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">0</text></g><g class="toytree-EdgeLabel" transform="translate(137.857,237.145)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">1</text></g><g class="toytree-EdgeLabel" transform="translate(137.857,178.34)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">2</text></g><g class="toytree-EdgeLabel" transform="translate(120.482,119.535)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">3</text></g><g class="toytree-EdgeLabel" transform="translate(137.857,60.7299)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">4</text></g><g class="toytree-EdgeLabel" transform="translate(103.108,207.743)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">5</text></g><g class="toytree-EdgeLabel" transform="translate(68.3589,163.639)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:18.0px;font-weight:300;vertical-align:baseline;white-space:pre">6</text></g></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(155.231,295.95)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r0</text></g><g class="toytree-TipLabel" transform="translate(155.231,237.145)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r1</text></g><g class="toytree-TipLabel" transform="translate(155.231,178.34)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r2</text></g><g class="toytree-TipLabel" transform="translate(155.231,119.535)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r3</text></g><g class="toytree-TipLabel" transform="translate(224.728,60.7299)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r4</text></g></g></g></g></g></svg><div class="toyplot-behavior"><script>(function()
 {
 var modules={};
 })();</script></div></div>
@@ -966,8 +1032,449 @@ tree.annotate.add_edge_labels(axes=axes, labels="idx", font_size=18, mask=False)
 ```
 
 
-<div class="toyplot" id="tb1406dc02a9a469ba26922cf136dfd17" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="300.0px" height="275.0px" viewBox="0 0 300.0 275.0" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="t04fe73f65ac74197a172914926e76608"><g class="toyplot-coordinates-Cartesian" id="t449bca8354a048e8ab7b1c766005a8a8"><clipPath id="tb5c4bb44ef9f4e3db463f164b90c8a3e"><rect x="35.0" y="35.0" width="230.0" height="205.0"></rect></clipPath><g clip-path="url(#tb5c4bb44ef9f4e3db463f164b90c8a3e)"><g class="toytree-mark-Toytree" id="t77abbb9946b04369be9481effefbecc7"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 94.4 171.1 L 94.4 214.3 L 224.7 214.3" id="7,0" style=""></path><path d="M 181.3 156.7 L 181.3 175.9 L 224.7 175.9" id="5,1" style=""></path><path d="M 181.3 156.7 L 181.3 137.5 L 224.7 137.5" id="5,2" style=""></path><path d="M 137.9 127.9 L 137.9 99.1 L 224.7 99.1" id="6,3" style=""></path><path d="M 51.0 115.9 L 51.0 60.7 L 224.7 60.7" id="8,4" style=""></path><path d="M 137.9 127.9 L 137.9 156.7 L 181.3 156.7" id="6,5" style=""></path><path d="M 94.4 171.1 L 94.4 127.9 L 137.9 127.9" id="7,6" style=""></path><path d="M 51.0 115.9 L 51.0 171.1 L 94.4 171.1" id="8,7" style=""></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(224.728,214.344)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r0</text></g><g class="toytree-TipLabel" transform="translate(224.728,175.922)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r1</text></g><g class="toytree-TipLabel" transform="translate(224.728,137.5)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r2</text></g><g class="toytree-TipLabel" transform="translate(224.728,99.0778)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r3</text></g><g class="toytree-TipLabel" transform="translate(224.728,60.6555)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r4</text></g></g></g><g class="toyplot-mark-Text" id="tb89b60dd486f4ce5ba41ef3a8d1100ee"><g class="toyplot-Series"><g class="toyplot-Datum" transform="translate(159.5744915342484,214.34449734970275)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">0</text></g><g class="toyplot-Datum" transform="translate(203.01046632657867,175.92224867485137)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">1</text></g><g class="toyplot-Datum" transform="translate(203.01046632657867,137.5)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">2</text></g><g class="toyplot-Datum" transform="translate(181.29247893041355,99.07775132514863)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">3</text></g><g class="toyplot-Datum" transform="translate(137.8565041380833,60.655502650297265)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">4</text></g><g class="toyplot-Datum" transform="translate(159.5744915342484,156.7111243374257)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">5</text></g><g class="toyplot-Datum" transform="translate(116.13851674191817,127.89443783128715)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">6</text></g><g class="toyplot-Datum" transform="translate(72.70254194958792,171.11946759049496)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">7</text></g></g></g></g></g></svg><div class="toyplot-behavior"><script>(function()
+<div class="toyplot" id="t0ab70b08ceb8404dab37ef2f389486bd" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="300.0px" height="275.0px" viewBox="0 0 300.0 275.0" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="tfcc4a0b002df4a49b5c584b84b8cc0b6"><g class="toyplot-coordinates-Cartesian" id="tb5c3b89f2226483c9f0b9de7426e10b9"><clipPath id="t51cbdef24deb4444bc0ed39a5434c847"><rect x="35.0" y="35.0" width="230.0" height="205.0"></rect></clipPath><g clip-path="url(#t51cbdef24deb4444bc0ed39a5434c847)"><g class="toytree-mark-Toytree" id="tc89cedd0f6d44a48b9f4523d1d617933"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 94.4 171.1 L 94.4 214.3 L 224.7 214.3" id="7,0" style=""></path><path d="M 181.3 156.7 L 181.3 175.9 L 224.7 175.9" id="5,1" style=""></path><path d="M 181.3 156.7 L 181.3 137.5 L 224.7 137.5" id="5,2" style=""></path><path d="M 137.9 127.9 L 137.9 99.1 L 224.7 99.1" id="6,3" style=""></path><path d="M 51.0 115.9 L 51.0 60.7 L 224.7 60.7" id="8,4" style=""></path><path d="M 137.9 127.9 L 137.9 156.7 L 181.3 156.7" id="6,5" style=""></path><path d="M 94.4 171.1 L 94.4 127.9 L 137.9 127.9" id="7,6" style=""></path><path d="M 51.0 115.9 L 51.0 171.1 L 94.4 171.1" id="8,7" style=""></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(224.728,214.344)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r0</text></g><g class="toytree-TipLabel" transform="translate(224.728,175.922)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r1</text></g><g class="toytree-TipLabel" transform="translate(224.728,137.5)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r2</text></g><g class="toytree-TipLabel" transform="translate(224.728,99.0778)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r3</text></g><g class="toytree-TipLabel" transform="translate(224.728,60.6555)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">r4</text></g></g></g><g class="toyplot-mark-Text" id="t4c34b43ed31c44909c7c83d88c191fc0"><g class="toyplot-Series"><g class="toyplot-Datum" transform="translate(159.5744915342484,214.34449734970275)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">0</text></g><g class="toyplot-Datum" transform="translate(203.01046632657867,175.92224867485137)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">1</text></g><g class="toyplot-Datum" transform="translate(203.01046632657867,137.5)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">2</text></g><g class="toyplot-Datum" transform="translate(181.29247893041355,99.07775132514863)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">3</text></g><g class="toyplot-Datum" transform="translate(137.8565041380833,60.655502650297265)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">4</text></g><g class="toyplot-Datum" transform="translate(159.5744915342484,156.7111243374257)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">5</text></g><g class="toyplot-Datum" transform="translate(116.13851674191817,127.89443783128715)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">6</text></g><g class="toyplot-Datum" transform="translate(72.70254194958792,171.11946759049496)"><text x="-5.0040000000000004" y="4.599" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:18.0px;font-weight:300;opacity:1;stroke:none;vertical-align:baseline;white-space:pre">7</text></g></g></g></g></g></svg><div class="toyplot-behavior"><script>(function()
 {
 var modules={};
 })();</script></div></div>
 
+
+## Inspect and edit metadata from the command line
+
+For example, `traits.tsv` contains these tab-separated columns. Probability
+cells are JSON arrays; the first component represents forest and the second
+grassland. Parsing a JSON array alone does not declare this interpretation.
+
+```text
+name	mass	sample_id	habitat	habitat_probs
+a	1.5	001	forest	[0.9, 0.1]
+b	2.0	002	grassland	[0.2, 0.8]
+```
+
+Parse `mass` explicitly as float and the identifier and habitat as strings,
+then declare categorical and probability types on the loaded features:
+
+```bash
+toytree load-data -i tree.nwk --table traits.tsv \
+    --column-dtype mass=float --column-dtype sample_id=str \
+    --column-dtype habitat=str --column-dtype habitat_probs=json \
+  | toytree set-data -f habitat --type categorical \
+      --state-labels forest grassland \
+  | toytree set-data -f habitat_probs --type probabilities \
+      --state-labels forest grassland > annotated.nwk
+
+toytree get-data -i annotated.nwk --metadata
+toytree get-data -i annotated.nwk -f habitat_probs --long
+```
+
+`float` and `str` describe stored values; `categorical` and `probabilities`
+describe their interpretation. Ordinary numerical measurements such as mass
+need no `type` declaration. Explicit state labels fix probability component
+order and allow categories absent from the observed rows.
+
+Metadata flags patch existing interpretation without changing values. Use
+`--association edge` for edge features and `--note units=g` for descriptive
+notes. See the [CLI guide](cli-data.md#edit-one-feature) for editing, validation,
+and lossless JSON transfer.
+In the CLI, omit `--nodes`, `--features`, and `--set` when unused; explicit
+flags require values. `get-data --float-format %.3f` formats floating-point
+cells for display, while `--json` preserves exact typed records and ignores
+presentation options. Python empty selections remain valid: `nodes=[]`
+selects no nodes. See [selection and formatting](cli-data.md#inspect-values-and-metadata).
+
+
+## Shared data loading and metadata inspection
+
+The CLI commands are `load-data`, `set-data`, and `get-data`. Python's
+`load_data` returns a tree copy; use `inplace=True` for a validated inplace edit.
+DataFrame setters now update listed nodes by default (`replace=True` fills
+unlisted nodes with NaN), and missing cells are explicit assignments.
+
+Declare categorical interpretation to infer sorted observed states when no
+state declaration exists. Specify labels explicitly to retain unused states or
+scientific ordering. Probability vectors always require declared component
+identities. Metadata update mode preserves fields and merges notes by key;
+replacement remains the Python default.
+
+Use `dtype` for value representation and `type` for scientific interpretation.
+Python setters accept already typed values and declarations such as
+`metadata={"type": "categorical"}`. `load_data(column_dtypes=...)` controls
+text parsing, while `get_node_data(dtype=...)` controls pandas output.
+The metadata view lists observed representations in `dtype` (possibly
+mixed) and interpretation in `type`, without coercing the stored values.
+
+
+
+```python
+import io
+```
+
+
+```python
+observed = toytree.tree("((a:1,b:1):1,c:2);")
+traits = io.StringIO(
+    "name\tmass\tsample_id\thabitat\thabitat_probs\n"
+    "a\t1.5\t001\tforest\t[0.9, 0.1]\n"
+    "b\t2.0\t002\tgrassland\t[0.2, 0.8]\n"
+)
+```
+
+
+```python
+observed = observed.load_data(
+    traits, format="tsv",
+    column_dtypes={
+        "mass": "float", "sample_id": "str",
+        "habitat": "str", "habitat_probs": "json",
+    },
+)
+```
+
+
+```python
+# Declare states independently of the TSV parsing dtypes.
+observed = observed.set_node_data(
+    "habitat",
+    metadata={"type": "categorical", "state_labels": ("forest", "grassland")},
+    metadata_mode="update",
+)
+
+# Probability components must follow this declared order.
+observed = observed.set_node_data(
+    "habitat_probs",
+    metadata={"type": "probabilities", "state_labels": ("forest", "grassland")},
+    metadata_mode="update",
+)
+```
+
+
+```python
+observed = observed.set_node_data(
+    "habitat", metadata={"notes": {"source": "field survey"}}, metadata_mode="update",
+)
+```
+
+
+```python
+observed.get_node_data(["mass", "sample_id", "habitat", "habitat_probs"], view="metadata")
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>association</th>
+      <th>dtype</th>
+      <th>type</th>
+      <th>state_labels</th>
+      <th>present</th>
+      <th>missing</th>
+      <th>absent</th>
+      <th>notes</th>
+    </tr>
+    <tr>
+      <th>feature</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>mass</th>
+      <td>node</td>
+      <td>float</td>
+      <td></td>
+      <td>()</td>
+      <td>2</td>
+      <td>0</td>
+      <td>3</td>
+      <td>{}</td>
+    </tr>
+    <tr>
+      <th>sample_id</th>
+      <td>node</td>
+      <td>str</td>
+      <td></td>
+      <td>()</td>
+      <td>2</td>
+      <td>0</td>
+      <td>3</td>
+      <td>{}</td>
+    </tr>
+    <tr>
+      <th>habitat</th>
+      <td>node</td>
+      <td>str</td>
+      <td>categorical</td>
+      <td>(forest, grassland)</td>
+      <td>2</td>
+      <td>0</td>
+      <td>3</td>
+      <td>{'source': 'field survey'}</td>
+    </tr>
+    <tr>
+      <th>habitat_probs</th>
+      <td>node</td>
+      <td>list</td>
+      <td>probabilities</td>
+      <td>(forest, grassland)</td>
+      <td>2</td>
+      <td>0</td>
+      <td>3</td>
+      <td>{}</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+
+```python
+observed.get_node_data(["mass", "sample_id", "habitat", "habitat_probs"], nodes=[0, 1], dtype=object)
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mass</th>
+      <th>sample_id</th>
+      <th>habitat</th>
+      <th>habitat_probs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1.5</td>
+      <td>001</td>
+      <td>forest</td>
+      <td>[0.9, 0.1]</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2.0</td>
+      <td>002</td>
+      <td>grassland</td>
+      <td>[0.2, 0.8]</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+## Preview tip features in the terminal
+
+A text preview can place selected features beside each tip. Sparse observations
+remain blank; `missing` makes them visible. Highlight queries refer to original
+node identities, and ladderization affects only the display. Use the data
+inspection methods above for full metadata and probability tables.
+
+
+
+```python
+observed.view(
+    width=60,
+    features=["idx", "habitat", "sample_id"],
+    feature_formats={"idx": "{:02d}"},
+    missing="?",
+    highlight_nodes=["name:a"],
+)
+
+```
+
+                                      idx  habitat    sample_id
+                   ┌━━━━━━━━━━━━━━━a  00   forest     001
+    ┌──────────────┤
+    │              └───────────────b  01   grassland  002
+    │
+    └──────────────────────────────c  02   ?          ?
+
+
+The same preview can be inserted between CLI commands without changing the
+tree passed downstream. `--pass-through` sends the preview to stderr and the
+metadata-preserving tree to stdout; `-o preview.txt` saves the preview instead.
+Preview output must be separate from the input tree file, including file aliases.
+Use `-f` for columns and `-n` for branch selection; `--heavier` requires
+`--heavy` or a node selection.
+
+```bash
+toytree load-data -i TREE.nwk --table traits.tsv \
+  | toytree view --features idx habitat --pass-through \
+  | toytree draw --tip-labels-colors habitat -o figure.svg
+```
+
+See the [CLI view guide](cli-trees.md#preview-an-intermediate) for routing, terminal width,
+selection, and formatting. Internal-node and edge labels remain in the
+graphical drawing and annotation APIs.
+
+
+## Rename node labels
+
+`relabel` transforms the `name` feature while preserving topology, branch lengths,
+support, and other data. It considers tips by default; `tips_only=False` includes
+internal nodes. Queries and mapping selectors resolve before any names change.
+The method validates every replacement before assigning names, so a failed
+`inplace=True` call leaves the tree unchanged.
+
+
+
+```python
+# Transform a selected tip without changing its scientific features.
+renamed = observed.relabel(queries="a", fn=lambda name: "species_" + name)
+
+```
+
+
+```python
+renamed.get_node_data(["name", "habitat", "mass"])
+
+```
+
+
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>name</th>
+      <th>habitat</th>
+      <th>mass</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>species_a</td>
+      <td>forest</td>
+      <td>1.5</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>b</td>
+      <td>grassland</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>c</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td></td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td></td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+For explicit replacements, `imap` accepts a mapping or a headerless TSV file
+with selector and replacement columns. Each selector must match one tip; use
+`idx:` to disambiguate repeated names and `name:` for numeric names. Replacements
+apply within `queries` and override delimiter processing, callable transforms,
+and drawing markup. Unmatched entries warn by default in Python;
+`allow_unmatched=False` makes them errors.
+
+
+
+```python
+mapped = observed.relabel(
+    imap={"a": "Species A", "idx:1": "Species B"},
+    allow_unmatched=False,
+    require_unique=True,
+)
+
+```
+
+
+```python
+mapped.draw();
+
+```
+
+
+<div class="toyplot" id="t3f5b48f08ec54f8dbee26c010d4358c2" style="text-align:center"><svg class="toyplot-canvas-Canvas" xmlns:toyplot="http://www.sandia.gov/toyplot" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="300.0px" height="275.0px" viewBox="0 0 300.0 275.0" preserveAspectRatio="xMidYMid meet" style="background-color:transparent;border-color:#292724;border-style:none;border-width:1.0;fill:rgb(16.1%,15.3%,14.1%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;opacity:1.0;stroke:rgb(16.1%,15.3%,14.1%);stroke-opacity:1.0;stroke-width:1.0" id="t0a59824f5d8c4b4bb47ba77f5a83d499"><g class="toyplot-coordinates-Cartesian" id="tb17b42b05a524ca8954783d0d2bb997e"><clipPath id="t8f8c41527ce649fe90601c404d540ab3"><rect x="35.0" y="35.0" width="230.0" height="205.0"></rect></clipPath><g clip-path="url(#t8f8c41527ce649fe90601c404d540ab3)"><g class="toytree-mark-Toytree" id="ta29972daa7bd4f2590597bbff2921488"><g class="toytree-Edges" style="stroke:rgb(14.5%,14.5%,14.5%);stroke-opacity:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.0;fill:none"><path d="M 116.1 177.7 L 116.1 217.8 L 181.2 217.8" id="3,0" style=""></path><path d="M 116.1 177.7 L 116.1 137.5 L 181.2 137.5" id="3,1" style=""></path><path d="M 51.0 117.4 L 51.0 57.2 L 181.2 57.2" id="4,2" style=""></path><path d="M 51.0 117.4 L 51.0 177.7 L 116.1 177.7" id="4,3" style=""></path></g><g class="toytree-AdmixEdges" style="fill:rgb(0.0%,0.0%,0.0%);fill-opacity:0.0;stroke:rgb(90.6%,54.1%,76.5%);stroke-opacity:0.6;font-size:14px;stroke-linecap:round;stroke-width:5"></g><g class="toytree-Nodes" style="fill:rgb(40.0%,76.1%,64.7%);fill-opacity:1.0;stroke:rgb(14.9%,14.9%,14.9%);stroke-opacity:1.0;stroke-width:1.5"></g><g class="toytree-TipLabels" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;font-family:Helvetica;font-size:12px;font-weight:300;vertical-align:baseline;white-space:pre;stroke:none"><g class="toytree-TipLabel" transform="translate(181.212,217.8)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">Species A</text></g><g class="toytree-TipLabel" transform="translate(181.212,137.5)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">Species B</text></g><g class="toytree-TipLabel" transform="translate(181.212,57.2)"><text x="15.0" y="3.066" style="fill:rgb(14.5%,14.5%,14.5%);fill-opacity:1.0;stroke:rgb(0.0%,0.0%,0.0%);stroke-opacity:0.0;font-family:Helvetica;font-size:12.0px;font-weight:300;vertical-align:baseline;white-space:pre">c</text></g></g></g></g></g></svg><div class="toyplot-behavior"><script>(function()
+{
+var modules={};
+})();</script></div></div>
+
+
+Use `strict=True` to reject missing delimiter parts and empty replacements.
+Without it, Python retains the historical behavior of skipping missing parts
+and leaving names unchanged when replacements are empty. Empty input names are
+skipped by bulk transforms; explicit mappings can name empty tips.
+
+The [CLI relabel workflow](cli-trees.md#rename-node-labels) uses strict validation
+and atomic output by default. `italic=True` and `bold=True` store markup in names;
+these are persistent edits rather than drawing-only options. Use `set_node_data("name", ...)` for
+intentional clearing or other direct assignments.
+
+
+CLI mapping files are loaded and structurally validated before reading the tree. Selector matching, overlapping mappings, and selected replacement names are checked against the original tree. `relabel --schema` describes these stages and output conventions.

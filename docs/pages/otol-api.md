@@ -24,6 +24,11 @@ The integer `9606` is an NCBI identifier only when explicitly supplied as such; 
 ```python
 import pandas as pd
 import toytree
+
+```
+
+
+```python
 otol = toytree.otol
 
 resolved = otol.resolve_taxonomic_names(
@@ -31,6 +36,7 @@ resolved = otol.resolve_taxonomic_names(
 )
 ott_ids = [int(value) for value in resolved["ott_id"]]
 resolved[["query", "ott_id", "ncbi_id"]]
+
 ```
 
 

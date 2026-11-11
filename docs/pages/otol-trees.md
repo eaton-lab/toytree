@@ -21,6 +21,11 @@ Choose constraints based on the scientific purpose. A constrained tree is not si
 ```python
 import pandas as pd
 import toytree
+
+```
+
+
+```python
 otol = toytree.otol
 
 resolved = otol.resolve_taxonomic_names(
@@ -37,6 +42,7 @@ pd.DataFrame([
     for label, tree in [("taxonomy", taxonomy), ("synthesis", synthesis),
                         ("taxonomy-constrained synthesis", constrained)]
 ])
+
 ```
 
 
@@ -312,6 +318,10 @@ pd.DataFrame([{"method": label, "non-root clades": clades(tree)}
 ```python
 import toyplot
 
+```
+
+
+```python
 canvas = toyplot.Canvas(width=1000, height=310)
 for index, (label, tree) in enumerate(simple.items()):
     tree = tree.mod.ladderize()  # arrange sister tips together for plotting
@@ -328,6 +338,7 @@ for index, (label, tree) in enumerate(simple.items()):
     )
     axes.label.text = label
 canvas
+
 ```
 
 
