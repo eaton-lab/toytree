@@ -226,6 +226,13 @@ def test_inference_reroot_invariance_and_inplace(method):
         np.testing.assert_allclose(got, expected, atol=1e-10)
 
 
+def test_multitree_failed_inplace_is_atomic():
+    """An invalid later member must leave the entire collection unchanged."""
+    trees = toytree.mtree(["((a,b),c,d);", "((a,c),b,d);"])
+    before = [t.write() for t in trees]
+    with pytest.raises(ToytreeError):
+        trees.root("a", "b", inplace=True)
+    assert [t.write() for t in trees] == before
 
 
 @pytest.mark.parametrize(
