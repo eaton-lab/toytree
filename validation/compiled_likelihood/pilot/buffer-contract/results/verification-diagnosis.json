@@ -1,0 +1,297 @@
+{
+  "outcomes": [
+    {
+      "score": -1759.4588502683514,
+      "stop": "numerical_failure",
+      "errors": [
+        "Sequence fitting failed independent gradient verification."
+      ],
+      "proposals": 0,
+      "full_refits": 2
+    }
+  ],
+  "failures": [
+    {
+      "message": "Sequence fitting failed independent gradient verification.",
+      "check": 1e-05,
+      "coordinates": [
+        {
+          "coordinate": 3,
+          "length": 0.002612622847202442,
+          "analytic": 9.016485428172187e-12,
+          "fixed_step": 0.4583234325394261,
+          "adaptive": {
+            "estimate": 0.4583233840449452,
+            "converged": true,
+            "stencil": "centered",
+            "step": 3.125e-06,
+            "refinements": 4,
+            "evaluations": 10,
+            "successive_difference": 1.6207479802687885e-07,
+            "roundoff_estimate": 9.933267579503285e-11,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 4,
+          "length": 0.0020869068233456385,
+          "analytic": 1.4364579347534698e-10,
+          "fixed_step": 0.493893152708692,
+          "adaptive": {
+            "estimate": 0.4938931392928225,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 6.963318810448982e-08,
+            "roundoff_estimate": 1.9541368699854338e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 5,
+          "length": 0.005273449362245789,
+          "analytic": -7.376714582778024e-08,
+          "fixed_step": 0.0002958242539818519,
+          "adaptive": {
+            "estimate": 0.00029580711213839095,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 8.572698106945609e-08,
+            "roundoff_estimate": 2.0728599652478577e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 6,
+          "length": 0.004212990486122708,
+          "analytic": -7.341984314145823e-08,
+          "fixed_step": -0.00036996805619077895,
+          "adaptive": {
+            "estimate": -0.0003699945949620087,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 1.34825484110479e-07,
+            "roundoff_estimate": 2.072859965329472e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 7,
+          "length": 0.0010326090289324353,
+          "analytic": -5.028504614566783e-08,
+          "fixed_step": 0.4847385633999632,
+          "adaptive": {
+            "estimate": 0.4847385784501057,
+            "converged": true,
+            "stencil": "centered",
+            "step": 7.8125e-07,
+            "refinements": 6,
+            "evaluations": 14,
+            "successive_difference": 6.977529665164184e-08,
+            "roundoff_estimate": 3.9734576979275e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 8,
+          "length": 0.0052838483449253355,
+          "analytic": -1.945156493677575e-07,
+          "fixed_step": -0.0006384234252364825,
+          "adaptive": {
+            "estimate": -0.0006384400563774761,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 8.562039965909207e-08,
+            "roundoff_estimate": 2.0555579986169712e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 11,
+          "length": 0.0021009439941766504,
+          "analytic": -3.600026252923818e-11,
+          "fixed_step": 0.4863567549805901,
+          "adaptive": {
+            "estimate": 0.4863567416890646,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 6.750155989720952e-08,
+            "roundoff_estimate": 2.055557998497977e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 12,
+          "length": 0.0020946912910334743,
+          "analytic": 3.6334601970805084e-10,
+          "fixed_step": 0.488333813608512,
+          "adaptive": {
+            "estimate": 0.4883337999928017,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 6.785683126508957e-08,
+            "roundoff_estimate": 1.986728849062498e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 14,
+          "length": 0.002087302080226539,
+          "analytic": 1.1412102719355697e-10,
+          "fixed_step": 0.4905336075111026,
+          "adaptive": {
+            "estimate": 0.4905335936200572,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 6.902922677909373e-08,
+            "roundoff_estimate": 1.9541368699844582e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 18,
+          "length": 0.0010444004653663835,
+          "analytic": 7.592597069518313e-08,
+          "fixed_step": 0.4943632648802126,
+          "adaptive": {
+            "estimate": 0.4943632795573194,
+            "converged": true,
+            "stencil": "centered",
+            "step": 7.8125e-07,
+            "refinements": 6,
+            "evaluations": 14,
+            "successive_difference": 6.920686246303376e-08,
+            "roundoff_estimate": 4.1978432826383286e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 19,
+          "length": 0.007348174174311155,
+          "analytic": 1.4024966486040238e-07,
+          "fixed_step": 0.4868198095752583,
+          "adaptive": {
+            "estimate": 0.4868197803453711,
+            "converged": true,
+            "stencil": "centered",
+            "step": 6.25e-06,
+            "refinements": 3,
+            "evaluations": 8,
+            "successive_difference": 8.923528582727158e-08,
+            "roundoff_estimate": 5.2247136086339854e-11,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 20,
+          "length": 0.0010458203585147052,
+          "analytic": 1.091971359759451e-08,
+          "fixed_step": 0.0002078426319940438,
+          "adaptive": {
+            "estimate": 0.00020809864054172067,
+            "converged": true,
+            "stencil": "centered",
+            "step": 3.90625e-07,
+            "refinements": 7,
+            "evaluations": 16,
+            "successive_difference": 1.3812950783176348e-07,
+            "roundoff_estimate": 8.522711335725463e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 21,
+          "length": 0.0031393324345540706,
+          "analytic": 9.584519062118865e-11,
+          "fixed_step": 5.048550466568043e-05,
+          "adaptive": {
+            "estimate": 5.04370234466478e-05,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 2.453504066579626e-07,
+            "roundoff_estimate": 2.1306778343743708e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 23,
+          "length": 0.0021023379555835434,
+          "analytic": 1.2236432431502765e-10,
+          "fixed_step": 0.4872889116657639,
+          "adaptive": {
+            "estimate": 0.48728889858296043,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 6.775024985472555e-08,
+            "roundoff_estimate": 2.0245223862734266e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 24,
+          "length": 0.003550100657354774,
+          "analytic": 4.2272905113745974e-08,
+          "fixed_step": 0.4547304005563753,
+          "adaptive": {
+            "estimate": 0.45473037449283993,
+            "converged": true,
+            "stencil": "centered",
+            "step": 3.125e-06,
+            "refinements": 4,
+            "evaluations": 10,
+            "successive_difference": 8.752110147725034e-08,
+            "roundoff_estimate": 1.0122611932652589e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        },
+        {
+          "coordinate": 26,
+          "length": 0.005903927753608702,
+          "analytic": -2.9314781773942564e-07,
+          "fixed_step": 4.639866268973331e-05,
+          "adaptive": {
+            "estimate": 4.638621931007947e-05,
+            "converged": true,
+            "stencil": "centered",
+            "step": 1.5625e-06,
+            "refinements": 5,
+            "evaluations": 12,
+            "successive_difference": 6.320277634586091e-08,
+            "roundoff_estimate": 2.1484087311966032e-10,
+            "convergence_tolerance": 1.0000000000000002e-06
+          }
+        }
+      ],
+      "value_difference": 0.0,
+      "max_gradient_difference": 3.5343058358995195e-16,
+      "projected_violation": null,
+      "probe_improvement": 0.4481723390239687
+    }
+  ]
+}

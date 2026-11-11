@@ -1,0 +1,262 @@
+[
+  {
+    "dataset": "woodmouse",
+    "mode": "reference",
+    "component": "pruning",
+    "patterns": 65,
+    "warmup_seconds": 0.0016841940232552588,
+    "seconds": [
+      0.0010750674799783156,
+      0.0010895574797177687,
+      0.0010770731297088786
+    ],
+    "median_seconds": 0.0010770731297088786
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "reference",
+    "component": "nni",
+    "patterns": 65,
+    "warmup_seconds": 0.0016841940232552588,
+    "seconds": [
+      0.00031390810036100445,
+      0.0003317876299843192,
+      0.000314531369949691
+    ],
+    "median_seconds": 0.000314531369949691
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "batch",
+    "component": "pruning",
+    "patterns": 65,
+    "warmup_seconds": 0.0015327080036513507,
+    "seconds": [
+      0.001082811770029366,
+      0.001094049770035781,
+      0.0010644015902653335
+    ],
+    "median_seconds": 0.001082811770029366
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "batch",
+    "component": "nni",
+    "patterns": 65,
+    "warmup_seconds": 0.0015327080036513507,
+    "seconds": [
+      0.00018835795985069125,
+      0.00018595999979879708,
+      0.00018601156014483422
+    ],
+    "median_seconds": 0.00018601156014483422
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "pruning",
+    "component": "pruning",
+    "patterns": 65,
+    "warmup_seconds": 0.12158107297727838,
+    "seconds": [
+      0.00024299026001244783,
+      0.0002377544599585235,
+      0.0002436898398445919
+    ],
+    "median_seconds": 0.00024299026001244783
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "pruning",
+    "component": "nni",
+    "patterns": 65,
+    "warmup_seconds": 0.12158107297727838,
+    "seconds": [
+      0.00032000926032196733,
+      0.00031496464041993024,
+      0.00031423292006365955
+    ],
+    "median_seconds": 0.00031496464041993024
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "local",
+    "component": "pruning",
+    "patterns": 65,
+    "warmup_seconds": 0.004739234980661422,
+    "seconds": [
+      0.0012291024200385436,
+      0.0011056554497918113,
+      0.0010911114799091591
+    ],
+    "median_seconds": 0.0011056554497918113
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "local",
+    "component": "nni",
+    "patterns": 65,
+    "warmup_seconds": 0.004739234980661422,
+    "seconds": [
+      9.252755029592663e-05,
+      9.036353963892907e-05,
+      8.956411969847978e-05
+    ],
+    "median_seconds": 9.036353963892907e-05
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "combined",
+    "component": "pruning",
+    "patterns": 65,
+    "warmup_seconds": 0.0004444369697012007,
+    "seconds": [
+      0.00023546213982626794,
+      0.00023861919005867095,
+      0.00023298580024857073
+    ],
+    "median_seconds": 0.00023546213982626794
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "combined",
+    "component": "nni",
+    "patterns": 65,
+    "warmup_seconds": 0.0004444369697012007,
+    "seconds": [
+      9.00109502254054e-05,
+      8.973320014774799e-05,
+      9.155671985354274e-05
+    ],
+    "median_seconds": 9.00109502254054e-05
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "reference",
+    "component": "pruning",
+    "patterns": 1193,
+    "warmup_seconds": 0.005514740012586117,
+    "seconds": [
+      0.003985981299774721,
+      0.0039976238302188,
+      0.0038771050400100648
+    ],
+    "median_seconds": 0.003985981299774721
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "reference",
+    "component": "nni",
+    "patterns": 1193,
+    "warmup_seconds": 0.005514740012586117,
+    "seconds": [
+      0.000645256270072423,
+      0.0006366264796815813,
+      0.0006339066097280011
+    ],
+    "median_seconds": 0.0006366264796815813
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "batch",
+    "component": "pruning",
+    "patterns": 1193,
+    "warmup_seconds": 0.004646625951863825,
+    "seconds": [
+      0.003979064480517991,
+      0.0039028991595841944,
+      0.003899281080230139
+    ],
+    "median_seconds": 0.0039028991595841944
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "batch",
+    "component": "nni",
+    "patterns": 1193,
+    "warmup_seconds": 0.004646625951863825,
+    "seconds": [
+      0.0005213938897941262,
+      0.0005178184603573755,
+      0.0005282598797930405
+    ],
+    "median_seconds": 0.0005213938897941262
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "pruning",
+    "component": "pruning",
+    "patterns": 1193,
+    "warmup_seconds": 0.005125661031343043,
+    "seconds": [
+      0.004278383539640345,
+      0.004354404300102033,
+      0.004304897940019145
+    ],
+    "median_seconds": 0.004304897940019145
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "pruning",
+    "component": "nni",
+    "patterns": 1193,
+    "warmup_seconds": 0.005125661031343043,
+    "seconds": [
+      0.0006465774000389502,
+      0.0006626815896015614,
+      0.0006344707100652159
+    ],
+    "median_seconds": 0.0006465774000389502
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "local",
+    "component": "pruning",
+    "patterns": 1193,
+    "warmup_seconds": 0.00445655599469319,
+    "seconds": [
+      0.003893598609720357,
+      0.0038671274099033328,
+      0.004156505370046943
+    ],
+    "median_seconds": 0.003893598609720357
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "local",
+    "component": "nni",
+    "patterns": 1193,
+    "warmup_seconds": 0.00445655599469319,
+    "seconds": [
+      0.00024306159990374,
+      0.00024002096033655108,
+      0.000242974620196037
+    ],
+    "median_seconds": 0.000242974620196037
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "combined",
+    "component": "pruning",
+    "patterns": 1193,
+    "warmup_seconds": 0.004610189003869891,
+    "seconds": [
+      0.004572600380051881,
+      0.004542398970224895,
+      0.004561051470227539
+    ],
+    "median_seconds": 0.004561051470227539
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "combined",
+    "component": "nni",
+    "patterns": 1193,
+    "warmup_seconds": 0.004610189003869891,
+    "seconds": [
+      0.00024691443948540834,
+      0.0002458733494859189,
+      0.00024410491983871906
+    ],
+    "median_seconds": 0.0002458733494859189
+  }
+]

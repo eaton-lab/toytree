@@ -1,0 +1,128 @@
+[
+  {
+    "dataset": "woodmouse",
+    "mode": "reference",
+    "repetition": 0,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "reference",
+    "repetition": 1,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "reference",
+    "repetition": 2,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "batch",
+    "repetition": 0,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "batch",
+    "repetition": 1,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "batch",
+    "repetition": 2,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "combined",
+    "repetition": 0,
+    "max_path_difference": 3.218603855659197e-11,
+    "score_difference": 5.4569682106375694e-12
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "combined",
+    "repetition": 1,
+    "max_path_difference": 3.218603855659197e-11,
+    "score_difference": 5.4569682106375694e-12
+  },
+  {
+    "dataset": "woodmouse",
+    "mode": "combined",
+    "repetition": 2,
+    "max_path_difference": 3.218603855659197e-11,
+    "score_difference": 5.4569682106375694e-12
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "reference",
+    "repetition": 0,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "reference",
+    "repetition": 1,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "reference",
+    "repetition": 2,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "batch",
+    "repetition": 0,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "batch",
+    "repetition": 1,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "batch",
+    "repetition": 2,
+    "max_path_difference": 0.0,
+    "score_difference": 0.0
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "combined",
+    "repetition": 0,
+    "max_path_difference": 7.288891712420309e-13,
+    "score_difference": 1.8189894035458565e-11
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "combined",
+    "repetition": 1,
+    "max_path_difference": 7.288891712420309e-13,
+    "score_difference": 1.8189894035458565e-11
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mode": "combined",
+    "repetition": 2,
+    "max_path_difference": 7.288891712420309e-13,
+    "score_difference": 1.8189894035458565e-11
+  }
+]

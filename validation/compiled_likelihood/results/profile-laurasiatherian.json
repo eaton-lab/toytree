@@ -1,0 +1,219 @@
+{
+  "result": {
+    "status": "returned",
+    "score": -26738.726494089467,
+    "rescored": -26738.726494089467,
+    "tree": "(((Vole:0.096086919283608921,GuineaPig:0.087644228640539085):0.01927274392499646,(Pika:0.08009461057866879,(Possum:0.086153502824932074,Platypus:0.12959198200479646):0.048732518909843453):0.012107064490429828):0.010044104925411579,(Cebus:0.074587530785058531,Human:0.072610455241441219):0.044263577744720894,((Shrew:0.0620675589240062,(((Donkey:0.041637274906783324,RyFlyFox:0.060306361592335135):0.011851501085180547,(Pig:0.048156351180994296,(Cow:0.053310787898672531,(SpermWhale:0.036961444155318178,FinWhale:0.031091103745401947):0.033650217693636207):0.01281000115592346):0.013235607222852466):0.010067794304531164,((GraySeal:0.0072037633593188327,HarbSeal:0.0025755288321412636):0.053266819853740051,(Gymnure:0.10670893640772633,LongTBat:0.089932331071693447):0.014231751558228234):0.0078245284230659823):0.0060444157002867427):0.01048446357703227,(Aardvark:0.07479049917082578,Armadillo:0.093460635666188036):0.019528986058125138):0.012143353171073144);",
+    "topology_id": "f14fd699915a7975db3d10202638e799",
+    "frequencies": [
+      0.32153709386381946,
+      0.23113550846667497,
+      0.17220061152016922,
+      0.27512678614933644
+    ],
+    "exchangeabilities": [
+      1.0,
+      4.973189736119232,
+      1.0,
+      1.0,
+      4.973189736119232,
+      1.0
+    ],
+    "complete": true,
+    "stop": "coordinate_stall",
+    "neighborhood_verified": true,
+    "joint_neighborhood_verified": false,
+    "proposals": 272,
+    "full_refits": 79,
+    "errors": [],
+    "history": [
+      {
+        "cycle": 0,
+        "stage": "parameters",
+        "accepted": true,
+        "status": "fitted",
+        "log_likelihood": -26821.22475028181,
+        "best_log_likelihood": -26821.22475028181,
+        "proposals": 0,
+        "full_refits": 1,
+        "search_complete": false,
+        "error": ""
+      },
+      {
+        "cycle": 1,
+        "stage": "topology",
+        "accepted": true,
+        "status": "no_improving_refitted_nni",
+        "log_likelihood": -26738.864585956813,
+        "best_log_likelihood": -26738.864585956813,
+        "proposals": 238,
+        "full_refits": 41,
+        "search_complete": true,
+        "error": ""
+      },
+      {
+        "cycle": 1,
+        "stage": "parameters",
+        "accepted": true,
+        "status": "fitted",
+        "log_likelihood": -26738.726494089467,
+        "best_log_likelihood": -26738.726494089467,
+        "proposals": 0,
+        "full_refits": 1,
+        "search_complete": false,
+        "error": ""
+      },
+      {
+        "cycle": 2,
+        "stage": "topology",
+        "accepted": false,
+        "status": "no_improving_refitted_nni",
+        "log_likelihood": -26738.726494089467,
+        "best_log_likelihood": -26738.726494089467,
+        "proposals": 34,
+        "full_refits": 35,
+        "search_complete": true,
+        "error": ""
+      },
+      {
+        "cycle": 2,
+        "stage": "parameters",
+        "accepted": false,
+        "status": "fitted",
+        "log_likelihood": -26738.72649408947,
+        "best_log_likelihood": -26738.726494089467,
+        "proposals": 0,
+        "full_refits": 1,
+        "search_complete": false,
+        "error": ""
+      }
+    ],
+    "case": [
+      "laurasiatherian",
+      "73",
+      "large"
+    ],
+    "seconds": 40.43549325299682,
+    "options": {
+      "max_evaluations": 1000,
+      "max_refits": 300,
+      "max_cycles": 10,
+      "max_rounds": 30,
+      "verify_neighbors": true,
+      "fit_parameters": [
+        "kappa",
+        "base_frequencies"
+      ],
+      "full": true
+    },
+    "start_tree": "((((Vole:0.091071834280938013,GuineaPig:0.084648574501782703):0.0011636275608398869,(Possum:0.085290818847530647,Platypus:0.12003202681409871):0.026458625481828563):0.0038171692172844604,Pika:0.080914955360077645):0.0032403682926732363,(Cebus:0.070720162052126972,Human:0.073084677743709345):0.022819331612209417,((Gymnure:0.094628040866173754,(LongTBat:0.082788716739272586,((GraySeal:0.0063677730007592453,HarbSeal:0.0034476705230114678):0.053109888688775732,((Cow:0.050798388373184088,(((SpermWhale:0.036179778751012449,FinWhale:0.031936718913614236):0.026022227539999644,Pig:0.048020430413495171):0.0015967317035923499,(Donkey:0.046633362127261796,RyFlyFox:0.053503947984967687):0.0046263822584517592):0.0060588625043881969):0.0027020832551267978,Shrew:0.054870118970312055):0.0011751286279881152):0.0020074878425348744):0.0038891878268964785):0.0014820888551178343,(Aardvark:0.073883203593906599,Armadillo:0.08961135276663236):0.0022116867893714007):0.0018309030356235246);",
+    "start_topology_id": "edd47141ddbb617c1651fcbfd91bca5d",
+    "warnings": [],
+    "nseqs": 20,
+    "nsites": 3179,
+    "non_acgt_fraction": 0.0
+  },
+  "load": [
+    2.31884765625,
+    2.09228515625,
+    4.15478515625
+  ],
+  "functions": [
+    {
+      "file": "/home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/scipy/optimize/_minimize.py",
+      "line": 53,
+      "name": "minimize",
+      "calls": 360,
+      "own_seconds": 0.014576484,
+      "cumulative_seconds": 23.186218172
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py",
+      "line": 122,
+      "name": "transition_matrix",
+      "calls": 92857,
+      "own_seconds": 1.595448527,
+      "cumulative_seconds": 6.4301292420000005
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 172,
+      "name": "evaluate",
+      "calls": 3734,
+      "own_seconds": 0.017512539,
+      "cumulative_seconds": 18.493690376
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 234,
+      "name": "_evaluate_category",
+      "calls": 3816,
+      "own_seconds": 8.003549083000001,
+      "cumulative_seconds": 18.640550565
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py",
+      "line": 80,
+      "name": "evaluate",
+      "calls": 11094,
+      "own_seconds": 0.31437654000000004,
+      "cumulative_seconds": 1.8773687730000002
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_verification.py",
+      "line": 6,
+      "name": "adaptive_derivative",
+      "calls": 1606,
+      "own_seconds": 0.10779264000000001,
+      "cumulative_seconds": 7.9152532330000005
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 267,
+      "name": "joint_fit",
+      "calls": 3,
+      "own_seconds": 0.012802155,
+      "cumulative_seconds": 5.637745418000001
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 402,
+      "name": "fit_sequence_tree",
+      "calls": 79,
+      "own_seconds": 0.06451203,
+      "cumulative_seconds": 23.410316203
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py",
+      "line": 176,
+      "name": "evaluate",
+      "calls": 18490,
+      "own_seconds": 3.284592023,
+      "cumulative_seconds": 14.530291989
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py",
+      "line": 284,
+      "name": "evaluate",
+      "calls": 839,
+      "own_seconds": 0.00203006,
+      "cumulative_seconds": 4.955871317000001
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py",
+      "line": 69,
+      "name": "_normalized",
+      "calls": 408820,
+      "own_seconds": 6.946826894000001,
+      "cumulative_seconds": 6.993974262
+    },
+    {
+      "file": "/home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py",
+      "line": 15,
+      "name": "_normalize",
+      "calls": 38168,
+      "own_seconds": 0.6152257320000001,
+      "cumulative_seconds": 2.405675946
+    }
+  ]
+}

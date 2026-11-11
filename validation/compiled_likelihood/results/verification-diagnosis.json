@@ -1,0 +1,26 @@
+{
+  "outcomes": [
+    {
+      "score": -1758.4805100422282,
+      "stop": "max_refits",
+      "errors": [],
+      "proposals": 72,
+      "full_refits": 30
+    },
+    {
+      "score": -1758.4805100422282,
+      "stop": "max_refits",
+      "errors": [],
+      "proposals": 72,
+      "full_refits": 30
+    },
+    {
+      "score": -1758.4805100422282,
+      "stop": "max_refits",
+      "errors": [],
+      "proposals": 72,
+      "full_refits": 30
+    }
+  ],
+  "failures": []
+}

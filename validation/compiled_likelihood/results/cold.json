@@ -1,0 +1,6 @@
+{
+  "pruning_first_call_seconds": 3.0009305849671364,
+  "pruning_warm_call_seconds": 0.0004100640071555972,
+  "nni_first_call_seconds": 0.7403974079643376,
+  "nni_warm_call_seconds": 0.00029346399242058396
+}
