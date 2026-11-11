@@ -148,6 +148,27 @@ def test_legacy_full_tree_state_migrates_and_rejects_conflicts():
         object.__new__(toytree.ToyTree).__setstate__(state)
 
 
+def test_edge_data_and_notes_survive_rooting_copy_and_transport():
+    tree = example().set_node_data(
+        "tag",
+        {4: "ab", 5: "cd"},
+        metadata={"association": "edge", "notes": {"source": "known split"}},
+    )
+    before = tree.feature_metadata
+    for result in [
+        tree.copy(),
+        tree.root("a"),
+        tree.unroot(),
+        tree.mod.prune("a", "b", "c"),
+        tree.mod.extract_subtree("a", "b"),
+        pickle.loads(pickle.dumps(tree)),
+    ]:
+        assert result.feature_metadata == before
+        assert "tag" in result.edge_features
+    rooted = tree.root("a")
+    assert any(getattr(n, "tag", None) == "ab" for n in rooted)
+    rooted.set_node_data("tag", metadata={"notes": {"source": "changed"}}, inplace=True)
+    assert tree.feature_metadata == before
 
 
 def test_dataframe_invalid_later_schema_is_atomic():

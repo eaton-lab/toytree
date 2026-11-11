@@ -1676,7 +1676,25 @@ def edges_make_ultrametric_correlated(
     receive the candidate tree and diagnostics, including ``fit_usable`` and
     ``failure_reasons``. ``inplace=True`` mutates the input only after the fit
     is declared usable.
+
+    The supplied root position and root stem are retained. The stem is
+    excluded from fitting and its preserved value is not an estimated duration.
+    Tips are contemporaneous; at least two tips are required. Optimization
+    counts must be integers (positive, except max_refine may be zero).
     """
+    from .utils import _validate_fit_controls
+
+    _validate_fit_controls(
+        tree,
+        full=full,
+        inplace=inplace,
+        max_iter=max_iter,
+        max_fun=max_fun,
+        max_refine=max_refine,
+        nstarts=nstarts,
+        ncores=ncores,
+        seed=seed,
+    )
     return _edges_make_ultrametric_correlated(
         tree=tree,
         lam=lam,

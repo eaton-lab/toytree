@@ -50,6 +50,7 @@ Add a parent-child clade pair to split an existing branch.
 """
 
 import sys
+from numbers import Real
 from typing import Callable, Optional, Sequence, Tuple, TypeVar, Union
 
 import numpy as np
@@ -57,6 +58,7 @@ import numpy as np
 from toytree.core.apis import TreeModAPI, add_subpackage_method, add_toytree_method
 from toytree.core.node import Node
 from toytree.core.tree import ToyTree
+from toytree.mod._src._validation import atomic_edit, finite_nonnegative, valid_lengths
 from toytree.utils import ToytreeError
 
 Query = TypeVar("Query", str, int, Node)
@@ -125,11 +127,12 @@ def ladderize(tree: ToyTree, direction: bool = False, inplace: bool = False) -> 
 
 
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def collapse_nodes(
     tree: ToyTree,
     *query: Query,
-    min_dist: float = 1e-6,
-    min_support: float = 0,
+    min_dist: Optional[float] = 1e-6,
+    min_support: Optional[float] = 0,
     inplace: bool = False,
 ) -> ToyTree:
     """Return ToyTree with some internal nodes collapsed.
@@ -145,12 +148,14 @@ def collapse_nodes(
     ----------
     *query: str, int, or Node
         One or more Node selectors, which can be Node objects, names,
-        or int idx labels. To select internal Nodes use idx labels
-        or Node object from `tree.get_mrca_node('name1', 'name2')`.
-    min_dist: float
-        The minimum dist (edge length) value allowed.
-    min_support: float
-        The minimum support (e.g., bootstrap) value allowed.
+        or int idx labels. Names select individual nodes; to select their
+        ancestor instead, use `tree.get_mrca_node('name1', 'name2')`.
+    min_dist: float or None
+        Collapse incoming lengths strictly below this threshold. None disables
+        length filtering; the Python default remains 1e-6.
+    min_support: float or None
+        Collapse support strictly below this threshold, in its stored units.
+        None disables support filtering. Missing support does not match.
     inplace: bool
         If True then the original tree is changed in-place, and
         returned, rather than leaving original tree unchanged.
@@ -160,6 +165,17 @@ def collapse_nodes(
     This cannot be used to remove the root Node. To collapse the root
     into a polytomy use `toytree.mod.unroot`, or collapse the Node(s)
     directly below the root Node.
+
+    Criteria are combined by union and evaluated before editing. Only non-root
+    internal nodes are eligible; tip and root selections are ignored. Children
+    replace their parent in sibling order, retaining relative tip order. Each
+    child inherits the removed incoming length, preserving root-to-tip distances
+    but not necessarily pairwise tip distances. Unselected unary nodes remain.
+
+    Retained nodes keep their data; removed-node data are discarded, not merged
+    into children. Metadata for features whose last attribute was removed are
+    discarded too. Invalid lengths, support used for filtering, or overflowing
+    sums fail without partially changing the input, including inplace=True.
 
     Examples
     --------
@@ -171,20 +187,71 @@ def collapse_nodes(
     >>> tree = tree.set_node_data("support", {20: 50}, default=100)
     >>> tree = tree.mod.collapse_nodes(min_dist=0.01, min_support=45)
     """
-    nodes = () if not query else tree.get_nodes(*query)
+    valid_lengths(tree)
+    if min_dist is not None:
+        min_dist = finite_nonnegative(min_dist, "min_dist")
+    if min_support is not None:
+        if isinstance(min_support, (bool, np.bool_)):
+            raise ToytreeError("min_support must be finite.")
+        try:
+            min_support = float(min_support)
+        except (TypeError, ValueError) as exc:
+            raise ToytreeError("min_support must be finite.") from exc
+        if not np.isfinite(min_support):
+            raise ToytreeError("min_support must be finite.")
+        from toytree.data._src.metadata.validation import is_missing_scalar
+
+    explicit = set(tree.get_nodes(*query)) if query else set()
+    indices = []
+    for node in tree[tree.ntips : -1]:
+        below_support = False
+        if min_support is not None and not is_missing_scalar(node.support):
+            if (
+                isinstance(node.support, (bool, np.bool_))
+                or not isinstance(node.support, Real)
+                or not np.isfinite(node.support)
+            ):
+                raise ToytreeError(
+                    f"Node {node.idx} support must be finite numeric data or missing."
+                )
+            below_support = node.support < min_support
+        if (
+            node in explicit
+            or below_support
+            or (min_dist is not None and node.dist < min_dist)
+        ):
+            indices.append(node.idx)
+
     if not inplace:
         tree = tree.copy()
-        nodes = [tree[i.idx] for i in nodes]
-
-    # iterate over all internal nodes
-    for node in tree[tree.ntips : -1]:
-        if (node.dist < min_dist) | (node.support < min_support) | (node in nodes):
-            node._delete(preserve_dists=True, prevent_unary=True)
+    original_features = set(tree.features)
+    # Indices are postorder: descendants are collapsed before their ancestors.
+    for idx in indices:
+        node = tree[idx]
+        parent = node.up
+        children = node.children
+        lengths = [float(child.dist) + float(node.dist) for child in children]
+        if not np.isfinite(lengths).all():
+            raise ToytreeError("Collapsed branch lengths overflow.")
+        position = parent.children.index(node)
+        parent._children = (
+            parent.children[:position] + children + parent.children[position + 1 :]
+        )
+        for child, length in zip(children, lengths):
+            child._up = parent
+            child._dist = length
+        node._up = None
+        node._children = ()
+        node._idx = -1
     tree._update()
+    lost = original_features - set(tree.features)
+    if lost:
+        tree.remove_features(*lost, inplace=True)
     return tree
 
 
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def merge_nodes(
     tree: ToyTree,
     merge_method: Union[Callable, str] = "name",
@@ -232,40 +299,45 @@ def merge_nodes(
     >>> tree2 = tree1.mod.merge_nodes(merge_method)
     >>> toytree.mtree([tree1, tree2]).draw();
     """
-    # select which nodes will be removed
-    merge = set()
-
-    # if feature selected make a def to return True if all leaf values
-    # are the same.
+    # Callbacks see only a work copy, even when they mutate or raise.
+    original = tree
+    tree = tree.copy()
     if isinstance(merge_method, str):
-        feat = merge_method
+        feature = merge_method
 
-        def merge_method(node: Node) -> bool:
-            nvals = set(getattr(i, feat) for i in node.iter_leaves())
-            return len(nvals) == 1
-
-    # check Callables
-    assert isinstance(
-        merge_method(tree[0]), bool
-    ), "merge_method should return a boolean"
-    assert (
-        len(selection_method(tree[:3])) == 1
-    ), "selection_method should retain only one Node"
-
-    # iterate over tree from root to tips
-    for node in tree[::-1][1:]:
-        if node not in merge:
-            if merge_method(node):
-                desc = set(node.iter_descendants())
-                keep = selection_method(desc)
-                desc.discard(keep)
-                merge.update(desc)
-
-    # remove nodes and return tree
-    return tree.mod.remove_nodes(*merge, inplace=inplace)
+        def criterion(node):
+            return len({getattr(i, feature) for i in node.iter_leaves()}) == 1
+    elif callable(merge_method):
+        criterion = merge_method
+    else:
+        raise ToytreeError("merge_method must be a feature name or callable.")
+    if not callable(selection_method):
+        raise ToytreeError("selection_method must be callable.")
+    selected = set()
+    for node in list(tree.traverse("preorder")):
+        if node.is_leaf() or node in selected:
+            continue
+        decision = criterion(node)
+        if not isinstance(decision, (bool, np.bool_)):
+            raise ToytreeError("merge_method must return a boolean.")
+        if decision:
+            leaves = list(node.iter_leaves())
+            keep = selection_method(leaves)
+            if not isinstance(keep, Node) or keep not in leaves:
+                raise ToytreeError("selection_method must return one descendant tip.")
+            selected.update(n for n in node.iter_descendants() if n is not keep)
+    result = remove_nodes(tree, *selected, inplace=False)
+    result = remove_unary_nodes(result)
+    if inplace:
+        original.treenode = result.treenode
+        original._feature_metadata = result.feature_metadata
+        original._update()
+        return original
+    return result
 
 
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def remove_nodes(
     tree: ToyTree,
     *query: Query,
@@ -309,7 +381,7 @@ def remove_nodes(
     selected = set(nodes)
 
     # removing every connected node would leave an invalid empty tree
-    if selected and len(selected) == tree.nnodes:
+    if selected and all(n in selected for n in tree[: tree.ntips]):
         raise ToytreeError("Cannot remove all nodes from the tree.")
 
     root = tree.treenode
@@ -436,11 +508,13 @@ def rotate_node(tree: ToyTree, *query: Query, inplace: bool = False) -> ToyTree:
 
 
 @add_subpackage_method(TreeModAPI)
-def extract_subtree(tree: ToyTree, *query: Query) -> ToyTree:
+def extract_subtree(
+    tree: ToyTree, *query: Query, include_stem: bool = False
+) -> ToyTree:
     r"""Return a subtree/clade extracted from a larger tree as a ToyTree.
 
                 4      extract_subtree (3)
-               / \                           |
+               / \
               3   \         ------>          3
              / \   \                        / \
             0   1   2                      0   1
@@ -448,7 +522,8 @@ def extract_subtree(tree: ToyTree, *query: Query) -> ToyTree:
     Note
     ----
     The returned subtree is a copy of the subtree from the original;
-    the original tree is not affected.
+    the original tree is not affected. By default the new root distance
+    is zero; lengths within the clade are unchanged.
 
     Parameters
     ----------
@@ -456,6 +531,16 @@ def extract_subtree(tree: ToyTree, *query: Query) -> ToyTree:
         One or more Node selectors (Node object, names, or idx labels)
         from which the MRCA is found. This will serve as the root Node
         of the returned tree.
+    include_stem: bool, default=False
+        Retain the selected node's incoming branch length on the new root.
+        If False, set that root distance to zero. This does not retain the
+        original root or the full path leading to the selected clade.
+
+    Notes
+    -----
+    Descendant order, branch lengths, and stored values are retained. Data
+    outside the clade are discarded, including metadata for features with no
+    remaining stored attributes. Branch lengths must be finite and nonnegative.
 
     See Also
     --------
@@ -466,12 +551,21 @@ def extract_subtree(tree: ToyTree, *query: Query) -> ToyTree:
     Example
     -------
     >>> tree = toytree.tree("((a,b),c);")
-    >>> subtree = tree.mod.extract_subtree('a', b')
+    >>> subtree = tree.mod.extract_subtree('a', 'b')
     >>> toytree.mtree([tree, subtree]).draw('p')
     """
+    if not isinstance(include_stem, (bool, np.bool_)):
+        raise ToytreeError("include_stem must be Boolean.")
+    valid_lengths(tree)
+    original_features = set(tree.features)
     node = tree.get_mrca_node(*query)
     subtree = ToyTree(node.copy(detach=True))
+    if not include_stem:
+        subtree.treenode._dist = 0.0
     subtree._feature_metadata = tree.feature_metadata
+    lost = original_features - set(subtree.features)
+    if lost:
+        subtree.remove_features(*lost, inplace=True)
     return subtree
 
 
@@ -482,91 +576,30 @@ def bisect(
     reroot: bool = False,
     dist_partition: float = 1.0,
 ) -> Tuple[ToyTree, ToyTree]:
-    r"""Return a tree bisected into two subtrees on a selected edge.
+    """Return independent descendant and remainder trees after cutting an edge.
 
-    This returns two bisected subsets of the original tree. It does not
-    affect the original tree object. If query selects the treenode on
-    a rooted tree it returns a subtree for each child as a treenode with
-    its original dist. If query selects the treenode on an urooted tree
-    it raises an error. If query selects any other node it will split
-    the edge above to create two subtrees. The query node will become
-    a treenode of one new subtree. The arg 'reroot=False` will retain
-    the original treenode in the other subtree, otherwise the node above
-    the query becomes the new treenode (i.e., the subtree is re-rooted).
-    The subtree below the query will inherit all of the dist of the
-    split edge unless the dist_partition arg is used to designate the
-    proportion of dist (0.0-1.0) to assign to this treenode.
+    Select the cut using one or more names, indices, or Nodes; multiple
+    selectors identify their MRCA. The input tree is unchanged. The
+    descendant tree retains the cut length as its stem. In the remainder,
+    the cut's parent is suppressed unless it is the original root.
 
-           __6(T)__      bisect (6)
-          |       |       ------->          |          |
-         _4_     _5_                       4(T)       5(T)
-        |   |   |   |                     |   |      |   |
-        0   1   2   3                     0   1      2   3
-    # bisect on treenode (T) of rooted tree returns the two child trees.
-
-           __6(T)__      bisect (4)         |
-          |       |       ------->          |
-         _4_     _5_                       4(T)       5(T)
-        |   |   |   |                     |   |      |   |
-        0   1   2   3                     0   1      2   3
-    # bisect on internal node (4) returns tree rooted on query (4) with
-    # full dist of split edge. The treenode (T) is ignored if on split
-    # edge and subtree from the side of split edge (5) is returned.
-
-           __6(T)__       bisect (4)
-          |       |   dist_partition=0.5    |          |
-         _4_     _5_      ------->         4(T)       5(T)
-        |   |   |   |                     |   |      |   |
-        0   1   2   3                     0   1      2   3
-    # The dist of the split edge can be partitioned among the two
-    # subtrees using `dist_partition`.
-
-           __6(T)__       bisect (1)                4(T)
-          |       |      reroot=True               |   |
-         _4_     _5_      ------->                 0   |
-        |   |   |   |                       |         _5_
-        0   1   2   3                      1(T)      |   |
-                                                     2   3
-    # If `reroot=True` the subtree on the other side of the split edge
-    # is rerooted to make that node the treenode.
-
-           __6(T)__       bisect (1)                 _6(T)
-          |       |      reroot=False               |    |
-         _4_     _5_      ------->                  |   _5_
-        |   |   |   |                       |       |  |   |
-        0   1   2   3                      1(T)     0  2   3
-    # If `reroot=False` the original treenode remains the treenode on
-    # the second subtree and any unary nodes (4) are removed.
-
-    Parameters
-    ----------
-    *query: str, int, or Node
-        One or more Node selectors (Node object, names, or idx labels)
-        from which the MRCA will select the Node below the edge to cut.
-        is found. This will serve as the root Node of the returned tree.
-    reroot: bool
-        If True the subtree above the query will be rerooted on the
-        node query parent rather than retain the original treenode.
-    dist_partition: float
-        The proportion of dist of the split edge to assign to the
-        subtree selected by query. Default is to assign all dist to
-        the treenode of this subtree. A value between 0.0-1.0 can be
-        entered to split the dist and assign this proportion to the
-        query treenode. This arg cannot be combined with reroot=False.
-
-    TODO
-    ----
-    instead of disallowing dist_partition when not re-rooting, it could
-    create a new Node on the split branch to inherit the dist if the
-    dist_partition value is <1.
-
-    Examples
-    --------
-    >>> tree = toytree.tree.unittree(ntips=6, seed=123)
-    >>> subtree1, subtree2 = tree.bisect("r2", "r3")
-    >>> subtree1, subtree2 = tree.bisect("r2", "r3", reroot=True)
-    >>> subtree1, subtree2 = tree.bisect("r2", "r3", reroot=True, dist_partition=0.5)
+    Selecting a binary root returns its two child clades. Only in this
+    case, ``dist_partition`` assigns a fraction (0 through 1) of their
+    combined stem length to the first clade and the remainder to the
+    second. Other selections require the default ``dist_partition=1``.
+    An unrooted root selection and ``reroot=True`` are unsupported; reroot
+    explicitly before cutting if a different ancestral direction is needed.
+    Node indices change. Feature values are copied, but annotations on
+    suppressed or joined edges need biological reassessment.
     """
+    dist_partition = finite_nonnegative(dist_partition, "dist_partition")
+    if dist_partition > 1:
+        raise ToytreeError("dist_partition must lie between zero and one.")
+    if reroot:
+        raise ToytreeError(
+            "bisect(reroot=True) is not implemented; root the tree first."
+        )
+
     # allow node query from outside tree
     node = tree.get_mrca_node(*query)
     tree = tree.copy()
@@ -583,18 +616,19 @@ def bisect(
     # if treenode selected on a rooted tree return child subtrees
     elif node.is_root() and tree.is_rooted():
         children = tree.treenode.children
-        left = tree.mod.extract_subtree(children[0])
-        right = tree.mod.extract_subtree(children[1])
+        left = tree.mod.extract_subtree(children[0], include_stem=True)
+        right = tree.mod.extract_subtree(children[1], include_stem=True)
         # optionally re-partition dist root edge dist among children
-        if dist_partition:
+        if dist_partition is not None:
             total_dist = left.treenode.dist + right.treenode.dist
             left.treenode._dist = total_dist * dist_partition
             right.treenode._dist = total_dist * (1.0 - dist_partition)
         return left, right
 
-    # ...
-    if reroot:
-        raise NotImplementedError("TODO")
+    if dist_partition != 1.0:
+        raise ToytreeError(
+            "dist_partition is supported only when bisecting a binary root."
+        )
     # root on node; detach two child clades; assign dists
     # rtree = tree.root(node)
     # pdist = sum(i.dist for i in rtree.treenode.children)
@@ -602,7 +636,7 @@ def bisect(
 
     # cleanup original tree
     ndist = node._dist
-    if node.up:
+    if node.up and not node.up.is_root():
         node.up._delete()
     subtree = ToyTree(node._detach())
     subtree._feature_metadata = tree.feature_metadata
@@ -625,18 +659,68 @@ def bisect(
     # return (left, right)
 
 
+def _prune_selected(tree, nodes, preserve_dists, require_root, include_stem):
+    """Edit a work tree in postorder, retaining each child's sibling position."""
+    original_features = set(tree.features)
+    selected = set(nodes)
+    root = tree.treenode
+    if not require_root:
+        counts = [0] * tree.nnodes
+        for node in tree:
+            counts[node.idx] += node in selected
+            if counts[node.idx] == len(selected):
+                root = node
+                break
+            if node.up is not None:
+                counts[node.up.idx] += counts[node.idx]
+    selected.add(root)
+    stem = root.dist
+    retained = {}
+    for node in list(root.traverse("postorder")):
+        children = tuple(
+            retained[id(c)] for c in node.children if retained[id(c)] is not None
+        )
+        if node in selected or len(children) > 1:
+            node._children = children
+            for child in children:
+                child._up = node
+            retained[id(node)] = node
+            continue
+        # Unselected leaves disappear; unary paths contribute to one edge.
+        child = children[0] if children else None
+        if child is not None and preserve_dists:
+            length = float(child.dist) + float(node.dist)
+            if not np.isfinite(length):
+                raise ToytreeError("Pruned branch lengths overflow.")
+            child._dist = length
+        retained[id(node)] = child
+        node._children = ()
+        node._up = None
+        node._idx = -1
+    root._up = None
+    root._dist = stem if include_stem else 0.0
+    tree.treenode = root
+    tree._update()
+    lost = original_features - set(tree.features)
+    if lost:
+        tree.remove_features(*lost, inplace=True)
+    return tree
+
+
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def prune(
     tree: ToyTree,
     *query: Query,
     preserve_dists: bool = True,
     require_root: bool = False,
     inplace: bool = False,
+    include_stem: bool = False,
 ) -> ToyTree:
     r"""Return a tree w/ the minimal edges connecting a subset of Nodes.
 
     All nodes not included in the entered 'nodes' list will be
-    removed from the topology, and the mininal spanning edges to
+    removed from the topology, and the minimal spanning edges to
     connect the remaining nodes are retained. The original root node
     is preserved if 'require_root=True', otherwise the lowest
     mrca connecting the selected nodes will be kept as the new root.
@@ -688,6 +772,27 @@ def prune(
     inplace: bool
         If True then the original tree is changed in-place, and also
         returned, else a copy is returned and original is unchanged.
+    include_stem: bool, default=False
+        Retain the original incoming length of the returned root; otherwise
+        set its distance to zero. Unlike require_root, this does not retain
+        ancestors or their connecting paths. With require_root=True, this
+        controls the original root's own stem. preserve_dists controls
+        branch lengths within the retained tree, independently of this flag.
+
+    Notes
+    -----
+    Retained tips preserve their relative order. An explicitly selected internal
+    node remains even if unary, or becomes a tip if no descendants are selected;
+    use extract_subtree to retain an entire clade. An empty Python query selects
+    all nodes (the CLI requires an explicit selection).
+
+    With preserve_dists=True, distances among retained nodes are preserved.
+    require_root=True also preserves paths from the original root. Otherwise
+    paths above the new root are discarded; include_stem retains only its
+    original incoming length. Removed-node data are not aggregated. Surviving
+    values and metadata remain; metadata with no remaining attributes is removed.
+    Lengths must be finite and nonnegative, and sums must not overflow. Failed
+    in-place operations leave the original tree unchanged.
 
     Examples
     --------
@@ -701,42 +806,23 @@ def prune(
     >>> tree.mod.prune("a", "b", "ab", require_root=True)
     >>> # ((a,b)ab)r;
     """
+    for name, value in (
+        ("include_stem", include_stem),
+        ("require_root", require_root),
+        ("preserve_dists", preserve_dists),
+    ):
+        if not isinstance(value, (bool, np.bool_)):
+            raise ToytreeError(f"{name} must be Boolean.")
+    valid_lengths(tree)
     nodes = tree.get_nodes(*query)
     if not inplace:
         tree = tree.copy()
         nodes = [tree[i.idx] for i in nodes]
-
-    # get mrca node if not requiring root
-    if not require_root:
-        mrca = tree.get_mrca_node(*nodes)
-        nodes.append(mrca)
-
-    # traverse postorder removing nodes, but keeping treenode for now
-    counter = {i: 0 for i in tree}
-    for node in tree[:-1]:
-        # increment parent count and skip node if it is in query
-        if node in nodes:
-            counter[node._up] += 1
-            continue
-
-        # increment parent count if in counter, skip if >1 in counter.
-        if counter[node]:
-            counter[node._up] += 1
-            if counter[node] > 1:
-                continue
-
-        # remove the node
-        node._delete(preserve_dists=preserve_dists, prevent_unary=False)
-
-    # set mrca node as new treenode or update and return current tree
-    if not require_root:
-        tree.treenode = mrca._detach()
-        # return ToyTree(mrca._detach())  # doesn't work w/ inplace
-    tree._update()
-    return tree
+    return _prune_selected(tree, nodes, preserve_dists, require_root, include_stem)
 
 
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def drop_tips(
     tree: ToyTree,
     *query: Query,
@@ -762,6 +848,15 @@ def drop_tips(
         If True then the original tree is changed in-place, and
         returned, rather than leaving original tree unchanged.
 
+    Notes
+    -----
+    Preserve the original root and its stem, including a unary root. Retained
+    tips stay in their original relative order, and their pairwise distances
+    remain unchanged. Unaffected unary nodes remain. Internal-node selections
+    are ignored with a warning. Removed-node data are discarded, and metadata
+    declarations with no remaining attributes are removed. Invalid lengths or
+    overflowing sums fail atomically, including inplace=True.
+
     See Also
     --------
     `mod.extract_subtree`
@@ -777,36 +872,28 @@ def drop_tips(
     >>> tree.mod.drop_tips('~r[0-3]$').draw()
     >>> tree.mod.drop_tips('r1', 'r2')
     """
-    # raise exception if no nodes were selected
     if not query:
-        msg = "No nodes selected. Enter a node query."
-        raise ValueError(msg)
-
-    # get query and tree
+        raise ValueError("No nodes selected. Enter a node query.")
+    valid_lengths(tree)
     nodes = tree.get_nodes(*query)
     if not inplace:
         tree = tree.copy()
         nodes = [tree[i.idx] for i in nodes]
-
-    # raise exception if all tips were selected
-    if len(nodes) == tree.nnodes:
-        msg = "Cannot drop all tips from the tree."
-        raise ValueError(msg)
-    internal = []
-    for node in sorted(nodes):
-        if node.is_leaf():
-            node._delete(prevent_unary=True)
-        else:
-            internal.append(node)
-    # Warn only for ignored internal-node selections. Exception branches
-    # above already provide hard failure messages and should not warn.
-    if internal:
-        print(
-            "Only tip Nodes are removed. See `mod.remove_nodes`.",
-            file=sys.stderr,
-        )
-    tree._update()
-    return tree
+    dropped = {node for node in nodes if node.is_leaf()}
+    tips = set(tree[:tree.ntips])
+    if dropped == tips:
+        raise ValueError("Cannot drop all tips from the tree.")
+    # Only suppress unary ancestors affected by removal. Unrelated unary nodes
+    # are part of the existing Python drop_tips contract and remain intact.
+    affected = {ancestor for node in dropped for ancestor in node.iter_ancestors()}
+    keep = (tips - dropped) | {
+        node for node in tree[tree.ntips:] if node not in affected
+    }
+    ignored_internal = any(not node.is_leaf() for node in nodes)
+    result = _prune_selected(tree, keep, True, True, True)
+    if ignored_internal:
+        print("Only tip Nodes are removed. See `mod.remove_nodes`.", file=sys.stderr)
+    return result
 
 
 @add_subpackage_method(TreeModAPI)
@@ -845,6 +932,15 @@ def resolve_polytomies(
     >>> tree = toytree.tree("((a,b,c),d);")
     >>> tree.mod.resolve_polytomies().draw();
     """
+    valid_lengths(tree)
+    if dist is not None:
+        dist = finite_nonnegative(dist, "dist")
+    try:
+        support = float(support)
+    except (TypeError, ValueError) as exc:
+        raise ToytreeError("support must be numeric or NaN.") from exc
+    if np.isinf(support):
+        raise ToytreeError("support must be finite or NaN.")
     nodes = tree.get_nodes(*query)
     if not inplace:
         tree = tree.copy()
@@ -916,6 +1012,15 @@ def resolve_node(
     ...     splits=[["a", "b"], ["~[cd]$"]],
     ... )
     """
+    valid_lengths(tree)
+    if dist is not None:
+        dist = finite_nonnegative(dist, "dist")
+    try:
+        support = float(support)
+    except (TypeError, ValueError) as exc:
+        raise ToytreeError("support must be numeric or NaN.") from exc
+    if np.isinf(support):
+        raise ToytreeError("support must be finite or NaN.")
     if not query:
         raise ToytreeError("resolve_node requires a Node query selector.")
     if not splits:
@@ -923,6 +1028,17 @@ def resolve_node(
 
     # Select the target Node to resolve.
     node = tree.get_mrca_node(*query)
+
+    # Resolve Node objects against the original before copying.
+    splits = [
+        [
+            token.idx if isinstance(token, Node) and token in set(tree) else token
+            for token in group
+        ]
+        if not isinstance(group, (str, bytes))
+        else group
+        for group in splits
+    ]
 
     # Follow mod-method semantics: modify copy unless inplace=True.
     if not inplace:
@@ -1089,6 +1205,9 @@ def add_internal_node(
     >>> tree = tree.mod.add_internal_node('r0', name="x")
     >>> tree.draw(ts='n', node_sizes=15, node_labels="name")
     """
+    valid_lengths(tree)
+    if dist is not None:
+        dist = finite_nonnegative(dist, "dist")
     # expand query
     node = tree.get_mrca_node(*query)
     if not inplace:
@@ -1180,6 +1299,9 @@ def add_child_node(
     >>> tree = tree.mod.add_child_node('r0', 'r1', 'r2', name="C")
     >>> tree.draw("p", layout="r", node_labels="name");
     """
+    valid_lengths(tree)
+    if dist is not None:
+        dist = finite_nonnegative(dist, "dist")
     # expand query
     node = tree.get_mrca_node(*query)
     if not inplace:
@@ -1245,15 +1367,15 @@ def add_sister_node(
         tree = tree.copy()
         node = tree[node.idx]
 
-    assert (
-        not node.is_root()
-    ), "Cannot add sister to root, it has no parent. See `add_child_node()`."
+    if node.is_root():
+        raise ToytreeError("Cannot add a sister to the root; use add_child_node().")
     # simply call add_child to the parent of the selected Node.
     parent = node._up
     return add_child_node(tree, parent, name=name, dist=dist, inplace=inplace)
 
 
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def add_internal_node_and_child(
     tree: ToyTree,
     *query: Query,
@@ -1308,6 +1430,11 @@ def add_internal_node_and_child(
     >>>     'r3', name="C", parent_name="P")
     >>> tree.draw(node_sizes=15, node_labels="name");
     """
+    valid_lengths(tree)
+    if dist is not None:
+        dist = finite_nonnegative(dist, "dist")
+    if parent_dist is not None:
+        parent_dist = finite_nonnegative(parent_dist, "parent_dist")
     # expand query
     node = tree.get_mrca_node(*query)
     if not inplace:
@@ -1315,16 +1442,13 @@ def add_internal_node_and_child(
         node = tree[node.idx]
 
     # set parent name to something unique
-    pname = "PARENT@@@@@"
-    add_internal_node(tree, node, name=pname, dist=parent_dist, inplace=True)
-    add_child_node(tree, pname, name=name, dist=dist, inplace=True)
-
-    # set parent name to user option or ''
-    tree.get_nodes(pname)[0].name = parent_name if parent_name else ""
+    add_internal_node(tree, node, name=parent_name, dist=parent_dist, inplace=True)
+    add_child_node(tree, node.up, name=name, dist=dist, inplace=True)
     return tree
 
 
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def add_internal_node_and_subtree(
     tree: ToyTree,
     *query: Query,
@@ -1394,6 +1518,11 @@ def add_internal_node_and_subtree(
     >>>     "r4", subtree=subtree, subtree_rescale=True)
     >>> new_tree.draw();
     """
+    valid_lengths(tree)
+    if parent_dist is not None:
+        parent_dist = finite_nonnegative(parent_dist, "parent_dist")
+    if subtree_stem_dist is not None:
+        subtree_stem_dist = finite_nonnegative(subtree_stem_dist, "subtree_stem_dist")
     # expand query while allowing for Node selector as input
     node = tree.get_mrca_node(*query)
     if not inplace:
@@ -1412,11 +1541,11 @@ def add_internal_node_and_subtree(
 
     # use a temporary parent name and set the proper name later. This
     # performs an _update call to relabel Node idxs and heights.
-    pname = "PARENT@@@@@"
-    add_internal_node(tree, node, name=pname, dist=parent_dist, inplace=True)
+    valid_lengths(subtree)
+    add_internal_node(tree, node, name=parent_name, dist=parent_dist, inplace=True)
 
-    # get new parent Node and set its name.
-    parent = tree.get_nodes(pname)[0]
+    # Retain the inserted parent directly, avoiding name collisions.
+    parent = node.up
     parent.name = parent_name if parent_name else ""
 
     # get STEM dist for the subtree parent Node

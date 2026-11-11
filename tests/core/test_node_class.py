@@ -62,8 +62,20 @@ class TestToyTreeNodeMethods(PytestCompat):
             self.node.height = 10
 
         # can modify height by modifying a tree
-        tmp = self.tree1.mod.edges_set_node_heights({"b": 2})
-        self.assertEqual(tmp.get_nodes("b")[0].height, 2)
+        tmp = self.tree1.mod.edges_set_node_heights({"b": 0.5})
+        self.assertEqual(tmp.get_nodes("b")[0].height, 0.5)
+        self.assertEqual(tmp.get_nodes("b")[0].dist, 0.5)
+        self.assertEqual(self.tree1.get_nodes("b")[0].height, 0.0)
+        self.assertEqual(self.tree1.get_nodes("b")[0].dist, 1.0)
+
+    def test_node_height_above_parent_rejected(self):
+        """An invalid in-place height edit leaves all heights and lengths intact."""
+        before = [(node.height, node.dist) for node in self.tree1]
+        with self.assertRaises(toytree.utils.src.exceptions.ToytreeError):
+            self.tree1.mod.edges_set_node_heights({"b": 2}, inplace=True)
+        self.assertEqual(
+            [(node.height, node.dist) for node in self.tree1], before
+        )
 
     def test_node_idxs(self):
         """Node idx returns an int and dynamically changes."""

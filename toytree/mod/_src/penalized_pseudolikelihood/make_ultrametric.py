@@ -230,7 +230,25 @@ def edges_make_ultrametric(
         The ultrametric tree, or a model-specific fit dictionary when full.
         Returned rates use input-edge units per calibration unit, or per
         relative root-age unit when no calibration is supplied.
+
+    The supplied root position and root stem are retained. The stem is
+    excluded from fitting and its preserved value is not an estimated duration.
+    Tips are contemporaneous; at least two tips are required. Optimization
+    counts must be integers (positive, except max_refine may be zero).
     """
+    from .utils import _validate_fit_controls
+
+    _validate_fit_controls(
+        tree,
+        full=full,
+        inplace=inplace,
+        max_iter=max_iter,
+        max_fun=max_fun,
+        max_refine=max_refine,
+        nstarts=1 if nstarts is None else nstarts,
+        ncores=ncores,
+        seed=seed,
+    )
     method = _validate_method(method)
     if nstarts is None:
         nstarts = {

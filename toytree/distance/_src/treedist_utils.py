@@ -10,15 +10,19 @@ References
 # FIXME: support backup method old Python does not support
 # from functools import cache
 import itertools
+import math
+from functools import lru_cache
 from typing import Sequence, Set, Tuple
 
 import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
-from scipy.special import factorial2
+from scipy.special import gammaln
 
 from toytree import ToyTree, ToytreeError
 from toytree.core.apis import TreeDistanceAPI, add_subpackage_method
+
+from ._validation import internal_splits, validate_boolean, validate_pair
 
 ####################################################
 # Size of Tree Space, Tree Combinatorics, used to calc shared phylo info
@@ -27,14 +31,28 @@ from toytree.core.apis import TreeDistanceAPI, add_subpackage_method
 ####################################################
 
 
+@lru_cache(maxsize=4096)
+def _odd_double_factorial(value):
+    """Exact counts; includes (-1)!! = 1 for singleton subtrees."""
+    return math.prod(range(1, value + 1, 2))
+
+
+@lru_cache(maxsize=4096)
+def _log_rooted_count(size):
+    """Log((2n-3)!!) without constructing or dividing enormous counts."""
+    if size <= 1:
+        return 0.0
+    return float(gammaln(2 * size - 1) - (size - 1) * np.log(2) - gammaln(size))
+
+
 def _get_n_unrooted_trees(size: int) -> int:
     """Return the number of possible unrooted trees for ntips=size."""
-    return int(factorial2(2 * size - 5))
+    return _odd_double_factorial(2 * size - 5)
 
 
 def _get_n_rooted_trees(size: int) -> int:
     """Return the number of possible rooted trees for ntips=size."""
-    return int(factorial2(2 * size - 3))
+    return _odd_double_factorial(2 * size - 3)
 
 
 def _get_n_trees_matching_split(size_a: int, size_b: int) -> int:
@@ -43,7 +61,7 @@ def _get_n_trees_matching_split(size_a: int, size_b: int) -> int:
         return _get_n_unrooted_trees(size_b)
     if size_b == 0:
         return _get_n_unrooted_trees(size_a)
-    return factorial2(2 * size_a - 3) * factorial2(2 * size_b - 3)
+    return _get_n_rooted_trees(size_a) * _get_n_rooted_trees(size_b)
 
 
 def _get_n_trees_matching_two_splits(ntips: int, size_a1: int, size_a2: int) -> int:
@@ -121,7 +139,7 @@ def _get_nye_score(set1: Set, set2: Set) -> float:
 
 def get_tree_splitwise_nye_similarity(tree: ToyTree) -> float:
     """Return the maximum phylogenetic information in a tree."""
-    return sum(1 for i in tree.iter_bipartitions())
+    return sum(1 for i in internal_splits(tree))
 
 
 #################################################################
@@ -144,7 +162,11 @@ def _get_phylo_info(size_a: int, size_b: int) -> float:
     """Return information of phylo prob in units of bits."""
     if (size_a < 2) or (size_b < 2):
         return 0
-    return -np.log2(_get_phylo_prob(size_a, size_b))
+    return (
+        _log_rooted_count(size_a + size_b - 1)
+        - _log_rooted_count(size_a)
+        - _log_rooted_count(size_b)
+    ) / np.log(2)
 
 
 # @cache
@@ -165,7 +187,7 @@ def _get_split_phylo_info(split: Tuple[Tuple, Tuple]) -> float:
 
 def get_tree_splitwise_phylo_info(tree: ToyTree) -> float:
     """Return the maximum phylogenetic information in a tree."""
-    return sum(_get_split_phylo_info(i) for i in tree.iter_bipartitions())
+    return sum(_get_split_phylo_info(i) for i in internal_splits(tree))
 
 
 ####################################################
@@ -205,7 +227,17 @@ def _get_phylo_prob_two_splits(ntips: int, size_a1: int, size_a2: int) -> float:
 # @cache
 def _get_phylo_info_two_splits(ntips: int, size_a1: int, size_a2: int) -> float:
     """Return the phylo information in two splits matching in a tree"""
-    return -np.log2(_get_phylo_prob_two_splits(ntips, size_a1, size_a2))
+    small, large = sorted((size_a1, size_a2))
+    if small == 0:
+        return _get_phylo_info(large, ntips - large)
+    if large == ntips:
+        return _get_phylo_info(small, ntips - small)
+    log_matching = (
+        _log_rooted_count(large - small + 1)
+        + _log_rooted_count(small)
+        + _log_rooted_count(ntips - large)
+    )
+    return (_log_rooted_count(ntips - 1) - log_matching) / np.log(2)
 
 
 def _get_two_splits_shared_phylo_info(
@@ -313,7 +345,7 @@ def _get_split_entropy(split: Tuple[Tuple, Tuple]) -> float:
 
 def get_tree_splitwise_entropy(tree: ToyTree) -> float:
     """Return the maximum entropy of a tree"""
-    return sum(_get_split_entropy(i) for i in tree.iter_bipartitions())
+    return sum(_get_split_entropy(i) for i in internal_splits(tree))
 
 
 ####################################################
@@ -388,6 +420,19 @@ def _get_split_matching(
     ----------
     - ...
     """
+    # Validate split collections before matching; empty collections are valid.
+    universes = []
+    for collection in (biparts1, biparts2):
+        for split in collection:
+            if len(split) != 2:
+                raise ToytreeError("Each bipartition must contain two sides.")
+            left, right = map(set, split)
+            if not left or not right or left & right:
+                raise ToytreeError("Bipartition sides must be nonempty and disjoint.")
+            universes.append(left | right)
+    if universes and any(tips != universes[0] for tips in universes[1:]):
+        raise ToytreeError("Bipartitions must describe identical tip sets.")
+
     # split similarity function
     if split_similarity_metric == "mci":
         _get_split_similarity = _get_two_splits_entropy_info
@@ -428,7 +473,7 @@ def _report_matching(
     tree1: ToyTree,
     tree2: ToyTree,
     split_similarity_metric: str = "spi",
-) -> Tuple["Canvas", "Cartesian", "Mark"]:
+) -> None:
     """View the matching of splits between two trees.
 
     This method is used only for testing/validation, and to learn
@@ -436,21 +481,23 @@ def _report_matching(
 
     Returns
     -------
-    A toyplot Canvas with 3 Cartesian axes: [Matrix] [Tree1] [Tree2].
+    None
+        Prints the matching table and selected split pairs.
     """
     # get the matching
-    biparts1 = list(tree1.iter_bipartitions())
-    biparts2 = list(tree2.iter_bipartitions())
+    validate_pair(tree1, tree2)
+    biparts1 = internal_splits(tree1)
+    biparts2 = internal_splits(tree2)
     pairs, indices = _get_split_matching(biparts1, biparts2, split_similarity_metric)
 
     nb1 = len(biparts1)
     nb2 = len(biparts2)
     data = pd.DataFrame(
         pairs,
-        index=range(tree1.ntips, tree1.ntips + nb1),
-        columns=range(tree2.ntips, tree2.ntips + nb2),
+        index=range(nb1),
+        columns=range(nb2),
     )
-    print(f"\n# paired split scores labeled by Node idx\n{data}")
+    print(f"\n# paired split scores labeled by split-table position\n{data}")
 
     # add size to align indices with Node labels
     # arr1 += nb1
@@ -487,13 +534,15 @@ def get_trees_nye_similarity(
     web-based tool for comparing two alternative phylogenetic trees.”
     Bioinformatics, 22(1), 117--119. doi: 10.1093/bioinformatics/bti720.
     """
-    biparts1 = list(tree1.iter_bipartitions())
-    biparts2 = list(tree2.iter_bipartitions())
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
+    biparts1 = internal_splits(tree1)
+    biparts2 = internal_splits(tree2)
     arr, indices = _get_split_matching(biparts1, biparts2, "nye")
     nye = arr[indices].sum()
     if normalize:
         ind_info = sum(get_tree_splitwise_nye_similarity(i) for i in (tree1, tree2))
-        return nye / (ind_info / 2)
+        return nye / (ind_info / 2) if ind_info else float("nan")
     return nye
 
 
@@ -503,11 +552,12 @@ def get_trees_nye_dist(
     normalize: bool = False,
 ) -> float:
     """Return the Nye similarity distance between two trees."""
+    validate_boolean(normalize, "normalize")
     nye = get_trees_nye_similarity(tree1, tree2, normalize=False)
     ind_info = sum(get_tree_splitwise_nye_similarity(i) for i in (tree1, tree2))
     if normalize:
         return (ind_info - (2 * nye)) / ind_info
-    return ind_info - (2 * nye)
+    return max(0.0, ind_info - (2 * nye))
 
 
 def get_trees_matching_split_dist(
@@ -520,15 +570,21 @@ def get_trees_matching_split_dist(
     Distance is the number of elements that must be moved from one
     subset to another in order to make the two splits identical.
     """
-    biparts1 = list(tree1.iter_bipartitions())
-    biparts2 = list(tree2.iter_bipartitions())
-    arr, indices = _get_split_matching(biparts1, biparts2, "ms")
-    msd = arr[indices].sum()
+    validate_boolean(normalize, "normalize")
     if normalize:
         raise ToytreeError(
             "normalize=True is not supported for matching split distance."
         )
-    return msd
+    validate_pair(tree1, tree2)
+    for tree in (tree1, tree2):
+        if len(internal_splits(tree)) != max(0, tree.ntips - 3):
+            raise ToytreeError(
+                "Matching split distance requires binary unrooted topology; polytomies are unsupported."
+            )
+    biparts1 = internal_splits(tree1)
+    biparts2 = internal_splits(tree2)
+    arr, indices = _get_split_matching(biparts1, biparts2, "ms")
+    return arr[indices].sum()
 
 
 def get_trees_matching_split_info(
@@ -536,19 +592,20 @@ def get_trees_matching_split_info(
     tree2: ToyTree,
     normalize: bool = False,
 ) -> float:
-    """Return the matching split info distance between two trees.
+    """Return matching split information shared between two trees.
 
-    Matching uses the number of elements that must be moved from one
-    subset to another in order to make the two splits identical, but,
-    then the phylo info is returned for each match.
+    Maximize the summed information score over one-to-one split matches.
+    Normalization divides the shared score by mean input split information.
     """
-    biparts1 = list(tree1.iter_bipartitions())
-    biparts2 = list(tree2.iter_bipartitions())
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
+    biparts1 = internal_splits(tree1)
+    biparts2 = internal_splits(tree2)
     arr, indices = _get_split_matching(biparts1, biparts2, "msi")
     msi = arr[indices].sum()
     if normalize:
         ind_info = sum(get_tree_splitwise_phylo_info(i) for i in (tree1, tree2))
-        return msi / (ind_info / 2)
+        return msi / (ind_info / 2) if ind_info else float("nan")
     return msi
 
 
@@ -557,17 +614,17 @@ def get_trees_matching_split_info_dist(
     tree2: ToyTree,
     normalize: bool = False,
 ) -> float:
-    """Return the matching split info distance between two trees.
+    """Return total input split information minus twice the best shared score.
 
-    Matching uses the number of elements that must be moved from one
-    subset to another in order to make the two splits identical, but,
-    then the phylo info is returned for each match.
+    Normalize by total input information when requested. Unmatched information
+    contributes to distance; two empty split sets have distance zero.
     """
+    validate_boolean(normalize, "normalize")
     msi = get_trees_matching_split_info(tree1, tree2, normalize=False)
     ind_info = sum(get_tree_splitwise_phylo_info(i) for i in (tree1, tree2))
     if normalize:
-        return (ind_info - (2 * msi)) / ind_info
-    return ind_info - (2 * msi)
+        return max(0.0, ind_info - (2 * msi)) / ind_info if ind_info else 0.0
+    return max(0.0, ind_info - (2 * msi))
 
 
 def get_trees_shared_phylo_info(
@@ -584,13 +641,15 @@ def get_trees_shared_phylo_info(
     that phylogenetics seeks to reconstruct the single tree that
     accurately represents historical events.
     """
-    biparts1 = list(tree1.iter_bipartitions())
-    biparts2 = list(tree2.iter_bipartitions())
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
+    biparts1 = internal_splits(tree1)
+    biparts2 = internal_splits(tree2)
     arr, indices = _get_split_matching(biparts1, biparts2, "spi")
     spi = arr[indices].sum()
     if normalize:
         ind_info = sum(get_tree_splitwise_phylo_info(i) for i in (tree1, tree2))
-        return spi / (ind_info / 2)
+        return spi / (ind_info / 2) if ind_info else float("nan")
     return spi
 
 
@@ -601,17 +660,15 @@ def get_trees_shared_phylo_info_dist(
 ) -> float:
     """Return difference in phylogenetic information betweern two trees.
 
-    This is synonymous with the Phylogenetic Information Distance (pid)
-    and thus synonymous with the function `get_treedist_pid`, although
-    the latter has default of normalization=True.
+    This is the phylogenetic information distance. The public tree-input
+    entrypoint is get_treedist_rfg_spi; normalization is explicit.
     """
+    validate_boolean(normalize, "normalize")
     spi = get_trees_shared_phylo_info(tree1, tree2, normalize=False)
     ind_info = sum(get_tree_splitwise_phylo_info(i) for i in (tree1, tree2))
     if normalize:
-        if not ind_info:
-            return 0.0
-        return (ind_info - (2 * spi)) / ind_info
-    return ind_info - (2 * spi)
+        return max(0.0, ind_info - (2 * spi)) / ind_info if ind_info else 0.0
+    return max(0.0, ind_info - (2 * spi))
 
 
 def get_trees_shared_phylo_info_dist_from_biparts(
@@ -621,18 +678,18 @@ def get_trees_shared_phylo_info_dist_from_biparts(
 ) -> float:
     """Return difference in phylogenetic information betweern two trees.
 
-    This is synonymous with the Phylogenetic Information Distance (pid)
-    and thus synonymous with the function `get_treedist_pid`, although
-    the latter has default of normalization=True.
+    This is the phylogenetic information distance. The public tree-input
+    entrypoint is get_treedist_rfg_spi; normalization is explicit.
     """
+    validate_boolean(normalize, "normalize")
     arr, indices = _get_split_matching(biparts1, biparts2, "spi")
     spi = arr[indices].sum()
     info1 = sum(_get_split_phylo_info(i) for i in biparts1)
     info2 = sum(_get_split_phylo_info(i) for i in biparts2)
     ind_info = info1 + info2
     if normalize:
-        return (ind_info - (2 * spi)) / ind_info
-    return ind_info - (2 * spi)
+        return max(0.0, ind_info - (2 * spi)) / ind_info if ind_info else 0.0
+    return max(0.0, ind_info - (2 * spi))
 
 
 def get_trees_mutual_clust_info(
@@ -641,13 +698,15 @@ def get_trees_mutual_clust_info(
     normalize: bool = False,
 ) -> float:
     """Return the mutual clustering information (cid)."""
-    biparts1 = list(tree1.iter_bipartitions())
-    biparts2 = list(tree2.iter_bipartitions())
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
+    biparts1 = internal_splits(tree1)
+    biparts2 = internal_splits(tree2)
     arr, indices = _get_split_matching(biparts1, biparts2, "mci")
     mci = arr[indices].sum()
     if normalize:
         ind_info = sum(get_tree_splitwise_entropy(i) for i in (tree1, tree2))
-        return mci / (ind_info / 2)
+        return mci / (ind_info / 2) if ind_info else float("nan")
     return mci
 
 
@@ -658,30 +717,38 @@ def get_trees_mutual_clust_info_dist(
     normalize: bool = False,
 ) -> float:
     """Return the mutual clustering information distance (cid)."""
+    validate_boolean(normalize, "normalize")
     mci = get_trees_mutual_clust_info(tree1, tree2, normalize=False)
     ind_info = sum(get_tree_splitwise_entropy(i) for i in (tree1, tree2))
     if normalize:
-        return (ind_info - (2 * mci)) / ind_info
-    return ind_info - (2 * mci)
+        return max(0.0, ind_info - (2 * mci)) / ind_info if ind_info else 0.0
+    return max(0.0, ind_info - (2 * mci))
 
 
-@add_subpackage_method(TreeDistanceAPI)
 def get_trees_mutual_clust_info_dist_from_biparts(
     biparts1: Sequence[Tuple[Tuple, Tuple]],
     biparts2: Sequence[Tuple[Tuple, Tuple]],
     normalize: bool = False,
 ) -> float:
     """Return the mutual clustering information distance (cid)."""
+    validate_boolean(normalize, "normalize")
     arr, indices = _get_split_matching(biparts1, biparts2, "mci")
     mci = arr[indices].sum()
     info1 = sum(_get_split_entropy(b) for b in biparts1)
     info2 = sum(_get_split_entropy(b) for b in biparts2)
     ind_info = info1 + info2
     if normalize:
-        if not ind_info:
-            return 0.0
-        return (ind_info - (2 * mci)) / ind_info
-    return ind_info - (2 * mci)
+        return max(0.0, ind_info - (2 * mci)) / ind_info if ind_info else 0.0
+    return max(0.0, ind_info - (2 * mci))
+
+
+def _bound_mci_from_biparts(self, biparts1, biparts2, normalize=False):
+    """Compatibility adapter: the two split collections are explicit inputs."""
+    validate_boolean(normalize, "normalize")
+    return get_trees_mutual_clust_info_dist_from_biparts(biparts1, biparts2, normalize)
+
+
+TreeDistanceAPI.get_trees_mutual_clust_info_dist_from_biparts = _bound_mci_from_biparts
 
 
 if __name__ == "__main__":

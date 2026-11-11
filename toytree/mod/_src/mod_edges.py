@@ -16,10 +16,11 @@ so idx values and x positions do not need to be updated.
 from typing import Dict, Optional, TypeVar
 
 import numpy as np
-from loguru import logger
 
 from toytree import Node
 from toytree.core.apis import TreeModAPI, add_subpackage_method
+from toytree.mod._src._validation import finite_nonnegative, valid_lengths
+from toytree.utils import ToytreeError
 
 ToyTree = TypeVar("ToyTree")
 Query = TypeVar("Query", str, int, Node)
@@ -63,7 +64,10 @@ def edges_scale_to_root_height(
     >>> tree = tree.mod.edges_scale_to_root_height(1000)
     >>> tree.draw(scale_bar=True);
     """
+    valid_lengths(tree)
     tree = tree if inplace else tree.copy()
+
+    treeheight = finite_nonnegative(treeheight, "treeheight")
 
     # get total tree height
     height = (
@@ -72,8 +76,11 @@ def edges_scale_to_root_height(
         else tree.treenode.height
     )
 
-    # get multiplier
+    if height <= 0:
+        raise ToytreeError("Cannot scale a tree with zero total height.")
     ratio = treeheight / height
+    if not np.isfinite(ratio) or not np.isfinite([n.dist * ratio for n in tree]).all():
+        raise ToytreeError("Scaled branch lengths overflow; reduce treeheight.")
 
     # scale Nodes using cached Nodes, no ._update call necessary.
     for idx in range(tree.nnodes):
@@ -93,8 +100,9 @@ def edges_slider(
 ) -> ToyTree:
     """Return ToyTree with node heights randomly shifted within bounds.
 
-    Node heights are moved up or down uniformly between their parent
-    and highest child node heights in 'levelorder' (from root to tips).
+    Internal heights are sampled uniformly within a fraction of their
+    feasible neighboring bounds. A seeded draw chooses preorder or
+    postorder traversal.
     Root and tip heights are fixed, only internal node heights change.
 
     Parameters
@@ -107,11 +115,15 @@ def edges_slider(
     inplace: bool
         Transform tree in place and return it, or return a copy.
     """
+    valid_lengths(tree)
     tree = tree if inplace else tree.copy()
     rng = np.random.default_rng(seed)
 
-    # smaller value means less jitter
-    assert 0 < prop < 1, "prop must be a proportion >0 and < 1."
+    prop = finite_nonnegative(prop, "prop", positive=True)
+    if prop >= 1:
+        raise ToytreeError("prop must be strictly between zero and one.")
+    if root:
+        raise ToytreeError("root=True is not supported; root height remains fixed.")
 
     # randomly sample the traversal direction
     order = rng.choice(["postorder", "preorder"])
@@ -151,28 +163,28 @@ def edges_multiplier(
 ) -> ToyTree:
     """Return ToyTree w/ all Nodes scaled by a random constant.
 
-    This scales the entire tree height and all nodes in unison, similar
-    to `edges_scale_to_root_height` but instead of setting the root
-    to a specific value, the value is sampled from a gamma distribution.
-    The current mean root height serves as the mean of the distribution
-    mean = (a / b); the user enter's a value for a to determine the
-    variance of the distribution (a / b**2), smaller values have larger
-    variance.
+    All distances and heights are multiplied by one dimensionless
+    Gamma(shape=alpha, scale=1/alpha) draw. Its mean is one and its
+    variance is 1/alpha, so expected tree height is unchanged.
 
     Parameters
     ----------
     alpha: float
-        The node height multiplier will be sampled from a gamma dist
-        with parameters (a,b), where b will be automatically set so
-        that the mean = a/b = current root height.
+        Positive Gamma shape. Larger values produce smaller perturbations.
     inplace: bool
         Transform tree in place and return it, or return a copy.
     seed: int or None or RNG
         Random number generator seed used to sample new heights.
     """
+    valid_lengths(tree)
     tree = tree if inplace else tree.copy()
-    beta = tree.treenode.height / alpha
-    multiplier = np.random.default_rng(seed).gamma(shape=alpha, scale=beta)
+    alpha = finite_nonnegative(alpha, "alpha", positive=True)
+    multiplier = np.random.default_rng(seed).gamma(shape=alpha, scale=1.0 / alpha)
+    if (
+        not np.isfinite(multiplier)
+        or not np.isfinite([n.dist * multiplier for n in tree]).all()
+    ):
+        raise ToytreeError("Sampled branch lengths overflow; use a larger alpha.")
     for node in tree:
         node._dist = node._dist * multiplier
         node._height = node._height * multiplier
@@ -185,25 +197,37 @@ def edges_extend_tips_to_align(
     tree: ToyTree,
     inplace: bool = False,
 ) -> ToyTree:
-    """Return a ToyTree with tips Node dists extended to align.
+    """Align tips by extending terminal edges to the farthest root-to-tip distance.
 
-    Tip Node dists are extended to align with the Node that is farthest
-    from the root (defined as height=0). This is a simple way to make
-    a tree appear ultrametric.
+    This geometric transformation does not estimate evolutionary dates.
+    Internal edges, topology, tip order, features, and the root stem are
+    retained. A single-tip tree is unchanged. Finite, nonnegative branch
+    lengths and finite path sums are required; overflow is rejected before
+    mutation, including when ``inplace=True``. Otherwise return a copy.
 
     See Also
     --------
-    ... TODO: [alternative ultrametric scaling methods]
-
-    Parameters
-    ----------
-    inplace: bool
-        If True tree is modified in place, else a copy is
+    edges_make_ultrametric : Fit node ages under an explicit clock model.
     """
+    if not isinstance(inplace, (bool, np.bool_)):
+        raise ToytreeError("inplace must be a boolean.")
+    valid_lengths(tree)
+    depths = {tree.treenode: 0.0}
+    for node in tree.treenode.traverse("preorder"):
+        for child in node.children:
+            depth = depths[node] + child.dist
+            if not np.isfinite(depth):
+                raise ToytreeError("Root-to-tip path lengths overflow.")
+            depths[child] = depth
+    maximum = max(depths[node] for node in tree[: tree.ntips])
+    extensions = [maximum - depths[node] for node in tree[: tree.ntips]]
+    lengths = [node.dist + extra for node, extra in zip(tree[: tree.ntips], extensions)]
+    if not np.isfinite(lengths).all():
+        raise ToytreeError("Extended tip lengths overflow.")
     tree = tree if inplace else tree.copy()
-    for node in tree[: tree.ntips]:
-        node._dist += node._height
-        node._height = 0
+    for node, length in zip(tree[: tree.ntips], lengths):
+        node._dist = length
+    tree._update()
     return tree
 
 
@@ -234,28 +258,30 @@ def edges_set_node_heights(
     >>> tre = toytree.rtree.unitree(10)
     >>> tre = tre.mod.edges_set_node_heights({10: 55, 11: 60, 12: 100})
     """
-    # set node heights on a new tree copy
+    valid_lengths(tree)
+    mapping = {node.idx: node.height for node in tree}
+    selected = set()
+    for query, value in data.items():
+        nodes = tree.get_nodes(query)
+        if len(nodes) != 1:
+            raise ToytreeError("Each height selector must identify exactly one node.")
+        idx = nodes[0].idx
+        if idx in selected:
+            raise ToytreeError("Height selectors overlap on the same node.")
+        selected.add(idx)
+        mapping[idx] = finite_nonnegative(value, "height")
+    for node in tree:
+        if node.up and mapping[node.up.idx] < mapping[node.idx]:
+            raise ToytreeError("A parent height cannot be below its child height.")
+    if min(mapping[n.idx] for n in tree[: tree.ntips]) != 0:
+        raise ToytreeError(
+            "At least one tip height must remain zero to define the height origin."
+        )
     tree = tree if inplace else tree.copy()
-
-    # convert {query: float} to {idx: float} using Node int idx labels
-    mapping = {tree.get_nodes(i)[0].idx: j for (i, j) in data.items()}
-
-    # set node height to current value for those not in hdict
-    for idx in range(tree.nnodes):
-        if idx not in mapping:
-            mapping[idx] = tree[idx]._height
-
-    # iterate over nodes from tips to root
-    for node in tree:  # .traverse("postorder"):
-        # shorten or elongate child stems to reach node's new height
+    for node in tree:
         node._height = mapping[node.idx]
         if node.up:
             node._dist = mapping[node.up.idx] - mapping[node.idx]
-
-    # report warning if any edges end up negative
-    for node in tree:
-        if node._dist < 0:
-            logger.warning(f"negative edge length {node._dist:.6g} @ Node {node._idx}")
     return tree
 
 

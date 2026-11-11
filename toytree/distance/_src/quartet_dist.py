@@ -12,8 +12,8 @@ around the following terms:
 Q = Total possible quartets
 S = Resolved in the same way between the two trees
 D = Resolved differently between the two trees
-R1 = Unresolved in tree 1, resolved in tree 2
-R2 = Unresolved in tree 2, resolved in tree1
+R1 = Resolved in tree 1, unresolved in tree 2
+R2 = Resolved in tree 2, unresolved in tree 1
 U = unresolved in both trees
 N = S + D + R1 + R2 + U
 
@@ -39,8 +39,11 @@ import toytree
 from toytree.core import ToyTree
 from toytree.core.apis import TreeDistanceAPI, add_subpackage_method
 
+from ._validation import validate_boolean, validate_pair
+
 __all__ = [
     "get_treedist_quartets",
+    "get_treedist_quartet",
 ]
 
 
@@ -52,7 +55,7 @@ def get_quartet_resolutions_table(tree: ToyTree, df: bool = False) -> np.ndarray
     has duplicate tip names an error will be raised.
     """
     snames = sorted(tree.get_tip_labels())
-    assert len(snames) == len(set(snames)), "duplicate tip names are not allowed"
+    validate_pair(tree, tree)
 
     # an empty array to enumerate all quartets and their resolutions
     ntips = toytree.enum.get_num_quartets(tree.ntips)
@@ -79,10 +82,11 @@ def get_quartet_resolutions_table(tree: ToyTree, df: bool = False) -> np.ndarray
 def get_quartet_comparison(tree1: ToyTree, tree2: ToyTree) -> Mapping[str, int]:
     """Return dict of quartet similarity/resolution data for two trees.
 
-    This is used internally. Users should call `get_quartet_metrics`.
+    Counts describe all four-tip subsets. Users can request a single score
+    with get_treedist_quartet or all counts and scores with get_treedist_quartets.
     """
     # require trees to share the same tips
-    assert set(tree1.get_tip_labels()) == set(tree2.get_tip_labels())
+    validate_pair(tree1, tree2)
 
     # get each quartet resolution array
     arr1 = get_quartet_resolutions_table(tree1)
@@ -150,7 +154,7 @@ def get_qrt_metric_symmetric_difference(data: Mapping[str, int]) -> float:
 
 
 def get_qrt_metric_symmetric_divergence(data: Mapping[str, int]) -> float:
-    return (2 * data["D"] + data["R1"] + data["R2"]) / data["N"]
+    return 1 - (2 * data["D"] + data["R1"] + data["R2"]) / data["N"]
 
 
 def get_qrt_metric_similarity_to_reference(data: Mapping[str, int]) -> float:
@@ -162,6 +166,15 @@ def get_qrt_metric_marczewski_steinhaus(data: Mapping[str, int]) -> float:
     part1 = (2 * data["D"]) + data["R1"] + data["R2"]
     part2 = (2 * data["D"]) + data["S"] + data["R1"] + data["R2"]
     return 1 - part1 / part2
+
+
+def _safe_metric(method, data):
+    """Keep undefined ratios as NaN, without runtime division warnings."""
+    # Python ints make zero denominators explicit even with NumPy counts.
+    try:
+        return method({k: int(v) for k, v in data.items()})
+    except ZeroDivisionError:
+        return float("nan")
 
 
 QUARTET_METRICS = {
@@ -184,48 +197,77 @@ QUARTET_METRICS = {
 def get_quartet_metric(
     tree1: ToyTree,
     tree2: ToyTree,
-    metric: str = None,
+    metric: str | None = None,
     similarity: bool = False,
-) -> float:
-    """Return a single quartet metric for two trees.
+) -> float | Mapping[str, int]:
+    """Return counts when metric is None, otherwise one named quartet score.
 
-    Metrics
-    -------
-    ...
-
-    Parameters
-    ----------
-    tree1: ToyTree
-        A tree.
-    tree1: ToyTree
-        A tree with the same tip labels as tree1.
-    metric: str or None
-        A quartet metric (see 'Metrics' above) to compute.
-    similarity: bool
-        True returns similarity score, False returns a tree distance
-        metric (1-similarity). Default is False.
-
-    Example
-    -------
-    >>> tree1 = toytree.rtree.unittree(8, seed=123)
-    >>> tree2 = toytree.rtree.unittree(8, seed=321)
-    >>> get_quartet_metric(tree1, tree2)
-    >>> # {'Q': 70, 'S': 70, 'D': 0, 'U': 0, 'R1': 0, 'R2': 0, 'N': 140}
-    >>> get_quartet_metric(tree1, tree2, "steel_and_penny")
-    >>> # 0.5
+    This internal compatibility helper retains its count-returning default.
+    Use get_treedist_quartet for the public scalar interface.
     """
+    validate_boolean(similarity, "similarity")
+    if metric is not None and (
+        not isinstance(metric, str) or metric not in QUARTET_METRICS
+    ):
+        raise ValueError(
+            f"Unknown quartet metric {metric!r}; choose from {sorted(QUARTET_METRICS)}."
+        )
     data = get_quartet_comparison(tree1, tree2)
     if metric is None:
         return data
-    if metric in QUARTET_METRICS:
-        value = QUARTET_METRICS[metric](data)
-        if not similarity:
-            value = 1 - value
-        return value
-    raise ValueError(
-        f"metric {metric} not recognized, must be one of "
-        f"{sorted(QUARTET_METRICS.keys())}."
-    )
+    value = _safe_metric(QUARTET_METRICS[metric], data)
+    return value if similarity else 1 - value
+
+
+@add_subpackage_method(TreeDistanceAPI)
+def get_treedist_quartet(
+    tree1: ToyTree,
+    tree2: ToyTree,
+    metric: str = "symmetric_difference",
+    similarity: bool = False,
+) -> float:
+    """Return one named quartet distance or similarity for two trees.
+
+    Parameters
+    ----------
+    tree1, tree2 : ToyTree
+        Trees with identical unique, nonempty tip names. Root placement,
+        root stems, and branch lengths do not affect the comparison.
+    metric : str, default="symmetric_difference"
+        One of do_not_conflict, explicitly_agree, strict_joint_assertions,
+        semistrict_joint_assertions, steel_and_penny, symmetric_difference,
+        symmetric_divergence, similarity_to_reference, marczewski_steinhaus.
+    similarity : bool, default=False
+        Return similarity instead of its distance complement.
+
+    Returns
+    -------
+    float
+        The named score. Undefined ratios are NaN, including all scores for
+        fewer than four tips. Symmetric divergence ranges from 0 to 2 in
+        distance mode and from -1 to 1 in similarity mode. Other scores lie
+        between 0 and 1 when defined; not all satisfy metric axioms on
+        unresolved trees.
+
+    Notes
+    -----
+    Exact enumeration requires O(n choose 4) time and space. The Python API
+    imposes no size limit; the CLI guards large enumerations separately.
+
+    Examples
+    --------
+    >>> first = toytree.tree("((a,b),(c,d));")
+    >>> second = toytree.tree("((a,c),(b,d));")
+    >>> first.distance.get_treedist_quartet(second)
+    1.0
+
+    See Also
+    --------
+    get_treedist_quartets : Return all counts and scores in one Series.
+    """
+    if not isinstance(metric, str):
+        raise ValueError("metric must be a quartet metric name.")
+    return get_quartet_metric(tree1, tree2, metric, similarity)
 
 
 @add_subpackage_method(TreeDistanceAPI)
@@ -244,8 +286,8 @@ def get_treedist_quartets(
     ----------
     tree1: ToyTree
         A tree.
-    tree1: ToyTree
-        A tree with the same tip labels as tree1.
+    tree2: ToyTree
+        A tree with the same unique, nonempty tip labels as tree1.
     similarity: bool
         True returns similarity score, False returns a tree distance
         metric (1-similarity). Default is False.
@@ -255,7 +297,7 @@ def get_treedist_quartets(
     >>> tree1 = toytree.rtree.unittree(8, seed=123)
     >>> tree2 = toytree.rtree.unittree(8, seed=123)
     >>> tree2.mod.collapse_nodes(10, 11, inplace=True)
-    >>> get_treedist_quartet_metrics(tree1, tree2, similarity=False)
+    >>> get_treedist_quartets(tree1, tree2, similarity=False)
     >>> # Q                              70.000000
     >>> # S                              42.000000
     >>> # D                               0.000000
@@ -269,9 +311,18 @@ def get_treedist_quartets(
     >>> # semistrict_joint_assertions     0.000000
     >>> # steel_and_penny                 0.400000
     >>> # symmetric_difference            0.250000
-    >>> # symmetric_divergence            0.600000
+    >>> # symmetric_divergence            0.400000
     >>> # similarity_to_reference         0.266667
     >>> # marczewski_steinhaus            0.400000
+
+    Notes
+    -----
+    Undefined ratios are returned as NaN. With fewer than four tips all
+    scores are undefined and counts are zero. Symmetric divergence is
+    (2D + R1 + R2) / N in distance mode (range 0 to 2); its complement
+    in similarity mode can be negative. Counts are never complemented.
+    Root placement, root stems, and branch lengths do not affect scores.
+    Enumeration requires O(n choose 4) space and time.
 
     Quartet Data
     -------------
@@ -280,13 +331,16 @@ def get_treedist_quartets(
     | S    | Resolved same in both trees     |
     | D    | Resolved diff between trees     |
     | U    | Unresolved in both trees        |
-    | R1   | Unresolved in tree1 not tree2   |
-    | R2   | Unresolved in tree2 not tree1   |
+    | R1   | Resolved only in tree1         |
+    | R2   | Resolved only in tree2         |
     | N    | S + D + U + R1 + R2             |
     ------------------------------------------
 
-    Quartet Similarity Metrics
+    Quartet Score Definitions
     --------------------------
+    Formulas below are similarities except SD, MS, and SV, whose listed
+    formulas are distances. The selected mode takes the complement as needed.
+
     | name                    | compute               | reference   |
     --------------------------------------------------------------------------
     | DC: Do Not Conflict     | (S + R1 + R2 + U) / N | Estabrook et al. (1985) |
@@ -304,13 +358,14 @@ def get_treedist_quartets(
     ---------
     https://ms609.github.io/Quartet/reference/SimilarityMetrics.html
     """
+    validate_boolean(similarity, "similarity")
     data = get_quartet_comparison(tree1, tree2)
     methods = list(data.keys()) + list(QUARTET_METRICS.keys())
     frame = pd.Series(index=methods, dtype=np.float64)
     for key, value in data.items():
         frame[key] = value
     for metric, method in QUARTET_METRICS.items():
-        value = method(data)
+        value = _safe_metric(method, data)
         if not similarity:
             value = 1 - value
         frame[metric] = value

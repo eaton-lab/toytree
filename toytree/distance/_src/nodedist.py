@@ -2,11 +2,11 @@
 
 """Node distance functions.
 
-These functions take a tree as input and use Node int idx labels
-to select Nodes.
+Endpoints are selected by unique names, indices, or Nodes in the tree.
+Weighted calculations require finite nonnegative lengths on traversed edges.
+Root stems are outside paths between existing nodes.
 """
 
-import itertools
 from typing import Dict, Iterator, Tuple, TypeVar, Union
 
 import numpy as np
@@ -14,8 +14,16 @@ import pandas as pd
 
 from toytree import Node, ToyTree
 from toytree.core.apis import TreeDistanceAPI, add_subpackage_method
+from toytree.utils import ToytreeError
 
-# from toytree.utils import ToytreeError
+from ._validation import (
+    checked_distance_add,
+    checked_distance_sum,
+    select_node,
+    validate_boolean,
+    validate_lengths,
+    validate_tree,
+)
 
 # type aliases
 Query = TypeVar("Query", str, int, Node, None)
@@ -37,7 +45,7 @@ __all__ = [
 
 @add_subpackage_method(TreeDistanceAPI)
 def get_node_path(tree: ToyTree, node0: Query, node1: Query) -> Tuple[Node]:
-    """Return a list of Nodes connecting two Nodes (including at ends).
+    """Return a tuple of Nodes connecting two Nodes (including at ends).
 
     Parameters
     ----------
@@ -60,9 +68,14 @@ def get_node_path(tree: ToyTree, node0: Query, node1: Query) -> Tuple[Node]:
 
 @add_subpackage_method(TreeDistanceAPI)
 def iter_node_path(tree: ToyTree, node0: Query, node1: Query) -> Iterator[Node]:
-    """Generator of the path between two Nodes."""
-    n0 = tree.get_nodes(node0)[0]
-    n1 = tree.get_nodes(node1)[0]
+    """Yield the path between two Nodes, including both endpoints.
+
+    Both selectors are validated on first iteration, before yielding any
+    Node. Lengths are not inspected. Names/regex must select one owned node;
+    integer indices (including negative indices) are allowed, Booleans are not.
+    """
+    n0 = select_node(tree, node0)
+    n1 = select_node(tree, node1)
     mrca = tree.get_mrca_node(n0, n1)
 
     # yield start of path
@@ -111,48 +124,43 @@ def get_node_distance(
 
     Returns
     -------
-    distance: float
+    distance: float or int
         The patristic distance between two nodes (the minimum
         distance along edges connecting them that passes through
-        their common ancestor).
+        their common ancestor). Weighted distances are floats and
+        topology-only distances are integer edge counts. Only connecting
+        edges are validated; self-distances are zero and root stems are
+        excluded. Overflow raises ToytreeError; rescale branch lengths.
 
     Example
     -------
     >>> tree = toytree.rtree.unittree(10, seed=123)
     >>> toytree.distance.get_node_distance(tree, 0, 1)
     """
-    # get query as Nodes (order not maintained, but not needed)
-    nodes = tree.get_nodes(node0, node1)
-    if len(nodes) == 1:
-        return 0
-    if len(nodes) > 2:
-        q0 = tree.get_nodes(node0)
-        q1 = tree.get_nodes(node1)
-        raise ValueError(f"Bad Node queries: node0 matched {q0}; node1 matched {q1}")
-    node0, node1 = nodes
-
-    # get mrca of the query
+    validate_boolean(topology_only, "topology_only")
+    node0 = select_node(tree, node0)
+    node1 = select_node(tree, node1)
+    if node0 is node1:
+        return 0 if topology_only else 0.0
     mrca = tree.get_mrca_node(node0, node1)
-
-    # store total distance
-    dist = 0
-
-    # count from each node up to mrca
+    edges = []
     for node in (node0, node1):
-        # skip if node == mrca
-        if node != mrca:
-            # get 1 or dist for every node up to the mrca
-            if topology_only:
-                dist += 1 + sum(1 for i in node.iter_ancestors(mrca))
-            else:
-                dist += node._dist + sum(i._dist for i in node.iter_ancestors(mrca))
-    return dist
+        if node is not mrca:
+            edges.extend([node, *node.iter_ancestors(mrca)])
+    if topology_only:
+        return len(edges)
+    validate_lengths(edges)
+    return checked_distance_sum(node.dist for node in edges)
 
 
 @add_subpackage_method(TreeDistanceAPI)
 def get_node_distance_matrix(
-    tree: ToyTree, topology_only: bool = False, df: bool = False
-) -> Union[np.array, pd.DataFrame]:
+    tree: ToyTree,
+    topology_only: bool = False,
+    df: bool = False,
+    *,
+    labels: str = None,
+) -> Union[np.ndarray, pd.DataFrame]:
     """Return pairwise distances between all Nodes in a ToyTree.
 
     Parameters
@@ -163,6 +171,18 @@ def get_node_distance_matrix(
         If True distances represent the number of edges between Nodes.
     df: bool
         If True a pandas.DataFrame is returned instead of np.ndarray.
+    labels: None or "idx"
+        DataFrame labels: None retains tip names and string internal
+        indices; "idx" uses unique integer node indices. Requires df=True.
+        Duplicate names remain allowed with the default labels.
+
+    Notes
+    -----
+    Only edges connecting requested nodes require finite, nonnegative
+    lengths. Root stems are excluded. Overflow raises ToytreeError; rescale
+    branch lengths if necessary. Topology-only mode ignores lengths.
+    The requested k-by-k block is computed without a full all-node matrix;
+    storage is O(n + k**2) and work O(n*k + k**2).
 
     Returns
     -------
@@ -177,54 +197,8 @@ def get_node_distance_matrix(
     >>> tree = toytree.rtree.unittree(10, seed=123)
     >>> toytree.distance.get_node_distance_matrix(tree)
     """
-    dtype = int if topology_only else float
-
-    # postorder ordered
-    arr = np.zeros((tree.nnodes, tree.nnodes), dtype=dtype)
-
-    # store list of descendants indices for each node
-    clade_map = {}
-
-    # reorder
-    reorder = []
-
-    # traverse tree in postorder, but first visit all tips (idxorder).
-    for idx, node in enumerate(tree.traverse("postorder")):
-        # init clade list to store descendants of this node
-        clade_map[node] = [idx]
-
-        # store idxorder index for re-sorting later.
-        reorder.append(node.idx)
-
-        # build desc list from children desc lists
-        for child in node._children:
-            # store child's clade list to parent's clade list
-            clade = clade_map[child]
-            clade_map[node].extend(clade)
-
-            # set dist from child's clade members to parent
-            arr[clade, idx] = arr[clade, max(clade)] + (
-                1 if topology_only else child._dist
-            )
-
-        # set children clade's dists to each other
-        for ch0, ch1 in itertools.combinations(node._children, 2):
-            ch0 = clade_map[ch0]
-            ch1 = clade_map[ch1]
-            for c in ch0:
-                arr[c, ch1] = arr[c, idx] + arr[ch1, idx]
-
-    # mirror fill
-    arr[np.tril_indices_from(arr)] = arr.T[np.tril_indices_from(arr)]
-
-    # reorder into idx order
-    idxorder = [reorder.index(i) for i in range(tree.nnodes)]
-
-    # optionally format as dataframe
-    if not df:
-        return arr[idxorder][:, idxorder]
-    index = tree.get_tip_labels() + [str(i.idx) for i in tree[tree.ntips :]]
-    return pd.DataFrame(arr[idxorder][:, idxorder], columns=index, index=index)
+    _validate_matrix_args(tree, topology_only, df, labels)
+    return _distance_matrix(tree, list(tree), topology_only, df, labels)
 
 
 @add_subpackage_method(TreeDistanceAPI)
@@ -232,7 +206,9 @@ def get_internal_node_distance_matrix(
     tree: ToyTree,
     topology_only: bool = False,
     df: bool = False,
-) -> Union[np.array, pd.DataFrame]:
+    *,
+    labels: str = None,
+) -> Union[np.ndarray, pd.DataFrame]:
     """Return pairwise distances between non-leaf Nodes in a ToyTree.
 
     Parameters
@@ -243,6 +219,18 @@ def get_internal_node_distance_matrix(
         If True distances represent the number of edges between Nodes.
     df: bool
         If True a pandas.DataFrame is returned instead of np.ndarray.
+    labels: None or "idx"
+        DataFrame labels: None retains tip names and string internal
+        indices; "idx" uses unique integer node indices. Requires df=True.
+        Duplicate names remain allowed with the default labels.
+
+    Notes
+    -----
+    Only edges connecting requested nodes require finite, nonnegative
+    lengths. Root stems are excluded. Overflow raises ToytreeError; rescale
+    branch lengths if necessary. Topology-only mode ignores lengths.
+    The requested k-by-k block is computed without a full all-node matrix;
+    storage is O(n + k**2) and work O(n*k + k**2).
 
     Returns
     -------
@@ -255,16 +243,18 @@ def get_internal_node_distance_matrix(
     >>> tree = toytree.rtree.unittree(10, seed=123)
     >>> toytree.distance.get_internal_node_distance_matrix(tree)
     """
-    arr = get_node_distance_matrix(tree, topology_only=topology_only, df=df)
-    if not df:
-        return arr[tree.ntips :, tree.ntips :]
-    return arr.iloc[tree.ntips :, tree.ntips :]
+    _validate_matrix_args(tree, topology_only, df, labels)
+    return _distance_matrix(tree, list(tree[tree.ntips :]), topology_only, df, labels)
 
 
 @add_subpackage_method(TreeDistanceAPI)
 def get_tip_distance_matrix(
-    tree: ToyTree, topology_only: bool = False, df: bool = False
-) -> Union[np.array, pd.DataFrame]:
+    tree: ToyTree,
+    topology_only: bool = False,
+    df: bool = False,
+    *,
+    labels: str = None,
+) -> Union[np.ndarray, pd.DataFrame]:
     """Return pairwise distances between tip Nodes in a ToyTree.
 
     Parameters
@@ -272,10 +262,22 @@ def get_tip_distance_matrix(
     tree: toytree.ToyTree
         The input ToyTree instance.
     topology_only: bool
-        If True then all edges lengths are set to 1.
+        If True return edge counts, ignoring stored lengths without editing them.
     df: bool
         If True a pandas.DataFrame is returned instead of np.array
         with str Node names as index and column names.
+    labels: None or "idx"
+        DataFrame labels: None retains tip names and string internal
+        indices; "idx" uses unique integer node indices. Requires df=True.
+        Duplicate names remain allowed with the default labels.
+
+    Notes
+    -----
+    Only edges connecting requested nodes require finite, nonnegative
+    lengths. Root stems are excluded. Overflow raises ToytreeError; rescale
+    branch lengths if necessary. Topology-only mode ignores lengths.
+    The requested k-by-k block is computed without a full all-node matrix;
+    storage is O(n + k**2) and work O(n*k + k**2).
 
     Returns
     -------
@@ -289,10 +291,79 @@ def get_tip_distance_matrix(
     >>> tree = toytree.rtree.unittree(10, seed=123)
     >>> toytree.distance.get_tip_distance_matrix(tree)
     """
-    arr = get_node_distance_matrix(tree, topology_only=topology_only, df=df)
+    _validate_matrix_args(tree, topology_only, df, labels)
+    return _distance_matrix(tree, list(tree[: tree.ntips]), topology_only, df, labels)
+
+
+def _validate_matrix_args(tree, topology_only, df, labels):
+    validate_tree(tree)
+    validate_boolean(topology_only, "topology_only")
+    validate_boolean(df, "df")
+    if labels is not None:
+        if not isinstance(labels, str) or labels != "idx":
+            raise ToytreeError('labels must be None or "idx".')
+        if not df:
+            raise ToytreeError("labels requires df=True.")
+
+
+def _distance_matrix(tree, selected, topology_only, df, labels):
+    """Fill only requested pairs using distances to their shared ancestor.
+
+    Each frontier holds selected descendants and distances to its node.
+    Consume frontiers in postorder, filling cross-child pairs once. Stop at
+    the MRCA of all selected nodes: lengths above it are not in any path.
+    Storage is O(n + k**2), and work O(n*k + k**2), for k selected nodes.
+    No subtraction of root depths or all-node intermediate is needed.
+    """
+    size = len(selected)
+    dtype = int if topology_only else float
+    arr = np.zeros((size, size), dtype=dtype)
+    positions = {node: idx for idx, node in enumerate(selected)}
+    if size > 1:
+        frontiers = {}
+        for node in tree.traverse("postorder"):
+            groups = []
+            if node in positions:
+                groups.append((np.array([positions[node]]), np.zeros(1, dtype=dtype)))
+            for child in node.children:
+                indices, distances = frontiers.pop(child)
+                if not indices.size:
+                    continue
+                if topology_only:
+                    distances = distances + 1
+                else:
+                    validate_lengths([child])
+                    distances = checked_distance_add(distances, child.dist)
+                groups.append((indices, distances))
+            if len(groups) == 1:
+                indices, distances = groups[0]
+            elif groups:
+                indices = np.concatenate([g[0] for g in groups])
+                distances = np.concatenate([g[1] for g in groups])
+            else:
+                indices, distances = np.empty(0, dtype=int), np.empty(0, dtype=dtype)
+            offset = 0
+            for idx0, dist0 in groups[:-1]:
+                offset += idx0.size
+                idx1, dist1 = indices[offset:], distances[offset:]
+                block = (
+                    dist0[:, None] + dist1[None, :]
+                    if topology_only
+                    else checked_distance_add(dist0[:, None], dist1[None, :])
+                )
+                arr[np.ix_(idx0, idx1)] = block
+                arr[np.ix_(idx1, idx0)] = block.T
+            if indices.size == size:
+                break
+            frontiers[node] = indices, distances
     if not df:
-        return arr[: tree.ntips, : tree.ntips]
-    return arr.iloc[: tree.ntips, : tree.ntips]
+        return arr
+    index = (
+        pd.Index([node.idx for node in selected], dtype=int)
+        if labels == "idx"
+        else [node.name if node.is_leaf() else str(node.idx) for node in selected]
+    )
+    return pd.DataFrame(arr, index=index, columns=index)
 
 
 @add_subpackage_method(TreeDistanceAPI)
@@ -301,24 +372,23 @@ def get_descendant_dists(
     node: Query = None,
     topology_only: bool = False,
 ) -> Dict[Node, float]:
-    """Return a dict {Node: distance} for Nodes descended from a
-    selected Node (default=root).
+    """Return {Node: distance} for descendants of a node (default=root).
 
     Distance is measured by the sum of edge lengths separating them,
     unless `topology_only` is True, in which case it is the number of
     edges separating them.
 
-    This is function is a bit faster than calculating the full distance
-    matrix when you only need distances to descendants of a Node. Values
-    are generated in "preorder" traversal order (left then right).
+    The starting node is included at zero, followed by descendants in
+    preorder (left to right). All distances are prepared and validated
+    before the first result is yielded. This takes linear time and storage
+    in the requested subtree, and excludes its incoming edge.
 
     Example
     -------
     >>> tree = toytree.rtree.unittree(5, seed=123)
-    >>> ndict = _get_dist_to_descendants_dict(tree)
-    >>> # {Node(idx=0): 1.0, Node(idx=1): 2.0, ...}
+    >>> ndict = tree.distance.get_descendant_dists()
+    >>> # The root is first, at distance zero.
     """
-    # get distances among descendant nodes by traversal
     return dict(iter_descendant_dists(tree, node, topology_only))
 
 
@@ -328,42 +398,51 @@ def iter_descendant_dists(
     node: Query = None,
     topology_only: bool = False,
 ) -> Iterator[Tuple[Node, float]]:
-    """Generator of (Node, dist) tuples of descendant Nodes from a
-    selected Node (default=root).
+    """Yield (Node, distance) pairs below a selected node (default=root).
 
     Distance is measured as the sum of edge lengths between Nodes,
     unless `topology_only` is True, in which case it is the number of
     edges separating them.
 
-    This is function is a bit faster than calculating the full distance
-    matrix when you only need distances to descendants of a Node. Values
-    are generated in "preorder" traversal order (left then right).
+    The starting node is included at zero, followed by descendants in
+    preorder (left to right). All distances are prepared and validated
+    before the first result is yielded. This takes linear time and storage
+    in the requested subtree, and excludes its incoming edge.
 
     Example
     -------
     >>> tree = toytree.rtree.unittree(5, seed=123)
-    >>> list(tree.distance.iter_descendants_dists())
-    >>> # [(Node(idx=0), 1.0), (Node(idx=1, 2.0), ...]
+    >>> list(tree.distance.iter_descendant_dists())
+    >>> # The root is first, at distance zero.
     """
-    # get distances among descendant nodes by traversal
-    node = tree.treenode if node is None else tree.get_nodes(node)[0]
-    ndists = {i._idx: 0 for i in tree}
-    for desc in node.traverse("preorder"):
-        if desc != node:
-            ndists[desc._idx] += 1 if topology_only else desc.dist
-            if desc._up._idx in ndists:
-                ndists[desc._idx] += ndists[desc._up._idx]
-        yield desc, ndists[desc._idx]
+    validate_boolean(topology_only, "topology_only")
+    node = select_node(tree, node, default_root=True)
+    # Prepare all results before yielding, so no partial traversal escapes
+    # when a later edge or cumulative distance is invalid.
+    nodes = list(node.traverse("preorder"))
+    if not topology_only:
+        validate_lengths(nodes[1:])
+    distances = {node: 0 if topology_only else 0.0}
+    for desc in nodes[1:]:
+        distances[desc] = (
+            distances[desc.up] + 1
+            if topology_only
+            else checked_distance_add(distances[desc.up], desc.dist)
+        )
+    yield from distances.items()
 
 
 @add_subpackage_method(TreeDistanceAPI)
 def get_farthest_node(
     tree: ToyTree,
-    node: Query,
+    node: Query = None,
     topology_only: bool = False,
     descendants_only: bool = False,
 ) -> Node:
     """Return the farthest Node from a selected Node.
+
+    Weighted lengths must be finite and nonnegative within the search
+    domain. Root stems are excluded; overflowing distances raise ToytreeError.
 
     Note
     ----
@@ -375,8 +454,9 @@ def get_farthest_node(
     ----------
     tree: ToyTree
         The ToyTree on which to measure Node distances.
-    node: int, str, or Node
-        Node in the tree selected by int idx label, str name, or Node.
+    node: int, str, Node, or None
+        Starting node selected by index, name, regex, or owned Node.
+        None (the default) selects the root.
     topology_only: bool
         If True distances are measured as number of edges between
         Nodes rather than by the sum of edge distances.
@@ -384,17 +464,17 @@ def get_farthest_node(
         If True then the farthest Node is only searched among the
         descendants of the 'node' query, or the root is no Node was
         selected. If False then the farthest Node is searched across
-        the entire tree using `get_node_distance_matrix()`.
+        the entire tree using a linear traversal.
     """
-    # get distances to all, or only descendants
-    node = tree.treenode if node is None else tree.get_nodes(node)[0]
-    if descendants_only:
-        ndists = get_descendant_dists(tree, node, topology_only)
-        return max(ndists, key=lambda x: ndists[x])
-    else:
-        ndists = get_node_distance_matrix(tree, topology_only)
-        nidx = ndists[node.idx].argmax()
-        return tree[nidx]
+    validate_boolean(topology_only, "topology_only")
+    validate_boolean(descendants_only, "descendants_only")
+    node = select_node(tree, node, default_root=True)
+    distances = (
+        get_descendant_dists(tree, node, topology_only)
+        if descendants_only
+        else _distances_from_node(tree, node, topology_only)
+    )
+    return max(distances, key=lambda n: (distances[n], -n.idx))
 
 
 @add_subpackage_method(TreeDistanceAPI)
@@ -406,13 +486,16 @@ def get_farthest_node_distance(
 ) -> float:
     """Return distance to the farthest Node from a selected Node.
 
+    Weighted lengths must be finite and nonnegative within the search
+    domain. Root stems are excluded; overflowing distances raise ToytreeError.
+    The search is linear in its domain and does not construct a matrix.
+
     Parameters
     ----------
     tree: ToyTree
         The ToyTree on which to measure Node distances.
-    idx: int
-        The int idx label of a Node from which to measure distances
-        from. Default is None, which uses the root Node.
+    node: int, str, Node, or None
+        Starting node; None (the default) selects the root.
     topology_only: bool
         If True distances are measured as number of edges between
         two Nodes, rather than the sum of edge distances.
@@ -420,10 +503,34 @@ def get_farthest_node_distance(
         If True then the farthest descendant Node is returned, rather
         than the farthest Node spanning any path on the tree.
     """
-    node = tree.treenode if node is None else tree.get_nodes(node)[0]
+    validate_boolean(topology_only, "topology_only")
+    validate_boolean(descendants_only, "descendants_only")
+    node = select_node(tree, node, default_root=True)
     if descendants_only:
         return max(i[1] for i in iter_descendant_dists(tree, node, topology_only))
-    return max(get_node_distance_matrix(tree, topology_only)[node._idx])
+    return max(_distances_from_node(tree, node, topology_only).values())
+
+
+def _distances_from_node(tree, source, topology_only):
+    """Traverse the undirected tree once instead of allocating a matrix."""
+    distances = {source: 0 if topology_only else 0.0}
+    stack = [source]
+    while stack:
+        node = stack.pop()
+        neighbors = list(node.children) + ([node.up] if node.up is not None else [])
+        for neighbor in neighbors:
+            if neighbor in distances:
+                continue
+            owner = node if neighbor is node.up else neighbor
+            if not topology_only:
+                validate_lengths([owner])
+            distances[neighbor] = (
+                distances[node] + 1
+                if topology_only
+                else checked_distance_add(distances[node], owner.dist)
+            )
+            stack.append(neighbor)
+    return distances
 
 
 if __name__ == "__main__":
