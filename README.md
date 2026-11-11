@@ -43,6 +43,8 @@ conda search toytree --channel conda-forge
 Documentation
 -------------
 See the full documentation at [http://eaton-lab.org/toytree](http://eaton-lab.org/toytree).
+For shell workflows, start with the [CLI guide](docs/command-line.md),
+[figure pipelines](docs/cli-figures.md), and [automation and AI guidance](docs/cli-for-agents.md).
 
 
 Example code blocks
@@ -79,6 +81,44 @@ rtre.draw(
 ```python
 
 ```
+
+External ML inference
+---------------------
+
+With [RAxML-NG](https://github.com/amkozlov/raxml-ng) installed separately and
+available on your PATH, infer a DNA tree directly from a Toytree alignment or
+an alignment file:
+
+```python
+alignment = toytree.io.read_alignment("alignment.fasta")
+result = toytree.external.raxml_ng_infer(
+    alignment,
+    model="GTR+G",
+    seed=123,
+    threads=2,
+    nreplicates=100,
+    support_metric="fbp,tbe",
+    workdir="raxml-results",
+)
+result["tree"].draw(node_labels="support")
+```
+
+The returned dictionary includes the ML tree, bootstrap trees, separate FBP and
+TBE support trees, fitted model text, likelihood, version, command, and logs.
+Support is stored as a proportion from 0 to 1; when both metrics are requested,
+`result["tree"]` carries FBP. Set `nreplicates=0` (the default) for search only.
+`workdir` must be new or empty and preserves raw output files. Omit it to use
+and clean up temporary files while retaining parsed results and logs in memory.
+PHYLIP file inputs require an explicit `alignment_format` dialect.
+
+Sequence simulation
+-------------------
+
+Sequence simulation returns an `Alignment` by default. Use
+`tree.pcm.simulate_sequence_alignment(..., return_type="dict")` to retain the
+legacy name-to-sequence dictionary, or call `.to_dict()` on the result.
+With `full=True`, the report remains a dictionary and its `alignment` field
+uses the selected representation.
 
 Example visualizations
 ----------------------

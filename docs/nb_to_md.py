@@ -173,6 +173,12 @@ def _publish_notebook(notebook: Path, *, execute: bool = True) -> tuple[bool, bo
         if tmp_assets.exists():
             shutil.copytree(tmp_assets, target_assets)
 
+        # Keep saved outputs synchronized with the published page. Otherwise a
+        # later prose-only --no-execute publication restores obsolete figures.
+        # Only save after execution and Markdown conversion have succeeded.
+        if execute:
+            shutil.copy2(executed_path, notebook)
+
     return created, changed
 
 

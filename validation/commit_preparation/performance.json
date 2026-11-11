@@ -1,0 +1,301 @@
+{
+  "workload_script": "validation/inference_cleanup/benchmark.py",
+  "comparison": "Recovery snapshot immediately before staging versus final index export; no numerical implementation edits during commit preparation.",
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "1.26.4"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1
+  },
+  "initial_protocol": "One warmup then three measurements per workload; scientific regression jobs were running concurrently.",
+  "recheck_protocol": "Before, after, after, before; each separate process pinned to CPU 11, with one warmup and three measurements per workload. Regression jobs were still running. All measurements are retained.",
+  "implementation_files_compared": 421,
+  "implementation_python_files_identical": true,
+  "all_workflow_results_identical": true,
+  "canonical_results_sha256": "46ef8b1e12b66af3c9de655eab8cb24ecad94b618d6b27f17b079869da44175e",
+  "workloads": {
+    "distance": {
+      "initial": {
+        "seconds": {
+          "before": [
+            0.04203838500689017,
+            0.04718993799906457,
+            0.04551243700552732
+          ],
+          "after": [
+            0.0616240250019473,
+            0.06310634299734375,
+            0.06231022499559913
+          ]
+        },
+        "median_seconds": {
+          "before": 0.04551243700552732,
+          "after": 0.06231022499559913
+        },
+        "percent_change": 36.90812686657887
+      },
+      "paired_recheck": {
+        "seconds": {
+          "before": [
+            0.056421365996357054,
+            0.05762911700003315,
+            0.05794783199962694,
+            0.05753178498707712,
+            0.05769875099940691,
+            0.06013044100836851
+          ],
+          "after": [
+            0.06615723200957291,
+            0.06513371600885876,
+            0.06517316999088507,
+            0.055218716006493196,
+            0.05300031800288707,
+            0.052911058999598026
+          ]
+        },
+        "median_seconds": {
+          "before": 0.05766393399972003,
+          "after": 0.060176216007675976
+        },
+        "percent_change": 4.35676485057046
+      }
+    },
+    "likelihood": {
+      "initial": {
+        "seconds": {
+          "before": [
+            0.6808417200008989,
+            0.6585335260024294,
+            0.7427786679982091
+          ],
+          "after": [
+            0.659910984999442,
+            1.187778347004496,
+            1.31440538699826
+          ]
+        },
+        "median_seconds": {
+          "before": 0.6808417200008989,
+          "after": 1.187778347004496
+        },
+        "percent_change": 74.4573389249601
+      },
+      "paired_recheck": {
+        "seconds": {
+          "before": [
+            1.267558381005074,
+            1.2664073339983588,
+            1.2841853090067161,
+            1.0273051359981764,
+            1.196597252986976,
+            1.1799607160064625
+          ],
+          "after": [
+            1.1821014439919963,
+            1.1180951790011022,
+            1.1085836529964581,
+            1.2629833370010601,
+            1.0143443609995302,
+            0.9740187039860757
+          ]
+        },
+        "median_seconds": {
+          "before": 1.2315022934926674,
+          "after": 1.1133394159987802
+        },
+        "percent_change": -9.595018873961259
+      }
+    },
+    "bootstrap": {
+      "initial": {
+        "seconds": {
+          "before": [
+            0.9868483110039961,
+            1.2514854450055282,
+            1.2174936230003368
+          ],
+          "after": [
+            1.112550124998961,
+            1.104288472000917,
+            1.1860955729935085
+          ]
+        },
+        "median_seconds": {
+          "before": 1.2174936230003368,
+          "after": 1.112550124998961
+        },
+        "percent_change": -8.619634305989843
+      },
+      "paired_recheck": {
+        "seconds": {
+          "before": [
+            0.926688422987354,
+            0.8578635550074978,
+            1.0396537899941904,
+            0.8936172029934824,
+            0.8682941000006394,
+            1.0205276979977498
+          ],
+          "after": [
+            0.9734730689960998,
+            1.0265120700059924,
+            1.0351728050009115,
+            1.0228483410028275,
+            1.0133361170010176,
+            1.1115385519951815
+          ]
+        },
+        "median_seconds": {
+          "before": 0.9101528129904182,
+          "after": 1.02468020550441
+        },
+        "percent_change": 12.58331467852063
+      }
+    },
+    "mrp": {
+      "initial": {
+        "seconds": {
+          "before": [
+            0.04672902799939038,
+            0.13125938399753068,
+            0.1435790929972427
+          ],
+          "after": [
+            0.11941527199815027,
+            0.120474119001301,
+            0.11987066100118682
+          ]
+        },
+        "median_seconds": {
+          "before": 0.13125938399753068,
+          "after": 0.11987066100118682
+        },
+        "percent_change": -8.676501937993331
+      },
+      "paired_recheck": {
+        "seconds": {
+          "before": [
+            0.11223048700776417,
+            0.11277226801030338,
+            0.11147633600921836,
+            0.12132522999309003,
+            0.12248203498893417,
+            0.11730830700253136
+          ],
+          "after": [
+            0.10030793301120866,
+            0.10343387900502421,
+            0.09569988200382795,
+            0.11800949199823663,
+            0.11433817900251597,
+            0.11015581600076985
+          ]
+        },
+        "median_seconds": {
+          "before": 0.11504028750641737,
+          "after": 0.10679484750289703
+        },
+        "percent_change": -7.167436888629453
+      }
+    },
+    "consensus": {
+      "initial": {
+        "seconds": {
+          "before": [
+            0.003075444001297001,
+            0.0029293740008142777,
+            0.0032963509947876446
+          ],
+          "after": [
+            0.002542790003644768,
+            0.003150215001369361,
+            0.0029312810002011247
+          ]
+        },
+        "median_seconds": {
+          "before": 0.003075444001297001,
+          "after": 0.0029312810002011247
+        },
+        "percent_change": -4.687550839328514
+      },
+      "paired_recheck": {
+        "seconds": {
+          "before": [
+            0.002453797002090141,
+            0.0022349860082613304,
+            0.002198829999542795,
+            0.0023775549925630912,
+            0.002291644996148534,
+            0.002237230000901036
+          ],
+          "after": [
+            0.002640307997353375,
+            0.002184800003306009,
+            0.002135121001629159,
+            0.0023008480056887493,
+            0.002514628999051638,
+            0.002092013994115405
+          ]
+        },
+        "median_seconds": {
+          "before": 0.002264437498524785,
+          "after": 0.002242824004497379
+        },
+        "percent_change": -0.9544751860665834
+      }
+    }
+  },
+  "investigation": "Initial distance and likelihood medians increased by more than 10%; the paired recheck reduced these to +4.4% and -9.6%. Bootstrap changed from -8.6% initially to +12.6% in the recheck. Identical source bytes and identical workflow outputs, together with changes of sign and substantial run-to-run variability, indicate timing noise during concurrent regression workloads. No numerical validation or workload size was changed. The remaining bootstrap timing difference is recorded rather than treated as evidence of a speedup or hidden by a threshold adjustment. These short local samples do not establish general performance.",
+  "cli_pipeline": {
+    "protocol": "Three timed runs after warmup, at 100 and 500 tips, with/without typed annotations. Require byte-identical text and metadata versus the same Python rooting/unrooting operations.",
+    "status": "passed",
+    "rows": [
+      {
+        "tips": 100,
+        "annotated": false,
+        "text_bytes": 4070,
+        "text_times": [
+          1.782652406996931,
+          1.9735823109949706,
+          2.140828514005989
+        ],
+        "text_median": 1.9735823109949706
+      },
+      {
+        "tips": 100,
+        "annotated": true,
+        "text_bytes": 46438,
+        "text_times": [
+          1.7627753429987933,
+          1.9025245660013752,
+          1.412442833010573
+        ],
+        "text_median": 1.7627753429987933
+      },
+      {
+        "tips": 500,
+        "annotated": false,
+        "text_bytes": 23740,
+        "text_times": [
+          2.0208756259962684,
+          1.9837132889952045,
+          1.6241281609982252
+        ],
+        "text_median": 1.9837132889952045
+      },
+      {
+        "tips": 500,
+        "annotated": true,
+        "text_bytes": 235986,
+        "text_times": [
+          2.8665205800061813,
+          3.501810090994695,
+          2.291035425994778
+        ],
+        "text_median": 2.8665205800061813
+      }
+    ]
+  }
+}

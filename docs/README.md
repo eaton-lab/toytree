@@ -34,10 +34,10 @@ Each notebook in `docs/src/<name>.ipynb` is paired with the generated page
 list of notebook stems for selected pages or `--all` for every source notebook.
 Both the notebook and generated Markdown page are committed.
 
-For finalized notebooks, save executed outputs in the canonical source as well.
-The normal publisher executes a temporary copy and does not update source output
-cells. For example, refresh all OTOL source notebooks, then publish their saved
-outputs without repeating the network requests:
+The publisher executes a temporary copy and saves its outputs back to the
+canonical notebook after Markdown conversion succeeds. Use `--no-execute` for
+prose-only edits to preserve those outputs. If notebooks were executed separately,
+publish their saved outputs without repeating the network requests:
 
 ```bash
 python -m nbconvert --to notebook --execute --inplace \
@@ -75,3 +75,38 @@ install `.[docs,export]` into the environment used by the notebook kernel.
 Check `sys.executable` and `import cairosvg` there when an unexpected ReportLab
 fallback occurs. Running `nbconvert` from a different environment does not
 guarantee that the notebook’s selected kernel uses the same interpreter.
+
+## CLI workflow guides
+
+The six CLI guides and the cookbook routing page are canonical Markdown files
+in `docs/` (`command-line.md` and `cli-*.md`). Edit these sources, then synchronize
+their published copies and shared downloads:
+
+```bash
+python docs/cli_docs.py
+python docs/cli_docs.py --check
+```
+
+When changing executable examples or inputs, run them in fresh temporary
+working directories and regenerate the annotated trees, two SVG previews, and
+selected table output from those commands:
+
+```bash
+python docs/cli_docs.py --examples --refresh-assets
+python -m pytest tests/cli/test_cli_documentation.py
+python -m zensical build -f mkdocs.yml
+python docs/cli_docs.py --check --links site
+```
+
+`docs/cli-assets/` contains the canonical input files and generated downloads;
+the publisher copies them to `docs/pages/cli-assets/`. SVG identifiers are
+normalized deterministically while retaining distinct references. The test
+suite reads executable blocks directly from the guides, compares data and
+metadata, checks result bundles and replayed graphics, and retains legacy
+section anchors. Build the site after publishing and review these pages at
+wide and narrow widths. Link-only notebook edits use `--no-execute` as above.
+
+CLI help workflow destinations are defined in `toytree/cli/_help_links.py`.
+When moving a guide section, update those destinations as well as Markdown
+links. The link check above validates URLs from rendered CLI help against the
+built pages, including nested commands and compatibility routes.

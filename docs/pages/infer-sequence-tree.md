@@ -772,13 +772,9 @@ print(f"Rescored fit:          {rescored:.3f}")
 
 The optimizer tries the supplied values and a neutral model start, and retains the best solution that passes independent numerical checks. `kappa_bounds` defaults to `(0.001, 1000)` and `min_frequency` to `0.000001`. These are numerical constraints, not priors. Starting values outside the allowed region raise an error; frequencies being estimated must strictly exceed the floor. Boundary or locally flat estimates warn and are flagged. Two starts and local checks cannot guarantee a global maximum or supply confidence intervals.
 
-The [Distance trees](infer-distance-trees.md) and [Likelihood trees](infer-likelihood-trees.md) accepts these options through `fit_kwargs` when using likelihood refinement. Its bootstrap still resamples and infers distance trees; it does not refit substitution parameters in every replicate.
+The high-level [Distance trees](infer-distance-trees.md) and [Likelihood trees](infer-likelihood-trees.md) workflows select model estimation through `model` and `fixed_parameters`. Likelihood-search bootstrap replicates re-estimate the selected parameters; ML-distance replicates refit the shared distance model. Refining the primary distance tree does not turn its bootstrap support into likelihood-search support.
 
-Runtime depends on the number of taxa, unique site patterns, rate categories, and optimization steps. Analytic parameter gradients reduce work during optimization, but independent numerical verification still costs additional likelihood evaluations. Repeated columns compress well, so site count alone does not predict cost. The [joint-fitting reliability record](https://github.com/eaton-lab/toytree/tree/master/validation/joint_fit_reliability) reports complete-fit timings and unfinished larger cases; older gradient benchmarks describe the preceding verification implementation.
-
-Branch-length verification reuses likelihood calculations for unchanged parts of the tree. Joint model and gamma-shape fits now use this cache too, rebuilding it at each fitted starting point. Parameter probes still use full pruning, and adaptive derivative checks, stationarity checks, and final full-tree rescoring remain in place. The cache trades temporary memory for speed; see the [joint verification performance study](https://github.com/eaton-lab/toytree/tree/master/validation/joint_fit_cache) for complete-fit comparisons and limits. The [earlier fixed-model study](https://github.com/eaton-lab/toytree/tree/master/validation/sequence_search/edge_cache) covers branch-only fits.
-
-Full likelihood evaluations also use faster four-state normalization and bounded reuse of forward calculations for rate-mixture gradients. These changes retain the same numerical checks and do not expand search budgets. See the [pruning performance record](https://github.com/eaton-lab/toytree/tree/master/validation/joint_pruning) for measured costs, memory limits, and harder workloads.
+Runtime depends on the number of taxa, unique site patterns, rate categories, and optimization steps. Independent numerical verification requires additional likelihood evaluations. Repeated columns compress well, so site count alone does not predict cost.
 
 ### Check numerical verification
 
@@ -1428,31 +1424,9 @@ Sites are independent under one stationary reversible substitution model, option
 
 We tested pruning against exhaustive ancestral-state enumeration, pair likelihoods, and phangorn, checked branch derivatives and fitted lengths independently, and measured simulation recovery. See the [validation record](https://github.com/eaton-lab/toytree/tree/master/validation/sequence_tree) for reference fixtures, study results, and limitations.
 
-The [parameter-fitting and performance record](https://github.com/eaton-lab/toytree/tree/master/validation/sequence_parameters) adds matched phangorn comparisons, multi-seed simulations, and differential checks against the previous likelihood evaluator. The [gradient validation record](https://github.com/eaton-lab/toytree/tree/master/validation/sequence_gradients) checks the analytic model scores against finite differences and independent matrix-exponential derivatives, and compares complete fits with the previous implementation. These checks establish numerical agreement under the tested assumptions, not universal accuracy or model adequacy.
+The [parameter-fitting validation record](https://github.com/eaton-lab/toytree/tree/master/validation/sequence_parameters) adds matched phangorn comparisons, multi-seed simulations, and differential checks against the previous likelihood evaluator. The [gradient validation record](https://github.com/eaton-lab/toytree/tree/master/validation/sequence_gradients) checks the analytic model scores against finite differences and independent matrix-exponential derivatives, and compares complete fits with the previous implementation. These checks establish numerical agreement under the tested assumptions, not universal accuracy or model adequacy.
 
 For F81/TN93/GTR estimation, we checked analytical derivatives, constrained model reductions, independent phangorn likelihood fits, multi-seed recovery, and gamma/workflow integration. The [reversible-parameter validation record](https://github.com/eaton-lab/toytree/blob/master/validation/reversible_parameters/README.md) gives reference optimization details, tolerances, runtimes, and limitations.
-
-## Optional compiled evaluation
-
-For repeated fits, install the optional `toytree[acceleration]` extra and set the environment variable `TOYTREE_PRUNING_BACKEND=numba` before starting an analysis. This enables compiled full-tree likelihood and branch/model gradient calculations in scoring, fitting, and topology searches. Set it to `numpy` to restore the default. The separate `TOYTREE_NNI_BACKEND` option controls local topology proposals; neither setting enables the other.
-
-The compiled evaluator reuses working arrays within a fit. It retains scaling, ambiguity and site-rate semantics, numerical verification, and the same optimizer controls. The first call has compilation or cache-loading overhead, and the compiler adds process memory, so a faster warmed fit does not guarantee a faster short analysis. An explicitly requested backend raises if its optional dependency is unavailable.
-
-The [pruning and refitting performance record](https://github.com/eaton-lab/toytree/tree/master/validation/pruning_workspace) compares complete fits and searches, including larger alignments, rate mixtures, memory costs, and numerical agreement. The default remains NumPy.
-
-
-An additional opt-in, `TOYTREE_BRANCH_BACKEND=coordinate`, enables compiled
-single-edge optimization with cached directional likelihoods when fitting fixed
-models on unrooted binary trees. It requires the same acceleration extra; use
-`TOYTREE_PRUNING_BACKEND=numba` as well to accelerate full-tree checks. The default
-branch optimizer remains `scipy`. Rooted trees, grouped edges, multifurcations,
-and joint model-parameter estimation retain the general fitter. Unconverged
-coordinate sweeps fall back to that fitter; every returned result must still
-pass the existing independent derivative and optimality checks.
-
-This backend adds temporary cache memory and compilation overhead. Its
-[performance and compatibility record](https://github.com/eaton-lab/toytree/tree/master/validation/coordinate_backend)
-compares complete fits and searches, rather than timing only a likelihood kernel.
 
 ## References
 

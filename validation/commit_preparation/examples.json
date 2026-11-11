@@ -1,0 +1,54 @@
+{
+  "execution": "Every code cell executed in notebook order using the final candidate package; public parsing inputs fetched read-only. Existing output cells retained.",
+  "corrections": [
+    "Distance-tree example replaced removed sequence_model argument with model.",
+    "Initial parse example needed network access; approved read-only retry passed."
+  ],
+  "notebooks": [
+    {
+      "notebook": "data-pandas",
+      "code_cells": 29,
+      "status": "passed"
+    },
+    {
+      "notebook": "parse_trees",
+      "code_cells": 23,
+      "status": "passed"
+    },
+    {
+      "notebook": "write_trees",
+      "code_cells": 35,
+      "status": "passed"
+    },
+    {
+      "notebook": "core-multitree",
+      "code_cells": 21,
+      "status": "passed"
+    },
+    {
+      "notebook": "infer-distance-trees",
+      "code_cells": 11,
+      "status": "passed"
+    },
+    {
+      "notebook": "infer-likelihood-trees",
+      "code_cells": 9,
+      "status": "passed"
+    },
+    {
+      "notebook": "infer-sequence-bootstrap",
+      "code_cells": 15,
+      "status": "passed"
+    },
+    {
+      "notebook": "color-mapping",
+      "code_cells": 31,
+      "status": "passed"
+    },
+    {
+      "notebook": "range-mapping",
+      "code_cells": 20,
+      "status": "passed"
+    }
+  ]
+}

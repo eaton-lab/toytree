@@ -42,6 +42,17 @@ Preserve manually curated wording, examples, and drawing choices where possible.
 Read the current notebook before editing; working notebooks outside `docs/src`
 are not substitutes for the canonical source and must not be overwritten.
 
+Put imports in their own code cell, separate from setup and example code. Keep
+later imports in separate cells near the examples that need them. Do not combine
+imports with tree creation, simulation, plotting, or analysis in one code block.
+
+Keep the method being taught visible as a standalone call or assignment. Do not
+embed instructional calls inside pandas Series, DataFrame constructors, or other
+display-formatting expressions. When a comparison benefits from a formatted
+summary, compute and name the results in one code cell, then display those
+variables in a separate cell. Prefer showing the actual returned type when that
+is part of the lesson; iterators may be unpacked to show their yielded values.
+
 Use comments and empty lines to make code readable. When an example generates
 a random tree and traits, draw the tree with those traits before fitting.
 Toyplot canvases render automatically in notebook output cells; do not add
@@ -71,3 +82,41 @@ Edit canonical notebooks in `docs/src`, then publish their outputs with
 `docs/nb_to_md.py`. Execute changed examples, build the documentation, and check
 relevant links and rendered output. Reuse verified outputs when only prose changes.
 Keep bulky fit caches and temporary build products out of tracked documentation.
+
+## Inference tutorial ownership
+
+Use `infer.ipynb` for a concise introduction to the main inference workflows,
+consensus/supertree methods, and component tools. Keep shared distance-matrix
+requirements in `infer-neighbor-joining.ipynb` and residual definitions in
+`infer-distance-fit.ipynb`. `infer-distance-trees.ipynb` and `infer-likelihood-trees.ipynb` own practical
+workflow usage, common options, returned results, and validation links.
+`infer-sequence-workflow.ipynb` preserves old links as a short routing page.
+Keep algorithms, optimization mechanics, and component demonstrations in the
+Tutorial section; `infer-mrp-matrix.ipynb` owns MRP encoding. Keep primary-tree
+support distinct from the bootstrap consensus. The parsimony workflow is planned,
+not implemented.
+`infer-alignments.ipynb` owns file I/O and storage, and
+`infer-sequence-models.ipynb` owns shared model definitions and simulation.
+`infer-sequence-comparison.ipynb` owns fixed-topology information-criterion
+comparisons, parameter counting, and interpretation of candidate rankings.
+Method pages retain their distinct assumptions, successful examples, diagnostics,
+and boundary cases, linking to shared guidance rather than repeating it.
+Keep notebooks independently executable with short visible setup. Reuse the
+main named simulation where it helps continuity, but retain exact or small
+handmade data when needed to explain formulas, ambiguities, or failure cases.
+
+For sequence examples, prefer simulation with `return_type="alignment"` or
+explicit FASTA/PHYLIP parsing. Use short parsed FASTA examples when exact bases
+are necessary to explain ambiguity, missingness, or saturation. Do not repeat
+hand-built sequence dictionaries as tutorial setup. Separate distinct setup,
+inference, fitting, annotation, and display steps with blank lines and concise
+purpose comments, including in shared simulation blocks.
+
+## Inference performance development hold
+
+While work toward phangorn speed parity is ongoing, record experimental search
+options, profiling, benchmarks, failures, and progress in development and
+validation records. Defer public tutorial and changelog updates about this work
+until the agreed performance and quality goal is met. Do not rebuild or execute
+public tutorials for each optimization milestone. This does not defer corrections
+to existing scientific explanations or independently requested documentation work.
