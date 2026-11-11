@@ -1,0 +1,35 @@
+"""Audit non-sampling source edits before copying trusted development checkpoints."""
+import ast, copy, json, pickle
+from pathlib import Path
+from toytree.pcm.src.phylolinalg.pgls_nonlinear_hierarchical import _source_hashes, _save
+ROOT=Path('/home/deren/Documents/tools/toytree')
+current=ROOT/'toytree/pcm/src/phylolinalg'
+
+def definitions(path,names):
+ tree=ast.parse(path.read_text())
+ return {n.name:ast.dump(n,include_attributes=False) for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name in names}
+
+def copy_checkpoint(source,destination,old_public,old_curve,extra_samples=0):
+ with Path(source).open('rb') as f:c=pickle.load(f)
+ before=c['source_hashes'];after=_source_hashes()
+ exempt={'pgls_nonlinear_hierarchical.py','pgls_curve.py'}
+ assert all(before[k]==after[k] for k in before if k not in exempt)
+ names=['_run','_original_draw','PCMNonlinearHierarchicalResult']
+ assert definitions(Path(old_public),names)==definitions(current/'pgls_nonlinear_hierarchical.py',names)
+ names=['curve_values','_bounds']
+ assert definitions(Path(old_curve),names)==definitions(current/'pgls_curve.py',names)
+ audit=dict(source=str(source),destination=str(destination),old_sources=before,new_sources=after,
+  sampling_definitions_identical=True,explanation='Only fixed-predictor optimizer code and checkpoint settings comparison changed. All latent update kernels, density adapters, data preparation, draw transforms, and continuation functions are identical. Original checkpoint retained.')
+ c.setdefault('source_history',[]).append(audit)
+ c['source_hashes']=after
+ c['target_samples']+=extra_samples
+ _save(c,destination)
+ return audit
+
+a=[]
+a.append(copy_checkpoint('/tmp/toytree-nonlinear-cookbook-v4.pkl','/tmp/toytree-nonlinear-cookbook-v5.pkl',
+ '/tmp/toytree-nonlinear-source-v4/pgls_nonlinear_hierarchical.py','/tmp/toytree-nonlinear-source-v4/pgls_curve.py'))
+a.append(copy_checkpoint('/tmp/toytree-nonlinear-teaching-v3/steep.pkl','/tmp/toytree-nonlinear-steep-extended.pkl',
+ '/tmp/toytree-nonlinear-source-v3/pgls_nonlinear_hierarchical.py','/tmp/toytree-nonlinear-source-v3/pgls_curve.py',4000))
+(ROOT/'validation/pcm_inference/pgls_nonlinear/checkpoint-source-audit.json').write_text(json.dumps(a,indent=2)+'\n')
+print('Audited unchanged sampling definitions; copied checkpoints with source history.')

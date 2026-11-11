@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-13",
+  "checks": [
+    {
+      "tests": "tests/pcm/test_pgls_hierarchical.py",
+      "passed": 26,
+      "seconds": 39.91
+    },
+    {
+      "tests": "tests/pcm/test_pgls_multivariate.py",
+      "passed": 24,
+      "note": "Ran together with the first 25 hierarchical tests: 49 passed in 27.31 seconds."
+    },
+    {
+      "tests": "tests/pcm/test_pgls_bayesian.py tests/pcm/test_bayesian_nuts.py",
+      "passed": 23,
+      "seconds": 153.05
+    }
+  ],
+  "unique_tests_passed": 73,
+  "lint": "ruff check passed for the three new production modules, hierarchical tests, and study runner",
+  "source_sha256": {
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_data.py": "762126a77eba68208bebaa1fc6a5be1ce8fc5b7c161e533da9d146ca2beeea45",
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_model.py": "ece83d216cabd544a23b6bb6029650504acec868c17e73cc957da6bf65c2f9ac",
+    "toytree/pcm/src/phylolinalg/pgls_hierarchical.py": "e1717d3675eb34ba077d51611fffd6a3b2a679a01f0c2829fbd2e1f68e5cc711",
+    "toytree/pcm/src/_bayesian_nuts.py": "724445224950f5868f4838daaa29d2dc9a98658fb6c3f8d205ec988883b3fb5f",
+    "toytree/pcm/src/_mcmc_diagnostics.py": "6bad72f526b97687fe35bb9f43655af6663b475dc852aaa8fb1026ccd6f229cb",
+    "tests/pcm/test_pgls_hierarchical.py": "565aedd821263761ae7c4990d53c5a0727471b89ffd8a3bc7cdbfefc914d5faf",
+    "validation/pcm_inference/pgls_hierarchical/manifest.json": "b6f6a536141c6011043cafc750ccd5b0e83c6f55c83929ddf0ec7657faa0753a",
+    "validation/pcm_inference/pgls_hierarchical/study.py": "dab6309c91f54a6dfd45580f07134cc503403b723e5957748a1ca970d39cf76b"
+  },
+  "source_note": "Hashes describe the final reviewed source. Study harness checkpoint/resume handling, prose, input validation and metadata were edited during this session; the running studies used the same numerical density and priors. Run history preserves interrupted executions.",
+  "documentation": {
+    "workflow": "Executed canonical notebook with docs/nb_to_md.py; Zensical build succeeded.",
+    "existing_warnings": [
+      "quick_guide.md links to missing node.md and multitree.md"
+    ],
+    "figures_reviewed": [
+      "tree with observed TF/pigments",
+      "slope intervals against naive PGLS and generating effects",
+      "conditional TF population intervals"
+    ]
+  }
+}

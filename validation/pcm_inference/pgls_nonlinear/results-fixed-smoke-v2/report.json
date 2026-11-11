@@ -1,0 +1,39 @@
+{
+  "attempted": 6,
+  "finished": 6,
+  "success": 6,
+  "frequentist": {
+    "linear_vs_sigmoid": {
+      "attempted": 2,
+      "valid": 2,
+      "rejections": 0,
+      "binomial_interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "gate": false
+    },
+    "shared_vs_separate_sigmoid": {
+      "attempted": 2,
+      "valid": 2,
+      "rejections": 0,
+      "binomial_interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "gate": false
+    },
+    "sigmoid_vs_step": {
+      "attempted": 2,
+      "valid": 2,
+      "rejections": 0,
+      "binomial_interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "gate": false
+    }
+  },
+  "SBC": {},
+  "calibration_claim": false
+}

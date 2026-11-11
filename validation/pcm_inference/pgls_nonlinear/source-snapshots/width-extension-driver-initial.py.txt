@@ -1,0 +1,33 @@
+import importlib,pickle,time,copy
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor,as_completed
+import numpy as np
+from validation.pcm_inference.pgls_nonlinear.study import ROOT,write,source_hashes
+from validation.pcm_inference.pgls_nonlinear.parallel_checkpoint import _chain
+m=importlib.import_module('toytree.pcm.src.phylolinalg.pgls_nonlinear_hierarchical')
+out=ROOT/'width-prior-sensitivity';originals={};paths={};tasks=[]
+for label in ['narrow','wide']:
+ for suffix in ['.json','.diagnostics.csv','.draws.npz']:
+  source=out/f'{label}{suffix}';target=out/f'{label}-initial{suffix}'
+  if not target.exists():target.write_bytes(source.read_bytes())
+ path=Path(f'/tmp/toytree-nonlinear-width-{label}-extended.pkl');paths[label]=path
+ if path.exists():raise RuntimeError('Do not overwrite extension checkpoint.')
+ c=pickle.load(open(f'/tmp/toytree-nonlinear-width-{label}.pkl','rb'))
+ c['config']['num_samples']=6000
+ m._save(c,path);originals[label]=c
+ folder=path.with_suffix('.chains');folder.mkdir(exist_ok=True)
+ for i,record in enumerate(c['chains']):tasks.append(({**c,'chains':[record]},0,folder/f'chain-{i}.pkl'))
+write(out/'extension-manifest.json',dict(extension=4000,target=6000,labels=['narrow','wide'],reseed=False,source_hashes=source_hashes(),reason='Both initial fits missed the prespecified convergence gate.'))
+start=time.monotonic()
+with ProcessPoolExecutor(8) as pool:
+ for future in as_completed([pool.submit(_chain,t) for t in tasks]):future.result()
+for label,path in paths.items():
+ original=originals[label];merged={**original,'chains':[],'failures':list(original['failures'])}
+ for i in range(4):
+  part=pickle.load((path.with_suffix('.chains')/f'chain-{i}.pkl').open('rb'));merged['chains']+=part['chains']
+  merged['failures'] +=[{**r,'chain':i} for r in part['failures'][len(original['failures']):]]
+ merged['seconds']+=time.monotonic()-start;m._save(merged,path);f=m._run(merged,path)
+ f.diagnostics.to_csv(out/f'{label}.diagnostics.csv',index=False)
+ np.savez_compressed(out/f'{label}.draws.npz',width=f.draws['width'],cutoff=f.draws['cutoff'],cutoff_difference=f.draws['cutoff_difference'])
+ write(out/f'{label}.json',dict(started=True,finished=True,complete=f.complete,converged=f.converged,source_hashes=source_hashes(),settings=[.5 if label=='narrow' else 2,1],failures=f.failures.to_dict('records'),retained=6000,extension=4000,width_mean=f.draws['width'].mean(axis=(0,1)),width_interval=np.quantile(f.draws['width'],[.025,.975],axis=(0,1)),seconds=f.seconds))
+ print(label,f.complete,f.converged,flush=True)

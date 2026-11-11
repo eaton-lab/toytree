@@ -1,0 +1,38 @@
+"""Execute the exact four independent Cookbook assignments concurrently."""
+import ast, pickle, time
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import nbformat
+from validation.pcm_inference.pgls_nonlinear.study import source_hashes, write
+ROOT=Path('/home/deren/Documents/tools/toytree')
+OUT=ROOT/'validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery'
+NB=ROOT/'docs/src/cookbook-pgls-threshold-switches.ipynb'
+
+def run(index):
+ n=nbformat.read(NB,4)
+ source=n.cells[36].source
+ stmt=ast.parse(source).body[index]
+ variable=stmt.targets[0].id
+ path=OUT/f'{variable}.json'
+ record=dict(comparison=variable,source_hashes=source_hashes(),started=True,finished=False,error=None)
+ write(path,record)
+ start=time.monotonic(); ns={}
+ try:
+  for i in [1,3,32]: exec(n.cells[i].source,ns)
+  exec(ast.get_source_segment(source,stmt),ns)
+  result=ns[variable]
+  with path.with_suffix('.pkl').open('wb') as dst:pickle.dump(result,dst,protocol=5)
+  result.replicates.to_csv(path.with_suffix('.replicates.csv'),index=False)
+  result.profiles.loc[~result.profiles.success].to_csv(path.with_suffix('.failed-profiles.csv'),index=False)
+  record.update(complete=result.complete,pvalue=result.pvalue,statistic=result.statistic,
+                failed_replicates=int((~result.replicates.success).sum()),
+                attempted_bootstrap=len(result.replicates))
+ except Exception as exc:record['error']=f'{type(exc).__name__}: {exc}'
+ record.update(finished=True,seconds=time.monotonic()-start)
+ write(path,record)
+ print(variable,record.get('complete'),record.get('failed_replicates'),record['error'],flush=True)
+ return variable
+
+if __name__=='__main__':
+ with ProcessPoolExecutor(4) as pool:
+  for result in as_completed([pool.submit(run,i) for i in range(4)]):result.result()

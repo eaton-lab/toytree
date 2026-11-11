@@ -1,0 +1,35 @@
+{
+  "stage": "pilot",
+  "scenario": "linear_vs_shared_step",
+  "index": 77,
+  "seed": [
+    2026101301,
+    77
+  ],
+  "hashes": {
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_data.py": "762126a77eba68208bebaa1fc6a5be1ce8fc5b7c161e533da9d146ca2beeea45",
+    "toytree/pcm/src/phylolinalg/pgls_nonlinear_prediction.py": "33a77317c49f00ca28692c625ca12eb27504824a9c6f0bdc8419794e82353eb9",
+    "toytree/pcm/src/phylolinalg/pgls_infer.py": "38a773987ea2788eef809ab4e1b4ed39e8987e454d94ebb7cad91b2ab39e9b54",
+    "toytree/pcm/src/phylolinalg/pgls_threshold.py": "e08a111d3a41572c5493ebe6a8067a25c09b92c0e744e8914dc92165e7c82e5b",
+    "toytree/pcm/src/phylolinalg/pgls_bayesian.py": "c18bf59e04d3dca9a3936370f8e4343ba3f603c06576438be918e6a40b4b18e8",
+    "toytree/pcm/src/phylolinalg/pgls_multivariate.py": "aa50026e65b700abce6e018c32e5dcb6bfa3637d36a95ed00ec00da50b5f2359",
+    "toytree/pcm/src/phylolinalg/_pgls_gaussian.py": "7a91c2762e0f95bb85947d68fa7d8b54c8d176ade81cfc2e2710ee58c4cb81b3",
+    "toytree/pcm/src/phylolinalg/_pgls_nonlinear_sampler.py": "bc4fcd87f05f2ed9b0871ba92006ca458cecc98d4453bd3147dc18d33912c5b4",
+    "toytree/pcm/src/phylolinalg/pgls_nonlinear_hierarchical.py": "5d509c1bc2cc13481849f3260246df25eb695cf782bc73cfa3e36c7c94ce608b",
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_model.py": "ece83d216cabd544a23b6bb6029650504acec868c17e73cc957da6bf65c2f9ac",
+    "toytree/pcm/src/phylolinalg/pgls.py": "dcf38e1d6d8d24e37365a0b5fb57d2ea5fc4ccca3496b4dd32590b336fcc8f53",
+    "toytree/pcm/src/phylolinalg/pgls_curve.py": "956e8f3061c651bfb36823dd4366892cf3c146d4c8ba273f4490204296b77b3b",
+    "toytree/pcm/src/phylolinalg/pgls_anova.py": "c51713e6dcf69a62e4e1f0aded7ac01b5caa2cccd6d37e45343162914667f971",
+    "toytree/pcm/src/phylolinalg/pgls_hierarchical.py": "7f604360b7b3bcb3debfca1b7564ce4a9da042bb21ab5e26afb57732131ba68e",
+    "validation/pcm_inference/pgls_nonlinear/study.py": "7863b0ad21e7bdf2b58670d58463c53535990db5477ac22778a67f8b72ea07ea",
+    "validation/pcm_inference/pgls_nonlinear/manifest.json": "f6f4bb0d48fe3a7f53f5c67dec6abd97650b3cbcc663bdb360c8bb3e32d1df5b"
+  },
+  "finished": true,
+  "success": true,
+  "bootstrap": 199,
+  "error": null,
+  "pvalue": 0.44,
+  "statistic": -134.66394785415022,
+  "failed_replicates": 0,
+  "seconds": 2.6088395970873535
+}

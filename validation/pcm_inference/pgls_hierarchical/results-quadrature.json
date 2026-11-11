@@ -1,0 +1,270 @@
+{
+  "manifest": {
+    "version": 1,
+    "seed": 20261014,
+    "frozen_before_studies": true,
+    "quadrature": {
+      "tips": 6,
+      "chains": 4,
+      "draws": 1500,
+      "warmup": 500
+    },
+    "sbc_known_covariance": {
+      "datasets": 200,
+      "tips": 8,
+      "chains": 2,
+      "draws": 500,
+      "warmup": 250,
+      "beta_sd": 1.5,
+      "predictor_mean": 0,
+      "predictor_sd": 0.8,
+      "residual_sd": 0.5,
+      "response_lambda": 0.6,
+      "predictor_lambda": 1,
+      "mean_error_sd": [
+        0.3,
+        0.4
+      ]
+    },
+    "sbc_replicate_pilot": {
+      "datasets": 24,
+      "tips": 16,
+      "replicates": 3,
+      "chains": 2,
+      "draws": 500,
+      "warmup": 300,
+      "pooling": 0,
+      "target_accept": 0.95
+    },
+    "fixed_truth_pilot": {
+      "datasets": 24,
+      "tips": 32,
+      "replicates": 3,
+      "chains": 2,
+      "draws": 500,
+      "warmup": 300,
+      "pooling": 0.35,
+      "target_accept": 0.95
+    },
+    "rank_checks": {
+      "posterior_draws": 20,
+      "minimum_spacing": 10,
+      "spacing_rule": "ceiling(total draws / minimum coefficient ess_bulk), at least 10; insufficient effective draws retained as failures",
+      "simultaneous_envelope": "DKW union bound across the two coefficient rank ECDFs at familywise alpha=.05"
+    },
+    "claims": "Known-covariance SBC assesses a restricted two-coefficient posterior. Replicate studies are pilots, not confirmation for the full unknown covariance/partial-pooling model. Report all failures and convergence diagnostics. Do not infer calibrated credible intervals for arbitrary sample sizes or predictor-prior misspecification."
+  },
+  "summary": {
+    "datasets": 1,
+    "complete": 1,
+    "converged": 1,
+    "rank_datasets": 1,
+    "rank_ecdf_distance": [
+      0.5014901101156168,
+      0.8376219282241065
+    ],
+    "simultaneous_dkw_bound": 1.4802071873007983,
+    "rank_gate": true,
+    "coverage": [
+      1.0,
+      1.0
+    ],
+    "coverage_intervals": [
+      [
+        0.025,
+        1
+      ],
+      [
+        0.025,
+        1
+      ]
+    ]
+  },
+  "records": [
+    {
+      "index": 0,
+      "scenario": "quadrature",
+      "truth": {
+        "beta": [
+          0.9736227293095325,
+          -3.175562590247682
+        ],
+        "mu": 0,
+        "sx": 0.8,
+        "sy": 0.5,
+        "lam": 0.6,
+        "wx": 0.3,
+        "wy": 0.4,
+        "pooling": 0
+      },
+      "complete": true,
+      "converged": true,
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 4964977585729786215,
+          "completed_steps": 2000,
+          "retained": 1500,
+          "evaluations": 11765,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9986666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 18.76258111500647
+        },
+        {
+          "chain": 1,
+          "seed": 10886185554215524151,
+          "completed_steps": 2000,
+          "retained": 1500,
+          "evaluations": 10772,
+          "divergences": [],
+          "max_depth_observed": 3,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9953333333333333,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 17.765862068976276
+        },
+        {
+          "chain": 2,
+          "seed": 8044413130304651846,
+          "completed_steps": 2000,
+          "retained": 1500,
+          "evaluations": 10656,
+          "divergences": [],
+          "max_depth_observed": 3,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9926666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 39.91933726705611
+        },
+        {
+          "chain": 3,
+          "seed": 16190515068414953133,
+          "completed_steps": 2000,
+          "retained": 1500,
+          "evaluations": 10870,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9933333333333333,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 44.268426142050885
+        }
+      ],
+      "settings": {
+        "version": "private-pyro-nuts-v1",
+        "pyro": "1.9.2",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "float64",
+        "num_chains": 4,
+        "num_samples": 1500,
+        "warmup_steps": 500,
+        "target_accept_prob": 0.9,
+        "max_tree_depth": 8,
+        "full_mass": false,
+        "max_seconds": null,
+        "retained_array_bytes": 96000,
+        "max_draw_memory_mb": 256.0,
+        "target": {
+          "model": "hierarchical PGLS",
+          "likelihood": "marginal Gaussian with replicate scatter",
+          "data_fingerprint": "79a4be9afacaf1a547af804042efb088bd549f0080395b4a62603127e5bc732a"
+        }
+      },
+      "fingerprint": "c9ccbe53a1b2f33be425aae7bf0ff7eceb3c197d854411f52a0c3446d6330543",
+      "mean": [
+        0.8434166434131474,
+        -3.0845982611394835
+      ],
+      "interval": [
+        [
+          -0.19593250780156762,
+          -4.320034613117467
+        ],
+        [
+          1.7751289145989295,
+          -2.1257434069361403
+        ]
+      ],
+      "coverage": [
+        true,
+        true
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0,
+            0
+          ],
+          "rhat": 1.0003113854000032,
+          "ess_bulk": 2828.154209621826,
+          "ess_tail": 3170.862464263791,
+          "ess_mean": 2815.552776242057,
+          "mcse_mean": 0.009386121194207675
+        },
+        {
+          "block": "beta",
+          "index": [
+            1,
+            0
+          ],
+          "rhat": 1.0010884793233776,
+          "ess_bulk": 2751.386747246482,
+          "ess_tail": 2506.102314175985,
+          "ess_mean": 2630.0968879748225,
+          "mcse_mean": 0.010866190159360873
+        }
+      ],
+      "rank_spacing": 10,
+      "ranks": [
+        0.5014901101156168,
+        0.16237807177589347
+      ],
+      "reference": {
+        "mean": [
+          0.8533895894626927,
+          -3.0751695811966586
+        ],
+        "covariance": [
+          [
+            0.2495490516932003,
+            0.11736978590513125
+          ],
+          [
+            0.11736978590513125,
+            0.30343651270936256
+          ]
+        ],
+        "normalizer": 1.3339228765495192
+      },
+      "mean_error": [
+        -0.00997294604954535,
+        -0.009428679942824925
+      ],
+      "mcse": [
+        0.009386121194207675,
+        0.010866190159360873
+      ],
+      "seconds": 128.48762702941895
+    }
+  ],
+  "environment": {
+    "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]"
+  }
+}

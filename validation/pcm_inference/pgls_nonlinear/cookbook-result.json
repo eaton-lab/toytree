@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "converged": true,
+  "chains": 4,
+  "warmup": 1000,
+  "retained": 2000,
+  "source_hashes": {
+    "pgls_nonlinear_hierarchical.py": "30c785b16e775c10549391b74506b907d4444a16921540be4b206ef2ee148140",
+    "_pgls_nonlinear_sampler.py": "aedf9d268adcd709fcaa8e845e90e086e1d7ecd94fb00a7e21e69e106172945c",
+    "_pgls_hierarchical_model.py": "ece83d216cabd544a23b6bb6029650504acec868c17e73cc957da6bf65c2f9ac",
+    "_pgls_hierarchical_data.py": "762126a77eba68208bebaa1fc6a5be1ce8fc5b7c161e533da9d146ca2beeea45",
+    "_pgls_gaussian.py": "7a91c2762e0f95bb85947d68fa7d8b54c8d176ade81cfc2e2710ee58c4cb81b3",
+    "pgls_hierarchical.py": "64f0e9d57d1d73a7921d3c5e7f81bec33a07339ff430540b8759ef19163f248f",
+    "pgls_curve.py": "0e4fded84261f3e9701c2b56a592b20a8e5f5eb68cbdc3a66f89cdacbccbc744"
+  },
+  "failures": [],
+  "cutoff_rhat": [
+    1.0065887087007832,
+    1.0052176574036575
+  ],
+  "cutoff_difference_rhat": [
+    1.0002300030703626
+  ],
+  "joint_jump_sign_probabilities": {
+    "all_positive": 0.0,
+    "all_negative": 0.0,
+    "first_positive_second_negative": 1.0,
+    "first_negative_second_positive": 0.0
+  }
+}

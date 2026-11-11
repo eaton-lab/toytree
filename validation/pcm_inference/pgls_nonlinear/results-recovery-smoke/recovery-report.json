@@ -1,0 +1,9 @@
+{
+  "attempted": 1,
+  "finished": 1,
+  "posterior_complete": 1,
+  "converged": 0,
+  "errors": 0,
+  "calibration_claim": false,
+  "note": "Coverage summaries never pool source versions or analysis settings. Converged-subset coverage alone cannot validate a procedure with failed attempts."
+}

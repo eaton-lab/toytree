@@ -1,0 +1,26 @@
+{
+  "attempted": 4,
+  "finished": 4,
+  "success": 2,
+  "frequentist": {
+    "linear_vs_sigmoid": {
+      "attempted": 2,
+      "valid": 0,
+      "rejections": 0,
+      "binomial_interval": null,
+      "gate": false
+    },
+    "shared_vs_separate_step": {
+      "attempted": 2,
+      "valid": 2,
+      "rejections": 0,
+      "binomial_interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "gate": false
+    }
+  },
+  "SBC": {},
+  "calibration_claim": false
+}

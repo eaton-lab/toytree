@@ -1,0 +1,49 @@
+import importlib, pickle, time
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from unittest.mock import patch
+import numpy as np
+from validation.pcm_inference.pgls_nonlinear.examples import flower_example
+from validation.pcm_inference.pgls_nonlinear.study import ROOT, write, source_hashes
+from validation.pcm_inference.pgls_nonlinear.parallel_checkpoint import _chain
+module=importlib.import_module('toytree.pcm.src.phylolinalg.pgls_nonlinear_hierarchical')
+OUT=ROOT/'width-prior-sensitivity'
+MANIFEST={'dataset':'steep','biological_seed':91034,'shape':'sigmoid','cutoffs':'response_specific','cutoff_bounds':[-2,2],
+ 'chains':4,'warmup':1000,'initial_retained':2000,'priors':{'narrow':[.5,1],'default':[1,1],'wide':[2,1]},
+ 'sampler_seeds':{'narrow':97034,'wide':102034},'default_extension':4000,'source_hashes':source_hashes()}
+write(OUT/'manifest.json',MANIFEST)
+case,obs,spec,_=flower_example('steep')
+paths={'default':Path('/tmp/toytree-nonlinear-steep-extended.pkl')}
+# Stage only: the public interface validates inputs and constructs saved streams.
+# The real sampler is run below, once per independently saved chain.
+for label in ['narrow','wide']:
+ path=Path(f'/tmp/toytree-nonlinear-width-{label}.pkl');paths[label]=path
+ with patch.object(module,'_run',side_effect=lambda checkpoint,destination: module._save(checkpoint,destination)):
+  case.tree.pcm.pgls_nonlinear_hierarchical(['A','C'],'TF',obs,assay_spec=spec,
+   shape='sigmoid',cutoffs='response_specific',cutoff_bounds=(-2,2),width_prior=tuple(MANIFEST['priors'][label]),
+   num_chains=4,warmup_steps=1000,num_samples=2000,seed=MANIFEST['sampler_seeds'][label],checkpoint_path=path)
+originals={};tasks=[]
+for label,path in paths.items():
+ with path.open('rb') as src:c=pickle.load(src)
+ originals[label]=c
+ folder=path.with_suffix('.chains');folder.mkdir(exist_ok=True)
+ for i,record in enumerate(c['chains']):tasks.append(({**c,'chains':[record]},0,folder/f'chain-{i}.pkl'))
+ write(OUT/f'{label}.json',dict(started=True,finished=False,source_hashes=source_hashes(),settings=MANIFEST['priors'][label]))
+start=time.monotonic()
+with ProcessPoolExecutor(6) as pool:
+ for future in as_completed([pool.submit(_chain,t) for t in tasks]):future.result()
+for label,path in paths.items():
+ original=originals[label];merged={**original,'chains':[],'failures':list(original['failures'])}
+ for i in range(4):
+  with (path.with_suffix('.chains')/f'chain-{i}.pkl').open('rb') as src:part=pickle.load(src)
+  merged['chains']+=part['chains']
+  merged['failures'] += [{**r,'chain':i} for r in part['failures'][len(original['failures']):]]
+ merged['seconds'] += time.monotonic()-start
+ module._save(merged,path);fit=module._run(merged,path)
+ fit.diagnostics.to_csv(OUT/f'{label}.diagnostics.csv',index=False)
+ np.savez_compressed(OUT/f'{label}.draws.npz',width=fit.draws['width'],cutoff=fit.draws['cutoff'],cutoff_difference=fit.draws['cutoff_difference'])
+ write(OUT/f'{label}.json',dict(started=True,finished=True,complete=fit.complete,converged=fit.converged,
+  source_hashes=source_hashes(),settings=MANIFEST['priors'][label],failures=fit.failures.to_dict('records'),
+  retained=fit.draws['width'].shape[1],width_mean=fit.draws['width'].mean(axis=(0,1)),
+  width_interval=np.quantile(fit.draws['width'],[.025,.975],axis=(0,1)),seconds=fit.seconds))
+ print(label,fit.complete,fit.converged,flush=True)

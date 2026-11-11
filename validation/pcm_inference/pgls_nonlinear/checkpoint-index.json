@@ -1,0 +1,60 @@
+{
+  "policy": "Local trusted checkpoints retained outside version control. Original source hashes remain enforced; archived teaching-v3 fits require the matching recorded source.",
+  "checkpoints": [
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/toytree-nonlinear-cookbook-v5.pkl",
+      "bytes": 30155257,
+      "sha256": "cea9f28bb3e300e474f63a74ac99db19500a28e428a93077158b46f4a3e5d909"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/toytree-nonlinear-steep-extended.pkl",
+      "bytes": 91532293,
+      "sha256": "8e508408a5bb2b5790cda2c16363a87a96e7044c6290f676d61f62a22a28f6b0"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/toytree-nonlinear-width-narrow.pkl",
+      "bytes": 30546160,
+      "sha256": "6eedb484a193f20fd13a8cc7363b150a4500776df19c1cbc924e673bff5e7671"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/toytree-nonlinear-width-wide.pkl",
+      "bytes": 30546155,
+      "sha256": "dd3c129d9b2f60bfc0a4cd52cc8453a15a7c42e2a4129455323e750895b9ffa3"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/teaching-v3-gradual.pkl",
+      "bytes": 30546455,
+      "sha256": "fa3323f02ddf5aa7b9144659163073e5dff7c795c9faa2166fb25749688a102a"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/teaching-v3-linear.pkl",
+      "bytes": 23729033,
+      "sha256": "8d4454119a9626fdce8e8e83ce72ca1765c93670912c7c14082e92883b15880f"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/teaching-v3-separate_step.pkl",
+      "bytes": 30154318,
+      "sha256": "99210783f96d8f97ab94a20ddf9913a0b36b90811f5d806e9e964727fbfdcd0d"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/teaching-v3-shared_step.pkl",
+      "bytes": 30154268,
+      "sha256": "c8e5b3c450bf89905650cfaa396a112ddc9ac3a7bf24996f4df7f45558d89028"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/teaching-v3-steep.pkl",
+      "bytes": 30546407,
+      "sha256": "b3625c648fc7d44e5444e8ede6b032e348d70bbf55498a422eccbd8b53669a17"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/toytree-nonlinear-width-narrow-extended-v2.pkl",
+      "bytes": 91531383,
+      "sha256": "e743fe11c81ab444ba4271705295fd2c6bd40df785f933095d18e60d946bb9c2"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoints/toytree-nonlinear-width-wide-extended-v2.pkl",
+      "bytes": 91531378,
+      "sha256": "3146b6f19485c78d61f3892ed226b7d00dd134294341210eb51fa0305d5845ef"
+    }
+  ]
+}
