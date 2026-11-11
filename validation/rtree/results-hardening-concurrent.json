@@ -1,0 +1,158 @@
+{
+  "all_checks_passed": false,
+  "checks": {
+    "birth_death_process": true,
+    "branch_rate_processes": true,
+    "coalescent_expectations": true,
+    "conditioned_birth_death_times": true,
+    "conditioned_pure_birth_mean": true,
+    "scaling": false,
+    "topology_distributions": true
+  },
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "python": "3.12.4"
+  },
+  "generated_at_utc": "2026-10-21T18:19:50.716599+00:00",
+  "mode": "confirmation",
+  "results": {
+    "birth_death_process": {
+      "absolute_error": 0.0047095561291145005,
+      "birth_fraction": 0.5952904438708855,
+      "births": 18682,
+      "deaths": 12701,
+      "expected_birth_fraction": 0.6,
+      "nreps": 5000,
+      "passed": true,
+      "richness_stop_valid": true,
+      "time_stop_valid": true,
+      "tolerance": 0.025
+    },
+    "branch_rate_processes": {
+      "acln": {
+        "standardized_increment_mean_absolute_error": 0.0020290147120554177,
+        "standardized_increment_sd_absolute_error": 0.00018389493694814796
+      },
+      "ntips": 20000,
+      "passed": true,
+      "tolerances": {
+        "acln_standardized": 0.035,
+        "ucln_correlation": 0.035,
+        "ucln_log_sd": 0.02,
+        "ucln_mean": 0.02
+      },
+      "ucln": {
+        "adjacent_rate_absolute_correlation": 0.004686097232149673,
+        "log_sd_absolute_error": 0.0033002027896530395,
+        "mean_relative_error": 0.0019402518801654445
+      }
+    },
+    "coalescent_expectations": {
+      "first_interval_expected": 7.142857142857143,
+      "first_interval_mean": 7.184125582639656,
+      "first_interval_relative_error": 0.005777581569551771,
+      "nreps": 10000,
+      "passed": true,
+      "tmrca_expected": 350.0,
+      "tmrca_mean": 350.50549592102766,
+      "tmrca_relative_error": 0.001444274060079076,
+      "tolerance": 0.035
+    },
+    "conditioned_birth_death_times": {
+      "dkw_alpha": 1e-06,
+      "dkw_bound": 0.026933861344527098,
+      "ks_distance": 0.010358963498897533,
+      "nreps": 10000,
+      "passed": true
+    },
+    "conditioned_pure_birth_mean": {
+      "expected_mean": 1.0099377600145667,
+      "nreps": 10000,
+      "observed_mean": 0.9961214953518667,
+      "passed": true,
+      "relative_error": 0.013680312995229316,
+      "tolerance": 0.025
+    },
+    "scaling": {
+      "maximum_doubling_ratio": 3.75,
+      "methods": {
+        "coalescent": {
+          "doubling_ratios": [
+            2.1935164696220903,
+            7.449895517572657
+          ],
+          "median_seconds": {
+            "16000": 1.2776249349990394,
+            "4000": 0.07818299400969408,
+            "8000": 0.1714956850046292
+          },
+          "passed": false
+        },
+        "pda": {
+          "doubling_ratios": [
+            2.2402072207685397,
+            2.098510897377984
+          ],
+          "median_seconds": {
+            "16000": 0.2635538449976593,
+            "4000": 0.056062174000544474,
+            "8000": 0.12559088700800203
+          },
+          "passed": true
+        },
+        "pure_birth_process": {
+          "doubling_ratios": [
+            0.7979733069058715,
+            2.2581649091015366
+          ],
+          "median_seconds": {
+            "16000": 0.8840186260058545,
+            "4000": 0.4905885379994288,
+            "8000": 0.391476557997521
+          },
+          "passed": true
+        },
+        "yule": {
+          "doubling_ratios": [
+            2.055625629687478,
+            2.6735459875192555
+          ],
+          "median_seconds": {
+            "16000": 0.2765043180261273,
+            "4000": 0.050311844010138884,
+            "8000": 0.10342231602407992
+          },
+          "passed": true
+        }
+      },
+      "passed": false,
+      "repeats": 5,
+      "sizes": [
+        4000,
+        8000,
+        16000
+      ]
+    },
+    "topology_distributions": {
+      "models": {
+        "pda": {
+          "absolute_error": 0.002150000000000013,
+          "balanced_fraction": 0.19785,
+          "expected": 0.2,
+          "passed": true
+        },
+        "yule": {
+          "absolute_error": 0.003916666666666679,
+          "balanced_fraction": 0.33725,
+          "expected": 0.3333333333333333,
+          "passed": true
+        }
+      },
+      "nreps": 20000,
+      "passed": true,
+      "tolerance": 0.012
+    }
+  },
+  "schema": "toytree-rtree-validation-v1"
+}

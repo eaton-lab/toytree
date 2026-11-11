@@ -10,6 +10,7 @@ from toytree.core.tree import ToyTree
 from ._utils import (
     RNGSeed,
     assign_tip_names,
+    checked_simulation,
     extend_tips_to_present,
     get_rng,
     normalize_names,
@@ -23,6 +24,7 @@ from .topology import random_topology
 __all__ = ["baltree", "imbtree", "unittree"]
 
 
+@checked_simulation
 def unittree(
     ntips: int,
     treeheight: float = 1.0,
@@ -90,6 +92,7 @@ def unittree(
     return tree
 
 
+@checked_simulation
 def imbtree(
     ntips: int,
     treeheight: float = 1.0,
@@ -168,6 +171,7 @@ def _balanced_subtree(ntips: int, *, is_root: bool = False) -> Node:
     return node
 
 
+@checked_simulation
 def baltree(
     ntips: int,
     treeheight: float = 1.0,

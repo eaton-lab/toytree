@@ -14,6 +14,8 @@ from toytree.utils import ToytreeError
 
 from ._utils import (
     RNGSeed,
+    checked_positive,
+    checked_simulation,
     get_rng,
     normalize_names,
     validate_bool,
@@ -137,6 +139,7 @@ def _label_process_tips(
     return len(extant), len(extinct)
 
 
+@checked_simulation
 def birth_death_process(
     birth_rate: float = 1.0,
     death_rate: float = 0.0,
@@ -256,7 +259,8 @@ def birth_death_process(
         labels = normalize_names(names, stop_ntips)
 
     rng = get_rng(seed)
-    p_birth = birth_rate / (birth_rate + death_rate)
+    total_rate = checked_positive(birth_rate + death_rate, "total birth/death rate")
+    p_birth = birth_rate / total_rate
     attempted_events = 0
     restarts = 0
 
@@ -271,13 +275,17 @@ def birth_death_process(
             stop_reason = "taxa"
 
         while not stop_reason:
-            rate = len(active) * (birth_rate + death_rate)
-            wait = float(rng.exponential(1.0 / rate))
+            rate = checked_positive(len(active) * total_rate, "total event rate")
+            mean_wait = checked_positive(1.0 / rate, "event waiting-time scale")
+            wait = float(rng.exponential(mean_wait))
             if stop_time is not None and elapsed + wait >= stop_time:
                 elapsed = stop_time
                 stop_reason = "time"
                 break
-            elapsed += wait
+            future = elapsed + wait
+            if wait > 0 and future == elapsed:
+                raise ToytreeError("event time increment is below numeric precision.")
+            elapsed = checked_positive(future, "process elapsed time")
             attempted_events += 1
             if attempted_events > max_events:
                 raise ToytreeError(
@@ -329,12 +337,20 @@ def birth_death_process(
     extant_count, extinct_count = _label_process_tips(
         complete, labels, randomize_labels, rng
     )
+    for feature in ("extant", "extinct"):
+        complete.set_node_data(
+            feature, {}, metadata={"association": "node"}, inplace=True
+        )
     reconstructed_root = _clone_reconstructed(complete.treenode)
     if reconstructed_root is None:
         reconstructed = None
     else:
         reconstructed_root._up = None
         reconstructed = ToyTree(reconstructed_root)
+        for feature in ("extant", "extinct"):
+            reconstructed.set_node_data(
+                feature, {}, metadata={"association": "node"}, inplace=True
+            )
 
     return BirthDeathProcessResult(
         complete_tree=complete,

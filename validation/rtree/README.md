@@ -1,5 +1,8 @@
 # `rtree` simulation validation
 
+See [simulation hardening](hardening.md) for feature ownership, collision handling,
+numerical checks, CLI publication, and the corresponding regression evidence.
+
 This directory records fixed-seed validation for the public tree and branch-rate simulators. The confirmation workload checks quantities that are known independently of the implementation:
 
 - exact four-tip Yule–Harding and uniform/PDA shape probabilities;

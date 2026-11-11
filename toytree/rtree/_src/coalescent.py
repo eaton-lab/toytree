@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable
 
 from toytree.core.node import Node
 from toytree.core.tree import ToyTree
+from toytree.utils import ToytreeError
 
 from ._utils import (
     RNGSeed,
     assign_tip_names,
+    checked_positive,
+    checked_simulation,
     get_rng,
     normalize_names,
     validate_bool,
@@ -20,6 +24,7 @@ from ._utils import (
 __all__ = ["coalescent_tree"]
 
 
+@checked_simulation
 def coalescent_tree(
     nsample: int,
     Ne: float = 100.0,
@@ -93,7 +98,14 @@ def coalescent_tree(
 
     for nlineages in range(nsample, 1, -1):
         mean_wait = (2.0 * ploidy * Ne) / (nlineages * (nlineages - 1))
-        elapsed += float(rng.exponential(mean_wait))
+        if not math.isfinite(mean_wait):
+            mean_wait = (ploidy / nlineages) * (Ne / (nlineages - 1)) * 2.0
+        checked_positive(mean_wait, "coalescent mean waiting time")
+        wait = float(rng.exponential(mean_wait))
+        future = elapsed + wait
+        if wait > 0 and future == elapsed:
+            raise ToytreeError("coalescent time increment is below numeric precision.")
+        elapsed = checked_positive(future, "coalescent elapsed time")
 
         first_idx = int(rng.integers(len(active)))
         first = active[first_idx]
