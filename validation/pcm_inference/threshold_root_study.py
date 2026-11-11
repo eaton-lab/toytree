@@ -219,7 +219,7 @@ def run_task(task):
             asr = tree.pcm.infer_ancestral_states_discrete_threshold(
                 data, k, model_fit=fit
             )
-            from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import (
+            from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import (
                 _summarize_probability_block,
             )
 

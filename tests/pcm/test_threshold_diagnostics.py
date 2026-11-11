@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from toytree.pcm.src.traits._threshold_diagnostics import chain_diagnostics
+from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
 
 FIXTURES = Path(__file__).resolve().parents[2] / "validation/pcm_inference/fixtures"
 REFERENCES = pd.read_csv(FIXTURES / "r_threshold_diagnostics.csv")

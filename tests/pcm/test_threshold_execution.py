@@ -8,8 +8,8 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits import _threshold_sampler as kernel
-from toytree.pcm.src.traits._threshold_execution import _writer_lock
+from toytree.pcm.src.threshold import _threshold_sampler as kernel
+from toytree.pcm.src.threshold._threshold_execution import _writer_lock, provenance
 from toytree.utils import ToytreeError
 
 
@@ -44,12 +44,23 @@ def test_default_matches_pre_refactor_draws(nstates):
         Path(__file__).parents[2]
         / "validation/pcm_inference/fixtures/threshold_gibbs_v1.npz"
     )
+    reference = json.loads(path.with_suffix(".json").read_text())
+    versions = ("python", "numpy", "scipy")
+    message = (
+        "Exact frozen-draw replay uses the recorded numerical environment. "
+        f"Reference: { {key: reference[key] for key in versions} }; "
+        f"current: { {key: provenance()[key] for key in versions} }. "
+        "See validation/pcm_inference/README-threshold.md."
+    )
     with np.load(path, allow_pickle=False) as expected:
         fit = fit_case(nstates=nstates)
         np.testing.assert_array_equal(
-            fit.group_liability_draws, expected[f"liabilities{nstates}"]
+            fit.group_liability_draws, expected[f"liabilities{nstates}"],
+            err_msg=message,
         )
-        np.testing.assert_array_equal(fit.threshold_draws, expected[f"cuts{nstates}"])
+        np.testing.assert_array_equal(
+            fit.threshold_draws, expected[f"cuts{nstates}"], err_msg=message,
+        )
 
 
 @pytest.mark.parametrize("njobs", [1, 2, 8])
@@ -201,7 +212,7 @@ def _crash_after_checkpoint(*args):
     """Exit a real spawned worker after committing earlier draws."""
     import os
 
-    from toytree.pcm.src.traits import _threshold_execution as execution
+    from toytree.pcm.src.threshold import _threshold_execution as execution
 
     if args[1] == 0:
         original = kernel._sweep
@@ -220,7 +231,7 @@ def _crash_after_checkpoint(*args):
 
 def test_abrupt_spawned_worker_death_is_resumable(tmp_path, monkeypatch):
     """Process failure preserves committed prefixes rather than inventing success."""
-    from toytree.pcm.src.traits import _threshold_execution as execution
+    from toytree.pcm.src.threshold import _threshold_execution as execution
 
     original = execution._run_chain
     monkeypatch.setattr(execution, "_run_chain", _crash_after_checkpoint)
@@ -262,7 +273,7 @@ def test_rejects_damaged_or_incompatible_storage(tmp_path, damage):
 
 def test_keyboard_interrupt_releases_workers_and_store(tmp_path, monkeypatch):
     """An interrupted coordinator stops workers and leaves replayable checkpoints."""
-    from toytree.pcm.src.traits import _threshold_execution as execution
+    from toytree.pcm.src.threshold import _threshold_execution as execution
 
     original = execution.as_completed
 
@@ -280,7 +291,7 @@ def test_keyboard_interrupt_releases_workers_and_store(tmp_path, monkeypatch):
 
 def test_mapped_selection_releases_pages_between_row_blocks(tmp_path, monkeypatch):
     """Protect bounded page residency when selecting widely spaced columns."""
-    from toytree.pcm.src.traits import _threshold_execution as execution
+    from toytree.pcm.src.threshold import _threshold_execution as execution
 
     mapped = np.lib.format.open_memmap(
         tmp_path / "draws.npy", mode="w+", dtype=float, shape=(2, 600, 3000)

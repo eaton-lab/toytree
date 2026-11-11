@@ -23,13 +23,13 @@ import numpy as np
 import pandas as pd
 from scipy.special import log_ndtr, logsumexp, roots_legendre
 
-from toytree.pcm.src.sim._utils import (
+from toytree.pcm.src._shared.validation import (
     validate_bool,
     validate_finite_float,
     validate_positive_int,
 )
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits._threshold_probabilities import log_normal_interval
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_probabilities import log_normal_interval
 from toytree.utils import ToytreeError
 
 VERSION = "threshold-pruning-legendre-v1"

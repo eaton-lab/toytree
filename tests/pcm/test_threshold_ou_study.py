@@ -35,7 +35,7 @@ def test_missingness_leaves_each_regime_observed(tmp_path, replicate):
         if t["replicate"] == replicate and not t.get("sensitivity")
     )
     tree, data, k, settings, _, _ = study.generate(task)
-    from toytree.pcm.src.traits._threshold_ou_model import OUThresholdTreeModel
+    from toytree.pcm.src.threshold._threshold_ou_model import OUThresholdTreeModel
 
     settings.pop("model")
     model = OUThresholdTreeModel(tree, data, k, **settings)

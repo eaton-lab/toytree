@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from toytree.pcm.src.traits._ctmc_fit import select_rate_start
+from toytree.pcm.src.discrete._ctmc_fit import select_rate_start
 from validation.pcm_inference.run_validation import provenance, write_json
 
 

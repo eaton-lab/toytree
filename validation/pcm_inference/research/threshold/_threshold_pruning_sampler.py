@@ -14,16 +14,16 @@ from numbers import Integral
 import numpy as np
 import pandas as pd
 
-from toytree.pcm.src.sim._utils import (
+from toytree.pcm.src._shared.validation import (
     get_rng,
     validate_finite_float,
     validate_positive_int,
 )
-from toytree.pcm.src.traits._threshold_model import (
+from toytree.pcm.src.threshold._threshold_model import (
     ThresholdTreeModel,
     cuts_from_log_gaps,
 )
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _summarize
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _summarize
 from toytree.utils import ToytreeError
 from validation.pcm_inference.research.threshold._threshold_adaptive import (
     adaptive_prune_threshold,

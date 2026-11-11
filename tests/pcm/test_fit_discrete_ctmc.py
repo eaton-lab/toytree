@@ -8,8 +8,8 @@ import pandas as pd
 from conftest import PytestCompat
 
 import toytree
-from toytree.pcm.src.sim.sim_discrete import MarkovModel
-from toytree.pcm.src.traits.fit_discrete_ctmc import (
+from toytree.pcm.src.discrete.markov_model import MarkovModel
+from toytree.pcm.src.discrete.fit_discrete_ctmc import (
     DiscreteMarkovModelFit,
     fit_discrete_ctmc,
     infer_ancestral_states_discrete_ctmc,

@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits.fit_continuous_ml import PCMContinuousMLFitResult
+from toytree.pcm.src.continuous.fit_continuous_ml import PCMContinuousMLFitResult
 from toytree.utils import ToytreeError
 
 

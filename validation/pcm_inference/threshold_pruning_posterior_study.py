@@ -18,10 +18,10 @@ import numpy as np
 import pandas as pd
 
 import toytree
-from toytree.pcm.src.traits._threshold_diagnostics import chain_diagnostics
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits._threshold_probabilities import conditional_category_draws
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _fit
+from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_probabilities import conditional_category_draws
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _fit
 from validation.pcm_inference.compare_threshold_samplers import (
     clean,
     digest,

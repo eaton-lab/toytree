@@ -1,0 +1,36 @@
+{
+  "public_exports": 78,
+  "call_signatures_equal_after_module_path_relocation": true,
+  "changed_annotation_display": [
+    "aic_table: PCMModelResult has moved from traits to _shared"
+  ],
+  "seeded_values_exactly_equal": [
+    "simulation_8",
+    "discrete_simulation_8",
+    "continuous_8",
+    "ctmc_8",
+    "regression_8",
+    "threshold_8",
+    "simulation_64",
+    "discrete_simulation_64",
+    "continuous_64",
+    "ctmc_64",
+    "regression_64",
+    "threshold_64"
+  ],
+  "baseline_value_sha256": {
+    "simulation_8": "2583f47113882588db71c18780aaa5f91b8ff018a0c8b5941a2de1d7a0f68068",
+    "discrete_simulation_8": "1d04a2ce8a59363ffd11539c1cdebd6af7f4025f6420ef5b23ea615d9eb7f103",
+    "continuous_8": "76f3ac313a59d3bfd078f77c4367bb4a4c0dbbe96808c8485969aefeed51bd90",
+    "ctmc_8": "8fc0664414ac294916ce02cf73b05c933de2d44672a899c5bafe49452c9e42f6",
+    "regression_8": "487baefae0ad3f06c8aba40c709e4b0a2d6ecaec473a6d52276efe5afcfec419",
+    "threshold_8": "1dfd9db159331a7debd4d28384468da2354deaa5f5bb8c0b7e0a4404609cd6ce",
+    "simulation_64": "0e5eceacb74d10fc5d5463d5258befc606f56ffd77f4be863498857206b0e19a",
+    "discrete_simulation_64": "0e190944a4b557a0197a762b74a0f89f36f1e4ee92c98c1b9c85a923e73903dc",
+    "continuous_64": "6dee84e9ddefa6ad42d93b15c2adeb8eecd7d966a62f63907bf36cd5cb3a4b1c",
+    "ctmc_64": "29082c7cd4e18549fcd2e19a34af51080085078929637e1ab7dead5cb710718b",
+    "regression_64": "4492da60922316efea6ddbfc801f18501264a451d0f2d114e6932f410d6ef000",
+    "threshold_64": "f8877e412c4ec699971832c88dc412814fc805909eb3a1d8e733161cb7cf3ee3"
+  },
+  "all_four_probe_runs_equal": true
+}

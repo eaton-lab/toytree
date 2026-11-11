@@ -123,8 +123,24 @@ snapshot of the former dispatcher and sampler, not hooks in the public path.
 Independent references, archived results and the optional model-neutral Pyro
 runner remain available.
 
+The exact frozen-draw tests use the numerical environment recorded in
+[`threshold_gibbs_v1.json`](fixtures/threshold_gibbs_v1.json): Python 3.12.4,
+NumPy 1.26.4, and SciPy 1.14.0. Activate `toytree-dev` for local replay, or
+prepare a Python 3.12.4 environment with the numerical dependencies pinned in
+[`requirements-replay.txt`](requirements-replay.txt). Use that interpreter's
+`python -m pytest` so the shell's base environment cannot silently take over.
+These pins are for reference replay, not restrictions on ToyTree users.
+
+Frozen draws are checked with exact equality, including the retained cutpoints;
+fixtures are not regenerated to accommodate a different dependency environment.
+Newer numerical libraries can differ by a few floating-point ulps even with the
+same RNG streams. A mismatch now reports both environments. Same-environment
+serial/parallel/checkpoint/resume tests remain exact in every environment.
+This distinction does not relax metadata write/parse guarantees: serialization
+must preserve the values actually produced, regardless of numerical versions.
+
 Run the cleanup/continuation checks and independent public targets from the
-repository root:
+repository root in the reference environment:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q \

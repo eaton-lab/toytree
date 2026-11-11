@@ -8,7 +8,7 @@ from scipy.optimize._numdiff import approx_derivative
 from scipy.stats import multivariate_normal, norm
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
 from validation.pcm_inference.research.threshold._threshold_pyro import (
     ThresholdNUTSAdapter,
     normal_log_interval,

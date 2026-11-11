@@ -6,7 +6,8 @@ from scipy.linalg import block_diag
 from scipy.special import exprel
 from scipy.stats import chi2
 
-from validation.pcm_inference.references import path_covariance
+from validation.inference_cleanup.import_snapshot import load_snapshot
+path_covariance = load_snapshot('validation.pcm_inference.references').path_covariance
 
 
 def scenario_parameters(tree, units, scenario, replicate):

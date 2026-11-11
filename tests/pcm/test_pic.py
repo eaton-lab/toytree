@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits.pic import (
+from toytree.pcm.src.continuous.pic import (
     get_ancestral_states_pic,
     get_phylogenetic_independent_contrasts,
 )

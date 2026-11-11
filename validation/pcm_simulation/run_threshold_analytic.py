@@ -66,12 +66,12 @@ CASES = {
     ),
 }
 SOURCE_PATHS = [
-    "toytree/pcm/src/sim/sim_discrete_threshold.py",
-    "toytree/pcm/src/sim/sim_continuous.py",
-    "toytree/pcm/src/sim/_continuous_sim_shared.py",
-    "toytree/pcm/src/sim/_utils.py",
-    "toytree/pcm/src/traits/_threshold_model.py",
-    "toytree/pcm/src/_inference_utils.py",
+    "toytree/pcm/src/simulation/sim_discrete_threshold.py",
+    "toytree/pcm/src/simulation/sim_continuous.py",
+    "toytree/pcm/src/_shared/continuous.py",
+    "toytree/pcm/src/_shared/validation.py",
+    "toytree/pcm/src/threshold/_threshold_model.py",
+    "toytree/pcm/src/_shared/_inference_utils.py",
 ]
 
 

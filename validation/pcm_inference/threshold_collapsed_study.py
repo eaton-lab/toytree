@@ -16,7 +16,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _probability_summary
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _probability_summary
 from validation.pcm_inference.compare_threshold_samplers import (
     clean,
     digest,

@@ -9,12 +9,12 @@ from scipy.integrate import quad
 from scipy.stats import norm
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits._threshold_probabilities import (
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_probabilities import (
     conditional_category_draws,
     log_normal_interval,
 )
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import (
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import (
     _fit,
     _probability_summary,
 )

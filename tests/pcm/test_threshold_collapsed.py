@@ -7,8 +7,8 @@ from scipy.integrate import quad
 
 import toytree
 from tests.pcm.test_threshold_execution import assert_identical
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits._threshold_sampler import TruncatedNormal, _initial_state
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_sampler import TruncatedNormal, _initial_state
 from toytree.utils import ToytreeError
 from validation.pcm_inference.research.threshold._threshold_collapsed import (
     CollapsedGeometry,

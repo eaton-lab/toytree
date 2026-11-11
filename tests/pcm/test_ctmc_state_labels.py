@@ -6,7 +6,8 @@ import pytest
 
 import toytree
 from toytree.utils import ToytreeError
-from validation.pcm_inference.references import enumerate_ctmc
+from validation.inference_cleanup.import_snapshot import load_snapshot
+enumerate_ctmc = load_snapshot('validation.pcm_inference.references').enumerate_ctmc
 
 
 @pytest.fixture
@@ -151,7 +152,7 @@ def test_automatic_pie_and_trait_legends_share_all_declared_colors(example):
     tree = tree.set_node_data(
         "p",
         default=(0.2, 0.8, 0.0),
-        metadata={"state_labels": labels, "value_kind": "probabilities"},
+        metadata={"state_labels": labels, "type": "probabilities"},
     )
     canvas, axes, _ = tree.draw()
     traits = tree.annotate.add_tip_markers(axes, color=("X", "Set2"))

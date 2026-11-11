@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import scipy
 
-from toytree.pcm.src.sim._utils import get_rng, validate_positive_int
+from toytree.pcm.src._shared.validation import get_rng, validate_positive_int
 from toytree.utils import ToytreeError
 
 SAMPLER_VERSION = "threshold-gibbs-v1"
@@ -256,7 +256,7 @@ def _read_checkpoint(directory, chain, arrays, model, burnin, thin, nsteps):
         raise ValueError("Invalid checkpoint state dimensions.")
     if not np.isfinite(model.joint_log_density(state["values"], state["logs"])):
         raise ValueError("Checkpoint state violates model support.")
-    from toytree.pcm.src.traits._threshold_model import cuts_from_log_gaps
+    from toytree.pcm.src.threshold._threshold_model import cuts_from_log_gaps
 
     expected_cuts = (
         cuts_from_log_gaps(state["logs"])
@@ -543,7 +543,7 @@ def execute_chains(
     sampler="gibbs",
 ):
     """Dispatch chains with stable seeds and optional durable mapped storage."""
-    from toytree.pcm.src.sim._utils import validate_bool
+    from toytree.pcm.src._shared.validation import validate_bool
     from validation.pcm_inference.research.threshold._threshold_sampler import (
         sampling_controls,
     )

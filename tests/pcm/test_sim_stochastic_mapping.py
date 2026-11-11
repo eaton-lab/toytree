@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.sim.sim_stochastic_mapping import (
+from toytree.pcm.src.simulation.sim_stochastic_mapping import (
     _sample_branch_history_rejection,
     _sample_branch_history_uniformized,
 )

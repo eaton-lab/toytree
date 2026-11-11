@@ -307,6 +307,46 @@ directory, and checked in a browser at desktop, tablet and phone widths. The
 [integration record](results-threshold-root-integration.json) records tests,
 notebook execution, rendered checks, links and source provenance.
 
+## Follow-up warning audit (2026-10-06)
+
+Run `python -m validation.pcm_inference.threshold_warning_audit` to regenerate the
+[compact classification](results-threshold-warning-audit.json) from the original
+confirmation and extension summaries. Input SHA256s identify the exact evidence;
+this command neither fits models nor changes the original reports.
+
+The initial coordinate failures are `single-013`, `single-021`, `single-023`,
+`single-034` and `regime-021`. Eight other datasets pass coordinate checks but
+fail at least one probability check. After the four previously selected
+extensions, `regime-016`, `regime-017` and `regime-035` retain respectively one,
+three and three root-category flags. Five are `unvisited_or_unmoving`; the two
+others are `check_mixing`, including the mean near 8.5e-7 and its complement.
+The compact reports do not retain per-chain sequences, so acceptable pooled
+R-hat and ESS do not exclude an individual constant chain.
+
+A zero conditional probability has several possible explanations. With a fixed
+positive root, the estimator integrates the first positive gap while holding
+other gaps and liabilities at a draw. Observation constraints can make a category's
+feasible interval empty at that draw: its zero is exact, even with unlimited
+numerical precision. The interval can become nonempty elsewhere in the posterior,
+so repeated conditional zeros are not automatically an analytically fixed
+posterior probability. Underflow and rounding are separate possibilities.
+
+`tests/pcm/test_threshold_rare_root_probabilities.py` checks both BM and OU fixed
+roots against independently rescaled density quadrature. Cases include probability
+near 2.9e-7, a truncated prior whose numerator and denominator masses individually
+underflow but whose ratio is representable, narrow intervals and extreme Normal
+tails. A separate support case verifies exact conditional zeros remain nonfixed.
+These checks and the existing root/diagnostic tests pass (45 tests). They reveal
+no numerical defect and justify no relaxation of convergence rules.
+
+Original `/tmp` draw caches were unavailable during this follow-up. This is
+therefore a summary audit plus independent numerical tests, not draw-level
+reproduction of the three extended fits. To determine their particular cause,
+restore checksum-verified original arrays or run a separately identified
+reproduction; do not overwrite the published outcomes. Preserve failures and
+inspect per-chain support/variation before choosing longer sampling or a new
+estimator.
+
 ## References
 
 - Robert & Roberts (2021), [Rao–Blackwellization in the MCMC era](https://arxiv.org/abs/2101.01011).

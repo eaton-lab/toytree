@@ -29,7 +29,7 @@ def test_panels_are_paired_and_independent(tmp_path):
 
 def test_ablation_restores_kernel_after_failed_task(monkeypatch):
     """A baseline task cannot disable the extra move in a later candidate task."""
-    from toytree.pcm.src.traits import _threshold_ou_sampler as kernel
+    from toytree.pcm.src.threshold import _threshold_ou_sampler as kernel
 
     original = kernel.update_joint_alpha
 

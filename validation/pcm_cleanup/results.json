@@ -1,0 +1,42 @@
+{
+  "snapshot": "/tmp/toytree-pcm-cleanup/pre-cleanup.tar.gz",
+  "public_exports": 78,
+  "moved_modules": 64,
+  "baseline": {
+    "passed": 1620,
+    "skipped": 37,
+    "research_deselected": 212
+  },
+  "default_pcm": {
+    "passed_after_targeted_fix": 1632,
+    "skipped": 39,
+    "research_deselected": 212,
+    "note": "Four complete test-file shards. Initial run had one obsolete private-registry assertion; its corrected owner-module import passes the focused rerun. No numerical failure."
+  },
+  "optional_backend": {
+    "passed": 82,
+    "environment": "/tmp/toytree-pgls-pyro"
+  },
+  "related_regressions": {
+    "passed": 766,
+    "skipped": 1
+  },
+  "after_final_ctmc_ownership_split": {
+    "focused_passed": 282,
+    "focused_skipped": 2,
+    "analytic_reference_passed": 35,
+    "cli_passed": 13
+  },
+  "continuation_contracts": {
+    "passed": 5,
+    "old_threshold_variants": 4,
+    "old_nonlinear_shapes": 3,
+    "interrupted_nonlinear_entry_points": 2
+  },
+  "installation": "clean wheel built; all 78 exports with optional backends forbidden; three legacy nonlinear shapes replayed using installed package in optional environment",
+  "documentation": "one source-link update republished from saved notebook outputs; isolated Zensical build passed; target link verified in built HTML",
+  "research": "212 opt-in research cases collected, not run or promoted to supported functionality",
+  "index_unchanged": true,
+  "staged_or_committed": false,
+  "remaining_commit_blockers": []
+}

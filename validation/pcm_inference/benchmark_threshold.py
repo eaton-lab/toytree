@@ -25,14 +25,14 @@ import numpy as np
 import pandas as pd
 
 import toytree
-from toytree.pcm.src.traits._threshold_diagnostics import diagnostic_chunk_size
-from toytree.pcm.src.traits._threshold_execution import provenance
+from toytree.pcm.src._shared._mcmc_diagnostics import diagnostic_chunk_size
+from toytree.pcm.src.threshold._threshold_execution import provenance
 
 
 def benchmark_case(config):
     """Profile one isolated case, retaining failed mixing checks in the report."""
     module = importlib.import_module(
-        "toytree.pcm.src.traits.fit_discrete_threshold_mcmc"
+        "toytree.pcm.src.threshold.fit_discrete_threshold_mcmc"
     )
     tree = getattr(toytree.rtree, config["shape"])(config["ntips"], treeheight=1.0)
     rng = np.random.default_rng(184)
@@ -137,10 +137,10 @@ def benchmark_case(config):
 
 def benchmark_memory():
     """Summarize a 500 MiB mapped trace without materializing the whole array."""
-    from toytree.pcm.src.traits._threshold_execution import _release_pages
+    from toytree.pcm.src.threshold._threshold_execution import _release_pages
 
     module = importlib.import_module(
-        "toytree.pcm.src.traits.fit_discrete_threshold_mcmc"
+        "toytree.pcm.src.threshold.fit_discrete_threshold_mcmc"
     )
     shape = (4, 2000, 8191)
     rng = np.random.default_rng(1729)

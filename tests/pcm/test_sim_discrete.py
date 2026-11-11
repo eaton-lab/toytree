@@ -2,12 +2,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from toytree.pcm.src.sim.sim_discrete import (
+from toytree.pcm.src.discrete.fit_discrete_ctmc import fit_discrete_ctmc
+from toytree.pcm.src.discrete.markov_model import MarkovModel
+from toytree.pcm.src.simulation.sim_discrete import (
     DiscreteMarkovSimulator,
-    MarkovModel,
     simulate_discrete_trait,
 )
-from toytree.pcm.src.traits.fit_discrete_ctmc import fit_discrete_ctmc
 from toytree.utils import ToytreeError
 
 

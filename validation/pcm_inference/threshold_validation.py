@@ -99,7 +99,7 @@ def generate_threshold_case(tree, units, scenario, rng):
 
 def summarize_posterior(fit, case, units, calibration_rng):
     """Retain failures, intervals and independent-chain SBC ranks in a small record."""
-    from toytree.pcm.src.traits._threshold_diagnostics import chain_diagnostics
+    from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
 
     tree = case["tree"]
     output = dict(

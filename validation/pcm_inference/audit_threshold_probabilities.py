@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.special import ndtr
 
-from toytree.pcm.src.traits._threshold_diagnostics import chain_diagnostics
+from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
 from validation.pcm_inference.run_validation import StripDocstrings
 from validation.pcm_inference.threshold_probability_study import SPEC
 

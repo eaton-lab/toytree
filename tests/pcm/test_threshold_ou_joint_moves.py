@@ -6,13 +6,13 @@ import pytest
 from scipy.stats import norm, truncnorm
 
 import toytree
-from toytree.pcm.src.traits._threshold_ou_model import OUThresholdTreeModel
-from toytree.pcm.src.traits._threshold_ou_moves import (
+from toytree.pcm.src.threshold._threshold_ou_model import OUThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_ou_moves import (
     _joint_shift,
     mean_direction,
     shift_conditional,
 )
-from toytree.pcm.src.traits._threshold_ou_sampler import (
+from toytree.pcm.src.threshold._threshold_ou_sampler import (
     TruncatedNormal,
     _initial_state,
     prepare_sampler,

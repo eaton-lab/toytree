@@ -10,8 +10,8 @@ import pytest
 
 import toytree
 from tests.pcm.test_threshold_execution import assert_identical
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _fit
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _fit
 from toytree.utils import ToytreeError
 from validation.pcm_inference.research.threshold.fit import _fit as archived_fit
 
@@ -122,7 +122,7 @@ def test_research_sources_are_included_in_new_study_provenance():
 
 def test_threshold_pyro_rejects_ou_before_loading_optional_backend(monkeypatch):
     """The BM-only prototype must not evaluate an OU model as Brownian motion."""
-    from toytree.pcm.src.traits._threshold_ou_model import OUThresholdTreeModel
+    from toytree.pcm.src.threshold._threshold_ou_model import OUThresholdTreeModel
     from validation.pcm_inference.research.threshold import _threshold_pyro as adapter
 
     model = OUThresholdTreeModel(

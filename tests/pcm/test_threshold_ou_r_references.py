@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src._mcmc_diagnostics import chain_diagnostics
+from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
 
 FIXTURES = Path(__file__).parents[2] / "validation/pcm_inference/fixtures"
 CASES = pd.read_csv(FIXTURES / "r_threshold_ou_cases.csv").set_index("case")

@@ -1,0 +1,499 @@
+{
+  "kind": "toytree-pcm-notebook-audit",
+  "schema_version": 1,
+  "date": "2026-10-17",
+  "environment": {
+    "python": "3.12.4",
+    "toytree": "3.1.0.dev1",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "pandas": "2.2.2",
+    "toyplot": "2.0.1.dev0",
+    "pyro-ppl": "1.9.2",
+    "torch": "2.14.1+cpu",
+    "nbconvert": "7.17.0"
+  },
+  "summary": {
+    "notebooks": 44,
+    "code_cells": 525,
+    "fresh_kernel_complete": 40,
+    "fresh_sampling_with_audit_checkpoint_continuation": 1,
+    "navigation_only": 3,
+    "figures_reviewed": 144,
+    "local_document_links_checked": 6157,
+    "local_link_failures": 0,
+    "documentation_build": "passed"
+  },
+  "nonlinear_checkpoint_replay": [
+    {
+      "model": "step",
+      "compatible_source_and_environment": true,
+      "complete": true,
+      "converged": true,
+      "chain_lengths": [
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "failures": 0
+    },
+    {
+      "model": "sigmoid",
+      "compatible_source_and_environment": true,
+      "complete": true,
+      "converged": true,
+      "chain_lengths": [
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "failures": 0
+    }
+  ],
+  "nonlinear_fresh_draw_comparison": [
+    {
+      "model": "step",
+      "data_and_seed_match": true,
+      "retained_draws_by_chain": [
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "all_recorded_draw_fields_exactly_equal": true
+    },
+    {
+      "model": "sigmoid",
+      "data_and_seed_match": true,
+      "retained_draws_by_chain": [
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "all_recorded_draw_fields_exactly_equal": true
+    }
+  ],
+  "retained_sigmoid_fresh_fit": {
+    "complete": true,
+    "converged": true,
+    "failed_updates": 0,
+    "width_mean": [
+      0.46489559510818285,
+      0.8948545499786181
+    ],
+    "seconds": 1655.1442481309641,
+    "retained_draws_per_chain": [
+      6000,
+      6000,
+      6000,
+      6000
+    ]
+  },
+  "notes": [
+    "All nonlinear sampling was completed during this audit. Its step fit continued its own fresh checkpoint from this audit after two chains; its sigmoid fit started from scratch. No pre-audit fit checkpoint supplied the final published outputs.",
+    "An additional replay of compatible pre-audit checkpoints matched saved scientific outputs. This was supplementary verification; the user requested completing all fresh sampling.",
+    "Notebook execution does not rerun archived companion validation studies or establish new scientific calibration.",
+    "Visual review used rendered SVG rasterizations at full size and reduced widths; no interactive browser responsive inspection was performed."
+  ],
+  "notebooks": [
+    {
+      "notebook": "cookbook-pgls-multivariate-pigments",
+      "code_cells": 21,
+      "source_sha256": "bec813fddae5cfc88c1c1c5e339fcef360a63ccc994408f9aef73b2ae8da2162",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "cookbook-pgls-nonlinear-uncertainty",
+      "code_cells": 24,
+      "source_sha256": "9c36ce27c17ca6dff187e079b7a27d241a0903921ece0c0bfae92fc8fa88cff1",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_sampling_with_audit_checkpoint_continuation"
+    },
+    {
+      "notebook": "cookbook-pgls-replicate-uncertainty",
+      "code_cells": 15,
+      "source_sha256": "767a5416b9b00e47c52cc95de6a479013f4be1dcddb317a981b9fbabaf28b302",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "cookbook-pgls-threshold-switches",
+      "code_cells": 27,
+      "source_sha256": "183adafe2e9203472402ac9aeefc70d4ea5499cad94c28a5b145d77ce9135f05",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-ancestral-state-reconstruction",
+      "code_cells": 0,
+      "source_sha256": "bb0d97c958e49ada1de55d502ef8096a3783ea920c2ef8c200fc180ffaf3e20b",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "navigation_only"
+    },
+    {
+      "notebook": "pcm-anova",
+      "code_cells": 10,
+      "source_sha256": "5b58503d75edb9fc8e22ab2285b1151bf61d67f395ccfb629e284bfa8b225bc0",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-asr-continuous-regime",
+      "code_cells": 13,
+      "source_sha256": "2c446a260eb8368e5a19647815ce32d1feae9881b4288603dc2ae930134f8fac",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-asr-continuous",
+      "code_cells": 8,
+      "source_sha256": "b2886b9b1f0ecddcebbdde15a9cd01420d29594d0f9eba89b4bf7592edb00f9d",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-asr-discrete-correlated",
+      "code_cells": 11,
+      "source_sha256": "ab4aee17fbb2a884df89634a4356c4aef986aa16daaf7826259ab30aa3a5da5a",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-asr-discrete-ctmc",
+      "code_cells": 13,
+      "source_sha256": "2871153a4f682161f25c522c140fc2a07d5210220b1e094973f4957860bc4113",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-asr-discrete-hidden",
+      "code_cells": 10,
+      "source_sha256": "69b36ca641a2d594cb003cabbb937c9987d35c9b95197875812d231e423fba1e",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-asr-discrete-threshold",
+      "code_cells": 9,
+      "source_sha256": "4a1d61351f3aca2cd12c155d8a5a5f8ed7b70aeb3149d0409ed89e8c8afa2def",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-asr-multivariate-continuous",
+      "code_cells": 15,
+      "source_sha256": "7fe525356776245e7702e81897e88caa177e9ea0b1aa04291c0c5dd1ec0f1794",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-asr-pgls",
+      "code_cells": 11,
+      "source_sha256": "87ac00e001fb84f050d79d21d5911a29f66976598678a05625e52ca7507f0535",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-covariance",
+      "code_cells": 10,
+      "source_sha256": "117efde887cfb61baa84106f1dc4d031f6f57dfdb71c0e06d9883440012bdde9",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-continuous-regime",
+      "code_cells": 14,
+      "source_sha256": "953982797aadcf2e826f69fdce0d388034e003c70744e7346ed2122ade2e8c33",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-continuous",
+      "code_cells": 12,
+      "source_sha256": "dfbdddb389a3f85329c68321d44d80846c8850c9fd00250a619face5884ef656",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-discrete-correlated",
+      "code_cells": 16,
+      "source_sha256": "5850879ef397e9c7dc64b31713b6383ed5d34da97206bb436750640e844d5dae",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-discrete-hidden",
+      "code_cells": 11,
+      "source_sha256": "6af7be37ccb2c423c7bcf68f11cf7e90f9e84fd2329bf7dcfd1a15845ea4800e",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-discrete-threshold-optimization",
+      "code_cells": 15,
+      "source_sha256": "d8c2a58851d4781db749d4a68116cb3e8e4a2c5dbe2e98ac07b8cc87cb37b0bd",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-discrete-threshold-ou",
+      "code_cells": 21,
+      "source_sha256": "ad48feeb221c5a64ef737446d070933c7036313a319a980c37fed9ebd5aabb73",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-discrete-threshold-regime",
+      "code_cells": 12,
+      "source_sha256": "914dbb3c4806743ca26f6eef6f8288fbc6713a2dda617306d941c24488b80de1",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-discrete-threshold",
+      "code_cells": 16,
+      "source_sha256": "9cf1f889f437496a21ec93262c3f770f841ebda2c0a31f7111acdefc596e7c99",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-discrete",
+      "code_cells": 23,
+      "source_sha256": "b5ed0331c67401016870af15ac38bcdc255aa123a6cd1b2580d5bd51f299521f",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-fit-multivariate-continuous",
+      "code_cells": 17,
+      "source_sha256": "f202ec41e14536aae34c48c86833dcd53177491200d046b029f1e0b96f53c1f4",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-parsimony-CI-RI",
+      "code_cells": 13,
+      "source_sha256": "52ea60c1bd92c18ec10749393e47ef95dea29b669004304c879282adc1829d3e",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-pglm",
+      "code_cells": 12,
+      "source_sha256": "496c0c890b7199d6764769da0ec7bfcbf1d846de21703b0679b29ac13ad6208b",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-pic",
+      "code_cells": 8,
+      "source_sha256": "6900c7b3ea6bdde51efd5a979202b04449c54b49a64cee17561848966ad19ea4",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-continuous",
+      "code_cells": 10,
+      "source_sha256": "c17cc127786af1413c72593a01fb67c27fe3a1111257d7a2644075ee9eae7b45",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-discrete-correlated",
+      "code_cells": 10,
+      "source_sha256": "115c382935de2a90fd029482987363a5eaf47346a2c3e4398a332d157152f785",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-discrete-hidden",
+      "code_cells": 8,
+      "source_sha256": "c42763c1a3cd3bfbd7f37d0ec43aa3f94090d6ae85e4c267409c477e56f37a3e",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-discrete-threshold",
+      "code_cells": 12,
+      "source_sha256": "8e12bf42064070d0bb7e6f0c50b0488537809886aad3ba438a533fd53c1d6de5",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-discrete",
+      "code_cells": 9,
+      "source_sha256": "74cd00778572446c26daf2a53e77db9b21c823a1832c9c7302b4497484f5b5fc",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-multivariate",
+      "code_cells": 9,
+      "source_sha256": "4b3c8ae713999fea2e69554896234b88a4039963eb172cfda55e32319e0cee6d",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-pglm",
+      "code_cells": 13,
+      "source_sha256": "32173d2a9795c3d4dffd7ef4224c0b049f83cfa2b3836cb398450928cb3d5778",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-pgls",
+      "code_cells": 9,
+      "source_sha256": "62a74d888b9f90e68a560cca80cbd3f12160bbb87ae452a473ce62221a08db78",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-stochastic-map",
+      "code_cells": 11,
+      "source_sha256": "2c11f3c325438cb86075f2f63cefb3ee3969061761dca24f89c15dc3765ea942",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-simulate-traits",
+      "code_cells": 0,
+      "source_sha256": "247f134747a49db2b1a52a01b2905eb8574e2f521df75b7177bc8bfa2872646f",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "navigation_only"
+    },
+    {
+      "notebook": "pcm-simulation-study",
+      "code_cells": 8,
+      "source_sha256": "9aca133ff8136c3e9023ea79d7f6644b3d46ba023d138441f052950829a44949",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm-stochastic-mapping",
+      "code_cells": 7,
+      "source_sha256": "4b1773d15b6852b25929dcecc66bcff6f14e322f84e0f2fabe73db21c089637c",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pcm",
+      "code_cells": 0,
+      "source_sha256": "90462908d498580adb39532c235c0f242487dd4ef4126085adb06b239e9a48eb",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": false,
+      "execution_mode": "navigation_only"
+    },
+    {
+      "notebook": "pgls-bayesian",
+      "code_cells": 10,
+      "source_sha256": "16b555030e0c634626444c0b1d07ecc54c99e9a54894614a30cd4aca98e25aed",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "pgls",
+      "code_cells": 12,
+      "source_sha256": "b6178bb76bec6eb3bfebd954ac7a75a1d4a7490a2f6a1e58fedf38725bf6f88c",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    },
+    {
+      "notebook": "phylogenetic_signal",
+      "code_cells": 10,
+      "source_sha256": "575d22408d669572eeb10ecb993837dc3e2c249fd895ad1a39bbcbb440075d26",
+      "error_outputs": 0,
+      "published_cells_match": true,
+      "source_changed": true,
+      "execution_mode": "fresh_kernel_complete"
+    }
+  ]
+}

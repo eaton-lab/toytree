@@ -46,13 +46,13 @@ CASES = {
 REPO = Path(__file__).resolve().parents[2]
 SOURCE_PATHS = [
     Path(__file__),
-    REPO / "toytree/pcm/src/sim/sim_pgls.py",
-    REPO / "toytree/pcm/src/sim/_regression_sim_shared.py",
-    REPO / "toytree/pcm/src/sim/sim_continuous.py",
-    REPO / "toytree/pcm/src/sim/_continuous_sim_shared.py",
-    REPO / "toytree/pcm/src/sim/_utils.py",
-    REPO / "toytree/pcm/src/traits/phylosignal_lambda.py",
-    REPO / "toytree/pcm/src/phylolinalg/pgls.py",
+    REPO / "toytree/pcm/src/simulation/sim_pgls.py",
+    REPO / "toytree/pcm/src/simulation/_regression_sim_shared.py",
+    REPO / "toytree/pcm/src/simulation/sim_continuous.py",
+    REPO / "toytree/pcm/src/_shared/continuous.py",
+    REPO / "toytree/pcm/src/_shared/validation.py",
+    REPO / "toytree/pcm/src/signal/phylosignal_lambda.py",
+    REPO / "toytree/pcm/src/regression/pgls.py",
 ]
 
 

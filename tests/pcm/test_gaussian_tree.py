@@ -5,7 +5,7 @@ import pytest
 from scipy.stats import multivariate_normal
 
 import toytree
-from toytree.pcm.src.traits._gaussian_tree import (
+from toytree.pcm.src.continuous._gaussian_tree import (
     ScalarGaussianTree,
     condition_gaussian,
     profile_gaussian_mean,

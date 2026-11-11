@@ -1,0 +1,110 @@
+{
+  "method": "Two alternating original/current process pairs; each case warms once, times five repeats, then records tracemalloc peak for a separate call. BLAS and OMP threads=1.",
+  "results": {
+    "simulation_8": {
+      "before_seconds": 0.0001840589684434235,
+      "after_seconds": 0.0001435879967175424,
+      "runtime_change_percent": -21.988046585364383,
+      "before_peak_python_bytes": 6044.0,
+      "after_peak_python_bytes": 6044.0,
+      "memory_change_percent": 0.0
+    },
+    "discrete_simulation_8": {
+      "before_seconds": 0.0016779014840722084,
+      "after_seconds": 0.0012890649959445,
+      "runtime_change_percent": -23.17397605394661,
+      "before_peak_python_bytes": 7460.0,
+      "after_peak_python_bytes": 7460.0,
+      "memory_change_percent": 0.0
+    },
+    "continuous_8": {
+      "before_seconds": 0.0006137934979051352,
+      "after_seconds": 0.0006232059677131474,
+      "runtime_change_percent": 1.5334912865869077,
+      "before_peak_python_bytes": 9219.0,
+      "after_peak_python_bytes": 9219.0,
+      "memory_change_percent": 0.0
+    },
+    "ctmc_8": {
+      "before_seconds": 0.04872826853534207,
+      "after_seconds": 0.046892733429558575,
+      "runtime_change_percent": -3.7668793925074495,
+      "before_peak_python_bytes": 65591.0,
+      "after_peak_python_bytes": 65607.0,
+      "memory_change_percent": 0.02439359058408197
+    },
+    "regression_8": {
+      "before_seconds": 0.0038147890008985996,
+      "after_seconds": 0.003943680028896779,
+      "runtime_change_percent": 3.3787197134053315,
+      "before_peak_python_bytes": 49680.0,
+      "after_peak_python_bytes": 48756.0,
+      "memory_change_percent": -1.8599033816425137
+    },
+    "threshold_8": {
+      "before_seconds": 0.033145310531836,
+      "after_seconds": 0.03268471249612048,
+      "runtime_change_percent": -1.3896325854998892,
+      "before_peak_python_bytes": 169409.0,
+      "after_peak_python_bytes": 169409.0,
+      "memory_change_percent": 0.0
+    },
+    "simulation_64": {
+      "before_seconds": 0.0003882140154018998,
+      "after_seconds": 0.0003891120431944728,
+      "runtime_change_percent": 0.23132286752791664,
+      "before_peak_python_bytes": 13355.0,
+      "after_peak_python_bytes": 13355.0,
+      "memory_change_percent": 0.0
+    },
+    "discrete_simulation_64": {
+      "before_seconds": 0.008242606010753661,
+      "after_seconds": 0.007947370468173176,
+      "runtime_change_percent": -3.581822814232638,
+      "before_peak_python_bytes": 7363.0,
+      "after_peak_python_bytes": 7541.5,
+      "memory_change_percent": 2.4242835800624807
+    },
+    "continuous_64": {
+      "before_seconds": 0.0260324589908123,
+      "after_seconds": 0.02606493653729558,
+      "runtime_change_percent": 0.12475788973580482,
+      "before_peak_python_bytes": 142155.0,
+      "after_peak_python_bytes": 142155.0,
+      "memory_change_percent": 0.0
+    },
+    "ctmc_64": {
+      "before_seconds": 0.16925591498147696,
+      "after_seconds": 0.1671882279915735,
+      "runtime_change_percent": -1.2216335187634209,
+      "before_peak_python_bytes": 73577.0,
+      "after_peak_python_bytes": 73222.0,
+      "memory_change_percent": -0.4824877339385969
+    },
+    "regression_64": {
+      "before_seconds": 0.00549965602112934,
+      "after_seconds": 0.0056377455475740135,
+      "runtime_change_percent": 2.51087569684616,
+      "before_peak_python_bytes": 89728.0,
+      "after_peak_python_bytes": 89728.0,
+      "memory_change_percent": 0.0
+    },
+    "threshold_64": {
+      "before_seconds": 0.05589733400847763,
+      "after_seconds": 0.056054731423500925,
+      "runtime_change_percent": 0.2815830447288059,
+      "before_peak_python_bytes": 1288909.0,
+      "after_peak_python_bytes": 1289009.0,
+      "memory_change_percent": 0.007758499630305948
+    }
+  },
+  "before_process_rss_kib": [
+    152152,
+    151060
+  ],
+  "after_process_rss_kib": [
+    152112,
+    151424
+  ],
+  "all_seeded_outputs_exactly_equal": true
+}

@@ -1,0 +1,4585 @@
+{
+  "manifest": {
+    "version": 1,
+    "scope": "First multivariate PGLS implementation milestone",
+    "seed": 20261013,
+    "teaching_seed": 81031,
+    "n_species": 40,
+    "generating_lambda": 0.7,
+    "generating_sigma": [
+      [
+        0.7,
+        -0.2
+      ],
+      [
+        -0.2,
+        0.4
+      ]
+    ],
+    "outer_replicates": 1000,
+    "bootstrap_replicates": 499,
+    "primary_scenarios": [
+      "fixed_null",
+      "fixed_effect",
+      "estimated_effect"
+    ],
+    "pilot_scenarios": [
+      "estimated_null",
+      "known_error"
+    ],
+    "pilot_replicates": 100,
+    "pilot_bootstrap_replicates": 199,
+    "nominal_alpha": 0.05,
+    "false_positive_equivalence_range": [
+      0.035,
+      0.065
+    ],
+    "coverage_equivalence_range": [
+      0.93,
+      0.97
+    ],
+    "primary_coverage_parameters": [
+      "tf:a",
+      "tf:b"
+    ],
+    "failure_policy": "Report every fit; withhold joint p-values if any inner fit fails. No calibration gate on selected successful fits.",
+    "status": "Frozen before the first study run. Pilot scenarios cannot support a confirmation claim."
+  },
+  "scenario": "known_error",
+  "nrep": 100,
+  "nboot": 199,
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "revision": "26be26c61729325e8f555997475b06d639ef7ab2",
+  "working_changes": " M README.md\n M TODO.txt\n M docs/AGENTS.md\n M docs/change_log.md\n M docs/nb_to_md.py\n M docs/pages/anno-add-color-scale.md\n M docs/pages/anno-add-legend.md\n M docs/pages/anno-add-tip-bars.md\n M docs/pages/anno-add-tip-paths.md\n M docs/pages/anno-add-tip-text.md\n M docs/pages/anno-add-tip-tiles.md\n M docs/pages/annotate-intro.md\n M docs/pages/change_log.md\n M docs/pages/core-data.md\n M docs/pages/drawing-basics.md\n D docs/pages/drawing-basics_files/drawing-basics_42_0.png\n M docs/pages/drawing-coordinates.md\n M docs/pages/drawing-options.md\n M docs/pages/drawing-tree-styles.md\n M docs/pages/make-ultrametric.md\n M docs/pages/otol-api.md\n M docs/pages/otol-names.md\n M docs/pages/otol-timetree.md\n D docs/pages/otol-timetree_files/otol-timetree_20_0.png\n M docs/pages/otol-trees.md\n D docs/pages/otol-trees_files/otol-trees_6_0.png\n M docs/pages/otol.md\n D docs/pages/otol_files/otol_9_0.png\n M docs/pages/pcm-ancestral-state-reconstruction.md\n M docs/pages/pcm-anova.md\n M docs/pages/pcm-asr-discrete-ctmc.md\n M docs/pages/pcm-asr-discrete-hidden.md\n M docs/pages/pcm-covariance.md\n M docs/pages/pcm-fit-continuous-regime.md\n M docs/pages/pcm-fit-continuous.md\n M docs/pages/pcm-fit-discrete-correlated.md\n M docs/pages/pcm-fit-discrete-hidden.md\n M docs/pages/pcm-fit-discrete-threshold-optimization.md\n M docs/pages/pcm-fit-discrete-threshold-ou.md\n M docs/pages/pcm-fit-discrete.md\n M docs/pages/pcm-fit-multivariate-continuous.md\n M docs/pages/pcm-pglm.md\n M docs/pages/pcm-pic.md\n M docs/pages/pcm-simulate-continuous.md\n M docs/pages/pcm-simulate-discrete-correlated.md\n M docs/pages/pcm-simulate-discrete-hidden.md\n M docs/pages/pcm-simulate-discrete-threshold.md\n M docs/pages/pcm-simulate-discrete.md\n M docs/pages/pcm-simulate-multivariate.md\n M docs/pages/pcm-simulate-pglm.md\n M docs/pages/pcm-simulate-pgls.md\n M docs/pages/pcm-simulate-traits.md\n M docs/pages/pcm-stochastic-mapping.md\n M docs/pages/pcm.md\n M docs/pages/pgls.md\n M docs/pages/phylogenetic_signal.md\n M docs/pages/quick_guide.md\n M docs/pages/random-trees.md\n M docs/pages/rendering.md\n M docs/src/anno-add-color-scale.ipynb\n M docs/src/anno-add-edge-markers.ipynb\n M docs/src/anno-add-edges.ipynb\n M docs/src/anno-add-legend.ipynb\n M docs/src/anno-add-tip-bars.ipynb\n M docs/src/anno-add-tip-paths.ipynb\n M docs/src/anno-add-tip-text.ipynb\n M docs/src/anno-add-tip-tiles.ipynb\n M docs/src/annotate-intro.ipynb\n M docs/src/color-mapping.ipynb\n M docs/src/core-data.ipynb\n M docs/src/drawing-basics.ipynb\n M docs/src/drawing-coordinates.ipynb\n M docs/src/drawing-options.ipynb\n M docs/src/drawing-tree-grids.ipynb\n M docs/src/drawing-tree-styles.ipynb\n M docs/src/infer-consensus.ipynb\n M docs/src/infer-neighbor-joining.ipynb\n M docs/src/infer-upgma.ipynb\n M docs/src/make-ultrametric.ipynb\n M docs/src/mod-edges.ipynb\n M docs/src/mod-topology.ipynb\n M docs/src/node-distance.ipynb\n M docs/src/otol-api.ipynb\n M docs/src/otol-names.ipynb\n M docs/src/otol-timetree.ipynb\n M docs/src/otol-trees.ipynb\n M docs/src/otol.ipynb\n M docs/src/pcm-ancestral-state-reconstruction.ipynb\n M docs/src/pcm-anova.ipynb\n M docs/src/pcm-asr-discrete-ctmc.ipynb\n M docs/src/pcm-asr-discrete-hidden.ipynb\n M docs/src/pcm-covariance.ipynb\n M docs/src/pcm-fit-continuous-regime.ipynb\n M docs/src/pcm-fit-continuous.ipynb\n M docs/src/pcm-fit-discrete-correlated.ipynb\n M docs/src/pcm-fit-discrete-hidden.ipynb\n M docs/src/pcm-fit-discrete-threshold-optimization.ipynb\n M docs/src/pcm-fit-discrete-threshold-ou.ipynb\n M docs/src/pcm-fit-discrete.ipynb\n M docs/src/pcm-fit-multivariate-continuous.ipynb\n M docs/src/pcm-pglm.ipynb\n M docs/src/pcm-pic.ipynb\n M docs/src/pcm-simulate-continuous.ipynb\n M docs/src/pcm-simulate-discrete-correlated.ipynb\n M docs/src/pcm-simulate-discrete-hidden.ipynb\n M docs/src/pcm-simulate-discrete-threshold.ipynb\n M docs/src/pcm-simulate-discrete.ipynb\n M docs/src/pcm-simulate-multivariate.ipynb\n M docs/src/pcm-simulate-pglm.ipynb\n M docs/src/pcm-simulate-pgls.ipynb\n M docs/src/pcm-simulate-traits.ipynb\n M docs/src/pcm-stochastic-mapping.ipynb\n M docs/src/pcm.ipynb\n M docs/src/pgls.ipynb\n M docs/src/phylogenetic_signal.ipynb\n M docs/src/quick_guide.ipynb\n M docs/src/random-trees.ipynb\n M docs/src/range-mapping.ipynb\n M docs/src/rendering.ipynb\n M docs/src/rooting.ipynb\n M docs/src/tree-distance.ipynb\n M mkdocs.yml\n M pyproject.toml\n M tests/core/test_node_class.py\n M tests/distance/test_nodedist.py\n M tests/distance/test_tree_dist.py\n M tests/drawing/test_add_scale_bar.py\n M tests/drawing/test_annotate_add_edge_stochastic_map.py\n M tests/drawing/test_annotate_add_edges.py\n M tests/drawing/test_annotate_add_tip_markers.py\n M tests/drawing/test_draw_multitree.py\n M tests/infer/test_neighbor_joining.py\n M tests/infer/test_upgma.py\n M tests/mod/test_mod_topo.py\n M tests/pcm/test_discrete_hidden_ctmc.py\n M tests/pcm/test_pgls_sim.py\n M toytree/__init__.py\n M toytree/annotate/src/_keys.py\n M toytree/annotate/src/add_axes_box_outline.py\n M toytree/annotate/src/add_edge_markers.py\n M toytree/annotate/src/add_edge_stochastic_map.py\n M toytree/annotate/src/add_edges.py\n M toytree/annotate/src/add_legend.py\n M toytree/annotate/src/add_node_markers.py\n M toytree/annotate/src/add_pie_markers.py\n M toytree/annotate/src/add_scale_bar.py\n M toytree/annotate/src/add_tip_bars.py\n M toytree/annotate/src/add_tip_markers.py\n M toytree/annotate/src/add_tip_text.py\n M toytree/annotate/src/add_tip_tiles.py\n M toytree/core/__init__.py\n M toytree/core/multitree.py\n M toytree/core/node.py\n M toytree/core/style_base.py\n M toytree/core/tree.py\n M toytree/distance/__init__.py\n M toytree/distance/_src/nodedist.py\n M toytree/distance/_src/quartet_dist.py\n M toytree/distance/_src/treedist.py\n M toytree/distance/_src/treedist_utils.py\n M toytree/drawing/src/draw_multitree.py\n M toytree/drawing/src/draw_toytree.py\n M toytree/drawing/src/mark_annotation.py\n M toytree/drawing/src/mark_pie.py\n M toytree/drawing/src/mark_toytree.py\n M toytree/drawing/src/path_edges.py\n M toytree/drawing/src/render/render_annotation.py\n M toytree/drawing/src/render/render_tree.py\n M toytree/drawing/src/scale_axes.py\n M toytree/drawing/src/validate_style.py\n M toytree/external/__init__.py\n M toytree/infer/__init__.py\n M toytree/infer/src/consensus.py\n M toytree/infer/src/distance.py\n M toytree/infer/src/maximum_likelihood.py\n M toytree/infer/src/mrp.py\n M toytree/infer/src/neighbor_joining.py\n M toytree/infer/src/supertrees.py\n M toytree/infer/src/upgma.py\n M toytree/io/__init__.py\n M toytree/layout/src/get_edge_midpoints.py\n M toytree/layout/src/layout_circular.py\n M toytree/layout/src/layout_unrooted.py\n M toytree/mod/_src/mod_edges.py\n M toytree/mod/_src/mod_topo.py\n M toytree/mod/_src/root_funcs.py\n M toytree/mod/_src/root_unroot.py\n M toytree/mod/_src/tree_move.py\n M toytree/pcm/__init__.py\n M toytree/pcm/src/_bayesian_nuts.py\n M toytree/pcm/src/phylolinalg/__init__.py\n M toytree/pcm/src/phylolinalg/pgls.py\n M toytree/pcm/src/sim/__init__.py\n M toytree/pcm/src/sim/_regression_sim_shared.py\n M toytree/pcm/src/sim/sim_discrete_hidden.py\n M toytree/pcm/src/sim/sim_pgls.py\n M toytree/pcm/src/traits/_ctmc_fit.py\n M toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py\n M toytree/pcm/src/traits/parsimony.py\n M toytree/pcm/src/traits/phylosignal_k.py\n M toytree/pcm/src/traits/phylosignal_lambda.py\n M toytree/pcm/src/vcv.py\n M toytree/rtree/_src/rates.py\n M validation/pcm_inference/README-threshold-root.md\n M validation/pcm_inference/README.md\n?? docs/pages/anno-add-axes-scale-bar-to-mark.md\n?? docs/pages/anno-add-axes-scale-bar-to-tree.md\n?? docs/pages/anno-add-edge-labels.md\n?? docs/pages/anno-add-edge-markers.md\n?? docs/pages/anno-add-edge-pie-markers.md\n?? docs/pages/anno-add-edge-stochastic-map.md\n?? docs/pages/anno-add-edges.md\n?? docs/pages/anno-add-edges_files/\n?? docs/pages/anno-add-node-bars.md\n?? docs/pages/anno-add-node-labels.md\n?? docs/pages/anno-add-node-markers.md\n?? docs/pages/anno-add-node-pie-markers.md\n?? docs/pages/anno-add-tip-markers.md\n?? docs/pages/anno-axes-styling.md\n?? docs/pages/anno-axes-styling_files/\n?? docs/pages/color-mapping.md\n?? docs/pages/distance-branch-score.md\n?? docs/pages/distance-descendants.md\n?? docs/pages/distance-generalized.md\n?? docs/pages/distance-matrices.md\n?? docs/pages/distance-node.md\n?? docs/pages/distance-quartets.md\n?? docs/pages/distance-rf.md\n?? docs/pages/distance-tree.md\n?? docs/pages/distance.md\n?? docs/pages/drawing-tree-grids.md\n?? docs/pages/infer-alignments.md\n?? docs/pages/infer-bionj.md\n?? docs/pages/infer-consensus.md\n?? docs/pages/infer-consensus_files/\n?? docs/pages/infer-distance-fit.md\n?? docs/pages/infer-distance-trees.md\n?? docs/pages/infer-likelihood-trees.md\n?? docs/pages/infer-mrp-matrix.md\n?? docs/pages/infer-mrp.md\n?? docs/pages/infer-neighbor-joining.md\n?? docs/pages/infer-parsimony-trees.md\n?? docs/pages/infer-sequence-bootstrap.md\n?? docs/pages/infer-sequence-bootstrap_files/\n?? docs/pages/infer-sequence-comparison.md\n?? docs/pages/infer-sequence-distances.md\n?? docs/pages/infer-sequence-likelihood.md\n?? docs/pages/infer-sequence-models.md\n?? docs/pages/infer-sequence-search.md\n?? docs/pages/infer-sequence-tree.md\n?? docs/pages/infer-sequence-workflow.md\n?? docs/pages/infer-site-rates.md\n?? docs/pages/infer-upgma.md\n?? docs/pages/infer.md\n?? docs/pages/mod-add.md\n?? docs/pages/mod-calibrations.md\n?? docs/pages/mod-clock.md\n?? docs/pages/mod-collapse.md\n?? docs/pages/mod-correlated.md\n?? docs/pages/mod-discrete.md\n?? docs/pages/mod-edges.md\n?? docs/pages/mod-order.md\n?? docs/pages/mod-perturb.md\n?? docs/pages/mod-prune.md\n?? docs/pages/mod-rearrange.md\n?? docs/pages/mod-resolve.md\n?? docs/pages/mod-rooting-data.md\n?? docs/pages/mod-rooting-dlc.md\n?? docs/pages/mod-rooting-mad.md\n?? docs/pages/mod-rooting-midpoint.md\n?? docs/pages/mod-rooting-outgroup.md\n?? docs/pages/mod-topology.md\n?? docs/pages/mod-uncorrelated.md\n?? docs/pages/mod.md\n?? docs/pages/node-distance.md\n?? docs/pages/otol-timetree_files/otol-timetree_24_0.png\n?? docs/pages/otol-trees_files/otol-trees_8_0.png\n?? docs/pages/otol_files/otol_11_0.png\n?? docs/pages/pcm-simulate-stochastic-map.md\n?? docs/pages/pcm-simulation-study.md\n?? docs/pages/pgls-bayesian.md\n?? docs/pages/range-mapping.md\n?? docs/pages/rooting.md\n?? docs/pages/rtree-birth-death.md\n?? docs/pages/rtree-branch-rates.md\n?? docs/pages/rtree-coalescent.md\n?? docs/pages/rtree-topologies.md\n?? docs/pages/tree-distance.md\n?? docs/src/anno-add-axes-scale-bar-to-mark.ipynb\n?? docs/src/anno-add-axes-scale-bar-to-tree.ipynb\n?? docs/src/anno-add-edge-labels.ipynb\n?? docs/src/anno-add-edge-pie-markers.ipynb\n?? docs/src/anno-add-edge-stochastic-map.ipynb\n?? docs/src/anno-add-node-bars.ipynb\n?? docs/src/anno-add-node-labels.ipynb\n?? docs/src/anno-add-node-markers.ipynb\n?? docs/src/anno-add-node-pie-markers.ipynb\n?? docs/src/anno-add-tip-markers.ipynb\n?? docs/src/anno-axes-styling.ipynb\n?? docs/src/distance-branch-score.ipynb\n?? docs/src/distance-descendants.ipynb\n?? docs/src/distance-generalized.ipynb\n?? docs/src/distance-matrices.ipynb\n?? docs/src/distance-node.ipynb\n?? docs/src/distance-quartets.ipynb\n?? docs/src/distance-rf.ipynb\n?? docs/src/distance-tree.ipynb\n?? docs/src/distance.ipynb\n?? docs/src/example.fasta\n?? docs/src/example.phy\n?? docs/src/infer-alignments.ipynb\n?? docs/src/infer-bionj.ipynb\n?? docs/src/infer-distance-fit.ipynb\n?? docs/src/infer-distance-trees.ipynb\n?? docs/src/infer-likelihood-trees.ipynb\n?? docs/src/infer-mrp-matrix.ipynb\n?? docs/src/infer-mrp.ipynb\n?? docs/src/infer-parsimony-trees.ipynb\n?? docs/src/infer-sequence-bootstrap.ipynb\n?? docs/src/infer-sequence-comparison.ipynb\n?? docs/src/infer-sequence-distances.ipynb\n?? docs/src/infer-sequence-likelihood.ipynb\n?? docs/src/infer-sequence-models.ipynb\n?? docs/src/infer-sequence-search.ipynb\n?? docs/src/infer-sequence-tree.ipynb\n?? docs/src/infer-sequence-workflow.ipynb\n?? docs/src/infer-site-rates.ipynb\n?? docs/src/infer.ipynb\n?? docs/src/mod-add.ipynb\n?? docs/src/mod-calibrations.ipynb\n?? docs/src/mod-clock.ipynb\n?? docs/src/mod-collapse.ipynb\n?? docs/src/mod-correlated.ipynb\n?? docs/src/mod-discrete.ipynb\n?? docs/src/mod-order.ipynb\n?? docs/src/mod-perturb.ipynb\n?? docs/src/mod-prune.ipynb\n?? docs/src/mod-rearrange.ipynb\n?? docs/src/mod-resolve.ipynb\n?? docs/src/mod-rooting-data.ipynb\n?? docs/src/mod-rooting-dlc.ipynb\n?? docs/src/mod-rooting-mad.ipynb\n?? docs/src/mod-rooting-midpoint.ipynb\n?? docs/src/mod-rooting-outgroup.ipynb\n?? docs/src/mod-uncorrelated.ipynb\n?? docs/src/mod.ipynb\n?? docs/src/pcm-simulate-stochastic-map.ipynb\n?? docs/src/pcm-simulation-study.ipynb\n?? docs/src/pgls-bayesian.ipynb\n?? docs/src/rtree-birth-death.ipynb\n?? docs/src/rtree-branch-rates.ipynb\n?? docs/src/rtree-coalescent.ipynb\n?? docs/src/rtree-topologies.ipynb\n?? tests/core/test_alignment.py\n?? tests/core/test_copy_graph.py\n?? tests/core/test_update_hardening.py\n?? tests/distance/test_distance_audit.py\n?? tests/drawing/test_annotate_edge_points_hardening.py\n?? tests/drawing/test_annotate_node_hardening.py\n?? tests/drawing/test_annotate_pies_maps_hardening.py\n?? tests/drawing/test_annotate_tip_markers_hardening.py\n?? tests/drawing/test_radial_tip_orientation.py\n?? tests/drawing/test_root_stems.py\n?? tests/drawing/test_scale_alignment.py\n?? tests/drawing/test_tip_tile_labels.py\n?? tests/external/test_raxml_ng.py\n?? tests/infer/test_adaptive_pruning_scale.py\n?? tests/infer/test_batched_model_scores.py\n?? tests/infer/test_benchmark_snapshot.py\n?? tests/infer/test_blas_reverse.py\n?? tests/infer/test_blocked_mixture.py\n?? tests/infer/test_blocked_vector.py\n?? tests/infer/test_bounded_pruning.py\n?? tests/infer/test_branch_fit_reliability.py\n?? tests/infer/test_branch_linesearch_fallback.py\n?? tests/infer/test_clade_trial_seeds.py\n?? tests/infer/test_combined_final_fit.py\n?? tests/infer/test_compiled_edge_cache.py\n?? tests/infer/test_compiled_likelihood_prototypes.py\n?? tests/infer/test_compiled_sweep.py\n?? tests/infer/test_compiled_transitions.py\n?? tests/infer/test_compiled_verification.py\n?? tests/infer/test_consensus_hardening.py\n?? tests/infer/test_coordinate_backend.py\n?? tests/infer/test_coordinate_disk_cache.py\n?? tests/infer/test_coordinate_preparation.py\n?? tests/infer/test_deferred_pruning_fallback.py\n?? tests/infer/test_distance_inference_hardening.py\n?? tests/infer/test_empirical_search_reference.py\n?? tests/infer/test_fast_local.py\n?? tests/infer/test_fast_search.py\n?? tests/infer/test_fast_search_validation_record.py\n?? tests/infer/test_fast_sweep.py\n?? tests/infer/test_fisher_proposals.py\n?? tests/infer/test_fused_factors.py\n?? tests/infer/test_gamma_site_rates.py\n?? tests/infer/test_guarded_factors.py\n?? tests/infer/test_hoisted_edge_probes.py\n?? tests/infer/test_hot_point.py\n?? tests/infer/test_hot_refinement.py\n?? tests/infer/test_inference_performance.py\n?? tests/infer/test_inference_public_api.py\n?? tests/infer/test_initial_fit_reuse.py\n?? tests/infer/test_joint_cache.py\n?? tests/infer/test_joint_conditioning.py\n?? tests/infer/test_joint_history_policy.py\n?? tests/infer/test_joint_pruning.py\n?? tests/infer/test_joint_start_policy.py\n?? tests/infer/test_joint_verification.py\n?? tests/infer/test_local_nni_verification.py\n?? tests/infer/test_mixture_coordinate_scale.py\n?? tests/infer/test_mrp.py\n?? tests/infer/test_mrp_search.py\n?? tests/infer/test_nni_batch.py\n?? tests/infer/test_nni_engine.py\n?? tests/infer/test_nni_message_accumulation.py\n?? tests/infer/test_nni_probe_cache.py\n?? tests/infer/test_node_scaling.py\n?? tests/infer/test_paired_flanks.py\n?? tests/infer/test_partial_pruning_restart.py\n?? tests/infer/test_pattern_scaling.py\n?? tests/infer/test_persistent_nni_cache.py\n?? tests/infer/test_prepared_edge_probes.py\n?? tests/infer/test_pruning_workspace.py\n?? tests/infer/test_quartet_kernel.py\n?? tests/infer/test_quartet_screen.py\n?? tests/infer/test_release_pruning.py\n?? tests/infer/test_retained_quartet.py\n?? tests/infer/test_reverse_normalization.py\n?? tests/infer/test_reversible_parameters.py\n?? tests/infer/test_search_config.py\n?? tests/infer/test_search_normalization.py\n?? tests/infer/test_search_preparation.py\n?? tests/infer/test_search_strategy_harness.py\n?? tests/infer/test_sequence_adaptive_allocation.py\n?? tests/infer/test_sequence_comparison.py\n?? tests/infer/test_sequence_composition.py\n?? tests/infer/test_sequence_distance_fit.py\n?? tests/infer/test_sequence_edge.py\n?? tests/infer/test_sequence_gradients.py\n?? tests/infer/test_sequence_joint_search.py\n?? tests/infer/test_sequence_likelihood.py\n?? tests/infer/test_sequence_ml_workflow.py\n?? tests/infer/test_sequence_multistart.py\n?? tests/infer/test_sequence_parameters.py\n?? tests/infer/test_sequence_perturb.py\n?? tests/infer/test_sequence_perturbation.py\n?? tests/infer/test_sequence_profile.py\n?? tests/infer/test_sequence_refit_all.py\n?? tests/infer/test_sequence_resume.py\n?? tests/infer/test_sequence_search.py\n?? tests/infer/test_sequence_search_allocation.py\n?? tests/infer/test_sequence_tree.py\n?? tests/infer/test_sequence_workflow.py\n?? tests/infer/test_short_transitions.py\n?? tests/infer/test_simd_edge.py\n?? tests/infer/test_simd_factors.py\n?? tests/infer/test_simd_strides.py\n?? tests/infer/test_single_edge_mapping.py\n?? tests/infer/test_site_rates.py\n?? tests/infer/test_site_vector_point.py\n?? tests/infer/test_site_vector_refine.py\n?? tests/infer/test_tip_lookup.py\n?? tests/infer/test_verified_fit_reuse.py\n?? tests/mod/test_mod_hardening.py\n?? tests/mod/test_nni_fast_walk.py\n?? tests/mod/test_rearrangement_audit.py\n?? tests/mod/test_rooting_hardening.py\n?? tests/mod/test_subtree_stems.py\n?? tests/pcm/test_pgls_bayesian.py\n?? tests/pcm/test_pgls_multivariate.py\n?? tests/pcm/test_pgls_uncertainty.py\n?? tests/pcm/test_phylosignal_hardening.py\n?? tests/pcm/test_threshold_rare_root_probabilities.py\n?? tests/rtree/test_discrete_rates.py\n?? toytree/annotate/src/_style_validation.py\n?? toytree/core/_copy.py\n?? toytree/core/alignment.py\n?? toytree/distance/_src/_validation.py\n?? toytree/drawing/src/_tip_orientation.py\n?? toytree/drawing/src/root_stem.py\n?? toytree/external/src/raxml_ng.py\n?? toytree/infer/src/_distance_inference.py\n?? toytree/infer/src/_edge_groups.py\n?? toytree/infer/src/_mrp_search.py\n?? toytree/infer/src/_nni_state.py\n?? toytree/infer/src/_prepared_alignment.py\n?? toytree/infer/src/_sequence_adaptive.py\n?? toytree/infer/src/_sequence_coordinate.py\n?? toytree/infer/src/_sequence_coordinate_numba.py\n?? toytree/infer/src/_sequence_edge.py\n?? toytree/infer/src/_sequence_edge_cache_numba.py\n?? toytree/infer/src/_sequence_edge_numba.py\n?? toytree/infer/src/_sequence_fast_local.py\n?? toytree/infer/src/_sequence_fast_local_numba.py\n?? toytree/infer/src/_sequence_fast_search.py\n?? toytree/infer/src/_sequence_fast_sweep.py\n?? toytree/infer/src/_sequence_mixture_coordinate_numba.py\n?? toytree/infer/src/_sequence_mixture_workspace.py\n?? toytree/infer/src/_sequence_nni.py\n?? toytree/infer/src/_sequence_nni_backend.py\n?? toytree/infer/src/_sequence_nni_batch.py\n?? toytree/infer/src/_sequence_nni_numba.py\n?? toytree/infer/src/_sequence_nni_probe_numba.py\n?? toytree/infer/src/_sequence_nni_probes.py\n?? toytree/infer/src/_sequence_parameters.py\n?? toytree/infer/src/_sequence_perturbation.py\n?? toytree/infer/src/_sequence_pruning_backend.py\n?? toytree/infer/src/_sequence_pruning_blas_numba.py\n?? toytree/infer/src/_sequence_pruning_block_numba.py\n?? toytree/infer/src/_sequence_pruning_bounded_numba.py\n?? toytree/infer/src/_sequence_pruning_numba.py\n?? toytree/infer/src/_sequence_pruning_simd_numba.py\n?? toytree/infer/src/_sequence_pruning_vector_numba.py\n?? toytree/infer/src/_sequence_quartet.py\n?? toytree/infer/src/_sequence_quartet_numba.py\n?? toytree/infer/src/_sequence_resume.py\n?? toytree/infer/src/_sequence_search_config.py\n?? toytree/infer/src/_sequence_site_vector_numba.py\n?? toytree/infer/src/_sequence_sweep.py\n?? toytree/infer/src/_sequence_sweep_numba.py\n?? toytree/infer/src/_sequence_transition_numba.py\n?? toytree/infer/src/_sequence_verification.py\n?? toytree/infer/src/_split_support.py\n?? toytree/infer/src/bionj.py\n?? toytree/infer/src/distance_diagnostics.py\n?? toytree/infer/src/distance_fit.py\n?? toytree/infer/src/nucleotide_model.py\n?? toytree/infer/src/sequence_bootstrap.py\n?? toytree/infer/src/sequence_comparison.py\n?? toytree/infer/src/sequence_distance.py\n?? toytree/infer/src/sequence_joint_search.py\n?? toytree/infer/src/sequence_likelihood.py\n?? toytree/infer/src/sequence_ml_workflow.py\n?? toytree/infer/src/sequence_multistart.py\n?? toytree/infer/src/sequence_perturb.py\n?? toytree/infer/src/sequence_profile.py\n?? toytree/infer/src/sequence_search.py\n?? toytree/infer/src/sequence_tree.py\n?? toytree/infer/src/sequence_workflow.py\n?? toytree/infer/src/site_rates.py\n?? toytree/io/src/alignment.py\n?? toytree/mod/_src/_validation.py\n?? toytree/pcm/src/phylolinalg/_pgls_gaussian.py\n?? toytree/pcm/src/phylolinalg/pgls_bayesian.py\n?? toytree/pcm/src/phylolinalg/pgls_multivariate.py\n?? toytree/pcm/src/sim/sim_sequence.py\n?? toytree/utils/src/labels.py\n?? validation/adaptive_pruning_scale/\n?? validation/adaptive_reverse_scale/\n?? validation/adaptive_search/\n?? validation/alignment/\n?? validation/batched_profile/\n?? validation/branch_fit_reliability/\n?? validation/compatible_nni/\n?? validation/compatible_nni_refresh/\n?? validation/compiled_likelihood/\n?? validation/compiled_sweeps/\n?? validation/consensus/\n?? validation/coordinate_backend/\n?? validation/coordinate_preparation/\n?? validation/coordinate_roundoff/\n?? validation/direct_branch/\n?? validation/distance/\n?? validation/distance_inference/\n?? validation/empirical_search/\n?? validation/fast_search/\n?? validation/first_fit_profile/\n?? validation/gamma_profiles/\n?? validation/gamma_site_rates/\n?? validation/incremental_branch/\n?? validation/inference_api_rename/\n?? validation/inference_parity/\n?? validation/inference_performance/\n?? validation/inference_release/\n?? validation/initial_fit_reuse/\n?? validation/joint_conditioning/\n?? validation/joint_fit_cache/\n?? validation/joint_fit_reliability/\n?? validation/joint_pruning/\n?? validation/joint_schedule/\n?? validation/joint_stopping/\n?? validation/local_nni_verification/\n?? validation/local_optimizer/\n?? validation/local_products/\n?? validation/mod/\n?? validation/mrp/\n?? validation/nni_engine/\n?? validation/nni_fma/\n?? validation/nni_message_accumulation/\n?? validation/nni_probe_cache/\n?? validation/parity_scaling/\n?? validation/pcm_inference/README-hidden-tutorial.md\n?? validation/pcm_inference/README-pgls.md\n?? validation/pcm_inference/README-signal.md\n?? validation/pcm_inference/hidden_tutorial_audit.py\n?? validation/pcm_inference/pgls-extensions-implementation-plan.md\n?? validation/pcm_inference/pgls_bayesian_study.py\n?? validation/pcm_inference/pgls_bootstrap_study.py\n?? validation/pcm_inference/pgls_example.py\n?? validation/pcm_inference/pgls_extensions/\n?? validation/pcm_inference/pgls_quadrature.py\n?? validation/pcm_inference/pgls_study.py\n?? validation/pcm_inference/results-hardening-20261006.json\n?? validation/pcm_inference/results-hidden-tutorial-audit.json\n?? validation/pcm_inference/results-pgls-bayesian-example.json\n?? validation/pcm_inference/results-pgls-bayesian-sbc.json\n?? validation/pcm_inference/results-pgls-bootstrap.json\n?? validation/pcm_inference/results-pgls-quadrature.json\n?? validation/pcm_inference/results-pgls-study.json\n?? validation/pcm_inference/results-pgls-weak-example.json\n?? validation/pcm_inference/results-threshold-bm-ou-tutorial.json\n?? validation/pcm_inference/results-threshold-warning-audit.json\n?? validation/pcm_inference/threshold_warning_audit.py\n?? validation/perturbation_sampling/\n?? validation/pruning_workspace/\n?? validation/quartet_component_cache/\n?? validation/quartet_factor_pruning/\n?? validation/quartet_strategy/\n?? validation/quartet_transition_reuse/\n?? validation/raxml_ng_speed/\n?? validation/resumable_search/\n?? validation/reverse_contraction/\n?? validation/reversible_parameters/\n?? validation/rooting/\n?? validation/scalar_reverse/\n?? validation/scalar_single_rate/\n?? validation/screen_effort/\n?? validation/screen_score_reuse/\n?? validation/screen_warm_start/\n?? validation/search_audit_cost/\n?? validation/search_final_budget/\n?? validation/search_normalization/\n?? validation/search_preparation/\n?? validation/search_recovery/\n?? validation/search_strategy_comparison/\n?? validation/sequence_comparison/\n?? validation/sequence_distance_fit/\n?? validation/sequence_gradients/\n?? validation/sequence_likelihood/\n?? validation/sequence_parameters/\n?? validation/sequence_search/\n?? validation/sequence_tree/\n?? validation/sequence_workflow/\n?? validation/short_branch_transitions/\n?? validation/single_rate_nni/\n?? validation/site_rates/\n?? validation/stable_search_profile/\n?? validation/tip_lookup/\n?? validation/tip_pruning/\n?? validation/tree_copy/\n?? validation/tree_update/\n?? validation/verified_fit_reuse/\n",
+  "summary": {
+    "total": 100,
+    "failures": 0,
+    "bias": [
+      0.020383634379641385,
+      0.0016248744649737024
+    ],
+    "rmse": [
+      0.14251130654297586,
+      0.10986675368329762
+    ],
+    "coverage": [
+      0.95,
+      0.96
+    ],
+    "coverage_binomial_intervals": [
+      [
+        0.8871650888945373,
+        0.9835681208179479
+      ],
+      [
+        0.9007428432873401,
+        0.9889955060138118
+      ]
+    ],
+    "lambda_boundary_fraction": 0.0,
+    "total_seconds": 9.046288441051729
+  },
+  "records": [
+    {
+      "scenario": "known_error",
+      "seed": 2694765612,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.5628505282317999,
+          -0.10503072242635733
+        ],
+        [
+          0.5909513638583339,
+          -0.7240984405806075
+        ]
+      ],
+      "sigma": [
+        [
+          0.8916557924870515,
+          -0.17311009490272594
+        ],
+        [
+          -0.17311009490272594,
+          0.3633146511949386
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 38.19491807538261,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.20904863614166613,
+        -0.12409844058060748
+      ],
+      "seconds": 0.1428807390620932
+    },
+    {
+      "scenario": "known_error",
+      "seed": 431301406,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.30076548719701734,
+          -0.31900628152597343
+        ],
+        [
+          0.8922041209228503,
+          -0.6920423914640199
+        ]
+      ],
+      "sigma": [
+        [
+          0.7240631678318287,
+          0.08089679192404053
+        ],
+        [
+          0.08089679192404053,
+          0.47276376552689575
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 34.74925279278052,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.09220412092285024,
+        -0.09204239146401993
+      ],
+      "seconds": 0.12441499507986009
+    },
+    {
+      "scenario": "known_error",
+      "seed": 347245948,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.01077355020373741,
+          -0.1385600526186969
+        ],
+        [
+          0.8317701640637418,
+          -0.5083145600828625
+        ]
+      ],
+      "sigma": [
+        [
+          0.5031882669060365,
+          -0.1582920788432863
+        ],
+        [
+          -0.15829207884328633,
+          0.3301152379759311
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 37.664914637041896,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.03177016406374178,
+        0.09168543991713751
+      ],
+      "seconds": 0.04317816498223692
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3401777931,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.23169787986468512,
+          0.010676622075050927
+        ],
+        [
+          0.779648779502729,
+          -0.5021633422620411
+        ]
+      ],
+      "sigma": [
+        [
+          0.682961861828411,
+          -0.13010141207793235
+        ],
+        [
+          -0.13010141207793235,
+          0.2515956703391792
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 22.5593236518792,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.020351220497271005,
+        0.09783665773795891
+      ],
+      "seconds": 0.08158566104248166
+    },
+    {
+      "scenario": "known_error",
+      "seed": 623992819,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.2817041831847428,
+          0.16028892221222857
+        ],
+        [
+          0.7381139554805455,
+          -0.6405424297515587
+        ]
+      ],
+      "sigma": [
+        [
+          0.7883467907903242,
+          -0.3464283211849468
+        ],
+        [
+          -0.3464283211849469,
+          0.3666136001316817
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 58.210706608239775,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.061886044519454564,
+        -0.04054242975155875
+      ],
+      "seconds": 0.045150422025471926
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1119388531,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.5612186664461268,
+          -0.31432120612842207
+        ],
+        [
+          0.5434214573677018,
+          -0.46079604983364286
+        ]
+      ],
+      "sigma": [
+        [
+          0.6874729013799332,
+          -0.2747769907702823
+        ],
+        [
+          -0.27477699077028234,
+          0.3469294265813714
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 26.896271031323398,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.2565785426322983,
+        0.13920395016635712
+      ],
+      "seconds": 0.044967261026613414
+    },
+    {
+      "scenario": "known_error",
+      "seed": 498633670,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.0027781893942021275,
+          -0.01802074893296492
+        ],
+        [
+          0.8903386104813232,
+          -0.5984222699089108
+        ]
+      ],
+      "sigma": [
+        [
+          0.8046207350170466,
+          -0.21910539779042143
+        ],
+        [
+          -0.2191053977904214,
+          0.2518164105911248
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 53.1999763175412,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.09033861048132319,
+        0.0015777300910891912
+      ],
+      "seconds": 0.09686565899755806
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2103369286,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.7503287210076045,
+          -0.2900795494136368
+        ],
+        [
+          0.6140215620105751,
+          -0.625392180336578
+        ]
+      ],
+      "sigma": [
+        [
+          0.6893490483416106,
+          -0.22080553339263653
+        ],
+        [
+          -0.22080553339263653,
+          0.4489940694520106
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 22.786370603966365,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.18597843798942493,
+        -0.025392180336577974
+      ],
+      "seconds": 0.077760417945683
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2247680874,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.08717682951039643,
+          0.06732771395323493
+        ],
+        [
+          1.020719336557041,
+          -0.7789484107573885
+        ]
+      ],
+      "sigma": [
+        [
+          0.5515088689343042,
+          -0.40903927096181714
+        ],
+        [
+          -0.4090392709618172,
+          0.5532394749805087
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 57.82458161432402,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.220719336557041,
+        -0.17894841075738854
+      ],
+      "seconds": 0.11314650601707399
+    },
+    {
+      "scenario": "known_error",
+      "seed": 953297785,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.6647848300223836,
+          -0.07522231851832793
+        ],
+        [
+          0.9048902725782009,
+          -0.631113658166285
+        ]
+      ],
+      "sigma": [
+        [
+          0.6494888817980288,
+          -0.1521852593658866
+        ],
+        [
+          -0.15218525936588656,
+          0.2563007024049044
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 31.33427619302794,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.10489027257820083,
+        -0.031113658166284974
+      ],
+      "seconds": 0.1021662070415914
+    },
+    {
+      "scenario": "known_error",
+      "seed": 31757322,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.7460651810627427,
+          -0.3730505453434495
+        ],
+        [
+          0.7670939788720892,
+          -0.5242758181729364
+        ]
+      ],
+      "sigma": [
+        [
+          0.7349727804342678,
+          -0.11763601804249386
+        ],
+        [
+          -0.11763601804249386,
+          0.3493181992191755
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 22.245457379557685,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.032906021127910856,
+        0.07572418182706353
+      ],
+      "seconds": 0.09305925609078258
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1781389829,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.08368665594207376,
+          -0.1356030798614291
+        ],
+        [
+          0.6887575329969104,
+          -0.6730962478450261
+        ]
+      ],
+      "sigma": [
+        [
+          0.6490857373113704,
+          -0.3158281642389617
+        ],
+        [
+          -0.31582816423896176,
+          0.31217169772688413
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 32.91924753134149,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.1112424670030896,
+        -0.07309624784502611
+      ],
+      "seconds": 0.10119927790947258
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2763231889,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.2996330051173081,
+          0.3349791766021854
+        ],
+        [
+          1.04465153254052,
+          -0.6887482347130336
+        ]
+      ],
+      "sigma": [
+        [
+          0.5980614552197723,
+          -0.1671699741528606
+        ],
+        [
+          -0.1671699741528606,
+          0.13629210289561436
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 47.08091901164491,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.24465153254051986,
+        -0.08874823471303361
+      ],
+      "seconds": 0.1310158190317452
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3833936462,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.4897272551455129,
+          -0.3158571577722385
+        ],
+        [
+          0.8003662613968924,
+          -0.5834792724080332
+        ]
+      ],
+      "sigma": [
+        [
+          0.9423950807729418,
+          -0.4575557363442685
+        ],
+        [
+          -0.45755573634426844,
+          0.47828717035354684
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 61.27638979615632,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.00036626139689233117,
+        0.016520727591966766
+      ],
+      "seconds": 0.10656884999480098
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1775552842,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.32045196989049274,
+          0.3674791999632159
+        ],
+        [
+          0.6817077395726164,
+          -0.4758064198405086
+        ]
+      ],
+      "sigma": [
+        [
+          1.2857647997956847,
+          -0.38175134656994375
+        ],
+        [
+          -0.38175134656994375,
+          0.34311377110653113
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 42.6195038092343,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.11829226042738361,
+        0.12419358015949139
+      ],
+      "seconds": 0.10550492198672146
+    },
+    {
+      "scenario": "known_error",
+      "seed": 759803441,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.043897011643489366,
+          0.0032463918743880814
+        ],
+        [
+          0.7720892819825561,
+          -0.44399909236793866
+        ]
+      ],
+      "sigma": [
+        [
+          0.5894716044539315,
+          -0.2179099148791883
+        ],
+        [
+          -0.2179099148791883,
+          0.3011005954603951
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 29.815523847456728,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.027910718017443936,
+        0.15600090763206131
+      ],
+      "seconds": 0.11090415995568037
+    },
+    {
+      "scenario": "known_error",
+      "seed": 637298958,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.5500302798232032,
+          -0.22941094872470158
+        ],
+        [
+          1.1064029341395183,
+          -0.5890179258261026
+        ]
+      ],
+      "sigma": [
+        [
+          0.41912971320447173,
+          -0.18276344626639085
+        ],
+        [
+          -0.18276344626639082,
+          0.1360267464332988
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 49.43995096872944,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        0.30640293413951825,
+        0.010982074173897405
+      ],
+      "seconds": 0.11028982803691179
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2932392547,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.6243744314694878,
+          0.18084743418917867
+        ],
+        [
+          0.947020051710445,
+          -0.5937580298715408
+        ]
+      ],
+      "sigma": [
+        [
+          0.5957085519162874,
+          -0.21429052964554446
+        ],
+        [
+          -0.21429052964554446,
+          0.3839995541385514
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 41.31117802796457,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.14702005171044497,
+        0.006241970128459173
+      ],
+      "seconds": 0.09692007803823799
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2920496157,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.028986725910205728,
+          0.12229831756504887
+        ],
+        [
+          0.8324168646757607,
+          -0.6835786344023687
+        ]
+      ],
+      "sigma": [
+        [
+          0.6989191655478968,
+          -0.2823200098413673
+        ],
+        [
+          -0.2823200098413673,
+          0.2925286121743959
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 59.81129430222613,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.03241686467576066,
+        -0.08357863440236868
+      ],
+      "seconds": 0.10672480100765824
+    },
+    {
+      "scenario": "known_error",
+      "seed": 767753418,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.52946134734126,
+          -0.34497028447254663
+        ],
+        [
+          0.9186390782164294,
+          -0.6867644256956857
+        ]
+      ],
+      "sigma": [
+        [
+          0.6778012255778135,
+          -0.15726220319091164
+        ],
+        [
+          -0.15726220319091164,
+          0.20022670385261446
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 38.63697526917558,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.11863907821642938,
+        -0.08676442569568577
+      ],
+      "seconds": 0.09609792998526245
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3391852585,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.058196726018807834,
+          -0.2639593135621219
+        ],
+        [
+          0.6933217653737529,
+          -0.7431984369002775
+        ]
+      ],
+      "sigma": [
+        [
+          0.6311841148588376,
+          -0.25391395801546013
+        ],
+        [
+          -0.25391395801546013,
+          0.269142109007049
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.830087358225175,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.10667823462624715,
+        -0.14319843690027756
+      ],
+      "seconds": 0.09806349396239966
+    },
+    {
+      "scenario": "known_error",
+      "seed": 85026522,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.04151334268334698,
+          -0.22202689824021277
+        ],
+        [
+          0.9233958192567165,
+          -0.6896131615494641
+        ]
+      ],
+      "sigma": [
+        [
+          0.862828646425775,
+          -0.19727957928816686
+        ],
+        [
+          -0.19727957928816686,
+          0.44309879093211835
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.030466642505694,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.1233958192567165,
+        -0.08961316154946408
+      ],
+      "seconds": 0.10852652997709811
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2848900976,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.17340680185568422,
+          0.2669472699095884
+        ],
+        [
+          1.0288467296249384,
+          -0.7446657050583213
+        ]
+      ],
+      "sigma": [
+        [
+          0.5934664671171135,
+          -0.3313253202978254
+        ],
+        [
+          -0.3313253202978254,
+          0.3057600091502092
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 56.918613004311105,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.22884672962493835,
+        -0.14466570505832133
+      ],
+      "seconds": 0.1047772349556908
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2808903988,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.3795846590933714,
+          -0.02520129995823929
+        ],
+        [
+          1.1863266628586453,
+          -0.5443043339052788
+        ]
+      ],
+      "sigma": [
+        [
+          0.682726403284993,
+          -0.21004313983337045
+        ],
+        [
+          -0.21004313983337047,
+          0.4291154485045181
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 26.375865079334012,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        0.38632666285864525,
+        0.05569566609472121
+      ],
+      "seconds": 0.13326745596714318
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2359717492,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.5368426349355109,
+          0.08989377713201821
+        ],
+        [
+          1.0120246882876016,
+          -0.4906383472011712
+        ]
+      ],
+      "sigma": [
+        [
+          0.567397138345317,
+          -0.10713828984831779
+        ],
+        [
+          -0.10713828984831777,
+          0.5388607475194582
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 19.30790344143252,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.21202468828760157,
+        0.10936165279882876
+      ],
+      "seconds": 0.09790150006301701
+    },
+    {
+      "scenario": "known_error",
+      "seed": 4078810806,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.32059312458729794,
+          -0.19933093430896862
+        ],
+        [
+          0.8123933642357106,
+          -0.5621702289413367
+        ]
+      ],
+      "sigma": [
+        [
+          0.683457249475866,
+          -0.298781511739778
+        ],
+        [
+          -0.298781511739778,
+          0.29383206434752085
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 48.54912460787965,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.01239336423571058,
+        0.03782977105866325
+      ],
+      "seconds": 0.10371714399661869
+    },
+    {
+      "scenario": "known_error",
+      "seed": 4086805945,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.3399956741800712,
+          0.00880676916766523
+        ],
+        [
+          0.7624600112738851,
+          -0.5386132456871807
+        ]
+      ],
+      "sigma": [
+        [
+          0.6894378015821597,
+          -0.1976341944094843
+        ],
+        [
+          -0.1976341944094843,
+          0.47686057458381903
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 31.671682614230498,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.03753998872611497,
+        0.06138675431281926
+      ],
+      "seconds": 0.09804232709575444
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2891799349,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.605646698188892,
+          -0.19795059965896608
+        ],
+        [
+          0.700643140761707,
+          -0.6308848983898928
+        ]
+      ],
+      "sigma": [
+        [
+          0.7514803797573385,
+          -0.3259433315532775
+        ],
+        [
+          -0.3259433315532775,
+          0.4146833063932368
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 43.23484209034326,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.09935685923829307,
+        -0.030884898389892834
+      ],
+      "seconds": 0.10008840507362038
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1283005979,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.15528365836170105,
+          -0.07938893112127564
+        ],
+        [
+          1.1834276423233638,
+          -0.7036096005324447
+        ]
+      ],
+      "sigma": [
+        [
+          0.45476476177143504,
+          -0.15735844720879968
+        ],
+        [
+          -0.15735844720879966,
+          0.40825950829200297
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 18.810818936527447,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        0.3834276423233638,
+        -0.10360960053244472
+      ],
+      "seconds": 0.11302499799057841
+    },
+    {
+      "scenario": "known_error",
+      "seed": 184893646,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.43717024178866126,
+          -0.12072639916532295
+        ],
+        [
+          0.9853001846169436,
+          -0.45130168079594696
+        ]
+      ],
+      "sigma": [
+        [
+          0.6232889736529241,
+          -0.3236149317227753
+        ],
+        [
+          -0.3236149317227753,
+          0.535446990746592
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.782428733544723,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.18530018461694353,
+        0.14869831920405302
+      ],
+      "seconds": 0.10131288401316851
+    },
+    {
+      "scenario": "known_error",
+      "seed": 273162390,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.7507794615673055,
+          -0.34443428764773004
+        ],
+        [
+          0.9904933354803721,
+          -0.7134152054175291
+        ]
+      ],
+      "sigma": [
+        [
+          0.5009343159170491,
+          -0.05872084889666801
+        ],
+        [
+          -0.05872084889666801,
+          0.30264390361669385
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 21.730170573882813,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.19049333548037206,
+        -0.11341520541752914
+      ],
+      "seconds": 0.08525235601700842
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3468023821,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.06634850007630137,
+          -0.30169990130529933
+        ],
+        [
+          0.7001320530078037,
+          -0.48739439975525234
+        ]
+      ],
+      "sigma": [
+        [
+          0.629660013339788,
+          -0.2675067051899729
+        ],
+        [
+          -0.2675067051899728,
+          0.2674073885435787
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 50.64702414912804,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.09986794699219637,
+        0.11260560024474764
+      ],
+      "seconds": 0.1017342850100249
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2618400803,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.3236352728239508,
+          0.014262765513028764
+        ],
+        [
+          0.6561303136742953,
+          -0.5893662507313104
+        ]
+      ],
+      "sigma": [
+        [
+          0.7323198093302382,
+          -0.26448160246582647
+        ],
+        [
+          -0.26448160246582647,
+          0.48949283197467125
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 26.386720995455406,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.14386968632570474,
+        0.01063374926868954
+      ],
+      "seconds": 0.0632335200207308
+    },
+    {
+      "scenario": "known_error",
+      "seed": 893283477,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.15338936885927024,
+          0.2889573488969074
+        ],
+        [
+          1.073122909836411,
+          -0.4892322726592759
+        ]
+      ],
+      "sigma": [
+        [
+          0.6707042355664992,
+          -0.35604043628337984
+        ],
+        [
+          -0.35604043628337984,
+          0.4604858285592314
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 38.25502594826008,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        0.27312290983641097,
+        0.1107677273407241
+      ],
+      "seconds": 0.10661402298137546
+    },
+    {
+      "scenario": "known_error",
+      "seed": 496249818,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.4468386006670061,
+          -0.0822492715808358
+        ],
+        [
+          0.7908769828097215,
+          -0.42007037742753545
+        ]
+      ],
+      "sigma": [
+        [
+          1.0329383903630762,
+          -0.1162147460374128
+        ],
+        [
+          -0.1162147460374128,
+          0.3722246613576359
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 39.69169031622208,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.009123017190278526,
+        0.17992962257246453
+      ],
+      "seconds": 0.055338684003800154
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1489717379,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.03684533599182415,
+          -0.05704693708922273
+        ],
+        [
+          0.5519196360073745,
+          -0.4773773822451078
+        ]
+      ],
+      "sigma": [
+        [
+          0.8803665673457823,
+          -0.2998041007274032
+        ],
+        [
+          -0.29980410072740327,
+          0.3910520334611926
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 41.70832509211481,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.24808036399262556,
+        0.1226226177548922
+      ],
+      "seconds": 0.06247703300323337
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2790922264,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.46722304867734576,
+          -0.5300252830417809
+        ],
+        [
+          0.6581920362313146,
+          -0.7294890557988254
+        ]
+      ],
+      "sigma": [
+        [
+          0.5533607322225367,
+          -0.20076800834645553
+        ],
+        [
+          -0.20076800834645553,
+          0.40904190618904457
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 24.19684561941517,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.14180796376868543,
+        -0.12948905579882541
+      ],
+      "seconds": 0.10295474401209503
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3866150587,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.21912927978894609,
+          0.32944137508489285
+        ],
+        [
+          1.0008317981421209,
+          -0.454816650825086
+        ]
+      ],
+      "sigma": [
+        [
+          0.5417128241996761,
+          -0.266652222654197
+        ],
+        [
+          -0.266652222654197,
+          0.2917068406289846
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 52.5737007715011,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.20083179814212082,
+        0.145183349174914
+      ],
+      "seconds": 0.05686456395778805
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3021406953,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.07065318199404205,
+          0.25503072319423487
+        ],
+        [
+          0.9475739049845913,
+          -0.5912417760776654
+        ]
+      ],
+      "sigma": [
+        [
+          0.8155925751032223,
+          -0.29937117238479505
+        ],
+        [
+          -0.29937117238479505,
+          0.2991452632443221
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 38.640065222395926,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.14757390498459122,
+        0.008758223922334607
+      ],
+      "seconds": 0.0509832079987973
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1576668258,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.07556266240225867,
+          -0.15385612824407582
+        ],
+        [
+          0.8685241137312439,
+          -0.3397996268150471
+        ]
+      ],
+      "sigma": [
+        [
+          0.5046591663927339,
+          -0.22795444334382836
+        ],
+        [
+          -0.2279544433438284,
+          0.25346581884205355
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 28.029358266344172,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        0.0685241137312439,
+        0.26020037318495287
+      ],
+      "seconds": 0.10327530303038657
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3258306599,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.22345837608382707,
+          0.013271508373536512
+        ],
+        [
+          0.883519798352192,
+          -0.6356476155125731
+        ]
+      ],
+      "sigma": [
+        [
+          0.6659569887350982,
+          -0.09688743606856456
+        ],
+        [
+          -0.09688743606856455,
+          0.28096715019674035
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 30.251266320779127,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.08351979835219192,
+        -0.035647615512573116
+      ],
+      "seconds": 0.058699012035503983
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2089094702,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.06120246073117969,
+          0.3819904285402753
+        ],
+        [
+          0.8300693051637285,
+          -0.860814779212952
+        ]
+      ],
+      "sigma": [
+        [
+          0.7406512007725405,
+          -0.2948512784441084
+        ],
+        [
+          -0.29485127844410847,
+          0.26504103998430834
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 73.7734916344945,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        0.03006930516372841,
+        -0.26081477921295204
+      ],
+      "seconds": 0.060046990984119475
+    },
+    {
+      "scenario": "known_error",
+      "seed": 327758311,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.8610932267651606,
+          -0.08964777263030485
+        ],
+        [
+          0.9581766286268824,
+          -0.689682116540911
+        ]
+      ],
+      "sigma": [
+        [
+          0.6348196419287481,
+          -0.13272114076145233
+        ],
+        [
+          -0.13272114076145233,
+          0.2823387889376202
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 24.785089248683157,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.1581766286268823,
+        -0.08968211654091107
+      ],
+      "seconds": 0.10433847492095083
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1053562980,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.7961241541080469,
+          -0.354399099588414
+        ],
+        [
+          0.9140895117787456,
+          -0.5045284771858635
+        ]
+      ],
+      "sigma": [
+        [
+          0.6664787590156064,
+          -0.22982156943617513
+        ],
+        [
+          -0.22982156943617515,
+          0.5094033879869398
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 19.363784251287544,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.1140895117787456,
+        0.09547152281413651
+      ],
+      "seconds": 0.052292493055574596
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2543672895,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.5319687528190317,
+          0.08068524635895213
+        ],
+        [
+          0.6469735102252244,
+          -0.657882664414515
+        ]
+      ],
+      "sigma": [
+        [
+          0.723158258526452,
+          -0.22023170874130318
+        ],
+        [
+          -0.2202317087413032,
+          0.37406730142589856
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 32.129602423312804,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.15302648977477562,
+        -0.05788266441451506
+      ],
+      "seconds": 0.049453777028247714
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2415825461,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.44238939802431915,
+          -0.06431442174937284
+        ],
+        [
+          0.8294666275644414,
+          -0.5758888984732665
+        ]
+      ],
+      "sigma": [
+        [
+          0.5675876223502778,
+          -0.17698958305987575
+        ],
+        [
+          -0.17698958305987575,
+          0.4504771958536155
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 23.399089143490095,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.029466627564441406,
+        0.02411110152673346
+      ],
+      "seconds": 0.1135831979336217
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1507731648,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.1291452322446149,
+          -0.27666355323835173
+        ],
+        [
+          0.9455494442118798,
+          -0.5832437274254787
+        ]
+      ],
+      "sigma": [
+        [
+          0.9028547354663488,
+          -0.40896124616872165
+        ],
+        [
+          -0.40896124616872165,
+          0.5963286863825809
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 33.12016303455298,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.14554944421187976,
+        0.01675627257452128
+      ],
+      "seconds": 0.0672506169648841
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3916828814,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.7216554521856928,
+          -0.5102036975167623
+        ],
+        [
+          0.8053288631664546,
+          -0.7156966929772056
+        ]
+      ],
+      "sigma": [
+        [
+          0.5571220136563659,
+          -0.08622596017971541
+        ],
+        [
+          -0.08622596017971541,
+          0.23988955693125644
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.39828567428122,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.005328863166454534,
+        -0.11569669297720564
+      ],
+      "seconds": 0.05887874192558229
+    },
+    {
+      "scenario": "known_error",
+      "seed": 234397066,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.3513302530457851,
+          -0.34509129769998403
+        ],
+        [
+          0.422537498335775,
+          -0.49165793198706986
+        ]
+      ],
+      "sigma": [
+        [
+          0.9206346360198686,
+          -0.14862805543804095
+        ],
+        [
+          -0.14862805543804095,
+          0.49219956500246265
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 30.75374089049825,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        -0.37746250166422507,
+        0.10834206801293012
+      ],
+      "seconds": 0.10564844007603824
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1875010665,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.2624207266273421,
+          -0.21096486302872003
+        ],
+        [
+          0.7671832959964356,
+          -0.6500423621624717
+        ]
+      ],
+      "sigma": [
+        [
+          0.553691801295837,
+          -0.20319117208504264
+        ],
+        [
+          -0.20319117208504264,
+          0.32717714782730556
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.548074149819584,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.0328167040035644,
+        -0.05004236216247171
+      ],
+      "seconds": 0.06062783906236291
+    },
+    {
+      "scenario": "known_error",
+      "seed": 130911555,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.18422765362447432,
+          -0.4371218907189744
+        ],
+        [
+          0.5805137585183076,
+          -0.4570621469769161
+        ]
+      ],
+      "sigma": [
+        [
+          0.8282141197086239,
+          -0.2228111095799767
+        ],
+        [
+          -0.22281110957997668,
+          0.3296904043016393
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 37.69989953118442,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.2194862414816925,
+        0.14293785302308387
+      ],
+      "seconds": 0.10948844498489052
+    },
+    {
+      "scenario": "known_error",
+      "seed": 4168634352,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.03749667824922837,
+          0.027280412038489316
+        ],
+        [
+          0.8749812224252663,
+          -0.5147304389685285
+        ]
+      ],
+      "sigma": [
+        [
+          0.48893178465610754,
+          -0.0671031139890317
+        ],
+        [
+          -0.0671031139890317,
+          0.5632733230739936
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 16.053745514864314,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.07498122242526628,
+        0.08526956103147143
+      ],
+      "seconds": 0.04473852494265884
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2755982790,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.24535808903517684,
+          0.08240152656755019
+        ],
+        [
+          0.6844571488334783,
+          -0.6468787036086576
+        ]
+      ],
+      "sigma": [
+        [
+          0.7805953561639062,
+          -0.390390623126544
+        ],
+        [
+          -0.39039062312654393,
+          0.5123561355094658
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 38.60945446898263,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.11554285116652174,
+        -0.046878703608657646
+      ],
+      "seconds": 0.05496918992139399
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1606360436,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.3432354613040241,
+          -0.3081258929932289
+        ],
+        [
+          0.7653131949653306,
+          -0.738858268027882
+        ]
+      ],
+      "sigma": [
+        [
+          0.39455318059806244,
+          -0.12867878128382768
+        ],
+        [
+          -0.12867878128382768,
+          0.5898335005062753
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 31.634516285530832,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.03468680503466948,
+        -0.13885826802788204
+      ],
+      "seconds": 0.04652685602195561
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3502619643,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.4986447493642689,
+          -0.03911214780055746
+        ],
+        [
+          0.6388613116178933,
+          -0.47678307350092625
+        ]
+      ],
+      "sigma": [
+        [
+          0.66162148905904,
+          -0.25286023838871663
+        ],
+        [
+          -0.25286023838871663,
+          0.4697526732821153
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 24.941327281899294,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.16113868838210677,
+        0.12321692649907373
+      ],
+      "seconds": 0.09595561702735722
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2254285445,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.5928790681417012,
+          -0.2132864053044571
+        ],
+        [
+          0.8652940688437658,
+          -0.6202010420108321
+        ]
+      ],
+      "sigma": [
+        [
+          0.6490952529079815,
+          -0.05770011225402661
+        ],
+        [
+          -0.05770011225402661,
+          0.2759779088130334
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 24.379965322339846,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.06529406884376576,
+        -0.02020104201083217
+      ],
+      "seconds": 0.06461528490763158
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2261370011,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.15281904199926713,
+          -0.0932771013570228
+        ],
+        [
+          0.9813877719838318,
+          -0.5715174108827589
+        ]
+      ],
+      "sigma": [
+        [
+          0.8532099834320744,
+          -0.11553420868700717
+        ],
+        [
+          -0.11553420868700719,
+          0.24545823800455246
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 29.74292224472775,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.1813877719838317,
+        0.02848258911724111
+      ],
+      "seconds": 0.10009877802804112
+    },
+    {
+      "scenario": "known_error",
+      "seed": 515275293,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.0919923848494338,
+          -0.17419013911511957
+        ],
+        [
+          0.9801360663743214,
+          -0.5468645925980943
+        ]
+      ],
+      "sigma": [
+        [
+          0.8217521576317038,
+          -0.24729072905016652
+        ],
+        [
+          -0.24729072905016655,
+          0.326424975781214
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 36.15375253894205,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.18013606637432134,
+        0.0531354074019057
+      ],
+      "seconds": 0.05665492406114936
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2055197905,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.7220768081822929,
+          -0.31466740508501756
+        ],
+        [
+          0.8493272311405653,
+          -0.663598176616973
+        ]
+      ],
+      "sigma": [
+        [
+          0.6021932159276102,
+          -0.046772734391339645
+        ],
+        [
+          -0.046772734391339645,
+          0.3000073698803621
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 28.836803876089817,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.04932723114056525,
+        -0.06359817661697298
+      ],
+      "seconds": 0.044985477114096284
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2206404203,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.34032829062088715,
+          0.0899849958202856
+        ],
+        [
+          0.7010804667761907,
+          -0.6747081721894707
+        ]
+      ],
+      "sigma": [
+        [
+          0.586511802520215,
+          0.03067755385201988
+        ],
+        [
+          0.03067755385201988,
+          0.12064537772339991
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 33.647197161369405,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.09891953322380931,
+        -0.07470817218947068
+      ],
+      "seconds": 0.09280268591828644
+    },
+    {
+      "scenario": "known_error",
+      "seed": 782648132,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.05970248101390257,
+          -0.1314420284532019
+        ],
+        [
+          0.9598279972580767,
+          -0.7424582818915336
+        ]
+      ],
+      "sigma": [
+        [
+          0.802630340522958,
+          -0.07277349148334702
+        ],
+        [
+          -0.07277349148334704,
+          0.2647217760617621
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 36.659381260764505,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.15982799725807662,
+        -0.14245828189153364
+      ],
+      "seconds": 0.06525342504028231
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2299438021,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.01731262002347937,
+          -0.15472050908083998
+        ],
+        [
+          0.8910246366935707,
+          -0.5269673725860878
+        ]
+      ],
+      "sigma": [
+        [
+          0.8269504746460624,
+          -0.24587821424739048
+        ],
+        [
+          -0.24587821424739048,
+          0.3212219617295561
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 28.45712355271713,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.09102463669357064,
+        0.07303262741391214
+      ],
+      "seconds": 0.05171074892859906
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3561763090,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.047263995566566575,
+          -0.049633925248331566
+        ],
+        [
+          0.9677317065401645,
+          -0.6993372935835093
+        ]
+      ],
+      "sigma": [
+        [
+          0.6257453673665273,
+          -0.1185748086210725
+        ],
+        [
+          -0.1185748086210725,
+          0.3135488049335519
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.199594565068423,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.16773170654016445,
+        -0.09933729358350929
+      ],
+      "seconds": 0.14273494109511375
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2488664430,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.30650051970622855,
+          -0.3076875587991228
+        ],
+        [
+          0.9571727466755918,
+          -0.7488396762327991
+        ]
+      ],
+      "sigma": [
+        [
+          0.5466976856614215,
+          -0.13470728374650864
+        ],
+        [
+          -0.13470728374650864,
+          0.17143009987952562
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 36.939765707568405,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.15717274667559178,
+        -0.14883967623279915
+      ],
+      "seconds": 0.04973633599001914
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1662596267,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.11949569538565663,
+          -0.06961383839258498
+        ],
+        [
+          0.8166748585713229,
+          -0.5606470369483939
+        ]
+      ],
+      "sigma": [
+        [
+          0.5731339355666087,
+          -0.090868001582234
+        ],
+        [
+          -0.090868001582234,
+          0.20787121403244432
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 24.630013443546478,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.016674858571322893,
+        0.03935296305160607
+      ],
+      "seconds": 0.06989176501519978
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2805571474,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.8214768777930919,
+          -0.7301167284963406
+        ],
+        [
+          0.6338788693051272,
+          -0.5800757106740554
+        ]
+      ],
+      "sigma": [
+        [
+          0.8363933512028179,
+          -0.18511554169441802
+        ],
+        [
+          -0.18511554169441802,
+          0.47937303992006197
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 21.178024792479683,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.1661211306948729,
+        0.01992428932594459
+      ],
+      "seconds": 0.09242698701564223
+    },
+    {
+      "scenario": "known_error",
+      "seed": 548104805,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.22707415117286966,
+          0.06241918457142912
+        ],
+        [
+          0.8238601651489821,
+          -0.7052102317846248
+        ]
+      ],
+      "sigma": [
+        [
+          0.6852724857383093,
+          -0.3570499902650832
+        ],
+        [
+          -0.3570499902650832,
+          0.4038039220980024
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 46.66433453420233,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.023860165148982038,
+        -0.10521023178462485
+      ],
+      "seconds": 0.04274788696784526
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2319621258,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.31950966515619983,
+          0.37404736907387853
+        ],
+        [
+          0.7030011335375124,
+          -0.5244232418104108
+        ]
+      ],
+      "sigma": [
+        [
+          0.6655032471119925,
+          -0.10448240330022035
+        ],
+        [
+          -0.10448240330022035,
+          0.26304871413486686
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 31.58732117076932,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.09699886646248768,
+        0.0755767581895892
+      ],
+      "seconds": 0.10849749890621752
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1226727644,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.09411827983531855,
+          0.2562169227878097
+        ],
+        [
+          0.9130107432276121,
+          -0.8010479550133185
+        ]
+      ],
+      "sigma": [
+        [
+          0.8030511816125633,
+          -0.14323230406157683
+        ],
+        [
+          -0.14323230406157686,
+          0.5769094456781844
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 33.82331500280526,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.11301074322761206,
+        -0.2010479550133185
+      ],
+      "seconds": 0.09756933397147804
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3149489266,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.5415923460631513,
+          -0.30165244139812597
+        ],
+        [
+          0.6461080348439954,
+          -0.37556101730290015
+        ]
+      ],
+      "sigma": [
+        [
+          0.6206404674520548,
+          -0.09662449284394788
+        ],
+        [
+          -0.09662449284394786,
+          0.31785103794835917
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 20.908317191964738,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        -0.15389196515600467,
+        0.22443898269709983
+      ],
+      "seconds": 0.1416150339646265
+    },
+    {
+      "scenario": "known_error",
+      "seed": 158013973,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.2872289173394701,
+          -0.07156354579790737
+        ],
+        [
+          0.8683260545490499,
+          -0.5558227008158737
+        ]
+      ],
+      "sigma": [
+        [
+          0.600107205876763,
+          -0.17971792290548477
+        ],
+        [
+          -0.1797179229054848,
+          0.3437786149160948
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.6189983897679,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.06832605454904983,
+        0.04417729918412627
+      ],
+      "seconds": 0.10330777510534972
+    },
+    {
+      "scenario": "known_error",
+      "seed": 4105122999,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.24436192907408452,
+          0.3620319916863328
+        ],
+        [
+          0.8185044074488905,
+          -0.5253469175862924
+        ]
+      ],
+      "sigma": [
+        [
+          0.5789709016706754,
+          -0.016874627621817493
+        ],
+        [
+          -0.016874627621817493,
+          0.21821705999695062
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 26.636421060421238,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.01850440744889048,
+        0.0746530824137076
+      ],
+      "seconds": 0.08915631799027324
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3406216852,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.3675077439626039,
+          0.04505956479654573
+        ],
+        [
+          0.8076068355986515,
+          -0.670725523182913
+        ]
+      ],
+      "sigma": [
+        [
+          0.7076676458660357,
+          -0.11222227559377508
+        ],
+        [
+          -0.11222227559377507,
+          0.14182155513486142
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 38.481764262118936,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.007606835598651496,
+        -0.07072552318291303
+      ],
+      "seconds": 0.10065735899843276
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1208588706,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.39175609590709465,
+          -0.3319917669787755
+        ],
+        [
+          0.8949373043480731,
+          -0.767388939399211
+        ]
+      ],
+      "sigma": [
+        [
+          0.48676196170951325,
+          -0.2201180372022001
+        ],
+        [
+          -0.2201180372022001,
+          0.5449684174368374
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.562471781957253,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.09493730434807301,
+        -0.16738893939921107
+      ],
+      "seconds": 0.11886249505914748
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2714208041,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.28808979851478356,
+          -0.22395790765002138
+        ],
+        [
+          0.6561573452759886,
+          -0.48944566857660193
+        ]
+      ],
+      "sigma": [
+        [
+          0.619120521396783,
+          -0.1856781993656791
+        ],
+        [
+          -0.18567819936567911,
+          0.41406976168054993
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 25.611800755736795,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.14384265472401148,
+        0.11055433142339804
+      ],
+      "seconds": 0.10150725301355124
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3055053616,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.38607282786418057,
+          -0.08903132797660478
+        ],
+        [
+          0.7977263720600233,
+          -0.5254634058951242
+        ]
+      ],
+      "sigma": [
+        [
+          0.8443185482008387,
+          -0.25157644516818906
+        ],
+        [
+          -0.25157644516818906,
+          0.26856651874401494
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 35.47047457828884,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.0022736279399767634,
+        0.07453659410487579
+      ],
+      "seconds": 0.10035615705419332
+    },
+    {
+      "scenario": "known_error",
+      "seed": 1648939882,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.1240769601676212,
+          -0.20645732764845828
+        ],
+        [
+          0.7859856557018285,
+          -0.77796116150606
+        ]
+      ],
+      "sigma": [
+        [
+          0.8241339738516292,
+          -0.37905198918303495
+        ],
+        [
+          -0.37905198918303495,
+          0.748930023811046
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 31.716250296886383,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.0140143442981715,
+        -0.17796116150606
+      ],
+      "seconds": 0.09561886393930763
+    },
+    {
+      "scenario": "known_error",
+      "seed": 4294853429,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.06718005972763227,
+          0.42572161111135043
+        ],
+        [
+          0.7627281127791822,
+          -0.4843102163329717
+        ]
+      ],
+      "sigma": [
+        [
+          0.7051069930872873,
+          -0.4372335665644612
+        ],
+        [
+          -0.4372335665644612,
+          0.5200977547068509
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 41.13838684820974,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.03727188722081787,
+        0.11568978366702826
+      ],
+      "seconds": 0.10878187592606992
+    },
+    {
+      "scenario": "known_error",
+      "seed": 354570428,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.12887000292394302,
+          0.06482640451667897
+        ],
+        [
+          0.8544509684882127,
+          -0.5601717131176167
+        ]
+      ],
+      "sigma": [
+        [
+          0.7231368868529443,
+          -0.13843161036452978
+        ],
+        [
+          -0.13843161036452978,
+          0.2985819781491195
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 27.976425727684365,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.054450968488212625,
+        0.03982828688238327
+      ],
+      "seconds": 0.09598127088975161
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3882123036,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.07981450757312336,
+          0.24910257096590296
+        ],
+        [
+          0.6780921166734236,
+          -0.7312705447650998
+        ]
+      ],
+      "sigma": [
+        [
+          0.7254851045771151,
+          -0.041664407590536016
+        ],
+        [
+          -0.041664407590536016,
+          0.5161805568732617
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 12.00366205422072,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.12190788332657643,
+        -0.1312705447650998
+      ],
+      "seconds": 0.10337670997250825
+    },
+    {
+      "scenario": "known_error",
+      "seed": 961291966,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.34657369310907554,
+          -0.15647996961828714
+        ],
+        [
+          0.8814152632364305,
+          -0.638858451930586
+        ]
+      ],
+      "sigma": [
+        [
+          0.7139322036598387,
+          -0.07607826015283439
+        ],
+        [
+          -0.07607826015283439,
+          0.31472728356627605
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 17.8119616423891,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.08141526323643045,
+        -0.03885845193058601
+      ],
+      "seconds": 0.09626181598287076
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3172161464,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.20094872598537405,
+          0.4387641794797628
+        ],
+        [
+          0.838180199197142,
+          -0.73176680317753
+        ]
+      ],
+      "sigma": [
+        [
+          0.7944958950810531,
+          -0.4487681688709785
+        ],
+        [
+          -0.4487681688709784,
+          0.40491077357313243
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 52.64736977624508,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.038180199197141995,
+        -0.13176680317752998
+      ],
+      "seconds": 0.10414099495392293
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3242704457,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.4391217564066767,
+          -0.14680459814196725
+        ],
+        [
+          0.7887061824580167,
+          -0.6348010880994354
+        ]
+      ],
+      "sigma": [
+        [
+          0.5937767482367526,
+          -0.2506837020662951
+        ],
+        [
+          -0.2506837020662951,
+          0.49997867163247806
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 37.97888046794281,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.011293817541983331,
+        -0.034801088099435384
+      ],
+      "seconds": 0.09915582602843642
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2164186870,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.6099897081786305,
+          -0.3089358230248201
+        ],
+        [
+          0.8317627605078172,
+          -0.585229409234555
+        ]
+      ],
+      "sigma": [
+        [
+          1.1386698731666665,
+          -0.18930164976908087
+        ],
+        [
+          -0.18930164976908087,
+          0.28493625389875493
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 32.54121551482505,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.03176276050781712,
+        0.014770590765444958
+      ],
+      "seconds": 0.12151892809197307
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2587037489,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.08956623344041437,
+          0.031994077054203526
+        ],
+        [
+          0.7758780503945529,
+          -0.6816689165771392
+        ]
+      ],
+      "sigma": [
+        [
+          0.48255253295822226,
+          -0.06304290155433794
+        ],
+        [
+          -0.06304290155433794,
+          0.2880562085935765
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 20.81452530953948,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.024121949605447113,
+        -0.08166891657713926
+      ],
+      "seconds": 0.11518998991232365
+    },
+    {
+      "scenario": "known_error",
+      "seed": 4184357027,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.3086437575445072,
+          0.28520436093637735
+        ],
+        [
+          0.9150053279878941,
+          -0.612187119139991
+        ]
+      ],
+      "sigma": [
+        [
+          0.6714705283826674,
+          -0.060365714102622155
+        ],
+        [
+          -0.06036571410262216,
+          0.4277378638322164
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 33.18028265737349,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.11500532798789409,
+        -0.012187119139991043
+      ],
+      "seconds": 0.09147619898431003
+    },
+    {
+      "scenario": "known_error",
+      "seed": 125840446,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.460717506077341,
+          -0.24190937810517202
+        ],
+        [
+          0.7639149266145275,
+          -0.6955721570883003
+        ]
+      ],
+      "sigma": [
+        [
+          0.4405689820908778,
+          -0.24597427458242233
+        ],
+        [
+          -0.24597427458242235,
+          0.38453279534688356
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 49.606088806787,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.03608507338547251,
+        -0.09557215708830036
+      ],
+      "seconds": 0.0981925199739635
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2175253247,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.36437089202069395,
+          -0.3485123316977226
+        ],
+        [
+          0.7991734650375502,
+          -0.5103482141550721
+        ]
+      ],
+      "sigma": [
+        [
+          0.7408876056339413,
+          -0.21951031979900923
+        ],
+        [
+          -0.21951031979900926,
+          0.6311477188731409
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 23.946102983131148,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.0008265349624498874,
+        0.08965178584492783
+      ],
+      "seconds": 0.09928153199143708
+    },
+    {
+      "scenario": "known_error",
+      "seed": 712861615,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.5630486320125252,
+          -0.09012301530853402
+        ],
+        [
+          0.8770695326689969,
+          -0.688921290019167
+        ]
+      ],
+      "sigma": [
+        [
+          0.6510282355421961,
+          -0.27136377353334046
+        ],
+        [
+          -0.27136377353334046,
+          0.26397832760850526
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 45.646417051148504,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.07706953266899685,
+        -0.08892129001916704
+      ],
+      "seconds": 0.09640254999976605
+    },
+    {
+      "scenario": "known_error",
+      "seed": 4091179121,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.3818285056734216,
+          -0.43328348335844385
+        ],
+        [
+          0.9653061919760814,
+          -0.45109564467647434
+        ]
+      ],
+      "sigma": [
+        [
+          0.5566451832023219,
+          -0.09369753416163305
+        ],
+        [
+          -0.09369753416163304,
+          0.23627788054958132
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 20.759986931227488,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.16530619197608132,
+        0.14890435532352564
+      ],
+      "seconds": 0.09310761606320739
+    },
+    {
+      "scenario": "known_error",
+      "seed": 440715626,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.722425737632104,
+          -0.35656768486493834
+        ],
+        [
+          0.7217602592241736,
+          -0.6249239332593743
+        ]
+      ],
+      "sigma": [
+        [
+          0.44277708950321304,
+          -0.30599356160474833
+        ],
+        [
+          -0.30599356160474833,
+          0.46668894708348735
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 49.65607050625801,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.0782397407758264,
+        -0.024923933259374365
+      ],
+      "seconds": 0.09800897701643407
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3835336946,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.04095269788151514,
+          -0.1693584255941174
+        ],
+        [
+          0.6049756190333204,
+          -0.4889280530121273
+        ]
+      ],
+      "sigma": [
+        [
+          0.5330461490922542,
+          -0.0034906792637378974
+        ],
+        [
+          -0.0034906792637378974,
+          0.29291852572747223
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 16.979980471280598,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.19502438096667962,
+        0.1110719469878727
+      ],
+      "seconds": 0.0907042819308117
+    },
+    {
+      "scenario": "known_error",
+      "seed": 373716772,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.34803102754665033,
+          0.07440082591562501
+        ],
+        [
+          0.7361192857546797,
+          -0.6821281891936859
+        ]
+      ],
+      "sigma": [
+        [
+          0.5484800240386111,
+          0.011392373280431549
+        ],
+        [
+          0.011392373280431549,
+          0.09186835253613922
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 35.65177640642218,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.06388071424532038,
+        -0.08212818919368592
+      ],
+      "seconds": 0.09405716403853148
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2501917931,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.026128167129153047,
+          -0.2256364657575357
+        ],
+        [
+          0.6708199450412659,
+          -0.5091930238064791
+        ]
+      ],
+      "sigma": [
+        [
+          1.1023077570411448,
+          -0.27338654680837776
+        ],
+        [
+          -0.27338654680837776,
+          0.40587520141343475
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 31.20792226340392,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.1291800549587342,
+        0.09080697619352085
+      ],
+      "seconds": 0.09326592599973083
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2864970525,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.1841494580697153,
+          0.12033589170325822
+        ],
+        [
+          0.7804534205843358,
+          -0.5573047233746224
+        ]
+      ],
+      "sigma": [
+        [
+          0.6939204889623789,
+          -0.17779558582938676
+        ],
+        [
+          -0.17779558582938673,
+          0.3490153974529875
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 28.482133456430027,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.01954657941566429,
+        0.04269527662537753
+      ],
+      "seconds": 0.0926781699527055
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3071272119,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.16523146928499516,
+          0.25195639026906796
+        ],
+        [
+          0.84552312959792,
+          -0.5897891843478488
+        ]
+      ],
+      "sigma": [
+        [
+          0.7964094627956875,
+          -0.23138827688675984
+        ],
+        [
+          -0.23138827688675984,
+          0.5413967072924558
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 24.677838304825453,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.04552312959791993,
+        0.010210815652151206
+      ],
+      "seconds": 0.0931159290485084
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3723925188,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.41250152095033704,
+          0.046857440534112234
+        ],
+        [
+          0.7684433284411258,
+          -0.47373871831402126
+        ]
+      ],
+      "sigma": [
+        [
+          0.3232679164918417,
+          -0.10007126632406989
+        ],
+        [
+          -0.10007126632406989,
+          0.2571293779162877
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 18.179601607994325,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.031556671558874205,
+        0.12626128168597872
+      ],
+      "seconds": 0.09323709597811103
+    },
+    {
+      "scenario": "known_error",
+      "seed": 2246310472,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.6103274243458338,
+          -0.22672123847594514
+        ],
+        [
+          0.8205262635311232,
+          -0.2546213794063078
+        ]
+      ],
+      "sigma": [
+        [
+          0.6544940601662,
+          -0.06737844194371621
+        ],
+        [
+          -0.06737844194371623,
+          0.2757353172152045
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 23.152492388285513,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        0.02052626353112319,
+        0.3453786205936922
+      ],
+      "seconds": 0.09053939394652843
+    },
+    {
+      "scenario": "known_error",
+      "seed": 744312595,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          -0.02598381762158174,
+          -0.11978827043469412
+        ],
+        [
+          0.9977105157628824,
+          -0.5734963178250738
+        ]
+      ],
+      "sigma": [
+        [
+          0.6827793540651188,
+          -0.12800793699413449
+        ],
+        [
+          -0.1280079369941345,
+          0.3814941967856846
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 26.709573291844944,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.19771051576288234,
+        0.026503682174926158
+      ],
+      "seconds": 0.09414627298247069
+    },
+    {
+      "scenario": "known_error",
+      "seed": 3156402538,
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "lambda_": 0.7,
+      "coefficients": [
+        [
+          0.6017052608325897,
+          -0.014466005603409183
+        ],
+        [
+          0.6034050098430213,
+          -0.7286175655850733
+        ]
+      ],
+      "sigma": [
+        [
+          0.6470747151628722,
+          -0.23592949906091695
+        ],
+        [
+          -0.23592949906091695,
+          0.3212986243461732
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 41.487050323830836,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.1965949901569788,
+        -0.1286175655850733
+      ],
+      "seconds": 0.09251120802946389
+    }
+  ]
+}

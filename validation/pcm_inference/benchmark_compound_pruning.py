@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 import toytree
-from toytree.pcm.src.traits._ctmc_pruning import CTMCPruning
+from toytree.pcm.src.discrete._ctmc_pruning import CTMCPruning
 from validation.pcm_inference.run_validation import ROOT, provenance, write_json
 
 

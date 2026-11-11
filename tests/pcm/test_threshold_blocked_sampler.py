@@ -11,11 +11,11 @@ from scipy.stats import norm
 
 import toytree
 from tests.pcm.test_threshold_execution import assert_identical, fit_case
-from toytree.pcm.src.traits._threshold_model import (
+from toytree.pcm.src.threshold._threshold_model import (
     ThresholdTreeModel,
     cuts_from_log_gaps,
 )
-from toytree.pcm.src.traits._threshold_sampler import (
+from toytree.pcm.src.threshold._threshold_sampler import (
     TruncatedNormal,
     _joint_shift,
     _scale_candidate,
@@ -238,7 +238,7 @@ def test_blocked_reconstruction_can_fit_directly():
 
 def test_one_joint_step_preserves_independently_generated_prior():
     """Check joint stationary moments across independent draws, including two gaps."""
-    from toytree.pcm.src.traits._threshold_sampler import _joint_moves
+    from toytree.pcm.src.threshold._threshold_sampler import _joint_moves
 
     tree = toytree.tree("(a:.3,b:.7);")
     model = ThresholdTreeModel(tree, pd.Series(dtype=float), 4)

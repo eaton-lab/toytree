@@ -10,7 +10,7 @@ from scipy.optimize import minimize
 from scipy.stats import multivariate_normal
 
 import toytree
-from toytree.pcm.src.traits.fit_multivariate_continuous_ml import (
+from toytree.pcm.src.continuous.fit_multivariate_continuous_ml import (
     MultivariateGaussianModel,
 )
 from toytree.utils import ToytreeError

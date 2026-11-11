@@ -8,10 +8,10 @@ import pytest
 
 import toytree
 from tests.pcm.test_threshold_execution import assert_identical, fit_case
-from toytree.pcm.src.traits import _threshold_sampler as kernel
+from toytree.pcm.src.threshold import _threshold_sampler as kernel
 from toytree.utils import ToytreeError
 
-module = importlib.import_module("toytree.pcm.src.traits.fit_discrete_threshold_mcmc")
+module = importlib.import_module("toytree.pcm.src.threshold.fit_discrete_threshold_mcmc")
 
 
 def test_budget_extensions_equal_one_uninterrupted_chain(tmp_path):

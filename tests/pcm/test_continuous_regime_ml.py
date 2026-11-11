@@ -7,7 +7,7 @@ from scipy.optimize import minimize
 from scipy.stats import multivariate_normal
 
 import toytree
-from toytree.pcm.src.traits.fit_continuous_regime_ml import RegimeGaussianModel
+from toytree.pcm.src.continuous.fit_continuous_regime_ml import RegimeGaussianModel
 from toytree.utils import ToytreeError
 
 
@@ -328,7 +328,7 @@ def test_zero_diffusion_boundary_with_observation_error(example):
 
 def test_tip_only_covariance_during_fitting(example, monkeypatch):
     """Fitting never allocates the all-node covariance needed by reconstruction."""
-    from toytree.pcm.src.traits._gaussian_tree import ScalarGaussianTree
+    from toytree.pcm.src.continuous._gaussian_tree import ScalarGaussianTree
 
     tree, y, regime = example
     original = ScalarGaussianTree.covariance

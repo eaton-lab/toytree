@@ -6,7 +6,7 @@ import pytest
 from scipy.stats import multivariate_normal, norm
 
 import toytree
-from toytree.pcm.src.traits._threshold_ou_model import OUThresholdTreeModel, affine_ou
+from toytree.pcm.src.threshold._threshold_ou_model import OUThresholdTreeModel, affine_ou
 from toytree.utils import ToytreeError
 
 

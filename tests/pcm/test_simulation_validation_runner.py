@@ -247,7 +247,7 @@ def test_documentation_is_excluded_from_source_provenance():
     module = runner.load_suite("threshold")
     paths = runner.source_provenance(module)
     assert all(not p.startswith("docs/") for p in paths)
-    assert "toytree/pcm/src/sim/sim_discrete_threshold.py" in paths
+    assert "toytree/pcm/src/simulation/sim_discrete_threshold.py" in paths
 
 
 def test_unused_invalid_production_draft_is_conservatively_fingerprinted(fixture):

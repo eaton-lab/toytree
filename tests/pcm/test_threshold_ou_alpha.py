@@ -7,7 +7,7 @@ import pytest
 from scipy.stats import norm
 
 from tests.pcm.test_threshold_ou_joint_moves import make_case
-from toytree.pcm.src.traits._threshold_ou_alpha import (
+from toytree.pcm.src.threshold._threshold_ou_alpha import (
     transport_innovations,
     update_joint_alpha,
 )

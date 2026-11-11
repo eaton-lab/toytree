@@ -311,3 +311,72 @@ def test_explicit_integer_formatting_and_large_integer_auto():
     )
     assert restored[0].x == 12000
     assert type(restored[0].x) is int
+
+
+@pytest.mark.parametrize("method", ["hidden-ctmc", "threshold"])
+@pytest.mark.parametrize("integer_labels", [False, True])
+@pytest.mark.parametrize("inplace", [False, True])
+@pytest.mark.parametrize("nexus", [False, True])
+def test_pcm_posterior_metadata_roundtrips(
+    tmp_path, method, integer_labels, inplace, nexus
+):
+    """Public PCM outputs retain exact values, label order and notes over cycles."""
+    tree = toytree.tree("((a:.3,b:.7):.4,c:1.2);")
+    labels = (9, 2, 7) if integer_labels else ("01", "1", "absent;|β")
+    labels = labels[:2] if method == "hidden-ctmc" else labels
+    tree.set_node_data(
+        "trait", {0: labels[0], 1: labels[-1], 2: labels[0]},
+        metadata={"state_labels": labels}, inplace=True,
+    )
+    if method == "hidden-ctmc":
+        hidden = ("slow;|β", "fast")
+        result = tree.pcm.infer_ancestral_states_discrete_hidden_ctmc(
+            "trait", 2, model="ARD", hidden_model="ARD",
+            state_labels=labels, hidden_names=hidden,
+            fixed_rates=np.array([
+                [0, .3, .2, 0], [.1, 0, 0, .8],
+                [.4, 0, 0, .3], [0, .9, .1, 0],
+            ]),
+            inplace=inplace,
+        )
+        expected_notes = {
+            "compound_states": [
+                [state, regime] for state in labels for regime in hidden
+            ],
+        }
+        notes_feature = "trait_joint_posterior"
+    else:
+        result = tree.pcm.infer_ancestral_states_discrete_threshold(
+            "trait", 3, state_labels=labels, thresholds=[0, 1],
+            nchains=2, nsteps=40, burnin=10, seed=8, inplace=inplace,
+        )
+        expected_notes = {"component_labels": list(labels)}
+        notes_feature = "trait_anc_mcse"
+    if not inplace:
+        assert all(feature not in tree.features for feature in result["data"])
+        tree.set_node_data_from_dataframe(result["data"], inplace=True)
+    assert tree.feature_metadata[notes_feature]["notes"] == expected_notes
+    returned_metadata = result["data"].attrs["feature_metadata"]
+    assert returned_metadata[notes_feature]["notes"] == expected_notes
+    assert tree.feature_metadata["trait_anc_posterior"]["state_labels"] == labels
+    for column in result["data"]:
+        for idx, expected in result["data"][column].items():
+            assert pack(getattr(tree[idx], column)) == pack(expected)
+    # Duplicate and empty names cannot hide an index/order mismatch.
+    tree.set_node_data(
+        "name", {i: "duplicate" if i % 2 else "" for i in range(tree.nnodes)},
+        inplace=True,
+    )
+    features = sorted(set(tree.features) - {"idx", "height"})
+    path = tmp_path / ("posterior.nex" if nexus else "posterior.nwk")
+    for cycle in range(2):
+        text = tree.write(features=features, include_metadata=True, nexus=nexus)
+        tree.write(path, features=features, include_metadata=True, nexus=nexus)
+        assert path.read_text() == text
+        for parsed in (toytree.tree(text), toytree.tree(path), toytree.mtree(text)[0]):
+            assert_tree(parsed, tree, features)
+            rewritten = parsed.write(
+                features=features, include_metadata=True, nexus=nexus,
+            )
+            assert rewritten == text
+        tree = toytree.tree(path)

@@ -11,8 +11,8 @@ not an arbitrary reordering of the original Gibbs conditionals.
 
 import numpy as np
 
-from toytree.pcm.src.traits._threshold_model import cuts_from_log_gaps
-from toytree.pcm.src.traits._threshold_probabilities import log_normal_interval
+from toytree.pcm.src.threshold._threshold_model import cuts_from_log_gaps
+from toytree.pcm.src.threshold._threshold_probabilities import log_normal_interval
 from toytree.utils import ToytreeError
 
 VERSION = "terminal-slice-v1"

@@ -7,7 +7,7 @@ from scipy.optimize import minimize
 from scipy.stats import multivariate_normal
 
 import toytree
-from toytree.pcm.src.traits._multivariate_gaussian import (
+from toytree.pcm.src.continuous._multivariate_gaussian import (
     GaussianTreeGeometry,
     brownian_log_likelihood,
     condition_brownian,

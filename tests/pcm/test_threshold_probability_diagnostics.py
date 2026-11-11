@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import (
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import (
     _summarize_block,
     _summarize_probability_block,
 )

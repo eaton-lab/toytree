@@ -7,7 +7,7 @@ from scipy.linalg import block_diag
 from scipy.stats import multivariate_normal
 
 import toytree
-from toytree.pcm.src.traits._multivariate_gaussian import (
+from toytree.pcm.src.continuous._multivariate_gaussian import (
     GaussianTreeGeometry,
     ou_covariance_blocks,
     profile_separable,
@@ -190,7 +190,7 @@ def test_ou_conditional_blocks_and_fixed_rate_density_against_dense_reference(
     """Check fitted linear means and ASR using independent edge-integrated moments."""
     import pandas as pd
 
-    from toytree.pcm.src.traits.fit_multivariate_continuous_ml import (
+    from toytree.pcm.src.continuous.fit_multivariate_continuous_ml import (
         MultivariateGaussianModel,
     )
 
@@ -261,7 +261,7 @@ def test_fixed_root_near_bm_optima_preserve_finite_drift():
     """Retain finite drift from tiny OU weights and huge fitted optima."""
     import pandas as pd
 
-    from toytree.pcm.src.traits.fit_multivariate_continuous_ml import (
+    from toytree.pcm.src.continuous.fit_multivariate_continuous_ml import (
         MultivariateGaussianModel,
     )
 
@@ -301,7 +301,7 @@ def test_scalar_ou_explicit_bounds_rank_and_inactive_optima():
     """An exact zero-alpha fixed-root candidate has no estimable optimum."""
     import pandas as pd
 
-    from toytree.pcm.src.traits.fit_multivariate_continuous_ml import (
+    from toytree.pcm.src.continuous.fit_multivariate_continuous_ml import (
         MultivariateGaussianModel,
     )
 
@@ -413,7 +413,7 @@ def test_diagonal_ou_reduces_to_independent_traits_at_diagonal_diffusion():
     """A fixed diagonal R factorizes likelihood and all conditional node blocks."""
     import pandas as pd
 
-    from toytree.pcm.src.traits.fit_multivariate_continuous_ml import (
+    from toytree.pcm.src.continuous.fit_multivariate_continuous_ml import (
         MultivariateGaussianModel,
     )
 

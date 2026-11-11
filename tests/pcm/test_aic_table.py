@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits.aic_table import PCMModelResult
+from toytree.pcm.src._shared.aic_table import PCMModelResult
 from toytree.utils import ToytreeError
 
 

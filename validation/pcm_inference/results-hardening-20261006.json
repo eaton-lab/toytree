@@ -1,0 +1,63 @@
+{
+  "checkpoint": "ae43cf9",
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "pandas": "2.2.2",
+  "toytree": "3.1.0.dev1",
+  "baseline_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /home/deren/miniconda3/envs/toytree-dev/bin/python -m pytest -q",
+  "focused_command": "python -m pytest -q tests/pcm/test_threshold_rare_root_probabilities.py tests/pcm/test_threshold_root_probabilities.py tests/pcm/test_threshold_probability_diagnostics.py",
+  "focused_result": {
+    "passed": 45
+  },
+  "production_changes": false,
+  "documentation": {
+    "build": "passed; isolated relative docs/site paths (absolute docs_dir triggered a Zensical path panic on the first attempt)",
+    "notebook": "32 existing cells preserved exactly; four new comparison cells executed using freshly fitted BM/OU arrays",
+    "responsive": [
+      {
+        "viewport": 1280,
+        "document_width": 1265,
+        "math_errors": 0,
+        "tables": 10
+      },
+      {
+        "viewport": 700,
+        "document_width": 685,
+        "math_errors": 0,
+        "tables": 10
+      },
+      {
+        "viewport": 390,
+        "document_width": 375,
+        "math_errors": 0,
+        "tables": 10
+      }
+    ],
+    "visual_review": "Comparison table legible on desktop; table and code horizontal scrolling contained on phone; no page-width overflow.",
+    "links": {
+      "checked": 344,
+      "errors": []
+    }
+  },
+  "audit_limitations": "Original historical root-study draw caches are unavailable. Saved summary classifications and independent numerical references were audited; historical draw-level causes are not established.",
+  "reports": [
+    "results-threshold-warning-audit.json",
+    "results-threshold-bm-ou-tutorial.json"
+  ],
+  "date": "2026-10-06",
+  "baseline": {
+    "passed": 3239,
+    "failed": 1,
+    "skipped": 12,
+    "deselected": 212,
+    "warnings": 2,
+    "seconds": 1698.72,
+    "failure": "tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge",
+    "detail": "Expected gamma 0.51; received 0.49. Previously documented hash-sensitive network-parser failure. Production sources and network tests match ae43cf9; no PCM failures.",
+    "collection": "Full baseline collected before the 12 new rare-root checks were added. The 45-test focused run includes those 12 and 33 existing root/probability checks."
+  },
+  "baseline_log_sha256": "57be44c9b80bfad352b276d8c1f147aa4436ecf3dfef1e2be5c4a3e28392509f",
+  "lint": "ruff check passed for both new Python files",
+  "whitespace": "git diff --check passed"
+}

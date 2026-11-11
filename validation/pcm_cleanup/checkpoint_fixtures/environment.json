@@ -1,0 +1,10 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "pandas": "2.2.2",
+  "torch": "2.14.1+cpu",
+  "pyro-ppl": "1.9.2",
+  "machine": "x86_64",
+  "system": "Linux"
+}

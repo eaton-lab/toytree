@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from toytree.pcm.src.traits._threshold_model import cuts_from_log_gaps
+from toytree.pcm.src.threshold._threshold_model import cuts_from_log_gaps
 from validation.pcm_inference.compare_threshold_samplers import clean
 from validation.pcm_inference.research.threshold import (
     _threshold_pruning_sampler as sampler,

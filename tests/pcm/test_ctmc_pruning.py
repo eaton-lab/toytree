@@ -7,7 +7,7 @@ import pytest
 from scipy.linalg import expm
 
 import toytree
-from toytree.pcm.src.traits._ctmc_pruning import CTMCPruning, transition_matrix
+from toytree.pcm.src.discrete._ctmc_pruning import CTMCPruning, transition_matrix
 from toytree.utils import ToytreeError
 
 

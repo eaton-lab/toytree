@@ -1,0 +1,1121 @@
+{
+  "design": "12 prior-predictive datasets; 2 chains, 200 warmup, 300 retained each; exploratory ranks retain autocorrelation",
+  "records": [
+    {
+      "rep": 0,
+      "truth": [
+        -0.29712235037319645,
+        1.1642968046932403,
+        0.2151735774992317,
+        0.16974947883710567
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.21833333333333332,
+        0.82,
+        0.15,
+        0.16666666666666666
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0096227991524294,
+          "ess_bulk": 254.65557785406682,
+          "ess_tail": 270.523437223845,
+          "ess_mean": 235.18706900611792,
+          "mcse_mean": 0.0081641547240894
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.002558865628685,
+          "ess_bulk": 398.54878825669635,
+          "ess_tail": 403.3119767062598,
+          "ess_mean": 396.78607278060275,
+          "mcse_mean": 0.00786137828468747
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 0.9991777716012105,
+          "ess_bulk": 312.2610964957348,
+          "ess_tail": 329.3271131040432,
+          "ess_mean": 311.22813723351453,
+          "mcse_mean": 0.004468898709447426
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 0.9997334457220328,
+          "ess_bulk": 291.7680141444942,
+          "ess_tail": 297.0965633088417,
+          "ess_mean": 301.1251514018104,
+          "mcse_mean": 0.016177591193270942
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 5001979028686357245,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 5501,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9933333333333333,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 25.334436071992968
+        },
+        {
+          "chain": 1,
+          "seed": 970328474216226320,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 5208,
+          "divergences": [],
+          "max_depth_observed": 5,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 23.81864851199498
+        }
+      ]
+    },
+    {
+      "rep": 1,
+      "truth": [
+        1.3710843440017921,
+        -1.7052798685291546,
+        2.2675399801036904,
+        0.3042350950194024
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.5933333333333334,
+        0.03166666666666667,
+        0.38333333333333336,
+        0.61
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0005337675019628,
+          "ess_bulk": 420.06647451936993,
+          "ess_tail": 458.0495581459832,
+          "ess_mean": 413.9449047261746,
+          "mcse_mean": 0.03721782809108358
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 0.9994819541160695,
+          "ess_bulk": 618.2924832657656,
+          "ess_tail": 312.92768745628535,
+          "ess_mean": 605.0477793166117,
+          "mcse_mean": 0.03184042472069308
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 0.9985226663603034,
+          "ess_bulk": 460.80410004691964,
+          "ess_tail": 485.3177619739272,
+          "ess_mean": 479.67562773940983,
+          "mcse_mean": 0.01823695188412741
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 0.9986739541581124,
+          "ess_bulk": 392.36525163819925,
+          "ess_tail": 193.27977562958705,
+          "ess_mean": 462.48407245272847,
+          "mcse_mean": 0.010249822385338047
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 5225780508200738057,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 5145,
+          "divergences": [],
+          "max_depth_observed": 5,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 9.576202198993997
+        },
+        {
+          "chain": 1,
+          "seed": 7814989095914871634,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 5120,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9933333333333333,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 11.627677605996723
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "truth": [
+        -0.49753214633899734,
+        1.5391573303033075,
+        0.6419357196835528,
+        0.8587974644846132
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.04,
+        0.78,
+        0.865,
+        0.9516666666666667
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0037933644481802,
+          "ess_bulk": 509.8261173055004,
+          "ess_tail": 325.9157856007317,
+          "ess_mean": 452.81571298501444,
+          "mcse_mean": 0.008413322089519783
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.009396834210102,
+          "ess_bulk": 537.3073640895918,
+          "ess_tail": 350.50919088279915,
+          "ess_mean": 510.05270551686255,
+          "mcse_mean": 0.012866319145484868
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 1.003109164125335,
+          "ess_bulk": 396.1102839432675,
+          "ess_tail": 424.9746524747152,
+          "ess_mean": 391.5667696691933,
+          "mcse_mean": 0.006749921624348195
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.0033719241424144,
+          "ess_bulk": 462.7478843371968,
+          "ess_tail": 389.5455217473275,
+          "ess_mean": 498.33508865049606,
+          "mcse_mean": 0.011299636363858223
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 1469993673523942463,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4100,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9866666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 6.410105805000057
+        },
+        {
+          "chain": 1,
+          "seed": 622293224620551525,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4594,
+          "divergences": [],
+          "max_depth_observed": 6,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 10.16054434099351
+        }
+      ]
+    },
+    {
+      "rep": 3,
+      "truth": [
+        -0.06416932686125468,
+        -1.3798154080291076,
+        0.3989093895673367,
+        0.7189002361814212
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.42,
+        0.12333333333333334,
+        0.085,
+        0.6816666666666666
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0044937898781676,
+          "ess_bulk": 386.361377163168,
+          "ess_tail": 281.6894123735172,
+          "ess_mean": 369.86082445146656,
+          "mcse_mean": 0.012002247527193942
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.0026493564340695,
+          "ess_bulk": 421.01879978066364,
+          "ess_tail": 349.92616814191524,
+          "ess_mean": 391.339019752483,
+          "mcse_mean": 0.01559615667535415
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 1.00134034783076,
+          "ess_bulk": 295.51472216731617,
+          "ess_tail": 396.9772343090154,
+          "ess_mean": 274.6649167582001,
+          "mcse_mean": 0.009011979989385566
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.004937497531609,
+          "ess_bulk": 321.873541415237,
+          "ess_tail": 282.8189679057478,
+          "ess_mean": 344.74556928852314,
+          "mcse_mean": 0.014549814044224462
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 1651110987636092373,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 5139,
+          "divergences": [],
+          "max_depth_observed": 5,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 11.453899080996052
+        },
+        {
+          "chain": 1,
+          "seed": 11611906548145824883,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4733,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 8.268586424004752
+        }
+      ]
+    },
+    {
+      "rep": 4,
+      "truth": [
+        -0.3431242842623546,
+        -0.29549959658445046,
+        1.299361486575362,
+        0.8739525505164587
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.9866666666666667,
+        0.5433333333333333,
+        0.7716666666666666,
+        0.8766666666666667
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0091405927085104,
+          "ess_bulk": 309.47502828680655,
+          "ess_tail": 250.29207799262883,
+          "ess_mean": 297.7612568985784,
+          "mcse_mean": 0.02346830350573614
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.0014040701523377,
+          "ess_bulk": 467.9862583258392,
+          "ess_tail": 301.5413030669187,
+          "ess_mean": 459.4781914031074,
+          "mcse_mean": 0.025606928397636217
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 1.0073195080675106,
+          "ess_bulk": 418.2893746360843,
+          "ess_tail": 439.79136935148006,
+          "ess_mean": 414.7783225893193,
+          "mcse_mean": 0.012917097750517255
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.0003249022649536,
+          "ess_bulk": 508.24033539064794,
+          "ess_tail": 423.37016695725083,
+          "ess_mean": 493.19635368263835,
+          "mcse_mean": 0.013174643268437598
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 13877536979772937796,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4287,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9966666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 19.502056965997326
+        },
+        {
+          "chain": 1,
+          "seed": 4599384135978998632,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 5037,
+          "divergences": [],
+          "max_depth_observed": 5,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 25.4430129960092
+        }
+      ]
+    },
+    {
+      "rep": 5,
+      "truth": [
+        1.591182138714737,
+        0.6609396316345664,
+        0.8035814194004938,
+        0.9205708789511463
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.38166666666666665,
+        0.03666666666666667,
+        0.875,
+        0.8316666666666667
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.003712062914972,
+          "ess_bulk": 481.07765578591227,
+          "ess_tail": 347.3461474089641,
+          "ess_mean": 446.2677971663782,
+          "mcse_mean": 0.012484426194413957
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.0066406540369204,
+          "ess_bulk": 629.6074834347962,
+          "ess_tail": 300.9250305295622,
+          "ess_mean": 617.3453948682502,
+          "mcse_mean": 0.013335738779545067
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 1.002583116346528,
+          "ess_bulk": 513.4559511850376,
+          "ess_tail": 451.9593433488378,
+          "ess_mean": 512.295478731835,
+          "mcse_mean": 0.006873481784563184
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.0024918508984673,
+          "ess_bulk": 383.3226908907302,
+          "ess_tail": 311.5832859755033,
+          "ess_mean": 360.53780694430225,
+          "mcse_mean": 0.013097429319947566
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 33720202991908406,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 3901,
+          "divergences": [],
+          "max_depth_observed": 5,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9866666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 7.150434034992941
+        },
+        {
+          "chain": 1,
+          "seed": 14142240180280298502,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4621,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 8.73829369599116
+        }
+      ]
+    },
+    {
+      "rep": 6,
+      "truth": [
+        -2.7629130938402553,
+        -1.8142318786824463,
+        0.5931152873739606,
+        0.26828724608352017
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.065,
+        0.12666666666666668,
+        0.06333333333333334,
+        0.09833333333333333
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0044135978581508,
+          "ess_bulk": 294.11943359673353,
+          "ess_tail": 254.74815032676912,
+          "ess_mean": 244.04627420664326,
+          "mcse_mean": 0.026592689884025824
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.0140247093442871,
+          "ess_bulk": 283.29352284935453,
+          "ess_tail": 186.97623209042249,
+          "ess_mean": 265.8424385946889,
+          "mcse_mean": 0.027060081328925845
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 1.0055272300125786,
+          "ess_bulk": 314.8592228962794,
+          "ess_tail": 326.8410576875539,
+          "ess_mean": 268.4077228741841,
+          "mcse_mean": 0.01391567582550159
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.0014706201158055,
+          "ess_bulk": 343.41040375268545,
+          "ess_tail": 245.57779563645596,
+          "ess_mean": 351.4041303193054,
+          "mcse_mean": 0.013162041002706468
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 1388934322106900657,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4593,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.99,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 16.496933205999085
+        },
+        {
+          "chain": 1,
+          "seed": 5449939063755716143,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4701,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9966666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 11.844168662995799
+        }
+      ]
+    },
+    {
+      "rep": 7,
+      "truth": [
+        0.38592929013144756,
+        0.22667360040043888,
+        0.40621263781630235,
+        0.5956074068175372
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.7883333333333333,
+        0.035,
+        0.45666666666666667,
+        0.5266666666666666
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0067564674751721,
+          "ess_bulk": 359.89806124577325,
+          "ess_tail": 226.2984281223018,
+          "ess_mean": 345.21214060664346,
+          "mcse_mean": 0.009680310013351309
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.0006656172944535,
+          "ess_bulk": 335.70429292553126,
+          "ess_tail": 227.56598702407322,
+          "ess_mean": 329.675378754585,
+          "mcse_mean": 0.013692325254679536
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 0.9989065605891014,
+          "ess_bulk": 297.46284960521126,
+          "ess_tail": 396.4408999948538,
+          "ess_mean": 277.87891593440463,
+          "mcse_mean": 0.007671615200102468
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.0082434108530325,
+          "ess_bulk": 389.3404868417189,
+          "ess_tail": 241.4341657382314,
+          "ess_mean": 416.4119656718586,
+          "mcse_mean": 0.013257354214050842
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 742504545518471398,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 6217,
+          "divergences": [],
+          "max_depth_observed": 5,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9966666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 29.759695939996163
+        },
+        {
+          "chain": 1,
+          "seed": 18182904126996865156,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4379,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 18.343625615001656
+        }
+      ]
+    },
+    {
+      "rep": 8,
+      "truth": [
+        -1.3419536541200734,
+        0.4183722420255188,
+        0.36727097554487464,
+        0.26717629504398865
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.19333333333333333,
+        0.33,
+        0.565,
+        0.27
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 0.9994623107427236,
+          "ess_bulk": 687.9340385465747,
+          "ess_tail": 381.17750197376006,
+          "ess_mean": 684.9303181362559,
+          "mcse_mean": 0.005732762928391538
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 0.9989726297388646,
+          "ess_bulk": 549.8798002833978,
+          "ess_tail": 327.8043462196974,
+          "ess_mean": 531.0058238632587,
+          "mcse_mean": 0.008302666906651164
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 0.9984877230663955,
+          "ess_bulk": 343.5111416874398,
+          "ess_tail": 325.73412181409424,
+          "ess_mean": 319.8951193134062,
+          "mcse_mean": 0.005861854169487388
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.0068496682204424,
+          "ess_bulk": 416.85794079969753,
+          "ess_tail": 338.8096935214688,
+          "ess_mean": 400.2577097172305,
+          "mcse_mean": 0.014163421019722119
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 4007643360254159192,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4746,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9933333333333333,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 10.295826166999177
+        },
+        {
+          "chain": 1,
+          "seed": 6564626465075029446,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4238,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9866666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 9.124818019001395
+        }
+      ]
+    },
+    {
+      "rep": 9,
+      "truth": [
+        -0.4864848686856628,
+        1.6865476308956386,
+        0.044549022384553515,
+        0.5933109576742008
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.07,
+        0.6783333333333333,
+        0.16833333333333333,
+        0.5
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0114498519620563,
+          "ess_bulk": 613.006293568262,
+          "ess_tail": 333.4972230176386,
+          "ess_mean": 560.1755123526191,
+          "mcse_mean": 0.0012257894889392954
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.0045768785371765,
+          "ess_bulk": 667.6985896310083,
+          "ess_tail": 516.3374837131145,
+          "ess_mean": 667.3188375530389,
+          "mcse_mean": 0.0012548460175737864
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 0.9995983857855748,
+          "ess_bulk": 204.8188932881397,
+          "ess_tail": 258.05210460075074,
+          "ess_mean": 184.33955155727548,
+          "mcse_mean": 0.0012678550278910493
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.0001482207771144,
+          "ess_bulk": 425.9789133458077,
+          "ess_tail": 364.54920124524546,
+          "ess_mean": 438.7706523823864,
+          "mcse_mean": 0.01349618785675772
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 8861939903325358955,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 8958,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 15.547142932991846
+        },
+        {
+          "chain": 1,
+          "seed": 7508841941658618596,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 8129,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9933333333333333,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 12.83563660699292
+        }
+      ]
+    },
+    {
+      "rep": 10,
+      "truth": [
+        1.4891180236950359,
+        0.5603822814667935,
+        0.12375906605480347,
+        0.8258077390928484
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.6283333333333333,
+        0.3416666666666667,
+        0.795,
+        0.51
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0090875513956483,
+          "ess_bulk": 525.757732589527,
+          "ess_tail": 289.41733092821937,
+          "ess_mean": 399.74822743870294,
+          "mcse_mean": 0.002664840581980049
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.0049055927851902,
+          "ess_bulk": 691.9032770037434,
+          "ess_tail": 484.99505382970136,
+          "ess_mean": 675.3488851155862,
+          "mcse_mean": 0.0023979746971638013
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 1.0030076142143263,
+          "ess_bulk": 521.8960302235232,
+          "ess_tail": 385.18781232919946,
+          "ess_mean": 397.1943421448465,
+          "mcse_mean": 0.0014408648388661053
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 0.9999255827295227,
+          "ess_bulk": 415.64684357370066,
+          "ess_tail": 202.44241620178713,
+          "ess_mean": 330.0768582265279,
+          "mcse_mean": 0.012506013157301937
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 7268503132385913691,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 7176,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9966666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 23.227793124999152
+        },
+        {
+          "chain": 1,
+          "seed": 11346770304435753594,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 6272,
+          "divergences": [],
+          "max_depth_observed": 5,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 1.0,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 8.410853873007
+        }
+      ]
+    },
+    {
+      "rep": 11,
+      "truth": [
+        1.179121475959409,
+        0.16305621336064335,
+        1.7042859417142129,
+        0.8634454944063455
+      ],
+      "complete": true,
+      "converged": false,
+      "posterior_quantile": [
+        0.9083333333333333,
+        0.46166666666666667,
+        0.9183333333333333,
+        0.9533333333333334
+      ],
+      "diagnostics": [
+        {
+          "block": "beta",
+          "index": [
+            0
+          ],
+          "rhat": 1.0007562353982915,
+          "ess_bulk": 429.6911224823485,
+          "ess_tail": 317.0090513813614,
+          "ess_mean": 424.2191000267479,
+          "mcse_mean": 0.023351685869066652
+        },
+        {
+          "block": "beta",
+          "index": [
+            1
+          ],
+          "rhat": 1.00231230963869,
+          "ess_bulk": 647.8390862466091,
+          "ess_tail": 401.8271945900295,
+          "ess_mean": 638.0140839201065,
+          "mcse_mean": 0.022878715691481033
+        },
+        {
+          "block": "sigma",
+          "index": [],
+          "rhat": 0.999528836100378,
+          "ess_bulk": 458.92323217603246,
+          "ess_tail": 486.6159355750373,
+          "ess_mean": 452.8031279260896,
+          "mcse_mean": 0.012475197387229534
+        },
+        {
+          "block": "lambda",
+          "index": [],
+          "rhat": 1.00384393606484,
+          "ess_bulk": 569.7291781659883,
+          "ess_tail": 512.8120527617078,
+          "ess_mean": 560.3599083732987,
+          "mcse_mean": 0.010444156523943994
+        }
+      ],
+      "chains": [
+        {
+          "chain": 0,
+          "seed": 3304432814181592760,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 4712,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9966666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 7.2180579580017366
+        },
+        {
+          "chain": 1,
+          "seed": 2707497395364692402,
+          "completed_steps": 500,
+          "retained": 300,
+          "evaluations": 5042,
+          "divergences": [],
+          "max_depth_observed": 4,
+          "transitions_reaching_max_depth": 0,
+          "acceptance_rate": 0.9966666666666667,
+          "complete": true,
+          "stopping_reason": "completed",
+          "error": null,
+          "failure": null,
+          "seconds": 7.378417817992158
+        }
+      ]
+    }
+  ]
+}

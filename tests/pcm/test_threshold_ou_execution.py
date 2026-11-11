@@ -175,7 +175,7 @@ def test_ou_interruption_replays_parameters_and_tuning(
     tmp_path, monkeypatch, failure_step, sampler
 ):
     """Warmup and retained-sample failures resume all process and latent state."""
-    from toytree.pcm.src.traits import _threshold_ou_sampler as kernel
+    from toytree.pcm.src.threshold import _threshold_ou_sampler as kernel
 
     tree, data = case()
     original = kernel._sweep

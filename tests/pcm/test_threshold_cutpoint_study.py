@@ -6,7 +6,7 @@ import pytest
 from scipy.special import log_ndtr
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
 from validation.pcm_inference.research.threshold._threshold_adaptive import (
     adaptive_prune_threshold,
 )

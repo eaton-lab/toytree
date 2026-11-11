@@ -98,7 +98,7 @@ def _omit_alpha(*args, **kwargs):
 
 def run_task(task):
     """Restore the ordinary kernel even after a failed baseline fit."""
-    from toytree.pcm.src.traits import _threshold_ou_sampler as kernel
+    from toytree.pcm.src.threshold import _threshold_ou_sampler as kernel
 
     original = kernel.update_joint_alpha
     try:

@@ -8,9 +8,9 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits._threshold_diagnostics import chain_diagnostics
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _fit
+from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _fit
 from validation.pcm_inference.research.threshold.fit import _fit as research_fit
 from validation.pcm_inference.threshold_multigap_reference import star_multigap_moments
 

@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits.fit_discrete_ctmc import DiscreteMarkovModelFit
+from toytree.pcm.src.discrete.fit_discrete_ctmc import DiscreteMarkovModelFit
 
 
 def test_k_reordered_labeled_observations():
@@ -38,13 +38,12 @@ def test_ctmc_large_star_has_unclipped_log_likelihood():
 
 
 from scipy.optimize import minimize_scalar
-from validation.pcm_inference.references import (
-    path_covariance,
-    gaussian,
-    enumerate_ctmc,
-)
-from toytree.pcm.src.traits.fit_continuous_ml import PCMContinuousMLModelFit
-from toytree.pcm.src.traits import phylosignal_lambda as psl
+from validation.inference_cleanup.import_snapshot import load_snapshot
+path_covariance = load_snapshot('validation.pcm_inference.references').path_covariance
+gaussian = load_snapshot('validation.pcm_inference.references').gaussian
+enumerate_ctmc = load_snapshot('validation.pcm_inference.references').enumerate_ctmc
+from toytree.pcm.src.continuous.fit_continuous_ml import PCMContinuousMLModelFit
+from toytree.pcm.src.signal import phylosignal_lambda as psl
 from toytree.utils import ToytreeError
 
 
@@ -266,7 +265,7 @@ def test_pgls_dense_coefficients_likelihood_and_uncertainty(with_error):
 
 
 def test_failed_model_weights_and_undefined_aicc():
-    from toytree.pcm.src.traits.aic_table import PCMModelResult, aic_table
+    from toytree.pcm.src._shared.aic_table import PCMModelResult, aic_table
 
     good = PCMModelResult("good", -10.0, 2)
     bad = PCMModelResult("bad", 100.0, 2)
@@ -408,7 +407,7 @@ def test_regression_rejects_rank_deficiency(method):
 
 
 def test_ancestral_lambda_covariance_matches_transformed_tree():
-    from toytree.pcm.src.phylolinalg.pgls_infer import _lambda_transform_allnodes
+    from toytree.pcm.src.regression.pgls_infer import _lambda_transform_allnodes
 
     tree = toytree.tree("((a:2,b:2):1,(c:2,d:2):1);")
     for lam in [0.0, 0.5, 1.0, 1.5]:

@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits._threshold_diagnostics import chain_diagnostics
+from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
 from validation.pcm_inference.threshold_ou_reference import (
     REFERENCE_CASES,
     integrate_case,

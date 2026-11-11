@@ -3,8 +3,8 @@
 import numpy as np
 from scipy.special import log_ndtr, ndtri_exp
 
-from toytree.pcm.src.sim._utils import validate_positive_int
-from toytree.pcm.src.traits._threshold_model import cuts_from_log_gaps
+from toytree.pcm.src._shared.validation import validate_positive_int
+from toytree.pcm.src.threshold._threshold_model import cuts_from_log_gaps
 from toytree.utils import ToytreeError
 
 

@@ -1,8 +1,80 @@
 # PCM inference hardening and validation
 
 This developer roadmap tracks work on `fix/pcm-inference-hardening`, branched
-from local `main`. Baseline: 217 PCM tests pass. Existing working notebooks
+from local `main`. The original baseline was 217 passing PCM tests. Existing working notebooks
 `docs/pcm-fit-discrete.ipynb` and `docs/make-ultrametric-old.ipynb` are protected.
+
+## Current checkpoint and remaining work (2026-10-06)
+
+Commit `ae43cf9` preserves the accumulated inference, metadata, documentation and
+validation work. The Gaussian, signal, discrete, PGLM audit and character-model
+milestones below are historical completion records, not an outstanding task list.
+Threshold BM and OU, supplied regimes, conditional root probabilities, parallel
+execution and checkpoint continuation are implemented. Gibbs remains the default;
+blocked sampling is optional. Retired experiments stay outside the public API.
+
+The latest [root confirmation](README-threshold-root.md#fresh-ou-confirmation)
+completed all 48 fits: 43 passed coordinate checks and 35 passed all probability
+checks at the frozen initial budget. Four prespecified extensions gave 44 and 36
+passes when substituted for their initial runs. Neither completion nor adequate
+parameter sampling establishes precision of every ancestral category probability.
+
+Today's [saved-warning audit](results-threshold-warning-audit.json) separates five
+initial coordinate failures from eight probability-only failures. All three
+unresolved extensions pass coordinate checks; their seven remaining probability
+flags are at the root. Saved summaries cannot distinguish empty conditional
+support, floating-point saturation and unexplored posterior regions. Independent
+rare-root and tail-integral checks found no numerical defect requiring a change
+to production calculations. Existing flags and diagnostic thresholds are retained.
+See the [audit interpretation](README-threshold-root.md#follow-up-warning-audit-2026-10-06).
+
+Remaining scientific limitations include difficult/rare-category sampling,
+large-tree posterior calibration, limited correlated-model bootstrap calibration,
+and conditional multivariate interval undercoverage. They are not resolved by
+successful execution or a favorable demonstration. The OU tutorial now uses the
+completed 100-tip, alpha-four example; stronger evidence within OU is not a formal
+BM-versus-OU model probability.
+
+The [paired BM–OU tutorial](../../docs/src/pcm-fit-discrete-threshold-ou.ipynb)
+now fits the same 100-tip observations under comparable root-location and cut
+priors. Both 80,000-sweep fits pass coordinate checks and all 297 nonfixed
+ancestral-probability checks. Both models' predictive ranges include the observed
+category counts and close-tip discordance. The most-probable category agrees at
+all 99 internal nodes, while median total variation between their probability
+vectors is 0.102 (maximum 0.216). The
+[compact execution record](results-threshold-bm-ou-tutorial.json) retains settings,
+seeds, summaries and notebook source hashes. This example demonstrates model
+sensitivity, not a formal model-selection procedure or a new calibration study.
+
+The [2026-10-06 verification record](results-hardening-20261006.json) reports the
+full default baseline: **3,239 passed, 12 skipped, 212 deselected, and one existing
+network-parser failure** (`test_single_admixture_edge`, gamma 0.49 versus 0.51).
+No PCM test failed. The new rare-root checks and existing root/diagnostic checks
+passed separately: **45 tests**, including 12 added checks. The documentation
+build, 344 local article links/anchors, and desktop/tablet/phone rendering checks
+passed. These counts are separate runs, not an inflated combined suite total.
+
+### Compatibility notes for this checkpoint
+
+- Rename discrete `state_names` keywords and result attributes to `state_labels`.
+  Preserve the declared state order, especially for ordered thresholds.
+- Ordinary CTMC `fit.qmatrix` is a labeled pandas DataFrame: use `.loc` for state
+  identities, `.iloc` for positions or `.to_numpy()` for numerical arrays.
+  The fitted `relative_rates` attribute and ancestral-state CLI JSON field were
+  removed; the simulator's `relative_rates` parameter remains available.
+- Node feature metadata carries category order and probability component labels
+  through pandas, copies and native binary V2 transport. V1 remains readable;
+  text tree formats do not preserve this metadata.
+- Checkpoint continuation requires matching data, model, sampler provenance and
+  numerical environment. In particular, OU blocked-v1 stores cannot silently
+  continue under blocked-v2; retired research stores require their archived
+  dispatcher. Do not edit manifests to bypass compatibility checks.
+- Normalize tree height explicitly before fitting when using the tutorial's
+  liability/prior convention. Automatic normalization is not part of the API.
+
+The user-facing [changelog](../../docs/pages/change_log.md) records the API
+changes. [Default tests](../../tests/README.md) cover the supported implementation;
+`threshold_research` tests are opt-in and do not replace public release checks.
 
 ## Contract
 

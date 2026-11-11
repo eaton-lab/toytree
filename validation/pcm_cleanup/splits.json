@@ -1,0 +1,16 @@
+{
+  "toytree/pcm/src/simulation/sim_discrete.py": {
+    "toytree/pcm/src/discrete/markov_model.py": [
+      "MarkovModel",
+      "ModelType",
+      "_coerce_root_prior",
+      "get_markov_model",
+      "get_stationary_frequencies"
+    ]
+  },
+  "toytree/pcm/src/threshold/fit_discrete_threshold_mcmc.py": {
+    "toytree/pcm/src/threshold/_result.py": [
+      "PCMDiscreteThresholdMCMCFitResult"
+    ]
+  }
+}

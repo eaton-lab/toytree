@@ -1,0 +1,18 @@
+{
+  "scope": "Implementation and generator snapshot for this milestone; fitting code was unchanged across study runs.",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "scipy": "1.15.1",
+  "pandas": "2.2.3",
+  "toytree": "3.1.0.dev1",
+  "R": "R version 4.3.3 (2024-02-29)",
+  "sha256": {
+    "toytree/pcm/src/phylolinalg/_pgls_gaussian.py": "7a91c2762e0f95bb85947d68fa7d8b54c8d176ade81cfc2e2710ee58c4cb81b3",
+    "toytree/pcm/src/phylolinalg/pgls_multivariate.py": "aa50026e65b700abce6e018c32e5dcb6bfa3637d36a95ed00ec00da50b5f2359",
+    "toytree/pcm/src/sim/sim_pgls_multivariate.py": "bbcda748df11000ea3dfa33fd5bc2e959298b386e328aaf1629042b7242d4559",
+    "toytree/pcm/examples/flower_pigments.py": "958f6d17677d4fa0afc0f18f04775df451f62a4e831b932918c3774a9e89fd65",
+    "validation/pcm_inference/pgls_extensions/study.py": "f3297a3b810e807536b8c81e06b99bff3ba10cb3e8ee023fd0de91f1c43def57",
+    "validation/pcm_inference/pgls_extensions/manifest.json": "e67345604749c5f40f90d3a34a9ba20546bdab29792bb9330988e4d5ea9b79a6",
+    "validation/pcm_inference/pgls_extensions/reference.R": "83178db55b5b3cfb054fe383b825e4e30dd9542c0eab7f115803fd4779638307"
+  }
+}

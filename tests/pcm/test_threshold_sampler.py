@@ -7,8 +7,8 @@ from scipy.integrate import quad
 from scipy.stats import truncnorm
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits._threshold_sampler import TruncatedNormal, sample_chains
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_sampler import TruncatedNormal, sample_chains
 from toytree.utils import ToytreeError
 
 
@@ -148,7 +148,7 @@ def test_complete_sampler_preserves_internal_and_missing_evidence():
 
 def test_numerical_chain_failure_retains_completed_draws_and_other_chains(monkeypatch):
     """A failure retains its partial trace and cannot signal successful sampling."""
-    from toytree.pcm.src.traits import _threshold_sampler as module
+    from toytree.pcm.src.threshold import _threshold_sampler as module
 
     tree = toytree.tree("(a:.3,b:.7);")
     model = ThresholdTreeModel(tree, pd.Series([0, 1], index=["a", "b"]), 2)

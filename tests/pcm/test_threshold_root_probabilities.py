@@ -9,9 +9,9 @@ from scipy.integrate import quad
 from scipy.stats import norm
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits._threshold_ou_model import OUThresholdTreeModel
-from toytree.pcm.src.traits._threshold_probabilities import conditional_category_draws
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_ou_model import OUThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_probabilities import conditional_category_draws
 
 
 @pytest.mark.parametrize("zero_edges", [False, True])

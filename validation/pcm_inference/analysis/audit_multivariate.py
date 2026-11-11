@@ -20,7 +20,8 @@ from validation.pcm_inference.multivariate_validation import (  # noqa: E402
     independent_realization,
     scenario_parameters,
 )
-from validation.pcm_inference.references import path_covariance  # noqa: E402
+from validation.inference_cleanup.import_snapshot import load_snapshot
+path_covariance = load_snapshot('validation.pcm_inference.references').path_covariance  # noqa: E402
 from validation.pcm_inference.run_validation import task_tree, write_json  # noqa: E402
 
 

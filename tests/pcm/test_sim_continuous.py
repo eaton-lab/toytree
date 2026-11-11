@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from toytree.pcm.src.sim.sim_continuous_mvn import _ou_covariance_full_matrix
+from toytree.pcm.src.simulation.sim_continuous_mvn import _ou_covariance_full_matrix
 from toytree.utils import ToytreeError
 
 

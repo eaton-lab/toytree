@@ -1,0 +1,4892 @@
+{
+  "manifest": {
+    "version": 1,
+    "scope": "First multivariate PGLS implementation milestone",
+    "seed": 20261013,
+    "teaching_seed": 81031,
+    "n_species": 40,
+    "generating_lambda": 0.7,
+    "generating_sigma": [
+      [
+        0.7,
+        -0.2
+      ],
+      [
+        -0.2,
+        0.4
+      ]
+    ],
+    "outer_replicates": 1000,
+    "bootstrap_replicates": 499,
+    "primary_scenarios": [
+      "fixed_null",
+      "fixed_effect",
+      "estimated_effect"
+    ],
+    "pilot_scenarios": [
+      "estimated_null",
+      "known_error"
+    ],
+    "pilot_replicates": 100,
+    "pilot_bootstrap_replicates": 199,
+    "nominal_alpha": 0.05,
+    "false_positive_equivalence_range": [
+      0.035,
+      0.065
+    ],
+    "coverage_equivalence_range": [
+      0.93,
+      0.97
+    ],
+    "primary_coverage_parameters": [
+      "tf:a",
+      "tf:b"
+    ],
+    "failure_policy": "Report every fit; withhold joint p-values if any inner fit fails. No calibration gate on selected successful fits.",
+    "status": "Frozen before the first study run. Pilot scenarios cannot support a confirmation claim."
+  },
+  "scenario": "estimated_null",
+  "nrep": 100,
+  "nboot": 199,
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "revision": "26be26c61729325e8f555997475b06d639ef7ab2",
+  "working_changes": " M README.md\n M TODO.txt\n M docs/AGENTS.md\n M docs/change_log.md\n M docs/nb_to_md.py\n M docs/pages/anno-add-color-scale.md\n M docs/pages/anno-add-legend.md\n M docs/pages/anno-add-tip-bars.md\n M docs/pages/anno-add-tip-paths.md\n M docs/pages/anno-add-tip-text.md\n M docs/pages/anno-add-tip-tiles.md\n M docs/pages/annotate-intro.md\n M docs/pages/change_log.md\n M docs/pages/core-data.md\n M docs/pages/drawing-basics.md\n D docs/pages/drawing-basics_files/drawing-basics_42_0.png\n M docs/pages/drawing-coordinates.md\n M docs/pages/drawing-options.md\n M docs/pages/drawing-tree-styles.md\n M docs/pages/make-ultrametric.md\n M docs/pages/otol-api.md\n M docs/pages/otol-names.md\n M docs/pages/otol-timetree.md\n D docs/pages/otol-timetree_files/otol-timetree_20_0.png\n M docs/pages/otol-trees.md\n D docs/pages/otol-trees_files/otol-trees_6_0.png\n M docs/pages/otol.md\n D docs/pages/otol_files/otol_9_0.png\n M docs/pages/pcm-ancestral-state-reconstruction.md\n M docs/pages/pcm-anova.md\n M docs/pages/pcm-asr-discrete-ctmc.md\n M docs/pages/pcm-asr-discrete-hidden.md\n M docs/pages/pcm-covariance.md\n M docs/pages/pcm-fit-continuous-regime.md\n M docs/pages/pcm-fit-continuous.md\n M docs/pages/pcm-fit-discrete-correlated.md\n M docs/pages/pcm-fit-discrete-hidden.md\n M docs/pages/pcm-fit-discrete-threshold-optimization.md\n M docs/pages/pcm-fit-discrete-threshold-ou.md\n M docs/pages/pcm-fit-discrete.md\n M docs/pages/pcm-fit-multivariate-continuous.md\n M docs/pages/pcm-pglm.md\n M docs/pages/pcm-pic.md\n M docs/pages/pcm-simulate-continuous.md\n M docs/pages/pcm-simulate-discrete-correlated.md\n M docs/pages/pcm-simulate-discrete-hidden.md\n M docs/pages/pcm-simulate-discrete-threshold.md\n M docs/pages/pcm-simulate-discrete.md\n M docs/pages/pcm-simulate-multivariate.md\n M docs/pages/pcm-simulate-pglm.md\n M docs/pages/pcm-simulate-pgls.md\n M docs/pages/pcm-simulate-traits.md\n M docs/pages/pcm-stochastic-mapping.md\n M docs/pages/pcm.md\n M docs/pages/pgls.md\n M docs/pages/phylogenetic_signal.md\n M docs/pages/quick_guide.md\n M docs/pages/random-trees.md\n M docs/pages/rendering.md\n M docs/src/anno-add-color-scale.ipynb\n M docs/src/anno-add-edge-markers.ipynb\n M docs/src/anno-add-edges.ipynb\n M docs/src/anno-add-legend.ipynb\n M docs/src/anno-add-tip-bars.ipynb\n M docs/src/anno-add-tip-paths.ipynb\n M docs/src/anno-add-tip-text.ipynb\n M docs/src/anno-add-tip-tiles.ipynb\n M docs/src/annotate-intro.ipynb\n M docs/src/color-mapping.ipynb\n M docs/src/core-data.ipynb\n M docs/src/drawing-basics.ipynb\n M docs/src/drawing-coordinates.ipynb\n M docs/src/drawing-options.ipynb\n M docs/src/drawing-tree-grids.ipynb\n M docs/src/drawing-tree-styles.ipynb\n M docs/src/infer-consensus.ipynb\n M docs/src/infer-neighbor-joining.ipynb\n M docs/src/infer-upgma.ipynb\n M docs/src/make-ultrametric.ipynb\n M docs/src/mod-edges.ipynb\n M docs/src/mod-topology.ipynb\n M docs/src/node-distance.ipynb\n M docs/src/otol-api.ipynb\n M docs/src/otol-names.ipynb\n M docs/src/otol-timetree.ipynb\n M docs/src/otol-trees.ipynb\n M docs/src/otol.ipynb\n M docs/src/pcm-ancestral-state-reconstruction.ipynb\n M docs/src/pcm-anova.ipynb\n M docs/src/pcm-asr-discrete-ctmc.ipynb\n M docs/src/pcm-asr-discrete-hidden.ipynb\n M docs/src/pcm-covariance.ipynb\n M docs/src/pcm-fit-continuous-regime.ipynb\n M docs/src/pcm-fit-continuous.ipynb\n M docs/src/pcm-fit-discrete-correlated.ipynb\n M docs/src/pcm-fit-discrete-hidden.ipynb\n M docs/src/pcm-fit-discrete-threshold-optimization.ipynb\n M docs/src/pcm-fit-discrete-threshold-ou.ipynb\n M docs/src/pcm-fit-discrete.ipynb\n M docs/src/pcm-fit-multivariate-continuous.ipynb\n M docs/src/pcm-pglm.ipynb\n M docs/src/pcm-pic.ipynb\n M docs/src/pcm-simulate-continuous.ipynb\n M docs/src/pcm-simulate-discrete-correlated.ipynb\n M docs/src/pcm-simulate-discrete-hidden.ipynb\n M docs/src/pcm-simulate-discrete-threshold.ipynb\n M docs/src/pcm-simulate-discrete.ipynb\n M docs/src/pcm-simulate-multivariate.ipynb\n M docs/src/pcm-simulate-pglm.ipynb\n M docs/src/pcm-simulate-pgls.ipynb\n M docs/src/pcm-simulate-traits.ipynb\n M docs/src/pcm-stochastic-mapping.ipynb\n M docs/src/pcm.ipynb\n M docs/src/pgls.ipynb\n M docs/src/phylogenetic_signal.ipynb\n M docs/src/quick_guide.ipynb\n M docs/src/random-trees.ipynb\n M docs/src/range-mapping.ipynb\n M docs/src/rendering.ipynb\n M docs/src/rooting.ipynb\n M docs/src/tree-distance.ipynb\n M mkdocs.yml\n M pyproject.toml\n M tests/core/test_node_class.py\n M tests/distance/test_nodedist.py\n M tests/distance/test_tree_dist.py\n M tests/drawing/test_add_scale_bar.py\n M tests/drawing/test_annotate_add_edge_stochastic_map.py\n M tests/drawing/test_annotate_add_edges.py\n M tests/drawing/test_annotate_add_tip_markers.py\n M tests/drawing/test_draw_multitree.py\n M tests/infer/test_neighbor_joining.py\n M tests/infer/test_upgma.py\n M tests/mod/test_mod_topo.py\n M tests/pcm/test_discrete_hidden_ctmc.py\n M tests/pcm/test_pgls_sim.py\n M toytree/__init__.py\n M toytree/annotate/src/_keys.py\n M toytree/annotate/src/add_axes_box_outline.py\n M toytree/annotate/src/add_edge_markers.py\n M toytree/annotate/src/add_edge_stochastic_map.py\n M toytree/annotate/src/add_edges.py\n M toytree/annotate/src/add_legend.py\n M toytree/annotate/src/add_node_markers.py\n M toytree/annotate/src/add_pie_markers.py\n M toytree/annotate/src/add_scale_bar.py\n M toytree/annotate/src/add_tip_bars.py\n M toytree/annotate/src/add_tip_markers.py\n M toytree/annotate/src/add_tip_text.py\n M toytree/annotate/src/add_tip_tiles.py\n M toytree/core/__init__.py\n M toytree/core/multitree.py\n M toytree/core/node.py\n M toytree/core/style_base.py\n M toytree/core/tree.py\n M toytree/distance/__init__.py\n M toytree/distance/_src/nodedist.py\n M toytree/distance/_src/quartet_dist.py\n M toytree/distance/_src/treedist.py\n M toytree/distance/_src/treedist_utils.py\n M toytree/drawing/src/draw_multitree.py\n M toytree/drawing/src/draw_toytree.py\n M toytree/drawing/src/mark_annotation.py\n M toytree/drawing/src/mark_pie.py\n M toytree/drawing/src/mark_toytree.py\n M toytree/drawing/src/path_edges.py\n M toytree/drawing/src/render/render_annotation.py\n M toytree/drawing/src/render/render_tree.py\n M toytree/drawing/src/scale_axes.py\n M toytree/drawing/src/validate_style.py\n M toytree/external/__init__.py\n M toytree/infer/__init__.py\n M toytree/infer/src/consensus.py\n M toytree/infer/src/distance.py\n M toytree/infer/src/maximum_likelihood.py\n M toytree/infer/src/mrp.py\n M toytree/infer/src/neighbor_joining.py\n M toytree/infer/src/supertrees.py\n M toytree/infer/src/upgma.py\n M toytree/io/__init__.py\n M toytree/layout/src/get_edge_midpoints.py\n M toytree/layout/src/layout_circular.py\n M toytree/layout/src/layout_unrooted.py\n M toytree/mod/_src/mod_edges.py\n M toytree/mod/_src/mod_topo.py\n M toytree/mod/_src/root_funcs.py\n M toytree/mod/_src/root_unroot.py\n M toytree/mod/_src/tree_move.py\n M toytree/pcm/__init__.py\n M toytree/pcm/src/_bayesian_nuts.py\n M toytree/pcm/src/phylolinalg/__init__.py\n M toytree/pcm/src/phylolinalg/pgls.py\n M toytree/pcm/src/sim/__init__.py\n M toytree/pcm/src/sim/_regression_sim_shared.py\n M toytree/pcm/src/sim/sim_discrete_hidden.py\n M toytree/pcm/src/sim/sim_pgls.py\n M toytree/pcm/src/traits/_ctmc_fit.py\n M toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py\n M toytree/pcm/src/traits/parsimony.py\n M toytree/pcm/src/traits/phylosignal_k.py\n M toytree/pcm/src/traits/phylosignal_lambda.py\n M toytree/pcm/src/vcv.py\n M toytree/rtree/_src/rates.py\n M validation/pcm_inference/README-threshold-root.md\n M validation/pcm_inference/README.md\n?? docs/pages/anno-add-axes-scale-bar-to-mark.md\n?? docs/pages/anno-add-axes-scale-bar-to-tree.md\n?? docs/pages/anno-add-edge-labels.md\n?? docs/pages/anno-add-edge-markers.md\n?? docs/pages/anno-add-edge-pie-markers.md\n?? docs/pages/anno-add-edge-stochastic-map.md\n?? docs/pages/anno-add-edges.md\n?? docs/pages/anno-add-edges_files/\n?? docs/pages/anno-add-node-bars.md\n?? docs/pages/anno-add-node-labels.md\n?? docs/pages/anno-add-node-markers.md\n?? docs/pages/anno-add-node-pie-markers.md\n?? docs/pages/anno-add-tip-markers.md\n?? docs/pages/anno-axes-styling.md\n?? docs/pages/anno-axes-styling_files/\n?? docs/pages/color-mapping.md\n?? docs/pages/distance-branch-score.md\n?? docs/pages/distance-descendants.md\n?? docs/pages/distance-generalized.md\n?? docs/pages/distance-matrices.md\n?? docs/pages/distance-node.md\n?? docs/pages/distance-quartets.md\n?? docs/pages/distance-rf.md\n?? docs/pages/distance-tree.md\n?? docs/pages/distance.md\n?? docs/pages/drawing-tree-grids.md\n?? docs/pages/infer-alignments.md\n?? docs/pages/infer-bionj.md\n?? docs/pages/infer-consensus.md\n?? docs/pages/infer-consensus_files/\n?? docs/pages/infer-distance-fit.md\n?? docs/pages/infer-distance-trees.md\n?? docs/pages/infer-likelihood-trees.md\n?? docs/pages/infer-mrp-matrix.md\n?? docs/pages/infer-mrp.md\n?? docs/pages/infer-neighbor-joining.md\n?? docs/pages/infer-parsimony-trees.md\n?? docs/pages/infer-sequence-bootstrap.md\n?? docs/pages/infer-sequence-bootstrap_files/\n?? docs/pages/infer-sequence-comparison.md\n?? docs/pages/infer-sequence-distances.md\n?? docs/pages/infer-sequence-likelihood.md\n?? docs/pages/infer-sequence-models.md\n?? docs/pages/infer-sequence-search.md\n?? docs/pages/infer-sequence-tree.md\n?? docs/pages/infer-sequence-workflow.md\n?? docs/pages/infer-site-rates.md\n?? docs/pages/infer-upgma.md\n?? docs/pages/infer.md\n?? docs/pages/mod-add.md\n?? docs/pages/mod-calibrations.md\n?? docs/pages/mod-clock.md\n?? docs/pages/mod-collapse.md\n?? docs/pages/mod-correlated.md\n?? docs/pages/mod-discrete.md\n?? docs/pages/mod-edges.md\n?? docs/pages/mod-order.md\n?? docs/pages/mod-perturb.md\n?? docs/pages/mod-prune.md\n?? docs/pages/mod-rearrange.md\n?? docs/pages/mod-resolve.md\n?? docs/pages/mod-rooting-data.md\n?? docs/pages/mod-rooting-dlc.md\n?? docs/pages/mod-rooting-mad.md\n?? docs/pages/mod-rooting-midpoint.md\n?? docs/pages/mod-rooting-outgroup.md\n?? docs/pages/mod-topology.md\n?? docs/pages/mod-uncorrelated.md\n?? docs/pages/mod.md\n?? docs/pages/node-distance.md\n?? docs/pages/otol-timetree_files/otol-timetree_24_0.png\n?? docs/pages/otol-trees_files/otol-trees_8_0.png\n?? docs/pages/otol_files/otol_11_0.png\n?? docs/pages/pcm-simulate-stochastic-map.md\n?? docs/pages/pcm-simulation-study.md\n?? docs/pages/pgls-bayesian.md\n?? docs/pages/range-mapping.md\n?? docs/pages/rooting.md\n?? docs/pages/rtree-birth-death.md\n?? docs/pages/rtree-branch-rates.md\n?? docs/pages/rtree-coalescent.md\n?? docs/pages/rtree-topologies.md\n?? docs/pages/tree-distance.md\n?? docs/src/anno-add-axes-scale-bar-to-mark.ipynb\n?? docs/src/anno-add-axes-scale-bar-to-tree.ipynb\n?? docs/src/anno-add-edge-labels.ipynb\n?? docs/src/anno-add-edge-pie-markers.ipynb\n?? docs/src/anno-add-edge-stochastic-map.ipynb\n?? docs/src/anno-add-node-bars.ipynb\n?? docs/src/anno-add-node-labels.ipynb\n?? docs/src/anno-add-node-markers.ipynb\n?? docs/src/anno-add-node-pie-markers.ipynb\n?? docs/src/anno-add-tip-markers.ipynb\n?? docs/src/anno-axes-styling.ipynb\n?? docs/src/distance-branch-score.ipynb\n?? docs/src/distance-descendants.ipynb\n?? docs/src/distance-generalized.ipynb\n?? docs/src/distance-matrices.ipynb\n?? docs/src/distance-node.ipynb\n?? docs/src/distance-quartets.ipynb\n?? docs/src/distance-rf.ipynb\n?? docs/src/distance-tree.ipynb\n?? docs/src/distance.ipynb\n?? docs/src/example.fasta\n?? docs/src/example.phy\n?? docs/src/infer-alignments.ipynb\n?? docs/src/infer-bionj.ipynb\n?? docs/src/infer-distance-fit.ipynb\n?? docs/src/infer-distance-trees.ipynb\n?? docs/src/infer-likelihood-trees.ipynb\n?? docs/src/infer-mrp-matrix.ipynb\n?? docs/src/infer-mrp.ipynb\n?? docs/src/infer-parsimony-trees.ipynb\n?? docs/src/infer-sequence-bootstrap.ipynb\n?? docs/src/infer-sequence-comparison.ipynb\n?? docs/src/infer-sequence-distances.ipynb\n?? docs/src/infer-sequence-likelihood.ipynb\n?? docs/src/infer-sequence-models.ipynb\n?? docs/src/infer-sequence-search.ipynb\n?? docs/src/infer-sequence-tree.ipynb\n?? docs/src/infer-sequence-workflow.ipynb\n?? docs/src/infer-site-rates.ipynb\n?? docs/src/infer.ipynb\n?? docs/src/mod-add.ipynb\n?? docs/src/mod-calibrations.ipynb\n?? docs/src/mod-clock.ipynb\n?? docs/src/mod-collapse.ipynb\n?? docs/src/mod-correlated.ipynb\n?? docs/src/mod-discrete.ipynb\n?? docs/src/mod-order.ipynb\n?? docs/src/mod-perturb.ipynb\n?? docs/src/mod-prune.ipynb\n?? docs/src/mod-rearrange.ipynb\n?? docs/src/mod-resolve.ipynb\n?? docs/src/mod-rooting-data.ipynb\n?? docs/src/mod-rooting-dlc.ipynb\n?? docs/src/mod-rooting-mad.ipynb\n?? docs/src/mod-rooting-midpoint.ipynb\n?? docs/src/mod-rooting-outgroup.ipynb\n?? docs/src/mod-uncorrelated.ipynb\n?? docs/src/mod.ipynb\n?? docs/src/pcm-simulate-stochastic-map.ipynb\n?? docs/src/pcm-simulation-study.ipynb\n?? docs/src/pgls-bayesian.ipynb\n?? docs/src/rtree-birth-death.ipynb\n?? docs/src/rtree-branch-rates.ipynb\n?? docs/src/rtree-coalescent.ipynb\n?? docs/src/rtree-topologies.ipynb\n?? tests/core/test_alignment.py\n?? tests/core/test_copy_graph.py\n?? tests/core/test_update_hardening.py\n?? tests/distance/test_distance_audit.py\n?? tests/drawing/test_annotate_edge_points_hardening.py\n?? tests/drawing/test_annotate_node_hardening.py\n?? tests/drawing/test_annotate_pies_maps_hardening.py\n?? tests/drawing/test_annotate_tip_markers_hardening.py\n?? tests/drawing/test_radial_tip_orientation.py\n?? tests/drawing/test_root_stems.py\n?? tests/drawing/test_scale_alignment.py\n?? tests/drawing/test_tip_tile_labels.py\n?? tests/external/test_raxml_ng.py\n?? tests/infer/test_adaptive_pruning_scale.py\n?? tests/infer/test_batched_model_scores.py\n?? tests/infer/test_benchmark_snapshot.py\n?? tests/infer/test_blas_reverse.py\n?? tests/infer/test_blocked_mixture.py\n?? tests/infer/test_blocked_vector.py\n?? tests/infer/test_bounded_pruning.py\n?? tests/infer/test_branch_fit_reliability.py\n?? tests/infer/test_branch_linesearch_fallback.py\n?? tests/infer/test_clade_trial_seeds.py\n?? tests/infer/test_combined_final_fit.py\n?? tests/infer/test_compiled_edge_cache.py\n?? tests/infer/test_compiled_likelihood_prototypes.py\n?? tests/infer/test_compiled_sweep.py\n?? tests/infer/test_compiled_transitions.py\n?? tests/infer/test_compiled_verification.py\n?? tests/infer/test_consensus_hardening.py\n?? tests/infer/test_coordinate_backend.py\n?? tests/infer/test_coordinate_disk_cache.py\n?? tests/infer/test_coordinate_preparation.py\n?? tests/infer/test_deferred_pruning_fallback.py\n?? tests/infer/test_distance_inference_hardening.py\n?? tests/infer/test_empirical_search_reference.py\n?? tests/infer/test_fast_local.py\n?? tests/infer/test_fast_search.py\n?? tests/infer/test_fast_search_validation_record.py\n?? tests/infer/test_fast_sweep.py\n?? tests/infer/test_fisher_proposals.py\n?? tests/infer/test_fused_factors.py\n?? tests/infer/test_gamma_site_rates.py\n?? tests/infer/test_guarded_factors.py\n?? tests/infer/test_hoisted_edge_probes.py\n?? tests/infer/test_hot_point.py\n?? tests/infer/test_hot_refinement.py\n?? tests/infer/test_inference_performance.py\n?? tests/infer/test_inference_public_api.py\n?? tests/infer/test_initial_fit_reuse.py\n?? tests/infer/test_joint_cache.py\n?? tests/infer/test_joint_conditioning.py\n?? tests/infer/test_joint_history_policy.py\n?? tests/infer/test_joint_pruning.py\n?? tests/infer/test_joint_start_policy.py\n?? tests/infer/test_joint_verification.py\n?? tests/infer/test_local_nni_verification.py\n?? tests/infer/test_mixture_coordinate_scale.py\n?? tests/infer/test_mrp.py\n?? tests/infer/test_mrp_search.py\n?? tests/infer/test_nni_batch.py\n?? tests/infer/test_nni_engine.py\n?? tests/infer/test_nni_message_accumulation.py\n?? tests/infer/test_nni_probe_cache.py\n?? tests/infer/test_node_scaling.py\n?? tests/infer/test_paired_flanks.py\n?? tests/infer/test_partial_pruning_restart.py\n?? tests/infer/test_pattern_scaling.py\n?? tests/infer/test_persistent_nni_cache.py\n?? tests/infer/test_prepared_edge_probes.py\n?? tests/infer/test_pruning_workspace.py\n?? tests/infer/test_quartet_kernel.py\n?? tests/infer/test_quartet_screen.py\n?? tests/infer/test_release_pruning.py\n?? tests/infer/test_retained_quartet.py\n?? tests/infer/test_reverse_normalization.py\n?? tests/infer/test_reversible_parameters.py\n?? tests/infer/test_search_config.py\n?? tests/infer/test_search_normalization.py\n?? tests/infer/test_search_preparation.py\n?? tests/infer/test_search_strategy_harness.py\n?? tests/infer/test_sequence_adaptive_allocation.py\n?? tests/infer/test_sequence_comparison.py\n?? tests/infer/test_sequence_composition.py\n?? tests/infer/test_sequence_distance_fit.py\n?? tests/infer/test_sequence_edge.py\n?? tests/infer/test_sequence_gradients.py\n?? tests/infer/test_sequence_joint_search.py\n?? tests/infer/test_sequence_likelihood.py\n?? tests/infer/test_sequence_ml_workflow.py\n?? tests/infer/test_sequence_multistart.py\n?? tests/infer/test_sequence_parameters.py\n?? tests/infer/test_sequence_perturb.py\n?? tests/infer/test_sequence_perturbation.py\n?? tests/infer/test_sequence_profile.py\n?? tests/infer/test_sequence_refit_all.py\n?? tests/infer/test_sequence_resume.py\n?? tests/infer/test_sequence_search.py\n?? tests/infer/test_sequence_search_allocation.py\n?? tests/infer/test_sequence_tree.py\n?? tests/infer/test_sequence_workflow.py\n?? tests/infer/test_short_transitions.py\n?? tests/infer/test_simd_edge.py\n?? tests/infer/test_simd_factors.py\n?? tests/infer/test_simd_strides.py\n?? tests/infer/test_single_edge_mapping.py\n?? tests/infer/test_site_rates.py\n?? tests/infer/test_site_vector_point.py\n?? tests/infer/test_site_vector_refine.py\n?? tests/infer/test_tip_lookup.py\n?? tests/infer/test_verified_fit_reuse.py\n?? tests/mod/test_mod_hardening.py\n?? tests/mod/test_nni_fast_walk.py\n?? tests/mod/test_rearrangement_audit.py\n?? tests/mod/test_rooting_hardening.py\n?? tests/mod/test_subtree_stems.py\n?? tests/pcm/test_pgls_bayesian.py\n?? tests/pcm/test_pgls_multivariate.py\n?? tests/pcm/test_pgls_uncertainty.py\n?? tests/pcm/test_phylosignal_hardening.py\n?? tests/pcm/test_threshold_rare_root_probabilities.py\n?? tests/rtree/test_discrete_rates.py\n?? toytree/annotate/src/_style_validation.py\n?? toytree/core/_copy.py\n?? toytree/core/alignment.py\n?? toytree/distance/_src/_validation.py\n?? toytree/drawing/src/_tip_orientation.py\n?? toytree/drawing/src/root_stem.py\n?? toytree/external/src/raxml_ng.py\n?? toytree/infer/src/_distance_inference.py\n?? toytree/infer/src/_edge_groups.py\n?? toytree/infer/src/_mrp_search.py\n?? toytree/infer/src/_nni_state.py\n?? toytree/infer/src/_prepared_alignment.py\n?? toytree/infer/src/_sequence_adaptive.py\n?? toytree/infer/src/_sequence_coordinate.py\n?? toytree/infer/src/_sequence_coordinate_numba.py\n?? toytree/infer/src/_sequence_edge.py\n?? toytree/infer/src/_sequence_edge_cache_numba.py\n?? toytree/infer/src/_sequence_edge_numba.py\n?? toytree/infer/src/_sequence_fast_local.py\n?? toytree/infer/src/_sequence_fast_local_numba.py\n?? toytree/infer/src/_sequence_fast_search.py\n?? toytree/infer/src/_sequence_fast_sweep.py\n?? toytree/infer/src/_sequence_mixture_coordinate_numba.py\n?? toytree/infer/src/_sequence_mixture_workspace.py\n?? toytree/infer/src/_sequence_nni.py\n?? toytree/infer/src/_sequence_nni_backend.py\n?? toytree/infer/src/_sequence_nni_batch.py\n?? toytree/infer/src/_sequence_nni_numba.py\n?? toytree/infer/src/_sequence_nni_probe_numba.py\n?? toytree/infer/src/_sequence_nni_probes.py\n?? toytree/infer/src/_sequence_parameters.py\n?? toytree/infer/src/_sequence_perturbation.py\n?? toytree/infer/src/_sequence_pruning_backend.py\n?? toytree/infer/src/_sequence_pruning_blas_numba.py\n?? toytree/infer/src/_sequence_pruning_block_numba.py\n?? toytree/infer/src/_sequence_pruning_bounded_numba.py\n?? toytree/infer/src/_sequence_pruning_numba.py\n?? toytree/infer/src/_sequence_pruning_simd_numba.py\n?? toytree/infer/src/_sequence_pruning_vector_numba.py\n?? toytree/infer/src/_sequence_quartet.py\n?? toytree/infer/src/_sequence_quartet_numba.py\n?? toytree/infer/src/_sequence_resume.py\n?? toytree/infer/src/_sequence_search_config.py\n?? toytree/infer/src/_sequence_site_vector_numba.py\n?? toytree/infer/src/_sequence_sweep.py\n?? toytree/infer/src/_sequence_sweep_numba.py\n?? toytree/infer/src/_sequence_transition_numba.py\n?? toytree/infer/src/_sequence_verification.py\n?? toytree/infer/src/_split_support.py\n?? toytree/infer/src/bionj.py\n?? toytree/infer/src/distance_diagnostics.py\n?? toytree/infer/src/distance_fit.py\n?? toytree/infer/src/nucleotide_model.py\n?? toytree/infer/src/sequence_bootstrap.py\n?? toytree/infer/src/sequence_comparison.py\n?? toytree/infer/src/sequence_distance.py\n?? toytree/infer/src/sequence_joint_search.py\n?? toytree/infer/src/sequence_likelihood.py\n?? toytree/infer/src/sequence_ml_workflow.py\n?? toytree/infer/src/sequence_multistart.py\n?? toytree/infer/src/sequence_perturb.py\n?? toytree/infer/src/sequence_profile.py\n?? toytree/infer/src/sequence_search.py\n?? toytree/infer/src/sequence_tree.py\n?? toytree/infer/src/sequence_workflow.py\n?? toytree/infer/src/site_rates.py\n?? toytree/io/src/alignment.py\n?? toytree/mod/_src/_validation.py\n?? toytree/pcm/src/phylolinalg/_pgls_gaussian.py\n?? toytree/pcm/src/phylolinalg/pgls_bayesian.py\n?? toytree/pcm/src/phylolinalg/pgls_multivariate.py\n?? toytree/pcm/src/sim/sim_pgls_multivariate.py\n?? toytree/pcm/src/sim/sim_sequence.py\n?? toytree/utils/src/labels.py\n?? validation/adaptive_pruning_scale/\n?? validation/adaptive_reverse_scale/\n?? validation/adaptive_search/\n?? validation/alignment/\n?? validation/batched_profile/\n?? validation/branch_fit_reliability/\n?? validation/compatible_nni/\n?? validation/compatible_nni_refresh/\n?? validation/compiled_likelihood/\n?? validation/compiled_sweeps/\n?? validation/consensus/\n?? validation/coordinate_backend/\n?? validation/coordinate_preparation/\n?? validation/coordinate_roundoff/\n?? validation/direct_branch/\n?? validation/distance/\n?? validation/distance_inference/\n?? validation/empirical_search/\n?? validation/fast_search/\n?? validation/first_fit_profile/\n?? validation/gamma_profiles/\n?? validation/gamma_site_rates/\n?? validation/incremental_branch/\n?? validation/inference_api_rename/\n?? validation/inference_parity/\n?? validation/inference_performance/\n?? validation/inference_release/\n?? validation/initial_fit_reuse/\n?? validation/joint_conditioning/\n?? validation/joint_fit_cache/\n?? validation/joint_fit_reliability/\n?? validation/joint_pruning/\n?? validation/joint_schedule/\n?? validation/joint_stopping/\n?? validation/local_nni_verification/\n?? validation/local_optimizer/\n?? validation/local_products/\n?? validation/mod/\n?? validation/mrp/\n?? validation/nni_engine/\n?? validation/nni_fma/\n?? validation/nni_message_accumulation/\n?? validation/nni_probe_cache/\n?? validation/parity_scaling/\n?? validation/pcm_inference/README-hidden-tutorial.md\n?? validation/pcm_inference/README-pgls.md\n?? validation/pcm_inference/README-signal.md\n?? validation/pcm_inference/hidden_tutorial_audit.py\n?? validation/pcm_inference/pgls-extensions-implementation-plan.md\n?? validation/pcm_inference/pgls_bayesian_study.py\n?? validation/pcm_inference/pgls_bootstrap_study.py\n?? validation/pcm_inference/pgls_example.py\n?? validation/pcm_inference/pgls_extensions/\n?? validation/pcm_inference/pgls_quadrature.py\n?? validation/pcm_inference/pgls_study.py\n?? validation/pcm_inference/results-hardening-20261006.json\n?? validation/pcm_inference/results-hidden-tutorial-audit.json\n?? validation/pcm_inference/results-pgls-bayesian-example.json\n?? validation/pcm_inference/results-pgls-bayesian-sbc.json\n?? validation/pcm_inference/results-pgls-bootstrap.json\n?? validation/pcm_inference/results-pgls-quadrature.json\n?? validation/pcm_inference/results-pgls-study.json\n?? validation/pcm_inference/results-pgls-weak-example.json\n?? validation/pcm_inference/results-threshold-bm-ou-tutorial.json\n?? validation/pcm_inference/results-threshold-warning-audit.json\n?? validation/pcm_inference/threshold_warning_audit.py\n?? validation/perturbation_sampling/\n?? validation/pruning_workspace/\n?? validation/quartet_component_cache/\n?? validation/quartet_factor_pruning/\n?? validation/quartet_strategy/\n?? validation/quartet_transition_reuse/\n?? validation/raxml_ng_speed/\n?? validation/resumable_search/\n?? validation/reverse_contraction/\n?? validation/reversible_parameters/\n?? validation/rooting/\n?? validation/scalar_reverse/\n?? validation/scalar_single_rate/\n?? validation/screen_effort/\n?? validation/screen_score_reuse/\n?? validation/screen_warm_start/\n?? validation/search_audit_cost/\n?? validation/search_final_budget/\n?? validation/search_normalization/\n?? validation/search_preparation/\n?? validation/search_recovery/\n?? validation/search_strategy_comparison/\n?? validation/sequence_comparison/\n?? validation/sequence_distance_fit/\n?? validation/sequence_gradients/\n?? validation/sequence_likelihood/\n?? validation/sequence_parameters/\n?? validation/sequence_search/\n?? validation/sequence_tree/\n?? validation/sequence_workflow/\n?? validation/short_branch_transitions/\n?? validation/single_rate_nni/\n?? validation/site_rates/\n?? validation/stable_search_profile/\n?? validation/tip_lookup/\n?? validation/tip_pruning/\n?? validation/tree_copy/\n?? validation/tree_update/\n?? validation/verified_fit_reuse/\n",
+  "summary": {
+    "total": 100,
+    "failures": 0,
+    "bias": [
+      -0.008179692225790892,
+      -0.009222120045713822
+    ],
+    "rmse": [
+      0.1474961626209974,
+      0.10164943729170263
+    ],
+    "coverage": [
+      0.9,
+      0.91
+    ],
+    "coverage_binomial_intervals": [
+      [
+        0.8237774022599773,
+        0.9509953107785141
+      ],
+      [
+        0.8360177449703647,
+        0.9580164043716077
+      ]
+    ],
+    "lambda_boundary_fraction": 0.2,
+    "complete_tests": 100,
+    "false_positive_rate": 0.09,
+    "false_positive_binomial_interval": [
+      0.041983595628392247,
+      0.1639822550296352
+    ],
+    "joint_test_gate": false,
+    "total_seconds": 753.5167992011411
+  },
+  "records": [
+    {
+      "scenario": "estimated_null",
+      "seed": 900322117,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.4606288459702717,
+      "coefficients": [
+        [
+          0.2894510724272534,
+          -0.2502707536999348
+        ],
+        [
+          0.03881703246781654,
+          0.1480264615474085
+        ]
+      ],
+      "sigma": [
+        [
+          0.3180630659127882,
+          -0.08422801864481795
+        ],
+        [
+          -0.08422801864481795,
+          0.20578029947143994
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 18.01963070433795,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.03881703246781654,
+        0.1480264615474085
+      ],
+      "test_complete": true,
+      "pvalue": 0.18,
+      "inner_failures": 0,
+      "seconds": 19.834272188018076
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 570710398,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8640636294265142,
+      "coefficients": [
+        [
+          -0.16561691523764885,
+          0.22810022618948395
+        ],
+        [
+          0.050686952221454,
+          -0.021639813167038013
+        ]
+      ],
+      "sigma": [
+        [
+          0.9238686055215763,
+          -0.2779836106422124
+        ],
+        [
+          -0.2779836106422124,
+          0.41613816137315773
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 131.28597273253988,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.050686952221454,
+        -0.021639813167038013
+      ],
+      "test_complete": true,
+      "pvalue": 0.95,
+      "inner_failures": 0,
+      "seconds": 17.241931800032035
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2048981306,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.19005880694952498,
+          0.04014392171283024
+        ],
+        [
+          -0.054750535066314714,
+          0.25097415523743866
+        ]
+      ],
+      "sigma": [
+        [
+          0.5394279716576299,
+          -0.20221049710663808
+        ],
+        [
+          -0.20221049710663808,
+          0.3620541894158582
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 2.9205618515312235,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        -0.054750535066314714,
+        0.25097415523743866
+      ],
+      "test_complete": true,
+      "pvalue": 0.13,
+      "inner_failures": 0,
+      "seconds": 12.81030001596082
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 117727140,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6757524573732177,
+      "coefficients": [
+        [
+          -0.037831565759338215,
+          0.038036293725927504
+        ],
+        [
+          0.04349460912910955,
+          -0.006262048420758148
+        ]
+      ],
+      "sigma": [
+        [
+          0.7264509027639546,
+          -0.233316079601793
+        ],
+        [
+          -0.233316079601793,
+          0.509753990952172
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 38.225096908696685,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.04349460912910955,
+        -0.006262048420758148
+      ],
+      "test_complete": true,
+      "pvalue": 0.97,
+      "inner_failures": 0,
+      "seconds": 16.93182145000901
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 4100899442,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.15779927939481384,
+      "coefficients": [
+        [
+          0.45998683191856676,
+          0.002314799680110475
+        ],
+        [
+          0.16751177422419278,
+          0.017507595695984833
+        ]
+      ],
+      "sigma": [
+        [
+          0.5417835544145397,
+          -0.15109185790076035
+        ],
+        [
+          -0.15109185790076035,
+          0.31945180342609686
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 6.299745761184704,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.16751177422419278,
+        0.017507595695984833
+      ],
+      "test_complete": true,
+      "pvalue": 0.41,
+      "inner_failures": 0,
+      "seconds": 9.090466823079623
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1528463280,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.627843281845241,
+      "coefficients": [
+        [
+          -0.04038969119013356,
+          -0.17860791679099247
+        ],
+        [
+          0.03305083926841308,
+          -0.013063113975799956
+        ]
+      ],
+      "sigma": [
+        [
+          0.42896007143936793,
+          -0.18865188050220483
+        ],
+        [
+          -0.18865188050220483,
+          0.49099094495236495
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 37.54050669913805,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.03305083926841308,
+        -0.013063113975799956
+      ],
+      "test_complete": true,
+      "pvalue": 0.935,
+      "inner_failures": 0,
+      "seconds": 12.607840372016653
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2602640843,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.7564520717815837,
+      "coefficients": [
+        [
+          0.17689631788426252,
+          -0.18076885111689664
+        ],
+        [
+          0.08867795880854064,
+          0.025542617020715353
+        ]
+      ],
+      "sigma": [
+        [
+          0.48296984003844257,
+          -0.23969262669116426
+        ],
+        [
+          -0.23969262669116426,
+          0.5339153936569301
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 41.384494759792275,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.08867795880854064,
+        0.025542617020715353
+      ],
+      "test_complete": true,
+      "pvalue": 0.585,
+      "inner_failures": 0,
+      "seconds": 13.352578740916215
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3564025630,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.2338354461756538,
+      "coefficients": [
+        [
+          0.6577219924970222,
+          -0.06739586455742437
+        ],
+        [
+          -0.002835701829030278,
+          -0.13564347943848729
+        ]
+      ],
+      "sigma": [
+        [
+          0.5010790178686038,
+          -0.12431316464182507
+        ],
+        [
+          -0.12431316464182507,
+          0.3128201136042059
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 6.716642899287572,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.002835701829030278,
+        -0.13564347943848729
+      ],
+      "test_complete": true,
+      "pvalue": 0.325,
+      "inner_failures": 0,
+      "seconds": 12.228874154970981
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3625477652,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.10076219811882371,
+      "coefficients": [
+        [
+          0.7775883103189999,
+          -0.15521278594973806
+        ],
+        [
+          -0.14901604571820712,
+          0.00934722728647534
+        ]
+      ],
+      "sigma": [
+        [
+          0.5400655292584066,
+          -0.17102862328622503
+        ],
+        [
+          -0.17102862328622503,
+          0.426844002749851
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 4.663065419674759,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.14901604571820712,
+        0.00934722728647534
+      ],
+      "test_complete": true,
+      "pvalue": 0.645,
+      "inner_failures": 0,
+      "seconds": 4.3572525340132415
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1954077282,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.2302238768175689,
+      "coefficients": [
+        [
+          0.016173822831369377,
+          -0.3633109005228005
+        ],
+        [
+          -0.09410204556605116,
+          -0.013589918649846473
+        ]
+      ],
+      "sigma": [
+        [
+          0.5775817267090751,
+          -0.16300417234185316
+        ],
+        [
+          -0.16300417234185316,
+          0.3766155114687487
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 6.625212540316943,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.09410204556605116,
+        -0.013589918649846473
+      ],
+      "test_complete": true,
+      "pvalue": 0.815,
+      "inner_failures": 0,
+      "seconds": 6.177148430957459
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1790721670,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5304727152672984,
+      "coefficients": [
+        [
+          0.26554171612930993,
+          -0.3905790099414263
+        ],
+        [
+          0.09948693368254026,
+          -0.02359636765397822
+        ]
+      ],
+      "sigma": [
+        [
+          0.529181946039991,
+          -0.09053823296184776
+        ],
+        [
+          -0.09053823296184776,
+          0.2454503381209434
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 27.559016121656715,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.09948693368254026,
+        -0.02359636765397822
+      ],
+      "test_complete": true,
+      "pvalue": 0.83,
+      "inner_failures": 0,
+      "seconds": 4.7922461540438235
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3357680162,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6123535231856019,
+      "coefficients": [
+        [
+          0.3810224846603912,
+          -0.4147902807186275
+        ],
+        [
+          -0.18363444525945424,
+          -0.04530063983558293
+        ]
+      ],
+      "sigma": [
+        [
+          0.7652964020560205,
+          -0.2093880850939433
+        ],
+        [
+          -0.2093880850939433,
+          0.32906192213779245
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 39.730690457470686,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.18363444525945424,
+        -0.04530063983558293
+      ],
+      "test_complete": true,
+      "pvalue": 0.36,
+      "inner_failures": 0,
+      "seconds": 11.523572781006806
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2516910393,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.35865401079977893,
+          0.5514128187272864
+        ],
+        [
+          0.0398625426580033,
+          -0.21193173710969626
+        ]
+      ],
+      "sigma": [
+        [
+          0.49881566901446994,
+          -0.025346188128580832
+        ],
+        [
+          -0.025346188128580832,
+          0.3313404186536914
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 1.5341428985291794,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.0398625426580033,
+        -0.21193173710969626
+      ],
+      "test_complete": true,
+      "pvalue": 0.18,
+      "inner_failures": 0,
+      "seconds": 10.249106689007021
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2555761951,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.7152774991494227,
+      "coefficients": [
+        [
+          0.21807835103334577,
+          -0.1530439421347973
+        ],
+        [
+          0.021946662962039284,
+          0.05890254092341368
+        ]
+      ],
+      "sigma": [
+        [
+          0.7647712776632896,
+          -0.2287831037589577
+        ],
+        [
+          -0.2287831037589577,
+          0.38499620340329377
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 56.57508067683376,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.021946662962039284,
+        0.05890254092341368
+      ],
+      "test_complete": true,
+      "pvalue": 0.725,
+      "inner_failures": 0,
+      "seconds": 6.410943366936408
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2283735573,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6125382924564312,
+      "coefficients": [
+        [
+          0.5706249836468495,
+          -0.2601594668624323
+        ],
+        [
+          -0.08509769550347838,
+          0.04393892586708562
+        ]
+      ],
+      "sigma": [
+        [
+          0.689258886550358,
+          -0.11229058878285887
+        ],
+        [
+          -0.11229058878285887,
+          0.3196042528172088
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 30.73101736523971,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.08509769550347838,
+        0.04393892586708562
+      ],
+      "test_complete": true,
+      "pvalue": 0.785,
+      "inner_failures": 0,
+      "seconds": 4.455283079994842
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3282066800,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.43002946836727235,
+      "coefficients": [
+        [
+          0.34668056688659105,
+          0.12104834806939044
+        ],
+        [
+          -0.14322563962341742,
+          0.027118295058829962
+        ]
+      ],
+      "sigma": [
+        [
+          0.6768966832977497,
+          -0.11847976258158255
+        ],
+        [
+          -0.11847976258158255,
+          0.22920928909397364
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 27.067123035565295,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.14322563962341742,
+        0.027118295058829962
+      ],
+      "test_complete": true,
+      "pvalue": 0.585,
+      "inner_failures": 0,
+      "seconds": 8.020111402962357
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3134860278,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5825526784288162,
+      "coefficients": [
+        [
+          0.2887284338202552,
+          0.029806651581067763
+        ],
+        [
+          -0.08225320453243924,
+          0.04079847430344348
+        ]
+      ],
+      "sigma": [
+        [
+          0.6665435604594835,
+          -0.18501523303999262
+        ],
+        [
+          -0.18501523303999262,
+          0.3240413141826267
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 47.04339225189994,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.08225320453243924,
+        0.04079847430344348
+      ],
+      "test_complete": true,
+      "pvalue": 0.9,
+      "inner_failures": 0,
+      "seconds": 7.410892567015253
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2418271385,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.4288884295309668,
+      "coefficients": [
+        [
+          0.5804705837648862,
+          -0.018929676911493238
+        ],
+        [
+          -0.07690407533146652,
+          0.024769715261645144
+        ]
+      ],
+      "sigma": [
+        [
+          0.49273871025470173,
+          -0.01358225894801875
+        ],
+        [
+          -0.01358225894801875,
+          0.31126674642070423
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 12.33319010929785,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.07690407533146652,
+        0.024769715261645144
+      ],
+      "test_complete": true,
+      "pvalue": 0.805,
+      "inner_failures": 0,
+      "seconds": 5.231338661978953
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3139976690,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.4903361317035851,
+      "coefficients": [
+        [
+          0.10509713291148158,
+          -0.13291620175402
+        ],
+        [
+          0.2660154424913662,
+          -0.05622908808374429
+        ]
+      ],
+      "sigma": [
+        [
+          0.6159857901103528,
+          -0.23899721758832385
+        ],
+        [
+          -0.23899721758832385,
+          0.33951713450415233
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 24.404693056726543,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.2660154424913662,
+        -0.05622908808374429
+      ],
+      "test_complete": true,
+      "pvalue": 0.21,
+      "inner_failures": 0,
+      "seconds": 12.51652606006246
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2667830883,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8302415090045796,
+      "coefficients": [
+        [
+          -0.11276958486521044,
+          0.25298536730329607
+        ],
+        [
+          0.1098615984527448,
+          0.05046440859323889
+        ]
+      ],
+      "sigma": [
+        [
+          0.653156370709683,
+          -0.27091060387629684
+        ],
+        [
+          -0.27091060387629684,
+          0.4791673198983094
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 88.29401214596842,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.1098615984527448,
+        0.05046440859323889
+      ],
+      "test_complete": true,
+      "pvalue": 0.505,
+      "inner_failures": 0,
+      "seconds": 4.760054158978164
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3457655371,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.9698634607447517,
+      "coefficients": [
+        [
+          -0.4217335666955703,
+          0.21181390528488211
+        ],
+        [
+          -0.03218978560326651,
+          0.03777603956638129
+        ]
+      ],
+      "sigma": [
+        [
+          0.9967425097767538,
+          -0.28416551483027713
+        ],
+        [
+          -0.28416551483027713,
+          0.47573726047928416
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 229.90839604514034,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.03218978560326651,
+        0.03777603956638129
+      ],
+      "test_complete": true,
+      "pvalue": 0.95,
+      "inner_failures": 0,
+      "seconds": 11.403501303982921
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1706159195,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 1.0,
+      "coefficients": [
+        [
+          0.4555252005990965,
+          -0.3405176121208327
+        ],
+        [
+          0.13738049557331722,
+          -0.02562121976504019
+        ]
+      ],
+      "sigma": [
+        [
+          0.7046242737835866,
+          -0.15161145013021082
+        ],
+        [
+          -0.15161145013021082,
+          0.3506536278833746
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 135.81084042690878,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.13738049557331722,
+        -0.02562121976504019
+      ],
+      "test_complete": true,
+      "pvalue": 0.67,
+      "inner_failures": 0,
+      "seconds": 6.038189474958926
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3421625179,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.9676804932607205,
+      "coefficients": [
+        [
+          -0.1001243789673057,
+          -0.3520026160760855
+        ],
+        [
+          0.33273089680321905,
+          -0.006362034134265655
+        ]
+      ],
+      "sigma": [
+        [
+          0.9597052730942511,
+          -0.2772846761253253
+        ],
+        [
+          -0.2772846761253253,
+          0.5190952344819961
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 253.84852821629727,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        0.33273089680321905,
+        -0.006362034134265655
+      ],
+      "test_complete": true,
+      "pvalue": 0.145,
+      "inner_failures": 0,
+      "seconds": 5.247941558016464
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 51214141,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.6260141787265069,
+          -0.5155515006075251
+        ],
+        [
+          -0.08831264749587935,
+          0.2129723734301065
+        ]
+      ],
+      "sigma": [
+        [
+          0.6127308574144268,
+          -0.27369320132715197
+        ],
+        [
+          -0.27369320132715197,
+          0.31755705911174165
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 5.033229361670924,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        -0.08831264749587935,
+        0.2129723734301065
+      ],
+      "test_complete": true,
+      "pvalue": 0.115,
+      "inner_failures": 0,
+      "seconds": 5.49526637501549
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 4259593640,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.15964424098380098,
+          -0.1411310692921839
+        ],
+        [
+          0.07953216762407256,
+          -0.03633772647025938
+        ]
+      ],
+      "sigma": [
+        [
+          0.5917633196874245,
+          -0.20145201525149753
+        ],
+        [
+          -0.20145201525149753,
+          0.3019498445163325
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 3.4977644881356613,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.07953216762407256,
+        -0.03633772647025938
+      ],
+      "test_complete": true,
+      "pvalue": 0.855,
+      "inner_failures": 0,
+      "seconds": 10.428490557940677
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 595926239,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.30058589653980894,
+      "coefficients": [
+        [
+          0.3740760610412001,
+          -0.01949497312877452
+        ],
+        [
+          -0.21549913373863797,
+          0.14600003499950379
+        ]
+      ],
+      "sigma": [
+        [
+          0.658855040933755,
+          -0.1284522585682715
+        ],
+        [
+          -0.1284522585682715,
+          0.383312519651403
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 10.256918893305365,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.21549913373863797,
+        0.14600003499950379
+      ],
+      "test_complete": true,
+      "pvalue": 0.26,
+      "inner_failures": 0,
+      "seconds": 6.505968834972009
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2378592828,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.008351785218031657,
+          -0.15260552791293933
+        ],
+        [
+          0.24975733872135558,
+          -0.11111437018106156
+        ]
+      ],
+      "sigma": [
+        [
+          0.2860577024234613,
+          -0.1288699562408832
+        ],
+        [
+          -0.1288699562408832,
+          0.2912081029779269
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 2.613846597767372,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        0.24975733872135558,
+        -0.11111437018106156
+      ],
+      "test_complete": true,
+      "pvalue": 0.045,
+      "inner_failures": 0,
+      "seconds": 10.012490150984377
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1454235757,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.16632275399326715,
+          -0.05211704164094342
+        ],
+        [
+          -0.07653596289689069,
+          0.058428205216566505
+        ]
+      ],
+      "sigma": [
+        [
+          0.9241016398407333,
+          -0.38495708698702463
+        ],
+        [
+          -0.38495708698702463,
+          0.4617932007412132
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 4.681723650950918,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.07653596289689069,
+        0.058428205216566505
+      ],
+      "test_complete": true,
+      "pvalue": 0.865,
+      "inner_failures": 0,
+      "seconds": 8.156373544014059
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2738853443,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5373649312649278,
+      "coefficients": [
+        [
+          0.7263144061547131,
+          -0.29508754933181053
+        ],
+        [
+          -0.22971975581330123,
+          -0.02467793294608021
+        ]
+      ],
+      "sigma": [
+        [
+          0.5026161026439606,
+          -0.20779601586153124
+        ],
+        [
+          -0.20779601586153124,
+          0.46158939877987964
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 24.116699268926503,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.22971975581330123,
+        -0.02467793294608021
+      ],
+      "test_complete": true,
+      "pvalue": 0.14,
+      "inner_failures": 0,
+      "seconds": 13.236468506976962
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1265771000,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5926191750956624,
+      "coefficients": [
+        [
+          0.17475750214533295,
+          0.19436242470963494
+        ],
+        [
+          -0.12682910618660673,
+          0.15557386707820817
+        ]
+      ],
+      "sigma": [
+        [
+          0.7965674230631511,
+          -0.245728390445898
+        ],
+        [
+          -0.245728390445898,
+          0.43446148025595893
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 33.443458417891904,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.12682910618660673,
+        0.15557386707820817
+      ],
+      "test_complete": true,
+      "pvalue": 0.44,
+      "inner_failures": 0,
+      "seconds": 12.856692492961884
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3641263299,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          -0.035019164410598505,
+          -0.17203315231625613
+        ],
+        [
+          0.02085529986252943,
+          -0.037605968448749465
+        ]
+      ],
+      "sigma": [
+        [
+          0.49964757087448497,
+          -0.10286005969195597
+        ],
+        [
+          -0.10286005969195597,
+          0.1653423035227936
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 3.881400739396347,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.02085529986252943,
+        -0.037605968448749465
+      ],
+      "test_complete": true,
+      "pvalue": 0.845,
+      "inner_failures": 0,
+      "seconds": 6.708164511015639
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 7181309,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.276640151130733,
+      "coefficients": [
+        [
+          -0.06063408648046442,
+          0.06356611418279845
+        ],
+        [
+          0.16765310024450436,
+          0.07283604578132866
+        ]
+      ],
+      "sigma": [
+        [
+          0.6011390492111437,
+          -0.17360501425191793
+        ],
+        [
+          -0.17360501425191793,
+          0.25879571695506676
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 16.607505596822612,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.16765310024450436,
+        0.07283604578132866
+      ],
+      "test_complete": true,
+      "pvalue": 0.16,
+      "inner_failures": 0,
+      "seconds": 9.299782165908255
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 135703418,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.7309672264591693,
+      "coefficients": [
+        [
+          0.27578193299568843,
+          -0.41607620099833986
+        ],
+        [
+          0.09517419779404081,
+          0.07884758344558838
+        ]
+      ],
+      "sigma": [
+        [
+          0.6439104408426096,
+          -0.13382325878909987
+        ],
+        [
+          -0.13382325878909987,
+          0.29310155426890283
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 60.402673671130046,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.09517419779404081,
+        0.07884758344558838
+      ],
+      "test_complete": true,
+      "pvalue": 0.405,
+      "inner_failures": 0,
+      "seconds": 8.442799114040099
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3733150073,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5224215629999631,
+      "coefficients": [
+        [
+          0.39356655017219716,
+          0.19150977187392307
+        ],
+        [
+          0.002946300656161877,
+          -0.12118554932276923
+        ]
+      ],
+      "sigma": [
+        [
+          0.5257307812017034,
+          -0.1398871136601906
+        ],
+        [
+          -0.1398871136601906,
+          0.32503587797257083
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 22.611237367220156,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.002946300656161877,
+        -0.12118554932276923
+      ],
+      "test_complete": true,
+      "pvalue": 0.595,
+      "inner_failures": 0,
+      "seconds": 12.963493044953793
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2403673055,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.955019348219209,
+      "coefficients": [
+        [
+          -0.04568116528567389,
+          0.16148566540549275
+        ],
+        [
+          -0.07354819676774717,
+          0.06715946775812318
+        ]
+      ],
+      "sigma": [
+        [
+          0.5614354018589032,
+          -0.1018086385584445
+        ],
+        [
+          -0.1018086385584445,
+          0.19120154083781854
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 221.01681953257983,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.07354819676774717,
+        0.06715946775812318
+      ],
+      "test_complete": true,
+      "pvalue": 0.615,
+      "inner_failures": 0,
+      "seconds": 6.185069398954511
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 418985177,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8324859314971875,
+      "coefficients": [
+        [
+          0.010202003075613699,
+          -0.08585736116392709
+        ],
+        [
+          0.1066954139161692,
+          0.026789757913243093
+        ]
+      ],
+      "sigma": [
+        [
+          0.5853284146186486,
+          -0.09767355337832391
+        ],
+        [
+          -0.09767355337832391,
+          0.4903928750836455
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 65.02702369079638,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.1066954139161692,
+        0.026789757913243093
+      ],
+      "test_complete": true,
+      "pvalue": 0.75,
+      "inner_failures": 0,
+      "seconds": 7.859291129047051
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2804237753,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8612365069681571,
+      "coefficients": [
+        [
+          0.28119120041727114,
+          0.03394901129764917
+        ],
+        [
+          -0.2540722234696984,
+          -0.019945290494062063
+        ]
+      ],
+      "sigma": [
+        [
+          0.7504475841504891,
+          -0.2840335354208088
+        ],
+        [
+          -0.2840335354208088,
+          0.6355182414836771
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 90.686993173928,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.2540722234696984,
+        -0.019945290494062063
+      ],
+      "test_complete": true,
+      "pvalue": 0.205,
+      "inner_failures": 0,
+      "seconds": 7.726795226917602
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3803024775,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8631867219938468,
+      "coefficients": [
+        [
+          0.24446481559529282,
+          -0.2539204704417678
+        ],
+        [
+          0.132054249992948,
+          0.013286051129925928
+        ]
+      ],
+      "sigma": [
+        [
+          0.9496194295478716,
+          -0.15848754909565635
+        ],
+        [
+          -0.15848754909565635,
+          0.4483952626718427
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 132.10849681461022,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.132054249992948,
+        0.013286051129925928
+      ],
+      "test_complete": true,
+      "pvalue": 0.64,
+      "inner_failures": 0,
+      "seconds": 5.075130549026653
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 732676033,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.7293642255951129,
+      "coefficients": [
+        [
+          0.7016925372863693,
+          0.10414454727964007
+        ],
+        [
+          0.04183548596368434,
+          -0.07494731477265526
+        ]
+      ],
+      "sigma": [
+        [
+          1.0552982415560301,
+          -0.2429659667272169
+        ],
+        [
+          -0.2429659667272169,
+          0.3297017305102925
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 76.91069849031744,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.04183548596368434,
+        -0.07494731477265526
+      ],
+      "test_complete": true,
+      "pvalue": 0.71,
+      "inner_failures": 0,
+      "seconds": 5.6473969999933615
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3095251597,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6353524464665458,
+      "coefficients": [
+        [
+          -0.31694812753385543,
+          -0.018516948246989413
+        ],
+        [
+          0.29277614157756615,
+          0.08963516598837848
+        ]
+      ],
+      "sigma": [
+        [
+          0.5267006991776353,
+          -0.18607848166199506
+        ],
+        [
+          -0.18607848166199506,
+          0.4135256002430386
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 29.87319511744951,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        0.29277614157756615,
+        0.08963516598837848
+      ],
+      "test_complete": true,
+      "pvalue": 0.065,
+      "inner_failures": 0,
+      "seconds": 12.804782778955996
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1130967525,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.3390241615711451,
+      "coefficients": [
+        [
+          -0.1381522956848417,
+          0.05298389794539165
+        ],
+        [
+          -0.08233580162993798,
+          -0.10381469022303523
+        ]
+      ],
+      "sigma": [
+        [
+          0.67521373699391,
+          -0.24138204761455234
+        ],
+        [
+          -0.24138204761455234,
+          0.34931040349589704
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 17.64591624907499,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.08233580162993798,
+        -0.10381469022303523
+      ],
+      "test_complete": true,
+      "pvalue": 0.385,
+      "inner_failures": 0,
+      "seconds": 12.201522030052729
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1828759450,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.3744239640074798,
+      "coefficients": [
+        [
+          0.24384629651316247,
+          -0.20831286207277083
+        ],
+        [
+          0.08533694917566628,
+          -0.1134302377092337
+        ]
+      ],
+      "sigma": [
+        [
+          0.6157081185486422,
+          -0.19827549189676244
+        ],
+        [
+          -0.19827549189676244,
+          0.3456731672004981
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 16.89258535468327,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.08533694917566628,
+        -0.1134302377092337
+      ],
+      "test_complete": true,
+      "pvalue": 0.7,
+      "inner_failures": 0,
+      "seconds": 8.377017806982622
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3985199667,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 1.0,
+      "coefficients": [
+        [
+          0.4718799512444723,
+          -0.1836153780755347
+        ],
+        [
+          -0.24708802376684783,
+          -0.10830032486946611
+        ]
+      ],
+      "sigma": [
+        [
+          0.6231090902458731,
+          -0.18404047586895128
+        ],
+        [
+          -0.18404047586895128,
+          0.42824257680661393
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 151.50538984833244,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        -0.24708802376684783,
+        -0.10830032486946611
+      ],
+      "test_complete": true,
+      "pvalue": 0.04,
+      "inner_failures": 0,
+      "seconds": 4.477953138994053
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3023672761,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8657717431146522,
+      "coefficients": [
+        [
+          0.49789476146850953,
+          -0.2969493700413717
+        ],
+        [
+          -0.29300490797298484,
+          -0.021810102217123182
+        ]
+      ],
+      "sigma": [
+        [
+          0.732318073657635,
+          0.012800820796000431
+        ],
+        [
+          0.012800820796000431,
+          0.3847278184669402
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 83.31236246658463,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.29300490797298484,
+        -0.021810102217123182
+      ],
+      "test_complete": true,
+      "pvalue": 0.15,
+      "inner_failures": 0,
+      "seconds": 5.080841494956985
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1816338431,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8768873200124215,
+      "coefficients": [
+        [
+          0.5747165831910199,
+          -0.04480969632782978
+        ],
+        [
+          0.025312002811291655,
+          0.06317516232445532
+        ]
+      ],
+      "sigma": [
+        [
+          0.40531703458867285,
+          -0.15220139340213806
+        ],
+        [
+          -0.15220139340213806,
+          0.2980532501220201
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 164.3041905467163,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.025312002811291655,
+        0.06317516232445532
+      ],
+      "test_complete": true,
+      "pvalue": 0.665,
+      "inner_failures": 0,
+      "seconds": 5.018804703024216
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3721976338,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6689398826790577,
+      "coefficients": [
+        [
+          0.3292348826797588,
+          -0.33057393395801793
+        ],
+        [
+          -0.05187159571678437,
+          -0.14737033606996588
+        ]
+      ],
+      "sigma": [
+        [
+          0.5282225585456423,
+          -0.09817304401036113
+        ],
+        [
+          -0.09817304401036113,
+          0.49943301312881794
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 17.395807492472297,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.05187159571678437,
+        -0.14737033606996588
+      ],
+      "test_complete": true,
+      "pvalue": 0.605,
+      "inner_failures": 0,
+      "seconds": 8.446498224046081
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 4008487270,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.556670454713054,
+      "coefficients": [
+        [
+          0.1688739361749583,
+          0.007745926964454118
+        ],
+        [
+          0.04411194881758469,
+          0.07650854167882744
+        ]
+      ],
+      "sigma": [
+        [
+          0.4939545964615039,
+          -0.043540805192855234
+        ],
+        [
+          -0.043540805192855234,
+          0.3400379179856362
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 17.578945076622134,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.04411194881758469,
+        0.07650854167882744
+      ],
+      "test_complete": true,
+      "pvalue": 0.8,
+      "inner_failures": 0,
+      "seconds": 11.99819880106952
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 84883295,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          -0.09915289087086702,
+          -0.39587512923931534
+        ],
+        [
+          -0.046230736809294265,
+          0.04085217778833424
+        ]
+      ],
+      "sigma": [
+        [
+          0.6620258724004244,
+          -0.18880174100440358
+        ],
+        [
+          -0.18880174100440358,
+          0.4265817798888941
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 2.3827905400250993,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.046230736809294265,
+        0.04085217778833424
+      ],
+      "test_complete": true,
+      "pvalue": 0.905,
+      "inner_failures": 0,
+      "seconds": 7.524629680090584
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1539438189,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8312349790800039,
+      "coefficients": [
+        [
+          -0.010445954196412881,
+          0.04119092387370117
+        ],
+        [
+          0.21655062654162574,
+          0.048751461808617724
+        ]
+      ],
+      "sigma": [
+        [
+          0.6611375472354866,
+          -0.19322658607817836
+        ],
+        [
+          -0.19322658607817836,
+          0.3192542353190684
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 76.28333868760211,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.21655062654162574,
+        0.048751461808617724
+      ],
+      "test_complete": true,
+      "pvalue": 0.115,
+      "inner_failures": 0,
+      "seconds": 5.0936162589350715
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 122332784,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6146884555823521,
+      "coefficients": [
+        [
+          0.22932154282140113,
+          0.1426674030080186
+        ],
+        [
+          0.13331910000977484,
+          -0.2292770066907074
+        ]
+      ],
+      "sigma": [
+        [
+          0.4235571334960116,
+          -0.11338421237017034
+        ],
+        [
+          -0.11338421237017034,
+          0.30719732271575284
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 30.642335328476342,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        0.13331910000977484,
+        -0.2292770066907074
+      ],
+      "test_complete": true,
+      "pvalue": 0.205,
+      "inner_failures": 0,
+      "seconds": 6.698277649935335
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1095841035,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.08125047047494008,
+      "coefficients": [
+        [
+          0.31791754742735695,
+          -0.24494613171209975
+        ],
+        [
+          0.189287946825042,
+          0.012515671854914855
+        ]
+      ],
+      "sigma": [
+        [
+          0.6299109408950244,
+          -0.09657817375561842
+        ],
+        [
+          -0.09657817375561842,
+          0.24840323973427408
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 4.873093106404359,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.189287946825042,
+        0.012515671854914855
+      ],
+      "test_complete": true,
+      "pvalue": 0.41,
+      "inner_failures": 0,
+      "seconds": 3.846667188918218
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3633772150,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8731942441729357,
+      "coefficients": [
+        [
+          0.33510712337602416,
+          -0.06814928047213867
+        ],
+        [
+          0.030895534658569573,
+          -0.003271133756775605
+        ]
+      ],
+      "sigma": [
+        [
+          0.8196372652581246,
+          -0.2714711636485636
+        ],
+        [
+          -0.2714711636485636,
+          0.5438954705374177
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 126.30936779782466,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.030895534658569573,
+        -0.003271133756775605
+      ],
+      "test_complete": true,
+      "pvalue": 0.945,
+      "inner_failures": 0,
+      "seconds": 6.728651060024276
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 924776386,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.23636997058018347,
+      "coefficients": [
+        [
+          1.0487172788098587,
+          -0.29620806709566905
+        ],
+        [
+          -0.4908158833777898,
+          -0.05290855410752982
+        ]
+      ],
+      "sigma": [
+        [
+          0.8169020919473622,
+          -0.2678592036660179
+        ],
+        [
+          -0.2678592036660179,
+          0.31991141251518085
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 15.651033860662737,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        -0.4908158833777898,
+        -0.05290855410752982
+      ],
+      "test_complete": true,
+      "pvalue": 0.025,
+      "inner_failures": 0,
+      "seconds": 5.329709211946465
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1411653710,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.9432623802137419,
+      "coefficients": [
+        [
+          0.4146535825532227,
+          0.08479242785125642
+        ],
+        [
+          0.07074345069806194,
+          -0.05064373226412522
+        ]
+      ],
+      "sigma": [
+        [
+          1.0499870813043333,
+          -0.11939641889479029
+        ],
+        [
+          -0.11939641889479029,
+          0.32276067527910307
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 214.0770324306173,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.07074345069806194,
+        -0.05064373226412522
+      ],
+      "test_complete": true,
+      "pvalue": 0.685,
+      "inner_failures": 0,
+      "seconds": 11.09858334402088
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3435768035,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.3850315556163911,
+      "coefficients": [
+        [
+          0.1590603317750156,
+          -0.3558989773814552
+        ],
+        [
+          0.09431040947859727,
+          -0.10298190148255675
+        ]
+      ],
+      "sigma": [
+        [
+          0.4723716540906052,
+          -0.11647065966437439
+        ],
+        [
+          -0.11647065966437439,
+          0.34362992383022506
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 13.711212222125715,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.09431040947859727,
+        -0.10298190148255675
+      ],
+      "test_complete": true,
+      "pvalue": 0.685,
+      "inner_failures": 0,
+      "seconds": 5.647061262978241
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1547662735,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          -0.01878989724356533,
+          -0.26067318672240863
+        ],
+        [
+          -0.10419448154087661,
+          0.07291614664350925
+        ]
+      ],
+      "sigma": [
+        [
+          0.29537121134872507,
+          -0.019357544678929892
+        ],
+        [
+          -0.019357544678929892,
+          0.19207555473996057
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 1.5850039545229344,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.10419448154087661,
+        0.07291614664350925
+      ],
+      "test_complete": true,
+      "pvalue": 0.39,
+      "inner_failures": 0,
+      "seconds": 7.315408912952989
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3933304509,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.5286615126679315,
+          -0.21891784485751503
+        ],
+        [
+          -0.043763619858428256,
+          -0.0055414998179997565
+        ]
+      ],
+      "sigma": [
+        [
+          0.29461851206374645,
+          -0.15517833657267324
+        ],
+        [
+          -0.15517833657267324,
+          0.30833468417766385
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 3.125668438090433,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.043763619858428256,
+        -0.0055414998179997565
+      ],
+      "test_complete": true,
+      "pvalue": 0.87,
+      "inner_failures": 0,
+      "seconds": 4.930776690016501
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 4268590519,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.7585291928068825,
+      "coefficients": [
+        [
+          0.05054915226856082,
+          0.3276175331415164
+        ],
+        [
+          0.00840436486379873,
+          -0.056790515043871045
+        ]
+      ],
+      "sigma": [
+        [
+          0.9820491258501928,
+          -0.3251334088267848
+        ],
+        [
+          -0.3251334088267848,
+          0.4465789949987
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 91.64284497594791,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.00840436486379873,
+        -0.056790515043871045
+      ],
+      "test_complete": true,
+      "pvalue": 0.845,
+      "inner_failures": 0,
+      "seconds": 5.80838030599989
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1911278737,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          1.0458565862394056,
+          -0.13774929902409738
+        ],
+        [
+          -0.007103810734356737,
+          0.0001248395466732573
+        ]
+      ],
+      "sigma": [
+        [
+          0.5013177992108977,
+          -0.07186468940041262
+        ],
+        [
+          -0.07186468940041262,
+          0.2990323430872709
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 1.8987589970311756,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.007103810734356737,
+        0.0001248395466732573
+      ],
+      "test_complete": true,
+      "pvalue": 1.0,
+      "inner_failures": 0,
+      "seconds": 5.681411008001305
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 106721820,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5889526816662951,
+      "coefficients": [
+        [
+          0.3369291898429621,
+          -0.06994632572843558
+        ],
+        [
+          -0.09085856447499248,
+          0.09140369918524673
+        ]
+      ],
+      "sigma": [
+        [
+          0.770673269141433,
+          -0.2712669639842463
+        ],
+        [
+          -0.2712669639842463,
+          0.265586371103307
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 82.22611601639447,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.09085856447499248,
+        0.09140369918524673
+      ],
+      "test_complete": true,
+      "pvalue": 0.53,
+      "inner_failures": 0,
+      "seconds": 9.573248278931715
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 633015367,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.945708277174163,
+      "coefficients": [
+        [
+          -0.04122143153958374,
+          0.21132659913590146
+        ],
+        [
+          -0.017900900024575367,
+          -0.06842656932542406
+        ]
+      ],
+      "sigma": [
+        [
+          0.6020596921344159,
+          -0.1820167092796924
+        ],
+        [
+          -0.1820167092796924,
+          0.4885979464467666
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 158.262584157003,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.017900900024575367,
+        -0.06842656932542406
+      ],
+      "test_complete": true,
+      "pvalue": 0.77,
+      "inner_failures": 0,
+      "seconds": 11.723341591074131
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 455136298,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.16993789893176495,
+      "coefficients": [
+        [
+          0.7033771210141276,
+          -0.37820005697053116
+        ],
+        [
+          0.17498321041451873,
+          -0.05304901741309596
+        ]
+      ],
+      "sigma": [
+        [
+          0.8593275476637807,
+          -0.13473993037651769
+        ],
+        [
+          -0.13473993037651769,
+          0.3634523062415176
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 7.379089155208658,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.17498321041451873,
+        -0.05304901741309596
+      ],
+      "test_complete": true,
+      "pvalue": 0.6,
+      "inner_failures": 0,
+      "seconds": 5.532997364061885
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1670012096,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.07792982233743052,
+          0.28425257750198774
+        ],
+        [
+          0.13383166572550179,
+          -0.09538059863171709
+        ]
+      ],
+      "sigma": [
+        [
+          0.442523637864923,
+          -0.07701206329833506
+        ],
+        [
+          -0.07701206329833506,
+          0.29241286833925156
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 1.8274245666940425,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.13383166572550179,
+        -0.09538059863171709
+      ],
+      "test_complete": true,
+      "pvalue": 0.515,
+      "inner_failures": 0,
+      "seconds": 5.259855163982138
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2225921468,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6723719561013999,
+      "coefficients": [
+        [
+          -0.4912312471747284,
+          0.3776482981074093
+        ],
+        [
+          -0.05038677670846279,
+          0.0446386922517251
+        ]
+      ],
+      "sigma": [
+        [
+          0.6861155148344473,
+          -0.2305792644890854
+        ],
+        [
+          -0.2305792644890854,
+          0.4591889778522241
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 43.85717133142224,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.05038677670846279,
+        0.0446386922517251
+      ],
+      "test_complete": true,
+      "pvalue": 0.87,
+      "inner_failures": 0,
+      "seconds": 6.646822180016898
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 505477580,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5273117150808622,
+      "coefficients": [
+        [
+          -0.008904412436644598,
+          -0.062028134367118966
+        ],
+        [
+          -0.11033088451573947,
+          -0.020882685279565768
+        ]
+      ],
+      "sigma": [
+        [
+          0.5178784523539579,
+          -0.09828530590588896
+        ],
+        [
+          -0.09828530590588896,
+          0.38810942358368516
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 13.686714872217348,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.11033088451573947,
+        -0.020882685279565768
+      ],
+      "test_complete": true,
+      "pvalue": 0.645,
+      "inner_failures": 0,
+      "seconds": 6.083163972944021
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 91524878,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5701633877434094,
+      "coefficients": [
+        [
+          0.22990577833309186,
+          -0.4677039295368452
+        ],
+        [
+          -0.09612027120484136,
+          0.11990211626125516
+        ]
+      ],
+      "sigma": [
+        [
+          0.5346804234787548,
+          -0.0592894782630468
+        ],
+        [
+          -0.0592894782630468,
+          0.20540141360295844
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 30.38489302472642,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.09612027120484136,
+        0.11990211626125516
+      ],
+      "test_complete": true,
+      "pvalue": 0.335,
+      "inner_failures": 0,
+      "seconds": 8.465308374958113
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3967046766,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8111700399154588,
+      "coefficients": [
+        [
+          -0.103899355552222,
+          0.1290746515946347
+        ],
+        [
+          0.0732113361687314,
+          0.12568701463004314
+        ]
+      ],
+      "sigma": [
+        [
+          0.7296600873380067,
+          -0.11767068555252702
+        ],
+        [
+          -0.11767068555252702,
+          0.29637882889419026
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 100.49228126336632,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.0732113361687314,
+        0.12568701463004314
+      ],
+      "test_complete": true,
+      "pvalue": 0.225,
+      "inner_failures": 0,
+      "seconds": 11.968365913955495
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 910938091,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.534828654079682,
+      "coefficients": [
+        [
+          0.2436918523856552,
+          -0.106264658484309
+        ],
+        [
+          -0.17196940799110882,
+          -0.20842901182752993
+        ]
+      ],
+      "sigma": [
+        [
+          0.7522944183482947,
+          -0.14318617334112022
+        ],
+        [
+          -0.14318617334112022,
+          0.29168394207274784
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 31.98154268820059,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        -0.17196940799110882,
+        -0.20842901182752993
+      ],
+      "test_complete": true,
+      "pvalue": 0.04,
+      "inner_failures": 0,
+      "seconds": 6.091973132104613
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 687550439,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.3995510578813814,
+      "coefficients": [
+        [
+          0.18358146343712092,
+          -0.14165801458077973
+        ],
+        [
+          0.2669230225830563,
+          -0.10954642310826572
+        ]
+      ],
+      "sigma": [
+        [
+          0.4198908566877108,
+          -0.1610227500104408
+        ],
+        [
+          -0.1610227500104408,
+          0.3084264821368348
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 14.35861660400029,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        0.2669230225830563,
+        -0.10954642310826572
+      ],
+      "test_complete": true,
+      "pvalue": 0.14,
+      "inner_failures": 0,
+      "seconds": 7.154274206026457
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 856731834,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.46766237823596035,
+      "coefficients": [
+        [
+          0.4686676838581928,
+          0.14194016108504373
+        ],
+        [
+          0.14039591440376148,
+          0.07227394117784992
+        ]
+      ],
+      "sigma": [
+        [
+          0.6411591463744112,
+          -0.2788639348770475
+        ],
+        [
+          -0.2788639348770475,
+          0.5141967609142943
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 29.973925414898893,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.14039591440376148,
+        0.07227394117784992
+      ],
+      "test_complete": true,
+      "pvalue": 0.52,
+      "inner_failures": 0,
+      "seconds": 6.902995538897812
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 13502244,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.42869711895951695,
+      "coefficients": [
+        [
+          0.1275375372440675,
+          -0.36601615432680457
+        ],
+        [
+          0.16569439455491955,
+          -0.1009449975362018
+        ]
+      ],
+      "sigma": [
+        [
+          0.6932785516121295,
+          -0.2319267121736906
+        ],
+        [
+          -0.2319267121736906,
+          0.33015262277242136
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 20.872000805842152,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.16569439455491955,
+        -0.1009449975362018
+      ],
+      "test_complete": true,
+      "pvalue": 0.52,
+      "inner_failures": 0,
+      "seconds": 5.466522190021351
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2489949209,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.7639307264901636,
+      "coefficients": [
+        [
+          0.6165029275570404,
+          -0.3255782831260277
+        ],
+        [
+          -0.05493026591084228,
+          0.07442056535169309
+        ]
+      ],
+      "sigma": [
+        [
+          0.4560725505313865,
+          -0.1328791908665965
+        ],
+        [
+          -0.1328791908665965,
+          0.4839303532558836
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 38.792270067838295,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.05493026591084228,
+        0.07442056535169309
+      ],
+      "test_complete": true,
+      "pvalue": 0.785,
+      "inner_failures": 0,
+      "seconds": 5.523451606975868
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 4064206130,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.0026138756153040957,
+          -0.23773580048629336
+        ],
+        [
+          -0.11865673892199323,
+          -0.10806552537547814
+        ]
+      ],
+      "sigma": [
+        [
+          0.2953407283256397,
+          -0.1479572924703194
+        ],
+        [
+          -0.1479572924703194,
+          0.23353432502807334
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 3.668437697021013,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.11865673892199323,
+        -0.10806552537547814
+      ],
+      "test_complete": true,
+      "pvalue": 0.015,
+      "inner_failures": 0,
+      "seconds": 8.132633797009476
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 4271596417,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.9245807830052162,
+      "coefficients": [
+        [
+          0.3289581144481966,
+          0.05862108040267401
+        ],
+        [
+          -0.11581577417545362,
+          0.061499086677396696
+        ]
+      ],
+      "sigma": [
+        [
+          0.7633617962355879,
+          -0.03283018752060031
+        ],
+        [
+          -0.03283018752060031,
+          0.34557439204160856
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 77.06527629554144,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.11581577417545362,
+        0.061499086677396696
+      ],
+      "test_complete": true,
+      "pvalue": 0.56,
+      "inner_failures": 0,
+      "seconds": 4.149150321027264
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1659108313,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8345261928013133,
+      "coefficients": [
+        [
+          -0.08775610343968564,
+          -0.07039748334045821
+        ],
+        [
+          -0.34609724884423204,
+          0.2852000681181043
+        ]
+      ],
+      "sigma": [
+        [
+          0.6470575838401003,
+          -0.3079706089270562
+        ],
+        [
+          -0.3079706089270562,
+          0.4677326676992949
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 102.10559899432428,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        false
+      ],
+      "bias": [
+        -0.34609724884423204,
+        0.2852000681181043
+      ],
+      "test_complete": true,
+      "pvalue": 0.02,
+      "inner_failures": 0,
+      "seconds": 9.376246973057278
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 115390944,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 1.0,
+      "coefficients": [
+        [
+          0.15619234441687907,
+          -0.39082009104292625
+        ],
+        [
+          -0.06349918077069808,
+          -0.17890155439346064
+        ]
+      ],
+      "sigma": [
+        [
+          0.48033472038564334,
+          -0.15208848593460428
+        ],
+        [
+          -0.15208848593460428,
+          0.3696861147495251
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 181.6172721749291,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        -0.06349918077069808,
+        -0.17890155439346064
+      ],
+      "test_complete": true,
+      "pvalue": 0.05,
+      "inner_failures": 0,
+      "seconds": 6.476345182978548
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2967791832,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.4726046918977383,
+          -0.339346542423361
+        ],
+        [
+          0.3123407508168778,
+          -0.22508097881024086
+        ]
+      ],
+      "sigma": [
+        [
+          0.6424044119108641,
+          -0.170246080059078
+        ],
+        [
+          -0.170246080059078,
+          0.3269075336352484
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 2.837939255914245,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        false
+      ],
+      "bias": [
+        0.3123407508168778,
+        -0.22508097881024086
+      ],
+      "test_complete": true,
+      "pvalue": 0.05,
+      "inner_failures": 0,
+      "seconds": 3.683656694018282
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 743219206,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.718343625991669,
+      "coefficients": [
+        [
+          0.419462856772182,
+          -0.2903382781707011
+        ],
+        [
+          0.04060850630368011,
+          0.09504871872170437
+        ]
+      ],
+      "sigma": [
+        [
+          0.6047431264816826,
+          -0.15475380633580443
+        ],
+        [
+          -0.15475380633580443,
+          0.2883935340496094
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 54.97843565368494,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.04060850630368011,
+        0.09504871872170437
+      ],
+      "test_complete": true,
+      "pvalue": 0.38,
+      "inner_failures": 0,
+      "seconds": 9.949161493917927
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2229268437,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5137091035417101,
+      "coefficients": [
+        [
+          0.22175462044903957,
+          0.036037000221653286
+        ],
+        [
+          -0.12814043941383763,
+          -0.026012152451462028
+        ]
+      ],
+      "sigma": [
+        [
+          0.674821707309332,
+          -0.07455410389366438
+        ],
+        [
+          -0.07455410389366438,
+          0.20670055396332332
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 36.93695618756378,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.12814043941383763,
+        -0.026012152451462028
+      ],
+      "test_complete": true,
+      "pvalue": 0.635,
+      "inner_failures": 0,
+      "seconds": 4.898770589963533
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3506759380,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5976253099864957,
+      "coefficients": [
+        [
+          0.28311134041846836,
+          -0.3187971595853629
+        ],
+        [
+          -0.07054423721206957,
+          -0.007969100823715707
+        ]
+      ],
+      "sigma": [
+        [
+          0.7298934302110666,
+          -0.3654856898602691
+        ],
+        [
+          -0.3654856898602691,
+          0.45915862796852575
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 50.071768150930886,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.07054423721206957,
+        -0.007969100823715707
+      ],
+      "test_complete": true,
+      "pvalue": 0.87,
+      "inner_failures": 0,
+      "seconds": 3.8096179170534015
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3936514190,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5965897613641676,
+      "coefficients": [
+        [
+          0.05333563233572285,
+          0.07762368886108365
+        ],
+        [
+          0.04342996005114709,
+          -0.06652108997461571
+        ]
+      ],
+      "sigma": [
+        [
+          0.7283076495266505,
+          -0.2174091244750794
+        ],
+        [
+          -0.2174091244750794,
+          0.3363653709330753
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 36.50009964580702,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.04342996005114709,
+        -0.06652108997461571
+      ],
+      "test_complete": true,
+      "pvalue": 0.9,
+      "inner_failures": 0,
+      "seconds": 5.617530862917192
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1316818375,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.39650818247768305,
+      "coefficients": [
+        [
+          0.5074963985849196,
+          -0.27359578549367797
+        ],
+        [
+          0.09056534422282107,
+          -0.2349879140383623
+        ]
+      ],
+      "sigma": [
+        [
+          0.7747906673297811,
+          -0.09903480023039664
+        ],
+        [
+          -0.09903480023039664,
+          0.2673084747818387
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 20.903430343865136,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        false
+      ],
+      "bias": [
+        0.09056534422282107,
+        -0.2349879140383623
+      ],
+      "test_complete": true,
+      "pvalue": 0.075,
+      "inner_failures": 0,
+      "seconds": 3.6581690770108253
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 427058862,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5244456634515929,
+      "coefficients": [
+        [
+          0.21872379565533778,
+          -0.06663476790231329
+        ],
+        [
+          0.026051356267178506,
+          -0.11919178291466866
+        ]
+      ],
+      "sigma": [
+        [
+          0.8293204070073011,
+          -0.23378161111560564
+        ],
+        [
+          -0.23378161111560564,
+          0.23676031938173692
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 65.08176094806686,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.026051356267178506,
+        -0.11919178291466866
+      ],
+      "test_complete": true,
+      "pvalue": 0.4,
+      "inner_failures": 0,
+      "seconds": 4.864552169921808
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3362479627,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.4783228516735164,
+      "coefficients": [
+        [
+          0.34847731234872587,
+          0.10533922875038769
+        ],
+        [
+          0.12501437864078566,
+          0.0009313005336051562
+        ]
+      ],
+      "sigma": [
+        [
+          0.802779605430953,
+          -0.11247919945863953
+        ],
+        [
+          -0.11247919945863953,
+          0.24333724897957923
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 23.99797681050092,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.12501437864078566,
+        0.0009313005336051562
+      ],
+      "test_complete": true,
+      "pvalue": 0.75,
+      "inner_failures": 0,
+      "seconds": 4.845085438108072
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3068115843,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.49036362132736505,
+      "coefficients": [
+        [
+          0.1557984772170502,
+          -0.21620637592151531
+        ],
+        [
+          -0.11733647230012222,
+          -0.07721560183566163
+        ]
+      ],
+      "sigma": [
+        [
+          0.7329782104189253,
+          -0.0885836091916731
+        ],
+        [
+          -0.0885836091916731,
+          0.36965827151695446
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 14.005475145359362,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.11733647230012222,
+        -0.07721560183566163
+      ],
+      "test_complete": true,
+      "pvalue": 0.47,
+      "inner_failures": 0,
+      "seconds": 6.679655542015098
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1971445099,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.23352386410230036,
+          -0.3067747509201735
+        ],
+        [
+          -0.20784548221393004,
+          -0.03453104107867025
+        ]
+      ],
+      "sigma": [
+        [
+          0.6218196307377862,
+          -0.2695677859646236
+        ],
+        [
+          -0.2695677859646236,
+          0.33881343100986616
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 4.462290622270177,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.20784548221393004,
+        -0.03453104107867025
+      ],
+      "test_complete": true,
+      "pvalue": 0.225,
+      "inner_failures": 0,
+      "seconds": 7.916318312985823
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2820190642,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.47775991581254545,
+      "coefficients": [
+        [
+          0.52928820778567,
+          -0.405570662653811
+        ],
+        [
+          -0.29105665930926616,
+          0.10728420166505963
+        ]
+      ],
+      "sigma": [
+        [
+          0.527178210958862,
+          -0.22417508070732933
+        ],
+        [
+          -0.22417508070732933,
+          0.415658083899437
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 28.449345274537382,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        true
+      ],
+      "bias": [
+        -0.29105665930926616,
+        0.10728420166505963
+      ],
+      "test_complete": true,
+      "pvalue": 0.255,
+      "inner_failures": 0,
+      "seconds": 3.7411368599859998
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1678704959,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          0.24481413658573645,
+          0.338523560551342
+        ],
+        [
+          -0.0620468332598769,
+          -0.06273961914242031
+        ]
+      ],
+      "sigma": [
+        [
+          0.4071912201247233,
+          -0.03293691002145759
+        ],
+        [
+          -0.03293691002145759,
+          0.2717437945960753
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 1.570173658018902,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.0620468332598769,
+        -0.06273961914242031
+      ],
+      "test_complete": true,
+      "pvalue": 0.62,
+      "inner_failures": 0,
+      "seconds": 2.9714191739913076
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 4288024282,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6453257969797773,
+      "coefficients": [
+        [
+          0.05656906727494135,
+          -0.1897225430015439
+        ],
+        [
+          0.1092206969802605,
+          -0.06745225998985095
+        ]
+      ],
+      "sigma": [
+        [
+          0.6393366909684417,
+          -0.08060717033887066
+        ],
+        [
+          -0.08060717033887066,
+          0.5185547086353804
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 21.72318713942361,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.1092206969802605,
+        -0.06745225998985095
+      ],
+      "test_complete": true,
+      "pvalue": 0.665,
+      "inner_failures": 0,
+      "seconds": 3.913606774993241
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 60681671,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.5292513361145337,
+      "coefficients": [
+        [
+          0.845050190465118,
+          -0.5076565803385935
+        ],
+        [
+          -0.11048757803110022,
+          0.018997799047948554
+        ]
+      ],
+      "sigma": [
+        [
+          0.38464626950046005,
+          -0.1385953363476518
+        ],
+        [
+          -0.1385953363476518,
+          0.29996590281135443
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 26.9650507534356,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.11048757803110022,
+        0.018997799047948554
+      ],
+      "test_complete": true,
+      "pvalue": 0.685,
+      "inner_failures": 0,
+      "seconds": 5.636448064004071
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3165398102,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.6506329191116544,
+      "coefficients": [
+        [
+          0.28586413224804164,
+          -0.19400906542056237
+        ],
+        [
+          0.043874405207137666,
+          -0.028224764687780315
+        ]
+      ],
+      "sigma": [
+        [
+          0.5395738437483223,
+          -0.24053292259298104
+        ],
+        [
+          -0.24053292259298104,
+          0.37848106077132615
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 37.900485759126326,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.043874405207137666,
+        -0.028224764687780315
+      ],
+      "test_complete": true,
+      "pvalue": 0.91,
+      "inner_failures": 0,
+      "seconds": 6.242120887967758
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 2542856272,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.05683965269676269,
+      "coefficients": [
+        [
+          -0.39632957918969186,
+          0.24536678849941715
+        ],
+        [
+          0.13437713663744727,
+          -0.021367237543300277
+        ]
+      ],
+      "sigma": [
+        [
+          0.7196657460937108,
+          -0.23801766986937062
+        ],
+        [
+          -0.23801766986937062,
+          0.31091714816674165
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 6.137590986479341,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.13437713663744727,
+        -0.021367237543300277
+      ],
+      "test_complete": true,
+      "pvalue": 0.69,
+      "inner_failures": 0,
+      "seconds": 8.613986437907442
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3691477627,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8072100475400596,
+      "coefficients": [
+        [
+          0.5453653897538068,
+          -0.19072159870262223
+        ],
+        [
+          -0.02581680445463876,
+          -0.1125343487158978
+        ]
+      ],
+      "sigma": [
+        [
+          0.7726345001818707,
+          -0.324498440235938
+        ],
+        [
+          -0.324498440235938,
+          0.4228049062822662
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 168.79341830011325,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.02581680445463876,
+        -0.1125343487158978
+      ],
+      "test_complete": true,
+      "pvalue": 0.19,
+      "inner_failures": 0,
+      "seconds": 6.341004426940344
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3280448013,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.0,
+      "coefficients": [
+        [
+          -0.4150491506455125,
+          0.4402333062415512
+        ],
+        [
+          -0.11220443111924591,
+          -0.03992768492053262
+        ]
+      ],
+      "sigma": [
+        [
+          0.42919243339835705,
+          -0.11682546496094934
+        ],
+        [
+          -0.11682546496094934,
+          0.2334454032449839
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": true,
+        "covariance_condition": 2.703677303522861,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.11220443111924591,
+        -0.03992768492053262
+      ],
+      "test_complete": true,
+      "pvalue": 0.565,
+      "inner_failures": 0,
+      "seconds": 3.814738992950879
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 947763895,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.8458033235998099,
+      "coefficients": [
+        [
+          0.27927881052787273,
+          -0.36590822637268516
+        ],
+        [
+          -0.14251011838302052,
+          0.08115976559535365
+        ]
+      ],
+      "sigma": [
+        [
+          0.7731043867840175,
+          -0.3180219989220977
+        ],
+        [
+          -0.3180219989220977,
+          0.48472123325209077
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 108.3793272002195,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.14251011838302052,
+        0.08115976559535365
+      ],
+      "test_complete": true,
+      "pvalue": 0.685,
+      "inner_failures": 0,
+      "seconds": 3.82741216593422
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 295799089,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.7741297499255057,
+      "coefficients": [
+        [
+          0.1373886908743031,
+          -0.1809086466483978
+        ],
+        [
+          -0.07009672176650858,
+          0.08295777803407764
+        ]
+      ],
+      "sigma": [
+        [
+          0.6862130712317718,
+          -0.21450276760081977
+        ],
+        [
+          -0.21450276760081977,
+          0.2394453516354463
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 139.37157108685204,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.07009672176650858,
+        0.08295777803407764
+      ],
+      "test_complete": true,
+      "pvalue": 0.425,
+      "inner_failures": 0,
+      "seconds": 4.2627056170022115
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 256621351,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.7122084604580791,
+      "coefficients": [
+        [
+          -0.1742221154135843,
+          -0.05099475423449458
+        ],
+        [
+          -0.03203795014072538,
+          0.05648844010660624
+        ]
+      ],
+      "sigma": [
+        [
+          0.6229256943046512,
+          -0.19222763330247394
+        ],
+        [
+          -0.19222763330247394,
+          0.27008173574945366
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 61.292266851360715,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.03203795014072538,
+        0.05648844010660624
+      ],
+      "test_complete": true,
+      "pvalue": 0.795,
+      "inner_failures": 0,
+      "seconds": 5.958816288970411
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3674590719,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.4911414905284708,
+      "coefficients": [
+        [
+          0.2660932950859555,
+          0.06958627533829487
+        ],
+        [
+          -0.06358708982146968,
+          -0.21193935237644226
+        ]
+      ],
+      "sigma": [
+        [
+          0.5443738281963879,
+          -0.1117904533843154
+        ],
+        [
+          -0.1117904533843154,
+          0.34521286762943143
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 20.867547572769872,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        -0.06358708982146968,
+        -0.21193935237644226
+      ],
+      "test_complete": true,
+      "pvalue": 0.155,
+      "inner_failures": 0,
+      "seconds": 6.644527190015651
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 1308896158,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.39774041449995984,
+      "coefficients": [
+        [
+          -0.3879695486821597,
+          0.4413551523946562
+        ],
+        [
+          -0.2613633227551205,
+          0.1933618559949106
+        ]
+      ],
+      "sigma": [
+        [
+          0.41487657960676805,
+          -0.040049605984081756
+        ],
+        [
+          -0.040049605984081756,
+          0.2614828433059393
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 9.770268685642312,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        false,
+        false
+      ],
+      "bias": [
+        -0.2613633227551205,
+        0.1933618559949106
+      ],
+      "test_complete": true,
+      "pvalue": 0.03,
+      "inner_failures": 0,
+      "seconds": 4.1275010810932145
+    },
+    {
+      "scenario": "estimated_null",
+      "seed": 3082245783,
+      "success": true,
+      "message": "Analytic GLS/profile fit.",
+      "lambda_": 0.39042033831309453,
+      "coefficients": [
+        [
+          -0.38041308536742363,
+          0.16806861788913793
+        ],
+        [
+          0.05100814500034377,
+          -0.14449109935570248
+        ]
+      ],
+      "sigma": [
+        [
+          0.881115281478601,
+          -0.24161384913054404
+        ],
+        [
+          -0.24161384913054404,
+          0.2505188093623548
+        ]
+      ],
+      "diagnostics": {
+        "process_rank": 2,
+        "process_boundary": false,
+        "lambda_boundary": false,
+        "covariance_condition": 45.431555370110594,
+        "lambda_structurally_active": true,
+        "coefficient_order": "predictor-major",
+        "observation_order": "tip-major"
+      },
+      "covered": [
+        true,
+        true
+      ],
+      "bias": [
+        0.05100814500034377,
+        -0.14449109935570248
+      ],
+      "test_complete": true,
+      "pvalue": 0.375,
+      "inner_failures": 0,
+      "seconds": 3.5715034299064428
+    }
+  ]
+}

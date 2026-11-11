@@ -7,8 +7,8 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits._multivariate_gaussian import profile_block_mean
-from toytree.pcm.src.traits.fit_multivariate_continuous_ml import (
+from toytree.pcm.src.continuous._multivariate_gaussian import profile_block_mean
+from toytree.pcm.src.continuous.fit_multivariate_continuous_ml import (
     MultivariateGaussianModel,
 )
 

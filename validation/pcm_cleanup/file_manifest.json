@@ -1,0 +1,2168 @@
+{
+  "baseline_snapshot": "/tmp/toytree-pcm-cleanup/pre-cleanup.tar.gz",
+  "basis": "Changes relative to the fresh snapshot, not Git HEAD. This manifest excludes its own hash.",
+  "changes": [
+    {
+      "path": "docs/pages/pcm-asr-discrete-threshold.md",
+      "change": "modified",
+      "before_sha256": "675e2aac3f737f48d63c0272ea05636b799ae681312150c33c56400cb43610e4",
+      "after_sha256": "ba3cddce81d5b84c6e8788b3f83247a821bacdf1c1ce59955262f49ffe418498"
+    },
+    {
+      "path": "docs/pgls.ipynb",
+      "change": "modified",
+      "before_sha256": "2c022f6acd9f9ec9636139b8c803aaf80a82828d478589f0814df03907f03c8d",
+      "after_sha256": "ebf930f579ff81c955505b0338c16ac8212cfc4d544ec8bd6c43df6f3bf14c80"
+    },
+    {
+      "path": "docs/src/pcm-asr-discrete-threshold.ipynb",
+      "change": "modified",
+      "before_sha256": "d72b062b56c48f4c09d36af08d6029a15be510542247067ecf46cbd508307e8b",
+      "after_sha256": "9b58d3b220cbf5094289aa97c3f4eba194c6aa4280cc2ba8b9551b014defb176"
+    },
+    {
+      "path": "tests/cli/test_cli_lazy_imports.py",
+      "change": "modified",
+      "before_sha256": "cdabf544d76850ca52c2e0378c2c3ed87dda344e3348fc3a6cab9d1b4f201f8c",
+      "after_sha256": "ed523635f4757c44aafdb59667f201026be9ebb5c209a876b97a464fb5ac5661"
+    },
+    {
+      "path": "tests/pcm/test_aic_table.py",
+      "change": "modified",
+      "before_sha256": "c01f0b761cd04a8a0ebf53e8abd13ac06a2619fda879bf5aad75ee4171729595",
+      "after_sha256": "329ada7c1794341c00fd2fea54fce7ae00c2ce1388bbe10f9413f2a8e5180b36"
+    },
+    {
+      "path": "tests/pcm/test_bayesian_nuts.py",
+      "change": "modified",
+      "before_sha256": "bbc9bd88dd9b6bf61796ad1f4d43b6862abd59ee7aaf8db968f28e9ebf44594a",
+      "after_sha256": "a5676dcb23a2e31e1ac7e6556c79a7a1b549393be8ab7a7955b4f68aadbdad59"
+    },
+    {
+      "path": "tests/pcm/test_cleanup_contracts.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1a56a4385254446f413b86e083bbc5ce42f3c772cb943f13020064e1fe43b401"
+    },
+    {
+      "path": "tests/pcm/test_cleanup_diversification.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bfe78dd911d1e8529629f90ccd56e348e3329214605e73cac3ea324297626564"
+    },
+    {
+      "path": "tests/pcm/test_continuous_regime_ml.py",
+      "change": "modified",
+      "before_sha256": "e34def9411120f1957c13ab738d3445255002570bb138802624ed4b139e0f0ee",
+      "after_sha256": "1c8e5ac46ef4105ec163967865cd65bc4e719bdd0089e2d59ddbccc141a6bf5f"
+    },
+    {
+      "path": "tests/pcm/test_ctmc_pruning.py",
+      "change": "modified",
+      "before_sha256": "a3c1baa7798b10646c440040fe43bfedc6205502ff5dfcd7981b8668b8a8701d",
+      "after_sha256": "97e5a0942fbfa95322fb4f48a07b24f96fc3671804a53a4fde1be596681706d6"
+    },
+    {
+      "path": "tests/pcm/test_discrete_correlated_ctmc.py",
+      "change": "modified",
+      "before_sha256": "22468d824a3057f67cbc4087a292c5aacbd492817c8a323c1e7435e35d790da2",
+      "after_sha256": "3cee5917f6bc25ce59c4409b255bde9b5980c1ee2f0649ccdd1f9e5afdb33c91"
+    },
+    {
+      "path": "tests/pcm/test_discrete_hidden_ctmc.py",
+      "change": "modified",
+      "before_sha256": "1d0e3f8e4143d043cb85d90257b3917348cb6365cd004ea6c430e0e995be0262",
+      "after_sha256": "3b2bbfe94d8d02739bdd3e66a5ed113496cb10c92d7cdb00d2a5b08587d0369c"
+    },
+    {
+      "path": "tests/pcm/test_discrete_threshold_mcmc.py",
+      "change": "modified",
+      "before_sha256": "3c328c14c715f389aa9db204f3564f952ce4c43de678b83a8d05594ebe05a104",
+      "after_sha256": "230af707ef7c077c792ef6400d5ae4e3202b85a6590dddd6a8e227c6866120ab"
+    },
+    {
+      "path": "tests/pcm/test_discrete_threshold_simulation.py",
+      "change": "modified",
+      "before_sha256": "bcc8a1e72c267091f9ae394663f515699654f34b4d7e9010bff3d9158651c43e",
+      "after_sha256": "6f9f440e7f1f387a48411cd537b39d1b57622a1e98327abeec0964c8a11d889d"
+    },
+    {
+      "path": "tests/pcm/test_fit_continuous_ml.py",
+      "change": "modified",
+      "before_sha256": "6199ea2ffd6d0e487ee1f788a846be56134d2f998f1867d3246c4fcb718562ac",
+      "after_sha256": "0fab970afd4ea52b2d2af65284b47621883487534df6133b74341de20bb919e5"
+    },
+    {
+      "path": "tests/pcm/test_fit_discrete_ctmc.py",
+      "change": "modified",
+      "before_sha256": "aca39952ecb0a96edf9102f071788d3ed01ce3623b3446ac399d3ae8927e3a5a",
+      "after_sha256": "bb6cb6ffa4bee5713d55b4d5b6b557f9a7a8a46e9d8b6fc2f090e7eab665fc13"
+    },
+    {
+      "path": "tests/pcm/test_fit_multivariate_continuous_ml.py",
+      "change": "modified",
+      "before_sha256": "75152eeb3122bc34f20093eacd36ac042b6a7c71512840d86fb7b8afd717d699",
+      "after_sha256": "3035fd2ad068f92d6c61971ae483d9957954261f5b8441b223f52dc274aae34e"
+    },
+    {
+      "path": "tests/pcm/test_gaussian_tree.py",
+      "change": "modified",
+      "before_sha256": "6acd6a6d9d67b1ca87eab5bd0e2274147f9f7f1a9b039009c257be4e1aa913ec",
+      "after_sha256": "dbfc517a2bb8a5e7f4c8ea35fce2e8e18c902338ee1f13367442e368928d980b"
+    },
+    {
+      "path": "tests/pcm/test_inference_hardening.py",
+      "change": "modified",
+      "before_sha256": "764d77c9dcbd72479c47a129f9366ae8380f6d8d3416ea622ae68e08451dfa35",
+      "after_sha256": "6805c81bffcbcbb5bc79bf3cc97bca2cb825322061552038fa1ca13add99ee35"
+    },
+    {
+      "path": "tests/pcm/test_multivariate_gaussian.py",
+      "change": "modified",
+      "before_sha256": "0a321172df21519444e3f89f9d524a00d65997eaad7819d39653f49d93d0732f",
+      "after_sha256": "7ea33501af44c1181057956539342b15ebd8ea937019b092580d00395f3b723e"
+    },
+    {
+      "path": "tests/pcm/test_multivariate_ou_gaussian.py",
+      "change": "modified",
+      "before_sha256": "9fe54b77677fd96bcb18143b09e54990c572a97eedac0edab19a56da42dacd4c",
+      "after_sha256": "cca55f7fc37138cd15c07077960d90dbc51966b7a3dcb07f97ab92a3b7700742"
+    },
+    {
+      "path": "tests/pcm/test_multivariate_r_references.py",
+      "change": "modified",
+      "before_sha256": "c2aa8463ed172ba12b9789e9fe3d80372139ac1512cb58f700a9366c218bd8c5",
+      "after_sha256": "4f0832d40d0fcbd76d1b63d6cd9d70af7896ee858c36db9492fc63b0096404dc"
+    },
+    {
+      "path": "tests/pcm/test_parsimony_indices.py",
+      "change": "modified",
+      "before_sha256": "1003e1b1841204dff0bb2b76ad5a96dd2e5b4ecc3ac6e18f1fddc7039ed7168f",
+      "after_sha256": "8737f751a3b2d7c21724e0b0d3392d3f888230343679777b790e7a58fd623011"
+    },
+    {
+      "path": "tests/pcm/test_parsimony_utilities.py",
+      "change": "modified",
+      "before_sha256": "182888b76ba16be7de67793d86339a88dcdba20ce91a45cb95ddeb5f896e8ea5",
+      "after_sha256": "0b607dabbd1b3f2eae649e4152c913f28e26ba4f6b92ea715484bda02e04df0a"
+    },
+    {
+      "path": "tests/pcm/test_pglm.py",
+      "change": "modified",
+      "before_sha256": "638e8ac82dd49e91be36e60623769b2cf5c168514620f55e53abe7a823a0c3b0",
+      "after_sha256": "873184c6060bf9e3fc7fcf3d9f0985c1ddaa8990955624f121e80b00608318d4"
+    },
+    {
+      "path": "tests/pcm/test_pgls_anova.py",
+      "change": "modified",
+      "before_sha256": "c4ba5ae9abb6ed738523f765033681fc2c566f1bf3e00734a5578ec6598521ab",
+      "after_sha256": "5c5f5938cddbd936401aebf9f6cd15a722ecab8ee923ab341242dd47a84b6f41"
+    },
+    {
+      "path": "tests/pcm/test_pgls_bayesian.py",
+      "change": "modified",
+      "before_sha256": "45c0b3e98dd3f3b3d5da266aecb18e06ef9f6a16cf21b9875ca1994c703cc74b",
+      "after_sha256": "9ecebc44f3d69e6176d534b11b59ef317f55c467a8d4fe5f9b50f44b3262831e"
+    },
+    {
+      "path": "tests/pcm/test_pgls_hierarchical.py",
+      "change": "modified",
+      "before_sha256": "565aedd821263761ae7c4990d53c5a0727471b89ffd8a3bc7cdbfefc914d5faf",
+      "after_sha256": "99cd725d21f6c88d6608d00ee1b4458ebe7ea97dc9d65b73ac1c6e9f1a7b1591"
+    },
+    {
+      "path": "tests/pcm/test_pgls_multivariate.py",
+      "change": "modified",
+      "before_sha256": "0ba7dd23591dbfcd65fb61d7bc2a8e367a212615acf65553b8867ea9055e2436",
+      "after_sha256": "b52468e341cc4a7bcd4a21072f618b7d2bcb8aae0a24d7841f29b7d06b647d38"
+    },
+    {
+      "path": "tests/pcm/test_pgls_nonlinear.py",
+      "change": "modified",
+      "before_sha256": "e46be5edd339d58fb0ce8f7663fb04402e257b4cc89adf2b6692a1a600495a94",
+      "after_sha256": "ea83cfe843d72ec8a10688be458d8b3409e4e5db829357be85d54f8e88641c78"
+    },
+    {
+      "path": "tests/pcm/test_pgls_pruning.py",
+      "change": "modified",
+      "before_sha256": "41d66fc44d3163062cd1c412f6dfc6b7e41cb86c6274e2c3fc83587dab4e30df",
+      "after_sha256": "f2a4916730b5dd2964cc8ad814f1dc6f7ec007fa6d92d5e809741f891becc75b"
+    },
+    {
+      "path": "tests/pcm/test_pgls_sim.py",
+      "change": "modified",
+      "before_sha256": "5154987c332586e895691e6262b0334a681c66678a1e670ef85cd1e06e6abc21",
+      "after_sha256": "6e92e204cae796db6c956027dd5ca5be9add865b80eb3a63e4e7d1ca68a5a1b3"
+    },
+    {
+      "path": "tests/pcm/test_pgls_threshold.py",
+      "change": "modified",
+      "before_sha256": "f63d1e9d0cf77106c86fd35cfd0d07ce26124db46c1188bd886f686157f6f265",
+      "after_sha256": "0ee365a4745f77ccd8af6401614cbc8cdb414ebb18bbe1430c5a23174a4d2f41"
+    },
+    {
+      "path": "tests/pcm/test_pgls_uncertainty.py",
+      "change": "modified",
+      "before_sha256": "21a2c66dd736b8a0e522c69392fed0bcc834f61bd3366dd438527d383b72d750",
+      "after_sha256": "d5a5f7b293a1dba043d7a8a119fdde168a041da1185a0f6ec6b6e88cd253107c"
+    },
+    {
+      "path": "tests/pcm/test_phylosignal_hardening.py",
+      "change": "modified",
+      "before_sha256": "5fb167f60b678985f2089384e0a7badb4e132d20bfe0787996957a15536606fe",
+      "after_sha256": "4fc871785f72386e4c93010b4d2e11c2c0b626c2294498f9f593180ab0d7ffc0"
+    },
+    {
+      "path": "tests/pcm/test_phylosignal_k.py",
+      "change": "modified",
+      "before_sha256": "cd3f0cc32957591623ae580f895c30b392f01aba57695657649305884b21f292",
+      "after_sha256": "552c80d287ddbd9cf43b1269a793b766fc05d05d078008afa38392150119c7c1"
+    },
+    {
+      "path": "tests/pcm/test_phylosignal_lambda.py",
+      "change": "modified",
+      "before_sha256": "5d093ae17e5d093d07d26a2afa8458784cf9fe632c4806c92a39b47f9660ccfa",
+      "after_sha256": "0c2c706acd0a7fd4eadc3c9c65a1ee76cd26283d3a6c7346ab4bd05026fc6fd3"
+    },
+    {
+      "path": "tests/pcm/test_pic.py",
+      "change": "modified",
+      "before_sha256": "9cb4af9afa9f6543c9cb5a13974564f9fc89a3913905693eb06d90492909e6a0",
+      "after_sha256": "85a6d278f10bb0510c89234e556b9269e0f86c94ff05b1709f689b660d0530d0"
+    },
+    {
+      "path": "tests/pcm/test_sim_continuous.py",
+      "change": "modified",
+      "before_sha256": "3f8ceb4c89ae7250dfbcf61802b2008c1ed85137e094f24e614c84e70a15a8d8",
+      "after_sha256": "6b3970c6ba7a668bd7b077173e447962cb0b63ad0f21959508c4dcab42e5bc27"
+    },
+    {
+      "path": "tests/pcm/test_sim_discrete.py",
+      "change": "modified",
+      "before_sha256": "04387c2e08bca94e1b890d806531a57ddf7f81a8cb343c6303786d5c54949afc",
+      "after_sha256": "f45a102c97dbd7251d4799fe4891368c1dbd412055e1b77cb04787602b5d9165"
+    },
+    {
+      "path": "tests/pcm/test_sim_pglm.py",
+      "change": "modified",
+      "before_sha256": "bc286b0eacc86b924017974537b150a702247da9fb7e75d1afd01c212e1482d5",
+      "after_sha256": "6b932ea244b971d07ca50fdd72bae4ae90c71262ad109e00918715d9375cefc5"
+    },
+    {
+      "path": "tests/pcm/test_sim_stochastic_mapping.py",
+      "change": "modified",
+      "before_sha256": "2164c324cc43d1e6b7a442c2d80db8440ac4d7d1fa7c992ba72c7a8d9f97c244",
+      "after_sha256": "8258bf0af784cd9ec27c10e4ac74eaf3fe7a8bd3fb64caf586aaf8e2cfb5abb8"
+    },
+    {
+      "path": "tests/pcm/test_simulation_validation_runner.py",
+      "change": "modified",
+      "before_sha256": "374d03a78e5c24313ae3f9e97760b5035650c3846ae530dbe3da942a27a2aee7",
+      "after_sha256": "fe8dc8914cfc4535992abf9f9c51a1e87f8b8d3d46c18c714c29cf3fa6351e40"
+    },
+    {
+      "path": "tests/pcm/test_threshold_adaptive.py",
+      "change": "modified",
+      "before_sha256": "af61a86a023d229aa768d1dde98bd17d49429222237199c6377b99ed738338b9",
+      "after_sha256": "1134767c733fbc91f6ce43c24721a8a9f6985c70d5e0e721d73c1d677540c75c"
+    },
+    {
+      "path": "tests/pcm/test_threshold_batch_diagnostics.py",
+      "change": "modified",
+      "before_sha256": "d61ae20e23943ccc84f97bf6e54e830be5dde56b7674cf78fa4b1e6a03acf8a6",
+      "after_sha256": "c2ad89dfc44d3ec57c2708b4d4e770ab7b19fd028f07d33dcf3c3447a853ae9e"
+    },
+    {
+      "path": "tests/pcm/test_threshold_blocked_sampler.py",
+      "change": "modified",
+      "before_sha256": "8b292babf3073da3775a0515d1053b802412bb7aba0dd0a9d47b4fa1286b165b",
+      "after_sha256": "ec0cbb258d70868720b61a0c1ab7dee303fe9eb7c9440c986c832b09e7cb6626"
+    },
+    {
+      "path": "tests/pcm/test_threshold_budget.py",
+      "change": "modified",
+      "before_sha256": "c5ae23d11055c05f7656ee8bea5d14a1b3c6a651bd6cd6f8a83b7df7a22fffcb",
+      "after_sha256": "6d1dd24b80d22465647303af9f109cc68b63616ba4c962e4a50b93c192b338f7"
+    },
+    {
+      "path": "tests/pcm/test_threshold_collapsed.py",
+      "change": "modified",
+      "before_sha256": "4a5d60cd38d1a1d38bb1ae5f0e3337ab578837de6ad2df0cdbf821d12a337e8d",
+      "after_sha256": "0fe5d37696e0e68bc241bde724444870a2f3e1a70e933ec546792ff4ee2e5faa"
+    },
+    {
+      "path": "tests/pcm/test_threshold_conditional_probabilities.py",
+      "change": "modified",
+      "before_sha256": "2fa7a319983be46dc58fc4a72ed183a3b8ab991dd37723c92e0f9fa7428573eb",
+      "after_sha256": "0d6d4c114b4af61260110135fce738e48839b26668a9a97b196fc0f49a866d52"
+    },
+    {
+      "path": "tests/pcm/test_threshold_cutpoint_study.py",
+      "change": "modified",
+      "before_sha256": "b2f653f82bbf0915d06fccc79a3315bf76c725a89c1f5892bd4382d6588c3648",
+      "after_sha256": "ef9ada2ab3311fe5710f32841b23ff0a3c342663076395783987f8fe7f837e84"
+    },
+    {
+      "path": "tests/pcm/test_threshold_diagnostics.py",
+      "change": "modified",
+      "before_sha256": "e2ec32bff18836980c8695f713b1a629722041cade609477a5028ddfa9e0f7f2",
+      "after_sha256": "3a301a6b5ec743ef5bdac4ef5dc507f47402e91beae9d2fd65ceb780bdb85fe6"
+    },
+    {
+      "path": "tests/pcm/test_threshold_execution.py",
+      "change": "modified",
+      "before_sha256": "8a4bf90870875380bd6a952da2fd4d5b7dd71d6f215895de0e225e4073b40032",
+      "after_sha256": "0d4640d6a5e2565ae4e191c0f27c6d9be49ad1947c3d9341d29779076aa1dbe2"
+    },
+    {
+      "path": "tests/pcm/test_threshold_metadata.py",
+      "change": "modified",
+      "before_sha256": "85d6aea71e19df10b3841aae2c3d8ce50c44808fc9e1e764926da2eb83e07d94",
+      "after_sha256": "f08420fd3470b806e12b7292ce346afd6f15e6e20f12c05e84d2c4c8e71d1c19"
+    },
+    {
+      "path": "tests/pcm/test_threshold_model.py",
+      "change": "modified",
+      "before_sha256": "0feeb7a178567a738a8cf1aaf34c4f3abf9dae2aca42df774796858c3776df90",
+      "after_sha256": "c85c5ddd0e0dfc8db2e052e352aca181cd903927abb705c81022bbd176f28a4d"
+    },
+    {
+      "path": "tests/pcm/test_threshold_move_schedules.py",
+      "change": "modified",
+      "before_sha256": "451c65647194dfcb267b61dab2ec9adaf0a22fdfd8bd1de77c7eeb3eb3d218a5",
+      "after_sha256": "497bc1c0bd7ad6ae65a01451f3994db72fd16dec0e2807afb741f304de87d1b3"
+    },
+    {
+      "path": "tests/pcm/test_threshold_multigap_reference.py",
+      "change": "modified",
+      "before_sha256": "2ec5735940cd5e01768d28e955c70dc5fc3a4da4609330f00d5481aec75f2f5b",
+      "after_sha256": "959d9131018ccddb33d800e624fc9be5aa3b08090875c88e0b7e8e656e8a0329"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_alpha.py",
+      "change": "modified",
+      "before_sha256": "33eb4d0a85d04eeecc07c293a114302241c60f1223f267261541795400992c8f",
+      "after_sha256": "4ced2800b3c7a8639e9e30c6fa65b8c3505517a5780d4bd901f84fe04545e375"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_alpha_study.py",
+      "change": "modified",
+      "before_sha256": "c5804f664e6563a3ed72f4726b73611bcd4d1d3f598366b3e92015b773deae9e",
+      "after_sha256": "162cd249451e9b28ce0308d912626b7cb0a883bf584b6fbd26f57f3c4854b682"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_execution.py",
+      "change": "modified",
+      "before_sha256": "c8427f08316cc90e4d18addae58730f629565756de30f0cbc8f2108afa9cd570",
+      "after_sha256": "658cc4e0cd26659df8f9977afc70b4e1f1a46dc6e398c84c06bbcc8d8c404ea5"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_joint_moves.py",
+      "change": "modified",
+      "before_sha256": "24965eda234af6292be6595d0d925dc3d98a1439cc13d737256e030b3159a5d2",
+      "after_sha256": "4db7be7039fc2da0044447edd9440823b251c76ba8791b905808392b47e1e968"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_model.py",
+      "change": "modified",
+      "before_sha256": "f2bdf9ccdbd03b966d62a376ffbebbcd9d6f629ffc16a2144296efd77af130ef",
+      "after_sha256": "66ba0bb1f85e3f7596d4fd32a549e0de4063b3ccbef230a6ca7e38b9e505d886"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_posterior.py",
+      "change": "modified",
+      "before_sha256": "dcfab03f2bbc1a8f83b48c73f085f08dc81ecf68ce07bd9ad4586ccbb7b7b1f0",
+      "after_sha256": "d09b6cae6b781afa06529722f9e388e86042e086fa5efc6da3df8d9d884e6794"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_r_references.py",
+      "change": "modified",
+      "before_sha256": "8f6f9e23baef152312835c62172ba77f45120fd5fd7c4e08540ca9c1abe6f707",
+      "after_sha256": "04490bcbb0a8f2a1aaef2b74da79b6ef8b9a823ce05931c433a2b64c619dab5d"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_study.py",
+      "change": "modified",
+      "before_sha256": "fa54f31382c9d44c2e7a46b1ae52149fe3684690021263b716cab6915801e456",
+      "after_sha256": "2a61ab5bc00a666b0546bb223b3b053530acda3a363e2eee6212e81dca06b171"
+    },
+    {
+      "path": "tests/pcm/test_threshold_probability_diagnostics.py",
+      "change": "modified",
+      "before_sha256": "3094f4af369fcfca9a06ce13ce6a267a010b24e2e9771f2f5b474071e52956e3",
+      "after_sha256": "2f09b3352b92c6d51eb16efa6a129a05576c3e11b0a2819e38e80c3158cac911"
+    },
+    {
+      "path": "tests/pcm/test_threshold_pruning.py",
+      "change": "modified",
+      "before_sha256": "cf57314f96fc75dc443dff4d3c91b2bfd7681b8a672d5cfbde25715b0ca3e18b",
+      "after_sha256": "abd4f49f9ed965a5fa93f99baa3eed60391da58ece141123859fe9f332ff1a38"
+    },
+    {
+      "path": "tests/pcm/test_threshold_pruning_bounds.py",
+      "change": "modified",
+      "before_sha256": "e47e447022f1c99eda05a85da8d5b1dd0dbc7738d9827936811bc89e2398fabe",
+      "after_sha256": "d5e2d3afb265d37b9048ef05c7eac7e249244a4454fe09a4b920ebac2a027b7d"
+    },
+    {
+      "path": "tests/pcm/test_threshold_pruning_sampler.py",
+      "change": "modified",
+      "before_sha256": "a7bddc3a63fd48eb76bac0d511e6aaed82233066f2e1d40eab746dc0f00259d2",
+      "after_sha256": "fc5ab8aede21fe327b11fbcf9c02bedfccf292396207c796b28293ac25894801"
+    },
+    {
+      "path": "tests/pcm/test_threshold_pyro.py",
+      "change": "modified",
+      "before_sha256": "2941319d2d5c15e77a575032e537e9a83232d763235d783d7e6698a0061afb08",
+      "after_sha256": "22b7562672f2140a838d3b562d6d1820096b222ba4848e280cb74de200777897"
+    },
+    {
+      "path": "tests/pcm/test_threshold_r_references.py",
+      "change": "modified",
+      "before_sha256": "44784f3b218b69ca3056dfd196beefce144d0d34a47aca76f0047e4f780c53a7",
+      "after_sha256": "d39ca4a53d313e2d418f351ecad901f3fe3961c9e76618ce0b2495ba961adb3d"
+    },
+    {
+      "path": "tests/pcm/test_threshold_rare_root_probabilities.py",
+      "change": "modified",
+      "before_sha256": "fb45b520e03684e37c0bb264e521a496298efc9be894b4ca4141728d7ebee3cd",
+      "after_sha256": "9ce9e202d0cba7c478d3f19d38c38ea50250c320933f730eaa42f52426d1b2af"
+    },
+    {
+      "path": "tests/pcm/test_threshold_release.py",
+      "change": "modified",
+      "before_sha256": "3a5dc7e871f82d2c56d7178790beffc5ce88149d0be862c124ead0461d144366",
+      "after_sha256": "3aab052349e8a845ab79da67a86c3533aae0233b3f780a0a38e26f192335b0e7"
+    },
+    {
+      "path": "tests/pcm/test_threshold_root_probabilities.py",
+      "change": "modified",
+      "before_sha256": "0f1b4a30abbf03af46ac7378754687924f4f053441c2d0a96caaa224c08f3d21",
+      "after_sha256": "7034b7ae58e994aa8279f3db78a38f63c77a973791a616fe5677fbb5c7551a5e"
+    },
+    {
+      "path": "tests/pcm/test_threshold_sampler.py",
+      "change": "modified",
+      "before_sha256": "f38c9c413a1e8e1b8d7b4553d95138faa375f9b0ffeb5264208a93ccf9be3a58",
+      "after_sha256": "7d7f2b066eee8f097d886ce6de65f4e44ad0d96c8c3f26171e690253d7c90203"
+    },
+    {
+      "path": "tests/pcm/test_threshold_subtree_updates.py",
+      "change": "modified",
+      "before_sha256": "8169cc214bffeb0060eb512ed23f8b00f123c472ab82b4b35987c4da53ba50e1",
+      "after_sha256": "c1fe82e87f044b71cc7f8a4285e53bbddfeb349f2a762ea93f99d2d6dc27cad7"
+    },
+    {
+      "path": "tests/pcm/test_threshold_tail_refinement.py",
+      "change": "modified",
+      "before_sha256": "cab537af26a527e511e85d7a7f18a1ccac8c87337fa3b602bf8178b1c011b12d",
+      "after_sha256": "e30f05a3f2df2f98c83023dff7cf5aecd3a12a6e35b5826b613c6e3efbaf00fb"
+    },
+    {
+      "path": "toytree/infer/src/trees/mrp.py",
+      "change": "modified",
+      "before_sha256": "8d06f5a522ee6ef2deacc3f61d27f876f9e01a93224993f374d2c6237aa823bd",
+      "after_sha256": "8f377cd6c3f2ce8ee4b1c185910cdcdf69002aed9dad0513d4c6b14f3507e24c"
+    },
+    {
+      "path": "toytree/pcm/ARCHITECTURE.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "527a916d557bd728c689c5c2d86d7165a8ef1f51c062770035085b717e214963"
+    },
+    {
+      "path": "toytree/pcm/__init__.py",
+      "change": "modified",
+      "before_sha256": "6c376042ea44cf943419d4d6de3a9ce210332c16701758717186fe68137a2cc1",
+      "after_sha256": "5635dcbdc5ed79ff1260da3964930b2def3283caeae06753be395e52d5f92447"
+    },
+    {
+      "path": "toytree/pcm/_registry.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "98c607bf6b7c4d6be6829946c801ba2a433945a586b3591c4b9cf044b67712e4"
+    },
+    {
+      "path": "toytree/pcm/examples/flower_pigments.py",
+      "change": "modified",
+      "before_sha256": "b6496dd5d02d77206deb892ed37ca917ce4b161836511dfec3544e79a7e5d14c",
+      "after_sha256": "339424328f8ba938411829fa857b93dc596b92d6929cba189e0139b761dec261"
+    },
+    {
+      "path": "toytree/pcm/src/_bayesian_nuts.py",
+      "change": "deleted",
+      "before_sha256": "724445224950f5868f4838daaa29d2dc9a98658fb6c3f8d205ec988883b3fb5f",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/_inference_utils.py",
+      "change": "deleted",
+      "before_sha256": "92fb394dfcacabed18c37f1f5424a3972f4481b819f079589f5aeb8339504a46",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/_mcmc_diagnostics.py",
+      "change": "deleted",
+      "before_sha256": "6bad72f526b97687fe35bb9f43655af6663b475dc852aaa8fb1026ccd6f229cb",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/_shared/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e346004b74c30ecc1cde0477584290e31aab0dee5c1de46dc8aa8bac7dee3151"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/_bayesian_nuts.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "4b129a7b75e5e4ce60df7c224b909ba6775d2ca82a17c3e283383b0f3c156ae0"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/_inference_utils.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "31b7325378ad3c6b484316b02864d7d5ee1105fa0f512ab0da9de51a9dfd4cd5"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/_mcmc_diagnostics.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6bad72f526b97687fe35bb9f43655af6663b475dc852aaa8fb1026ccd6f229cb"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/aic_table.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "df477c061890a8605836ee5e879728aaf089652a06b40c144c19a3645f378603"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/continuous.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7013f446fec1565aeee2da473cce0084376c4f616ef0900eb43bae7668c9993b"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/utils.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0594734eccca7af85cba2aed12ff061d086506021d58e758262895988e9770c3"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/validation.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "9f64c83fd4750eb5a2e0d5c86c28b51f3ad1de01ce6e765f67237fa555192c0c"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/vcv.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2cd73e0cb44b2da423399a9c97b0af8b8889bf7ed08dd5b066f658944f037dbc"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "5fa67c9e8127974c9a0ca6177508698131fd51a7cacb95f00856e215b69b0026"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/_gaussian_tree.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2b7e567648b48a57d4f7ac6b95a6f070247e51674f6b44a83eaf8ba4d2192b73"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/_multivariate_gaussian.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "783677309f8428a2e7b20d01d48d7fdb3b4eef5b4f08274d17185af276d75e98"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/fit_continuous_ml.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "eb30640a7ddb0a1daa9c4a202b46f464b120238d26e853dbae2c532f53734658"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/fit_continuous_regime_ml.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1c93cb0135aaa88e0d3b146aa2ed79dd06fc6aa348bd123570d3764087640b37"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/fit_multivariate_continuous_ml.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "68aee010c13c8aba7dda2f80649a5aafbdf24c5ef67d80068134160a104fdded"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/pic.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "40a0a28f68405a4f9f863b0b3478efcc324f70757a63e71709b5fa898aa12888"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "68b831fe0dad3eebc927ac7ccf59cd6743ac7968d7b276a0fe504e6c26801b8b"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/_ctmc_fit.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "dce0f881e492ee65ee411871bc32181a851a2ddf1a0515522bb96f8c64a2de84"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/_ctmc_pruning.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d23925c6948b33d6566499af1b36d29558c79da33d80475cc54bd39b3bc7374b"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/_ctmc_state_labels.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "45bad96ace6bb00473a6aed965a12e8fc45d97ef6fd1a57685a658b001ed29f8"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/fit_discrete_correlated_ctmc.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bb632dc4166ba40186856957226ef720f91e06971467f4754e1cdbfee213f057"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/fit_discrete_ctmc.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d6d1163efeea92dee53a44678e42f01321097a6f5f03a6f07f23a058d3fabd4a"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/fit_discrete_hidden_ctmc.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e64ceb8ce2d248ef959428cd62675316407fe0b0d1a2c3533989613fc5fa8ede"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/markov_model.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "dec24bf066886c752d7a86835ee824336461e504eabc0ed23c8dbfd0273b2179"
+    },
+    {
+      "path": "toytree/pcm/src/diversification/__init__.py",
+      "change": "modified",
+      "before_sha256": "3ce51071997e16c9864ef9895ad979fd3ff0ab175e8e0f74019130d21b26a75e",
+      "after_sha256": "8e35d29ed1d3564ef8bb1c5d084e02e269fc7ed0892b22d1605e89c5e8a5b2a7"
+    },
+    {
+      "path": "toytree/pcm/src/diversification/blomberg.py",
+      "change": "deleted",
+      "before_sha256": "c5a0c451251e2efd22c4841b023775141ce6e4bc61384437e07d39d7cb8fd293",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/diversification/diversification.py",
+      "change": "modified",
+      "before_sha256": "e519dbc20c8a672a2d4d2400db712c86aedbf5bb03172614202f2851c80e8091",
+      "after_sha256": "bf615335ccc36a7e34195d85ed0f6c5fb1044f61f8435f97e8dbbc8586a9c069"
+    },
+    {
+      "path": "toytree/pcm/src/diversification/red.py",
+      "change": "modified",
+      "before_sha256": "389941fabf7034f33b52b97cedc3e2c5aacff417bf2857a496169bfeb275b358",
+      "after_sha256": "d65c2b68311bb8fb225406fa730f59f897376f8baa9bdfb984203d58058a983b"
+    },
+    {
+      "path": "toytree/pcm/src/experimental/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b3d0dfec1f001d0af0df33e2eabc13e01a255ab0ccaa25e74d088dce57ef684a"
+    },
+    {
+      "path": "toytree/pcm/src/experimental/birth_death.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "11ecaae01ac8976699e1805f5599abc596ad463071d4c8e9c647cec5c8533d48"
+    },
+    {
+      "path": "toytree/pcm/src/experimental/birth_death_notes.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bcbbefa5d5c13959cba96e8dc2b0a7fa9fb556663e3d54c024346cf966a4c7ba"
+    },
+    {
+      "path": "toytree/pcm/src/experimental/phylocom.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "54cbc6f1cf83623fdc76d334a3f58ca434cd0214909917b8f8c920073cde320e"
+    },
+    {
+      "path": "toytree/pcm/src/parsimony/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f38676ea2b41a0974e641dc2ad6ef3095bdeeb5a7492272cfaf2516819f22b70"
+    },
+    {
+      "path": "toytree/pcm/src/parsimony/parsimony.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f0c11bde4261104de6e5aa1c696ad35344005a9a1be82c8928491e3eba6bcb2b"
+    },
+    {
+      "path": "toytree/pcm/src/phylocom/__init__.py",
+      "change": "deleted",
+      "before_sha256": "911d84ae2bd289b5fe49ebd8c48c50c3ec020327e2cbfa0739cd56e965dda288",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylocom/metrics.py",
+      "change": "deleted",
+      "before_sha256": "ceaa477dce9415f84b40dd4de6bb26b39afc40804747536dde32139962e3b926",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylocom/phylocom.py",
+      "change": "deleted",
+      "before_sha256": "47584cc7363376402d4ec1697b68c3674afa46bbe9c1e41de73fdf8bb2efef2b",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/__init__.py",
+      "change": "deleted",
+      "before_sha256": "e5c3da57ca9e1a875f1dac5b77f8ee0e6b87bd85d8712032085fee350e9c0ba2",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/_glm_families.py",
+      "change": "deleted",
+      "before_sha256": "74e825b7f856db3c96fd916f892e1cc198f9be55625808ebf0b2d811698117b0",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/_pgls_gaussian.py",
+      "change": "deleted",
+      "before_sha256": "7a91c2762e0f95bb85947d68fa7d8b54c8d176ade81cfc2e2710ee58c4cb81b3",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/_pgls_hierarchical_data.py",
+      "change": "deleted",
+      "before_sha256": "762126a77eba68208bebaa1fc6a5be1ce8fc5b7c161e533da9d146ca2beeea45",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/_pgls_hierarchical_model.py",
+      "change": "deleted",
+      "before_sha256": "ece83d216cabd544a23b6bb6029650504acec868c17e73cc957da6bf65c2f9ac",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/_pgls_nonlinear_sampler.py",
+      "change": "deleted",
+      "before_sha256": "aedf9d268adcd709fcaa8e845e90e086e1d7ecd94fb00a7e21e69e106172945c",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pglm.py",
+      "change": "deleted",
+      "before_sha256": "63134a403a8a12e24a2804d8613ef455166c431e2075754a4aff4c31995c42c1",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls.py",
+      "change": "deleted",
+      "before_sha256": "dcf38e1d6d8d24e37365a0b5fb57d2ea5fc4ccca3496b4dd32590b336fcc8f53",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_anova.py",
+      "change": "deleted",
+      "before_sha256": "c51713e6dcf69a62e4e1f0aded7ac01b5caa2cccd6d37e45343162914667f971",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_bayesian.py",
+      "change": "deleted",
+      "before_sha256": "c18bf59e04d3dca9a3936370f8e4343ba3f603c06576438be918e6a40b4b18e8",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_curve.py",
+      "change": "deleted",
+      "before_sha256": "67a708edf05decc12a61cb559f4c7126f08b2a4b677ed058cb1a854bf8d675bd",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_hierarchical.py",
+      "change": "deleted",
+      "before_sha256": "64f0e9d57d1d73a7921d3c5e7f81bec33a07339ff430540b8759ef19163f248f",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_infer.py",
+      "change": "deleted",
+      "before_sha256": "38a773987ea2788eef809ab4e1b4ed39e8987e454d94ebb7cad91b2ab39e9b54",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_multivariate.py",
+      "change": "deleted",
+      "before_sha256": "aa50026e65b700abce6e018c32e5dcb6bfa3637d36a95ed00ec00da50b5f2359",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_nonlinear_hierarchical.py",
+      "change": "deleted",
+      "before_sha256": "30c785b16e775c10549391b74506b907d4444a16921540be4b206ef2ee148140",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_nonlinear_prediction.py",
+      "change": "deleted",
+      "before_sha256": "db640dbd7b1df913e364f8ed294ea5dc6740e42768ca73ca96b61e66e1c238b9",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_threshold.py",
+      "change": "deleted",
+      "before_sha256": "c55a9dca7c00dd79fdd5b0785e62101688bdb0e7f14b3e29bac6f31a5bc1e02f",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/picante.R",
+      "change": "deleted",
+      "before_sha256": "ce2562ffca7fb1dd62416695afccb92aace1d4f96e39b26859088638c9318de6",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/regression/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bff609195355b3c944c801bb33c845a68d1ae63f0335fbe0554dc2b2396073a4"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_checkpoint_migrations.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "28822ea237dd13ca9c979589537144d670831e02a18664dc13974d41d470c34e"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_glm_families.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6280a88e689d47266b9ab980947b401a6f1ff7c8e94b1498c9d9ccdee88694d0"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_nonlinear_checkpoint.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6900bc6760859b5908b5e08e370af11c43df953c242d77b24a252f780314d8f0"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_pgls_gaussian.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "de43306b91f12d2507c18dc395a9488c6e1fd4d79b218ed512ffce6db10e57af"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_pgls_hierarchical_data.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "94b7efc1dccb2f43655d91538eb4340308f1f9cc2ace3589b14e5747b6774bbe"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_pgls_hierarchical_model.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1b42644273eb82f4f0c2045379b35dcd9742837e93286b1ae138eebd8c6a257e"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_pgls_nonlinear_sampler.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "aedf9d268adcd709fcaa8e845e90e086e1d7ecd94fb00a7e21e69e106172945c"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pglm.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7b58455896ddaee40ba5a5223a5ef9d8042d2d040d8d82779dc3135ae47f65ec"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "4dabf9c106be97d80ec54bab21063f133b08841ce90331388a6d014adef9742c"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_anova.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0802604307ad3691eae61ca039ea52c6ba41599cfed094290f8d37d31ecf66b9"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_bayesian.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1e8b1e593ca2347f55ec31f2f6434ce407f9e9928003c7616630cbb2acbf98a1"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_curve.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bb4554e2a50290feb8714caed14457e0f1d310ab6590f8e871a6b3897be19a89"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_hierarchical.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "16b5952cf166b40968a4bc836eb8ac6afff0c0eef8f019694fdbf2af320b2665"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_infer.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f218505db5dc569b2ac316525ef2de9db19aa57448e7fb7482f8e8cf89406370"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_matrix.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "5e0e595d7365e1cab3e6378cce6d447238a609b8006551857abfede324eb5fd4"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_multivariate.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "8f80e6e91ac2ab040e71a550b8f797066f6f3bf1e39901d597230b66462251fa"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_nonlinear_hierarchical.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "a1737887e21760a5e1415ff633916c38e1b5c7e32faebf6ebd8609a703d163c4"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_nonlinear_prediction.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "db640dbd7b1df913e364f8ed294ea5dc6740e42768ca73ca96b61e66e1c238b9"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_threshold.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1568e728a566cfedc8026b684fb808542e4c5e618e52a359039527bbc3fec71f"
+    },
+    {
+      "path": "toytree/pcm/src/signal/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "368dc640c2355c6b852b7dce8abbb4cbc3cb89d754e20de3905f42c6b1f13246"
+    },
+    {
+      "path": "toytree/pcm/src/signal/phylosignal_k.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "19cddd6bb95b53a2757afe43b88c7cb5c3976fa535da6aae452c51897cdf4be0"
+    },
+    {
+      "path": "toytree/pcm/src/signal/phylosignal_lambda.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "382e45e2d374bc57fb26c2583e5be99af3e6993e54df38c984461a2f017370dc"
+    },
+    {
+      "path": "toytree/pcm/src/sim/__init__.py",
+      "change": "deleted",
+      "before_sha256": "57c2bd28af03bc5c8340e97b2dec9be082bc9afba8ebc03266bf46570fcacfb8",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/_continuous_sim_shared.py",
+      "change": "deleted",
+      "before_sha256": "7013f446fec1565aeee2da473cce0084376c4f616ef0900eb43bae7668c9993b",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/_regression_sim_shared.py",
+      "change": "deleted",
+      "before_sha256": "a899839f6fb89d07b05301435c1e364e9c289215eb11857162c614cbc32f8f44",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/_utils.py",
+      "change": "deleted",
+      "before_sha256": "de26b4e69f3c764261058e8b3562a9a07b0a31c58866de13cc1a7a4697183cd1",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_continuous.py",
+      "change": "deleted",
+      "before_sha256": "b4f2da841cc9d5f36ef33dca057eee95a9dae3de4cf4dddda5364ac0578237cd",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_continuous_mvn.py",
+      "change": "deleted",
+      "before_sha256": "fb029454689f9f3c4d044c0fc6701d79e3f5e83012addbf40c33cd5725b1eea0",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_discrete.py",
+      "change": "deleted",
+      "before_sha256": "6a55a026a34aa2249d042f90ab15613c436917f4348c61ed1619095187a134bb",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_discrete_correlated.py",
+      "change": "deleted",
+      "before_sha256": "cd80d83a25fd9f00e87539ceb2ead1b972f0100efcd0236f4d4ee6cf7f67ae2b",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_discrete_hidden.py",
+      "change": "deleted",
+      "before_sha256": "33449856652e2cb6c5a9544e90851b1435605577455200a3c8e33eeb32009222",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_discrete_threshold.py",
+      "change": "deleted",
+      "before_sha256": "acc99b81421e3abfc09b0c4c4665d83d54c3476cdaa49bff82d46b3fb0c74222",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_pglm.py",
+      "change": "deleted",
+      "before_sha256": "e83becaa32fdada6273431412d79b3117dc4d0455ae772b45013eee68f4ecb0f",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_pgls.py",
+      "change": "deleted",
+      "before_sha256": "5553f90bb2bbcaa3b5dcd25c55e9f8fe3015812b78869a6b7886b16a6e6bd195",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_pgls_multivariate.py",
+      "change": "deleted",
+      "before_sha256": "bbcda748df11000ea3dfa33fd5bc2e959298b386e328aaf1629042b7242d4559",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_sequence.py",
+      "change": "deleted",
+      "before_sha256": "6bfa50fa12df6b67db30c99b15e4ee3e5e1f24f1a6e53a996e30aabd17b5db74",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_stochastic_mapping.py",
+      "change": "deleted",
+      "before_sha256": "5fd641d9ffae493c45c9e8cf5701c77754aa7636344b872b4a86880acd647113",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/simulation/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "77fb07f60a6e3bce7a1f39a0771eb4d2c4520fadfd317b90ed2272726f143229"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/_regression_sim_shared.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "fc24fd42ef1b8b72796e0bc16fd275ab41de7d4cd25833b2a5dcb3fc375086da"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_continuous.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2f2fe2b9b711e144e3519bf5d141cf3eeac242818f0f20d5584a00184fad9a01"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_continuous_mvn.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e38bbd6d0780c35f7823ee93c9641414d16926953b7443ed2a60479ec4d71ffb"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_discrete.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6cb34bce402caf5746b31d9620002d54f4ff31b55f44d9b10c16805cdfdfce7f"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_discrete_correlated.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "9f8eb02ad183eec05c75b76d576dcee063f56d2788ee8cb7c587fd0086a9a7d7"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_discrete_hidden.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "a128f0042b677a07bde37845af477fd1b9ecf6504d36db7e026c9a3b9ba4a06a"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_discrete_threshold.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "8a50102dbc8ff22fc358959231ee59f3dc259bbde340ce3589b94e53b6f8629e"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_pglm.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f8e4fc669a7f362206572eb68b1a96ef05d038ede3b444e0beab7966a4999b7c"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_pgls.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "a1b25ed690caf57fbe3d99b6d845dc20aeef1731d91f263babc1400eb52214ee"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_pgls_multivariate.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b4febb1506d21a1b38d089eb3f9b7e23c0abe16289cccc9fd0bafe4147481e95"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_sequence.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2d0d58f3aeca7ca44df3ec10553917a2621b94b8da9c7823068d6fe01b2ed99a"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_stochastic_mapping.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "94fcf3ff3f4715c567c5efda4b018d0b4a6ac46a2d961fc54715b9057c2608c0"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/__init__.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "792bd1f204d9e886128e19a9ef3ccc309895234979398da77b3aae8e887ac457"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_result.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0b9cf594e341704e6b74399afc81fcb695ca836a6b43101bd7d0e29aefd37b4d"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_execution.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ffb93fabdf085739903aaf09b423ad0d18b9a3f44adc0b8ace54d20e3e80a62a"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_model.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "cc1b2b0f0fc518682a8192a6c8189aeed587a7351506b4956da37e5933dd313b"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_alpha.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "3623b29a461faa1f188709c11fa3a063416ea92fe9de1d7d75d3025c76a2d78c"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_model.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ba4237ef18f425b8e73125fbb2cc35e120dd9e0b1a62329752304f7e1c975a53"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_moves.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d9c2f02f744dc497fa039f3427425b94de20f0afd5852df3bbb97d07350994a3"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_reuse.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b0b9c0f0243b2ccb5644ea11d24f0ca37278e7f66bf4927d84b2a72108984b2a"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_sampler.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "a973710a0ec92169cddd730c83b2ca3d0c62adeb60a55fe922dcfda92c38c1c6"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_probabilities.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d611ac7b96019d9d2e9cd567ee794f8908e589102cb5d1acc170bdb9f28ec78d"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_probability_diagnostics.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "aebdeb58f565aed41e36da46f89becbf8b7b48cc7cbb209b313bcca4bde92bb2"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_sampler.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "9f20bbed1f85d03de37647436c6e8ca007ea40fbdad439ac2bd414164618a570"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/fit_discrete_threshold_mcmc.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f91a3c26aa496188ff0186b524e2d16e8cba1b370ce594af51ce262a76690bb3"
+    },
+    {
+      "path": "toytree/pcm/src/traits/__init__.py",
+      "change": "deleted",
+      "before_sha256": "99b22662227714a5ad13acef3c7628521af5a305c017f650b38999e584bde311",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_ctmc_fit.py",
+      "change": "deleted",
+      "before_sha256": "4639e4f12536d4463fb0999985e4ad2f3df83c621c2e3770316c2379a741bf5b",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_ctmc_pruning.py",
+      "change": "deleted",
+      "before_sha256": "d23925c6948b33d6566499af1b36d29558c79da33d80475cc54bd39b3bc7374b",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_ctmc_state_labels.py",
+      "change": "deleted",
+      "before_sha256": "45bad96ace6bb00473a6aed965a12e8fc45d97ef6fd1a57685a658b001ed29f8",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_gaussian_tree.py",
+      "change": "deleted",
+      "before_sha256": "1efcd6e1cfa459083294a732f3530ac9a58550a54f791e508368cfda3a45a4bb",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_multivariate_gaussian.py",
+      "change": "deleted",
+      "before_sha256": "c03cc2730653e942d01125efe873221ab12da51f0e2ad6bfe0ccb9d9f96743da",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_diagnostics.py",
+      "change": "deleted",
+      "before_sha256": "7e5b611156d6dd00e041b78e8ff6641fdc60aae8aa1b266cc58ee24c7e16922a",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_execution.py",
+      "change": "deleted",
+      "before_sha256": "6b930fdcde8505c7957fd2ad355e291306440060ebcdfc1e7df2c46e5775208c",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_model.py",
+      "change": "deleted",
+      "before_sha256": "7cc24237cacd44846de758f67c5bc9d083282528c6d4f58e35b272faef80c994",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_alpha.py",
+      "change": "deleted",
+      "before_sha256": "82a0ed8300dc5ad5bfa0d7c58615aecd4e61902bc31b1fdf1e401349f537c1dd",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_model.py",
+      "change": "deleted",
+      "before_sha256": "5b9629536cc399acae1336f60870a65d5b84b1247ae4625ea391fccc6e078681",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_moves.py",
+      "change": "deleted",
+      "before_sha256": "d9c2f02f744dc497fa039f3427425b94de20f0afd5852df3bbb97d07350994a3",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_reuse.py",
+      "change": "deleted",
+      "before_sha256": "27a9ab8207755bdeb783d4975c01fd2c4c21d220d5008cdab8e476107dbd2a03",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_sampler.py",
+      "change": "deleted",
+      "before_sha256": "dbaaa991f0cb0dd03a5cb43f506252f9e6df6438fc5e96a6886a7d5f888b1791",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_probabilities.py",
+      "change": "deleted",
+      "before_sha256": "e1df363b845ed76f03f76b384ca75f17d9b6300ebe678fa704c57121273a71a6",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_probability_diagnostics.py",
+      "change": "deleted",
+      "before_sha256": "a4968fce06f7b7c5242249574434b898464a32aff08f30f1c19b67f4cc4682a9",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_sampler.py",
+      "change": "deleted",
+      "before_sha256": "a7420b8aea88db12a42c7d9a0f00d548fce6efc25c30366d148aee5dcea78724",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/aic_table.py",
+      "change": "deleted",
+      "before_sha256": "9f67af4c6f77611bdb2b604c1e18690af0167e5964ce1e5e2d5907528bcf5004",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_continuous_ml.py",
+      "change": "deleted",
+      "before_sha256": "27b67a7bedf41c501b373f26343fa248700ae420d75e96a62c1a0740dc5f5b84",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_continuous_regime_ml.py",
+      "change": "deleted",
+      "before_sha256": "a6988f25850c78db705cdf389eddfeedfa0fc4f7433f1deb8cd4b7143e81feb2",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_discrete_correlated_ctmc.py",
+      "change": "deleted",
+      "before_sha256": "514e93d50635eb376cb232f38f79826c9272feeede3313c9ddfeb86c977ae6ef",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_discrete_ctmc.py",
+      "change": "deleted",
+      "before_sha256": "c3909f34c342a376753b4a26eaabcdb6326cba04a5e6bc6edd96ae8724ac0ee8",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py",
+      "change": "deleted",
+      "before_sha256": "c6dd46b42cab2e61b5f870371c7d0e757828092322fc0565f811dee0ff3dbe42",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py",
+      "change": "deleted",
+      "before_sha256": "65cc4861ae63a918a6fd6a2af54df49d1a4ced101996040ec19f95033db3ab82",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_multivariate_continuous_ml.py",
+      "change": "deleted",
+      "before_sha256": "ee4c4fba8f332143632f586f80e700c423a449d59134ee07880738f5b7bb2645",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/parsimony.py",
+      "change": "deleted",
+      "before_sha256": "631124bedf87de6f0c1d5854763cf81b5a930d8bbfb30568d72419c53a822808",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/pgls_matrix.py",
+      "change": "deleted",
+      "before_sha256": "340a95e5e0d2c52486af3647ca01cbf902f510755234685657fcf9026fb24fb5",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/phylo_anova.py",
+      "change": "deleted",
+      "before_sha256": "15f515edf87882cd24d28b23cf860b57c2cc803dd1865b06894fbca089f1ade6",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/phylosignal_k.py",
+      "change": "deleted",
+      "before_sha256": "d2b0eb12420871cc7dbe8f359eef07190f41243d04fbd05e1a41100b5567e0a6",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/phylosignal_lambda.py",
+      "change": "deleted",
+      "before_sha256": "28533cf5127f923d7752bd9e141b367d20ae6f7c5db5580e8c1275117ba39d4e",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/traits/pic.py",
+      "change": "deleted",
+      "before_sha256": "ef3f89bf4115ca5d15fc94d0f297b5badc431d965567c4b013a64e1c6c8ffaec",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/utils.py",
+      "change": "deleted",
+      "before_sha256": "19fd35b856c7ad701cdd2f054a740baed48e353882a94c65df860f2134565a02",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/pcm/src/vcv.py",
+      "change": "deleted",
+      "before_sha256": "e58e6bafdc8aad6749e03c9a308c0e02ba07bf9e3a527ae97d4979fa7b6a275f",
+      "after_sha256": null
+    },
+    {
+      "path": "validation/pcm_cleanup/README.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d494bf7a7801c5851ed595c7fc284beb4228c04412319ae980ba5871c7e43127"
+    },
+    {
+      "path": "validation/pcm_cleanup/ast_comparison.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ecf30006d64d1cec3bbe56917b201c8f57d6aca4e7d2335b28b54a6d0c02bb3b"
+    },
+    {
+      "path": "validation/pcm_cleanup/audit_relocation.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "df8f92fcf41f93fcd92980ea2c2d1361df758e101ed03d70c9fe8754df51fa7d"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2ed7ad0aa25ac84ce529a537df6dcddf3ac8ff8dee07161c2a1e1aa8b4f60177"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/f42d51c3e4a84599b8efd4079a3ccdbf/chain-0.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0a72e9c4c223932dc01471715b3e5e2d3d615926a9978f853babf473d415c736"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/f42d51c3e4a84599b8efd4079a3ccdbf/chain-1.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ea0426b858328fcf45f76efcc3e0a8cbb9cc9d4b916f646c970985ffafa0df4c"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/f42d51c3e4a84599b8efd4079a3ccdbf/liabilities.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "10196202b7d96b3d3deb56d0fee5e878884eeeab82fe3818d604330f2accfa65"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/f42d51c3e4a84599b8efd4079a3ccdbf/thresholds.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "262b2cbea7529907e5efc3c30dead7ffa2ee33ea8e649eaa43d6aeb754cea2b2"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/manifest.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f7fc3a0f2e3a3b6a642e7afd17b97ea2f022ff7cb3eb4f3521603abced7bbd8c"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "89f424cb45d3bae0ca297e4a8862c960f261f0c7aeb41b2b1f72a08b695c3710"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/eaca9df99ea444bc9b1a40bbd477eb6f/chain-0.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f1bbf4e27c57acb858b63bc21c27343ed77c79765c92de28895b0764fce01e7d"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/eaca9df99ea444bc9b1a40bbd477eb6f/chain-1.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1af5b77dfd977520cab3f1493c843997f71a0eb02c8605e1760e4f6813f245e3"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/eaca9df99ea444bc9b1a40bbd477eb6f/liabilities.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b5be0df4a9a06a4bbe9b2c461106af15a7360425eca8eb8c1f813c908fe83153"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/eaca9df99ea444bc9b1a40bbd477eb6f/thresholds.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "72367bf043851058c3f5e2f4768b81c79838afb48e9cc0e58c00179c242d4529"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/manifest.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6ff280a4290e919b12af38dce46e82f33658f7f41d0a4544676814ab4231ccb9"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "c0bddc808bce6243709cc2f9d1ab2918dc414cf24a4a61a6c4fafdef0448bf56"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/chain-0.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "905ed1e61efdf37dc390244ef779d5c1c7b6729fec3548291627fc32517f72e9"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/chain-1.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "9e97ce201a2043e44ce5bf49a044cd95bf2159de90b249ea1db89580b711f1e5"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/liabilities.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "5f2b2e5d40680505208ab21a20a58d36c3707baf88f43b1bb033faa33bff1b18"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/process.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d99dafa94122ec897945a5d032eeee8f81e856467c979128bd38e18c87900871"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/thresholds.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6358dc5d8a8fc58bfbfafe4e2417cec5e7fb4d41062d8d372308e6e00b5362c7"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/manifest.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d5c0c6f293071b9f04298c9ccfab03f3faaec82ff06826fe3f37cab81df7b3ca"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "0bcb2a40c536d4304de2e9dcf97981ebdad0e5b41f6fbc43e13bddc3e99afffc"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/chain-0.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ff842bbce80decd7ee79e72fe433e09e0c1a5f39f526e494ea0411eee84e655f"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/chain-1.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7120e2b21450dbbd880f3a1c25af7f83b00af885395917a3ab837763d0fed80f"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/liabilities.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "039ef9cfa2291c4d28e95af9746ab44d80506f8968269765f78cf613f5788af0"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/process.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "73766ca4394ccec8856bd70d080e1cbac023ee6d3dcf7fa21937b8d5d32a8833"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/thresholds.npy",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "600d1a8d160735e67067be0b0309c7ec1fa1f0fc07f3d21e6694acf4ee147e39"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/manifest.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "4c1ceda9d20b9eb60a9ac1b9f99b72ba4c8fe0d529d0051d90dfafca4e40c174"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/environment.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "8821198fe74a00b4a9443c8ba86ceff7876bd0808482e6ac7c699d4481ee93fb"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/interrupted-step.pkl",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2ce517b77c2f274fb53ac3ef4bfe1d7a9b50ab5fd00cea0ec8d23706d56b7826"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/linear.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f9dd4d098c0d1708ed10f68d22c074feb7e27e699ebcea971124a1f2bad702a3"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/linear.pkl",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "cd3bd0876e50359b0d3a034981554e52651668b1a18be07124f9658b736ea9b6"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/nonlinear-source-hashes.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2cba05627a33a9459b67c3d5cc53f128204cb335fd04a24afb1db81126d89965"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/sigmoid.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e68fc2ad18b55579a212f6a6e019597dac1d009b1c99ed334f815f010573831c"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/sigmoid.pkl",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "af3949710088a33a597c4156aba60ef4d3432ce33c858f6bb8397a0393acd647"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/step.npz",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6b0959f07538534e19eab699738bea4cf6ecef230b429bd72a74d23778fbc93d"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/step.pkl",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "813cfff22c48d34d18481c3d7355be0e16954551c0c8b96fd27a9b9b42929ed2"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures_sha256.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "439b52720fe2987e8d5bbb044e6eadbc03f8d013e460e37f720abc00edf91dc5"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoints.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "752189b9df6e349d73b29ad6f7ba19990488d1763ea5ab86f3fd2dcb137fa29e"
+    },
+    {
+      "path": "validation/pcm_cleanup/commit_candidates.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bdc1ea0d7b3d36c16bd106109288dce7cea518f4754fd71022806292214b85c3"
+    },
+    {
+      "path": "validation/pcm_cleanup/differential.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "8d08e17be9d86fc3243d8588efaff5574afa9a1940c1e32d478db5d7ce2cd7ca"
+    },
+    {
+      "path": "validation/pcm_cleanup/documentation_updates.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "c627cd6107cebdc96e4546a00a0ce0974ebb2487c91cfec67251520851004b7a"
+    },
+    {
+      "path": "validation/pcm_cleanup/import_updates.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "a2c1a48dc2917fa4c25aadf52b3dc6717c8a2eecc65f0659437fa39db872960c"
+    },
+    {
+      "path": "validation/pcm_cleanup/installed_probe.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "4041abce09070b834dd62c045f59cfc91c139da8d64aa434f51840ec04f1efb2"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/baseline-optional-tests.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ef9ef878f49a021265b80f561ff22945def72c6323f2f896744bad3bf88292a9"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/baseline-tests.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7bd7b594800e19c8d47f5e8d1e0aba213d8345a7cbf13538d86f39bd59dece33"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/checkpoints-capture.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "1e0313baaeb4bca7cdeaa08021833562df41315adffcc8bd254eb926b1759427"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/continuation-contracts.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "83a05ec45ef8320c074c392049222b25eebd07c36eaf30ef0db124f1c5a399bb"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/ctmc-cli.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "661cc27a2db83afc41ffb9cb1dfa7f808a3742eaaa8ed5e185534ce62c7aa5eb"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/ctmc-ownership.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b5d57c00cba2d6030b4670a8628e61002c786be60dc3830608c21b957bb5ae08"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/ctmc-reference.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f466281abe09a2f1289632fa93c04fe51ff41784c611ac8aaa180a21f7fac1da"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/diff-check.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/docs-build.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "edf4e7aa8475beac3677916677d6950c5e79319a17366d288a733b0343ec63f5"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/docs-publish.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e33fcad08d653f5b4e96c900f0d9f2db5da6a67d235e5d33e1516e82973d22c5"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/final-lint.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/focused.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d3d47f9d9106c5c2ff124854b2ff7652f199d9af0294f59087ef6e712d102bef"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/import-regression.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d4d8bec58329c891fa8379b6ddc7c3aa83907b0034facabf7d9cb4c9eab75bde"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/installed-optional-probe.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "217fa6fc15efcf93fcca08f882874db6858b3f62f109efaf1d6b0447ba4efb3c"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/installed-probe.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7a33fefc5fe062f0c784ee0b6963c27a79d2c2ee0485b48de0920e027bb8f427"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/legacy-interruption-capture.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "8e6c52e73daa50c16db1ac05cd25b34656965e0f8e372a9851a094f56aad4e7e"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/optional-tests.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "69678179664fa7dcc6e08d62072a9fcf02e9ba739b7b28c9b54c9be34f0b2935"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/regressions.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "cb0fe087e1295709926baa9c8e8bc8b973540d96c99897bd54ba4a66e52aefae"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/research-collection.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e44a6b2f0c45f69281be0a4af99780cde6399cd31ce3c0ea15385449c71048eb"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/tests-0.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "f6348f5570564635f98861ff60f11273a34af1afff35c9167e5944d6261b3cfd"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/tests-1.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "108d1c2cacd1f96cd1c7e86d788d33481f56f098ef23bcfc1cd591fde7aa5da0"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/tests-2.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "cff05676752c591304660e0a8fbef6454f4c5bde91cfdb67c6dcb08d351ed711"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/tests-3.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "387e1a970438a11b45c80e059743037568e2987a53ba5c330b16462b447c8445"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/wheel-build.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "6dcb14aaa8fd508cbbee10140c66de86783c563db1b8244f3adf5ec674c95df1"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/wheel-install.log",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "a46d37b9b4cb9f2669031aa814d71f904cac1a261469bf2c7dd04f9338b5e7c2"
+    },
+    {
+      "path": "validation/pcm_cleanup/moves.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "34e3d3023be68538ee774b2df500bb5fe272a3faada227f8a136c3a552ca64d1"
+    },
+    {
+      "path": "validation/pcm_cleanup/performance.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b96fcde1f63059d1c6d80a320df35b36eb55ee461cadfa3e9a7dc9d28260a3a3"
+    },
+    {
+      "path": "validation/pcm_cleanup/probe.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7560f63dd5a8f887cac2f4b6acbcb40f031c994027e5990c25c118673560ad36"
+    },
+    {
+      "path": "validation/pcm_cleanup/public_api.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "43a4dd5a4ea5ea9ad4d859b082a9b91144317941eda7b584be57678eaa4d114e"
+    },
+    {
+      "path": "validation/pcm_cleanup/references/README.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "e7920d3154c081a9bb53875c2495fd16a9651cb44ddd9972d1c0229ec0f1bd2c"
+    },
+    {
+      "path": "validation/pcm_cleanup/references/picante.R",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ce2562ffca7fb1dd62416695afccb92aace1d4f96e39b26859088638c9318de6"
+    },
+    {
+      "path": "validation/pcm_cleanup/removals.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "4298c9f525fad6913240506495de4f612d8953b125ab17951d0f4d1b2ecda224"
+    },
+    {
+      "path": "validation/pcm_cleanup/results.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "deb5600ffad228ad223ffaaafbfc11ad759adf724df395c2d5b28c22e016076c"
+    },
+    {
+      "path": "validation/pcm_cleanup/splits.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "3f60c75ebd3effa9fbffea75ea4a00e6b0dd19cc083e4d9b8aa0c115cbaff24a"
+    },
+    {
+      "path": "validation/pcm_cleanup/test_shards.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "12fb3e8e6e36c4dfa3226a98befd35924b82da218611e9e90bf987e888d75d01"
+    },
+    {
+      "path": "validation/pcm_cleanup/timing-after-1.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7093e55aa29415695b90a840478fc0256d3987fbe1154046bfec0b1de9613ee4"
+    },
+    {
+      "path": "validation/pcm_cleanup/timing-after-2.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "05ed12aa00b8ecbca6c2fef01d571c17fe62f2f1ae8f30c93138a1c2a5949a0a"
+    },
+    {
+      "path": "validation/pcm_cleanup/timing-before-1.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7ccd881517fa7dae5debad86e2236ddcc87f6e4707d147993e26202833ee7433"
+    },
+    {
+      "path": "validation/pcm_cleanup/timing-before-2.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "8c0cc36061b4a2cf674db5440cbab3c9e8a193bfae167cf51bcd84dee4f255c1"
+    },
+    {
+      "path": "validation/pcm_inference/audit_hidden_selection.py",
+      "change": "modified",
+      "before_sha256": "c6398a1b4f4caf7e8d75fc90d3954825874e1ddf8d22d692ffc8cd30d2441a27",
+      "after_sha256": "2af1e611f750f736feebfb25f379dbc36aa66ad197c33b0fe7895ce2b143ee4e"
+    },
+    {
+      "path": "validation/pcm_inference/audit_threshold_probabilities.py",
+      "change": "modified",
+      "before_sha256": "a36cfa373b249b7cc41f191e0fa614f5060d6507369b6548136311c8f41745ec",
+      "after_sha256": "c65648d367b3ab772cc5052f75a63f4ce08d606965d41ad0346546c71095eba8"
+    },
+    {
+      "path": "validation/pcm_inference/audit_threshold_pruning_posterior.py",
+      "change": "modified",
+      "before_sha256": "b9f6dee15403185ff3c09d76444c7c5b1ba5f0a38658d0598eb575044e719200",
+      "after_sha256": "5e71572ea339baf9df9c6218e4cda2415d658f254c316b862dd09b33b9a19179"
+    },
+    {
+      "path": "validation/pcm_inference/benchmark_compound_pruning.py",
+      "change": "modified",
+      "before_sha256": "12105fd27e3a4fe09f549af97f202a810f17624ed739d945ebba67305b1a0c67",
+      "after_sha256": "ff8818b6ed0c38a1d6f2d6fa5f4e6f9bfca67f2a182814e74de93c72bb725665"
+    },
+    {
+      "path": "validation/pcm_inference/benchmark_threshold.py",
+      "change": "modified",
+      "before_sha256": "df70fb2769d82fcf972fb8a7b79af66d3fdca763c3a07703caafda79888b52d6",
+      "after_sha256": "a95b7eb990a206725c4c14c15e138f91817ae14231aeef3fa3b16755e11531fa"
+    },
+    {
+      "path": "validation/pcm_inference/compare_threshold_samplers.py",
+      "change": "modified",
+      "before_sha256": "1edcb5d7bb68f6e0a454abb264b0ac6cf63fb482ed17370fceda27187590bb7e",
+      "after_sha256": "c5b723f08bbf9220c5c83c04161d4fde9c47b98f33b7cfa7771bf7ecfec50511"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/parallel_checkpoint.py",
+      "change": "modified",
+      "before_sha256": "b7cbf7be381849c8aa760daa3203f5a7c480d91b1d6804b465db105ceb485e84",
+      "after_sha256": "69ace70abec2f8691bd42df6aadab31f0089c1dfdf4438e7f5b50c28d529e186"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/study.py",
+      "change": "modified",
+      "before_sha256": "8678657beb3d2920e9e875cb3cf254692d701459da4aac3bbf16596accae293b",
+      "after_sha256": "d1c3fd2a2ec8c0ca26b0ceb761d186e631bdf1bb73719662189abc4b17b48dcd"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/replay.py",
+      "change": "modified",
+      "before_sha256": "c99345b1ecdcf0463ede2b81d42c6a515e715efe7a664e7390a8959c90746833",
+      "after_sha256": "50c55939c742eb1ef1a6e29e06f5402a4863f42af643565b0ee0f83d7e41d70a"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/study.py",
+      "change": "modified",
+      "before_sha256": "fadc2a1207fd84c3f6c7ce571593fe348f0d228c475f6fe0700fcf17bc77ee2d",
+      "after_sha256": "4ae11fb71f02bd04095ad08365abf7c26d986887065d6e539fd9ce1e796a0500"
+    },
+    {
+      "path": "validation/pcm_inference/pyro_nuts_study.py",
+      "change": "modified",
+      "before_sha256": "dccf0f7632adb11bf89d3ef5456ae53cd768575889dd34ee8d0285cc9a691bf6",
+      "after_sha256": "e5e1d0feb9b7762f44099413568d0a34493deac5189c9e4e85d8b09054be2838"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_adaptive.py",
+      "change": "modified",
+      "before_sha256": "d569973ef81330f6451416ad49b145959d64e8e915e91e0de168d2498d73ba83",
+      "after_sha256": "66ee8e68f9f7bcdeeabfc1e7d3504facfb75ec3217192326f085946b3ac99976"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_collapsed.py",
+      "change": "modified",
+      "before_sha256": "5b1252e39f970e90c6a461b89d0f6b4635bc8ed808a328bf22b19f6ef33048e4",
+      "after_sha256": "34d530732fc8009ee507700a3428505865397697d14b03fa596928c503175e4f"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_execution.py",
+      "change": "modified",
+      "before_sha256": "71e8b7f296a348826c19cd2941b12e209c743641c0a733d9170bb683d5cc2602",
+      "after_sha256": "e7d4b8e5a3a9024b9ea067ead87914932bc7e461b88ec60ebc29171a3e55ef14"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_pruning.py",
+      "change": "modified",
+      "before_sha256": "8471aab24b659ac860120edc1ff4112e14fc283285300e2f40bea50a4a35803b",
+      "after_sha256": "550be6604af2c989a97bc37a99635c3f2dc32156baa3830b319d76238147c987"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_pruning_sampler.py",
+      "change": "modified",
+      "before_sha256": "2973c8b77ce894265775b9d33114bf46c60ad558d0609440ccc7e3680aa12ac9",
+      "after_sha256": "4763d6e1dfecf2566a1eed0be9745645876e5daf29135bddb52562ef344091b3"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_pyro.py",
+      "change": "modified",
+      "before_sha256": "cec9b12ca24cbe69c3df7964ae0fc44e9d9f489514c5e4a095cfd8da7b1c2323",
+      "after_sha256": "80cb92fa0db59b676f0ebc2e9bebc2233b4d57fde05d62da6c1be5a55bfd7aa8"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_sampler.py",
+      "change": "modified",
+      "before_sha256": "4f189c2a33f2bcbd5ea577901f737159eae8d2b82b7ea2a0ab13d92108ebfe07",
+      "after_sha256": "f62643b39802a8894edb9fa61a0982703bb34765e373376891318ba91aeb599b"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/fit.py",
+      "change": "modified",
+      "before_sha256": "9df5e8fabfbb5131c6650fc9a1dcd8eb187a5d72126b87362d2a8ae309cf455a",
+      "after_sha256": "0c7c9ef1e4fcea02c94465eac2fccc71e864d497f000d7f9e8ece8b1b52bceba"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_adaptive_study.py",
+      "change": "modified",
+      "before_sha256": "b58ff826296e1461d258daa53c7501b38a5fcd47233cb0f71cb382ec7c4e3261",
+      "after_sha256": "6505e96f1469f50c195272094022caf0315dd2387ecc2d6805dd2b3e3b570345"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_collapsed_study.py",
+      "change": "modified",
+      "before_sha256": "f26e003d35b2a5f36bcafe0348fbfb7ed433e3b3021a149b6b3675789553cfd9",
+      "after_sha256": "44a78df93ffce3a07944600a4bfb723166dc7a7b240e05b0aed5d84805415304"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_cutpoint_study.py",
+      "change": "modified",
+      "before_sha256": "5b9f04b270fa409f9b741d85e16dc4e25f16015993f9d910ad26f0458a7ebb8c",
+      "after_sha256": "759eb75bfbc11b34d91295f6d950628b1ffda0e5ed32f1923bb225cc36c63d76"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_move_study.py",
+      "change": "modified",
+      "before_sha256": "7a7e59d1c7daf6be6fd7419bdf384dae37233acd090bead12be579cf79b73650",
+      "after_sha256": "ab78a42bf0cb92731ff0493be09f828fb0adedd3d7664a94ef9d411c8d6dfd2c"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_ou_alpha_study.py",
+      "change": "modified",
+      "before_sha256": "a36d4794c1f1efe483b16253bfefd298b7d4cc3256c84976fd3a78d288037149",
+      "after_sha256": "1510f83b671b74e16e40804058d0c47f063d988b2aeb932e753049ecf749ee9a"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_probability_study.py",
+      "change": "modified",
+      "before_sha256": "1ba91649f6eff68b33a875cdbb9fa9df1f41db29c86a3befad1e9b0dd6657d3a",
+      "after_sha256": "94ae3988a3d595746e622ed738b090ef604263dd1aa59174909b68f5cc48b997"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_pruning_posterior_study.py",
+      "change": "modified",
+      "before_sha256": "97159527cfcccfed8e2beba5b3f296b418eb19d1474eeae30bf08a5d6acf0fcc",
+      "after_sha256": "b5414f9c5d2fcd3ee377cb32a5b759ae11bf2a547777ba7bacc9ede151f1940c"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_pruning_study.py",
+      "change": "modified",
+      "before_sha256": "c33e0d2edfb74c249430c14d8139ef77b393c12458fc07592bc957a0ebfa2f89",
+      "after_sha256": "3a27521632bbdb50c8ee997c0c97fc023a8627c4efebb5da8c326947a1506fe7"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_rejection_audit.py",
+      "change": "modified",
+      "before_sha256": "059a7eaf1661156a5061f5c904e1958ed4410dc37e5245993c6e9bf18b912cd1",
+      "after_sha256": "f17695eca40226aab2d010a1c64381508f715e1918c56a2d24a326f22c39d7dc"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_root_reanalysis.py",
+      "change": "modified",
+      "before_sha256": "65b6d01b80ee260fb2d6b441f15895e427bb843f712c08e02d95d44c2a34a5d4",
+      "after_sha256": "77e2addd40ade94d43dfbb2e379444324559e4221bdf975b00041f5189bbe732"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_root_study.py",
+      "change": "modified",
+      "before_sha256": "5ab64f132f018a8b0e453a1e16ee87b19c66a73860004fdfce14b971dda52dd5",
+      "after_sha256": "28ccdc4c49fa80344c44abf197962d6111b93caa3be6d578365a3dbc5324526e"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_subtree_study.py",
+      "change": "modified",
+      "before_sha256": "e67e7082c26b160f189ace9dcd35b27591b66817a0d7392c594053447b0a8b63",
+      "after_sha256": "445e748371ebb185f97acfc68ba6bcef77f95cdfbec8d7a81b46cba1ec925c59"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_validation.py",
+      "change": "modified",
+      "before_sha256": "ebf03796301e4f6144a4daf165e146fde34935d60f699fda9790fe6a6cf03469",
+      "after_sha256": "253388849f2fd7e4b5ed63703121c0f96c00380fb67bc0c89092882b9e5b173b"
+    },
+    {
+      "path": "validation/pcm_simulation/run_continuous_analytic.py",
+      "change": "modified",
+      "before_sha256": "cc1851d12e6c02030c31949fae7902c2ae844906fafbbbdbb21393dd4d1957b9",
+      "after_sha256": "6e1b148cbd755ce4dcdbd8cf91588cf82b363489cfb93263a657c3752721b60b"
+    },
+    {
+      "path": "validation/pcm_simulation/run_discrete_analytic.py",
+      "change": "modified",
+      "before_sha256": "5f36e586f64e73ecbff84e37710516465d18e4dc29212228e62a56c3e6a0bf9d",
+      "after_sha256": "208cbf3baec7cc3bd9a179029e89a6d93e52ec4133c8d96d356882b561c5703e"
+    },
+    {
+      "path": "validation/pcm_simulation/run_hidden_analytic.py",
+      "change": "modified",
+      "before_sha256": "47f8b834a6632dbca89ea7b54a1856d08c9f1ca944b3c060794db4fb7606f16f",
+      "after_sha256": "7d92279f4e0d4adda5eb3dec64cccad30d06d2f8a9db4d7d8e948a9c1f060f1f"
+    },
+    {
+      "path": "validation/pcm_simulation/run_multivariate_analytic.py",
+      "change": "modified",
+      "before_sha256": "08aaaa349a630c777782bf49d5eb03140396972347c1829682212b41ca59aee1",
+      "after_sha256": "4add7204abc5d6d7c3dc56cdfa7272e863c477543752901e55cbccd053f69940"
+    },
+    {
+      "path": "validation/pcm_simulation/run_pglm_analytic.py",
+      "change": "modified",
+      "before_sha256": "d89db07d34f7b00d77fc10a5eeacf68a230c1a87f8b8d605dc2350c33f68d3c4",
+      "after_sha256": "623ed6ac1912ac686dcaaca2b8a7be8757851c53b43675fe910f30adcd132148"
+    },
+    {
+      "path": "validation/pcm_simulation/run_pgls_analytic.py",
+      "change": "modified",
+      "before_sha256": "847ff1b9d6e0ca7b19b4748733a9cde2bc209b7e94fe8b23a3f3ad6cb04686df",
+      "after_sha256": "3840631989fbd9edd5a31b8f221fc28b001ae4c7fefa36e83b5eaa775e767efb"
+    },
+    {
+      "path": "validation/pcm_simulation/run_threshold_analytic.py",
+      "change": "modified",
+      "before_sha256": "3a468729a988b62265e159b5eaa081fd3e74a6ad405ca12c7c37c7399765abfd",
+      "after_sha256": "722327b3830dbd139b8b660ddcc15cc820e7c8a74ba3b01c79c5a98adddb3dea"
+    }
+  ],
+  "required_external_paths": [
+    "docs/pages/pcm-asr-discrete-threshold.md",
+    "docs/pgls.ipynb",
+    "docs/src/pcm-asr-discrete-threshold.ipynb",
+    "tests/cli/test_cli_lazy_imports.py",
+    "toytree/infer/src/trees/mrp.py"
+  ],
+  "git_index_unchanged": true
+}

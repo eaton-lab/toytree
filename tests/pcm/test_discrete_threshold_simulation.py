@@ -6,7 +6,7 @@ import pytest
 from scipy.special import ndtr
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import category_indices, cutpoints
+from toytree.pcm.src.threshold._threshold_model import category_indices, cutpoints
 from toytree.utils import ToytreeError
 
 

@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-21",
+  "scope": "ancestral-state readiness and CLI hardening",
+  "environment": {
+    "python": "3.12.4",
+    "toytree": "3.1.0.dev1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.14.0",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "readiness_baseline": {
+    "passed": 448,
+    "deselected_archived_research": 6,
+    "expected_mixing_warnings": 5,
+    "included_existing_cli_tests": 53
+  },
+  "final_acceptance": {
+    "cli_core_pcm_controls": {
+      "passed": 368,
+      "expected_mixing_warnings": 5
+    },
+    "threshold_execution_budget_release": {
+      "passed": 106
+    },
+    "io_and_data": {
+      "passed": 473,
+      "expected_mixing_warnings": 8
+    },
+    "total_disjoint_tests": 947
+  },
+  "documentation": {
+    "tests_passed": 13,
+    "method_help_examples_passed": 21,
+    "method_help_pages_reviewed": 10,
+    "links_checked": 409,
+    "build": "passed",
+    "canonical_notebook": "pcm-ancestral-state-reconstruction",
+    "notebook_change": "prose only; Markdown-only notebook republished"
+  },
+  "interrupted_run": "A combined verification received SIGTERM without a test failure summary; all acceptance groups were rerun to completion.",
+  "scientific_contract": "No objectives, inference defaults, convergence thresholds or reference tolerances changed; current supported methods remain exposed with recorded qualifications."
+}

@@ -3,8 +3,8 @@
 import numpy as np
 import pandas as pd
 
-from toytree.pcm.src.traits._threshold_diagnostics import diagnostic_chunk_size
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import (
+from toytree.pcm.src._shared._mcmc_diagnostics import diagnostic_chunk_size
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import (
     PCMDiscreteThresholdMCMCFitResult,
     _summarize,
     _summarize_block,

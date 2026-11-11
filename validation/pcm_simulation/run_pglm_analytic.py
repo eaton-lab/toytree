@@ -353,10 +353,10 @@ def main():
     root = Path(__file__).resolve().parents[2]
     sources = [
         Path(__file__).resolve(),
-        root / "toytree/pcm/src/sim/sim_pglm.py",
-        root / "toytree/pcm/src/sim/_regression_sim_shared.py",
-        root / "toytree/pcm/src/sim/sim_continuous.py",
-        root / "toytree/pcm/src/phylolinalg/_glm_families.py",
+        root / "toytree/pcm/src/simulation/sim_pglm.py",
+        root / "toytree/pcm/src/simulation/_regression_sim_shared.py",
+        root / "toytree/pcm/src/simulation/sim_continuous.py",
+        root / "toytree/pcm/src/regression/_glm_families.py",
     ]
     report = dict(
         mode=args.mode,

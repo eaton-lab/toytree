@@ -97,11 +97,11 @@ REPO = Path(__file__).resolve().parents[2]
 SOURCE_PATHS = [Path(__file__)] + [
     REPO / path
     for path in [
-        "toytree/pcm/src/sim/sim_discrete_hidden.py",
-        "toytree/pcm/src/sim/_utils.py",
-        "toytree/pcm/src/_inference_utils.py",
-        "toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py",
-        "toytree/pcm/src/traits/_ctmc_fit.py",
+        "toytree/pcm/src/simulation/sim_discrete_hidden.py",
+        "toytree/pcm/src/_shared/validation.py",
+        "toytree/pcm/src/_shared/_inference_utils.py",
+        "toytree/pcm/src/discrete/fit_discrete_hidden_ctmc.py",
+        "toytree/pcm/src/discrete/_ctmc_fit.py",
     ]
 ]
 

@@ -9,8 +9,8 @@ import pytest
 from scipy.linalg import expm
 
 import toytree
-from toytree.pcm.src.traits._ctmc_fit import RateConstraints
-from toytree.pcm.src.traits.fit_discrete_hidden_ctmc import _hidden_groups
+from toytree.pcm.src.discrete._ctmc_fit import RateConstraints
+from toytree.pcm.src.discrete.fit_discrete_hidden_ctmc import _hidden_groups
 from toytree.utils import ToytreeError
 
 
@@ -218,7 +218,7 @@ def test_reuse_never_refits_and_rejects_changed_evidence(tree, observations):
     """Identity reordering is harmless, but changed observations/trees are errors."""
     fit = fixed_fit(tree, observations)
     with patch(
-        "toytree.pcm.src.traits.fit_discrete_hidden_ctmc.fit_discrete_hidden_ctmc",
+        "toytree.pcm.src.discrete.fit_discrete_hidden_ctmc.fit_discrete_hidden_ctmc",
         side_effect=AssertionError("must not refit"),
     ):
         tree.pcm.infer_ancestral_states_discrete_hidden_ctmc(
@@ -360,7 +360,7 @@ def test_invalid_observation_identities_types_and_absent_labels(tree, observatio
     for data in invalid:
         with pytest.raises(ToytreeError):
             tree.pcm.fit_discrete_hidden_ctmc(data, 2)
-    with pytest.raises(ToytreeError, match="absent"):
+    with pytest.raises(ToytreeError, match="state_labels"):
         tree.pcm.fit_discrete_hidden_ctmc(pd.Series([0, 0, 0]), 2)
 
 
@@ -566,7 +566,7 @@ def test_nonfinite_start_cannot_hide_a_finite_fit(
             nfev=1,
         )
 
-    with patch("toytree.pcm.src.traits._ctmc_fit.minimize", optimizer):
+    with patch("toytree.pcm.src.discrete._ctmc_fit.minimize", optimizer):
         fit = tree.pcm.fit_discrete_hidden_ctmc(observations, 2, nstarts=2)
     assert fit.converged
     assert fit.log_likelihood == -calls[1]
@@ -588,7 +588,7 @@ def test_rate_search_endpoint_is_reported(tree, observations):
             nfev=1,
         )
 
-    with patch("toytree.pcm.src.traits._ctmc_fit.minimize", optimizer):
+    with patch("toytree.pcm.src.discrete._ctmc_fit.minimize", optimizer):
         fit = tree.pcm.fit_discrete_hidden_ctmc(
             observations, 2, nstarts=1, bounds_rates=(0.01, 0.5)
         )
@@ -609,3 +609,123 @@ def test_integer_states_promoted_to_float_by_missing_values(tree):
     expected = tree.pcm.fit_discrete_hidden_ctmc(reference, **kwargs)
     actual = tree.pcm.fit_discrete_hidden_ctmc(data, **kwargs)
     assert actual.log_likelihood == pytest.approx(expected.log_likelihood, abs=1e-12)
+
+
+@pytest.mark.parametrize("values", [[0, False, 1], [False, 0, 1], [1, True, 0]])
+def test_boolean_observations_are_rejected_before_deduplication(tree, values):
+    """Boolean/int equality must not hide an invalid categorical observation."""
+    data = pd.Series(values, dtype=object, name="x")
+    with pytest.raises(ToytreeError, match="Boolean"):
+        tree.pcm.fit_discrete_hidden_ctmc(
+            data, 2, state_labels=[0, 1], model="ARD", hidden_model="ARD",
+            fixed_rates=manual_q(),
+        )
+
+
+@pytest.mark.parametrize("source_kind", ["feature", "categorical", "series"])
+def test_declared_order_and_absent_states_survive_input_forms(tree, source_kind):
+    """A missing category must not drop its declared place in the compound Q."""
+    data = pd.Series(["B", "B", "B"], name="x")
+    data.attrs["metadata"] = {"state_labels": ("B", "A")}
+    if source_kind == "feature":
+        tree.set_node_data("x", data, inplace=True)
+        source = "x"
+    elif source_kind == "categorical":
+        source = pd.Series(pd.Categorical(data, categories=["B", "A"]), name="x")
+    else:
+        source = data
+    kwargs = dict(model="ARD", hidden_model="ARD", fixed_rates=manual_q())
+    fit = tree.pcm.fit_discrete_hidden_ctmc(source, 2, **kwargs)
+    expected = tree.pcm.fit_discrete_hidden_ctmc(
+        data, 2, state_labels=["B", "A"], **kwargs,
+    )
+    assert fit.state_labels == ("B", "A")
+    assert fit.log_likelihood == pytest.approx(expected.log_likelihood)
+
+
+def test_hidden_probability_features_retain_their_own_label_orders(tree, observations):
+    """Character and regime probability tuples need distinct plotting labels."""
+    fit = tree.pcm.fit_discrete_hidden_ctmc(
+        observations, 2, model="ARD", hidden_model="ARD", fixed_rates=manual_q(),
+        state_labels=["B", "A"], hidden_names=["fast", "slow"],
+    )
+    result = tree.pcm.infer_ancestral_states_discrete_hidden_ctmc(
+        observations, 2, model_fit=fit, inplace=True,
+    )
+    for feature, labels in [
+        ("x_anc_posterior", ("B", "A")),
+        ("x_hidden_posterior", ("fast", "slow")),
+        ("x_joint_posterior", (0, 1, 2, 3)),
+    ]:
+        meta = tree.feature_metadata[feature]
+        assert meta["state_labels"] == labels
+        assert meta["type"] == "probabilities"
+        assert result["data"].attrs["feature_metadata"][feature] == meta
+    assert tree.feature_metadata["x_joint_posterior"]["notes"] == {
+        "compound_states": [list(pair) for pair in fit.compound_states],
+    }
+    assert result["data"].attrs["compound_states"] == fit.compound_states
+
+
+def test_simulated_feature_preserves_unobserved_categories(tree):
+    """Zero-rate simulations still declare states absent from their tips."""
+    params = {"observed_rates": np.zeros((2, 2, 2)), "hidden_rates": np.zeros((2, 2))}
+    tree.pcm.simulate_discrete_hidden_trait(
+        2, params=params, root_prior=[1, 0, 0, 0], state_labels=["B", "A"],
+        hidden_names=["fast", "slow"], tips_only=True, inplace=True, name="x", seed=1,
+    )
+    fit = tree.pcm.fit_discrete_hidden_ctmc("x", 2, fixed_rates=np.zeros((4, 4)))
+    assert fit.state_labels == ("B", "A")
+    assert tree.feature_metadata["x_hidden"]["state_labels"] == ("fast", "slow")
+
+
+def test_simulated_hidden_column_uses_its_own_categories(tree):
+    """A selected column must not inherit the other component's state order."""
+    params = {"observed_rates": np.zeros((2, 2, 2)), "hidden_rates": np.zeros((2, 2))}
+    frame = tree.pcm.simulate_discrete_hidden_trait(
+        2, params=params, root_prior=[1, 0, 0, 0], state_labels=["B", "A"],
+        hidden_names=["fast", "slow"], name="x", seed=1,
+    )
+    fit = tree.pcm.fit_discrete_hidden_ctmc(
+        frame.x_hidden.iloc[:tree.ntips], 2, fixed_rates=np.zeros((4, 4)),
+    )
+    assert fit.state_labels == ("fast", "slow")
+
+
+@pytest.mark.parametrize("bad_values", [[np.nan] * 3, [np.inf] * 3, [1000.] * 3, [0.]])
+def test_invalid_optimizer_parameters_do_not_displace_valid_start(tree, observations, bad_values):
+    """A finite claimed score cannot make an invalid returned Q usable."""
+    from scipy.optimize import OptimizeResult
+    calls = []
+
+    def optimizer(fun, x, **kwargs):
+        first = not calls
+        calls.append(1)
+        return OptimizeResult(
+            x=np.array(bad_values) if first else x,
+            fun=-1e6 if first else fun(x), success=True,
+            message="controlled result", nit=1, nfev=1,
+        )
+
+    with patch("toytree.pcm.src.discrete._ctmc_fit.minimize", optimizer):
+        fit = tree.pcm.fit_discrete_hidden_ctmc(observations, 2, nstarts=2)
+    assert fit.converged
+    assert np.isfinite(fit.qmatrix).all()
+    assert fit.optimizer_starts.iloc[0].log_likelihood == -np.inf
+    assert "invalid" in fit.optimizer_starts.iloc[0].optimizer_message
+
+
+def test_optimizer_objective_is_verified_at_returned_rates(tree, observations):
+    """A stale finite objective must not be reported for a different Q."""
+    from scipy.optimize import OptimizeResult
+
+    def optimizer(fun, x, **kwargs):
+        return OptimizeResult(x=x, fun=-12345., success=True, message="stale", nit=1, nfev=1)
+
+    with patch("toytree.pcm.src.discrete._ctmc_fit.minimize", optimizer):
+        fit = tree.pcm.fit_discrete_hidden_ctmc(observations, 2, nstarts=1)
+    reference = tree.pcm.fit_discrete_hidden_ctmc(
+        observations, 2, fixed_rates=fit.qmatrix, root_prior=fit.root_prior,
+    )
+    assert fit.log_likelihood == pytest.approx(reference.log_likelihood)
+    assert fit.optimizer_nfev == 2

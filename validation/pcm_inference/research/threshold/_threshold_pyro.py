@@ -12,10 +12,10 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from toytree.pcm.src._bayesian_nuts import NUTSTarget, optional_pyro, sample_nuts
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits._threshold_sampler import TruncatedNormal, _initial_state
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _summarize
+from toytree.pcm.src._shared._bayesian_nuts import NUTSTarget, optional_pyro, sample_nuts
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_sampler import TruncatedNormal, _initial_state
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _summarize
 from toytree.utils import ToytreeError
 
 VERSION = "threshold-pyro-collapsed-tips-v1"

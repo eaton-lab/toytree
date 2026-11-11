@@ -7,8 +7,8 @@ import pandas as pd
 import pytest
 
 from toytree import ToytreeError
-from toytree.pcm.src.sim.sim_pglm import _sample_from_family
-from toytree.pcm.src.traits.phylosignal_lambda import max_λ
+from toytree.pcm.src.simulation.sim_pglm import _sample_from_family
+from toytree.pcm.src.signal.phylosignal_lambda import max_λ
 
 
 @pytest.fixture

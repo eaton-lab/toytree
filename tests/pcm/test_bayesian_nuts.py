@@ -6,7 +6,7 @@ import sys
 import numpy as np
 import pytest
 
-from toytree.pcm.src._bayesian_nuts import NUTSTarget, optional_pyro, sample_nuts
+from toytree.pcm.src._shared._bayesian_nuts import NUTSTarget, optional_pyro, sample_nuts
 from toytree.utils import ToytreeError
 
 
@@ -20,7 +20,7 @@ class Block(importlib.abc.MetaPathFinder):
             raise ImportError('deliberately unavailable')
 sys.meta_path.insert(0, Block())
 import toytree
-from toytree.pcm.src._bayesian_nuts import optional_pyro
+from toytree.pcm.src._shared._bayesian_nuts import optional_pyro
 assert 'torch' not in sys.modules and 'pyro' not in sys.modules
 try:
     optional_pyro()

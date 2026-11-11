@@ -8,8 +8,8 @@ import pytest
 from scipy.linalg import expm
 
 import toytree
-from toytree.pcm.src.traits._ctmc_fit import RateConstraints
-from toytree.pcm.src.traits.fit_discrete_correlated_ctmc import _correlated_groups
+from toytree.pcm.src.discrete._ctmc_fit import RateConstraints
+from toytree.pcm.src.discrete.fit_discrete_correlated_ctmc import _correlated_groups
 from toytree.utils import ToytreeError
 
 

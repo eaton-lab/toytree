@@ -7,8 +7,8 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits._threshold_diagnostics import chain_diagnostics
-from toytree.pcm.src.traits.aic_table import PCMModelResult
+from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
+from toytree.pcm.src._shared.aic_table import PCMModelResult
 from toytree.utils import ToytreeError
 from validation.pcm_inference.threshold_references import star_root_moments
 
@@ -75,7 +75,7 @@ def test_reconstruction_averages_paired_draws_and_reuses_without_sampling(
     import importlib
 
     module = importlib.import_module(
-        "toytree.pcm.src.traits.fit_discrete_threshold_mcmc"
+        "toytree.pcm.src.threshold.fit_discrete_threshold_mcmc"
     )
     monkeypatch.setattr(
         module, "sample_chains", lambda *a, **k: pytest.fail("refitted")
@@ -176,7 +176,7 @@ def test_seed_and_aligned_rows_reproduce_all_draws(fitted):
 
 def test_failed_chain_has_no_pooled_posterior_and_cannot_reconstruct(monkeypatch):
     """Partial traces remain inspectable without silently dropping a failed chain."""
-    from toytree.pcm.src.traits import _threshold_sampler
+    from toytree.pcm.src.threshold import _threshold_sampler
 
     tree = toytree.tree("(a:.3,b:.7);")
     data = pd.Series([0, 1], index=["a", "b"])

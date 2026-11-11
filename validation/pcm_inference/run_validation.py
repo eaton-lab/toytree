@@ -32,7 +32,8 @@ import pandas as pd
 import scipy
 
 import toytree
-from validation.pcm_inference.references import path_covariance
+from validation.inference_cleanup.import_snapshot import load_snapshot
+path_covariance = load_snapshot('validation.pcm_inference.references').path_covariance
 
 HERE = Path(__file__).resolve().parent
 SUITES = {

@@ -7,8 +7,8 @@ from scipy.stats import norm
 
 import toytree
 from tests.pcm.test_threshold_execution import assert_identical
-from toytree.pcm.src.traits._threshold_diagnostics import chain_diagnostics
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
+from toytree.pcm.src._shared._mcmc_diagnostics import chain_diagnostics
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
 from toytree.utils import ToytreeError
 from validation.pcm_inference.research.threshold.fit import _fit
 

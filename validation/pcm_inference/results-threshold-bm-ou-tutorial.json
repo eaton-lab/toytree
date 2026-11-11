@@ -1,0 +1,320 @@
+{
+  "predictive": [
+    {
+      "model": "BM",
+      "summary": "low count",
+      "observed": 14,
+      "lower": 2.0,
+      "median": 20.0,
+      "upper": 54.0
+    },
+    {
+      "model": "BM",
+      "summary": "middle count",
+      "observed": 79,
+      "lower": 40.0,
+      "median": 63.0,
+      "upper": 82.0
+    },
+    {
+      "model": "BM",
+      "summary": "high count",
+      "observed": 7,
+      "lower": 1.0,
+      "median": 13.0,
+      "upper": 42.0
+    },
+    {
+      "model": "BM",
+      "summary": "Close-tip discordance",
+      "observed": 0.27941176470588236,
+      "lower": 0.14705882352941177,
+      "median": 0.2647058823529412,
+      "upper": 0.39705882352941174
+    },
+    {
+      "model": "OU",
+      "summary": "low count",
+      "observed": 14,
+      "lower": 5.0,
+      "median": 15.0,
+      "upper": 34.0
+    },
+    {
+      "model": "OU",
+      "summary": "middle count",
+      "observed": 79,
+      "lower": 60.0,
+      "median": 77.0,
+      "upper": 89.0
+    },
+    {
+      "model": "OU",
+      "summary": "high count",
+      "observed": 7,
+      "lower": 1.0,
+      "median": 7.0,
+      "upper": 20.0
+    },
+    {
+      "model": "OU",
+      "summary": "Close-tip discordance",
+      "observed": 0.27941176470588236,
+      "lower": 0.14705882352941177,
+      "median": 0.29411764705882354,
+      "upper": 0.45588235294117646
+    }
+  ],
+  "probability_status_counts": {
+    "BM": {
+      "fixed": 300,
+      "passed": 297
+    },
+    "OU": {
+      "fixed": 300,
+      "passed": 297
+    }
+  },
+  "ancestral": {
+    "internal_nodes": 99,
+    "median_total_variation": 0.10233296615998544,
+    "maximum_total_variation": 0.21561937376732807,
+    "different_map_fraction": 0.0
+  },
+  "ou_half_life_probability": 0.988,
+  "fits": {
+    "bm": {
+      "model": "bm",
+      "settings": {
+        "data": "trait_",
+        "nstates": 3,
+        "model": "BM",
+        "nchains": 4,
+        "njobs": 2,
+        "nsteps": 80000,
+        "burnin": 20000,
+        "seed": 947,
+        "sampler": "blocked",
+        "priors": {
+          "root_mean": 0.0,
+          "root_sd": 2.0
+        }
+      },
+      "complete": true,
+      "converged": true,
+      "seconds": 523.8550134750112,
+      "diagnostics": {
+        "passed": 201,
+        "fixed": 1
+      },
+      "parameters": [
+        {
+          "quantity": "root_liability",
+          "mean": 0.7746860161267259,
+          "sd": 0.2985228481241415,
+          "median": 0.773513417106511,
+          "lower": 0.19292943701053733,
+          "upper": 1.3618670618960707,
+          "rhat": 1.0010319944389643,
+          "ess_bulk": 3921.1419145675736,
+          "ess_tail": 10517.412412796448,
+          "ess_mean": 3922.6059054386637,
+          "mcse_mean": 0.0047663972745606575,
+          "fixed": false,
+          "status": "passed"
+        },
+        {
+          "quantity": "threshold[0]",
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "rhat": null,
+          "ess_bulk": null,
+          "ess_tail": null,
+          "ess_mean": null,
+          "mcse_mean": 0.0,
+          "fixed": true,
+          "status": "fixed"
+        },
+        {
+          "quantity": "threshold[1]",
+          "mean": 1.8835163173856708,
+          "sd": 0.20660631095208798,
+          "median": 1.8760434511135207,
+          "lower": 1.4997438418961273,
+          "upper": 2.3105384909844773,
+          "rhat": 1.000577167531074,
+          "ess_bulk": 8500.60516044369,
+          "ess_tail": 18859.54461553026,
+          "ess_mean": 8494.177887728943,
+          "mcse_mean": 0.0022417279533605123,
+          "fixed": false,
+          "status": "passed"
+        },
+        {
+          "quantity": "log_gap[0]",
+          "mean": 0.6271128563980265,
+          "sd": 0.11001507095190241,
+          "median": 0.6291650118901775,
+          "lower": 0.4052943214556949,
+          "upper": 0.8374806103456824,
+          "rhat": 1.000577167531074,
+          "ess_bulk": 8500.60516044369,
+          "ess_tail": 18859.54461553026,
+          "ess_mean": 8511.85966044049,
+          "mcse_mean": 0.0011924493904059788,
+          "fixed": false,
+          "status": "passed"
+        }
+      ]
+    },
+    "ou": {
+      "model": "ou",
+      "settings": {
+        "data": "trait_",
+        "nstates": 3,
+        "model": "OU",
+        "nchains": 4,
+        "njobs": 2,
+        "nsteps": 80000,
+        "burnin": 20000,
+        "seed": 923
+      },
+      "complete": true,
+      "converged": true,
+      "seconds": 546.8057865059964,
+      "diagnostics": {
+        "passed": 204,
+        "fixed": 1
+      },
+      "parameters": [
+        {
+          "quantity": "root_liability",
+          "mean": 0.4431871643080528,
+          "sd": 0.12698482346924156,
+          "median": 0.42594991553767725,
+          "lower": 0.24537335932467513,
+          "upper": 0.7401756178634027,
+          "rhat": 1.0052658236772087,
+          "ess_bulk": 787.9627893634109,
+          "ess_tail": 2527.81608123735,
+          "ess_mean": 791.9945826092371,
+          "mcse_mean": 0.004512224653805734,
+          "fixed": false,
+          "status": "passed"
+        },
+        {
+          "quantity": "threshold[0]",
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "rhat": null,
+          "ess_bulk": null,
+          "ess_tail": null,
+          "ess_mean": null,
+          "mcse_mean": 0.0,
+          "fixed": true,
+          "status": "fixed"
+        },
+        {
+          "quantity": "threshold[1]",
+          "mean": 1.09871846449848,
+          "sd": 0.23498955327439053,
+          "median": 1.0840089628624345,
+          "lower": 0.6872898871919113,
+          "upper": 1.6007043362916764,
+          "rhat": 1.0081135447231715,
+          "ess_bulk": 469.71334658774106,
+          "ess_tail": 1270.2058872711655,
+          "ess_mean": 468.2787524310361,
+          "mcse_mean": 0.010859162430589049,
+          "fixed": false,
+          "status": "passed"
+        },
+        {
+          "quantity": "log_gap[0]",
+          "mean": 0.070949303071477,
+          "sd": 0.21727836238767556,
+          "median": 0.08066617130653997,
+          "lower": -0.37499911478232867,
+          "upper": 0.47044374256351523,
+          "rhat": 1.0081135447231715,
+          "ess_bulk": 469.71334658774106,
+          "ess_tail": 1270.2058872711655,
+          "ess_mean": 472.47011657263926,
+          "mcse_mean": 0.009996070419081666,
+          "fixed": false,
+          "status": "passed"
+        },
+        {
+          "quantity": "alpha",
+          "mean": 2.989965215314874,
+          "sd": 1.5195175532702607,
+          "median": 2.700905427909591,
+          "lower": 0.8789091722264655,
+          "upper": 6.691155941785593,
+          "rhat": 1.007487196979714,
+          "ess_bulk": 539.8188417212411,
+          "ess_tail": 1653.4352394407313,
+          "ess_mean": 579.202170682893,
+          "mcse_mean": 0.06313797240316141,
+          "fixed": false,
+          "status": "passed"
+        },
+        {
+          "quantity": "log_alpha",
+          "mean": 0.9711966396394627,
+          "sd": 0.5129722489738876,
+          "median": 0.9935870604142665,
+          "lower": -0.12907371754255662,
+          "upper": 1.9007866457293028,
+          "rhat": 1.007487196979714,
+          "ess_bulk": 539.8188417212411,
+          "ess_tail": 1653.4352394407313,
+          "ess_mean": 548.1743888128168,
+          "mcse_mean": 0.021909602610765164,
+          "fixed": false,
+          "status": "passed"
+        },
+        {
+          "quantity": "optimum['global']",
+          "mean": 0.4431871643080528,
+          "sd": 0.12698482346924156,
+          "median": 0.42594991553767725,
+          "lower": 0.24537335932467513,
+          "upper": 0.7401756178634027,
+          "rhat": 1.0052658236772087,
+          "ess_bulk": 787.9627893634112,
+          "ess_tail": 2527.8160812373503,
+          "ess_mean": 791.9945826092371,
+          "mcse_mean": 0.004512224653805734,
+          "fixed": false,
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "source_commit": "ae43cf9",
+  "source_notebook": "docs/src/pcm-fit-discrete-threshold-ou.ipynb",
+  "simulation_sha256": "b4fb8c1e3467db73eb13ef7aa3807ca06c6a375cf98953934334c4d83673daf5",
+  "comparison_cell_sha256": {
+    "bm-ou-fit": "e7f2730fe855b93074b9ff19772e1a187846d0e1d22ab63be15c2e975ea19809",
+    "bm-ou-predictive": "7995985e339cdf1fa5ff769a77ad6c7c979b992f55a21cfbdbe9675474ff3f35",
+    "bm-ou-ancestral": "80244f92d1788e10f104fa73ebd22a74e371e1a6c3461d21e69b04650710f882",
+    "bm-ou-sensitivity": "00b507b1df911dca6c45bcf3875e56abc19066fadca2861c3bacba5ae3c2f792"
+  },
+  "execution": "Both fits executed afresh; saved arrays reused to execute the four new comparison cells. Existing unchanged tutorial outputs retained. OU used two workers rather than four, with unchanged seeds and model/sampler settings.",
+  "interpretation": "All coordinate and ancestral probability checks pass. Both models include observed counts and discordance in predictive ranges; category assignments agree, probability distributions differ. This is not a formal BM-versus-OU model probability.",
+  "local_draw_cache": {
+    "path": "validation/pcm_inference/cache-v20261006-bm-ou-tutorial",
+    "sha256": {
+      "bm.pkl": "dfd9fb5d69b2479d6c1b739d76388af1da4c9b8365794e7878f5700820ad8f81",
+      "ou.pkl": "fd2791a817e91ff9db55883c1796b1c48e8f4ecbfc19ad35e61de2d9ab420bff"
+    },
+    "format": "Local pickle snapshots of completed fit results, for postprocessing; not resumable chain checkpoints."
+  }
+}

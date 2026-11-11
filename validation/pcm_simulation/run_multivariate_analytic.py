@@ -436,9 +436,9 @@ def main():
     root = Path(toytree.__file__).parent.parent
     sources = [
         Path(__file__),
-        root / "toytree/pcm/src/sim/sim_continuous_mvn.py",
-        root / "toytree/pcm/src/sim/_continuous_sim_shared.py",
-        root / "toytree/pcm/src/sim/_utils.py",
+        root / "toytree/pcm/src/simulation/sim_continuous_mvn.py",
+        root / "toytree/pcm/src/_shared/continuous.py",
+        root / "toytree/pcm/src/_shared/validation.py",
     ]
     record = dict(
         study="Independent public multivariate Gaussian simulation validation",

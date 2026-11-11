@@ -8,8 +8,8 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _fit
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _fit
 from validation.pcm_inference.research.threshold.fit import _fit as research_fit
 from validation.pcm_inference.threshold_references import star_root_moments
 

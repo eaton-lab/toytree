@@ -8,7 +8,7 @@ import pytest
 
 import toytree
 from tests.pcm.test_threshold_execution import fit_case
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
 from toytree.utils import ToytreeError
 from validation.pcm_inference.research.threshold.fit import _fit
 

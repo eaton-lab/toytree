@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
 from toytree.utils import ToytreeError
 
 LABELS = ("high alphabetically", "absent", "low alphabetically")
@@ -30,7 +30,7 @@ def simulation(**kwargs):
 def test_simulation_metadata_is_per_feature_and_includes_absent_states():
     """Preserve all ordered labels without fixing simulation truth during inference."""
     tree, frame = simulation(inplace=True)
-    expected = {"state_labels": LABELS, "value_kind": "categorical"}
+    expected = {"state_labels": LABELS, "type": "categorical"}
     assert tree.feature_metadata["expression"] == expected
     assert frame.attrs["feature_metadata"]["expression"] == expected
     assert "expression_liability" not in tree.feature_metadata
@@ -118,10 +118,15 @@ def test_reconstruction_metadata_and_fit_reuse_conflict():
     metadata = tree.feature_metadata
     assert metadata["expression_anc_posterior"] == {
         "state_labels": LABELS,
-        "value_kind": "probabilities",
+        "type": "probabilities",
     }
     assert metadata["expression_anc"]["state_labels"] == LABELS
-    assert metadata["expression_anc_mcse"]["component_labels"] == LABELS
+    assert metadata["expression_anc_mcse"]["notes"] == {
+        "component_labels": list(LABELS),
+    }
+    for feature in result["data"]:
+        returned = result["data"].attrs["feature_metadata"][feature]
+        assert returned == metadata.get(feature, {})
     assert "expression_liability_mean" not in metadata
     np.testing.assert_allclose(
         np.array(result["data"].expression_anc_posterior.tolist()).sum(axis=1), 1

@@ -6,13 +6,14 @@ import pytest
 from scipy.stats import multivariate_normal, norm
 
 import toytree
-from toytree.pcm.src.traits._threshold_model import (
+from toytree.pcm.src.threshold._threshold_model import (
     ThresholdTreeModel,
     cuts_from_log_gaps,
     resolve_priors,
 )
 from toytree.utils import ToytreeError
-from validation.pcm_inference.references import path_covariance
+from validation.inference_cleanup.import_snapshot import load_snapshot
+path_covariance = load_snapshot('validation.pcm_inference.references').path_covariance
 
 
 @pytest.fixture

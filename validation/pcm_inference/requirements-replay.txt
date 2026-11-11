@@ -1,0 +1,4 @@
+# Exact numerical dependencies recorded in fixtures/threshold_gibbs_v1.json.
+# Use Python 3.12.4; these are reference-test pins, not package requirements.
+numpy==1.26.4
+scipy==1.14.0

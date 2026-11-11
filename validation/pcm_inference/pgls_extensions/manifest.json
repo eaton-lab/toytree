@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "First multivariate PGLS implementation milestone",
+  "seed": 20261013,
+  "teaching_seed": 81031,
+  "n_species": 40,
+  "generating_lambda": 0.7,
+  "generating_sigma": [[0.7, -0.2], [-0.2, 0.4]],
+  "outer_replicates": 1000,
+  "bootstrap_replicates": 499,
+  "primary_scenarios": ["fixed_null", "fixed_effect", "estimated_effect"],
+  "pilot_scenarios": ["estimated_null", "known_error"],
+  "pilot_replicates": 100,
+  "pilot_bootstrap_replicates": 199,
+  "nominal_alpha": 0.05,
+  "false_positive_equivalence_range": [0.035, 0.065],
+  "coverage_equivalence_range": [0.93, 0.97],
+  "primary_coverage_parameters": ["tf:a", "tf:b"],
+  "failure_policy": "Report every fit; withhold joint p-values if any inner fit fails. No calibration gate on selected successful fits.",
+  "status": "Frozen before the first study run. Pilot scenarios cannot support a confirmation claim."
+}

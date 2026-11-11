@@ -18,8 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-from toytree.pcm.src.traits._threshold_probabilities import conditional_category_draws
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _fit
+from toytree.pcm.src.threshold._threshold_probabilities import conditional_category_draws
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _fit
 from validation.pcm_inference.compare_threshold_samplers import (
     clean,
     digest,

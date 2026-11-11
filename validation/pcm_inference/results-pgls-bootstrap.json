@@ -1,0 +1,459 @@
+{
+  "design": "50 datasets, 199 parametric refits each; exploratory",
+  "coverage": [
+    0.8,
+    0.92
+  ],
+  "records": [
+    {
+      "rep": 0,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 1,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 2,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 3,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 4,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 5,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 6,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 7,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 8,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 9,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        false
+      ]
+    },
+    {
+      "rep": 10,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        true
+      ]
+    },
+    {
+      "rep": 11,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        true
+      ]
+    },
+    {
+      "rep": 12,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 13,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 14,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 15,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 16,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        false
+      ]
+    },
+    {
+      "rep": 17,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 18,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 19,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 20,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 21,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 22,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 23,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        true
+      ]
+    },
+    {
+      "rep": 24,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 25,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 26,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 27,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 28,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 29,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 30,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        true
+      ]
+    },
+    {
+      "rep": 31,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 32,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 33,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 34,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        false
+      ]
+    },
+    {
+      "rep": 35,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        true
+      ]
+    },
+    {
+      "rep": 36,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 37,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 38,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 39,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 40,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 41,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        true
+      ]
+    },
+    {
+      "rep": 42,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        false
+      ]
+    },
+    {
+      "rep": 43,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 44,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        true
+      ]
+    },
+    {
+      "rep": 45,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        false,
+        true
+      ]
+    },
+    {
+      "rep": 46,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 47,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 48,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    },
+    {
+      "rep": 49,
+      "complete": true,
+      "failed": 0,
+      "covered": [
+        true,
+        true
+      ]
+    }
+  ]
+}

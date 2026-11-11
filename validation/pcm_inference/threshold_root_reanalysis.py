@@ -17,9 +17,9 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from toytree.pcm.src.traits._threshold_model import ThresholdTreeModel
-from toytree.pcm.src.traits._threshold_ou_model import OUThresholdTreeModel
-from toytree.pcm.src.traits.fit_discrete_threshold_mcmc import _probability_summary
+from toytree.pcm.src.threshold._threshold_model import ThresholdTreeModel
+from toytree.pcm.src.threshold._threshold_ou_model import OUThresholdTreeModel
+from toytree.pcm.src.threshold.fit_discrete_threshold_mcmc import _probability_summary
 from validation.pcm_inference.run_validation import StripDocstrings
 from validation.pcm_inference.threshold_ou_study import ROOT, generate, write_json
 from validation.pcm_inference.threshold_root_study import (
@@ -127,7 +127,7 @@ def reanalyze(cache, destination, manifest_name="manifest.json", jobs=4):
     # The fitter is unchanged; root_study's scoring correction matches archived
     # regime columns to their saved labels instead of assuming A,B ordering.
     allowed = [
-        "toytree/pcm/src/traits/_threshold_probabilities.py",
+        "toytree/pcm/src/threshold/_threshold_probabilities.py",
         "validation/pcm_inference/threshold_root_study.py",
     ]
     if (

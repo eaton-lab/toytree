@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits import phylosignal_lambda as psl
+from toytree.pcm.src.signal import phylosignal_lambda as psl
 
 
 def _as_series_or_array(values):

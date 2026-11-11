@@ -229,8 +229,9 @@ def main() -> None:
         )
     source_paths = [
         Path(__file__),
-        Path(toytree.__file__).parent / "pcm/src/sim/sim_discrete.py",
-        Path(toytree.__file__).parent / "pcm/src/sim/_utils.py",
+        Path(toytree.__file__).parent / "pcm/src/simulation/sim_discrete.py",
+        Path(toytree.__file__).parent / "pcm/src/discrete/markov_model.py",
+        Path(toytree.__file__).parent / "pcm/src/_shared/validation.py",
     ]
     record = {
         "study": "Independent analytic validation of public discrete trait simulation",

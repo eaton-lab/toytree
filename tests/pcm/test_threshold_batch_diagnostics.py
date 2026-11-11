@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from tests.pcm.test_threshold_diagnostics import DRAWS, REFERENCES
-from toytree.pcm.src.traits._threshold_diagnostics import (
+from toytree.pcm.src._shared._mcmc_diagnostics import (
     chain_diagnostics,
     chain_diagnostics_batch,
 )
@@ -30,7 +30,7 @@ def test_batch_matches_r_fixtures(case):
 def test_mixed_batch_and_summary_match_scalar(length):
     """Each column has its own autocorrelation, stopping point and invalid state."""
     module = importlib.import_module(
-        "toytree.pcm.src.traits.fit_discrete_threshold_mcmc"
+        "toytree.pcm.src.threshold.fit_discrete_threshold_mcmc"
     )
     values = np.random.default_rng(34).normal(size=(4, length, 12))
     values[:, :, 1] = np.cumsum(values[:, :, 1], axis=1)

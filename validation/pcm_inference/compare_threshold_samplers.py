@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 import toytree
-from toytree.pcm.src.traits._threshold_execution import provenance
+from toytree.pcm.src.threshold._threshold_execution import provenance
 from validation.pcm_inference.run_validation import StripDocstrings, task_tree
 from validation.pcm_inference.threshold_validation import generate_threshold_case
 
@@ -156,7 +156,7 @@ def fit_task(task):
     )
     data.attrs["metadata"] = {
         "state_labels": tuple(case["labels"]),
-        "value_kind": "categorical",
+        "type": "categorical",
     }
     start = time.perf_counter()
     fit = tree.pcm.fit_discrete_threshold_mcmc(

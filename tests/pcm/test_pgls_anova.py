@@ -10,9 +10,10 @@ from scipy.stats import f as f_distribution
 from scipy.stats import f_oneway
 
 import toytree
-from toytree.pcm.src.phylolinalg import pgls_anova as anova_module
+from toytree.pcm.src.regression import pgls_anova as anova_module
 from toytree.utils import ToytreeError
-from validation.pcm_inference.references import path_covariance
+from validation.inference_cleanup.import_snapshot import load_snapshot
+path_covariance = load_snapshot('validation.pcm_inference.references').path_covariance
 
 
 def test_pgls_singular_lambda_boundary_is_not_a_converged_fit():
@@ -403,7 +404,7 @@ def test_comparison_uses_null_lambda_as_full_model_search_candidate(
 )
 @pytest.mark.parametrize("lambda_", [0.0, 0.6, 1.0])
 def test_batched_pruning_matches_scalar_recursion_and_dense_matrix(newick, lambda_):
-    from toytree.pcm.src.phylolinalg.pgls import PhyloPruningEngine
+    from toytree.pcm.src.regression.pgls import PhyloPruningEngine
 
     tree = toytree.tree(newick)
     engine = PhyloPruningEngine(tree)

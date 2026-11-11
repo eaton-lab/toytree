@@ -3,13 +3,13 @@
 import warnings
 from functools import wraps
 
-from toytree.pcm.src.traits.parsimony import (
+from toytree.pcm.src.parsimony.parsimony import (
     consistency_and_retention_indices as _pcm_indices,
 )
-from toytree.pcm.src.traits.parsimony import (
+from toytree.pcm.src.parsimony.parsimony import (
     convert_trait_to_idx_dict as convert_trait_to_idx_dict,
 )
-from toytree.pcm.src.traits.parsimony import (
+from toytree.pcm.src.parsimony.parsimony import (
     fitch_parsimony_score as fitch_parsimony_score,
 )
 

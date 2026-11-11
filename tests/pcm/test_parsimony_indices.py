@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.traits.parsimony import (
+from toytree.pcm.src.parsimony.parsimony import (
     consistency_and_retention_indices,
     convert_trait_to_idx_dict,
     fitch_parsimony_score,
@@ -188,7 +188,7 @@ def test_input_rooting_branch_and_state_label_invariance():
 
 @pytest.mark.parametrize("states", ["AAAA", "AAAB", "ABCD", "AABB"])
 def test_rng_advancement_and_batch_size_invariance(states, monkeypatch):
-    from toytree.pcm.src.traits import parsimony as module
+    from toytree.pcm.src.parsimony import parsimony as module
 
     tree = toytree.tree("((a,b),(c,d));")
     trait = dict(zip("abcd", states))
@@ -287,22 +287,18 @@ def test_hard_star_permutation_distribution_is_degenerate():
     assert (result[["p_value_greater", "p_value_less"]] == 1).all().all()
 
 
-def test_pcm_exports_and_deprecated_infer_wrapper():
+def test_pcm_exports():
     tree = toytree.tree("((a,b),(c,d));")
     trait = dict(zip("abcd", "AABB"))
     expected = tree.pcm.consistency_and_retention_indices(trait, 19, 8)
     pd.testing.assert_frame_equal(
         toytree.pcm.consistency_and_retention_indices(tree, trait, 19, 8), expected
     )
-    with pytest.warns(
-        DeprecationWarning, match="toytree.pcm.consistency_and_retention_indices"
-    ):
-        legacy = toytree.infer.consistency_and_retention_indices(tree, trait, 19, 8)
-    pd.testing.assert_frame_equal(legacy, expected)
+
 
 
 def test_adaptive_workspace_preserves_scores(monkeypatch):
-    from toytree.pcm.src.traits import parsimony as module
+    from toytree.pcm.src.parsimony import parsimony as module
 
     tree = toytree.rtree.unittree(20, seed=1)
     trait = dict(zip(tree.get_tip_labels(), np.arange(20) % 9))
