@@ -20,6 +20,7 @@ from __future__ import annotations
 import importlib
 
 _LAZY_ATTRS = {
+    "raxml_ng_infer": ("toytree.external.src.raxml_ng", "raxml_ng_infer"),
     "generax_optimize": ("toytree.external.src.generax", "generax_optimize"),
     "ipcoal_sim_trees": ("toytree.external.src.ipcoal_sim", "ipcoal_sim_trees"),
 }
