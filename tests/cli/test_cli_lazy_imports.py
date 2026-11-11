@@ -125,15 +125,15 @@ print("JSON:" + json.dumps(sorted(mods)))
     assert mods == []
 
 
-def test_style_compat_mapping_attr_stays_lightweight_and_warns_once():
-    """Deprecated style aliases should remain lazy and emit one warning."""
+def test_data_mapping_attr_stays_lightweight():
+    """Supported data mapping helpers should remain lazy."""
     code = r"""
 import importlib
 import json
 import sys
-style = importlib.import_module("toytree.style")
-_ = style.get_color_mapped_feature
-_ = style.get_color_mapped_feature
+data = importlib.import_module("toytree.data")
+_ = data.get_color_mapped_feature
+_ = data.get_color_mapped_feature
 mods = [
     i for i in sys.modules
     if i.startswith("toyplot") or i.startswith("toytree.color")
@@ -148,7 +148,7 @@ print("JSON:" + json.dumps(sorted(mods)))
     assert proc.returncode == 0, proc.stderr
     mods = _parse_heavy_list(proc.stdout)
     assert mods == []
-    assert proc.stderr.count("`toytree.style` is deprecated") == 1
+    assert proc.stderr == ""
 
 
 def test_import_toytree_annotate_stays_lightweight():
@@ -200,7 +200,13 @@ def test_help_screens_do_not_import_heavy_modules():
 import json
 import sys
 import toytree.cli.main as main
-for cmd in ("-h", "view -h", "draw -h", "rtree -h", "anc-state-discrete -h"):
+for cmd in (
+    "prune -h", "prune --schema",
+    "collapse -h", "collapse --schema", "collapse",
+    "-h", "view -h", "draw -h", "root", "root -h", "root mad -h", "root dlc -h",
+    "rtree -h", "rtree", "rtree simulate-branch-rates -h",
+    "rtree bd-process -h", "anc-state ctmc -h", "anc-state conjunctive -h",
+):
     try:
         main.main(cmd)
     except SystemExit:
@@ -212,8 +218,8 @@ print("JSON:" + json.dumps(sorted(heavy)))
     assert heavy == []
 
 
-def test_rtree_runtime_does_not_import_io_stack():
-    """Executing rtree generation should only import lightweight IO writer."""
+def test_rtree_runtime_imports_only_metadata_writer_and_validator():
+    """Metadata output imports its validator, without broader IO services."""
     code = r"""
 import contextlib
 import io
@@ -221,7 +227,7 @@ import json
 import sys
 import toytree.cli.main as main
 with contextlib.redirect_stdout(io.StringIO()):
-    main.main("rtree -n 6 -m r --seed 1")
+    main.main("rtree random-topology -n 6 --seed 1")
 mods = [i for i in sys.modules if i.startswith("toytree.io")]
 print("JSON:" + json.dumps(sorted(mods)))
 """
@@ -229,6 +235,9 @@ print("JSON:" + json.dumps(sorted(mods)))
     assert heavy == [
         "toytree.io",
         "toytree.io.src",
+        "toytree.io.src.trees",
+        "toytree.io.src.trees._schema",
+        "toytree.io.src.trees._text",
         "toytree.io.src.trees.writer",
     ]
 
@@ -259,6 +268,8 @@ print("JSON:" + json.dumps(sorted(mods)))
     assert mods == [
         "toytree.io",
         "toytree.io.src",
+        "toytree.io.src.trees",
+        "toytree.io.src.trees._text",
         "toytree.io.src.trees.writer",
     ]
 
@@ -345,7 +356,7 @@ import json
 import sys
 import toytree.cli.main as main
 with contextlib.redirect_stdout(io.StringIO()):
-    main.main("rtree -n 6 -m u --seed 1")
+    main.main("rtree unittree -n 6 --seed 1")
 mods = [
     i for i in sys.modules
     if i.startswith("toytree.mod._src.penalized_pseudolikelihood")
@@ -365,7 +376,7 @@ import json
 import sys
 import toytree.cli.main as main
 with contextlib.redirect_stdout(io.StringIO()):
-    main.main("rtree -n 6 -m u --seed 1")
+    main.main("rtree unittree -n 6 --seed 1")
 mods = [
     i for i in sys.modules
     if (i == "toytree.utils.src.logger_setup") or i.startswith("loguru")
@@ -390,7 +401,7 @@ import toytree.cli.main as main
 path = pathlib.Path(tempfile.mkdtemp()) / "tree.nwk"
 path.write_text("((a[&X=A]:1,b[&X=B]:1):1,c[&X=A]:1);\n", encoding="utf-8")
 with contextlib.redirect_stdout(io.StringIO()):
-    main.main(f"anc-state-discrete -i {path} -f X -n 2 -m ER")
+    main.main(f"anc-state ctmc -i {path} -f X -n 2 -m ER")
 mods = [
     i for i in sys.modules
     if (i == "toytree.utils.src.logger_setup") or i.startswith("loguru")
@@ -463,7 +474,7 @@ tree = toytree.tree("((a,b),c);")
 _ = tree.pcm.infer_ancestral_states_discrete_ctmc
 mods = [
     i for i in sys.modules
-    if i.startswith("statsmodels") or i.startswith("toytree.pcm.src.phylolinalg")
+    if i.startswith("statsmodels") or i.startswith("toytree.pcm.src.regression")
 ]
 print("JSON:" + json.dumps(sorted(mods)))
 """

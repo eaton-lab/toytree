@@ -16,7 +16,7 @@ def test_set_missing_table_reports_clean_error_no_traceback(tmp_path, capsys):
     tree_path = Path(tmp_path) / "tree.nwk"
     tree_path.write_text("((a:1,b:1):1,c:1);\n", encoding="utf-8")
 
-    status = main.main(f"set -i {tree_path} --table A.tsv")
+    status = main.main(f"load-data -i {tree_path} --table A.tsv")
     assert status == 1
 
     captured = capsys.readouterr()

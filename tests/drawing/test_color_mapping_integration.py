@@ -7,6 +7,7 @@ import pytest
 import toyplot.svg
 
 import toytree
+from toytree.cli.cli_figure import execute_spec, make_spec
 from toytree.utils import ToytreeError
 
 
@@ -85,6 +86,40 @@ def test_mask_snapshot_legend_and_scalar_extraction(tree, method):
     toyplot.svg.render(canvas)
 
 
+@pytest.mark.parametrize("layout", ["r", "c", "un"])
+def test_spec_replay_and_shared_mapping(tree, layout):
+    """Declarative snapshots retain interpretation, values, and category order."""
+    arguments = {
+        "layout": layout,
+        "node_colors": {"feature": "x", "cmap": "Blackbody"},
+        "edge_colors": {"feature": "group", "cmap": "Set2"},
+    }
+    spec = make_spec(tree, arguments)
+    spec["layers"] = [
+        {
+            "id": "groups",
+            "method": "node-markers",
+            "arguments": {"color": {"feature": "group", "cmap": "Set2"}},
+        },
+        {
+            "id": "key",
+            "method": "legend",
+            "source": "groups",
+            "arguments": {"side": "right"},
+        },
+    ]
+    canvas, _, mark, marks = execute_spec(spec)
+    _, _, direct = tree.draw(
+        layout=layout, node_colors=("x", "Blackbody"), edge_colors=("group", "Set2")
+    )
+    np.testing.assert_array_equal(mark.node_colors, direct.node_colors)
+    np.testing.assert_array_equal(mark.edge_colors, direct.edge_colors)
+    assert list(marks["groups"]._color_mapping["categories"]) == [
+        "blue",
+        "red",
+        "green",
+    ]
+    toyplot.svg.render(canvas)
 
 
 def test_continuous_reverse_scale_and_extreme_bounds(tree):
@@ -158,3 +193,17 @@ def test_state_labels_without_type_override_literal_detection(tree):
     np.testing.assert_array_equal(
         mark.node_colors, source.get_color_mapped_feature("states")
     )
+
+
+def test_spec_creation_rejects_probability_and_mixed_color_features(tree):
+    """Declarative validation uses the same rules before specification publication."""
+    invalid = tree.set_node_data("mixed", {0: 1, 1: "1"})
+    with pytest.raises(ToytreeError, match="mix"):
+        make_spec(invalid, {"node_colors": {"feature": "mixed", "cmap": "Spectral"}})
+    invalid = tree.set_node_data(
+        "probabilities",
+        {0: (0.5, 0.5)},
+        metadata={"type": "probabilities", "state_labels": ["a", "b"]},
+    )
+    with pytest.raises(ToytreeError, match="pie markers"):
+        make_spec(invalid, {"node_colors": "probabilities"})

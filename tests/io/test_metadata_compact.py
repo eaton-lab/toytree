@@ -246,6 +246,26 @@ def test_explicit_comment_values_override_label_values():
     assert_tree(toytree.tree(tree.write(include_metadata=True)), tree, [])
 
 
+def test_cli_default_is_compact_and_parseable():
+    """Random-tree pipelines emit compact metadata-containing Newick by default."""
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "toytree.cli.main",
+            "rtree",
+            "random-topology",
+            "-n",
+            "5",
+            "--seed",
+            "123",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert "TT2_" not in proc.stdout and "[&name=" not in proc.stdout
+    assert toytree.tree(proc.stdout).ntips == 5
 
 
 def test_encoder_reserves_typed_prefix_and_container_order():

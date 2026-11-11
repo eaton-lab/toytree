@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 import toytree
+from toytree.cli._distance_cli import METRICS, QUARTET_SCORES
 from toytree.distance._src import quartet_dist
 from toytree.utils import ToytreeError
 
@@ -24,7 +25,7 @@ def trees():
 def test_raw_defaults_agree(trees, metric):
     """All public RF-family defaults are raw and agree with bound methods."""
     a, b = trees
-    name = f"get_treedist_{metric}"
+    name = METRICS[metric]["method"]
     method = getattr(toytree.distance, name)
     assert method(a, b) == method(a, b, normalize=False)
     assert getattr(a.distance, name)(b) == method(a, b)
@@ -37,10 +38,10 @@ def test_raw_defaults_agree(trees, metric):
 def test_boolean_normalization(trees, metric, value):
     """Truthiness never changes the requested normalization semantics."""
     with pytest.raises(TypeError, match="Boolean"):
-        getattr(trees[0].distance, f"get_treedist_{metric}")(trees[1], normalize=value)
+        getattr(trees[0].distance, METRICS[metric]["method"])(trees[1], normalize=value)
 
 
-@pytest.mark.parametrize("metric", list(quartet_dist.QUARTET_METRICS))
+@pytest.mark.parametrize("metric", list(QUARTET_SCORES))
 @pytest.mark.parametrize("newick", ["((a,b),(c,d));", "(a,b,c,d);", "(a,b,c);"])
 def test_single_quartet_parity(metric, newick):
     """Scalar and Series scores agree, including undefined ratios and complements."""
@@ -51,7 +52,7 @@ def test_single_quartet_parity(metric, newick):
         series = tree.distance.get_treedist_quartets(tree, sim)
         np.testing.assert_equal(scalar, series[metric])
         np.testing.assert_equal(scalar, public)
-    assert set(quartet_dist.QUARTET_METRICS) == set(quartet_dist.QUARTET_METRICS)
+    assert set(QUARTET_SCORES) == set(quartet_dist.QUARTET_METRICS)
 
 
 @pytest.mark.parametrize("value", ["false", 0, 1, None, []])

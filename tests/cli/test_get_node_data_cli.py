@@ -10,10 +10,9 @@ import tempfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from conftest import PytestCompat
+from conftest import PytestCompat, metadata_bytes
 
 import toytree
-from toytree.cli._tree_transport import serialize_tree_binary
 from toytree.cli.cli_get_node_data import run_get_node_data
 from toytree.cli.subparsers import get_parser_get_node_data
 
@@ -75,12 +74,12 @@ class TestGetNodeDataCLI(PytestCompat):
         self.assertIn("b\tb", lines)
         self.assertIn("c\tc", lines)
 
-    def test_binary_tree_input_path_is_supported(self):
-        """Binary ToyTree input path should be parsed via shared tree transport."""
+    def test_metadata_tree_input_path_is_supported(self):
+        """Metadata ToyTree input path should be parsed via shared tree transport."""
         tree = toytree.tree(self.tree_path)
-        binary_path = self.tmpdir / "tree.bin"
-        binary_path.write_bytes(serialize_tree_binary(tree))
-        out = self._run_capture_stdout(["-i", str(binary_path), "-f", "name"])
+        metadata_path = self.tmpdir / "tree.nwk"
+        metadata_path.write_bytes(metadata_bytes(tree))
+        out = self._run_capture_stdout(["-i", str(metadata_path), "-f", "name"])
         lines = out.splitlines()
         self.assertEqual(lines[0], "\tname")
         self.assertTrue(any(line.endswith("\ta") for line in lines[1:]))
@@ -88,15 +87,17 @@ class TestGetNodeDataCLI(PytestCompat):
         self.assertTrue(any(line.endswith("\tc") for line in lines[1:]))
 
     def test_json_output_structure(self):
-        """JSON mode should emit dataframe JSON using orient='index'."""
+        """JSON mode should emit a typed, versioned indexed document."""
         out = self._run_capture_stdout(
             ["-i", str(self.tree_path), "-f", "name", "--json"]
         )
         payload = json.loads(out)
-        self.assertNotIn("index", payload)
-        self.assertEqual(payload["0"], {"name": "a"})
-        self.assertEqual(payload["1"], {"name": "b"})
-        self.assertEqual(payload["2"], {"name": "c"})
-        self.assertIn("3", payload)
-        self.assertIn("4", payload)
-        self.assertIn('\n  "0"', out)
+        self.assertEqual(payload["kind"], "toytree.node-data")
+        self.assertEqual(payload["schema_version"], 1)
+        self.assertEqual(payload["features"], ["name"])
+        self.assertEqual(
+            payload["nodes"][0], {"idx": 0, "values": {"name": ["str", "a"]}}
+        )
+        self.assertEqual(payload["nodes"][1]["values"]["name"], ["str", "b"])
+        self.assertEqual(payload["nodes"][2]["values"]["name"], ["str", "c"])
+        self.assertEqual(len(payload["nodes"]), 5)

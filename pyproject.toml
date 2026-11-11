@@ -37,6 +37,7 @@ dependencies = [
     "loguru",
     "requests",
     "statsmodels",
+    "wcwidth>=0.2.13",
 ]
 
 [project.urls]

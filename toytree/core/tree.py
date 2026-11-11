@@ -593,32 +593,29 @@ class ToyTree(metaclass=ToyTreeMeta):
 
         Allows for regular expression matched of names.
         """
-        # compile regex strings
-        comps = []
+        # Exact names share one membership test per node; only regex
+        # queries require evaluating each expression against each name.
+        if not query:
+            return
+        exact = {que for que in query if not que.startswith("~")}
+        regexes = []
         for que in query:
-            if not que.startswith("~"):
-                comps.append((que, None))
-            else:
+            if que.startswith("~"):
                 try:
-                    comps.append((que, re.compile(que[1:])))
+                    regexes.append((que, re.compile(que[1:])))
                 except re.error as exc:
                     msg = f"invalid regex query {query} raised re.error:\n{exc}"
                     raise ToytreeError(msg) from exc
-
-        # traverse tree in idxorder checking each Node for a name match
         matched = set()
         for node in self:
-            for que, regex in comps:
-                if regex:
-                    # match() is faster but search() is more flexible...
-                    # if regex.match(node.name):
-                    if regex.search(node.name):
-                        matched.add(que)
-                        yield node
-                else:
-                    if que == node.name:
-                        yield node
-                        matched.add(que)
+            name = node.name
+            if name in exact:
+                matched.add(name)
+                yield node
+            for que, regex in regexes:
+                if regex.search(name):
+                    matched.add(que)
+                    yield node
 
         # raise exception for non-matched queries
         not_matched = set(query) - set(matched)
@@ -669,8 +666,11 @@ class ToyTree(metaclass=ToyTreeMeta):
             if isinstance(que, int):
                 nodes.add(self[que])
             elif isinstance(que, Node):
-                if que not in self:
-                    raise ValueError(NODE_NOT_IN_TREE_ERROR)
+                if self._idx_dict.get(que.idx) is not que:
+                    # Retain support for an owned Node with a stale private
+                    # idx, while the normal validated-tree path is constant time.
+                    if not any(node is que for node in self):
+                        raise ValueError(NODE_NOT_IN_TREE_ERROR)
                 nodes.add(que)
             elif isinstance(que, str):
                 names.add(que)  # names are expanded to Nodes below.
@@ -1478,6 +1478,12 @@ class ToyTree(metaclass=ToyTreeMeta):
         heavier: bool = False,
         ladderize: bool = False,
         file: TextIO | None = None,
+        *,
+        features: list[str] | tuple[str, ...] | None = None,
+        feature_formats: dict[str, str] | None = None,
+        tip_labels_format: str | None = None,
+        missing: str = "",
+        highlight_nodes: list[str | int] | None = None,
     ) -> None:
         """Print an ASCII or Unicode rendering of this tree.
 
@@ -1520,11 +1526,38 @@ class ToyTree(metaclass=ToyTreeMeta):
             open file handle, ``sys.stderr``, or any compatible text
             stream. If ``None``, output is written to stdout.
 
+        features : sequence of str | None, default=None
+            Display these raw tip features as headed columns in the requested
+            order. Known sparse features use ``missing`` for absent values.
+        feature_formats : dict[str, str] | None, default=None
+            Format strings for displayed columns, e.g. ``{"dist": "{:.2f}"}``.
+            Brace syntax is checked even when all values are missing; value-specific
+            formatting is checked only on nonmissing values.
+        tip_labels_format : str | None, default=None
+            Format the primary label feature. Use either this option or a
+            ``tip_labels`` formatter tuple; existing callables remain supported.
+        missing : str, default=""
+            Display text for absent values and missing scalars. Literal strings
+            such as ``"nan"`` remain visible; containers are displayed as text.
+        highlight_nodes : sequence of str or int | None, default=None
+            Highlight incoming branches by original index, ``idx:``, ``name:``,
+            exact name, or ``~regex`` query. Combined with ``heavy`` by union.
+            The root has no incoming branch. Display ordering never edits the tree.
+
         Returns
         -------
         None
             This method prints the rendered tree and does not return a
             string.
+
+        Notes
+        -----
+        Text controls are escaped and widths measured in terminal cells.
+        Width is a target: labels and topology are never silently truncated.
+        Previews exceeding 1,000,000 cells raise an error before grid allocation;
+        prune the tree or shorten displayed data. Width overflow and selecting
+        the root for highlighting produce warnings. Internal/edge labels are
+        not displayed; use drawing annotations for graphical output.
 
         Examples
         --------
@@ -1556,6 +1589,11 @@ class ToyTree(metaclass=ToyTreeMeta):
             heavy=heavy,
             heavier=heavier,
             ladderize=ladderize,
+            features=features,
+            feature_formats=feature_formats,
+            tip_labels_format=tip_labels_format,
+            missing=missing,
+            highlight_nodes=highlight_nodes,
         )
         print(rendered, file=file)
 

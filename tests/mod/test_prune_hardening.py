@@ -8,10 +8,7 @@ import numpy as np
 import pytest
 
 import toytree
-def portable_newick(tree):
-    """Serialize metadata through the public writer for structural checks."""
-    return tree.write(features=set(tree.features) - {'idx', 'height'}, include_metadata=True) + '\n'
-
+from toytree.cli._node_data import portable_newick
 from toytree.utils import ToytreeError
 
 

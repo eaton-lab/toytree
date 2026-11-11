@@ -1,0 +1,9 @@
+name	mass	sample_id	habitat	habitat_probs
+a	1.5	001	forest	[0.9, 0.1]
+b	1.8	002	forest	[0.8, 0.2]
+c	2.1	003	forest	[0.7, 0.3]
+d	2.4	004	grassland	[0.3, 0.7]
+e	3.2	005	grassland	[0.1, 0.9]
+f	3.5	006	grassland	[0.2, 0.8]
+g	2.8	007	forest	[0.6, 0.4]
+h	4.0	008	grassland	[0.1, 0.9]

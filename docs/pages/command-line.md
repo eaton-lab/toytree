@@ -1,519 +1,124 @@
-# Command Line
+<div class="nb-md-page-hook" aria-hidden="true"></div>
+<div class="cli-guide" hidden></div>
 
-The `toytree` command-line interface is designed for two complementary jobs:
+# Getting started with the CLI
 
-- run one command against a Newick or Nexus file;
-- build shell pipelines where several `toytree` commands pass trees through
-  stdin and stdout.
+Use `toytree` from a terminal to prepare trees, attach data, run analyses, and
+make figures. Commands compose into shell pipelines, so the same workflow can
+be repeated for a new dataset or run automatically from a script.
 
-Most commands read one tree, write one tree or table, and keep the syntax
-close to the corresponding Python API. When you want exact flag details, start
-with `toytree <command> -h`. This page focuses on common workflows and the
-commands most users reach for first.
-
-Examples that generate random trees use `--seed 123` so the text outputs below
-stay reproducible.
-
-## Start with help
-
-At the top level, `toytree -h` shows the available subcommands and their
-one-line purpose.
+With [ToyTree installed](installation.md), generate a tree and save a drawing:
 
 ```bash
-toytree -h
+toytree rtree unittree -n 12 --seed 123 \
+  | toytree draw -o tree.svg
 ```
 
-```output
-usage: toytree [subcommand] --help
+This writes `tree.svg` in the current directory. Add `--open` to `draw` to open
+the saved graphic in its default application. Use `view` for a quick terminal
+preview instead of a graphic.
 
-----------------------------------------------------------
-|  toytree: phylogenetic tree toolkit                   |
-----------------------------------------------------------
+<span id="more-pipeline-examples"></span>
 
-options:
-  -h, --help                show this help message and exit
-  -v, --version             show program's version number and exit
+## Learn through workflows
 
-subcommands:
-  {get-node-data,set-node-data,io,view,draw,rtree,root,prune,distance,make-ultrametric,anc-state-discrete,consensus,relabel}
-    get-node-data           return table of node feature data from a tree
-    set-node-data           set node features on a tree and return updated newick
-    io                      convert tree data between binary/Newick/Nexus with NHX metadata
-    view                    print tree as unicode or ASCII text
-    draw                    render styled tree figures in graphic formats
-    rtree                   generate random trees from toytree.rtree methods
-    root                    root a tree using outgroup, MAD, or DLC optimization
-    prune                   return tree connecting only the selected tip names
-    distance                compute a distance between two trees
-    make-ultrametric        make a tree ultrametric using fast or penalized-likelihood methods
-    anc-state-discrete      fit a discrete CTMC model and write ancestral-state metadata to tree output
-    consensus               infer a consensus tree from a multi-tree input
-    relabel                 relabel node name features for all nodes or selected subsets
+| I want to… | Start here |
+|---|---|
+| Generate, root, prune, or export a tree | [Working with trees](cli-trees.md) |
+| Attach traits and inspect their interpretation | [Loading and inspecting data](cli-data.md) |
+| Save a figure, add tracks or pies, and replay it | [Drawing and annotating](cli-figures.md) |
+| Reconstruct ancestors or compare trees | [Running analyses](cli-analysis.md) |
+| Write scripts or guide an AI tool | [Automation and AI tools](cli-for-agents.md) |
 
-Tutorials
----------
-https://eaton-lab.org/toytree/
-```
+Each guide uses small, downloadable inputs and runnable shell examples. The
+linked API tutorials explain the scientific methods and drawing tools in depth.
 
-## CLI conventions
+<span id="cli-conventions"></span>
 
-### Unambiguous command prefixes
+<span id="input-defaults-to-stdin-when-piped"></span>
 
-Top-level subcommands can be abbreviated to any unambiguous prefix. These all
-work:
+<span id="metadata-preserving-text-pipelines"></span>
+
+## Files, pipes, and output types
+
+Use `-i` to read a file. Most tree commands read stdin when input is piped;
+`-i -` explicitly selects stdin. Save output with `-o`, shell redirection (`>`),
+or `tee` to keep an intermediate while continuing the pipeline:
 
 ```bash
-toytree get -h
-toytree set -h
-toytree anc -h
+toytree rtree unittree -n 8 --seed 123 -o example.nwk
+toytree root midpoint -i example.nwk \
+  | tee rooted.nwk \
+  | toytree view
 ```
 
-The documentation uses canonical command names for clarity, but short prefixes
-are convenient in interactive shell use.
+The terminal shows a tree; `rooted.nwk` retains the tree for later commands.
+Tree-producing commands write **metadata-preserving Newick** by default, carrying
+supported feature values, types, state order, and node/edge ownership. Keep this
+format between ToyTree operations. Use [`io -x`](cli-trees.md#export-for-other-tools)
+when exporting plain Newick to another program.
 
-### Input usually defaults to stdin when piped
+Check what a command produces before connecting it to another:
 
-When a tree is already flowing through a pipeline, `-i -` is often optional.
-That keeps pipelines short:
+| Output | Producer | Next step |
+|---|---|---|
+| Tree text | `rtree`, `root`, `load-data`, `anc-state`, … | Another tree operation, `view`, `draw`, or `io` |
+| Terminal preview | `view` | Read it; use `--pass-through` to also forward a tree |
+| Table or feature JSON | `get-data` | Inspect a table; restore JSON with `load-data --from-json` |
+| Figure JSON | `draw --spec`, `annotate` | Another `annotate` layer or `render` |
+| Graphic | `draw`, `render` | View or publish the saved SVG, PDF, PNG, or HTML |
+| Result bundle | `anc-state --results-dir` | Inspect saved tables and structured results; tree output remains separate |
+
+Diagnostics go to stderr, keeping data on stdout usable by the next command.
+`draw` requires an output choice; a bare `draw` does not print a terminal tree.
+
+<span id="unambiguous-command-prefixes"></span>
+
+<span id="discovery-and-migration"></span>
+
+## Find options when you need them
 
 ```bash
-toytree rtree -n 20 | toytree view
-toytree root -i TREE.nwk -n OUTGROUP | toytree get-node-data -f name dist
+toytree --help
+toytree root --help
+toytree root outgroup --help
+toytree annotate node-pies --help
 ```
 
-### Use binary transport when the tree stays inside `toytree`
-
-For speed improvements, especially on large trees, use `-b` / `--binary-out`
-when several `toytree` commands are chained together and the tree does not need
-to become human-readable in the middle of the pipeline. Binary transport avoids
-repeated Newick parsing and alleviates the need to serialize feature data to text
-in between commands.
-
-```bash
-toytree rtree -n 20 -b \
-  | toytree set-node-data -f group -s r0=A r1=B -d C -b \
-  | toytree view -y group=B -Y
-```
-
-### Use `toytree io` at text boundaries
-
-Most commands focus on tree operations. `toytree io` is a useful boundary tool for:
-
-- converting between binary, Newick, and Nexus;
-- setting NHX-style metadata formatting;
-- controlling list pack / unpack tokens;
-- writing to single-feature format with `name{value}` labels.
-
-If you need to move from a `toytree` pipeline back to plain text, or vice
-versa, `io` is often useful.
-
-## Command map
-
-| Command | When to use it | Typical output |
-| --- | --- | --- |
-| `view` | Inspect a tree as plain text in the terminal | Unicode or ASCII tree |
-| `draw` | Render graphic output for notebooks, files, or a browser | svg, png, pdf, html |
-| `rtree` | Generate random example or test trees | Newick text or binary tree |
-| `root` | Root by outgroup or infer a root by MAD / DLC | rooted tree |
-| `prune` | Keep only selected tips | smaller tree |
-| `relabel` | Clean or transform node names | updated tree |
-| `get-node-data` | Inspect node features as a table or JSON | text table or JSON |
-| `set-node-data` | Add node or edge features from mappings or a file | updated tree |
-| `io` | Convert formats and control metadata syntax | Newick, Nexus, or binary |
-| `distance` | Compare two trees | scalar result or JSON |
-| `make-ultrametric` | Adjust branch lengths to be ultrametric | ultrametric tree |
-| `anc-state-discrete` | Fit a discrete CTMC and write reconstructed states | tree with metadata |
-| `consensus` | Summarize many trees as one consensus tree | consensus tree |
-
-## `view`: inspect trees in the terminal
-
-`view` prints a text rendering directly to stdout. It is the fastest way to
-inspect a tree from the shell, including both topology and relative edge lengths,
-and can even display one feature trait at a time.
-
-- Unicode is the default.
-- `--ascii` switches to plain ASCII line drawing.
-- `--ladderize` reorders clades for display only.
-- `--tip-labels` and `--use-edge-lengths` control how much detail is shown.
-- `--heavy` and `--heavier` emphasize edges matching a feature query.
-
-### Default Unicode tree
-
-```bash
-toytree rtree -n 10 --seed 123 | toytree view
-```
-
-```output
-             ┌─────────r0
-    ┌────────┤
-    │        └─────────r1
-    │
-┌───┤                 ┌─────────r2
-│   │        ┌────────┤
-│   │        │        └─────────r3
-│   └────────┤
-│            │        ┌─────────r4
-│            └────────┤
-│                     └─────────r5
-│
-│   ┌─────────r6
-└───┤
-    │        ┌─────────r7
-    └────────┤
-             │        ┌─────────r8
-             └────────┤
-                      └─────────r9
-```
-
-### ASCII fallback
-If unicode cannot be rendered unicode is a safe fallback that should work everywhere.
-
-```bash
-toytree rtree -n 10 --seed 123 | toytree view --ascii
-```
-
-```output
-             /---------r0
-    /--------+
-    |        \---------r1
-    |
-/---+                 /---------r2
-|   |        /--------+
-|   |        |        \---------r3
-|   \--------+
-|            |        /---------r4
-|            \--------+
-|                     \---------r5
-|
-|   /---------r6
-\---+
-    |        /---------r7
-    \--------+
-             |        /---------r8
-             \--------+
-                      \---------r9
-```
-
-### Feature trait
-A trait value can be shown on a tree by selecting edges matching a query using
-``--heavy``. For greater emphasis add ``--heavier``.
-
-```bash
-# emphasize edges that match a query (e.g., high support edges)
-toytree view -i TREE.nwk --heavy 'support>95'
-
-# heavier emphasis on edges matching a query
-toytree rtree -n 10 -m u -s 123 | toytree view --heavy 'dist>0.2' --heavier
-```
-
-```output
-   ┌▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒r0
-┌──┤
-│  │      ┌▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒r1
-│  └──────┤
-│         └▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒r2
-│
-│                ┌──────────────r3
-│         ┌──────┤
-│  ┌──────┤      └──────────────r4
-│  │      │
-└──┤      └▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒r5
-   │
-   │      ┌▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒r6
-   └──────┤
-          │      ┌──────────────r7
-          └──────┤
-                 │      ┌───────r8
-                 └──────┤
-                        └───────r9
-```
-
-Other useful patterns:
-
-```bash
-# show a ladderized display without changing the tree data
-toytree view -i TREE.nwk --ladderize
-
-# view topology easier by using equal edge lengths w/ tips aligned
-toytree view -i TREE.nwk --use-edge-lengths false
-```
-
-## `draw`: render graphic output
-
-`draw` is the more powerful graphics-oriented command. This can generate the fully
-styled drawings that are possible from the Python API, and write the results to svg,
-png, pdf, or html figures. The ``-v`` option selects the default program to automatically
-open the file for viewing, depending on its format.
-
-```bash
-toytree draw -i TREE.nwk -o tree.svg
-toytree draw -i TREE.nwk -f png --view
-toytree rtree -n 20 | toytree draw -v
-```
-
-This command supports rich options to style the nodes, edges, tips, layout, and other
-formatting options.
-
-
-## `rtree`: generate example trees
-
-`rtree` exposes the tree generators in `toytree.rtree`. The
-`-m/--method` flag accepts full names or unambiguous prefixes such as
-`-m u` for `unittree`.
-
-```bash
-# default random bifurcating topology
-toytree rtree -n 10 --seed 123 > TREE.nwk
-
-# ultrametric random tree with target height
-toytree rtree --method unittree -n 20 --treeheight 5 --seed 123 > TREE.nwk
-
-# birth-death simulation
-toytree rtree --method birth-death-process -n 25 --birth-rate 1.0 --death-rate 0.2 --stats > TREE.nwk
-
-# coalescent simulation
-toytree rtree --method coalescent-tree -n 16 --Ne 500 --seed 7 > TREE.nwk
-```
-
-## `root`, `prune`, and `relabel`: modify trees
-
-These commands change tree structure or labels and then emit another tree.
-
-### `root`
-
-Use `root` to root by outgroup or infer a root using optimization criteria.
-
-- `--mad`: minimal ancestor deviation rooting.
-- `--dlc`: minimal deep-coalescence-style rooting criterion.
-
-```bash
-toytree root -i TREE.nwk -n A B C > ROOTED.nwk
-toytree root -i TREE.nwk --mad > ROOTED.nwk
-toytree root -i TREE.nwk --dlc --species-tree SPECIES.nwk > ROOTED.nwk
-```
-
-### `prune`
-
-`prune` keeps only selected tips and the minimal connecting topology.
-
-```bash
-toytree prune -i TREE.nwk -n A B C D > PRUNED.nwk
-toytree prune -i TREE.nwk -n '~^cladeA' '~^cladeB' -o PRUNED.nwk
-```
-```bash
-toytree rtree -n 4 --seed 123 | toytree prune -n r0 r1 r2 | toytree io
-```
-
-```output
-(r0:1,(r1:1,r2:1):1);
-```
-
-### `relabel`
-
-Use `relabel` to clean or rewrite names before plotting, exporting, or joining
-against external data.
-
-```bash
-toytree relabel -i TREE.nwk --strip '_-'
-toytree relabel -i TREE.nwk --delim '|' --delim-idxs 0 2 --delim-join '_'
-toytree relabel -i TREE.nwk -n '~^DE' --append '_X'
-toytree relabel -i TREE.nwk --italic --bold
-```
-
-## `get/set` node data
-
-These two commands are the CLI equivalents of reading and writing node
-features.
-
-### `get-node-data`
-
-`get-node-data` returns node features as delimited text, a human-readable
-table, or JSON. It is often the easiest way to inspect the tree after a
-pipeline step.
-
-```bash
-toytree rtree -n 6 --seed 123 | toytree get-node-data -f name dist -H
-```
-
-```output
-   name  dist
-0    r0   1.0
-1    r1   1.0
-2    r2   1.0
-3    r3   1.0
-4    r4   1.0
-5    r5   1.0
-6         1.0
-7         1.0
-8         0.5
-9         0.5
-10        0.0
-```
-
-Internal nodes appear too unless you add `-t/--tips-only`.
-
-```bash
-toytree get-node-data -i TREE.nwk
-toytree get-node-data -i TREE.nwk -H
-toytree get-node-data -i TREE.nwk -n A B C -f name dist support
-toytree get-node-data -i TREE.nwk -f dist -N
-toytree get-node-data -i TREE.nwk -f name dist --json
-```
-
-`-N/--index-by-name` uses node names as the row index, but falls back to node
-idx when names are empty.
-
-### `set-node-data`
-
-`set-node-data` stores values on nodes or edges. Use mapping mode for quick
-one-off edits and table mode when values already live in a TSV or CSV file.
-
-```bash
-# mapping mode
-toytree set-node-data -i TREE.nwk -f group -s a=1 b=2 -d 0 > OUT.nwk
-toytree set-node-data -i TREE.nwk -f rate -s 10=0.1 11=0.2 --edge > OUT.nwk
-
-# table mode
-toytree set-node-data -i TREE.nwk --table data.tsv --table-sep '\t' > OUT.nwk
-toytree set-node-data -i TREE.nwk --table data.tsv --table-query-column id
-```
-
-```bash
-# pipeline example
-toytree rtree -n 4 --seed 123 \
-  | toytree set-node-data -f group -s r0=A r1=B -d C \
-  | toytree io
-```
-
-```output
-((r0[&group=A]:1,(r1[&group=B]:1,r2[&group=C]:1)[&group=C]:1)[&group=C]:0.5,r3[&group=C]:0.5)[&group=C];
-```
-
-When the goal is metadata syntax rather than metadata values, keep
-`set-node-data` focused on annotation and pipe the result into `toytree io` has
-more options for how to format the NHX.
-
-## `io`: convert tree formats and metadata syntax
-
-`io` is the dedicated tree I/O command. Use it when you need a format
-conversion without changing the tree itself.
-
-```bash
-toytree rtree -n 4 --seed 123 | toytree io
-```
-
-```output
-((r0:1,(r1:1,r2:1):1):0.5,r3:0.5);
-```
-
-Common uses:
-
-```bash
-# text to binary
-toytree io -i TREE.nwk -b > TREE.bin
-
-# binary back to Newick
-toytree io -i TREE.bin > TREE.nwk
-
-# write Nexus
-toytree io -i TREE.bin --nexus -o TREE.nex
-
-# write NHX-like metadata
-toytree io -i TREE.bin -fp '&&NHX:' -fd ':' -fa '=' > TREE.nhx
-
-# write one feature as name{value}
-toytree io -i TREE.bin --write-single-feature X > TREE.curly.nwk
-```
-
-`io` also controls custom list pack and unpack tokens:
-
-```bash
-toytree io -i TREE.nhx \
-  --in-feature-prefix '&&NHX:' \
-  --in-feature-delim ':' \
-  --in-feature-assignment '=' \
-  --in-feature-unpack '|' \
-  > TREE.nwk
-
-toytree io -i TREE.bin --features-pack ';' > TREE.custom.nwk
-toytree io -i TREE.custom.nwk --in-feature-unpack ';' > TREE.roundtrip.nwk
-```
-
-## `distance`, `make-ultrametric`, `anc-state-discrete`, and `consensus`
-
-These commands are more analysis-oriented but follow the same CLI pattern:
-read one tree or tree collection, perform one focused operation, and write the
-result to stdout unless `-o/--output` says otherwise.
-
-### `distance`
-
-Compare two trees with Robinson-Foulds, generalized RF, or quartet metrics.
-
-```bash
-toytree distance -i TREE1.nwk -j TREE2.nwk -m rf
-toytree distance -i TREE1.nwk -j TREE2.nwk -m rfg_mci --normalize
-toytree distance -i TREE1.nwk -j TREE2.nwk -m quartet --quartet-metric symmetric_difference
-toytree distance -i TREE1.nwk -j TREE2.nwk -m quartet-all --json
-```
-
-### `make-ultrametric`
-
-Convert branch lengths to an ultrametric tree using a fast extension method or
-one of the branch-length pseudolikelihood models.
-
-```bash
-toytree make-ultrametric -i TREE.nwk -m extend > UTREE.nwk
-toytree make-ultrametric -i TREE.nwk -m discrete --ncat 2 > UTREE.nwk
-toytree make-ultrametric -i TREE.nwk -m relaxed --lam 0.5 > UTREE.nwk
-toytree make-ultrametric -i TREE.nwk -m uncorrelated_lognormal --lam 0.5 > UTREE.nwk
-toytree make-ultrametric -i TREE.nwk -m correlated --lam 0.5 --nstarts 8 --ncores 4 --seed 123 > UTREE.nwk
-```
-
-Penalized-likelihood CLI fits are fail-closed. The command writes Newick only
-when the optimizer result is usable; nonconvergence or explicitly unstable
-multistart diagnostics produce a nonzero exit and no tree output. Use `--json`
-or `--full` to print diagnostics to stderr before that failure. JSON includes
-`fit_usable`, `failure_reasons`, and `optimizer_message`, so shell pipelines can
-retain the diagnostic record without accepting a failed candidate tree.
-
-### `anc-state-discrete`
-
-Fit a discrete CTMC model (`ER`, `SYM`, or `ARD`) to a feature already stored
-on the tree and write reconstructed states back onto the tree.
-
-- `{feature}_anc`: MAP state at each node.
-- `{feature}_anc_posterior`: packed posterior probabilities at each node.
-
-```bash
-# simulate random tree, add trait X to tips,
-toytree rtree -n 10 -s 123 \
-  | toytree set -f X -s '~r[0-5]=A' '~r[6-9]=B' \
-  | toytree anc -f X -n 2 -m ER \
-  > TREE.anc.nwk
-```
-
-```output
-(((r0[&X_anc=A,X_anc_posterior=1|0,X=A]:1,r1[&X_anc=A,X_anc_posterior=1|0,X=A]:1)[&X_anc=A,X_anc_posterior=0.994583482788|0.0054165172122]:1,((r2[&X_anc=A,X_anc_posterior=1|0,X=A]:1,r3[&X_anc=A,X_anc_posterior=1|0,X=A]:1)[&X_anc=A,X_anc_posterior=0.999179502126|0.000820497874258]:1,(r4[&X_anc=A,X_anc_posterior=1|0,X=A]:1,r5[&X_anc=A,X_anc_posterior=1|0,X=A]:1)[&X_anc=A,X_anc_posterior=0.999179502126|0.000820497874258]:1)[&X_anc=A,X_anc_posterior=0.993821269148|0.00617873085181]:1)[&X_anc=A,X_anc_posterior=0.926420660726|0.0735793392744]:0.5,(r6[&X_anc=B,X_anc_posterior=0|1,X=B]:1,(r7[&X_anc=B,X_anc_posterior=0|1,X=B]:1,(r8[&X_anc=B,X_anc_posterior=0|1,X=B]:1,r9[&X_anc=B,X_anc_posterior=0|1,X=B]:1)[&X_anc=B,X_anc_posterior=0.000767001919383|0.999232998081]:1)[&X_anc=B,X_anc_posterior=0.00539421285013|0.99460578715]:1)[&X_anc=B,X_anc_posterior=0.0681987790081|0.931801220992]:0.5)[&X_anc=B,X_anc_posterior=0.497317024197|0.502682975803];
-```
-
-If the input already contains internal-node states for the same feature, those
-states are treated as fixed constraints and the command writes a warning to
-stderr.
-
-### `consensus`
-
-Read a multi-tree input and return a consensus tree, optionally carrying
-selected node or edge features onto the consensus result.
-
-```bash
-toytree consensus -i TREES.nwk
-toytree consensus -i TREES.nwk -m 0.5
-toytree consensus -i TREES.nwk --edge-features dist support
-toytree consensus -i TREES.nwk --features height --ultrametric
-```
-
-## More pipeline examples
-
-For deeper examples of binary transport, NHX-like metadata conversion, JSON
-stderr summaries, and mixed text/binary workflows, see
-[CLI pipelines](cli-pipelines.md).
+Help groups related options, provides examples, and links to the relevant
+workflow page and its inputs. Full command names are
+recommended in scripts. Unambiguous top-level prefixes, such as `toytree get`,
+are convenient interactively. See [machine discovery](cli-for-agents.md#discover-the-installed-interface)
+for the commands that also expose JSON schemas.
+
+<span id="command-overview"></span>
+
+## Command index
+
+<!-- The anchors keep links to the former single-page guide useful. -->
+| Command | Workflow | API tutorial |
+|---|---|---|
+| <span id="rtree"></span>`rtree` | [Simulate trees and inspect rate records](cli-trees.md#generate-trees-and-rates) | [Random trees](random-trees.md) |
+| <span id="root"></span>`root` | [Root, inspect scores, and subset](cli-trees.md#root-and-subset) | [Rooting](rooting.md) |
+| <span id="collapse"></span>`collapse` | [Collapse internal branches](cli-trees.md#collapse-internal-branches) | [Collapsing nodes](mod-collapse.md#collapse_nodes) |
+| <span id="prune"></span>`prune` | [Prune or extract](cli-trees.md#prune-or-extract-a-clade) | [Pruning](mod-prune.md) |
+| <span id="relabel"></span>`relabel` | [Rename node labels](cli-trees.md#rename-node-labels) | [Node data](core-data.md#rename-node-labels) |
+| <span id="view"></span>`view` | [Preview tip columns, highlight branches, and forward trees](cli-trees.md#preview-an-intermediate) | [Node data](core-data.md) |
+| <span id="use-toytree-io-for-explicit-export"></span><span id="io"></span>`io` | [Select and export trees](cli-trees.md#export-for-other-tools) | [Writing trees](write_trees.md) |
+| <span id="python-loading-and-compatibility"></span><span id="load-data"></span>`load-data` | [Load tables or feature JSON](cli-data.md#load-values-and-declare-interpretation) | [Data and pandas](data-pandas.md) |
+| <span id="set-data"></span>`set-data` | [Edit values and metadata](cli-data.md#edit-one-feature) | [Node data](core-data.md) |
+| <span id="get-data"></span>`get-data` | [Inspect or format values](cli-data.md#inspect-values-and-metadata) | [Node data](core-data.md) |
+| <span id="draw-render-or-prepare-a-figure"></span>`draw` | [Save a drawing](cli-figures.md#save-a-drawing) | [Drawing basics](drawing-basics.md) |
+| <span id="annotate-and-render-compose-a-figure"></span>`annotate` | [Compose and select layers](cli-figures.md#select-nodes-and-edges) | [Annotations](annotate-intro.md) |
+| <span id="render-saved-specifications"></span>`render` | [Replay a saved figure](cli-figures.md#compose-and-replay-a-figure) | [Rendering](rendering.md) |
+| <span id="tree-output-and-result-bundles"></span><span id="threshold-storage-and-continuation"></span><span id="anc-state"></span>`anc-state` | [Reconstruct traits and save results](cli-analysis.md#keep-results-beyond-node-features) | [Ancestral reconstruction](pcm-ancestral-state-reconstruction.md) |
+| <span id="distance"></span>`distance` | [Compare trees](cli-analysis.md#compare-trees) | [Tree comparison metrics](distance-tree.md) |
+| <span id="make-ultrametric"></span>`make-ultrametric` | [Time trees](cli-analysis.md#align-tips-or-fit-a-time-tree) | [Ultrametric trees](make-ultrametric.md) |
+| <span id="consensus"></span>`consensus` | [Collection summaries](cli-analysis.md#summarize-a-tree-collection) | [Consensus](infer-consensus.md) |
+
+`set-node-data` and `get-node-data` are also accepted entrypoints; use the
+shorter names above in new workflows.
+
+<span id="probabilities-intervals-and-tip-paths"></span>
+For the former annotation section, see [pies](cli-figures.md#show-ancestral-probabilities)
+and [intervals and paths](cli-figures.md#intervals-and-tip-paths).

@@ -4,10 +4,7 @@ import numpy as np
 import pytest
 
 import toytree
-def portable_newick(tree):
-    """Serialize through the public metadata writer."""
-    return tree.write(features=set(tree.features) - {'idx', 'height'}, include_metadata=True) + '\n'
-
+from toytree.cli._node_data import portable_newick
 from toytree.infer import consensus_features, consensus_tree
 
 

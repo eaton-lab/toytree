@@ -11,11 +11,21 @@ from toytree.cli import subparsers
 HELP_INPUT = "tree input: file/path/url/newick; '-' or piped stdin"
 HELP_OUTPUT = "optional output path; default writes to stdout"
 HELP_OUTPUT_DRAW = (
-    "optional path to save drawing in format -f; ASCII defaults to stdout"
+    "save graphic or JSON; '-' writes stdout; cannot replace input"
 )
-HELP_BINARY = "write ToyTree in binary for faster piping with large trees"
 HELP_INTERNAL = "parse internal newick labels as this feature (overrides auto-detect)"
-HELP_EXCLUDE = "omit non-default node features from output Newick"
+HELP_EXCLUDE = "plain Newick: omit feature comments; retain labels and branch lengths"
+
+
+def root_outgroup_parser():
+    """Return the method parser that owns shared root flags."""
+    parser = subparsers.get_parser_root()
+    return next(a for a in parser._actions if a.dest == "method").choices["outgroup"]
+
+
+def anc_ctmc_parser():
+    parser = subparsers.get_parser_anc_state()
+    return next(a for a in parser._actions if a.dest == "method").choices["ctmc"]
 
 
 def _help_text(parser, option: str) -> str:
@@ -51,17 +61,14 @@ def _is_required(parser, option: str) -> bool:
             {
                 "-i": HELP_INPUT,
                 "-o": HELP_OUTPUT,
-                "-b": HELP_BINARY,
                 "-I": HELP_INTERNAL,
-                "-x": HELP_EXCLUDE,
             },
         ),
         (
             subparsers.get_parser_io,
             {
                 "-i": HELP_INPUT,
-                "-o": HELP_OUTPUT,
-                "-b": HELP_BINARY,
+                "-o": HELP_OUTPUT + "; '-' also writes to stdout",
                 "-I": HELP_INTERNAL,
                 "-x": HELP_EXCLUDE,
             },
@@ -75,53 +82,43 @@ def _is_required(parser, option: str) -> bool:
             {"-i": HELP_INPUT, "-o": HELP_OUTPUT_DRAW, "-I": HELP_INTERNAL},
         ),
         (
-            subparsers.get_parser_root,
+            root_outgroup_parser,
             {
                 "-i": HELP_INPUT,
-                "-o": HELP_OUTPUT,
-                "-b": HELP_BINARY,
+                "-o": HELP_OUTPUT + "; '-' also writes to stdout",
                 "-I": HELP_INTERNAL,
-                "-x": HELP_EXCLUDE,
             },
         ),
         (
             subparsers.get_parser_prune,
             {
                 "-i": HELP_INPUT,
-                "-o": HELP_OUTPUT,
-                "-b": HELP_BINARY,
+                "-o": "output path (atomic replacement); default or '-' writes to stdout",
                 "-I": HELP_INTERNAL,
-                "-x": HELP_EXCLUDE,
             },
         ),
         (
             subparsers.get_parser_make_ultrametric,
             {
                 "-i": HELP_INPUT,
-                "-o": HELP_OUTPUT,
-                "-b": HELP_BINARY,
+                "-o": "output tree path; default or '-' writes to stdout",
                 "-I": HELP_INTERNAL,
-                "-x": HELP_EXCLUDE,
             },
         ),
         (
-            subparsers.get_parser_anc_state_discrete,
+            anc_ctmc_parser,
             {
                 "-i": HELP_INPUT,
-                "-o": HELP_OUTPUT,
-                "-b": HELP_BINARY,
+                "-o": "tree output path; '-' or omitted writes to stdout",
                 "-I": HELP_INTERNAL,
-                "-x": HELP_EXCLUDE,
             },
         ),
         (
             subparsers.get_parser_relabel,
             {
                 "-i": HELP_INPUT,
-                "-o": HELP_OUTPUT,
-                "-b": HELP_BINARY,
+                "-o": "output path (atomic replacement); default or '-' writes to stdout",
                 "-I": HELP_INTERNAL,
-                "-x": HELP_EXCLUDE,
             },
         ),
     ],
@@ -141,10 +138,10 @@ def test_single_tree_parsers_use_shared_flag_help(parser_factory, expected):
         subparsers.get_parser_io,
         subparsers.get_parser_view,
         subparsers.get_parser_draw,
-        subparsers.get_parser_root,
+        root_outgroup_parser,
         subparsers.get_parser_prune,
         subparsers.get_parser_make_ultrametric,
-        subparsers.get_parser_anc_state_discrete,
+        anc_ctmc_parser,
         subparsers.get_parser_relabel,
     ],
 )
@@ -190,11 +187,11 @@ def test_distance_parser_does_not_define_internal_labels_option():
         subparsers.get_parser_io,
         subparsers.get_parser_view,
         subparsers.get_parser_draw,
-        subparsers.get_parser_root,
+        root_outgroup_parser,
         subparsers.get_parser_prune,
         subparsers.get_parser_distance,
         subparsers.get_parser_make_ultrametric,
-        subparsers.get_parser_anc_state_discrete,
+        anc_ctmc_parser,
         subparsers.get_parser_consensus,
         subparsers.get_parser_rtree,
         subparsers.get_parser_relabel,
@@ -203,27 +200,34 @@ def test_distance_parser_does_not_define_internal_labels_option():
 def test_cli_parsers_do_not_define_log_level_flags(parser_factory):
     """CLI parsers should not expose removed log-level flags."""
     parser = parser_factory()
-    assert not _has_option(parser, "-l")
+    if parser_factory is subparsers.get_parser_io:
+        action = next(a for a in parser._actions if "-l" in a.option_strings)
+        assert action.dest == "no_lengths"
+        assert "--no-lengths" in action.option_strings
+    elif parser_factory is subparsers.get_parser_make_ultrametric:
+        action = next(a for a in parser._actions if "-l" in a.option_strings)
+        assert action.dest == "lam"
+        assert "--lam" in action.option_strings
+    else:
+        assert not _has_option(parser, "-l")
     assert not _has_option(parser, "--log-level")
 
 
-def test_draw_format_and_view_in_render_mode_group():
-    """Draw should list -f/-v options under Render Mode."""
+def test_draw_output_controls_are_grouped_together():
+    """Keep format/open/spec beside the output path and ladderizing in layout."""
     help_text = subparsers.get_parser_draw().format_help()
     io_idx = help_text.index("Input / Output:")
-    render_idx = help_text.index("Render Mode:")
-    layout_idx = help_text.index("Layout:")
-    f_idx = help_text.index("-f, --format", render_idx)
-    v_idx = help_text.index("-v, --view", render_idx)
-    assert io_idx < render_idx < layout_idx
-    assert render_idx < f_idx < layout_idx
-    assert render_idx < v_idx < layout_idx
+    layout_idx = help_text.index("Layout / Canvas:")
+    nodes_idx = help_text.index("Nodes:")
+    for flag in ("-o, --output", "-f, --format", "--open", "--spec"):
+        assert io_idx < help_text.index(flag, io_idx) < layout_idx
+    assert layout_idx < help_text.index("-e, --ladderize", layout_idx) < nodes_idx
 
 
 def test_view_charset_and_ascii_in_rendering_group():
     """View should list text-rendering options under Rendering."""
     help_text = subparsers.get_parser_view().format_help()
-    input_idx = help_text.index("Input:")
+    input_idx = help_text.index("Input / Output:")
     render_idx = help_text.index("Rendering:")
     options_idx = help_text.index("Options:")
     ascii_idx = help_text.index("-a, --ascii", render_idx)
@@ -231,6 +235,11 @@ def test_view_charset_and_ascii_in_rendering_group():
     heavy_idx = help_text.index("--heavy", render_idx)
     heavier_idx = help_text.index("--heavier", render_idx)
     assert input_idx < render_idx < options_idx
+    for flag in ("-i, --input", "-o, --output", "--pass-through"):
+        assert input_idx < help_text.index(flag, input_idx) < render_idx
+    data_idx = help_text.index("Features and selection:")
+    for flag in ("-f, --features", "-n, --highlight-nodes"):
+        assert data_idx < help_text.index(flag, data_idx) < options_idx
     assert render_idx < ascii_idx < options_idx
     assert render_idx < ladderize_idx < options_idx
     assert render_idx < heavy_idx < options_idx
@@ -266,7 +275,10 @@ def test_set_node_data_table_flags_grouped_under_from_table():
     assert "--table " in help_text[table_idx:option_idx]
     assert "--table-sep " in help_text[table_idx:option_idx]
     assert "--table-query-column " in help_text[table_idx:option_idx]
-    assert "--table-query-regex" in help_text[table_idx:option_idx]
+    assert "--table-query-regex" not in help_text
+    assert subparsers.get_parser_set_node_data().parse_args(
+        ["--table", "data.tsv", "--table-query-regex"]
+    ).table_query_regex
     assert "--table-headers " in help_text[table_idx:option_idx]
     assert "--table-allow-unmatched" in help_text[table_idx:option_idx]
 
@@ -279,34 +291,27 @@ def test_set_node_data_examples_use_from_table_term():
 
 
 def test_rtree_method_help_lists_all_options():
-    """Rtree method help should list canonical method options."""
-    parser = subparsers.get_parser_rtree()
-    assert (
-        _help_text(parser, "--method")
-        == "method: random-topology|unittree|imbtree|baltree|"
-        "birth-death-process|birth-death-conditioned|coalescent-tree "
-        "[random-topology]"
-    )
+    """The overview groups methods without mixing their options."""
+    from toytree.cli._rtree_cli import FUNCTIONS
+
+    help_text = subparsers.get_parser_rtree().format_help()
+    assert all(method in help_text for method in FUNCTIONS)
+    assert "Topologies and shapes:" in help_text
+    assert "Time trees:" in help_text
+    assert "Branch rates:" in help_text
+    assert "--method" not in help_text
 
 
 def test_rtree_birth_death_help_lists_explicit_process_and_age_options():
-    """Birth-death help distinguishes process stops from conditioned ages."""
-    help_text = subparsers.get_parser_rtree().format_help()
-    bd_idx = help_text.index("Birth-Death:")
-    coal_idx = help_text.index("Coalescent:")
-    bd_text = help_text[bd_idx:coal_idx]
-    ordered = [
-        bd_text.index(option)
-        for option in (
-            "--birth-rate",
-            "--death-rate",
-            "--stop-time",
-            "--stop-ntips",
-            "--crown-age",
-            "--origin-age",
-        )
-    ]
-    assert ordered == sorted(ordered)
+    """Process stops and conditioned ages have independent help pages."""
+    parser = subparsers.get_parser_rtree()
+    methods = next(action for action in parser._actions if action.dest == "method")
+    process = methods.choices["bd-process"].format_help()
+    conditioned = methods.choices["bd-conditioned"].format_help()
+    assert "--stop-time float" in process and "--stop-ntips int" in process
+    assert "--crown-age" not in process
+    assert "--crown-age float" in conditioned and "--origin-age float" in conditioned
+    assert "--stop-time" not in conditioned
 
 
 def test_json_output_flags_present_for_reporting_commands():
@@ -314,8 +319,14 @@ def test_json_output_flags_present_for_reporting_commands():
     for parser_factory in (
         subparsers.get_parser_get_node_data,
         subparsers.get_parser_distance,
-        subparsers.get_parser_anc_state_discrete,
         subparsers.get_parser_make_ultrametric,
     ):
         parser = parser_factory()
         assert _has_option(parser, "--json")
+
+
+def test_anc_state_uses_stats_and_results_instead_of_json_stderr():
+    parser = anc_ctmc_parser()
+    assert not _has_option(parser, "--json")
+    assert _has_option(parser, "--stats")
+    assert _has_option(parser, "--results-dir")

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import importlib
 import os
+import shlex
 import sys
 import textwrap
 from argparse import Action, ArgumentParser
@@ -14,7 +15,7 @@ from typing import Optional
 from . import subparsers
 
 DESCRIPTION = "toytree command line tool. Select a subcommand."
-EPILOG = "EXAMPLE:\n$ toytree draw -i TREE -ts o -wi 400 -he 400 -v"
+EPILOG = "EXAMPLE:\n$ toytree draw -i TREE -ts o -wi 400 -he 400 --open"
 
 
 def _get_cli_version() -> str:
@@ -55,9 +56,18 @@ def setup_parsers() -> ArgumentParser:
         ),
         epilog=textwrap.dedent(
             """
-            Tutorials
-            ---------
-            https://eaton-lab.org/toytree/
+            Tree streams
+            ------------
+            Use metadata-preserving Newick between tree operations (the default).
+            Finish with io -m for extended NHX, or io -x for plain Newick.
+
+            CLI workflows and example inputs
+            --------------------------------
+            https://eaton-lab.org/toytree/command-line/
+
+            Automation and AI tools
+            -----------------------
+            https://eaton-lab.org/toytree/cli-for-agents/
             """
         ),
     )
@@ -68,7 +78,7 @@ def setup_parsers() -> ArgumentParser:
         help="show program's version number and exit",
     )
     parent = parser.add_subparsers(
-        prog="%(prog)s",
+        prog=parser.prog,
         required=True,
         title="subcommands",
         dest="subcommand",
@@ -94,11 +104,18 @@ def _expand_subcommand_prefix(parser: ArgumentParser, argv: list[str]) -> list[s
     if token.startswith("-"):
         return argv
 
+    if token == "anc-state-discrete":
+        parser.error(
+            "anc-state-discrete was removed; use 'toytree anc-state ctmc'. "
+            "Replace --json with --stats or --results-dir PATH."
+        )
+
     commands = _get_subcommand_names(parser)
     if token in commands:
         return argv
 
-    matches = [name for name in commands if name.startswith(token)]
+    matches = [name for name in commands if name.startswith(token)
+               and name not in {"set-node-data", "get-node-data"}]
     if len(matches) == 1:
         out = list(argv)
         out[0] = matches[0]
@@ -126,7 +143,7 @@ def _format_cli_exception(exc: Exception) -> str:
 def main(cmd: Optional[str] = None) -> int:
     """Run CLI command and return exit status."""
     parser = setup_parsers()
-    argv = cmd.split() if cmd else sys.argv[1:]
+    argv = shlex.split(cmd) if cmd else sys.argv[1:]
     argv = _expand_subcommand_prefix(parser, argv)
 
     # protect calibration tokens like '-1=10' before argparse sees them

@@ -9,10 +9,9 @@ import tempfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from conftest import PytestCompat
+from conftest import PytestCompat, metadata_bytes
 
 import toytree
-from toytree.cli._tree_transport import serialize_tree_binary
 from toytree.cli.cli_view import run_view
 from toytree.cli.subparsers import get_parser_view
 from toytree.utils.src.ascii_unicode import get_ascii_or_unicode
@@ -131,11 +130,11 @@ class TestViewCLI(PytestCompat):
             get_ascii_or_unicode(tree, charset="ascii", heavy="sex=M") + "\n",
         )
 
-    def test_view_supports_binary_input_path(self):
-        """Accept binary transport payloads from an input path."""
+    def test_view_supports_metadata_input_path(self):
+        """Accept metadata transport payloads from an input path."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
-        bpath = self.tmpdir / "tree.bin"
-        bpath.write_bytes(serialize_tree_binary(tree))
+        bpath = self.tmpdir / "tree.nwk"
+        bpath.write_bytes(metadata_bytes(tree))
         args = self.parser.parse_args(["-i", str(bpath)])
         stream = io.StringIO()
         with redirect_stdout(stream):
@@ -146,10 +145,10 @@ class TestViewCLI(PytestCompat):
             get_ascii_or_unicode(tree, charset="unicode") + "\n",
         )
 
-    def test_view_accepts_binary_stdin(self):
-        """Accept binary transport payloads on stdin."""
+    def test_view_accepts_metadata_stdin(self):
+        """Accept metadata transport payloads on stdin."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
-        payload = serialize_tree_binary(tree)
+        payload = metadata_bytes(tree)
         cmd = [sys.executable, "-m", "toytree.cli.main", "view", "-i", "-"]
         proc = subprocess.run(cmd, input=payload, capture_output=True)
         self.assertEqual(

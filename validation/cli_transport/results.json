@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-16",
+  "checkout": "working checkout with metadata-preserving CLI defaults",
+  "python": "3.11.9",
+  "system": "Linux",
+  "machine": "x86_64",
+  "dependencies": {
+    "toytree": "3.1.0.dev1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "pytest": "9.0.2"
+  },
+  "seed": 123,
+  "warmups_per_mode": 1,
+  "repetitions_per_mode": 3,
+  "output_equivalence": "Exact final metadata-containing Newick bytes checked on every run",
+  "cases": [
+    {
+      "tips": 100,
+      "annotated": false,
+      "text_bytes": 19992,
+      "binary_bytes": 13993,
+      "text_times": [
+        1.4601329350844026,
+        1.4237251379527152,
+        1.4107316510053352
+      ],
+      "binary_times": [
+        1.4162290620151907,
+        1.368685744004324,
+        1.333558302023448
+      ],
+      "text_median": 1.4237251379527152,
+      "binary_median": 1.368685744004324,
+      "speedup": 1.0402133171836538
+    },
+    {
+      "tips": 100,
+      "annotated": true,
+      "text_bytes": 61572,
+      "binary_bytes": 24161,
+      "text_times": [
+        1.5226141270250082,
+        1.511503846035339,
+        1.5583912680158392
+      ],
+      "binary_times": [
+        1.3869795779464766,
+        1.418570245965384,
+        1.5796733079478145
+      ],
+      "text_median": 1.5226141270250082,
+      "binary_median": 1.418570245965384,
+      "speedup": 1.0733441867651883
+    },
+    {
+      "tips": 10000,
+      "annotated": false,
+      "text_bytes": 2119724,
+      "binary_bytes": 1468360,
+      "text_times": [
+        8.24751452903729,
+        8.208125349017791,
+        8.361229758011177
+      ],
+      "binary_times": [
+        3.896883437060751,
+        3.9161666620057076,
+        3.9292029559146613
+      ],
+      "text_median": 8.24751452903729,
+      "binary_median": 3.9161666620057076,
+      "speedup": 2.1060172461641953
+    },
+    {
+      "tips": 10000,
+      "annotated": true,
+      "text_bytes": 6281310,
+      "binary_bytes": 2468681,
+      "text_times": [
+        20.984082094044425,
+        22.124154077959247,
+        23.29838780895807
+      ],
+      "binary_times": [
+        10.201635901001282,
+        9.742990426020697,
+        9.759838202036917
+      ],
+      "text_median": 22.124154077959247,
+      "binary_median": 9.759838202036917,
+      "speedup": 2.2668566445437435
+    }
+  ]
+}

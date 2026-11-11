@@ -1,0 +1,115 @@
+{
+  "date": "2026-10-16",
+  "checkout": "working checkout after staged metadata serialization optimizations",
+  "python": "3.11.9",
+  "system": "Linux",
+  "machine": "x86_64",
+  "dependencies": {
+    "toytree": "3.1.0.dev1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "pytest": "9.0.2"
+  },
+  "seed": 123,
+  "warmups_per_mode": 1,
+  "repetitions_per_mode": 5,
+  "command": "TOYTREE_RUN_PERF_TESTS=1 TOYTREE_PERF_REPS=5 python -m pytest -q -s tests/cli/test_binary_transport_perf.py",
+  "output_equivalence": "Exact final metadata-containing Newick bytes checked on every run, with identical metadata text input and final format in both modes.",
+  "test_result": "1 passed in 155.79 seconds",
+  "interpretation": "Binary remains useful for large, trusted local pipelines: 33-39% lower median elapsed time at 10000 tips. At 100 tips, 2-4% differences have overlapping sample ranges. Keep metadata Newick as the default and binary as an optional advanced optimization.",
+  "limitations": "Startup and tree operations are included. Five alternating repetitions per mode; individual timings vary with host load. These results do not predict benefits for inference-dominated pipelines.",
+  "cases": [
+    {
+      "tips": 100,
+      "annotated": false,
+      "text_bytes": 19992,
+      "binary_bytes": 13993,
+      "text_times": [
+        0.8518873479915783,
+        0.9615421679336578,
+        0.8547537310514599,
+        0.9539549100445583,
+        0.9203036840772256
+      ],
+      "binary_times": [
+        0.8867305290186778,
+        0.9291016020579264,
+        0.8795823890250176,
+        0.8665520939975977,
+        0.9050468580098823
+      ],
+      "text_median": 0.9203036840772256,
+      "binary_median": 0.8867305290186778,
+      "speedup": 1.0378617335930707
+    },
+    {
+      "tips": 100,
+      "annotated": true,
+      "text_bytes": 61572,
+      "binary_bytes": 24161,
+      "text_times": [
+        0.9819529029773548,
+        0.8991011449834332,
+        0.942244799924083,
+        0.9861923540011048,
+        1.1068243039771914
+      ],
+      "binary_times": [
+        0.8934302660636604,
+        0.8881514320382848,
+        0.9633520810166374,
+        1.0814318320481107,
+        0.9733326539862901
+      ],
+      "text_median": 0.9819529029773548,
+      "binary_median": 0.9633520810166374,
+      "speedup": 1.019308435957379
+    },
+    {
+      "tips": 10000,
+      "annotated": false,
+      "text_bytes": 2119724,
+      "binary_bytes": 1468360,
+      "text_times": [
+        4.4628984570736066,
+        4.38805072393734,
+        6.944069314980879,
+        4.080165122053586,
+        4.088805670966394
+      ],
+      "binary_times": [
+        2.58295787894167,
+        2.686832234961912,
+        3.0805547159397975,
+        2.534212145023048,
+        2.8278474749531597
+      ],
+      "text_median": 4.38805072393734,
+      "binary_median": 2.686832234961912,
+      "speedup": 1.6331688546976004
+    },
+    {
+      "tips": 10000,
+      "annotated": true,
+      "text_bytes": 6281310,
+      "binary_bytes": 2468681,
+      "text_times": [
+        8.187356626032852,
+        8.12745238491334,
+        8.127646076958627,
+        9.415504739969037,
+        10.29799568199087
+      ],
+      "binary_times": [
+        5.386527853086591,
+        5.522593495086767,
+        5.57988995697815,
+        5.4557186210295185,
+        7.211202144972049
+      ],
+      "text_median": 8.187356626032852,
+      "binary_median": 5.522593495086767,
+      "speedup": 1.4825202386010883
+    }
+  ]
+}

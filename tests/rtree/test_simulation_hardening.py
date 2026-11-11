@@ -241,6 +241,19 @@ def test_process_status_is_node_owned_boolean():
             assert all(type(getattr(n, feature)) is bool for n in tree[: tree.ntips])
 
 
+def test_discovery_defaults_match_public_signatures():
+    """Discovery defaults match public signatures."""
+    from toytree.cli._rtree_cli import FUNCTIONS
+    from toytree.cli._rtree_registry import METHOD_INFO
+
+    for method, function in FUNCTIONS.items():
+        signature = inspect.signature(getattr(toytree.rtree, function))
+        actual = {
+            k: v.default
+            for k, v in signature.parameters.items()
+            if v.default is not inspect.Parameter.empty
+        }
+        assert METHOD_INFO[method]["defaults"] == actual
 
 
 @pytest.mark.parametrize(

@@ -9,24 +9,24 @@ import pytest
 from toytree.cli import main, subparsers
 
 
-def test_unique_prefix_set_expands_to_set_node_data_help(capsys):
+def test_unique_prefix_set_expands_to_set_data_help(capsys):
     """`set -h` should expand to the `set-node-data` help screen."""
     with pytest.raises(SystemExit) as exc:
         main.main("set -h")
     assert exc.value.code == 0
     out = capsys.readouterr().out
-    assert "set-node-data" in out
-    assert "assign feature values to nodes and return tree" in out
+    assert "set-data" in out
+    assert "assign values and edit metadata for one feature" in out
 
 
-def test_unique_prefix_get_expands_to_get_node_data_help(capsys):
+def test_unique_prefix_get_expands_to_get_data_help(capsys):
     """`get -h` should expand to the `get-node-data` help screen."""
     with pytest.raises(SystemExit) as exc:
         main.main("get -h")
     assert exc.value.code == 0
     out = capsys.readouterr().out
-    assert "get-node-data" in out
-    assert "return tabular feature data from tree nodes" in out
+    assert "get-data" in out
+    assert "inspect node values and feature metadata" in out
 
 
 def test_unique_prefix_i_expands_to_io_help(capsys):
@@ -36,7 +36,7 @@ def test_unique_prefix_i_expands_to_io_help(capsys):
     assert exc.value.code == 0
     out = capsys.readouterr().out
     assert "io [options]" in out
-    assert "io: convert tree input/output with extended NHX metadata" in out
+    assert "io: read, convert, and export tree data" in out
 
 
 def test_ambiguous_prefix_raises_error(capsys):

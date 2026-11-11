@@ -1,0 +1,112 @@
+"""Opt-in end-to-end comparison of equivalent typed-text and native pipelines."""
+
+import json
+import os
+import shlex
+import statistics
+import subprocess
+import sys
+import time
+
+import pytest
+
+import toytree
+from toytree.io.src.transport.binary import serialize_tree_binary
+
+
+@pytest.mark.skipif(
+    os.environ.get("TOYTREE_RUN_PERF_TESTS") != "1",
+    reason="set TOYTREE_RUN_PERF_TESTS=1 to run performance tests",
+)
+def test_metadata_and_binary_pipeline_benchmark(tmp_path):
+    """Report timings without hardware-specific speed assertions; require parity."""
+    reps = int(os.environ.get("TOYTREE_PERF_REPS", "3"))
+    sizes = [
+        int(os.environ.get("TOYTREE_PERF_SMALL_TIPS", "100")),
+        int(os.environ.get("TOYTREE_PERF_LARGE_TIPS", "10000")),
+    ]
+    assert reps > 0 and all(size >= 2 for size in sizes)
+    cli = [sys.executable, "-m", "toytree.cli.main"]
+    rows = []
+    for ntips in sizes:
+        for annotated in [False, True]:
+            tree = toytree.rtree.unittree(ntips, seed=123)
+            if annotated:
+                tree = tree.set_node_data(
+                    "rate",
+                    {n.idx: 0.01 + n.idx * 1e-7 for n in tree},
+                    metadata={"association": "edge", "notes": {"source": "benchmark"}},
+                )
+                tree = tree.set_node_data(
+                    "group", {n.idx: str(n.idx % 4) for n in tree}
+                )
+                tree = tree.set_node_data(
+                    "posterior",
+                    {
+                        n.idx: [
+                            0.05 + (n.idx % 100) * 0.001,
+                            0.15,
+                            0.8 - (n.idx % 100) * 0.001,
+                        ]
+                        for n in tree
+                    },
+                    metadata={
+                        "state_labels": ["A", "B", "C"],
+                        "value_kind": "probabilities",
+                    },
+                )
+            source = tmp_path / "input.nwk"
+            tree.write(
+                source,
+                features=set(tree.features) - {"idx", "height"},
+                include_metadata=True,
+            )
+
+            def run(binary):
+                mode = ["-b"] if binary else []
+                commands = [
+                    cli + ["root", "outgroup", "-i", str(source), "-n", "r0"] + mode,
+                    cli + ["root", "outgroup", "-n", "r1"] + mode,
+                    cli + ["root", "unroot"],
+                ]
+                start = time.perf_counter()
+                result = subprocess.run(
+                    [
+                        "bash",
+                        "-o",
+                        "pipefail",
+                        "-c",
+                        " | ".join(shlex.join(c) for c in commands),
+                    ],
+                    capture_output=True,
+                )
+                elapsed = time.perf_counter() - start
+                assert result.returncode == 0, result.stderr.decode()
+                assert not result.stderr
+                return elapsed, result.stdout
+
+            # Equal endpoints isolate the intermediate transport choice.
+            _, expected = run(False)
+            _, native = run(True)
+            assert native == expected
+            row = {
+                "tips": ntips,
+                "annotated": annotated,
+                "text_bytes": source.stat().st_size,
+                "binary_bytes": len(serialize_tree_binary(tree)),
+                "text_times": [],
+                "binary_times": [],
+            }
+            for rep in range(reps):
+                for binary in [False, True] if rep % 2 == 0 else [True, False]:
+                    elapsed, output = run(binary)
+                    assert output == expected
+                    row["binary_times" if binary else "text_times"].append(elapsed)
+            row["text_median"] = statistics.median(row["text_times"])
+            row["binary_median"] = statistics.median(row["binary_times"])
+            row["speedup"] = row["text_median"] / row["binary_median"]
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+    report = tmp_path / "transport-benchmark.json"
+    report.write_text(json.dumps(rows, indent=2) + "\n")
+    print(f"Benchmark report: {report}")

@@ -49,21 +49,16 @@ class TestMakeUltrametricCLI(PytestCompat):
         tree = toytree.tree(out_nwk)
         self.assertTrue(tree.is_ultrametric())
 
-    def test_extend_method_full_flag_is_silently_ignored(self):
-        """Extend mode should ignore full summaries and just write the tree."""
-        args = self.parser.parse_args(
-            ["-i", str(self.tree_path), "--method", "extend", "--full"]
-        )
-        out = io.StringIO()
+    def test_removed_full_flag_explains_replacement(self):
+        """Removed stderr reports identify the supported replacements."""
         err = io.StringIO()
-        with redirect_stdout(out), redirect_stderr(err):
-            run_make_ultrametric(args)
-        tree = toytree.tree(out.getvalue().strip())
-        self.assertTrue(tree.is_ultrametric())
-        self.assertEqual(err.getvalue().strip(), "")
+        with redirect_stderr(err), self.assertRaises(SystemExit):
+            self.parser.parse_args(["--full"])
+        self.assertIn("--stats", err.getvalue())
+        self.assertIn("--report", err.getvalue())
 
     def test_correlated_method_json_summary(self):
-        """Correlated PL mode should emit JSON summary to stderr."""
+        """Correlated PL mode should save a structured report."""
         args = self.parser.parse_args(
             [
                 "-i",
@@ -78,7 +73,8 @@ class TestMakeUltrametricCLI(PytestCompat):
                 "200",
                 "--max-refine",
                 "2",
-                "--json",
+                "--report",
+                str(self.tmpdir / "fit.json"),
             ]
         )
         out = io.StringIO()
@@ -87,8 +83,8 @@ class TestMakeUltrametricCLI(PytestCompat):
             run_make_ultrametric(args)
         tree = toytree.tree(out.getvalue().strip())
         self.assertTrue(tree.is_ultrametric())
-        payload = json.loads(err.getvalue().strip())
-        self.assertEqual(payload["method"], "correlated")
+        payload = json.loads((self.tmpdir / "fit.json").read_text())["diagnostics"]
+        self.assertEqual(payload["model"], "correlated")
         self.assertNotIn("PHIIC", payload)
         self.assertIn("penalized_pseudologlik", payload)
         self.assertEqual(payload["observation_model"], "fractional_poisson")
@@ -109,7 +105,8 @@ class TestMakeUltrametricCLI(PytestCompat):
                 "200",
                 "--max-refine",
                 "2",
-                "--json",
+                "--report",
+                str(self.tmpdir / "fit.json"),
             ]
         )
         out = io.StringIO()
@@ -118,8 +115,8 @@ class TestMakeUltrametricCLI(PytestCompat):
             run_make_ultrametric(args)
         tree = toytree.tree(out.getvalue().strip())
         self.assertTrue(tree.is_ultrametric())
-        payload = json.loads(err.getvalue().strip())
-        self.assertEqual(payload["method"], "discrete")
+        payload = json.loads((self.tmpdir / "fit.json").read_text())["diagnostics"]
+        self.assertEqual(payload["model"], "discrete")
         self.assertEqual(payload["ncategories"], 2)
         self.assertNotIn("PHIIC", payload)
         self.assertNotIn("search", payload)
@@ -129,7 +126,7 @@ class TestMakeUltrametricCLI(PytestCompat):
         args = self.parser.parse_args(
             ["-i", str(self.tree_path), "--method", "discrete"]
         )
-        with self.assertRaises(ToytreeError):
+        with self.assertRaises(ValueError):
             run_make_ultrametric(args)
 
     def test_lam_must_be_positive(self):
@@ -144,7 +141,7 @@ class TestMakeUltrametricCLI(PytestCompat):
                 "-0.1",
             ]
         )
-        with self.assertRaises(ToytreeError):
+        with self.assertRaises(ValueError):
             run_make_ultrametric(args)
 
     def test_parse_calibrations_single_and_range(self):
@@ -153,7 +150,7 @@ class TestMakeUltrametricCLI(PytestCompat):
         mrca = tree.get_mrca_node("a", "b")
         cals = _parse_calibrations(tree, ["-1=1.0", f"{mrca.idx}=0.1-0.2"])
         self.assertIn(tree[-1].idx, cals)
-        self.assertEqual(cals[tree[-1].idx], 1.0)
+        self.assertEqual(cals[tree[-1].idx], (1.0, 1.0))
         self.assertEqual(cals[mrca.idx], (0.1, 0.2))
 
     def test_parse_calibrations_rejects_tip_and_negative_ages(self):
@@ -220,7 +217,7 @@ class TestMakeUltrametricCLI(PytestCompat):
             args = self.parser.parse_args(
                 ["-i", str(self.tree_path), "--method", method]
             )
-            with self.assertRaises(ToytreeError):
+            with self.assertRaises(ValueError):
                 run_make_ultrametric(args)
 
     def test_removed_estimate_flag_fails_at_parse_time(self):
@@ -230,10 +227,17 @@ class TestMakeUltrametricCLI(PytestCompat):
                 ["-i", str(self.tree_path), "--method", "clock", "--estimate", "3"]
             )
 
-    def test_failed_fit_emits_requested_json_but_never_writes_tree(self):
+    def test_failed_fit_saves_requested_report_but_never_writes_tree(self):
         """A failed fit reports diagnostics, raises, and leaves stdout empty."""
         args = self.parser.parse_args(
-            ["-i", str(self.tree_path), "--method", "clock", "--json"]
+            [
+                "-i",
+                str(self.tree_path),
+                "--method",
+                "clock",
+                "--report",
+                str(self.tmpdir / "fit.json"),
+            ]
         )
         failed = {
             "model": "clock",
@@ -257,7 +261,7 @@ class TestMakeUltrametricCLI(PytestCompat):
                 run_make_ultrametric(args)
 
         self.assertEqual(out.getvalue(), "")
-        payload = json.loads(err.getvalue())
+        payload = json.loads((self.tmpdir / "fit.json").read_text())["diagnostics"]
         self.assertFalse(payload["fit_usable"])
         self.assertEqual(payload["failure_reasons"], ["optimizer_not_converged"])
         self.assertEqual(payload["optimizer_message"], "iteration limit reached")

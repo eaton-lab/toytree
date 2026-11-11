@@ -293,8 +293,27 @@ def test_annotations_masks_and_multitree():
         np.testing.assert_array_equal(mark.node_sizes, [2, 4, 6, 8, 10])
 
 
+@pytest.mark.parametrize("bounds", [[], [2], [2, 8], [8, 2, None]])
+def test_figure_replay_mapping_contract(bounds):
+    """Verify figure replay mapping contract."""
+    from toytree.cli.cli_figure import execute_spec, make_spec
+
+    tree = fixture().set_node_data("x", [0, 1, 2, 3, 4])
+    spec = make_spec(tree, {"node_sizes": {"feature": "x", "range": bounds}})
+    _, _, replay, _ = execute_spec(spec)
+    _, _, direct = tree.draw(node_sizes=("x", *bounds))
+    np.testing.assert_array_equal(replay.node_sizes, direct.node_sizes)
 
 
+@pytest.mark.parametrize(
+    "bounds", [[None], [1, None], [1, 2, True], [1, 2, 0, 4], [0, 10**400]]
+)
+def test_figure_schema_rejects_invalid_mapping(bounds):
+    """Verify figure schema rejects invalid mapping."""
+    from toytree.cli.cli_figure import make_spec
+
+    with pytest.raises(ValueError):
+        make_spec(fixture(), {"node_sizes": {"feature": "dist", "range": bounds}})
 
 
 @pytest.mark.parametrize(

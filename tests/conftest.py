@@ -422,3 +422,19 @@ def gradient_canvas_factory() -> Callable[[], object]:
         return canvas
 
     return _make
+
+
+def metadata_bytes(tree):
+    """Serialize a complete CLI fixture through the portable text contract."""
+    from toytree.cli._node_data import portable_newick
+
+    return portable_newick(tree).encode("utf-8")
+
+
+@pytest.fixture(scope="session")
+def cli_doc_workflows(tmp_path_factory):
+    """Execute source examples once; consumers verify their actual artifacts."""
+    from docs.cli_docs import run_examples
+
+    workdir = tmp_path_factory.mktemp("cli-doc-workflows")
+    return workdir, run_examples(workdir)

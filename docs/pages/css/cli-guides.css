@@ -1,0 +1,23 @@
+/* Scope CLI readability adjustments to pages tagged by docs/cli_docs.py. */
+.md-typeset:has(.cli-guide) :not(pre) > code {
+  white-space: nowrap;
+  word-break: normal;
+}
+
+/* Give comparison tables room for intact flags and useful column widths.
+   The theme's scroll wrapper contains overflow within the table, not the page. */
+.md-typeset:has(.cli-guide) table:has(th:nth-child(3)) {
+  min-width: 28rem;
+}
+
+@media (max-width: 599px) {
+  .md-typeset:has(.cli-guide) .md-typeset__scrollwrap:has(th:nth-child(3))::before {
+    content: "Scroll horizontally to see all columns →";
+    display: block;
+    position: sticky;
+    left: 0;
+    padding: 0 0.8rem 0.4rem;
+    font-size: 0.65rem;
+    color: var(--md-default-fg-color);
+  }
+}

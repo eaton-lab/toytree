@@ -51,10 +51,10 @@ class TestConsensusCLI(PytestCompat):
         node = tree.get_mrca_node("a", "b")
         self.assertTrue(hasattr(node, "dist_mean"))
 
-    def test_binary_output(self):
-        outpath = self.tmpdir / "consensus.bin"
+    def test_metadata_output(self):
+        outpath = self.tmpdir / "consensus.nwk"
         args = self.parser.parse_args(
-            ["-i", str(self.mtree_path), "-b", "-o", str(outpath)]
+            ["-i", str(self.mtree_path), "-o", str(outpath)]
         )
         run_consensus(args)
         obj = read_tree_auto(str(outpath))

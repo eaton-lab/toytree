@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-"""Tests for anc-state-discrete CLI model fitting and reconstruction."""
+"""Regression tests for nested anc-state ctmc fitting and reconstruction."""
 
 from __future__ import annotations
 
@@ -14,9 +14,8 @@ from conftest import PytestCompat
 
 import toytree
 from toytree.cli._tree_transport import read_tree_auto
-from toytree.cli.cli_anc_state_discrete import run_anc_state_discrete
-from toytree.cli.subparsers import get_parser_anc_state_discrete
-from toytree.utils import ToytreeError
+from toytree.cli.cli_anc_state import run_anc_state
+from toytree.cli.subparsers import get_parser_anc_state
 
 
 class TestAncStateDiscreteCLI(PytestCompat):
@@ -24,13 +23,15 @@ class TestAncStateDiscreteCLI(PytestCompat):
 
     def setUp(self):
         """Create a small tree with one discrete tip feature for testing."""
-        self.tmpdir = Path(tempfile.mkdtemp(prefix="toytree-cli-anc-state-discrete-"))
+        self.tmpdir = Path(tempfile.mkdtemp(prefix="toytree-cli-anc-state-ctmc-"))
         self.tree_path = self.tmpdir / "tree.nwk"
         self.tree_path.write_text(
             "((a[&X=A]:1,b[&X=B]:1):1,c[&X=A]:1);\n",
             encoding="utf-8",
         )
-        self.parser = get_parser_anc_state_discrete()
+        self.parser = next(
+            a for a in get_parser_anc_state()._actions if a.dest == "method"
+        ).choices["ctmc"]
 
     def _run_capture(self, argv):
         """Run command args and return captured stdout and stderr strings."""
@@ -38,7 +39,7 @@ class TestAncStateDiscreteCLI(PytestCompat):
         out = io.StringIO()
         err = io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
-            run_anc_state_discrete(args)
+            run_anc_state(args)
         return out.getvalue().strip(), err.getvalue().strip()
 
     def test_default_outputs_newick_with_packed_posteriors(self):
@@ -50,14 +51,14 @@ class TestAncStateDiscreteCLI(PytestCompat):
         self.assertIn("X_anc", tree.features)
         self.assertIn("X_anc_posterior", tree.features)
         posterior = tree.get_node_data("X_anc_posterior").dropna().iloc[0]
-        self.assertIsInstance(posterior, list)
+        self.assertIsInstance(posterior, tuple)
         self.assertEqual(len(posterior), 2)
         self.assertAlmostEqual(sum(float(i) for i in posterior), 1.0, places=6)
         self.assertEqual("", err)
 
-    def test_binary_output_writes_transport_payload(self):
-        """Binary mode should emit transport payload containing a ToyTree."""
-        out_path = self.tmpdir / "anc.bin"
+    def test_metadata_output_writes_transport_payload(self):
+        """Metadata mode should emit transport payload containing a ToyTree."""
+        out_path = self.tmpdir / "anc.nwk"
         args = self.parser.parse_args(
             [
                 "-i",
@@ -66,12 +67,11 @@ class TestAncStateDiscreteCLI(PytestCompat):
                 "X",
                 "-n",
                 "2",
-                "-b",
                 "-o",
                 str(out_path),
             ]
         )
-        run_anc_state_discrete(args)
+        run_anc_state(args)
         obj = read_tree_auto(str(out_path))
         self.assertIn("X_anc", obj.features)
         self.assertIn("X_anc_posterior", obj.features)
@@ -90,11 +90,18 @@ class TestAncStateDiscreteCLI(PytestCompat):
                 "2",
                 "-m",
                 "ER",
-                "--json",
+                "--results-dir",
+                str(self.tmpdir / "results"),
             ]
         )
-        payload = json.loads(err)
-        self.assertEqual(payload["state_labels"], ["A", "B"])
+        from toytree.cli._anc_state_results import decode_value
+
+        payload = decode_value(
+            json.loads((self.tmpdir / "results" / "results.json").read_text())[
+                "model_fit"
+            ]
+        )
+        self.assertEqual(payload["state_labels"], ("A", "B"))
         for value in payload["state_frequencies"]:
             self.assertAlmostEqual(value, 0.5)
         for value in payload["root_prior"]:
@@ -103,8 +110,8 @@ class TestAncStateDiscreteCLI(PytestCompat):
     def test_missing_trait_feature_raises(self):
         """Trait lookup should fail when requested feature is not on the tree."""
         args = self.parser.parse_args(["-i", str(self.tree_path), "-f", "Z", "-n", "2"])
-        with self.assertRaises(ToytreeError):
-            run_anc_state_discrete(args)
+        with self.assertRaises(ValueError):
+            run_anc_state(args)
 
     def test_output_format_option_is_not_supported(self):
         """Legacy output-format arg should be rejected by parser."""
@@ -215,8 +222,8 @@ class TestAncStateDiscreteCLI(PytestCompat):
                 ]
             )
 
-    def test_json_prints_structured_fit_summary_to_stderr(self):
-        """JSON mode should emit structured model-fit summary to stderr."""
+    def test_results_save_structured_fit_summary(self):
+        """The result bundle should preserve model-fit statistics in typed JSON."""
         _, err = self._run_capture(
             [
                 "-i",
@@ -225,14 +232,21 @@ class TestAncStateDiscreteCLI(PytestCompat):
                 "X",
                 "-n",
                 "2",
-                "--json",
+                "--results-dir",
+                str(self.tmpdir / "results"),
             ]
         )
-        payload = json.loads(err)
-        self.assertEqual(payload["feature"], "X")
+        from toytree.cli._anc_state_results import decode_value
+
+        payload = decode_value(
+            json.loads((self.tmpdir / "results" / "results.json").read_text())[
+                "model_fit"
+            ]
+        )
+        self.assertEqual(payload["nobs"], 3)
         self.assertEqual(payload["model"], "ER")
         self.assertEqual(payload["nstates"], 2)
-        self.assertIn("AIC", payload)
+        self.assertIn("AIC", payload["information_criteria"])
         self.assertIn("qmatrix", payload)
         self.assertNotIn("relative_rates", payload)
 
