@@ -1,168 +1,232 @@
-#!/usr/bin/env python
-"""Parse extended-newick networks into a major tree and admixture events."""
+"""Parse extended Newick into a major tree and removed hybrid connections."""
 
 from __future__ import annotations
 
-import re
+import math
+from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Tuple, TypeVar, Union
 
-ToyTree = TypeVar("ToyTree")
-Node = TypeVar("Node")
+from toytree.core import Node, ToyTree
+from toytree.network.src._newick import normalize_network
+from toytree.utils import ToytreeError
+
 __all__ = ["AdmixtureEvent", "parse_network"]
 
 
 @dataclass
 class AdmixtureEvent:
-    """Container describing one hybridization event."""
+    """A directed connection between two tree locations for drawing.
 
-    src: Tuple[str, ...] | int | Node
-    dst: Tuple[str, ...] | int | Node
+    ``src`` and ``dst`` are node indices, Nodes, or collections of tip names
+    selecting an MRCA. Distances are measured from that node toward its parent;
+    None selects the edge midpoint. Each event owns its style and metadata.
+    Parser events record the removed edge's inheritance probability in
+    ``meta['gamma']`` and its hybrid identifier in ``meta['label']``.
+    """
+
+    src: tuple[str, ...] | list[str] | int | Node
+    dst: tuple[str, ...] | list[str] | int | Node
     src_dist: float | None = None
     dst_dist: float | None = None
-    style: Dict[str, object] = field(default_factory=dict)
-    meta: Dict[str, object] = field(default_factory=dict)
+    style: dict[str, object] = field(default_factory=dict)
+    meta: dict[str, object] = field(default_factory=dict)
 
 
-def _load_network_string(net: Union[str, Path]) -> str:
-    """Return the extended-newick network string from a file or string."""
-    from toytree.io.src.trees.parse import replace_whitespace
+@dataclass(frozen=True)
+class _Hybrid:
+    """The two serialized occurrences of one biological hybrid node."""
 
-    if ";" not in str(net):
-        net = Path(net)
-        if not net.exists():
-            raise IOError("input type is not a file or newick (no ; ending).")
-        with open(net, "rt", encoding="utf-8") as infile:
-            net = infile.readline().split(";")[0] + ";"
-    else:
-        net = str(net).split(";")[0] + ";"
-    return replace_whitespace(net)
+    label: str
+    definition: Node
+    reference: Node
+    definition_gamma: float
+    reference_gamma: float
 
 
-def _inject_gamma_into_labels(net: str) -> str:
-    """Encode gamma values into node labels so ToyTree can parse them."""
-    tip_gamma = re.compile(r"(#\w+):::([\d.]+)")
-    internal_gamma = re.compile(r"(#\w+):([\d.]+)::([\d.]+)")
-    net = tip_gamma.sub(r"\1-gamma-\2", net)
-    net = internal_gamma.sub(r"\1-gamma-\3:\2", net)
-    return net
+def _hybrids(tree, labels) -> list[_Hybrid]:
+    """Restore names, pair occurrences, and validate inheritance weights."""
+    grouped = {}
+    for node in tree:
+        record = labels.get(node.name)
+        if record is not None:
+            node.name = record.name
+            if record.support is not None:
+                node.support = record.support
+            if record.hybrid:
+                grouped.setdefault(record.hybrid, []).append((node, record.gamma))
+        if not math.isfinite(node.dist) or node.dist < 0:
+            raise ToytreeError("Network branch lengths must be finite and nonnegative.")
+    hybrids = []
+    for label, occurrences in grouped.items():
+        if len(occurrences) != 2 or sum(not n.is_leaf() for n, _ in occurrences) != 1:
+            raise ToytreeError(
+                f"Hybrid #{label} must occur twice: once with children and once as a reference tip."
+            )
+        (definition, dg), (reference, rg) = sorted(
+            occurrences, key=lambda x: x[0].is_leaf()
+        )
+        if definition.up is None:
+            raise ToytreeError(f"Hybrid #{label} cannot be the network root.")
+        if dg is None and rg is None:
+            dg = rg = 0.5
+        elif dg is None:
+            dg = 1 - rg
+        elif rg is None:
+            rg = 1 - dg
+        elif not math.isclose(dg + rg, 1.0, rel_tol=0, abs_tol=1e-8):
+            raise ToytreeError(
+                f"Inheritance probabilities for #{label} must sum to one."
+            )
+        hybrids.append(_Hybrid(label, definition, reference, dg, rg))
+    return sorted(hybrids, key=lambda item: item.label)
 
 
-def _extract_gamma(label: str) -> Tuple[str, float | None]:
-    """Return the base label and parsed gamma if present."""
-    if "-gamma-" not in label:
-        return label, None
-    base, gamma = label.rsplit("-gamma-", 1)
-    try:
-        return base, float(gamma)
-    except ValueError:
-        return base, None
+def _validate_graph(tree: ToyTree, hybrids: list[_Hybrid]) -> None:
+    """Check the merged directed graph, including edges later removed."""
+    representative = {id(h.reference): id(h.definition) for h in hybrids}
+    ids = {representative.get(id(n), id(n)) for n in tree}
+    children = {key: set() for key in ids}
+    indegree = dict.fromkeys(ids, 0)
+    for node in tree:
+        parent = representative.get(id(node), id(node))
+        for child in node.children:
+            target = representative.get(id(child), id(child))
+            if target in children[parent]:
+                raise ToytreeError("Hybrid parents must be distinct nodes.")
+            children[parent].add(target)
+            indegree[target] += 1
+    queue = deque(key for key in ids if indegree[key] == 0)
+    visited = 0
+    while queue:
+        key = queue.popleft()
+        visited += 1
+        for child in children[key]:
+            indegree[child] -= 1
+            if indegree[child] == 0:
+                queue.append(child)
+    if visited != len(ids):
+        raise ToytreeError("Hybrid connections form a directed cycle.")
 
 
-def _group_hybrid_nodes(nodes: Iterable[Node]) -> Dict[str, List[Node]]:
-    """Return mapping of hybrid id -> nodes with that label."""
-    grouped: Dict[str, List[Node]] = {}
-    for node in nodes:
-        label, gamma = _extract_gamma(node.name)
-        node.gamma = gamma if gamma else 0.0
-        grouped.setdefault(label, []).append(node)
-    grouped = {
-        i.lstrip("#"): sorted(j, key=lambda x: len(x.name))
-        for (i, j) in grouped.items()
-    }
-    return grouped
-
-
-def _get_gamma_value(nodes: Iterable[Node]) -> float:
-    """Extract gamma preferring leaf node gamma when available."""
-    gamma = None
-    for node in nodes:
-        _, maybe = _extract_gamma(node.name)
-        if maybe is None:
-            continue
-        if node.is_leaf():
-            return maybe
-        gamma = maybe
-    return 0.5 if gamma is None else gamma
+def _location(node: Node) -> tuple[tuple[str, ...], float]:
+    """Express an exact retained node location through a tip-name MRCA."""
+    distance = 0.0
+    while len(node.children) == 1:
+        node = node.children[0]
+        distance += node.dist
+    return tuple(node.get_leaf_names()), distance
 
 
 def parse_network(
-    newick: Union[str, Path],
+    newick: str | Path,
     keep_src_edges: bool = True,
-) -> Tuple[ToyTree, Dict[str, AdmixtureEvent]]:
-    """Return the major tree and admixture events parsed from a network."""
-    from toytree.io.src.trees.treeio import tree as treeio
+) -> tuple[ToyTree, list[AdmixtureEvent]]:
+    """Return a major tree and one drawing event per removed hybrid edge.
 
-    # load nwk from str or file and convert '#HX:DIST::GAMMA' to '#HX-GAMMA:DIST'
-    net_string = _load_network_string(newick)
-    net_string = _inject_gamma_into_labels(net_string)
-    tree = treeio(net_string, internal_labels="name")
+    Parameters
+    ----------
+    newick : str or Path
+        One extended-Newick network or a UTF-8 file containing one network.
+        A hybrid occurs twice, as an internal definition and a reference tip,
+        with labels ending in #H plus an identifier (e.g. #H1). Optional edge
+        fields are :length:support:gamma. Lengths must be finite and nonnegative;
+        omitted lengths use the ordinary Newick default of 1. Quoted labels are
+        literal names, and ordinary Newick metadata is preserved.
+    keep_src_edges : bool, default=True
+        Retain each removed edge as a marker tip named for its hybrid (H1,
+        etc.), preserving its length for drawing. These are auxiliary tips,
+        not sampled taxa. False removes these tips and locates each event at
+        its donor parent; each donor must retain a biological descendant.
+
+    Returns
+    -------
+    tuple[ToyTree, list[AdmixtureEvent]]
+        The tree retains the incoming hybrid edge with greater gamma. A tie
+        retains the edge at the internal definition. One missing gamma is the
+        complement of the other; two missing values mean 0.5 each. Supplied
+        pairs must sum to one within 1e-8. Event metadata contains label,
+        gamma (the removed edge's probability), major_gamma, and minor_length.
+        Events are ordered by hybrid identifier. Unary attachment nodes are
+        retained so edge lengths and event locations remain explicit.
+
+    Raises
+    ------
+    ToytreeError
+        For malformed input, invalid weights, repeated/empty taxon names,
+        marker-name collisions, hybrid multiplicity other than two, cycles,
+        or a donor without retained descendants when keep_src_edges=False.
+    TypeError
+        For unsupported input types or a non-Boolean keep_src_edges.
+
+    Notes
+    -----
+    This is a tree-plus-connections representation for visualization, not a
+    general network object or a network inference method. The root stem follows
+    the shared Newick parser's convention. Input files are never modified.
+    """
+    from toytree.io.src.trees.newick import parse_newick_string
+
+    if not isinstance(keep_src_edges, bool):
+        raise TypeError("keep_src_edges must be a bool.")
+    normalized, labels = normalize_network(newick)
+    tree = parse_newick_string(normalized, internal_labels="name")
+    hybrids = _hybrids(tree, labels)
+    references = {id(h.reference) for h in hybrids}
+    names = [n.name for n in tree[: tree.ntips] if id(n) not in references]
+    if any(not n for n in names) or len(set(names)) != len(names):
+        raise ToytreeError("Network taxa must have unique nonempty names.")
+    if keep_src_edges and set(names).intersection(h.label for h in hybrids):
+        raise ToytreeError("Hybrid marker names collide with biological tip names.")
+    if hybrids:
+        _validate_graph(tree, hybrids)
+
+    endpoints = []
+    for hybrid in hybrids:
+        major, minor = hybrid.definition, hybrid.reference
+        mg, gamma = hybrid.definition_gamma, hybrid.reference_gamma
+        if gamma > mg:
+            # The occurrence carrying children is a serialization choice, not
+            # evidence that its incoming edge is the major parent edge.
+            major, minor = minor, major
+            mg, gamma = gamma, mg
+            for child in tuple(minor.children):
+                minor._remove_child(child)
+                major._add_child(child)
+        major.name = hybrid.definition.name
+        minor.name = hybrid.label
+        endpoints.append((hybrid.label, minor, major, gamma, mg, minor.dist))
+
+    # Resolve donors after every child transfer, including nested hybrids.
+    endpoints = [
+        (label, minor, major, minor.up, gamma, mg, length)
+        for label, minor, major, gamma, mg, length in endpoints
+    ]
+    if not keep_src_edges:
+        for _, minor, _, donor, *_ in endpoints:
+            donor._remove_child(minor)
+            minor._up = None
+        if any(not donor.children for _, _, _, donor, *_ in endpoints):
+            raise ToytreeError(
+                "Each minor-edge parent must retain descendants when keep_src_edges=False; use True to retain marker edges."
+            )
+    tree._update()
     events = []
-
-    # parse #H nodes from tree, keeping major tree and and storing admixture events
-    while True:
-        try:
-            hnodes = tree.get_nodes("~#H*")
-        except ValueError:
-            hnodes = []
-        if not hnodes:
-            break
-
-        # pair src,dst nodes
-        grouped = _group_hybrid_nodes(hnodes)
-        hid, (dst, src) = grouped.popitem()
-
-        # get dst.dist measured from first true (non-unary) descendant node
-        dist = 0.0
-        n = dst.children
-        while len(n) == 1:
-            dist += n[0].dist
-            n = n[0].children
-
-        # store admixture event
-        # style = {'stroke': next(colors), 'stroke-width': 10 * src.gamma, 'stroke-dasharray': "3,5"}
+    for label, minor, major, donor, gamma, mg, length in endpoints:
+        src, src_dist = _location(minor if keep_src_edges else donor)
+        dst, dst_dist = _location(major)
         events.append(
             AdmixtureEvent(
-                src=src.get_leaf_names(),  #
-                dst=dst.get_leaf_names(),  #
-                src_dist=0.0,
-                dst_dist=dist,  # dst.dist,
-                meta={"label": hid, "gamma": src.gamma},
-                # label=f"γ={src.gamma}",
-                # label=f"{hid};γ={src.gamma}",
-                # hid=hid,
-                # gamma=src.gamma,
+                src,
+                dst,
+                src_dist,
+                dst_dist,
+                meta={
+                    "label": label,
+                    "gamma": gamma,
+                    "major_gamma": mg,
+                    "minor_length": length,
+                },
             )
         )
-
-        # remove dst node, rename src node
-        dst._delete()
-        src.name = src.name.lstrip("#").split("-gamma-")[0]
-        tree._update()
-
-    # relabel hybrid tips in tree and admix events
-    for ae in events:
-        ae.src = [
-            i if "-gamma-" not in i else i.lstrip("#").split("-gamma-")[0]
-            for i in ae.src
-        ]
-        ae.dst = [
-            i if "-gamma-" not in i else i.lstrip("#").split("-gamma-")[0]
-            for i in ae.dst
-        ]
     return tree, events
-
-
-if __name__ == "__main__":
-    pass
-
-    H0 = "((A:1,B:1)AB:1,(C:1,D:1):1);"
-    H1 = "(((A:0.5,#H1:0.1::0.2):0.5,B:1),((C:0.2)#H1:0.8,D:0.1):1)Root;"
-    H2 = "(((A:0.5,#H1:0.1::0.2):0.5,(B:0.5,#H2:0.2::0.3):0.5):1,((C:0.2)#H1:0.8,(D:0.1)#H2:0.9):1)Root;"
-    H2 = "(((A:0.5,#H1:0.1::0.2):0.5,(B:0.5,#H2:0.2::0.3):0.5):1,((C:0.2)#H1:0.8,(D:0.1)#H2:0.9):1)Root;"
-    H3 = "((((A:0.5,#H1:0.1::0.2):0.5,#H3:0.2::0.1),(B:0.5,#H2:0.2::0.3):0.5):1,(((C:0.2)#H1:0.8)#H3:0.8,(D:0.1)#H2:0.9):1)Root;"
-    t, a = parse_network(H1)
-    print(t.get_ascii())
-    for i in a:
-        print(i)

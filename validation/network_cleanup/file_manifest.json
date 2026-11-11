@@ -1,0 +1,77 @@
+{
+  "scope": "Snapshot-relative changes, excluding this manifest itself",
+  "index_unchanged": true,
+  "outside_scope_changes": [],
+  "files": [
+    {
+      "path": "tests/network/test_major_tree_parser.py",
+      "before_sha256": "ca68ea633392a9527ecca00fd83f7a3d061473d0925449b0b6dc71032370c02a",
+      "after_sha256": "57c68e0c4cc16a93df0222464de27e87969cabe0b819cb01cb82c1027fd56360"
+    },
+    {
+      "path": "toytree/network/ARCHITECTURE.md",
+      "before_sha256": null,
+      "after_sha256": "adeae1f7957e2bd13439e421d9cbc12b9b89949e26148876261e2f16d3d58dd4"
+    },
+    {
+      "path": "toytree/network/__init__.py",
+      "before_sha256": "cf4d39202f3722b940090e0d644cf3c70828f2477e8b6f06c4a0f2ad5222b597",
+      "after_sha256": "6db17c2083f1facaf75ce8613eff2d0a71db0fa41d7f9c53ddc2c47a021035b5"
+    },
+    {
+      "path": "toytree/network/src/_newick.py",
+      "before_sha256": null,
+      "after_sha256": "a2555cc824a23b494be3ee34253ce187cb94cb30ea622ed6d8a07e37b48a3234"
+    },
+    {
+      "path": "toytree/network/src/experimental/README.md",
+      "before_sha256": null,
+      "after_sha256": "c6d97bfb01fbe756f046da7132ecd60ca4e705c683c9305452651a084d1dbff5"
+    },
+    {
+      "path": "toytree/network/src/experimental/__init__.py",
+      "before_sha256": null,
+      "after_sha256": "6fbcbf6922eed2dd4fda5ed62158c9cde5c31768915ffe7625ea1df9dbfa401a"
+    },
+    {
+      "path": "toytree/network/src/network.py",
+      "before_sha256": "39a371f2d8b3c76ef41ff6434de3f80b47b0b97f99d54414c2f437291a10cb72",
+      "after_sha256": null
+    },
+    {
+      "path": "toytree/network/src/parse_network.py",
+      "before_sha256": "0da06344aee64c534e0bfe3b7a9dd0c5a8b8d971920e9631ff06782d0783aa3b",
+      "after_sha256": "25a52ff49a3fbbceb095ea31200d5a73be164e401e2467a0c2edbd9826053d3c"
+    },
+    {
+      "path": "toytree/utils/__init__.py",
+      "before_sha256": "0b725270e65ba1adb909263c3044672161229a1b9274901b936171b7acb089d0",
+      "after_sha256": "1d773dd54096def109893e1ac926b49c6d3d145049c0988138cc9fc688e93c87"
+    },
+    {
+      "path": "validation/network_cleanup/README.md",
+      "before_sha256": null,
+      "after_sha256": "b2b4449587524dcb33ef25d7a9b2b587d2c14596fdceb2212dfa99637ec2fb28"
+    },
+    {
+      "path": "validation/network_cleanup/benchmark.py",
+      "before_sha256": null,
+      "after_sha256": "54b1d2646511c1e8d21e05ef4acdbd1e5365aa2bcb826f9c6a58ec8fcd26b64b"
+    },
+    {
+      "path": "validation/network_cleanup/installed_probe.py",
+      "before_sha256": null,
+      "after_sha256": "327fb712d25b5b70b3760fa89c7ab555d3cc3e1cddf24288515462890cb9e511"
+    },
+    {
+      "path": "validation/network_cleanup/performance.json",
+      "before_sha256": null,
+      "after_sha256": "15c2ec999aae4b49204044d30612e097d02ba971101de54b80566d6927d69024"
+    },
+    {
+      "path": "validation/network_cleanup/regression.log",
+      "before_sha256": null,
+      "after_sha256": "5b744b625fd1a3ef8b23c308ba1c92bf5751b17940eefe23339d21ba75d73b72"
+    }
+  ]
+}

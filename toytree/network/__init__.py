@@ -1,6 +1,5 @@
-#!/usr/bin/env python
+"""Parse phylogenetic networks into trees and drawing connections."""
 
-"""Network parsing utilities."""
+from toytree.network.src.parse_network import AdmixtureEvent, parse_network
 
-# from toytree.network.src.parse_network import  parse_network_to_tree_and_admix
-from toytree.network.src.parse_network import *
+__all__ = ["AdmixtureEvent", "parse_network"]
