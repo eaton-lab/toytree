@@ -1008,10 +1008,6 @@ def configure_client(
 def reset_client() -> None:
     """Reset the module-level OTOL client to default lazy initialization.
 
-    Parameters
-    ----------
-    None
-
     Returns
     -------
     None
@@ -1196,10 +1192,6 @@ def fetch_json_taxon_info(
 
 def fetch_json_taxonomy_about() -> dict[str, Any]:
     """Fetch raw taxonomy metadata from ``taxonomy/about``.
-
-    Parameters
-    ----------
-    None
 
     Returns
     -------

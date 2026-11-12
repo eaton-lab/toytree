@@ -107,6 +107,8 @@ def set_node_data(
         nonmissing string or integer states from the complete resulting feature.
         Probability labels are never inferred.
 
+    Notes
+    -----
     Data can be set to Nodes by entering `data` as either a Mapping or
     as a Series of values. These two options differ slightly and are
     described below.
@@ -138,7 +140,7 @@ def set_node_data(
     >>> new = tree.set_node_data(feature="Ne", data={0:1e5, 1:1e6}, default=5000)
     >>> new = tree.set_node_data(feature="Ne", data={'r0':1e5, 'r1':1e6})
     >>> new = tree.set_node_data(feature="Ne", data={'~r[0-5]+': 1e5})
-    >>> new = tree.set_node_data("state", {10: "A", 11: "B"}, inherit=True")
+    >>> new = tree.set_node_data("state", {10: "A", 11: "B"}, inherit=True)
 
     or, set data to Nodes as a list/ndarray/pd.Series
     >>> new = tree.set_node_data("X", range(tree.nnodes))

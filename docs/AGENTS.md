@@ -83,6 +83,11 @@ Edit canonical notebooks in `docs/src`, then publish their outputs with
 relevant links and rendered output. Reuse verified outputs when only prose changes.
 Keep bulky fit caches and temporary build products out of tracked documentation.
 
+Build the full site with `python docs/build_docs.py`. The generated API reference
+and agent-readable exports share the package's public declarations and
+docstrings; see `API_REFERENCE.md`. Keep these generated outputs in ignored build
+directories rather than adding them to notebook/page pairs or Git.
+
 ## Inference tutorial ownership
 
 Use `infer.ipynb` for a concise introduction to the main inference workflows,

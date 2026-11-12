@@ -1,0 +1,4 @@
+# Generated documentation is a website artifact, not Python package data.
+prune build
+prune site
+global-exclude __pycache__ *.py[cod]

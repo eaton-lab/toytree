@@ -13,13 +13,21 @@ Docs source layout:
 - `docs/pages/css/`: site styling
 - `docs/pages/javascripts/`: site JavaScript
 - `docs/pages/assets/`: static assets
+- `docs/api_sections.json`: public API sections and tutorial links
+- `build/api-reference/`: generated API reference and staged website inputs (ignored)
 
-Build and serve the docs locally:
+Build the tutorials and API reference together, then preview the staged site:
 
 ```bash
-python -m zensical build -f mkdocs.yml
-python -m zensical serve -f mkdocs.yml
+python docs/build_docs.py
+python -m zensical serve -f build/api-reference/mkdocs.yml
 ```
+
+The preview uses staged copies. After editing sources or docstrings, stop the
+preview, rebuild, and restart it. For live editing of manual pages, use
+`python -m zensical serve -f mkdocs.yml`. See [API reference generation](API_REFERENCE.md)
+for the public API inventory, expanded Markdown, JSON, and `llms.txt` outputs.
+Generated API files stay out of Git and package downloads.
 
 Execute notebooks and publish Markdown pages:
 
@@ -54,7 +62,8 @@ access to OpenTree and TimeTree; their live results can change as those services
 are updated. Explicitly labeled synthetic troubleshooting examples are the
 exception, not replacements for executing the live examples.
 
-The GitHub Pages action builds Zensical from committed Markdown. It does not
+The GitHub Pages action builds the tutorials from committed Markdown and generates
+the API reference from public exports and source docstrings. It does not
 execute notebooks or regenerate paired pages: notebook execution can be slow,
 may require optional scientific dependencies, and should be reviewed as a
 normal source diff before publication.
@@ -94,7 +103,7 @@ selected table output from those commands:
 ```bash
 python docs/cli_docs.py --examples --refresh-assets
 python -m pytest tests/cli/test_cli_documentation.py
-python -m zensical build -f mkdocs.yml
+python docs/build_docs.py
 python docs/cli_docs.py --check --links site
 ```
 

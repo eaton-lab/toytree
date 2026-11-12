@@ -62,7 +62,9 @@ docs = [
     "jupyter",
     "nbconvert",
     "pymdown-extensions",
-    "zensical",
+    "zensical>=0.0.57",
+    "mkdocstrings-python>=2.0,<3",
+    "pyyaml>=6",
 ]
 export = [
     "cairosvg",

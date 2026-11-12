@@ -976,7 +976,7 @@ class ToyTree(metaclass=ToyTreeMeta):
 
         Parameters
         ----------
-        features: str
+        feature: str
             The feature used to represent tip Nodes (default='name').
             This should be a feature that is unique among tip Nodes,
             and is relevant to identifying similarity among the trees
@@ -1210,8 +1210,6 @@ class ToyTree(metaclass=ToyTreeMeta):
             style modifications. Options include "n", "s", "p", "o",
             "c", "d", "b", "u", and "r"; you can also create your own
             style combinations (see docs).
-        ts: str or None
-            A shorter alias that can be used for `tree_style`.
         height: int or None
             If None the plot height is auto-sized. If 'axes' arg is
             used tree is drawn on an existing Axes and this arg is
@@ -1401,6 +1399,11 @@ class ToyTree(metaclass=ToyTreeMeta):
             1 mean of descendant tips; 2 robust weighted-child midpoint;
             3 descendant-tip median; 4 descendant-tip trimmed mean.
             Effects are most visible with `fixed_order` / `fixed_position`.
+
+        Other Parameters
+        ----------------
+        ts : str or None
+            A shorter alias for `tree_style`, accepted through keyword arguments.
 
         Examples
         --------
