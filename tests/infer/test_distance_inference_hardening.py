@@ -56,6 +56,24 @@ def test_collision_and_input_preservation(method, labels):
 
 
 @pytest.mark.parametrize("method", METHODS)
+@pytest.mark.parametrize("as_frame", [False, True])
+@pytest.mark.parametrize("read_only", [False, True])
+def test_float_matrix_ownership_and_repeated_inference(method, as_frame, read_only):
+    """Scaling owns storage, including float frames backed by read-only arrays."""
+    original = np.array([[0.0, 2.0, 4.0], [2.0, 0.0, 4.0], [4.0, 4.0, 0.0]])
+    backing = original.copy()
+    backing.flags.writeable = not read_only
+    data = pd.DataFrame(backing) if as_frame else backing
+    first = method(data)
+    second = method(data)
+    np.testing.assert_array_equal(backing, original)
+    np.testing.assert_array_equal(np.asarray(data), original)
+    assert backing.flags.writeable == (not read_only)
+    np.testing.assert_allclose(paths(first, list("012")), original, atol=1e-12)
+    assert first.write() == second.write()
+
+
+@pytest.mark.parametrize("method", METHODS)
 @pytest.mark.parametrize(
     "data",
     [

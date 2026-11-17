@@ -24,6 +24,7 @@ def baseline():
     spec = importlib.util.spec_from_file_location("performance_baseline", path)
     mod = importlib.util.module_from_spec(spec)
     from validation.inference_cleanup.import_snapshot import exec_snapshot
+
     exec_snapshot(spec, mod)
     return mod.load()
 
@@ -256,6 +257,22 @@ def test_workflow_reference(baseline):
     assert old["warnings"] == new["warnings"]
     pd.testing.assert_frame_equal(
         old["bootstrap"]["replicates"], new["bootstrap"]["replicates"]
+    )
+
+
+@pytest.mark.parametrize("method", ["nj", "bionj"])
+def test_reference_frame_ownership(baseline, method):
+    """The historical adapter retains scale and frame ownership on modern NumPy."""
+    expected = pd.DataFrame(
+        [[0.0, 2.0, 4.0], [2.0, 0.0, 4.0], [4.0, 4.0, 0.0]],
+        index=list("abc"),
+        columns=list("abc"),
+    )
+    frame = expected.copy(deep=True)
+    tree = baseline[method](frame)
+    pd.testing.assert_frame_equal(frame, expected)
+    pd.testing.assert_frame_equal(
+        tree.distance.get_tip_distance_matrix(df=True), expected
     )
 
 

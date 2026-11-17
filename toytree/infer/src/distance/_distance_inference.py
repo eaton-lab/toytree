@@ -39,7 +39,10 @@ def validate_matrix(data, minimum=1):
     if np.iscomplexobj(raw):
         raise ToytreeError("distance matrix must be real.")
     try:
-        arr = np.array(data, dtype=float, copy=True)
+        # Copy the ndarray, not the original object's __array__ result: some
+        # pandas/NumPy combinations do not honor copy=True on a DataFrame.
+        # Normalization below must own writable storage and preserve the input.
+        arr = np.array(raw, dtype=float, copy=True)
     except (TypeError, ValueError) as exc:
         raise ToytreeError("distance matrix must be numeric.") from exc
     if arr.ndim != 2 or arr.shape[0] != arr.shape[1]:

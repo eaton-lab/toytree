@@ -4,6 +4,8 @@ import ast
 import importlib.util
 from pathlib import Path
 
+import pandas as pd
+
 from validation.inference_cleanup.import_snapshot import CurrentImports
 
 
@@ -50,11 +52,18 @@ def load():
         modules[name] = module
     old = modules["_distance_inference"]
 
+    def owned_frame(data):
+        # Restore the historical copy contract at the reference boundary.
+        # With pandas 2.2 and NumPy 2.4, the archived np.array(frame, copy=True)
+        # can alias the caller's frame. Keep archived bytes and arithmetic
+        # unchanged, but prevent joining from altering a later stage's input.
+        return data.copy(deep=True) if isinstance(data, pd.DataFrame) else data
+
     def nj(data, negative_edges="allow"):
-        return old.joining(data, negative_edges)
+        return old.joining(owned_frame(data), negative_edges)
 
     def bionj(data, negative_edges="allow"):
-        return old.joining(data, negative_edges, True)
+        return old.joining(owned_frame(data), negative_edges, True)
 
     modules["distance_fit"].distance_tree_diagnostics = modules[
         "distance_diagnostics"
