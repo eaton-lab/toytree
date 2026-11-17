@@ -1,0 +1,342 @@
+{
+  "toytree.MultiTree.reset_tree_styles": {
+    "action": "Pass explicit style options to each draw call; persistent tree styles are removed.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.ToyTree.style": {
+    "action": "Pass draw options explicitly; reusable style definitions live in toytree.core.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.annotate.add_axes_scale_bar": {
+    "action": "Use add_axes_scale_bar_to_tree or add_axes_scale_bar_to_mark; review arguments.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.annotate.add_edge_pie_charts": {
+    "action": "Use add_edge_pie_markers; review annotation arguments.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.annotate.add_node_pie_charts": {
+    "action": "Use add_node_pie_markers; review annotation arguments.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.annotate.add_tip_labels": {
+    "action": "Use add_tip_text; review offsets and style arguments.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.core.ToyTree.style": {
+    "action": "Pass draw options explicitly; reusable style definitions live in toytree.core.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.enum.get_num_labeled_trees": {
+    "action": "Use get_num_labeled_histories for the ranked count; unranked counts use get_num_bifurcating_trees.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.infer.get_consensus_features": {
+    "action": "Use consensus_features with explicit features/edge_features for summaries; conditional defaults to False.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.infer.get_consensus_tree": {
+    "action": "Use consensus_tree; lengths are split-matched means with summary metadata.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.infer.neighbor_joining_tree": {
+    "action": "Use matrix_to_nj; validate labels and finite symmetric input distances.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.infer.upgma_tree": {
+    "action": "Use matrix_to_upgma; review the ultrametric assumptions.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.layout.get_tip_labels_angles": {
+    "action": "No standalone public replacement; use layout objects or draw(tip_labels_angles=...).",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.network.parse_network_to_tree_and_admix": {
+    "action": "Use parse_network; review AdmixtureEvent results and probability-based parent selection.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.pcm.simulate_continuous_bm": {
+    "action": "Use simulate_continuous_trait(model=\"bm\", params=..., root_state=...); returns one trait as a Series.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.pcm.simulate_discrete_data": {
+    "action": "Use simulate_discrete_trait; review model/root_prior and output options.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.rtree.bdtree": {
+    "action": "Choose birth_death_conditioned_tree or birth_death_process; different conditioning/return contracts.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.rtree.coaltree": {
+    "action": "Use coalescent_tree; review population size, sampling, and units.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.rtree.rtree": {
+    "action": "Use random_topology with explicit model and label policy; no cross-version random-stream guarantee.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.SubStyle": {
+    "action": "Use toytree.core.SubStyle.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.SubStyle.copy": {
+    "action": "Use toytree.core.SubStyle. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.admixture_edges": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.copy": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.edge_align_style": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.edge_colors": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.edge_style": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.edge_type": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.edge_widths": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.height": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.layout": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_as_edge_data": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_colors": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_hover": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_labels": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_labels_style": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_markers": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_mask": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_sizes": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.node_style": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.padding": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.scale_bar": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.shrink": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.tip_labels": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.tip_labels_align": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.tip_labels_angles": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.tip_labels_colors": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.tip_labels_style": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.tree_style": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.use_edge_lengths": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.width": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.xbaseline": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.TreeStyle.ybaseline": {
+    "action": "Use toytree.core.TreeStyle; pass draw options rather than assigning tree.style. This member belonged to the removed namespace; check the new style schema rather than assuming all fields survive.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.check_arr": {
+    "action": "No supported public replacement; use validated drawing/annotation interfaces.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.get_base_tree_style_by_name": {
+    "action": "Use toytree.core.get_base_tree_style_by_name.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.get_color_mapped_feature": {
+    "action": "Use toytree.color.get_color_mapped_feature.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.get_color_mapped_values": {
+    "action": "Use toytree.color.get_color_mapped_values.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.get_range_mapped_feature": {
+    "action": "Use toytree.color.get_range_mapped_feature.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.get_range_mapped_values": {
+    "action": "Use toytree.color.get_range_mapped_values.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.substyle_dict_to_css_dict": {
+    "action": "No supported public replacement; use validated drawing/annotation interfaces.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.tree_style_to_css_dict": {
+    "action": "No supported public replacement; use validated drawing/annotation interfaces.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "toytree.style.validate_style": {
+    "action": "No supported public replacement; use validated drawing/annotation interfaces.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "tree.annotate.add_axes_scale_bar": {
+    "action": "Use add_axes_scale_bar_to_tree or add_axes_scale_bar_to_mark; review arguments.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "tree.annotate.add_edge_pie_charts": {
+    "action": "Use add_edge_pie_markers; review annotation arguments.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "tree.annotate.add_node_pie_charts": {
+    "action": "Use add_node_pie_markers; review annotation arguments.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "tree.annotate.add_tip_labels": {
+    "action": "Use add_tip_text; review offsets and style arguments.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "tree.pcm.simulate_continuous_bm": {
+    "action": "Use simulate_continuous_trait(model=\"bm\", params=..., root_state=...); returns one trait as a Series.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  },
+  "tree.pcm.simulate_discrete_data": {
+    "action": "Use simulate_discrete_trait; review model/root_prior and output options.",
+    "decision": "intentional_4.0_break",
+    "guide": "docs/pages/migration-4.0.md"
+  }
+}

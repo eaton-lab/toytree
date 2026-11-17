@@ -1,0 +1,186 @@
+"""Release identity, artifact, and publication boundaries."""
+
+import importlib.util
+import io
+import subprocess
+import tarfile
+import zipfile
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location(
+    "release_tools", ROOT / "scripts/release_tools.py"
+)
+release = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(release)
+
+
+@pytest.mark.parametrize(
+    "version,pre",
+    [
+        ("4.0.0a1", True),
+        ("4.0.0b2", True),
+        ("4.0.0rc1", True),
+        ("4.0.0", False),
+        ("4.1.2", False),
+    ],
+)
+@pytest.mark.parametrize("prefix", ["", "v"])
+def test_release_channel_is_derived_from_package_version(version, pre, prefix):
+    result = release.classify_tag(prefix + version, version)
+    assert result["prerelease"] is pre
+    assert result["publish_stable_docs"] is (not pre)
+
+
+@pytest.mark.parametrize(
+    "tag",
+    [
+        "4.0.0.dev1",
+        "v4.0.0.post1",
+        "4.0.0+local",
+        "4.0",
+        "4.0.0beta1",
+        "4.0.0a01",
+        "04.0.0",
+        "3.0.11",
+        "main",
+        "4.0.0\n",
+        "--help",
+    ],
+)
+def test_nonrelease_and_ambiguous_tags_are_rejected(tag):
+    with pytest.raises(ValueError):
+        release.classify_tag(tag, tag.removeprefix("v"))
+
+
+def test_mismatched_source_and_tag_is_rejected():
+    with pytest.raises(ValueError, match="does not match"):
+        release.classify_tag("4.0.0b1", "4.0.0.dev1")
+
+
+def test_tag_must_exist_and_point_to_clean_candidate(tmp_path):
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=tmp_path, check=True, capture_output=True, text=True
+        )
+
+    git("init")
+    git("config", "user.name", "Release test")
+    git("config", "user.email", "release-test@example.invalid")
+    package = tmp_path / "toytree"
+    package.mkdir()
+    init = package / "__init__.py"
+    init.write_text('__version__ = "4.0.0b1"\n')
+    git("add", "toytree")
+    git("commit", "-m", "fixture")
+    git("tag", "4.0.0b1")
+    assert release.validate_candidate(tmp_path, "4.0.0b1")["prerelease"]
+    init.write_text('__version__ = "4.0.0b1"\n# changed\n')
+    with pytest.raises(ValueError, match="modified"):
+        release.validate_candidate(tmp_path, "4.0.0b1")
+    git("add", "toytree")
+    git("commit", "-m", "different commit")
+    with pytest.raises(ValueError, match="does not match the requested tag"):
+        release.validate_candidate(tmp_path, "4.0.0b1")
+
+
+def artifacts(path, embedded="4.0.0b1", extra=None):
+    metadata = f"Name: toytree\nVersion: {embedded}\n".encode()
+    with zipfile.ZipFile(path / "toytree-4.0.0b1-py3-none-any.whl", "w") as z:
+        z.writestr("toytree-4.0.0b1.dist-info/METADATA", metadata)
+        z.writestr("toytree/__init__.py", '__version__ = "4.0.0b1"')
+        if extra:
+            z.writestr(extra, "generated")
+    with tarfile.open(path / "toytree-4.0.0b1.tar.gz", "w:gz") as t:
+        info = tarfile.TarInfo("toytree-4.0.0b1/PKG-INFO")
+        info.size = len(metadata)
+        t.addfile(info, io.BytesIO(metadata))
+
+
+def test_distribution_filenames_and_embedded_versions_must_match(tmp_path):
+    artifacts(tmp_path)
+    assert release.check_distributions(tmp_path, "4.0.0b1")["version"] == "4.0.0b1"
+    artifacts(tmp_path, embedded="4.0.0")
+    with pytest.raises(ValueError, match="Embedded"):
+        release.check_distributions(tmp_path, "4.0.0b1")
+
+
+def test_generated_site_cannot_enter_wheel(tmp_path):
+    artifacts(tmp_path, extra="site/index.html")
+    with pytest.raises(ValueError, match="Unexpected wheel content"):
+        release.check_distributions(tmp_path, "4.0.0b1")
+
+
+def workflow(name):
+    # BaseLoader preserves the Actions 'on' key instead of YAML 1.1 boolean True.
+    return yaml.load(
+        (ROOT / ".github/workflows" / name).read_text(), Loader=yaml.BaseLoader
+    )
+
+
+def test_no_automatic_publish_path_remains():
+    release_flow = workflow("release.yml")
+    assert (
+        release_flow["on"]["workflow_dispatch"]["inputs"]["publish"]["default"]
+        == "false"
+    )
+    publish = release_flow["jobs"]["publish"]
+    assert set(publish["needs"]) == {"candidate", "checks"}
+    assert "github.event_name == 'workflow_dispatch'" in publish["if"]
+    assert "inputs.publish == true" in publish["if"]
+    assert "vars.TOYTREE_PUBLISH_ENABLED == 'true'" in publish["if"]
+    assert publish["environment"] == "pypi"
+    assert (
+        release_flow["jobs"]["checks"]["with"]["ref"]
+        == "${{ needs.candidate.outputs.commit }}"
+    )
+    for name in ("pypi-publish.yml", "tag-to-release.yml", "mkdocs.yml", "demo.yml"):
+        assert not (ROOT / ".github/workflows" / name).exists()
+
+
+def test_prerelease_cannot_replace_stable_documentation():
+    flow = workflow("release.yml")
+    docs = flow["jobs"]["stable-docs"]
+    assert docs["needs"] == ["candidate", "publish"]
+    assert docs["if"] == "needs.candidate.outputs.publish_stable_docs == 'true'"
+    steps = flow["jobs"]["publish"]["steps"]
+    command = next(s["run"] for s in steps if "--prerelease" in s.get("run", ""))
+    assert "--prerelease --latest=false" in command
+    assert all("python -m build" not in s.get("run", "") for s in steps)
+    recheck = next(s for s in steps if "Reject a tag" in s.get("name", ""))
+    publisher = next(s for s in steps if s.get("uses", "").startswith("pypa/"))
+    assert steps.index(recheck) < steps.index(publisher)
+    assert recheck["env"]["RELEASE_COMMIT"] == "${{ needs.candidate.outputs.commit }}"
+
+
+def test_checks_are_serial_and_use_the_requested_revision():
+    flow = workflow("checks.yml")
+    jobs = flow["jobs"]
+    assert jobs["tests"]["strategy"]["max-parallel"] == "1"
+    assert jobs["reference-replay"]["needs"] == "tests"
+    assert jobs["bayesian"]["needs"] == "reference-replay"
+    assert jobs["docs"]["needs"] == "bayesian"
+    assert jobs["distributions"]["needs"] == "docs"
+    for job in jobs.values():
+        checkout = next(
+            s for s in job["steps"] if s.get("uses", "").startswith("actions/checkout@")
+        )
+        assert checkout["with"]["ref"] == "${{ inputs.ref }}"
+    assert workflow("ci.yml")["concurrency"] == workflow("release.yml")["concurrency"]
+    assert flow["permissions"] == {"contents": "read"}
+
+
+def test_exact_replay_requires_recorded_numerical_environment():
+    job = workflow("checks.yml")["jobs"]["reference-replay"]
+    assert job["env"]["TOYTREE_REQUIRE_FROZEN_REPLAY"] == "1"
+    setup = next(
+        s for s in job["steps"] if s.get("uses", "").startswith("actions/setup-python@")
+    )
+    assert setup["with"]["python-version"] == "3.12.4"
+    assert any("requirements-replay-ci.txt" in s.get("run", "") for s in job["steps"])
+    assert any(
+        "default_matches_pre_refactor_draws" in s.get("run", "") for s in job["steps"]
+    )

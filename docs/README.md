@@ -62,11 +62,14 @@ access to OpenTree and TimeTree; their live results can change as those services
 are updated. Explicitly labeled synthetic troubleshooting examples are the
 exception, not replacements for executing the live examples.
 
-The GitHub Pages action builds the tutorials from committed Markdown and generates
+The reusable CI/release workflow builds tutorials from committed Markdown and generates
 the API reference from public exports and source docstrings. It does not
 execute notebooks or regenerate paired pages: notebook execution can be slow,
 may require optional scientific dependencies, and should be reviewed as a
-normal source diff before publication.
+normal source diff before publication. Tag pushes validate candidates without
+publishing. Prerelease docs remain downloadable build artifacts; only an explicitly
+approved final release can deploy to the stable site. See
+[release preparation](../.github/RELEASING.md) for the publication gates.
 
 For inference notebook drawings, follow the manually curated examples in
 `docs/src/drawing-basics.ipynb`, `anno-add-tip-text.ipynb`,

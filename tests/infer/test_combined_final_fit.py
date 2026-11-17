@@ -1,8 +1,10 @@
 """A combined final fit must never expose an uncertified exploratory tree."""
 
 import warnings
+
 import numpy as np
 import pytest
+
 import toytree
 from toytree.utils import ToytreeError
 
@@ -20,7 +22,9 @@ def dataset():
 
 def run(tree, alignment, model, **kwargs):
     pytest.importorskip("numba")
-    from toytree.infer.src.search.sequence_joint_search import search_sequence_tree_joint
+    from toytree.infer.src.search.sequence_joint_search import (
+        search_sequence_tree_joint,
+    )
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
@@ -49,6 +53,7 @@ def checked(result, alignment):
 
 
 def test_combined_fit_avoids_fixed_refit_and_preserves_inputs(monkeypatch):
+    pytest.importorskip("numba")
     from toytree.infer.src.search import _sequence_fast_search as fast
     from toytree.infer.src.search import sequence_joint_search as joint
 

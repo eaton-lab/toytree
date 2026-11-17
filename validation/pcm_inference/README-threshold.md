@@ -134,7 +134,14 @@ These pins are for reference replay, not restrictions on ToyTree users.
 Frozen draws are checked with exact equality, including the retained cutpoints;
 fixtures are not regenerated to accommodate a different dependency environment.
 Newer numerical libraries can differ by a few floating-point ulps even with the
-same RNG streams. A mismatch now reports both environments. Same-environment
+same RNG streams. The frozen-draw tests skip explicitly outside their recorded
+Python/NumPy/SciPy environment; they run with exact equality in the dedicated
+CI replay job. `TOYTREE_REQUIRE_FROZEN_REPLAY=1` makes an environment mismatch
+fail that job rather than silently skip. Its
+[dependency file](requirements-replay-ci.txt) uses historical Toyplot solely to
+load the current source with NumPy 1.26; it is not a supported 4.0 installation
+environment. Modern installation checks retain the package's declared requirements.
+Same-environment
 serial/parallel/checkpoint/resume tests remain exact in every environment.
 This distinction does not relax metadata write/parse guarantees: serialization
 must preserve the values actually produced, regardless of numerical versions.

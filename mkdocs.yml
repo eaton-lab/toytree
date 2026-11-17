@@ -1,7 +1,7 @@
 site_name: toytree documentation
 site_url: https://eaton-lab.org/toytree
 repo_url: https://github.com/eaton-lab/toytree
-edit_uri: edit/master/docs/pages/
+edit_uri: edit/main/docs/pages/
 docs_dir: docs/pages
 
 theme:
@@ -40,6 +40,7 @@ nav:
   - Getting started:
       - Home: index.md
       - Installation: installation.md
+      - Migrating to 4.0: migration-4.0.md
       - Change log: change_log.md
       - Contribute: contribute.md
       - Citation: citation.md

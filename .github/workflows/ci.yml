@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, "fix/**", "codex/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with release preparation: no concurrent workflow workloads.
+concurrency:
+  group: toytree-validation-publication
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+    with:
+      ref: ${{ github.sha }}

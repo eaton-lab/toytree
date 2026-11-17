@@ -1,0 +1,11 @@
+# Historical RNG replay only, using current source without installing ToyTree.
+# Python 3.12.4 and numerical pins match threshold_gibbs_v1.json exactly.
+# Modern package-installation and numerical validation have separate CI jobs.
+-r requirements-replay.txt
+pandas==2.2.2
+toyplot==2.0.0
+statsmodels==0.14.4
+loguru
+requests
+wcwidth>=0.2.13
+pytest>=7,<10

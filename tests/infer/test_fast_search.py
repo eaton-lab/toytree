@@ -6,7 +6,10 @@ import numpy as np
 import pytest
 
 import toytree
-from toytree.infer.src._shared._sequence_search_config import SearchConfig, search_configuration
+from toytree.infer.src._shared._sequence_search_config import (
+    SearchConfig,
+    search_configuration,
+)
 from toytree.utils import ToytreeError
 
 CONFIG = SearchConfig(
@@ -57,6 +60,7 @@ def test_fast_search_certified_and_unchanged():
 
 def test_final_failure_returns_checkpoint(monkeypatch):
     """An uncertified exploratory endpoint never escapes as the search result."""
+    pytest.importorskip("numba")
     from toytree.infer.src.search import _sequence_fast_search as module
 
     original = module.fit_sequence_tree
@@ -97,6 +101,7 @@ def test_refit_budget_reserved(budget):
 
 def test_public_fixed_and_joint_routing():
     """Public fast calls retain certified return types and scoped configuration."""
+    pytest.importorskip("numba")
     tree, alignment = dataset()
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
@@ -168,6 +173,7 @@ def test_driver_forwards_batch_compatibility(monkeypatch):
 
 def test_outer_workflows_forward_mode():
     """Multi-start, perturbation, workflow, and bootstrap retain requested policy."""
+    pytest.importorskip("numba")
     tree, alignment = dataset()
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -233,6 +239,7 @@ def test_exploration_buffers_released_before_final_fit(monkeypatch):
     """Final certification owns a tree, not the previous large likelihood caches."""
     import weakref
 
+    pytest.importorskip("numba")
     from toytree.infer.src.search import _sequence_fast_search as module
 
     contexts, caches, sweeps = [], [], []
@@ -273,6 +280,7 @@ def test_exploration_buffers_released_before_final_fit(monkeypatch):
 
 def test_no_sweep_workspace_without_accepted_move(monkeypatch):
     """An empty improving-neighbor set does not allocate global sweep buffers."""
+    pytest.importorskip("numba")
     from toytree.infer.src.search import _sequence_fast_search as module
 
     def unchanged(local, upper, incumbent):

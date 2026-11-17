@@ -53,10 +53,14 @@ dev = [
     "ruff",
     "pytest",
     "pytest-cov",
+    "packaging",
+    "pyyaml>=6",
 ]
 test = [
     "pytest",
     "pytest-cov",
+    "packaging",
+    "pyyaml>=6",
 ]
 docs = [
     "jupyter",

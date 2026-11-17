@@ -8,7 +8,20 @@ import pytest
 from validation.fast_search.benchmark_snapshot import prepare_snapshot
 
 
-def test_source_bound_cache(tmp_path, monkeypatch):
+@pytest.fixture(autouse=True)
+def numerical_versions(monkeypatch):
+    """Snapshot bookkeeping does not need to import or compile an accelerator."""
+    versions = {
+        name: f"test-{name}-1" for name in ("numpy", "scipy", "numba", "llvmlite")
+    }
+    monkeypatch.setattr(
+        "validation.fast_search.benchmark_snapshot.importlib.metadata.version",
+        versions.__getitem__,
+    )
+    return versions
+
+
+def test_source_bound_cache(tmp_path, monkeypatch, numerical_versions):
     """Source and configuration changes cannot reuse an existing snapshot."""
     monkeypatch.chdir(tmp_path)
     source = Path("toytree/infer/helper.py")
@@ -38,6 +51,9 @@ def test_source_bound_cache(tmp_path, monkeypatch):
     assert prepare_snapshot(Path("fresh"), settings) != cache
     with pytest.raises(ValueError, match="snapshot changed"):
         prepare_snapshot(Path("fresh"), {**settings, "repetitions": 1})
+    numerical_versions["numba"] = "test-numba-2"
+    with pytest.raises(ValueError, match="snapshot changed"):
+        prepare_snapshot(Path("fresh"), settings)
 
 
 def test_refuse_unsnapshotted_results(tmp_path, monkeypatch):

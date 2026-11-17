@@ -3,6 +3,7 @@
 
 import io
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -199,7 +200,13 @@ def test_every_help_example_executes(tmp_path):
         for line in get_parser_relabel().format_help().splitlines()
         if line.startswith("$ ")
     ]
-    executable = str(Path(sys.executable).with_name("toytree"))
+    # Execute the current checkout even when this test environment has no
+    # installed console script. Installed entrypoints have separate wheel tests.
+    executable = shlex.join([sys.executable, "-m", "toytree.cli.main"])
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.pathsep.join(
+        filter(None, [str(Path(__file__).resolve().parents[2]), env.get("PYTHONPATH")])
+    )
     for example in examples:
         result = subprocess.run(
             [
@@ -207,11 +214,12 @@ def test_every_help_example_executes(tmp_path):
                 "-o",
                 "pipefail",
                 "-c",
-                example.replace("toytree ", shlex.quote(executable) + " "),
+                example.replace("toytree ", executable + " "),
             ],
             cwd=tmp_path,
             capture_output=True,
             text=True,
+            env=env,
         )
         assert result.returncode == 0, (example, result.stderr)
         if result.stdout:

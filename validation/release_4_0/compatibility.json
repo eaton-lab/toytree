@@ -1,0 +1,6511 @@
+{
+  "added": [
+    "toytree.AdmixtureEvent",
+    "toytree.AdmixtureEvent.dst",
+    "toytree.AdmixtureEvent.dst_dist",
+    "toytree.AdmixtureEvent.meta",
+    "toytree.AdmixtureEvent.src",
+    "toytree.AdmixtureEvent.src_dist",
+    "toytree.AdmixtureEvent.style",
+    "toytree.Alignment",
+    "toytree.Alignment.descriptions",
+    "toytree.Alignment.from_string",
+    "toytree.Alignment.get_sequence",
+    "toytree.Alignment.iter_sequences",
+    "toytree.Alignment.names",
+    "toytree.Alignment.nbytes",
+    "toytree.Alignment.nseqs",
+    "toytree.Alignment.nsites",
+    "toytree.Alignment.select_sites",
+    "toytree.Alignment.select_taxa",
+    "toytree.Alignment.shape",
+    "toytree.Alignment.to_dataframe",
+    "toytree.Alignment.to_dict",
+    "toytree.Alignment.to_numpy",
+    "toytree.Alignment.write",
+    "toytree.ToyTree.feature_metadata",
+    "toytree.ToyTree.get_ascii",
+    "toytree.ToyTree.get_tip_mask",
+    "toytree.ToyTree.view",
+    "toytree.ToytreeError",
+    "toytree.annotate.add_axes_scale_bar_to_mark",
+    "toytree.annotate.add_axes_scale_bar_to_tree",
+    "toytree.annotate.add_color_scale",
+    "toytree.annotate.add_color_scale_from_annotation_marker",
+    "toytree.annotate.add_edge_pie_markers",
+    "toytree.annotate.add_edge_stochastic_map",
+    "toytree.annotate.add_edges",
+    "toytree.annotate.add_legend",
+    "toytree.annotate.add_legend_from_annotation_marker",
+    "toytree.annotate.add_node_pie_markers",
+    "toytree.annotate.add_tip_bars",
+    "toytree.annotate.add_tip_paths",
+    "toytree.annotate.add_tip_text",
+    "toytree.annotate.add_tip_tiles",
+    "toytree.annotate.get_toytree_scale_cartesian",
+    "toytree.color.ToyColor.rgb_css",
+    "toytree.core.Alignment",
+    "toytree.core.Alignment.descriptions",
+    "toytree.core.Alignment.from_string",
+    "toytree.core.Alignment.get_sequence",
+    "toytree.core.Alignment.iter_sequences",
+    "toytree.core.Alignment.names",
+    "toytree.core.Alignment.nbytes",
+    "toytree.core.Alignment.nseqs",
+    "toytree.core.Alignment.nsites",
+    "toytree.core.Alignment.select_sites",
+    "toytree.core.Alignment.select_taxa",
+    "toytree.core.Alignment.shape",
+    "toytree.core.Alignment.to_dataframe",
+    "toytree.core.Alignment.to_dict",
+    "toytree.core.Alignment.to_numpy",
+    "toytree.core.Alignment.write",
+    "toytree.core.SubStyle",
+    "toytree.core.SubStyle.copy",
+    "toytree.core.ToyTree.feature_metadata",
+    "toytree.core.ToyTree.get_ascii",
+    "toytree.core.ToyTree.get_tip_mask",
+    "toytree.core.ToyTree.view",
+    "toytree.core.TreeStyle",
+    "toytree.core.TreeStyle.admixture_edges",
+    "toytree.core.TreeStyle.copy",
+    "toytree.core.TreeStyle.edge_align_style",
+    "toytree.core.TreeStyle.edge_colors",
+    "toytree.core.TreeStyle.edge_labels",
+    "toytree.core.TreeStyle.edge_labels_style",
+    "toytree.core.TreeStyle.edge_mask",
+    "toytree.core.TreeStyle.edge_style",
+    "toytree.core.TreeStyle.edge_type",
+    "toytree.core.TreeStyle.edge_widths",
+    "toytree.core.TreeStyle.height",
+    "toytree.core.TreeStyle.layout",
+    "toytree.core.TreeStyle.node_colors",
+    "toytree.core.TreeStyle.node_hover",
+    "toytree.core.TreeStyle.node_labels",
+    "toytree.core.TreeStyle.node_labels_style",
+    "toytree.core.TreeStyle.node_markers",
+    "toytree.core.TreeStyle.node_mask",
+    "toytree.core.TreeStyle.node_sizes",
+    "toytree.core.TreeStyle.node_style",
+    "toytree.core.TreeStyle.padding",
+    "toytree.core.TreeStyle.root_stem",
+    "toytree.core.TreeStyle.scale_bar",
+    "toytree.core.TreeStyle.tip_labels",
+    "toytree.core.TreeStyle.tip_labels_align",
+    "toytree.core.TreeStyle.tip_labels_angles",
+    "toytree.core.TreeStyle.tip_labels_colors",
+    "toytree.core.TreeStyle.tip_labels_style",
+    "toytree.core.TreeStyle.tree_style",
+    "toytree.core.TreeStyle.use_edge_lengths",
+    "toytree.core.TreeStyle.width",
+    "toytree.core.TreeStyle.xbaseline",
+    "toytree.core.TreeStyle.ybaseline",
+    "toytree.core.get_base_tree_style_by_name",
+    "toytree.data.get_color_mapped_feature",
+    "toytree.data.get_color_mapped_values",
+    "toytree.data.get_range_mapped_feature",
+    "toytree.data.get_range_mapped_values",
+    "toytree.data.get_tip_data",
+    "toytree.data.load_data",
+    "toytree.data.relabel",
+    "toytree.data.set_node_data_from_dataframe",
+    "toytree.distance.get_treedist_kf_branch_score",
+    "toytree.distance.get_treedist_quartet",
+    "toytree.drawing.ToyTreeMark.edge_mask",
+    "toytree.drawing.ToyTreeMark.get_companion_scale_spec",
+    "toytree.drawing.ToyTreeMark.get_edge_label_data",
+    "toytree.drawing.ToyTreeMark.get_edge_label_style",
+    "toytree.drawing.TreeDomainMark",
+    "toytree.drawing.TreeDomainMark.domain",
+    "toytree.drawing.TreeDomainMark.extents",
+    "toytree.drawing.TreeDomainMark.layout",
+    "toytree.drawing.TreeDomainMark.ntable",
+    "toytree.enum.get_num_labeled_histories",
+    "toytree.enum.get_num_labeled_partitions",
+    "toytree.enum.get_num_multifurcating_trees",
+    "toytree.enum.get_num_unlabeled_histories",
+    "toytree.external.generax_optimize",
+    "toytree.external.ipcoal_sim_trees",
+    "toytree.external.raxml_ng_infer",
+    "toytree.infer.NucleotideModel",
+    "toytree.infer.NucleotideModel.base_frequencies",
+    "toytree.infer.NucleotideModel.exchangeabilities",
+    "toytree.infer.NucleotideModel.name",
+    "toytree.infer.NucleotideModel.q_matrix",
+    "toytree.infer.NucleotideModel.transition_matrix",
+    "toytree.infer.SiteRateMixture",
+    "toytree.infer.SiteRateMixture.alpha",
+    "toytree.infer.SiteRateMixture.discrete_gamma",
+    "toytree.infer.SiteRateMixture.rates",
+    "toytree.infer.SiteRateMixture.weights",
+    "toytree.infer.bootstrap_distance_tree",
+    "toytree.infer.bootstrap_likelihood_tree",
+    "toytree.infer.compare_sequence_models",
+    "toytree.infer.consensus_features",
+    "toytree.infer.consensus_tree",
+    "toytree.infer.distance_tree_diagnostics",
+    "toytree.infer.fit_distance_tree",
+    "toytree.infer.fit_sequence_tree",
+    "toytree.infer.get_mrp_matrix",
+    "toytree.infer.infer_distance_tree",
+    "toytree.infer.infer_likelihood_tree",
+    "toytree.infer.matrix_to_bionj",
+    "toytree.infer.matrix_to_nj",
+    "toytree.infer.matrix_to_upgma",
+    "toytree.infer.mrp_supertree",
+    "toytree.infer.profile_sequence_tree_alpha",
+    "toytree.infer.search_sequence_tree",
+    "toytree.infer.search_sequence_tree_joint",
+    "toytree.infer.search_sequence_tree_multistart",
+    "toytree.infer.search_sequence_tree_perturb",
+    "toytree.infer.sequence_distance_matrix",
+    "toytree.infer.sequence_distance_matrix_ml",
+    "toytree.infer.sequence_tree_loglikelihood",
+    "toytree.io.read_alignment",
+    "toytree.mod.edges_make_ultrametric",
+    "toytree.mod.edges_make_ultrametric_clock",
+    "toytree.mod.edges_make_ultrametric_correlated",
+    "toytree.mod.edges_make_ultrametric_discrete",
+    "toytree.mod.edges_make_ultrametric_relaxed",
+    "toytree.mod.edges_make_ultrametric_uncorrelated_lognormal",
+    "toytree.mod.iter_nni_n",
+    "toytree.mod.iter_spr_n",
+    "toytree.mod.move_nni",
+    "toytree.mod.move_nni_n",
+    "toytree.mod.move_spr",
+    "toytree.mod.move_spr_n",
+    "toytree.mod.resolve_node",
+    "toytree.mod.root_on_minimal_dlc",
+    "toytree.network.AdmixtureEvent",
+    "toytree.network.AdmixtureEvent.dst",
+    "toytree.network.AdmixtureEvent.dst_dist",
+    "toytree.network.AdmixtureEvent.meta",
+    "toytree.network.AdmixtureEvent.src",
+    "toytree.network.AdmixtureEvent.src_dist",
+    "toytree.network.AdmixtureEvent.style",
+    "toytree.network.parse_network",
+    "toytree.otol.FLEX_QUERY",
+    "toytree.otol.TAXON_QUERY",
+    "toytree.otol.apply_timetree_node_ages",
+    "toytree.otol.configure_client",
+    "toytree.otol.configure_timetree_client",
+    "toytree.otol.fetch_json_induced_subtree",
+    "toytree.otol.fetch_json_match_names",
+    "toytree.otol.fetch_json_mrca",
+    "toytree.otol.fetch_json_node_info",
+    "toytree.otol.fetch_json_studies_by_author",
+    "toytree.otol.fetch_json_studies_by_doi",
+    "toytree.otol.fetch_json_studies_by_taxa",
+    "toytree.otol.fetch_json_subtree",
+    "toytree.otol.fetch_json_taxon_info",
+    "toytree.otol.fetch_json_taxonomy_about",
+    "toytree.otol.fetch_json_timetree_mrca",
+    "toytree.otol.fetch_json_timetree_pairwise",
+    "toytree.otol.fetch_newick_induced_tree_otol",
+    "toytree.otol.fetch_newick_subtree_from_taxonomy",
+    "toytree.otol.fetch_tree_from_synthesis",
+    "toytree.otol.fetch_tree_from_taxonomy",
+    "toytree.otol.get_timetree_node_ages",
+    "toytree.otol.reset_client",
+    "toytree.otol.reset_timetree_client",
+    "toytree.otol.resolve_taxonomic_names",
+    "toytree.pcm.PCMContinuousMLFitResult",
+    "toytree.pcm.PCMContinuousMLFitResult.alpha",
+    "toytree.pcm.PCMContinuousMLFitResult.boundary",
+    "toytree.pcm.PCMContinuousMLFitResult.converged",
+    "toytree.pcm.PCMContinuousMLFitResult.log_likelihood",
+    "toytree.pcm.PCMContinuousMLFitResult.model",
+    "toytree.pcm.PCMContinuousMLFitResult.mu",
+    "toytree.pcm.PCMContinuousMLFitResult.nobs",
+    "toytree.pcm.PCMContinuousMLFitResult.nparams",
+    "toytree.pcm.PCMContinuousMLFitResult.optimizer_message",
+    "toytree.pcm.PCMContinuousMLFitResult.r",
+    "toytree.pcm.PCMContinuousMLFitResult.sigma2",
+    "toytree.pcm.PCMContinuousMLModelFit",
+    "toytree.pcm.PCMContinuousMLModelFit.bounds_alpha",
+    "toytree.pcm.PCMContinuousMLModelFit.bounds_r",
+    "toytree.pcm.PCMContinuousMLModelFit.fit_all",
+    "toytree.pcm.PCMContinuousMLModelFit.fit_one",
+    "toytree.pcm.PCMContinuousMLModelFit.nobs",
+    "toytree.pcm.PCMContinuousMLModelFit.root_idx",
+    "toytree.pcm.PCMContinuousMLModelFit.series",
+    "toytree.pcm.PCMContinuousMLModelFit.shared_all",
+    "toytree.pcm.PCMContinuousMLModelFit.shared_tips",
+    "toytree.pcm.PCMContinuousMLModelFit.t_all",
+    "toytree.pcm.PCMContinuousMLModelFit.t_tips",
+    "toytree.pcm.PCMContinuousMLModelFit.tip_values",
+    "toytree.pcm.PCMContinuousMLModelFit.trait_name",
+    "toytree.pcm.PCMContinuousMLModelFit.tree",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.boundary",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.bounds_alpha",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.converged",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.data_fingerprint",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.mean_design_condition",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.mean_design_rank",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.nobs",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.optimizer_message",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.optimizer_nfev",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.optimizer_nit",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.optimizer_starts",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.parameter_table",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.process_model",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.regime_labels",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.root_regime",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.root_state",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.root_state_input",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.shared",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.simulation_optimum",
+    "toytree.pcm.PCMContinuousRegimeMLFitResult.simulation_params",
+    "toytree.pcm.PCMCurvePGLSResult",
+    "toytree.pcm.PCMCurvePGLSResult.compare",
+    "toytree.pcm.PCMCurvePGLSResult.compare_linear",
+    "toytree.pcm.PCMCurvePGLSResult.complete",
+    "toytree.pcm.PCMCurvePGLSResult.cutoff",
+    "toytree.pcm.PCMCurvePGLSResult.diagnostics",
+    "toytree.pcm.PCMCurvePGLSResult.fittedvalues",
+    "toytree.pcm.PCMCurvePGLSResult.linear_fit",
+    "toytree.pcm.PCMCurvePGLSResult.params",
+    "toytree.pcm.PCMCurvePGLSResult.profile",
+    "toytree.pcm.PCMCurvePGLSResult.sigma",
+    "toytree.pcm.PCMCurvePGLSResult.specification",
+    "toytree.pcm.PCMCurvePGLSResult.threshold_interval",
+    "toytree.pcm.PCMCurvePGLSResult.width",
+    "toytree.pcm.PCMDiscreteCTMCFitResult",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.boundary",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.converged",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.fixed_rates",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.log_likelihood",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.model",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.nobs",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.nparams",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.nstates",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.optimizer_message",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.optimizer_nfev",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.optimizer_nit",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.qmatrix",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.root_prior",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.state_frequencies",
+    "toytree.pcm.PCMDiscreteCTMCFitResult.state_labels",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.boundary",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.bounds_rates",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.compound_states",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.converged",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.data_fingerprint",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.fixed_rates",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.nobs",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.nobserved_by_trait",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.optimizer_message",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.optimizer_nfev",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.optimizer_nit",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.optimizer_starts",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.parameter_table",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.qmatrix",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.root_prior",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.root_prior_specification",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.simulation_params",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.state_labels",
+    "toytree.pcm.PCMDiscreteCorrelatedCTMCFitResult.trait_names",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.boundary",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.bounds_rates",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.compound_states",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.converged",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.data_fingerprint",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.fixed_rates",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.hidden_labels",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.hidden_model",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.nhidden",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.nobs",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.nstates",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.optimizer_message",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.optimizer_nfev",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.optimizer_nit",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.optimizer_starts",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.qmatrix",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.rate_model",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.root_prior",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.root_prior_specification",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.simulation_params",
+    "toytree.pcm.PCMDiscreteHiddenCTMCFitResult.state_labels",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.alpha_draws",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.alpha_input",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.chain_diagnostics",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.chain_seeds",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.complete",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.converged",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.data_fingerprint",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.diagnostics",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.execution_provenance",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.get_liability_draws",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.group_liability_draws",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.identifiability",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.liability_draws",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.liability_summary",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.model",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.nobs",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.nobserved_groups",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.node_groups",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.optimum_draws",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.optimum_input",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.parameter_summary",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.prior_version",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.priors",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.probability_diagnostics",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.process_draws",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.regime_codes",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.regime_labels",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.regime_supplied",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.root_draws",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.root_group",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.root_model",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.root_state",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.run_history",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.sample_steps",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.sampler_message",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.sampler_settings",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.state_labels",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.stopping_reason",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.storage_path",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.summary",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.threshold_draws",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.thresholds_input",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.time_scale",
+    "toytree.pcm.PCMDiscreteThresholdMCMCFitResult.trait_name",
+    "toytree.pcm.PCMModelResult",
+    "toytree.pcm.PCMModelResult.log_likelihood",
+    "toytree.pcm.PCMModelResult.model",
+    "toytree.pcm.PCMModelResult.nparams",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.A",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.R",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.boundary",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.bounds_alpha",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.converged",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.correlation",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.data_fingerprint",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.diffusion_rank",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.mean_design_condition",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.mean_design_rank",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.nobs",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.optimizer_message",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.optimizer_nfev",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.optimizer_nit",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.optimizer_starts",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.optimum_states",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.process_model",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.root_states",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.root_states_input",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.selection",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.simulation_optimum",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.simulation_params",
+    "toytree.pcm.PCMMultivariateContinuousMLFitResult.trait_names",
+    "toytree.pcm.PCMMultivariatePGLSResult",
+    "toytree.pcm.PCMMultivariatePGLSResult.bse",
+    "toytree.pcm.PCMMultivariatePGLSResult.conf_int",
+    "toytree.pcm.PCMMultivariatePGLSResult.converged",
+    "toytree.pcm.PCMMultivariatePGLSResult.design_columns",
+    "toytree.pcm.PCMMultivariatePGLSResult.df_resid",
+    "toytree.pcm.PCMMultivariatePGLSResult.diagnostics",
+    "toytree.pcm.PCMMultivariatePGLSResult.dropped_tips",
+    "toytree.pcm.PCMMultivariatePGLSResult.fittedvalues",
+    "toytree.pcm.PCMMultivariatePGLSResult.lambda_",
+    "toytree.pcm.PCMMultivariatePGLSResult.lambda_bounds",
+    "toytree.pcm.PCMMultivariatePGLSResult.lambda_optimized",
+    "toytree.pcm.PCMMultivariatePGLSResult.log_likelihood",
+    "toytree.pcm.PCMMultivariatePGLSResult.nobs",
+    "toytree.pcm.PCMMultivariatePGLSResult.normalization_height",
+    "toytree.pcm.PCMMultivariatePGLSResult.nparams",
+    "toytree.pcm.PCMMultivariatePGLSResult.objective",
+    "toytree.pcm.PCMMultivariatePGLSResult.observation_covariances",
+    "toytree.pcm.PCMMultivariatePGLSResult.optimizer_message",
+    "toytree.pcm.PCMMultivariatePGLSResult.optimizer_records",
+    "toytree.pcm.PCMMultivariatePGLSResult.params",
+    "toytree.pcm.PCMMultivariatePGLSResult.resid",
+    "toytree.pcm.PCMMultivariatePGLSResult.response_names",
+    "toytree.pcm.PCMMultivariatePGLSResult.retained_tips",
+    "toytree.pcm.PCMMultivariatePGLSResult.sigma",
+    "toytree.pcm.PCMMultivariatePGLSResult.test_terms",
+    "toytree.pcm.PCMMultivariatePGLSResult.uncertainty",
+    "toytree.pcm.PCMMultivariatePGLSResult.vcov",
+    "toytree.pcm.PCMNonlinearCVResult",
+    "toytree.pcm.PCMNonlinearCVResult.differences",
+    "toytree.pcm.PCMNonlinearCVResult.failures",
+    "toytree.pcm.PCMNonlinearCVResult.fits",
+    "toytree.pcm.PCMNonlinearCVResult.predictions",
+    "toytree.pcm.PCMNonlinearCVResult.scores",
+    "toytree.pcm.PCMNonlinearCVResult.specification",
+    "toytree.pcm.PCMNonlinearHierarchicalResult",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.allocation_probabilities",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.complete",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.continue_sampling",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.converged",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.cutoff_equivalence",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.diagnostics",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.draws",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.failures",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.joint_jump_sign_probabilities",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.population_summary",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.retained_tips",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.save_checkpoint",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.seconds",
+    "toytree.pcm.PCMNonlinearHierarchicalResult.specification",
+    "toytree.pcm.PCMPGLMPruningModel",
+    "toytree.pcm.PCMPGLMPruningModel.X",
+    "toytree.pcm.PCMPGLMPruningModel.engine",
+    "toytree.pcm.PCMPGLMPruningModel.epsilon",
+    "toytree.pcm.PCMPGLMPruningModel.family",
+    "toytree.pcm.PCMPGLMPruningModel.firth",
+    "toytree.pcm.PCMPGLMPruningModel.fit",
+    "toytree.pcm.PCMPGLMPruningModel.fit_fixed_lambda",
+    "toytree.pcm.PCMPGLMPruningModel.link",
+    "toytree.pcm.PCMPGLMPruningModel.max_iter",
+    "toytree.pcm.PCMPGLMPruningModel.response_levels",
+    "toytree.pcm.PCMPGLMPruningModel.response_name",
+    "toytree.pcm.PCMPGLMPruningModel.spec",
+    "toytree.pcm.PCMPGLMPruningModel.tip_labels",
+    "toytree.pcm.PCMPGLMPruningModel.tol",
+    "toytree.pcm.PCMPGLMPruningModel.tree",
+    "toytree.pcm.PCMPGLMPruningModel.xmat",
+    "toytree.pcm.PCMPGLMPruningModel.y",
+    "toytree.pcm.PCMPGLMResult",
+    "toytree.pcm.PCMPGLMResult.bse",
+    "toytree.pcm.PCMPGLMResult.converged",
+    "toytree.pcm.PCMPGLMResult.design_columns",
+    "toytree.pcm.PCMPGLMResult.dispersion_estimated",
+    "toytree.pcm.PCMPGLMResult.dispersion_params",
+    "toytree.pcm.PCMPGLMResult.family",
+    "toytree.pcm.PCMPGLMResult.firth",
+    "toytree.pcm.PCMPGLMResult.fitted_mean",
+    "toytree.pcm.PCMPGLMResult.fitted_probabilities",
+    "toytree.pcm.PCMPGLMResult.fittedvalues",
+    "toytree.pcm.PCMPGLMResult.irls_iterations",
+    "toytree.pcm.PCMPGLMResult.lambda_",
+    "toytree.pcm.PCMPGLMResult.lambda_bounds",
+    "toytree.pcm.PCMPGLMResult.lambda_optimized",
+    "toytree.pcm.PCMPGLMResult.link",
+    "toytree.pcm.PCMPGLMResult.log_likelihood",
+    "toytree.pcm.PCMPGLMResult.nobs",
+    "toytree.pcm.PCMPGLMResult.optimizer_message",
+    "toytree.pcm.PCMPGLMResult.params",
+    "toytree.pcm.PCMPGLMResult.penalized_log_likelihood",
+    "toytree.pcm.PCMPGLMResult.resid_response",
+    "toytree.pcm.PCMPGLMResult.response_levels",
+    "toytree.pcm.PCMPGLMResult.response_name",
+    "toytree.pcm.PCMPGLMResult.response_transform",
+    "toytree.pcm.PCMPGLMResult.response_transform_applied",
+    "toytree.pcm.PCMPGLMResult.response_transform_n",
+    "toytree.pcm.PCMPGLMResult.vcov",
+    "toytree.pcm.PCMPGLSAnovaResult",
+    "toytree.pcm.PCMPGLSAnovaResult.bootstrap_failures",
+    "toytree.pcm.PCMPGLSAnovaResult.diagnostics",
+    "toytree.pcm.PCMPGLSAnovaResult.dropped_tips",
+    "toytree.pcm.PCMPGLSAnovaResult.formula",
+    "toytree.pcm.PCMPGLSAnovaResult.full_fit",
+    "toytree.pcm.PCMPGLSAnovaResult.null_statistics",
+    "toytree.pcm.PCMPGLSAnovaResult.reduced_fits",
+    "toytree.pcm.PCMPGLSAnovaResult.reduced_formula",
+    "toytree.pcm.PCMPGLSAnovaResult.retained_tips",
+    "toytree.pcm.PCMPGLSAnovaResult.table",
+    "toytree.pcm.PCMPGLSBayesianResult",
+    "toytree.pcm.PCMPGLSBayesianResult.complete",
+    "toytree.pcm.PCMPGLSBayesianResult.converged",
+    "toytree.pcm.PCMPGLSBayesianResult.design_columns",
+    "toytree.pcm.PCMPGLSBayesianResult.diagnostics",
+    "toytree.pcm.PCMPGLSBayesianResult.draws",
+    "toytree.pcm.PCMPGLSBayesianResult.dropped_tips",
+    "toytree.pcm.PCMPGLSBayesianResult.normalization_height",
+    "toytree.pcm.PCMPGLSBayesianResult.posterior_predictive",
+    "toytree.pcm.PCMPGLSBayesianResult.priors",
+    "toytree.pcm.PCMPGLSBayesianResult.retained_tips",
+    "toytree.pcm.PCMPGLSBayesianResult.sampler",
+    "toytree.pcm.PCMPGLSBayesianResult.summary",
+    "toytree.pcm.PCMPGLSHierarchicalResult",
+    "toytree.pcm.PCMPGLSHierarchicalResult.coefficient_summary",
+    "toytree.pcm.PCMPGLSHierarchicalResult.complete",
+    "toytree.pcm.PCMPGLSHierarchicalResult.converged",
+    "toytree.pcm.PCMPGLSHierarchicalResult.design_columns",
+    "toytree.pcm.PCMPGLSHierarchicalResult.diagnostics",
+    "toytree.pcm.PCMPGLSHierarchicalResult.draws",
+    "toytree.pcm.PCMPGLSHierarchicalResult.joint_sign_probability",
+    "toytree.pcm.PCMPGLSHierarchicalResult.latent_diagnostics",
+    "toytree.pcm.PCMPGLSHierarchicalResult.measurement_masks",
+    "toytree.pcm.PCMPGLSHierarchicalResult.model_spec",
+    "toytree.pcm.PCMPGLSHierarchicalResult.observation_counts",
+    "toytree.pcm.PCMPGLSHierarchicalResult.plant_predictive",
+    "toytree.pcm.PCMPGLSHierarchicalResult.population_draws",
+    "toytree.pcm.PCMPGLSHierarchicalResult.population_summary",
+    "toytree.pcm.PCMPGLSHierarchicalResult.priors",
+    "toytree.pcm.PCMPGLSHierarchicalResult.retained_tips",
+    "toytree.pcm.PCMPGLSHierarchicalResult.sampler",
+    "toytree.pcm.PCMPGLSHierarchicalResult.standardized_draws",
+    "toytree.pcm.PCMPGLSHierarchicalResult.unobserved_tips",
+    "toytree.pcm.PCMPGLSJointTestResult",
+    "toytree.pcm.PCMPGLSJointTestResult.columns",
+    "toytree.pcm.PCMPGLSJointTestResult.complete",
+    "toytree.pcm.PCMPGLSJointTestResult.mcse",
+    "toytree.pcm.PCMPGLSJointTestResult.method",
+    "toytree.pcm.PCMPGLSJointTestResult.pvalue",
+    "toytree.pcm.PCMPGLSJointTestResult.replicates",
+    "toytree.pcm.PCMPGLSJointTestResult.statistic",
+    "toytree.pcm.PCMPGLSPruningModel",
+    "toytree.pcm.PCMPGLSPruningModel.engine",
+    "toytree.pcm.PCMPGLSPruningModel.epsilon",
+    "toytree.pcm.PCMPGLSPruningModel.fit",
+    "toytree.pcm.PCMPGLSPruningModel.response_name",
+    "toytree.pcm.PCMPGLSPruningModel.tip_labels",
+    "toytree.pcm.PCMPGLSPruningModel.tree",
+    "toytree.pcm.PCMPGLSPruningModel.xmat",
+    "toytree.pcm.PCMPGLSPruningModel.ymat",
+    "toytree.pcm.PCMPGLSResult",
+    "toytree.pcm.PCMPGLSResult.bootstrap",
+    "toytree.pcm.PCMPGLSResult.bse",
+    "toytree.pcm.PCMPGLSResult.conf_int",
+    "toytree.pcm.PCMPGLSResult.converged",
+    "toytree.pcm.PCMPGLSResult.design_columns",
+    "toytree.pcm.PCMPGLSResult.df_resid",
+    "toytree.pcm.PCMPGLSResult.diagnostics",
+    "toytree.pcm.PCMPGLSResult.dropped_tips",
+    "toytree.pcm.PCMPGLSResult.fittedvalues",
+    "toytree.pcm.PCMPGLSResult.lambda_",
+    "toytree.pcm.PCMPGLSResult.lambda_bounds",
+    "toytree.pcm.PCMPGLSResult.lambda_optimized",
+    "toytree.pcm.PCMPGLSResult.log_likelihood",
+    "toytree.pcm.PCMPGLSResult.nobs",
+    "toytree.pcm.PCMPGLSResult.normalization_height",
+    "toytree.pcm.PCMPGLSResult.observation_variances",
+    "toytree.pcm.PCMPGLSResult.optimizer_message",
+    "toytree.pcm.PCMPGLSResult.params",
+    "toytree.pcm.PCMPGLSResult.resid",
+    "toytree.pcm.PCMPGLSResult.response_name",
+    "toytree.pcm.PCMPGLSResult.retained_tips",
+    "toytree.pcm.PCMPGLSResult.sigma2",
+    "toytree.pcm.PCMPGLSResult.sigma2_ml",
+    "toytree.pcm.PCMPGLSResult.uncertainty",
+    "toytree.pcm.PCMPGLSResult.vcov",
+    "toytree.pcm.PCMStochasticMapResult",
+    "toytree.pcm.PCMStochasticMapResult.dwell",
+    "toytree.pcm.PCMStochasticMapResult.dwell_stats",
+    "toytree.pcm.PCMStochasticMapResult.edge_dwell",
+    "toytree.pcm.PCMStochasticMapResult.edge_dwell_stats",
+    "toytree.pcm.PCMStochasticMapResult.edge_table",
+    "toytree.pcm.PCMStochasticMapResult.edge_transition_stats",
+    "toytree.pcm.PCMStochasticMapResult.edge_transitions",
+    "toytree.pcm.PCMStochasticMapResult.engine",
+    "toytree.pcm.PCMStochasticMapResult.events",
+    "toytree.pcm.PCMStochasticMapResult.model",
+    "toytree.pcm.PCMStochasticMapResult.node_state_probs",
+    "toytree.pcm.PCMStochasticMapResult.node_states",
+    "toytree.pcm.PCMStochasticMapResult.nreplicates",
+    "toytree.pcm.PCMStochasticMapResult.segments",
+    "toytree.pcm.PCMStochasticMapResult.state_labels",
+    "toytree.pcm.PCMStochasticMapResult.transition_probability",
+    "toytree.pcm.PCMStochasticMapResult.transition_stats",
+    "toytree.pcm.PCMStochasticMapResult.transitions",
+    "toytree.pcm.PCMThresholdBootstrapResult",
+    "toytree.pcm.PCMThresholdBootstrapResult.complete",
+    "toytree.pcm.PCMThresholdBootstrapResult.mc_interval",
+    "toytree.pcm.PCMThresholdBootstrapResult.mcse",
+    "toytree.pcm.PCMThresholdBootstrapResult.method",
+    "toytree.pcm.PCMThresholdBootstrapResult.partitions",
+    "toytree.pcm.PCMThresholdBootstrapResult.pvalue",
+    "toytree.pcm.PCMThresholdBootstrapResult.replicates",
+    "toytree.pcm.PCMThresholdBootstrapResult.statistic",
+    "toytree.pcm.PCMThresholdPGLSResult",
+    "toytree.pcm.PCMThresholdPGLSResult.best_partition",
+    "toytree.pcm.PCMThresholdPGLSResult.compare_linear",
+    "toytree.pcm.PCMThresholdPGLSResult.complete",
+    "toytree.pcm.PCMThresholdPGLSResult.cutoff",
+    "toytree.pcm.PCMThresholdPGLSResult.diagnostics",
+    "toytree.pcm.PCMThresholdPGLSResult.fittedvalues",
+    "toytree.pcm.PCMThresholdPGLSResult.groups",
+    "toytree.pcm.PCMThresholdPGLSResult.linear_fittedvalues",
+    "toytree.pcm.PCMThresholdPGLSResult.linear_params",
+    "toytree.pcm.PCMThresholdPGLSResult.model_comparison",
+    "toytree.pcm.PCMThresholdPGLSResult.optimizer_records",
+    "toytree.pcm.PCMThresholdPGLSResult.params",
+    "toytree.pcm.PCMThresholdPGLSResult.predictor",
+    "toytree.pcm.PCMThresholdPGLSResult.profile",
+    "toytree.pcm.PCMThresholdPGLSResult.retained_tips",
+    "toytree.pcm.PCMThresholdPGLSResult.sigma",
+    "toytree.pcm.PCMThresholdPGLSResult.statistic",
+    "toytree.pcm.PCMThresholdPGLSResult.threshold_interval",
+    "toytree.pcm.adjust_pgls_comparisons",
+    "toytree.pcm.aic_table",
+    "toytree.pcm.compare_pgls_shapes",
+    "toytree.pcm.consistency_and_retention_indices",
+    "toytree.pcm.cross_validate_pgls_nonlinear",
+    "toytree.pcm.fit_continuous_ml",
+    "toytree.pcm.fit_continuous_regime_ml",
+    "toytree.pcm.fit_discrete_correlated_ctmc",
+    "toytree.pcm.fit_discrete_ctmc",
+    "toytree.pcm.fit_discrete_hidden_ctmc",
+    "toytree.pcm.fit_discrete_threshold_mcmc",
+    "toytree.pcm.fit_multivariate_continuous_ml",
+    "toytree.pcm.infer_ancestral_states_continuous_ml",
+    "toytree.pcm.infer_ancestral_states_continuous_regime_ml",
+    "toytree.pcm.infer_ancestral_states_discrete_conjunctive",
+    "toytree.pcm.infer_ancestral_states_discrete_correlated_ctmc",
+    "toytree.pcm.infer_ancestral_states_discrete_ctmc",
+    "toytree.pcm.infer_ancestral_states_discrete_hidden_ctmc",
+    "toytree.pcm.infer_ancestral_states_discrete_threshold",
+    "toytree.pcm.infer_ancestral_states_multivariate_continuous_ml",
+    "toytree.pcm.infer_node_states_pgls",
+    "toytree.pcm.pglm",
+    "toytree.pcm.pgls",
+    "toytree.pcm.pgls_anova",
+    "toytree.pcm.pgls_bayesian",
+    "toytree.pcm.pgls_hierarchical",
+    "toytree.pcm.pgls_matrix",
+    "toytree.pcm.pgls_multivariate",
+    "toytree.pcm.pgls_nonlinear_hierarchical",
+    "toytree.pcm.pgls_sigmoid",
+    "toytree.pcm.pgls_threshold",
+    "toytree.pcm.resume_pgls_nonlinear",
+    "toytree.pcm.simulate_continuous_trait",
+    "toytree.pcm.simulate_discrete_correlated_trait",
+    "toytree.pcm.simulate_discrete_hidden_trait",
+    "toytree.pcm.simulate_discrete_threshold_trait",
+    "toytree.pcm.simulate_discrete_trait",
+    "toytree.pcm.simulate_multivariate_continuous_trait",
+    "toytree.pcm.simulate_pglm_trait",
+    "toytree.pcm.simulate_pgls_multivariate",
+    "toytree.pcm.simulate_pgls_trait",
+    "toytree.pcm.simulate_sequence_alignment",
+    "toytree.pcm.simulate_stochastic_map",
+    "toytree.rtree.BirthDeathProcessResult",
+    "toytree.rtree.BirthDeathProcessResult.attempted_events",
+    "toytree.rtree.BirthDeathProcessResult.births",
+    "toytree.rtree.BirthDeathProcessResult.complete_tree",
+    "toytree.rtree.BirthDeathProcessResult.deaths",
+    "toytree.rtree.BirthDeathProcessResult.elapsed_time",
+    "toytree.rtree.BirthDeathProcessResult.events",
+    "toytree.rtree.BirthDeathProcessResult.extant_tips",
+    "toytree.rtree.BirthDeathProcessResult.extinct_tips",
+    "toytree.rtree.BirthDeathProcessResult.reconstructed_tree",
+    "toytree.rtree.BirthDeathProcessResult.restarts",
+    "toytree.rtree.BirthDeathProcessResult.start",
+    "toytree.rtree.BirthDeathProcessResult.stop_reason",
+    "toytree.rtree.birth_death_conditioned_tree",
+    "toytree.rtree.birth_death_process",
+    "toytree.rtree.coalescent_tree",
+    "toytree.rtree.random_topology",
+    "toytree.rtree.simulate_branch_rates",
+    "tree.annotate.add_axes_scale_bar_to_mark",
+    "tree.annotate.add_axes_scale_bar_to_tree",
+    "tree.annotate.add_color_scale",
+    "tree.annotate.add_color_scale_from_annotation_marker",
+    "tree.annotate.add_edge_pie_markers",
+    "tree.annotate.add_edge_stochastic_map",
+    "tree.annotate.add_edges",
+    "tree.annotate.add_legend",
+    "tree.annotate.add_legend_from_annotation_marker",
+    "tree.annotate.add_node_pie_markers",
+    "tree.annotate.add_tip_bars",
+    "tree.annotate.add_tip_paths",
+    "tree.annotate.add_tip_text",
+    "tree.annotate.add_tip_tiles",
+    "tree.annotate.set_axes_ticks_external",
+    "tree.distance.get_treedist_kf_branch_score",
+    "tree.distance.get_treedist_quartet",
+    "tree.get_color_mapped_feature",
+    "tree.get_range_mapped_feature",
+    "tree.get_tip_data",
+    "tree.load_data",
+    "tree.mod.edges_make_ultrametric",
+    "tree.mod.edges_make_ultrametric_clock",
+    "tree.mod.edges_make_ultrametric_correlated",
+    "tree.mod.edges_make_ultrametric_discrete",
+    "tree.mod.edges_make_ultrametric_relaxed",
+    "tree.mod.edges_make_ultrametric_uncorrelated_lognormal",
+    "tree.mod.iter_nni_n",
+    "tree.mod.iter_spr_n",
+    "tree.mod.move_nni_n",
+    "tree.mod.move_spr_n",
+    "tree.mod.resolve_node",
+    "tree.mod.root_on_minimal_dlc",
+    "tree.pcm.consistency_and_retention_indices",
+    "tree.pcm.cross_validate_pgls_nonlinear",
+    "tree.pcm.fit_continuous_ml",
+    "tree.pcm.fit_continuous_regime_ml",
+    "tree.pcm.fit_discrete_correlated_ctmc",
+    "tree.pcm.fit_discrete_ctmc",
+    "tree.pcm.fit_discrete_hidden_ctmc",
+    "tree.pcm.fit_discrete_threshold_mcmc",
+    "tree.pcm.fit_multivariate_continuous_ml",
+    "tree.pcm.infer_ancestral_states_continuous_ml",
+    "tree.pcm.infer_ancestral_states_continuous_regime_ml",
+    "tree.pcm.infer_ancestral_states_discrete_conjunctive",
+    "tree.pcm.infer_ancestral_states_discrete_correlated_ctmc",
+    "tree.pcm.infer_ancestral_states_discrete_ctmc",
+    "tree.pcm.infer_ancestral_states_discrete_hidden_ctmc",
+    "tree.pcm.infer_ancestral_states_discrete_threshold",
+    "tree.pcm.infer_ancestral_states_multivariate_continuous_ml",
+    "tree.pcm.infer_node_states_pgls",
+    "tree.pcm.pglm",
+    "tree.pcm.pgls",
+    "tree.pcm.pgls_anova",
+    "tree.pcm.pgls_bayesian",
+    "tree.pcm.pgls_hierarchical",
+    "tree.pcm.pgls_matrix",
+    "tree.pcm.pgls_multivariate",
+    "tree.pcm.pgls_nonlinear_hierarchical",
+    "tree.pcm.pgls_sigmoid",
+    "tree.pcm.pgls_threshold",
+    "tree.pcm.simulate_continuous_trait",
+    "tree.pcm.simulate_discrete_correlated_trait",
+    "tree.pcm.simulate_discrete_hidden_trait",
+    "tree.pcm.simulate_discrete_threshold_trait",
+    "tree.pcm.simulate_discrete_trait",
+    "tree.pcm.simulate_multivariate_continuous_trait",
+    "tree.pcm.simulate_pglm_trait",
+    "tree.pcm.simulate_pgls_multivariate",
+    "tree.pcm.simulate_pgls_trait",
+    "tree.pcm.simulate_sequence_alignment",
+    "tree.pcm.simulate_stochastic_map",
+    "tree.relabel",
+    "tree.set_node_data_from_dataframe"
+  ],
+  "baseline_revision": "0b9d77de4bb7d5e7ee7f4682ff28c1cfe71f0939",
+  "baseline_unresolved": {},
+  "candidate": {
+    "package": "toytree",
+    "source_commit": "f339b46cbfbff89e54e682037c9eeeeaf642d557",
+    "source_dirty": true,
+    "version": "4.0.0.dev1"
+  },
+  "candidate_unresolved": {},
+  "counts": {
+    "added": 767,
+    "baseline_objects": 385,
+    "candidate_objects": 1084,
+    "removed": 68,
+    "signature_changes": 56
+  },
+  "removed": {
+    "toytree.MultiTree.reset_tree_styles": {
+      "kind": "function",
+      "line": 709,
+      "parameters": [],
+      "source": "toytree/core/multitree.py",
+      "target": "toytree.core.multitree.MultiTree.reset_tree_styles"
+    },
+    "toytree.ToyTree.style": {
+      "kind": "attribute",
+      "line": 100,
+      "parameters": [],
+      "source": "toytree/core/tree.py",
+      "target": "toytree.core.tree.ToyTree.style"
+    },
+    "toytree.annotate.add_axes_scale_bar": {
+      "kind": "function",
+      "line": 21,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "axes"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "ymax"
+        },
+        {
+          "default": "True",
+          "kind": "positional or keyword",
+          "name": "only_inside"
+        }
+      ],
+      "source": "toytree/annotate/src/add_scale_bar.py",
+      "target": "toytree.annotate.src.add_scale_bar.add_axes_scale_bar"
+    },
+    "toytree.annotate.add_edge_pie_charts": {
+      "kind": "function",
+      "line": 180,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "axes"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "data"
+        },
+        {
+          "default": "10",
+          "kind": "positional or keyword",
+          "name": "size"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "colors"
+        },
+        {
+          "default": "'#262626'",
+          "kind": "positional or keyword",
+          "name": "ostroke"
+        },
+        {
+          "default": "1.5",
+          "kind": "positional or keyword",
+          "name": "ostroke_width"
+        },
+        {
+          "default": "'#262626'",
+          "kind": "positional or keyword",
+          "name": "istroke"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "istroke_width"
+        },
+        {
+          "default": "-45",
+          "kind": "positional or keyword",
+          "name": "rotate"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "mask"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "xshift"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "yshift"
+        }
+      ],
+      "source": "toytree/annotate/src/add_pie_markers.py",
+      "target": "toytree.annotate.src.add_pie_markers.add_edge_pie_charts"
+    },
+    "toytree.annotate.add_node_pie_charts": {
+      "kind": "function",
+      "line": 64,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "axes"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "data"
+        },
+        {
+          "default": "10",
+          "kind": "positional or keyword",
+          "name": "size"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "colors"
+        },
+        {
+          "default": "'#262626'",
+          "kind": "positional or keyword",
+          "name": "ostroke"
+        },
+        {
+          "default": "1.5",
+          "kind": "positional or keyword",
+          "name": "ostroke_width"
+        },
+        {
+          "default": "'#262626'",
+          "kind": "positional or keyword",
+          "name": "istroke"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "istroke_width"
+        },
+        {
+          "default": "-45",
+          "kind": "positional or keyword",
+          "name": "rotate"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "mask"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "xshift"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "yshift"
+        }
+      ],
+      "source": "toytree/annotate/src/add_pie_markers.py",
+      "target": "toytree.annotate.src.add_pie_markers.add_node_pie_charts"
+    },
+    "toytree.annotate.add_tip_labels": {
+      "kind": "function",
+      "line": 29,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "axes"
+        },
+        {
+          "default": "'name'",
+          "kind": "positional or keyword",
+          "name": "labels"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "color"
+        },
+        {
+          "default": "1.0",
+          "kind": "positional or keyword",
+          "name": "opacity"
+        },
+        {
+          "default": "12",
+          "kind": "positional or keyword",
+          "name": "font_size"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "angle"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "mask"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "xshift"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "yshift"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "style"
+        }
+      ],
+      "source": "toytree/annotate/src/add_tip_labels.py",
+      "target": "toytree.annotate.src.add_tip_labels.add_tip_labels"
+    },
+    "toytree.core.ToyTree.style": {
+      "kind": "attribute",
+      "line": 100,
+      "parameters": [],
+      "source": "toytree/core/tree.py",
+      "target": "toytree.core.tree.ToyTree.style"
+    },
+    "toytree.enum.get_num_labeled_trees": {
+      "kind": "function",
+      "line": 217,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "ntips"
+        }
+      ],
+      "source": "toytree/enum/src/counting.py",
+      "target": "toytree.enum.src.counting.get_num_labeled_trees"
+    },
+    "toytree.infer.get_consensus_features": {
+      "kind": "function",
+      "line": 305,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "trees"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "features"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "ultrametric"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "conditional"
+        }
+      ],
+      "source": "toytree/infer/src/consensus.py",
+      "target": "toytree.infer.src.consensus.get_consensus_features"
+    },
+    "toytree.infer.get_consensus_tree": {
+      "kind": "function",
+      "line": 494,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "trees"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "min_freq"
+        }
+      ],
+      "source": "toytree/infer/src/consensus.py",
+      "target": "toytree.infer.src.consensus.get_consensus_tree"
+    },
+    "toytree.infer.neighbor_joining_tree": {
+      "kind": "function",
+      "line": 17,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "data"
+        }
+      ],
+      "source": "toytree/infer/src/neighbor_joining.py",
+      "target": "toytree.infer.src.neighbor_joining.neighbor_joining_tree"
+    },
+    "toytree.infer.upgma_tree": {
+      "kind": "function",
+      "line": 16,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "data"
+        }
+      ],
+      "source": "toytree/infer/src/upgma.py",
+      "target": "toytree.infer.src.upgma.upgma_tree"
+    },
+    "toytree.layout.get_tip_labels_angles": {
+      "kind": "function",
+      "line": 21,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "coords"
+        }
+      ],
+      "source": "toytree/layout/src/layout_tip_angles.py",
+      "target": "toytree.layout.src.layout_tip_angles.get_tip_labels_angles"
+    },
+    "toytree.network.parse_network_to_tree_and_admix": {
+      "kind": "function",
+      "line": 167,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "net"
+        }
+      ],
+      "source": "toytree/network/src/parse_network.py",
+      "target": "toytree.network.src.parse_network.parse_network_to_tree_and_admix"
+    },
+    "toytree.pcm.simulate_continuous_bm": {
+      "kind": "function",
+      "line": 38,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "rates"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "root_states"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "tips_only"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "inplace"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "seed"
+        }
+      ],
+      "source": "toytree/pcm/src/traits/continuous_bm_sim.py",
+      "target": "toytree.pcm.src.traits.continuous_bm_sim.simulate_continuous_bm"
+    },
+    "toytree.pcm.simulate_discrete_data": {
+      "kind": "function",
+      "line": 413,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "nstates"
+        },
+        {
+          "default": "'ER'",
+          "kind": "positional or keyword",
+          "name": "model"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "relative_rates"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "state_frequencies"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "root_state"
+        },
+        {
+          "default": "1.0",
+          "kind": "positional or keyword",
+          "name": "rate_scalar"
+        },
+        {
+          "default": "1",
+          "kind": "positional or keyword",
+          "name": "nreplicates"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "tips_only"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "state_names"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "seed"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "inplace"
+        }
+      ],
+      "source": "toytree/pcm/src/traits/discrete_markov_model_sim.py",
+      "target": "toytree.pcm.src.traits.discrete_markov_model_sim.simulate_discrete_data"
+    },
+    "toytree.rtree.bdtree": {
+      "kind": "function",
+      "line": 233,
+      "parameters": [
+        {
+          "default": "10",
+          "kind": "positional or keyword",
+          "name": "ntips"
+        },
+        {
+          "default": "4",
+          "kind": "positional or keyword",
+          "name": "time"
+        },
+        {
+          "default": "1",
+          "kind": "positional or keyword",
+          "name": "b"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "d"
+        },
+        {
+          "default": "'taxa'",
+          "kind": "positional or keyword",
+          "name": "stop"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "seed"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "retain_extinct"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "random_names"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "verbose"
+        }
+      ],
+      "source": "toytree/rtree/_src/rtree.py",
+      "target": "toytree.rtree._src.rtree.bdtree"
+    },
+    "toytree.rtree.coaltree": {
+      "kind": "function",
+      "line": 415,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "k"
+        },
+        {
+          "default": "100",
+          "kind": "positional or keyword",
+          "name": "N"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "seed"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "random_names"
+        }
+      ],
+      "source": "toytree/rtree/_src/rtree.py",
+      "target": "toytree.rtree._src.rtree.coaltree"
+    },
+    "toytree.rtree.rtree": {
+      "kind": "function",
+      "line": 31,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "ntips"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "random_names"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "seed"
+        }
+      ],
+      "source": "toytree/rtree/_src/rtree.py",
+      "target": "toytree.rtree._src.rtree.rtree"
+    },
+    "toytree.style.SubStyle": {
+      "kind": "class",
+      "line": 34,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.SubStyle"
+    },
+    "toytree.style.SubStyle.copy": {
+      "kind": "function",
+      "line": 67,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.SubStyle.copy"
+    },
+    "toytree.style.TreeStyle": {
+      "kind": "class",
+      "line": 123,
+      "parameters": [
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "tree_style"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "height"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "width"
+        },
+        {
+          "default": "'r'",
+          "kind": "positional or keyword",
+          "name": "layout"
+        },
+        {
+          "default": "'p'",
+          "kind": "positional or keyword",
+          "name": "edge_type"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "edge_colors"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "edge_widths"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "node_mask"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "node_colors"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "node_sizes"
+        },
+        {
+          "default": "'o'",
+          "kind": "positional or keyword",
+          "name": "node_markers"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "node_hover"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "node_labels"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "node_as_edge_data"
+        },
+        {
+          "default": "True",
+          "kind": "positional or keyword",
+          "name": "tip_labels"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "tip_labels_colors"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "tip_labels_angles"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "tip_labels_align"
+        },
+        {
+          "default": "EdgeStyle()",
+          "kind": "positional or keyword",
+          "name": "edge_style"
+        },
+        {
+          "default": "NodeStyle()",
+          "kind": "positional or keyword",
+          "name": "node_style"
+        },
+        {
+          "default": "NodeLabelStyle()",
+          "kind": "positional or keyword",
+          "name": "node_labels_style"
+        },
+        {
+          "default": "TipLabelStyle()",
+          "kind": "positional or keyword",
+          "name": "tip_labels_style"
+        },
+        {
+          "default": "EdgeAlignStyle()",
+          "kind": "positional or keyword",
+          "name": "edge_align_style"
+        },
+        {
+          "default": "True",
+          "kind": "positional or keyword",
+          "name": "use_edge_lengths"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "scale_bar"
+        },
+        {
+          "default": "15.0",
+          "kind": "positional or keyword",
+          "name": "padding"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "xbaseline"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "ybaseline"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "shrink"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "admixture_edges"
+        }
+      ],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle"
+    },
+    "toytree.style.TreeStyle.admixture_edges": {
+      "kind": "attribute",
+      "line": 189,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.admixture_edges"
+    },
+    "toytree.style.TreeStyle.copy": {
+      "kind": "function",
+      "line": 209,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.copy"
+    },
+    "toytree.style.TreeStyle.edge_align_style": {
+      "kind": "attribute",
+      "line": 173,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.edge_align_style"
+    },
+    "toytree.style.TreeStyle.edge_colors": {
+      "kind": "attribute",
+      "line": 136,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.edge_colors"
+    },
+    "toytree.style.TreeStyle.edge_style": {
+      "kind": "attribute",
+      "line": 165,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.edge_style"
+    },
+    "toytree.style.TreeStyle.edge_type": {
+      "kind": "attribute",
+      "line": 134,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.edge_type"
+    },
+    "toytree.style.TreeStyle.edge_widths": {
+      "kind": "attribute",
+      "line": 138,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.edge_widths"
+    },
+    "toytree.style.TreeStyle.height": {
+      "kind": "attribute",
+      "line": 128,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.height"
+    },
+    "toytree.style.TreeStyle.layout": {
+      "kind": "attribute",
+      "line": 132,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.layout"
+    },
+    "toytree.style.TreeStyle.node_as_edge_data": {
+      "kind": "attribute",
+      "line": 153,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_as_edge_data"
+    },
+    "toytree.style.TreeStyle.node_colors": {
+      "kind": "attribute",
+      "line": 143,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_colors"
+    },
+    "toytree.style.TreeStyle.node_hover": {
+      "kind": "attribute",
+      "line": 149,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_hover"
+    },
+    "toytree.style.TreeStyle.node_labels": {
+      "kind": "attribute",
+      "line": 151,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_labels"
+    },
+    "toytree.style.TreeStyle.node_labels_style": {
+      "kind": "attribute",
+      "line": 169,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_labels_style"
+    },
+    "toytree.style.TreeStyle.node_markers": {
+      "kind": "attribute",
+      "line": 147,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_markers"
+    },
+    "toytree.style.TreeStyle.node_mask": {
+      "kind": "attribute",
+      "line": 141,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_mask"
+    },
+    "toytree.style.TreeStyle.node_sizes": {
+      "kind": "attribute",
+      "line": 145,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_sizes"
+    },
+    "toytree.style.TreeStyle.node_style": {
+      "kind": "attribute",
+      "line": 167,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.node_style"
+    },
+    "toytree.style.TreeStyle.padding": {
+      "kind": "attribute",
+      "line": 181,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.padding"
+    },
+    "toytree.style.TreeStyle.scale_bar": {
+      "kind": "attribute",
+      "line": 179,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.scale_bar"
+    },
+    "toytree.style.TreeStyle.shrink": {
+      "kind": "attribute",
+      "line": 187,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.shrink"
+    },
+    "toytree.style.TreeStyle.tip_labels": {
+      "kind": "attribute",
+      "line": 156,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.tip_labels"
+    },
+    "toytree.style.TreeStyle.tip_labels_align": {
+      "kind": "attribute",
+      "line": 162,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.tip_labels_align"
+    },
+    "toytree.style.TreeStyle.tip_labels_angles": {
+      "kind": "attribute",
+      "line": 160,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.tip_labels_angles"
+    },
+    "toytree.style.TreeStyle.tip_labels_colors": {
+      "kind": "attribute",
+      "line": 158,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.tip_labels_colors"
+    },
+    "toytree.style.TreeStyle.tip_labels_style": {
+      "kind": "attribute",
+      "line": 171,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.tip_labels_style"
+    },
+    "toytree.style.TreeStyle.tree_style": {
+      "kind": "attribute",
+      "line": 126,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.tree_style"
+    },
+    "toytree.style.TreeStyle.use_edge_lengths": {
+      "kind": "attribute",
+      "line": 177,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.use_edge_lengths"
+    },
+    "toytree.style.TreeStyle.width": {
+      "kind": "attribute",
+      "line": 130,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.width"
+    },
+    "toytree.style.TreeStyle.xbaseline": {
+      "kind": "attribute",
+      "line": 183,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.xbaseline"
+    },
+    "toytree.style.TreeStyle.ybaseline": {
+      "kind": "attribute",
+      "line": 185,
+      "parameters": [],
+      "source": "toytree/style/src/style_base.py",
+      "target": "toytree.style.src.style_base.TreeStyle.ybaseline"
+    },
+    "toytree.style.check_arr": {
+      "kind": "function",
+      "line": 16,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "values"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "label"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "size"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "ctype"
+        }
+      ],
+      "source": "toytree/style/src/validate_utils.py",
+      "target": "toytree.style.src.validate_utils.check_arr"
+    },
+    "toytree.style.get_base_tree_style_by_name": {
+      "kind": "function",
+      "line": 146,
+      "parameters": [
+        {
+          "default": "'n'",
+          "kind": "positional or keyword",
+          "name": "tree_style"
+        }
+      ],
+      "source": "toytree/style/src/style_types.py",
+      "target": "toytree.style.src.style_types.get_base_tree_style_by_name"
+    },
+    "toytree.style.get_color_mapped_feature": {
+      "kind": "function",
+      "line": 51,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "feature"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "cmap"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "domain_min"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "domain_max"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "nan_value"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "tips_only"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "reverse"
+        }
+      ],
+      "source": "toytree/style/src/map_colors.py",
+      "target": "toytree.style.src.map_colors.get_color_mapped_feature"
+    },
+    "toytree.style.get_color_mapped_values": {
+      "kind": "function",
+      "line": 91,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "values"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "cmap"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "domain_min"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "domain_max"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "nan_value"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "reverse"
+        }
+      ],
+      "source": "toytree/style/src/map_colors.py",
+      "target": "toytree.style.src.map_colors.get_color_mapped_values"
+    },
+    "toytree.style.get_range_mapped_feature": {
+      "kind": "function",
+      "line": 22,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "feature"
+        },
+        {
+          "default": "5",
+          "kind": "positional or keyword",
+          "name": "min_value"
+        },
+        {
+          "default": "15",
+          "kind": "positional or keyword",
+          "name": "max_value"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "nan_value"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "tips_only"
+        }
+      ],
+      "source": "toytree/style/src/map_values.py",
+      "target": "toytree.style.src.map_values.get_range_mapped_feature"
+    },
+    "toytree.style.get_range_mapped_values": {
+      "kind": "function",
+      "line": 57,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "values"
+        },
+        {
+          "default": "5",
+          "kind": "positional or keyword",
+          "name": "min_value"
+        },
+        {
+          "default": "15",
+          "kind": "positional or keyword",
+          "name": "max_value"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "nan_value"
+        }
+      ],
+      "source": "toytree/style/src/map_values.py",
+      "target": "toytree.style.src.map_values.get_range_mapped_values"
+    },
+    "toytree.style.substyle_dict_to_css_dict": {
+      "kind": "function",
+      "line": 35,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "style"
+        }
+      ],
+      "source": "toytree/style/src/validate_utils.py",
+      "target": "toytree.style.src.validate_utils.substyle_dict_to_css_dict"
+    },
+    "toytree.style.tree_style_to_css_dict": {
+      "kind": "function",
+      "line": 51,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "style"
+        }
+      ],
+      "source": "toytree/style/src/validate_utils.py",
+      "target": "toytree.style.src.validate_utils.tree_style_to_css_dict"
+    },
+    "toytree.style.validate_style": {
+      "kind": "function",
+      "line": 71,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "tree"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "style"
+        },
+        {
+          "default": "{}",
+          "kind": "variadic keyword",
+          "name": "kwargs"
+        }
+      ],
+      "source": "toytree/style/src/validate_style.py",
+      "target": "toytree.style.src.validate_style.validate_style"
+    },
+    "tree.annotate.add_axes_scale_bar": {
+      "kind": "function",
+      "line": 21,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "axes"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "ymax"
+        },
+        {
+          "default": "True",
+          "kind": "positional or keyword",
+          "name": "only_inside"
+        }
+      ],
+      "source": "toytree/annotate/src/add_scale_bar.py",
+      "target": "toytree.annotate.src.add_scale_bar.add_axes_scale_bar"
+    },
+    "tree.annotate.add_edge_pie_charts": {
+      "kind": "function",
+      "line": 180,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "axes"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "data"
+        },
+        {
+          "default": "10",
+          "kind": "positional or keyword",
+          "name": "size"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "colors"
+        },
+        {
+          "default": "'#262626'",
+          "kind": "positional or keyword",
+          "name": "ostroke"
+        },
+        {
+          "default": "1.5",
+          "kind": "positional or keyword",
+          "name": "ostroke_width"
+        },
+        {
+          "default": "'#262626'",
+          "kind": "positional or keyword",
+          "name": "istroke"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "istroke_width"
+        },
+        {
+          "default": "-45",
+          "kind": "positional or keyword",
+          "name": "rotate"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "mask"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "xshift"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "yshift"
+        }
+      ],
+      "source": "toytree/annotate/src/add_pie_markers.py",
+      "target": "toytree.annotate.src.add_pie_markers.add_edge_pie_charts"
+    },
+    "tree.annotate.add_node_pie_charts": {
+      "kind": "function",
+      "line": 64,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "axes"
+        },
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "data"
+        },
+        {
+          "default": "10",
+          "kind": "positional or keyword",
+          "name": "size"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "colors"
+        },
+        {
+          "default": "'#262626'",
+          "kind": "positional or keyword",
+          "name": "ostroke"
+        },
+        {
+          "default": "1.5",
+          "kind": "positional or keyword",
+          "name": "ostroke_width"
+        },
+        {
+          "default": "'#262626'",
+          "kind": "positional or keyword",
+          "name": "istroke"
+        },
+        {
+          "default": "0.0",
+          "kind": "positional or keyword",
+          "name": "istroke_width"
+        },
+        {
+          "default": "-45",
+          "kind": "positional or keyword",
+          "name": "rotate"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "mask"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "xshift"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "yshift"
+        }
+      ],
+      "source": "toytree/annotate/src/add_pie_markers.py",
+      "target": "toytree.annotate.src.add_pie_markers.add_node_pie_charts"
+    },
+    "tree.annotate.add_tip_labels": {
+      "kind": "function",
+      "line": 29,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "axes"
+        },
+        {
+          "default": "'name'",
+          "kind": "positional or keyword",
+          "name": "labels"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "color"
+        },
+        {
+          "default": "1.0",
+          "kind": "positional or keyword",
+          "name": "opacity"
+        },
+        {
+          "default": "12",
+          "kind": "positional or keyword",
+          "name": "font_size"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "angle"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "mask"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "xshift"
+        },
+        {
+          "default": "0",
+          "kind": "positional or keyword",
+          "name": "yshift"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "style"
+        }
+      ],
+      "source": "toytree/annotate/src/add_tip_labels.py",
+      "target": "toytree.annotate.src.add_tip_labels.add_tip_labels"
+    },
+    "tree.pcm.simulate_continuous_bm": {
+      "kind": "function",
+      "line": 38,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "rates"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "root_states"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "tips_only"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "inplace"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "seed"
+        }
+      ],
+      "source": "toytree/pcm/src/traits/continuous_bm_sim.py",
+      "target": "toytree.pcm.src.traits.continuous_bm_sim.simulate_continuous_bm"
+    },
+    "tree.pcm.simulate_discrete_data": {
+      "kind": "function",
+      "line": 413,
+      "parameters": [
+        {
+          "default": null,
+          "kind": "positional or keyword",
+          "name": "nstates"
+        },
+        {
+          "default": "'ER'",
+          "kind": "positional or keyword",
+          "name": "model"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "relative_rates"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "state_frequencies"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "root_state"
+        },
+        {
+          "default": "1.0",
+          "kind": "positional or keyword",
+          "name": "rate_scalar"
+        },
+        {
+          "default": "1",
+          "kind": "positional or keyword",
+          "name": "nreplicates"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "tips_only"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "state_names"
+        },
+        {
+          "default": "None",
+          "kind": "positional or keyword",
+          "name": "seed"
+        },
+        {
+          "default": "False",
+          "kind": "positional or keyword",
+          "name": "inplace"
+        }
+      ],
+      "source": "toytree/pcm/src/traits/discrete_markov_model_sim.py",
+      "target": "toytree.pcm.src.traits.discrete_markov_model_sim.simulate_discrete_data"
+    }
+  },
+  "scope": "Static exported names, public class members and decorator-bound methods; annotations, implementation-path changes, numerical results, CLI grammar and persistence behavior require the accompanying manual audit. New optional arguments are reported alongside incompatible changes.",
+  "signature_changes": [
+    {
+      "after": {
+        "kind": "function",
+        "line": 657,
+        "parameters": [
+          {
+            "default": "(1, 4)",
+            "kind": "positional or keyword",
+            "name": "shape"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "shared_axes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "idxs"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "width"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "height"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "margin"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_order"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "label"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/multitree.py",
+        "target": "toytree.core.multitree.MultiTree.draw"
+      },
+      "before": {
+        "kind": "function",
+        "line": 486,
+        "parameters": [
+          {
+            "default": "(1, 4)",
+            "kind": "positional or keyword",
+            "name": "shape"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "shared_axes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "idxs"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "width"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "height"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "margin"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/multitree.py",
+        "target": "toytree.core.multitree.MultiTree.draw"
+      },
+      "name": "toytree.MultiTree.draw"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 741,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_order"
+          },
+          {
+            "default": "0.0",
+            "kind": "positional or keyword",
+            "name": "jitter"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "idxs"
+          },
+          {
+            "default": "1",
+            "kind": "positional or keyword",
+            "name": "interior_algorithm"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "per_tree"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/multitree.py",
+        "target": "toytree.core.multitree.MultiTree.draw_cloud_tree"
+      },
+      "before": {
+        "kind": "function",
+        "line": 665,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_order"
+          },
+          {
+            "default": "0.0",
+            "kind": "positional or keyword",
+            "name": "jitter"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "idxs"
+          },
+          {
+            "default": "1",
+            "kind": "positional or keyword",
+            "name": "interior_algorithm"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/multitree.py",
+        "target": "toytree.core.multitree.MultiTree.draw_cloud_tree"
+      },
+      "name": "toytree.MultiTree.draw_cloud_tree"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 460,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "features"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_features"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "ultrametric"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "conditional"
+          }
+        ],
+        "source": "toytree/core/multitree.py",
+        "target": "toytree.core.multitree.MultiTree.get_consensus_features"
+      },
+      "before": {
+        "kind": "function",
+        "line": 321,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "features"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "ultrametric"
+          },
+          {
+            "default": "True",
+            "kind": "positional or keyword",
+            "name": "conditional"
+          }
+        ],
+        "source": "toytree/core/multitree.py",
+        "target": "toytree.core.multitree.MultiTree.get_consensus_features"
+      },
+      "name": "toytree.MultiTree.get_consensus_features"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 337,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "path"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "dist_formatter"
+          },
+          {
+            "default": "'support'",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "internal_labels_formatter"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "features"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "features_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "features_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "features_assignment"
+          },
+          {
+            "default": "'|'",
+            "kind": "positional or keyword",
+            "name": "features_pack"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "features_formatter"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "include_metadata"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "nexus"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/multitree.py",
+        "target": "toytree.core.multitree.MultiTree.write"
+      },
+      "before": {
+        "kind": "function",
+        "line": 196,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "path"
+          },
+          {
+            "default": "'%.12g'",
+            "kind": "positional or keyword",
+            "name": "dist_formatter"
+          },
+          {
+            "default": "'support'",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          },
+          {
+            "default": "'%.12g'",
+            "kind": "positional or keyword",
+            "name": "internal_labels_formatter"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "features"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "features_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "features_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "features_assignment"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/multitree.py",
+        "target": "toytree.core.multitree.MultiTree.write"
+      },
+      "name": "toytree.MultiTree.write"
+    },
+    {
+      "after": {
+        "kind": "class",
+        "line": 47,
+        "parameters": [
+          {
+            "default": "''",
+            "kind": "positional or keyword",
+            "name": "name"
+          },
+          {
+            "default": "0.0",
+            "kind": "positional or keyword",
+            "name": "dist"
+          },
+          {
+            "default": "math.nan",
+            "kind": "positional or keyword",
+            "name": "support"
+          }
+        ],
+        "source": "toytree/core/node.py",
+        "target": "toytree.core.node.Node"
+      },
+      "before": {
+        "kind": "class",
+        "line": 50,
+        "parameters": [
+          {
+            "default": "''",
+            "kind": "positional or keyword",
+            "name": "name"
+          },
+          {
+            "default": "0.0",
+            "kind": "positional or keyword",
+            "name": "dist"
+          },
+          {
+            "default": "np.nan",
+            "kind": "positional or keyword",
+            "name": "support"
+          }
+        ],
+        "source": "toytree/core/node.py",
+        "target": "toytree.core.node.Node"
+      },
+      "name": "toytree.Node"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 1126,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tree_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "height"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "width"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "layout"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_angles"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_align"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_mask"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_sizes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_hover"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_markers"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_mask"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_widths"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_type"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_align_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "use_edge_lengths"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "scale_bar"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "padding"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "xbaseline"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "ybaseline"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "admixture_edges"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_order"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_position"
+          },
+          {
+            "default": "0",
+            "kind": "positional or keyword",
+            "name": "interior_algorithm"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "label"
+          },
+          {
+            "default": "True",
+            "kind": "positional or keyword",
+            "name": "root_stem"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.draw"
+      },
+      "before": {
+        "kind": "function",
+        "line": 974,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tree_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "height"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "width"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "layout"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_angles"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_align"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_mask"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_sizes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_hover"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_markers"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "node_as_edge_data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_widths"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_type"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_align_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_markers"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "use_edge_lengths"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "scale_bar"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "padding"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "xbaseline"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "ybaseline"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "admixture_edges"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "shrink"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_order"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_position"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "label"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.draw"
+      },
+      "name": "toytree.ToyTree.draw"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 1038,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "keys"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "values"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "tips_only"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.get_feature_dict"
+      },
+      "before": {
+        "kind": "function",
+        "line": 897,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "keys"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "values"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.get_feature_dict"
+      },
+      "name": "toytree.ToyTree.get_feature_dict"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 809,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "show"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_tips"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_internal"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_root"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.get_node_mask"
+      },
+      "before": {
+        "kind": "function",
+        "line": 673,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "unmask"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_tips"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_internal"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_root"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.get_node_mask"
+      },
+      "name": "toytree.ToyTree.get_node_mask"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 30,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "'canvas'",
+            "kind": "positional or keyword",
+            "name": "region"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "expand"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "behind"
+          }
+        ],
+        "source": "toytree/annotate/src/add_axes_box_outline.py",
+        "target": "toytree.annotate.src.add_axes_box_outline.add_axes_box_outline"
+      },
+      "before": {
+        "kind": "function",
+        "line": 20,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "60",
+            "kind": "positional or keyword",
+            "name": "margin"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "padding"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/annotate/src/add_axes_box_outline.py",
+        "target": "toytree.annotate.src.add_axes_box_outline.add_axes_box_outline"
+      },
+      "name": "toytree.annotate.add_axes_box_outline"
+    },
+    {
+      "after": {
+        "kind": "class",
+        "line": 47,
+        "parameters": [
+          {
+            "default": "''",
+            "kind": "positional or keyword",
+            "name": "name"
+          },
+          {
+            "default": "0.0",
+            "kind": "positional or keyword",
+            "name": "dist"
+          },
+          {
+            "default": "math.nan",
+            "kind": "positional or keyword",
+            "name": "support"
+          }
+        ],
+        "source": "toytree/core/node.py",
+        "target": "toytree.core.node.Node"
+      },
+      "before": {
+        "kind": "class",
+        "line": 50,
+        "parameters": [
+          {
+            "default": "''",
+            "kind": "positional or keyword",
+            "name": "name"
+          },
+          {
+            "default": "0.0",
+            "kind": "positional or keyword",
+            "name": "dist"
+          },
+          {
+            "default": "np.nan",
+            "kind": "positional or keyword",
+            "name": "support"
+          }
+        ],
+        "source": "toytree/core/node.py",
+        "target": "toytree.core.node.Node"
+      },
+      "name": "toytree.core.Node"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 1126,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tree_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "height"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "width"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "layout"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_angles"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_align"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_mask"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_sizes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_hover"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_markers"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_mask"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_widths"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_type"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_align_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "use_edge_lengths"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "scale_bar"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "padding"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "xbaseline"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "ybaseline"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "admixture_edges"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_order"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_position"
+          },
+          {
+            "default": "0",
+            "kind": "positional or keyword",
+            "name": "interior_algorithm"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "label"
+          },
+          {
+            "default": "True",
+            "kind": "positional or keyword",
+            "name": "root_stem"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.draw"
+      },
+      "before": {
+        "kind": "function",
+        "line": 974,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tree_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "height"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "width"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "layout"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_angles"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "tip_labels_align"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_mask"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_labels_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_sizes"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_hover"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node_markers"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "node_as_edge_data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_colors"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_widths"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_type"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_align_style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_markers"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "edge_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "use_edge_lengths"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "scale_bar"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "padding"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "xbaseline"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "ybaseline"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "admixture_edges"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "shrink"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_order"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "fixed_position"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "label"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.draw"
+      },
+      "name": "toytree.core.ToyTree.draw"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 1038,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "keys"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "values"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "tips_only"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.get_feature_dict"
+      },
+      "before": {
+        "kind": "function",
+        "line": 897,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "keys"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "values"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.get_feature_dict"
+      },
+      "name": "toytree.core.ToyTree.get_feature_dict"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 809,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "show"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_tips"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_internal"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_root"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.get_node_mask"
+      },
+      "before": {
+        "kind": "function",
+        "line": 673,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "unmask"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_tips"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_internal"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "show_root"
+          }
+        ],
+        "source": "toytree/core/tree.py",
+        "target": "toytree.core.tree.ToyTree.get_node_mask"
+      },
+      "name": "toytree.core.ToyTree.get_node_mask"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 19,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "mapping"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "allow_unmatched"
+          }
+        ],
+        "source": "toytree/data/_src/expand_node_mapping.py",
+        "target": "toytree.data._src.expand_node_mapping.expand_node_mapping"
+      },
+      "before": {
+        "kind": "function",
+        "line": 18,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "mapping"
+          }
+        ],
+        "source": "toytree/data/_src/expand_node_mapping.py",
+        "target": "toytree.data._src.expand_node_mapping.expand_node_mapping"
+      },
+      "name": "toytree.data.expand_node_mapping"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 21,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "missing"
+          },
+          {
+            "default": "'values'",
+            "kind": "keyword-only",
+            "name": "view"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "nodes"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "dtype"
+          }
+        ],
+        "source": "toytree/data/_src/get_node_data.py",
+        "target": "toytree.data._src.get_node_data.get_node_data"
+      },
+      "before": {
+        "kind": "function",
+        "line": 22,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "missing"
+          }
+        ],
+        "source": "toytree/data/_src/get_node_data.py",
+        "target": "toytree.data._src.get_node_data.get_node_data"
+      },
+      "name": "toytree.data.get_node_data"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 34,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "default"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inherit"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "allow_unmatched_queries"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "edge"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "metadata"
+          },
+          {
+            "default": "'replace'",
+            "kind": "keyword-only",
+            "name": "metadata_mode"
+          }
+        ],
+        "source": "toytree/data/_src/set_node_data.py",
+        "target": "toytree.data._src.set_node_data.set_node_data"
+      },
+      "before": {
+        "kind": "function",
+        "line": 31,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "default"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inherit"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "edge"
+          }
+        ],
+        "source": "toytree/data/_src/set_node_data.py",
+        "target": "toytree.data._src.set_node_data.set_node_data"
+      },
+      "name": "toytree.data.set_node_data"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 435,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "descendants_only"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_farthest_node"
+      },
+      "before": {
+        "kind": "function",
+        "line": 365,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "node"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "descendants_only"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_farthest_node"
+      },
+      "name": "toytree.distance.get_farthest_node"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 204,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "labels"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_internal_node_distance_matrix"
+      },
+      "before": {
+        "kind": "function",
+        "line": 234,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_internal_node_distance_matrix"
+      },
+      "name": "toytree.distance.get_internal_node_distance_matrix"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 156,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "labels"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_node_distance_matrix"
+      },
+      "before": {
+        "kind": "function",
+        "line": 153,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_node_distance_matrix"
+      },
+      "name": "toytree.distance.get_node_distance_matrix"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 250,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "labels"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_tip_distance_matrix"
+      },
+      "before": {
+        "kind": "function",
+        "line": 268,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_tip_distance_matrix"
+      },
+      "name": "toytree.distance.get_tip_distance_matrix"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 316,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree1"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree2"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "normalize"
+          }
+        ],
+        "source": "toytree/distance/_src/treedist.py",
+        "target": "toytree.distance._src.treedist.get_treedist_rfg_ms"
+      },
+      "before": {
+        "kind": "function",
+        "line": 250,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree1"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree2"
+          },
+          {
+            "default": "True",
+            "kind": "positional or keyword",
+            "name": "normalize"
+          }
+        ],
+        "source": "toytree/distance/_src/treedist.py",
+        "target": "toytree.distance._src.treedist.get_treedist_rfg_ms"
+      },
+      "name": "toytree.distance.get_treedist_rfg_ms"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 373,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree1"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree2"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "normalize"
+          }
+        ],
+        "source": "toytree/distance/_src/treedist.py",
+        "target": "toytree.distance._src.treedist.get_treedist_rfg_msi"
+      },
+      "before": {
+        "kind": "function",
+        "line": 275,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree1"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree2"
+          },
+          {
+            "default": "True",
+            "kind": "positional or keyword",
+            "name": "normalize"
+          }
+        ],
+        "source": "toytree/distance/_src/treedist.py",
+        "target": "toytree.distance._src.treedist.get_treedist_rfg_msi"
+      },
+      "name": "toytree.distance.get_treedist_rfg_msi"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 259,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "ntips"
+          }
+        ],
+        "source": "toytree/enum/src/counting.py",
+        "target": "toytree.enum.src.counting.get_num_quartets"
+      },
+      "before": {
+        "kind": "function",
+        "line": 172,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "ntips"
+          },
+          {
+            "default": "0",
+            "kind": "positional or keyword",
+            "name": "method"
+          }
+        ],
+        "source": "toytree/enum/src/counting.py",
+        "target": "toytree.enum.src.counting.get_num_quartets"
+      },
+      "name": "toytree.enum.get_num_quartets"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 935,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "newick"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "feature_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "feature_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "feature_assignment"
+          },
+          {
+            "default": "'|'",
+            "kind": "positional or keyword",
+            "name": "feature_unpack"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          }
+        ],
+        "source": "toytree/io/src/trees/newick.py",
+        "target": "toytree.io.src.trees.newick.parse_newick_string"
+      },
+      "before": {
+        "kind": "function",
+        "line": 505,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "newick"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "feature_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "feature_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "feature_assignment"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          }
+        ],
+        "source": "toytree/io/src/newick.py",
+        "target": "toytree.io.src.newick.parse_newick_string"
+      },
+      "name": "toytree.io.parse_newick_string"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 15,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "feature_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "feature_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "feature_assignment"
+          },
+          {
+            "default": "'|'",
+            "kind": "positional or keyword",
+            "name": "feature_unpack"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          }
+        ],
+        "source": "toytree/io/src/trees/treeio.py",
+        "target": "toytree.io.src.trees.treeio.tree"
+      },
+      "before": {
+        "kind": "function",
+        "line": 23,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "feature_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "feature_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "feature_assignment"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          }
+        ],
+        "source": "toytree/io/src/treeio.py",
+        "target": "toytree.io.src.treeio.tree"
+      },
+      "name": "toytree.io.tree"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 575,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "path"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "dist_formatter"
+          },
+          {
+            "default": "'support'",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "internal_labels_formatter"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "features"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "features_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "features_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "features_assignment"
+          },
+          {
+            "default": "'|'",
+            "kind": "positional or keyword",
+            "name": "features_pack"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "features_formatter"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "nexus"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "write_single_feature"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "include_metadata"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/io/src/trees/writer.py",
+        "target": "toytree.io.src.trees.writer.write"
+      },
+      "before": {
+        "kind": "function",
+        "line": 225,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "path"
+          },
+          {
+            "default": "'%.12g'",
+            "kind": "positional or keyword",
+            "name": "dist_formatter"
+          },
+          {
+            "default": "'support'",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          },
+          {
+            "default": "'%.12g'",
+            "kind": "positional or keyword",
+            "name": "internal_labels_formatter"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "features"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "features_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "features_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "features_assignment"
+          },
+          {
+            "default": "'%.12g'",
+            "kind": "positional or keyword",
+            "name": "features_formatter"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "nexus"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/io/src/writer.py",
+        "target": "toytree.io.src.writer.write"
+      },
+      "name": "toytree.io.write"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 510,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "include_stem"
+          }
+        ],
+        "source": "toytree/mod/_src/mod_topo.py",
+        "target": "toytree.mod._src.mod_topo.extract_subtree"
+      },
+      "before": {
+        "kind": "function",
+        "line": 375,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          }
+        ],
+        "source": "toytree/mod/_src/mod_topo.py",
+        "target": "toytree.mod._src.mod_topo.extract_subtree"
+      },
+      "name": "toytree.mod.extract_subtree"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 710,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "True",
+            "kind": "keyword-only",
+            "name": "preserve_dists"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "require_root"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "include_stem"
+          }
+        ],
+        "source": "toytree/mod/_src/mod_topo.py",
+        "target": "toytree.mod._src.mod_topo.prune"
+      },
+      "before": {
+        "kind": "function",
+        "line": 555,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "True",
+            "kind": "keyword-only",
+            "name": "preserve_dists"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "require_root"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "inplace"
+          }
+        ],
+        "source": "toytree/mod/_src/mod_topo.py",
+        "target": "toytree.mod._src.mod_topo.prune"
+      },
+      "name": "toytree.mod.prune"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 176,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "return_stats"
+          },
+          {
+            "default": "1e-12",
+            "kind": "keyword-only",
+            "name": "min_dist"
+          },
+          {
+            "default": "True",
+            "kind": "keyword-only",
+            "name": "store_scores"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "prefix"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "overwrite_features"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "edge_features"
+          }
+        ],
+        "source": "toytree/mod/_src/root_funcs.py",
+        "target": "toytree.mod._src.root_funcs.root_on_minimal_ancestor_deviation"
+      },
+      "before": {
+        "kind": "function",
+        "line": 229,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "return_stats"
+          },
+          {
+            "default": "1e-12",
+            "kind": "keyword-only",
+            "name": "min_dist"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "edge_features"
+          }
+        ],
+        "source": "toytree/mod/_src/root_funcs.py",
+        "target": "toytree.mod._src.root_funcs.root_on_minimal_ancestor_deviation"
+      },
+      "name": "toytree.mod.root_on_minimal_ancestor_deviation"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 131,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "trait"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inplace"
+          },
+          {
+            "default": "1e-12",
+            "kind": "positional or keyword",
+            "name": "epsilon"
+          }
+        ],
+        "source": "toytree/pcm/src/continuous/pic.py",
+        "target": "toytree.pcm.src.continuous.pic.get_ancestral_states_pic"
+      },
+      "before": {
+        "kind": "function",
+        "line": 159,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inplace"
+          }
+        ],
+        "source": "toytree/pcm/src/traits/pic.py",
+        "target": "toytree.pcm.src.traits.pic.get_ancestral_states_pic"
+      },
+      "name": "toytree.pcm.get_ancestral_states_pic"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 293,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "nstates"
+          },
+          {
+            "default": "'ER'",
+            "kind": "positional or keyword",
+            "name": "model"
+          },
+          {
+            "default": "1.0",
+            "kind": "positional or keyword",
+            "name": "rate_scalar"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "relative_rates"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "root_prior"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "seed"
+          }
+        ],
+        "source": "toytree/pcm/src/discrete/markov_model.py",
+        "target": "toytree.pcm.src.discrete.markov_model.get_markov_model"
+      },
+      "before": {
+        "kind": "function",
+        "line": 345,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "nstates"
+          },
+          {
+            "default": "'ER'",
+            "kind": "positional or keyword",
+            "name": "model"
+          },
+          {
+            "default": "1.0",
+            "kind": "positional or keyword",
+            "name": "rate_scalar"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "relative_rates"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "state_frequencies"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "seed"
+          }
+        ],
+        "source": "toytree/pcm/src/traits/discrete_markov_model_sim.py",
+        "target": "toytree.pcm.src.traits.discrete_markov_model_sim.get_markov_model"
+      },
+      "name": "toytree.pcm.get_markov_model"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 60,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "trait"
+          },
+          {
+            "default": "1e-12",
+            "kind": "positional or keyword",
+            "name": "epsilon"
+          }
+        ],
+        "source": "toytree/pcm/src/continuous/pic.py",
+        "target": "toytree.pcm.src.continuous.pic.get_phylogenetic_independent_contrasts"
+      },
+      "before": {
+        "kind": "function",
+        "line": 47,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "feature"
+          }
+        ],
+        "source": "toytree/pcm/src/traits/pic.py",
+        "target": "toytree.pcm.src.traits.pic.get_phylogenetic_independent_contrasts"
+      },
+      "name": "toytree.pcm.get_phylogenetic_independent_contrasts"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 71,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "error"
+          },
+          {
+            "default": "1000",
+            "kind": "positional or keyword",
+            "name": "nsims"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "seed"
+          }
+        ],
+        "source": "toytree/pcm/src/signal/phylosignal_k.py",
+        "target": "toytree.pcm.src.signal.phylosignal_k.phylogenetic_signal_k"
+      },
+      "before": {
+        "kind": "function",
+        "line": 60,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "error"
+          },
+          {
+            "default": "1000",
+            "kind": "positional or keyword",
+            "name": "nsims"
+          }
+        ],
+        "source": "toytree/pcm/src/traits/phylosignal_k.py",
+        "target": "toytree.pcm.src.traits.phylosignal_k.phylogenetic_signal_k"
+      },
+      "name": "toytree.pcm.phylogenetic_signal_k"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 174,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "ntips"
+          },
+          {
+            "default": "1.0",
+            "kind": "positional or keyword",
+            "name": "treeheight"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "randomize_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "seed"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "names"
+          }
+        ],
+        "source": "toytree/rtree/_src/shapes.py",
+        "target": "toytree.rtree._src.shapes.baltree"
+      },
+      "before": {
+        "kind": "function",
+        "line": 166,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "ntips"
+          },
+          {
+            "default": "1.0",
+            "kind": "positional or keyword",
+            "name": "treeheight"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "random_names"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "seed"
+          }
+        ],
+        "source": "toytree/rtree/_src/rtree.py",
+        "target": "toytree.rtree._src.rtree.baltree"
+      },
+      "name": "toytree.rtree.baltree"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 95,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "ntips"
+          },
+          {
+            "default": "1.0",
+            "kind": "positional or keyword",
+            "name": "treeheight"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "randomize_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "seed"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "names"
+          }
+        ],
+        "source": "toytree/rtree/_src/shapes.py",
+        "target": "toytree.rtree._src.shapes.imbtree"
+      },
+      "before": {
+        "kind": "function",
+        "line": 119,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "ntips"
+          },
+          {
+            "default": "1.0",
+            "kind": "positional or keyword",
+            "name": "treeheight"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "random_names"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "seed"
+          }
+        ],
+        "source": "toytree/rtree/_src/rtree.py",
+        "target": "toytree.rtree._src.rtree.imbtree"
+      },
+      "name": "toytree.rtree.imbtree"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 27,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "ntips"
+          },
+          {
+            "default": "1.0",
+            "kind": "positional or keyword",
+            "name": "treeheight"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "randomize_labels"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "seed"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "names"
+          }
+        ],
+        "source": "toytree/rtree/_src/shapes.py",
+        "target": "toytree.rtree._src.shapes.unittree"
+      },
+      "before": {
+        "kind": "function",
+        "line": 73,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "ntips"
+          },
+          {
+            "default": "1.0",
+            "kind": "positional or keyword",
+            "name": "treeheight"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "random_names"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "seed"
+          }
+        ],
+        "source": "toytree/rtree/_src/rtree.py",
+        "target": "toytree.rtree._src.rtree.unittree"
+      },
+      "name": "toytree.rtree.unittree"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 20,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "canvas"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "path"
+          },
+          {
+            "default": "'auto'",
+            "kind": "keyword-only",
+            "name": "backend"
+          },
+          {
+            "default": "96",
+            "kind": "keyword-only",
+            "name": "dpi"
+          },
+          {
+            "default": "1.0",
+            "kind": "keyword-only",
+            "name": "scale"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "background_color"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "output_width"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "output_height"
+          }
+        ],
+        "source": "toytree/io/src/save.py",
+        "target": "toytree.io.src.save.save"
+      },
+      "before": {
+        "kind": "function",
+        "line": 20,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "canvas"
+          },
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "path"
+          }
+        ],
+        "source": "toytree/io/src/save.py",
+        "target": "toytree.io.src.save.save"
+      },
+      "name": "toytree.save"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 34,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "log_level"
+          }
+        ],
+        "source": "toytree/utils/src/logger_setup.py",
+        "target": "toytree.utils.src.logger_setup.set_log_level"
+      },
+      "before": {
+        "kind": "function",
+        "line": 33,
+        "parameters": [
+          {
+            "default": "'INFO'",
+            "kind": "positional or keyword",
+            "name": "log_level"
+          }
+        ],
+        "source": "toytree/utils/src/logger_setup.py",
+        "target": "toytree.utils.src.logger_setup.set_log_level"
+      },
+      "name": "toytree.set_log_level"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 15,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "feature_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "feature_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "feature_assignment"
+          },
+          {
+            "default": "'|'",
+            "kind": "positional or keyword",
+            "name": "feature_unpack"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          }
+        ],
+        "source": "toytree/io/src/trees/treeio.py",
+        "target": "toytree.io.src.trees.treeio.tree"
+      },
+      "before": {
+        "kind": "function",
+        "line": 23,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "feature_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "feature_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "feature_assignment"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          }
+        ],
+        "source": "toytree/io/src/treeio.py",
+        "target": "toytree.io.src.treeio.tree"
+      },
+      "name": "toytree.tree"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 30,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "'canvas'",
+            "kind": "positional or keyword",
+            "name": "region"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "style"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "expand"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "behind"
+          }
+        ],
+        "source": "toytree/annotate/src/add_axes_box_outline.py",
+        "target": "toytree.annotate.src.add_axes_box_outline.add_axes_box_outline"
+      },
+      "before": {
+        "kind": "function",
+        "line": 20,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "axes"
+          },
+          {
+            "default": "60",
+            "kind": "positional or keyword",
+            "name": "margin"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "padding"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/annotate/src/add_axes_box_outline.py",
+        "target": "toytree.annotate.src.add_axes_box_outline.add_axes_box_outline"
+      },
+      "name": "tree.annotate.add_axes_box_outline"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 435,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "node"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "descendants_only"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_farthest_node"
+      },
+      "before": {
+        "kind": "function",
+        "line": 365,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "node"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "descendants_only"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_farthest_node"
+      },
+      "name": "tree.distance.get_farthest_node"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 204,
+        "parameters": [
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "labels"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_internal_node_distance_matrix"
+      },
+      "before": {
+        "kind": "function",
+        "line": 234,
+        "parameters": [
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_internal_node_distance_matrix"
+      },
+      "name": "tree.distance.get_internal_node_distance_matrix"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 156,
+        "parameters": [
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "labels"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_node_distance_matrix"
+      },
+      "before": {
+        "kind": "function",
+        "line": 153,
+        "parameters": [
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_node_distance_matrix"
+      },
+      "name": "tree.distance.get_node_distance_matrix"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 250,
+        "parameters": [
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "labels"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_tip_distance_matrix"
+      },
+      "before": {
+        "kind": "function",
+        "line": 268,
+        "parameters": [
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "topology_only"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "df"
+          }
+        ],
+        "source": "toytree/distance/_src/nodedist.py",
+        "target": "toytree.distance._src.nodedist.get_tip_distance_matrix"
+      },
+      "name": "tree.distance.get_tip_distance_matrix"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 316,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree2"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "normalize"
+          }
+        ],
+        "source": "toytree/distance/_src/treedist.py",
+        "target": "toytree.distance._src.treedist.get_treedist_rfg_ms"
+      },
+      "before": {
+        "kind": "function",
+        "line": 250,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree2"
+          },
+          {
+            "default": "True",
+            "kind": "positional or keyword",
+            "name": "normalize"
+          }
+        ],
+        "source": "toytree/distance/_src/treedist.py",
+        "target": "toytree.distance._src.treedist.get_treedist_rfg_ms"
+      },
+      "name": "tree.distance.get_treedist_rfg_ms"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 373,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree2"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "normalize"
+          }
+        ],
+        "source": "toytree/distance/_src/treedist.py",
+        "target": "toytree.distance._src.treedist.get_treedist_rfg_msi"
+      },
+      "before": {
+        "kind": "function",
+        "line": 275,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "tree2"
+          },
+          {
+            "default": "True",
+            "kind": "positional or keyword",
+            "name": "normalize"
+          }
+        ],
+        "source": "toytree/distance/_src/treedist.py",
+        "target": "toytree.distance._src.treedist.get_treedist_rfg_msi"
+      },
+      "name": "tree.distance.get_treedist_rfg_msi"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 259,
+        "parameters": [],
+        "source": "toytree/enum/src/counting.py",
+        "target": "toytree.enum.src.counting.get_num_quartets"
+      },
+      "before": {
+        "kind": "function",
+        "line": 172,
+        "parameters": [
+          {
+            "default": "0",
+            "kind": "positional or keyword",
+            "name": "method"
+          }
+        ],
+        "source": "toytree/enum/src/counting.py",
+        "target": "toytree.enum.src.counting.get_num_quartets"
+      },
+      "name": "tree.enum.get_num_quartets"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 21,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "missing"
+          },
+          {
+            "default": "'values'",
+            "kind": "keyword-only",
+            "name": "view"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "nodes"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "dtype"
+          }
+        ],
+        "source": "toytree/data/_src/get_node_data.py",
+        "target": "toytree.data._src.get_node_data.get_node_data"
+      },
+      "before": {
+        "kind": "function",
+        "line": 22,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "missing"
+          }
+        ],
+        "source": "toytree/data/_src/get_node_data.py",
+        "target": "toytree.data._src.get_node_data.get_node_data"
+      },
+      "name": "tree.get_node_data"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 510,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "include_stem"
+          }
+        ],
+        "source": "toytree/mod/_src/mod_topo.py",
+        "target": "toytree.mod._src.mod_topo.extract_subtree"
+      },
+      "before": {
+        "kind": "function",
+        "line": 375,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          }
+        ],
+        "source": "toytree/mod/_src/mod_topo.py",
+        "target": "toytree.mod._src.mod_topo.extract_subtree"
+      },
+      "name": "tree.mod.extract_subtree"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 710,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "True",
+            "kind": "keyword-only",
+            "name": "preserve_dists"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "require_root"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "include_stem"
+          }
+        ],
+        "source": "toytree/mod/_src/mod_topo.py",
+        "target": "toytree.mod._src.mod_topo.prune"
+      },
+      "before": {
+        "kind": "function",
+        "line": 555,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "True",
+            "kind": "keyword-only",
+            "name": "preserve_dists"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "require_root"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "inplace"
+          }
+        ],
+        "source": "toytree/mod/_src/mod_topo.py",
+        "target": "toytree.mod._src.mod_topo.prune"
+      },
+      "name": "tree.mod.prune"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 176,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "return_stats"
+          },
+          {
+            "default": "1e-12",
+            "kind": "keyword-only",
+            "name": "min_dist"
+          },
+          {
+            "default": "True",
+            "kind": "keyword-only",
+            "name": "store_scores"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "prefix"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "overwrite_features"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "edge_features"
+          }
+        ],
+        "source": "toytree/mod/_src/root_funcs.py",
+        "target": "toytree.mod._src.root_funcs.root_on_minimal_ancestor_deviation"
+      },
+      "before": {
+        "kind": "function",
+        "line": 229,
+        "parameters": [
+          {
+            "default": "()",
+            "kind": "variadic positional",
+            "name": "query"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "keyword-only",
+            "name": "return_stats"
+          },
+          {
+            "default": "1e-12",
+            "kind": "keyword-only",
+            "name": "min_dist"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "edge_features"
+          }
+        ],
+        "source": "toytree/mod/_src/root_funcs.py",
+        "target": "toytree.mod._src.root_funcs.root_on_minimal_ancestor_deviation"
+      },
+      "name": "tree.mod.root_on_minimal_ancestor_deviation"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 131,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "trait"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inplace"
+          },
+          {
+            "default": "1e-12",
+            "kind": "positional or keyword",
+            "name": "epsilon"
+          }
+        ],
+        "source": "toytree/pcm/src/continuous/pic.py",
+        "target": "toytree.pcm.src.continuous.pic.get_ancestral_states_pic"
+      },
+      "before": {
+        "kind": "function",
+        "line": 159,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inplace"
+          }
+        ],
+        "source": "toytree/pcm/src/traits/pic.py",
+        "target": "toytree.pcm.src.traits.pic.get_ancestral_states_pic"
+      },
+      "name": "tree.pcm.get_ancestral_states_pic"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 60,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "trait"
+          },
+          {
+            "default": "1e-12",
+            "kind": "positional or keyword",
+            "name": "epsilon"
+          }
+        ],
+        "source": "toytree/pcm/src/continuous/pic.py",
+        "target": "toytree.pcm.src.continuous.pic.get_phylogenetic_independent_contrasts"
+      },
+      "before": {
+        "kind": "function",
+        "line": 47,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "feature"
+          }
+        ],
+        "source": "toytree/pcm/src/traits/pic.py",
+        "target": "toytree.pcm.src.traits.pic.get_phylogenetic_independent_contrasts"
+      },
+      "name": "tree.pcm.get_phylogenetic_independent_contrasts"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 71,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "error"
+          },
+          {
+            "default": "1000",
+            "kind": "positional or keyword",
+            "name": "nsims"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "seed"
+          }
+        ],
+        "source": "toytree/pcm/src/signal/phylosignal_k.py",
+        "target": "toytree.pcm.src.signal.phylosignal_k.phylogenetic_signal_k"
+      },
+      "before": {
+        "kind": "function",
+        "line": 60,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "error"
+          },
+          {
+            "default": "1000",
+            "kind": "positional or keyword",
+            "name": "nsims"
+          }
+        ],
+        "source": "toytree/pcm/src/traits/phylosignal_k.py",
+        "target": "toytree.pcm.src.traits.phylosignal_k.phylogenetic_signal_k"
+      },
+      "name": "tree.pcm.phylogenetic_signal_k"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 34,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "default"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inherit"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "allow_unmatched_queries"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "edge"
+          },
+          {
+            "default": "None",
+            "kind": "keyword-only",
+            "name": "metadata"
+          },
+          {
+            "default": "'replace'",
+            "kind": "keyword-only",
+            "name": "metadata_mode"
+          }
+        ],
+        "source": "toytree/data/_src/set_node_data.py",
+        "target": "toytree.data._src.set_node_data.set_node_data"
+      },
+      "before": {
+        "kind": "function",
+        "line": 31,
+        "parameters": [
+          {
+            "default": null,
+            "kind": "positional or keyword",
+            "name": "feature"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "data"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "default"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inherit"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "inplace"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "edge"
+          }
+        ],
+        "source": "toytree/data/_src/set_node_data.py",
+        "target": "toytree.data._src.set_node_data.set_node_data"
+      },
+      "name": "tree.set_node_data"
+    },
+    {
+      "after": {
+        "kind": "function",
+        "line": 575,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "path"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "dist_formatter"
+          },
+          {
+            "default": "'support'",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "internal_labels_formatter"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "features"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "features_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "features_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "features_assignment"
+          },
+          {
+            "default": "'|'",
+            "kind": "positional or keyword",
+            "name": "features_pack"
+          },
+          {
+            "default": "'auto'",
+            "kind": "positional or keyword",
+            "name": "features_formatter"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "nexus"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "write_single_feature"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "include_metadata"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/io/src/trees/writer.py",
+        "target": "toytree.io.src.trees.writer.write"
+      },
+      "before": {
+        "kind": "function",
+        "line": 225,
+        "parameters": [
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "path"
+          },
+          {
+            "default": "'%.12g'",
+            "kind": "positional or keyword",
+            "name": "dist_formatter"
+          },
+          {
+            "default": "'support'",
+            "kind": "positional or keyword",
+            "name": "internal_labels"
+          },
+          {
+            "default": "'%.12g'",
+            "kind": "positional or keyword",
+            "name": "internal_labels_formatter"
+          },
+          {
+            "default": "None",
+            "kind": "positional or keyword",
+            "name": "features"
+          },
+          {
+            "default": "'&'",
+            "kind": "positional or keyword",
+            "name": "features_prefix"
+          },
+          {
+            "default": "','",
+            "kind": "positional or keyword",
+            "name": "features_delim"
+          },
+          {
+            "default": "'='",
+            "kind": "positional or keyword",
+            "name": "features_assignment"
+          },
+          {
+            "default": "'%.12g'",
+            "kind": "positional or keyword",
+            "name": "features_formatter"
+          },
+          {
+            "default": "False",
+            "kind": "positional or keyword",
+            "name": "nexus"
+          },
+          {
+            "default": "{}",
+            "kind": "variadic keyword",
+            "name": "kwargs"
+          }
+        ],
+        "source": "toytree/io/src/writer.py",
+        "target": "toytree.io.src.writer.write"
+      },
+      "name": "tree.write"
+    }
+  ],
+  "source_hashes": {
+    "baseline": "7a93fcd3eb99f01d1a367e4a139ab50e7fc8179460edd388e97ecdb9a2c267d9",
+    "candidate": "1d9c8c3a30c922956fa4dd68c099edc860850475d4993e43e5c597aaad90af52"
+  },
+  "tool_versions": {
+    "griffelib": "2.4.1",
+    "python": "3.11.9"
+  }
+}

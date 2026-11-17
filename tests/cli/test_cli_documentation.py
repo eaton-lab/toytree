@@ -4,6 +4,7 @@ import csv
 import json
 import re
 import xml.etree.ElementTree as ET
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +14,84 @@ import toytree
 from docs.cli_docs import DOCS, PAGES, blocks, help_links, normalize_svg, publish
 from toytree.cli.cli_figure import execute_spec
 from toytree.cli.main import _get_subcommand_names, setup_parsers
+
+
+def _canonical_preview_svg(source):
+    """Compare saved pies without distinguishing equivalent SVG encodings.
+
+    Library versions can put a half-circle infinitesimally above or below
+    pi before coordinates are serialized. At exactly antipodal endpoints,
+    the large-arc flag no longer changes a circular arc. Preserve all other
+    geometry, the sweep direction, and every non-path attribute verbatim.
+    """
+    root = ET.fromstring(source)
+    for element in root.iter():
+        if element.tag.rsplit("}", 1)[-1] != "path":
+            continue
+        tokens = element.get("d", "").split()
+        if len(tokens) != 17 or [tokens[i] for i in (0, 3, 6, 14)] != [
+            "M",
+            "L",
+            "A",
+            "L",
+        ]:
+            continue
+        indices = (1, 2, 4, 5, 7, 8, 9, 12, 13, 15, 16)
+        try:
+            values = {i: Decimal(tokens[i]) for i in indices}
+        except InvalidOperation:
+            continue
+        if not all(value.is_finite() for value in values.values()):
+            continue
+        if any(values[i] != 0 for i in (1, 2, 15, 16)):
+            continue
+        # No tolerance: only identically zero coordinates are normalized.
+        for i, value in values.items():
+            if value == 0:
+                tokens[i] = "0"
+        x1, y1, x2, y2 = (values[i] for i in (4, 5, 12, 13))
+        radius = values[7]
+        if (
+            radius > 0
+            and values[8] == radius
+            and values[9] == 0
+            and x1 == -x2
+            and y1 == -y2
+            and x1 * x1 + y1 * y1 == radius * radius
+            and tokens[10] in ("0", "1")
+        ):
+            tokens[10] = "0"
+        element.set("d", " ".join(tokens))
+    return ET.tostring(root)
+
+
+def test_preview_comparison_accepts_equivalent_semicircle_encodings():
+    first = '<svg><path d="M 0 0 L -9.0 0.0 A 9 9 0 1 1 9.0 0.0 L 0 0"/></svg>'
+    second = first.replace("0.0", "-0.0").replace("0 1 1", "0 0 1")
+    assert _canonical_preview_svg(first) == _canonical_preview_svg(second)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        ("9.0 0.0 L", "8.0 0.0 L"),  # Endpoint.
+        ("9 9 0", "10 10 0"),  # Radius.
+        ("0 1 1", "0 1 0"),  # Sweep direction.
+        ("<path ", '<path fill="red" '),  # Style.
+    ],
+)
+def test_preview_comparison_retains_real_geometry_and_style_changes(change):
+    source = '<svg><path d="M 0 0 L -9.0 0.0 A 9 9 0 1 1 9.0 0.0 L 0 0"/></svg>'
+    assert _canonical_preview_svg(source) != _canonical_preview_svg(
+        source.replace(*change)
+    )
+
+
+def test_preview_comparison_retains_large_arc_flag_for_nonsemicircle():
+    source = '<svg><path d="M 0 0 L -9 0 A 9 9 0 1 1 0 9 L 0 0"/></svg>'
+    assert _canonical_preview_svg(source) != _canonical_preview_svg(
+        source.replace("0 1 1", "0 0 1")
+    )
 
 
 def test_published_cli_sources_are_synchronized():
@@ -165,7 +244,7 @@ def test_figure_replay_and_previews(cli_doc_workflows, name):
     graphic = normalize_svg((directory / f"{name}.svg").read_text())
     assert ET.tostring(ET.fromstring(graphic)) == ET.tostring(ET.fromstring(expected))
     preview = (DOCS / "cli-assets" / f"{name}.svg").read_text()
-    assert ET.tostring(ET.fromstring(preview)) == ET.tostring(ET.fromstring(graphic))
+    assert _canonical_preview_svg(preview) == _canonical_preview_svg(graphic)
     if name == "habitats":
         assert (directory / "habitats.pdf").read_bytes().startswith(b"%PDF")
 
