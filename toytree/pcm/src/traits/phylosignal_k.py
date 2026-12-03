@@ -3,10 +3,11 @@
 """Metrics to calculate phylogenetic signal in trait values.
 
 Blomberg's K is used to quantify phylogenetic signal in trait evolution
-relative to a Brownian motion model. Values of K>1 indicate samples
-are less similar than expected, whereas K<1 indicates that they are
-more similar than expected. Permutations can be used to perform
-a significance test.
+relative to a Brownian motion model. Values of K>1 indicate that close
+relatives are more similar than expected, whereas K<1 indicates that
+they are less similar than expected. K=1 is the Brownian motion reference.
+A permutation test compares the observed K with random assignments of
+trait values to species; K<1 can still show significant phylogenetic signal.
 
 Example
 -------
