@@ -340,7 +340,7 @@ The BM realization favors λ ≈ 0.845 (p ≈ 0.031). The shuffled trait reaches
 
 The estimate summarizes shared covariance, while `LR_test` measures the likelihood improvement over λ = 0. Check `converged` before interpreting the fit. A `boundary` result means the best value was an endpoint of the supported search range, rather than an interior optimum.
 
-The upper bound depends on the tree and can exceed one. Toytree limits it to values that preserve nonnegative transformed branch lengths. `intervals` controls deterministic search points, not random replicates or a confidence interval.
+The upper bound depends on the tree and can exceed one. toytree limits it to values that preserve nonnegative transformed branch lengths. `intervals` controls deterministic search points, not random replicates or a confidence interval.
 
 
 ```python
