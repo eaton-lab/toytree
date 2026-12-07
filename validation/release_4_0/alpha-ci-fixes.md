@@ -44,3 +44,32 @@ preserved under `toytree-recovery/2026-12-07-alpha-ci-fixes` outside the checkou
 All 344 paused-study/TODO checksums remain unchanged. Hosted platform, optional
 backend, documentation and distribution checks must still pass on the corrected
 candidate before publication.
+
+## Hosted rerun and historical-replay runner
+
+Run https://github.com/eaton-lab/toytree/actions/runs/47917460049 passed all six
+platform jobs on `7961db95`: full Linux (9,936 passed, 1,148 skipped, 212
+archived-research deselections), Python 3.10, Python 3.14, Numba, macOS and Windows.
+The next job failed before executing tests because `ubuntu-latest` had moved to
+Ubuntu 26.04, for which setup-python has no Python 3.12.4 binary.
+
+The historical-replay job now pins Ubuntu 24.04, which is listed for Python
+3.12.4 in the actions/python-versions manifest. Its exact Python/NumPy/SciPy
+versions, required replay flag, equality assertions and serial dependency order
+are unchanged. A release-policy regression checks the runner pin. This runner
+correction does not change package source or invalidate the platform results;
+the publication workflow must still pass every gate on its exact tagged source.
+
+Local follow-up passed 35 release-policy tests (one docs-extra skip), both exact
+historical-draw replays, 80 CPU Bayesian/runtime/checkpoint tests (two captured-
+environment skips), and all 86 documentation/release tests. The Bayesian run
+used the freshly installed optional stack, peaked at a sampled 478.77 MiB RSS,
+and retained one PyTorch warning about a read-only NumPy input buffer. The
+adapter reads these observation tensors without in-place updates; the warning
+does not indicate a failed density or gradient comparison. Base and export
+installations do not import this optional backend.
+
+The documentation build completed without issues. Versioned assembly produced
+617 files, and verification confirmed deployment checksums and preservation of
+the frozen published 3.x site. These outputs remain local; no documentation was
+deployed.

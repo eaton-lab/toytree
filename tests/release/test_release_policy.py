@@ -176,6 +176,7 @@ def test_checks_are_serial_and_use_the_requested_revision():
 
 def test_exact_replay_requires_recorded_numerical_environment():
     job = workflow("checks.yml")["jobs"]["reference-replay"]
+    assert job["runs-on"] == "ubuntu-24.04"
     assert job["env"]["TOYTREE_REQUIRE_FROZEN_REPLAY"] == "1"
     setup = next(
         s for s in job["steps"] if s.get("uses", "").startswith("actions/setup-python@")

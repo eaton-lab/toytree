@@ -68,7 +68,8 @@ jobs:
 
   reference-replay:
     needs: tests
-    runs-on: ubuntu-latest
+    # The recorded Python patch release has builds for Ubuntu 24.04, not 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       TOYTREE_REQUIRE_FROZEN_REPLAY: "1"
