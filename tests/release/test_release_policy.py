@@ -145,7 +145,8 @@ def test_prerelease_cannot_replace_stable_documentation():
     flow = workflow("release.yml")
     docs = flow["jobs"]["stable-docs"]
     assert docs["needs"] == ["candidate", "publish"]
-    assert docs["if"] == "needs.candidate.outputs.publish_stable_docs == 'true'"
+    assert "needs.candidate.outputs.publish_stable_docs == 'true'" in docs["if"]
+    assert "vars.TOYTREE_DOCS_PUBLISH_ENABLED == 'true'" in docs["if"]
     steps = flow["jobs"]["publish"]["steps"]
     command = next(s["run"] for s in steps if "--prerelease" in s.get("run", ""))
     assert "--prerelease --latest=false" in command
@@ -184,3 +185,34 @@ def test_exact_replay_requires_recorded_numerical_environment():
     assert any(
         "default_matches_pre_refactor_draws" in s.get("run", "") for s in job["steps"]
     )
+
+
+def test_docs_deployment_requires_complete_versioned_artifact():
+    checks = workflow("checks.yml")["jobs"]["docs"]["steps"]
+    commands = "\n".join(step.get("run", "") for step in checks)
+    assert "--site-url https://eaton-lab.org/toytree/4.0/" in commands
+    assert "versioned_docs.py fetch-legacy" in commands
+    assert "versioned_docs.py assemble" in commands
+    assert "versioned_docs.py verify site" in commands
+    artifact = next(
+        s for s in checks if s.get("with", {}).get("name") == "docs-preview"
+    )
+    assert artifact["with"]["include-hidden-files"] == "true"
+    docs_job = workflow("release.yml")["jobs"]["stable-docs"]
+    assert docs_job["permissions"]["contents"] == "read"
+    steps = docs_job["steps"]
+    verify = next(
+        i for i, s in enumerate(steps) if "versioned_docs.py verify" in s.get("run", "")
+    )
+    upload = next(
+        i
+        for i, s in enumerate(steps)
+        if s.get("uses", "").startswith("actions/upload-pages-artifact")
+    )
+    deploy = next(
+        i
+        for i, s in enumerate(steps)
+        if s.get("uses", "").startswith("actions/deploy-pages")
+    )
+    assert verify < upload < deploy
+    assert all("build_docs.py" not in s.get("run", "") for s in steps)

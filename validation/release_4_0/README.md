@@ -128,3 +128,9 @@ Hosted Linux/macOS/Windows/Python-version matrices, CPU Bayesian checks, PyPI
 Trusted Publishing and final Pages deployment have not been executed by this
 local change. They remain release gates. Earlier scientific integration records
 remain historical; the fresh local full-suite evidence is recorded separately.
+
+## Local versioned documentation preview
+
+[Versioned-docs validation](versioned-docs.md) records the preserved 3.x archive,
+4.0 default preview, deployment tests, browser checks, and remaining publication
+gates. It does not authorize a hosted deployment.

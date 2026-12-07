@@ -1,0 +1,10 @@
+{
+  "site_url": "https://eaton-lab.org/toytree",
+  "legacy": "3.x",
+  "current": "4.0",
+  "default": "4.0",
+  "page_moves": {
+    "draw-options/": "drawing-options/",
+    "tree-styles/": "drawing-tree-styles/"
+  }
+}

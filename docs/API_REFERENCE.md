@@ -103,3 +103,11 @@ reference should build without misparsed parameter warnings.
 After changes to packaging or output locations, build a wheel and source
 distribution from a clean source copy and inspect both archives. Generated
 `site/` and `build/` content must be absent, even when present in that copy.
+
+## Versioned deployments
+
+Build with `--site-url https://eaton-lab.org/toytree/4.0/` when preparing the
+versioned site. This sets the prefix before API text and JSON links are generated.
+The archive and current site are assembled afterward; see
+[VERSIONED_DOCS.md](VERSIONED_DOCS.md). Generated sites remain outside Python
+package artifacts.

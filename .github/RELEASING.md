@@ -65,7 +65,9 @@ A tag push only validates and builds artifacts. A manual run also defaults to
 5. PyPI Trusted Publishing configured for `eaton-lab/toytree`, workflow
    `release.yml`, environment `pypi`; configure that GitHub environment with
    required reviewers and appropriate tag restrictions before enabling publishing.
-6. The `github-pages` environment configured for final-release docs approval.
+6. For documentation deployment, `TOYTREE_DOCS_PUBLISH_ENABLED=true`, the
+   `github-pages` environment configured for required review, and Pages switched
+   deliberately from the current `gh-pages` branch source to GitHub Actions.
 
 These repository/PyPI settings have **not** been changed by the implementation.
 No token fallback is configured. Forks cannot publish through this workflow.
@@ -79,9 +81,14 @@ guide before approving publication.
 
 Prerelease documentation remains an Actions artifact (`docs-preview`), suitable
 for downloading and reviewing locally. It never deploys over the stable website.
-For a final release, the tested docs artifact deploys only after package
-publication succeeds. A public versioned preview site can be added separately;
-the current implementation does not claim to host one.
+The preview contains frozen `3.x/` and new `4.0/` documentation, with 4.0 as the
+default and a development label derived from the built package version. For a
+final release, the complete tested artifact deploys only after package
+publication succeeds and the separate docs gate is enabled. It is verified again
+before uploading; it cannot replace the site with only one version. See
+[versioned documentation](../docs/VERSIONED_DOCS.md) for the pinned archive, local
+preview commands, rollback boundary and required Pages configuration. No public
+versioned preview has been deployed by this implementation.
 
 If publication partially succeeds, inspect PyPI and GitHub before retrying.
 Published artifacts are immutable: do not replace an existing version or enable

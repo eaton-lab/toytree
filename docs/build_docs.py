@@ -22,7 +22,7 @@ from api_reference import collect_api, finish_reference, write_reference
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def prepare(root: Path) -> tuple[Path, dict]:
+def prepare(root: Path, site_url: str | None = None) -> tuple[Path, dict]:
     """Stage the manual pages and generate references in a managed build directory."""
     stage = root / "build/api-reference"
     marker = stage / ".generated-by-toytree-docs"
@@ -37,6 +37,8 @@ def prepare(root: Path) -> tuple[Path, dict]:
     pages = stage / "pages"
     shutil.copytree(root / "docs/pages", pages)
     config = yaml.safe_load((root / "mkdocs.yml").read_text())
+    if site_url is not None:
+        config["site_url"] = site_url.rstrip("/") + "/"
     sections = json.loads((root / "docs/api_sections.json").read_text())["sections"]
     inventory = collect_api(root, sections)
     write_reference(inventory, pages, config["site_url"])
@@ -105,6 +107,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", type=Path, default=ROOT / "site")
     parser.add_argument("--generate-only", action="store_true")
+    parser.add_argument(
+        "--site-url", help="Canonical URL, including the version prefix"
+    )
     args = parser.parse_args()
     output = args.site_dir.resolve()
     # Zensical clears the selected output. Never point it at project sources.
@@ -120,7 +125,7 @@ def main() -> int:
             parser.error(
                 "The output directory is nonempty and was not created by this builder"
             )
-    config, inventory = prepare(ROOT)
+    config, inventory = prepare(ROOT, args.site_url)
     print(
         f"Generated {len(inventory['exports'])} exports and "
         f"{len(inventory['objects'])} API entries in {config.parent}",
