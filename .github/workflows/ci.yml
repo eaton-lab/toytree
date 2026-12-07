@@ -1,21 +1,58 @@
-name: CI
-
-on:
-  pull_request:
+name: Isolated historical replay diagnostic
+'on':
   push:
-    branches: [main, "fix/**", "codex/**"]
-  workflow_dispatch:
-
+    branches:
+    - codex/replay-ci-probe
+  workflow_dispatch: {}
 permissions:
   contents: read
-
-# Shared with release preparation: no concurrent workflow workloads.
 concurrency:
   group: toytree-validation-publication
   cancel-in-progress: false
-
 jobs:
-  checks:
-    uses: ./.github/workflows/checks.yml
-    with:
-      ref: ${{ github.sha }}
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TOYTREE_REQUIRE_FROZEN_REPLAY: '1'
+      MAMBA_DOWNLOAD_THREADS: '1'
+      MAMBA_EXTRACT_THREADS: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.sha }}
+    - name: Install checksummed historical numerical builds
+      run: 'curl --fail --location --output "$RUNNER_TEMP/micromamba" https://github.com/mamba-org/micromamba-releases/releases/download/2.10.0-0/micromamba-linux-64
+
+        echo "701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd  $RUNNER_TEMP/micromamba"
+        | sha256sum --check
+
+        chmod +x "$RUNNER_TEMP/micromamba"
+
+        "$RUNNER_TEMP/micromamba" create --yes --root-prefix "$RUNNER_TEMP/replay-mamba"
+        --prefix "$RUNNER_TEMP/replay-env" --file validation/pcm_inference/conda-replay-linux-64.lock
+
+        echo "$RUNNER_TEMP/replay-env/bin" >> "$GITHUB_PATH"
+
+        '
+    - run: python -m pip install -r validation/pcm_inference/requirements-replay-ci.txt
+    - name: Record numerical runtime
+      run: 'lscpu
+
+        python -c ''import numpy,scipy; numpy.show_runtime(); scipy.show_config()'''
+    - name: Default CPU dispatch control
+      continue-on-error: true
+      run: python -m pytest tests/pcm/test_threshold_execution.py -k default_matches_pre_refactor_draws
+        -q --junitxml=default-replay.xml
+    - name: Reference CPU dispatch replay
+      env:
+        NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL
+        OPENBLAS_CORETYPE: Haswell
+      run: python -m pytest tests/pcm/test_threshold_execution.py -k default_matches_pre_refactor_draws
+        -q --junitxml=controlled-replay.xml
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: replay-diagnostic
+        path: '*-replay.xml'
+        if-no-files-found: error
