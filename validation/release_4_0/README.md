@@ -75,6 +75,9 @@ before/after checksums. The Git index is left unchanged.
 
 ## Validation
 
+Current-dependency failures found during the first hosted alpha-candidate run
+and their scoped corrections are recorded in [alpha-ci-fixes.md](alpha-ci-fixes.md).
+
 Initial preparation results are recorded in `validation.json`; the subsequent
 full-suite run and fixes are recorded in [`full-suite.json`](full-suite.json).
 The new

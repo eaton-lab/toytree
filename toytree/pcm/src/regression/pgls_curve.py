@@ -251,7 +251,8 @@ def _curve_search(data, values, partitions, settings, spec):
             else product(range(len(partitions)), repeat=q)
         )
         for indices in combinations:
-            tau = partitions.iloc[list(indices)].lower.to_numpy()
+            # Result construction replaces lower bounds with display cutoffs.
+            tau = partitions.iloc[list(indices)].lower.to_numpy(copy=True)
             row = dict(
                 partitions=tuple(indices),
                 cutoff=tuple(partitions.iloc[list(indices)].cutoff),

@@ -716,17 +716,16 @@ class _TimeTreeClient(JSONServiceClient):
         tries to clip within descendant CI bounds when possible. Otherwise it
         applies a deterministic forced clip just below the parent age.
         """
-        ages = table["age"]
         for parent in tree.treenode.traverse("levelorder"):
             if parent.is_leaf() or parent.idx not in table.index:
                 continue
-            parent_age = self._as_float(ages.at[parent.idx])
+            parent_age = self._as_float(table.at[parent.idx, "age"])
             if pd.isna(parent_age):
                 continue
             for child in parent.children:
                 if child.is_leaf() or child.idx not in table.index:
                     continue
-                child_age = self._as_float(ages.at[child.idx])
+                child_age = self._as_float(table.at[child.idx, "age"])
                 if pd.isna(child_age):
                     continue
                 if child_age <= parent_age + atol:
@@ -751,10 +750,10 @@ class _TimeTreeClient(JSONServiceClient):
                     ci_feasible = False
 
                 if ci_feasible:
-                    ages.at[child.idx] = max(0.0, candidate)
+                    table.at[child.idx, "age"] = max(0.0, candidate)
                     table.at[child.idx, "age_set_method"] = "calibrated_ci_clipped"
                 else:
-                    ages.at[child.idx] = max_below_parent
+                    table.at[child.idx, "age"] = max_below_parent
                     if self._is_imputed_method(method):
                         table.at[child.idx, "age_set_method"] = "imputed_forced_clip"
                     else:
@@ -786,7 +785,6 @@ class _TimeTreeClient(JSONServiceClient):
         """Interpolate unresolved ages only between observed time anchors."""
         if table.empty:
             return
-        ages = table["age"]
 
         candidates: dict[int, list[float]] = defaultdict(list)
         for tip in tree[: tree.ntips]:
@@ -802,7 +800,7 @@ class _TimeTreeClient(JSONServiceClient):
                 if node.is_leaf():
                     chain_ages.append(0.0)
                 else:
-                    chain_ages.append(self._as_float(ages.at[node.idx]))
+                    chain_ages.append(self._as_float(table.at[node.idx, "age"]))
 
             anchor_pos = [i for i, age in enumerate(chain_ages) if not pd.isna(age)]
             for left_pos, right_pos in zip(anchor_pos[:-1], anchor_pos[1:]):
@@ -816,15 +814,15 @@ class _TimeTreeClient(JSONServiceClient):
                     node = chain[pos]
                     if node.is_leaf():
                         continue
-                    if not pd.isna(ages.at[node.idx]):
+                    if not pd.isna(table.at[node.idx, "age"]):
                         continue
                     interp = left_age - ((pos - left_pos) * step)
                     candidates[node.idx].append(max(0.0, float(interp)))
 
         for nidx, values in candidates.items():
-            if not values or not pd.isna(ages.at[nidx]):
+            if not values or not pd.isna(table.at[nidx, "age"]):
                 continue
-            ages.at[nidx] = float(np.median(np.asarray(values, dtype=float)))
+            table.at[nidx, "age"] = float(np.median(np.asarray(values, dtype=float)))
             table.at[nidx, "age_set_method"] = "imputed_edge_count"
 
     def get_timetree_node_ages(

@@ -75,9 +75,7 @@ def _coerce_node_dataframe(tree: ToyTree, data: pd.DataFrame) -> pd.DataFrame:
     nnodes = tree.nnodes
     idx = data.index
     frame = data.copy()
-    is_int_index = isinstance(idx, pd.RangeIndex) or (
-        hasattr(idx, "dtype") and np.issubdtype(idx.dtype, np.integer)
-    )
+    is_int_index = pd.api.types.is_integer_dtype(idx.dtype)
     if is_int_index:
         vals = pd.Index(idx).astype(int)
         bad = [i for i in vals if i < 0 or i >= nnodes]
@@ -148,7 +146,7 @@ def _get_all_node_predictor_source_df(
     all_df = tree.get_node_data()
     if "idx" in all_df.columns:
         all_df = all_df.set_index("idx")
-    if not np.issubdtype(all_df.index.dtype, np.integer):
+    if not pd.api.types.is_integer_dtype(all_df.index.dtype):
         all_df.index = pd.Index(range(tree.nnodes), dtype=int)
     return all_df.reindex(range(tree.nnodes))
 

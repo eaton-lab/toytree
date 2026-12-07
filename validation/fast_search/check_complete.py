@@ -1,6 +1,7 @@
 """Independently rescore matched outputs and refuse parity with incomplete cases."""
 
 import csv
+import hashlib
 import json
 import os
 import sys
@@ -16,16 +17,12 @@ base = Path(
     if len(sys.argv) > 1
     else "validation/fast_search/complete_shared_checked"
 )
-cases = {
-    x["dataset"]: x
-    for x in json.loads(
-        Path(
-            os.environ.get(
-                "TOYTREE_PARITY_MANIFEST", "validation/fast_search/inputs/manifest.json"
-            )
-        ).read_text()
+manifest_path = Path(
+    os.environ.get(
+        "TOYTREE_PARITY_MANIFEST", "validation/fast_search/inputs/manifest.json"
     )
-}
+)
+cases = {x["dataset"]: x for x in json.loads(manifest_path.read_text())}
 metadata_path = base / "implementation.json"
 repetitions = (
     json.loads(metadata_path.read_text()).get("repetitions", 5)
@@ -36,7 +33,14 @@ rows = []
 for case in cases.values():
     if not (base / (case["dataset"] + ".tsv")).exists():
         continue
-    alignment = toytree.io.read_alignment(case["fasta"])
+    fasta = Path(case["fasta"])
+    if not fasta.is_file():
+        # Archived manifests retain provenance paths from their original host.
+        # A relocated fixture is usable only when its recorded checksum agrees.
+        fasta = manifest_path.parent / fasta.name
+    if hashlib.sha256(fasta.read_bytes()).hexdigest() != case["sha256"]:
+        raise ValueError(f"Alignment checksum mismatch: {fasta}")
+    alignment = toytree.io.read_alignment(fasta)
     truth = toytree.tree(case["truth"]) if case.get("truth") is not None else None
     for rep in range(repetitions):
         for mode in ("phangorn", "standard", "fast"):

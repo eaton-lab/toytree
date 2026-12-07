@@ -59,9 +59,7 @@ def _coerce_regime_labels(
 
     out = labels.copy()
     idx = regime.index
-    is_int_index = isinstance(idx, pd.RangeIndex) or (
-        hasattr(idx, "dtype") and np.issubdtype(idx.dtype, np.integer)
-    )
+    is_int_index = pd.api.types.is_integer_dtype(idx.dtype)
     if is_int_index:
         for key, value in regime.items():
             ikey = int(key)

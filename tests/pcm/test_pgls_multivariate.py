@@ -415,7 +415,7 @@ def test_flower_example_sampling_and_mechanisms():
         )
 
 
-def test_star_kernel_identifiability_and_optimizer_failures():
+def test_star_kernel_identifiability_and_optimizer_failures(monkeypatch):
     """Flat lambda profiles and failed searches remain distinguishable."""
     tree = toytree.tree("(a:1,b:1,c:1,d:1,e:1,f:1,g:1,h:1);")
     rng = np.random.default_rng(44)
@@ -427,7 +427,20 @@ def test_star_kernel_identifiability_and_optimizer_failures():
     assert not fit.diagnostics["lambda_structurally_active"]
     assert not (fit.optimizer_records.kind == "optimizer").any()
     tree, data, _ = dataset(16)
+    module = importlib.import_module("toytree.pcm.src.regression.pgls_multivariate")
+    profile = module.separable_profile
+
+    def interior_profile(y, x, kernel, value):
+        result = profile(y, x, kernel, value)
+        # Force a bracketed optimum independently of random-draw decompositions
+        # across NumPy/LAPACK versions; the real optimizer still exhausts its budget.
+        result["log_likelihood"] = -(value - 0.6) ** 2
+        return result
+
+    monkeypatch.setattr(module, "separable_profile", interior_profile)
     failed = tree.pcm.pgls_multivariate(["a", "b"], "~x", data, max_iter=1)
     assert not failed.converged
+    searches = failed.optimizer_records.query("kind == 'optimizer'")
+    assert len(searches) and not searches.success.any()
     with pytest.raises(ToytreeError, match="converged"):
         failed.test_terms("x", nrep=3)

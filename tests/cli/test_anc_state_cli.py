@@ -141,9 +141,18 @@ def test_all_methods_match_public_api(method, flags, kwargs, observed, tmp_path)
     )
     actual = toytree.tree(tmp_path / "out.nwk")
     for source, target in record["output_features"].items():
+        observed_values = actual.get_node_data(target)
+        expected_values = expected_frame[source]
+        # Text round trips preserve missingness, not pandas' None/NaN sentinel.
         pd.testing.assert_series_equal(
-            actual.get_node_data(target),
-            expected_frame[source],
+            observed_values.isna(),
+            expected_values.isna(),
+            check_names=False,
+            check_index_type=False,
+        )
+        pd.testing.assert_series_equal(
+            observed_values.dropna(),
+            expected_values.dropna(),
             check_names=False,
             check_dtype=False,
             check_index_type=False,
