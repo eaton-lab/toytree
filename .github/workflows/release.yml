@@ -1,0 +1,125 @@
+name: Validate or publish release
+
+on:
+  push:
+    tags: ["4.*", "v4.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing 4.x tag to validate (must match the package version)
+        required: true
+        type: string
+      publish:
+        description: Publish after checks (also requires TOYTREE_PUBLISH_ENABLED=true)
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toytree-validation-publication
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.identity.outputs.commit }}
+      tag: ${{ steps.identity.outputs.tag }}
+      version: ${{ steps.identity.outputs.version }}
+      prerelease: ${{ steps.identity.outputs.prerelease }}
+      publish_stable_docs: ${{ steps.identity.outputs.publish_stable_docs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install packaging
+      - name: Verify tag, source version and exact commit
+        id: identity
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: python scripts/release_tools.py candidate --tag "$RELEASE_TAG" --github-output "$GITHUB_OUTPUT"
+
+  checks:
+    needs: candidate
+    uses: ./.github/workflows/checks.yml
+    with:
+      ref: ${{ needs.candidate.outputs.commit }}
+
+  publish:
+    needs: [candidate, checks]
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish == true &&
+      vars.TOYTREE_PUBLISH_ENABLED == 'true' && github.repository == 'eaton-lab/toytree'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.candidate.outputs.commit }}
+      - name: Reject a tag moved while checks or approval were pending
+        env:
+          RELEASE_TAG: ${{ needs.candidate.outputs.tag }}
+          RELEASE_COMMIT: ${{ needs.candidate.outputs.commit }}
+        run: |
+          git -c core.preloadIndex=false -c index.threads=1 -c core.fsmonitor=false fetch --no-tags --depth=1 origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$RELEASE_COMMIT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/
+      # Configure PyPI Trusted Publishing for release.yml and environment pypi.
+      # This job never rebuilds: it uploads the distributions tested above.
+      - name: Publish tested package via Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@27b31702a0e7fc50959f5ad993c78deac1bdfc29
+      - name: Create correctly classified GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.candidate.outputs.tag }}
+          IS_PRERELEASE: ${{ needs.candidate.outputs.prerelease }}
+        run: |
+          if [ "$IS_PRERELEASE" = "true" ]; then
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --generate-notes --prerelease --latest=false
+          else
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --generate-notes --latest
+          fi
+
+  stable-docs:
+    needs: [candidate, publish]
+    if: needs.candidate.outputs.publish_stable_docs == 'true' && vars.TOYTREE_DOCS_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.candidate.outputs.commit }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs-preview
+          path: site/
+      - name: Reject incomplete or modified versioned documentation
+        run: python docs/versioned_docs.py verify site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+      - name: Deploy documentation for the tested final release only
+        id: deployment
+        uses: actions/deploy-pages@v4
