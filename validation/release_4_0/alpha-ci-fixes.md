@@ -101,3 +101,30 @@ working exact-replay setup, not a general promise of bitwise portability across
 all numerical builds and processors. Sampler code, fixture bytes, random-stream
 order checks and exact-equality assertions are unchanged. The full release
 workflow must still pass on the final tagged candidate before publication.
+
+## Publishing-action correction
+
+Run https://github.com/eaton-lab/toytree/actions/runs/47937845863 validated
+`66c8c0bd` successfully through all six platform jobs, exact historical replay,
+the CPU Bayesian backend, versioned documentation, and clean wheel/sdist
+installation. The full Linux suite reported 9,936 passed and 1,148 skipped.
+
+The subsequent upload failed with HTTP 403. Its publishing-action pin,
+`27b31702a0e7fc50959f5ad993c78deac1bdfc29`, is a February 2021 commit that predates
+Trusted Publishing. It attempted legacy token authentication instead of the
+configured OIDC exchange. PyPI's version endpoint still returned 404 after the
+failure; no GitHub release was created. The publication switch was disabled.
+
+The replacement pin is upstream v1.14.3,
+`7245906fb61fa33a13554f9d5fb856fe61758086`. GitHub verifies its signed release tag,
+and the action source implements OIDC credential exchange when no password is
+supplied. A release-policy regression checks this audited pin, the job's
+`id-token: write` permission, and absence of static authentication inputs.
+The required environment review, exact-tag check, same-run artifact upload,
+and stable-documentation gate remain in place. No package or numerical source
+changes are needed for this correction.
+
+All 39 release tests passed against a clean export of the candidate index, and
+the checksum-verified actionlint binary accepted the workflow. The corrected
+publishing action still requires a hosted publication attempt; its authentication
+cannot be established by these local policy checks alone.

@@ -142,6 +142,22 @@ def test_no_automatic_publish_path_remains():
         assert not (ROOT / ".github/workflows" / name).exists()
 
 
+def test_publisher_uses_audited_oidc_release_without_static_credentials():
+    publish = workflow("release.yml")["jobs"]["publish"]
+    assert publish["permissions"]["id-token"] == "write"
+    publisher = next(
+        s for s in publish["steps"]
+        if s.get("uses", "").startswith("pypa/gh-action-pypi-publish@")
+    )
+    # Audited upstream v1.14.3. A valid SHA alone does not establish OIDC support:
+    # the previous 2021 pin silently attempted legacy token authentication.
+    assert publisher["uses"] == (
+        "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086"
+    )
+    assert not {"user", "password"}.intersection(publisher.get("with", {}))
+    assert publisher.get("with", {}).get("attestations", "true") == "true"
+
+
 def test_prerelease_cannot_replace_stable_documentation():
     flow = workflow("release.yml")
     docs = flow["jobs"]["stable-docs"]

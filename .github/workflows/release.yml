@@ -79,7 +79,8 @@ jobs:
       # Configure PyPI Trusted Publishing for release.yml and environment pypi.
       # This job never rebuilds: it uploads the distributions tested above.
       - name: Publish tested package via Trusted Publishing
-        uses: pypa/gh-action-pypi-publish@27b31702a0e7fc50959f5ad993c78deac1bdfc29
+        # Audited v1.14.3 supports OIDC; the former 2021 pin required credentials.
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
       - name: Create correctly classified GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
