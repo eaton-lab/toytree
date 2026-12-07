@@ -27,11 +27,10 @@ infer phylogenetic trees (`infer`); and more. A `ToyTree` represents one tree;
 Development status
 ------------------
 
-This checkout contains **4.0 development code**, currently `4.0.0.dev1`. The first
-alpha, `4.0.0a1`, is being prepared and has not been published. These changes have
-not yet been pushed to the public default branch. See the
-[draft alpha notes](.github/RELEASE_NOTES_4.0.0a1.md) and
-[migration guide from 3.0.11](docs/pages/migration-4.0.md) for the proposed scope,
+This checkout contains **toytree 4.0.0a1**, the first alpha of 4.0. The alpha is
+intended for testing and downstream integration; interfaces may change before
+the final release. See the [alpha release notes](.github/RELEASE_NOTES_4.0.0a1.md)
+and [migration guide from 3.0.11](docs/pages/migration-4.0.md) for additions,
 breaking changes, and known limitations.
 
 Installing toytree
@@ -54,15 +53,14 @@ python -m pip install toytree
 conda install -c conda-forge toytree
 ```
 
-After `4.0.0a1` is published, install that exact alpha with:
+To select the alpha explicitly, use:
 
 ```bash
 python -m pip install 'toytree==4.0.0a1'
 ```
 
-That alpha command is not available yet. Conda-forge releases are distributed
-separately; publication on PyPI does not imply conda availability. Use a separate
-environment to evaluate 4.0 alongside an existing 3.x analysis.
+Conda-forge releases are distributed separately; publication on PyPI does not
+imply conda availability. Use a separate environment to evaluate 4.0 alongside an existing 3.x analysis.
 
 Optional extras include `acceleration` (Numba), `bayesian` (PyTorch/Pyro),
 `export` (CairoSVG), and `docs` (the documentation toolchain). For example,

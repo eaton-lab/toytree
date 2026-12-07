@@ -8,7 +8,7 @@ with trees as data, or data on trees. All subpackages make use only of
 standard Python data science libs (e.g., numpy, scipy, pandas).
 """
 
-__version__ = "4.0.0.dev1"
+__version__ = "4.0.0a1"
 __author__ = "Deren Eaton"
 
 # toytree v3 supported subpackages (lazy-loaded for faster imports)

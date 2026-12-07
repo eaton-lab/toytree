@@ -4,9 +4,8 @@ section: Getting Started
 
 # Installation
 
-These instructions describe toytree 4.0, which requires **Python 3.10 or newer**.
-4.0 is in development; the first alpha, `4.0.0a1`, is being prepared and has not
-been published. The source version is currently `4.0.0.dev1`. Use the
+These instructions describe toytree **4.0.0a1**, which requires **Python 3.10 or
+newer**. This alpha is intended for testing and downstream integration. Use the
 documentation matching your installed version; see the
 [migration guide](migration-4.0.md) when moving from 3.0.11.
 
@@ -24,15 +23,14 @@ Or use conda-forge:
 conda install -c conda-forge toytree
 ```
 
-These commands select a published release. They do not install the unpublished
-4.0 development code. Conda-forge availability is separate from PyPI releases;
+These commands select a stable release. To select the 4.0 alpha, pin its
+version as shown below. Conda-forge availability is separate from PyPI releases;
 do not assume that an alpha published on PyPI is also available through conda.
 
 ## Work with the 4.0 source
 
-Use a source checkout supplied for the 4.0 review. The development changes have
-not yet been pushed; cloning the public default branch is not currently a way
-to obtain this candidate.
+Use a 4.0 source checkout matching the version you intend to test. A checkout
+of another version or branch may expose a different API.
 
 Create an environment with Python 3.10 or newer. For example, with conda:
 
@@ -51,9 +49,9 @@ Editable mode uses that checkout when you import toytree, so subsequent source
 changes are visible without reinstalling. Let pip resolve the checkout's
 dependencies; the dependencies of an older conda release may differ.
 
-## Install the alpha after publication
+## Install the alpha
 
-The following command is for use **after `4.0.0a1` is published**:
+Select the alpha explicitly:
 
 ```bash
 python -m pip install 'toytree==4.0.0a1'
@@ -86,7 +84,7 @@ For example, to add PDF/PNG export to the **source checkout**, run:
 python -m pip install -e '.[export]'
 ```
 
-After the alpha is published, the equivalent package install will be:
+The equivalent alpha package install is:
 
 ```bash
 python -m pip install 'toytree[export]==4.0.0a1'

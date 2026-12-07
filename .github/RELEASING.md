@@ -1,6 +1,6 @@
 # Preparing and publishing 4.x
 
-The development version is `4.0.0.dev1`. No release is authorized by this file.
+The current alpha version is `4.0.0a1`. No release is authorized by this file.
 The earlier scheduled push/issue closure remains paused. Do not alter
 `TODO.txt` or the paused `validation/fast_search/final_pass` study as part of
 release preparation.

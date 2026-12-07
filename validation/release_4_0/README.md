@@ -134,3 +134,10 @@ remain historical; the fresh local full-suite evidence is recorded separately.
 [Versioned-docs validation](versioned-docs.md) records the preserved 3.x archive,
 4.0 default preview, deployment tests, browser checks, and remaining publication
 gates. It does not authorize a hosted deployment.
+
+## Core and optional export readiness
+
+[Core/export validation](optional-backends.md) records 3,968 passing checks and
+fresh wheel/sdist installation evidence for the downstream dependency use case.
+The export-only environment excludes Numba, PyTorch, and Pyro. Broad accelerator
+and Bayesian execution remains distinct from this successfully tested scope.

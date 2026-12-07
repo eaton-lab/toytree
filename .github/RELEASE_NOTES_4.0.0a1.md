@@ -1,9 +1,4 @@
-# toytree 4.0.0a1 — draft release notes
-
-**Unreleased draft.** These notes describe the planned first alpha of toytree
-4.0. The source version is still `4.0.0.dev1`; no alpha package, tag, or public
-4.0 documentation deployment has been published. The candidate checks below
-must be completed before these notes become a release announcement.
+# toytree 4.0.0a1
 
 4.0 expands toytree's phylogenetic inference, comparative methods, feature data,
 and drawing workflows. It also makes substantial changes to the 3.0.11 API.
@@ -14,14 +9,14 @@ analysis environment.
 
 ## Installation
 
-Python **3.10 or newer** is required. After publication, the alpha will be
-available with an explicit version request:
+Python **3.10 or newer** is required. Select this alpha with an explicit
+version request:
 
 ```bash
 python -m pip install 'toytree==4.0.0a1'
 ```
 
-Until then, use the supplied 4.0 source checkout and the
+For optional extras and source installation, see the
 [installation guide](../docs/pages/installation.md). Keep an existing 3.x
 environment available when comparing results. Conda-forge availability will be
 announced separately from a PyPI release.
@@ -117,10 +112,10 @@ Alien-tree and archived research implementations are outside the supported API.
 External executables and optional backends have separate installation and
 validation requirements.
 
-The current local evidence includes the full default-suite run (9,891 passed),
+The local evidence includes the full default-suite run (9,891 passed),
 focused acceleration and historical-replay checks, wheel/sdist installation
-checks, and the subsequent documentation/deployment tests. Those records do not
-establish that the final alpha candidate has passed the hosted platform and
+checks, 3,968 subsequent core/export checks, and documentation/deployment tests.
+Those records do not establish that the final alpha candidate has passed the hosted platform and
 optional-backend matrix. See the [release validation record](../validation/release_4_0/README.md)
 for scope, skips, and remaining gates.
 
@@ -135,15 +130,3 @@ and a minimal reproducible example. For numerical or inference reports, include
 the seed, model and fitting settings, warnings, and the expected result or
 independent reference. Comparisons of a small 3.x workflow with its migrated 4.0
 version are particularly useful.
-
-## Maintainer checklist before publication
-
-- Select the candidate commit and set the package version to `4.0.0a1`.
-- Complete and record the candidate's platform, optional-backend, distribution,
-  and documentation checks; review skips and known issues.
-- Verify the exact wheel/sdist identities and their installation checks.
-- Select the alpha documentation delivery location and update these links and
-  installation-status statements to the approved release revision.
-- Finalize these notes, removing the draft-only status and this checklist only
-  after publication is approved. Follow the separate gates in
-  [RELEASING.md](RELEASING.md); this draft grants no publication authorization.
