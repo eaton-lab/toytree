@@ -68,18 +68,27 @@ jobs:
 
   reference-replay:
     needs: tests
-    # The recorded Python patch release has builds for Ubuntu 24.04, not 26.04.
+    # Exact replay needs the recorded numerical builds, not just version labels.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       TOYTREE_REQUIRE_FROZEN_REPLAY: "1"
+      MAMBA_DOWNLOAD_THREADS: "1"
+      MAMBA_EXTRACT_THREADS: "1"
+      # Match the reference host's AVX2 ceiling; other jobs use normal dispatch.
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL
+      OPENBLAS_CORETYPE: Haswell
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12.4"
+      - name: Install checksummed historical numerical builds
+        run: |
+          curl --fail --location --output "$RUNNER_TEMP/micromamba" https://github.com/mamba-org/micromamba-releases/releases/download/2.10.0-0/micromamba-linux-64
+          echo "701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd  $RUNNER_TEMP/micromamba" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/micromamba"
+          "$RUNNER_TEMP/micromamba" create --yes --root-prefix "$RUNNER_TEMP/replay-mamba" --prefix "$RUNNER_TEMP/replay-env" --file validation/pcm_inference/conda-replay-linux-64.lock
+          echo "$RUNNER_TEMP/replay-env/bin" >> "$GITHUB_PATH"
       # Historical draw replay is separate from supported-package installation:
       # Toyplot 2.1 requires NumPy 2, while this fixture records NumPy 1.26.
       - run: python -m pip install -r validation/pcm_inference/requirements-replay-ci.txt

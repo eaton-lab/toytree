@@ -2,6 +2,7 @@
 
 import importlib.util
 import io
+import json
 import subprocess
 import tarfile
 import zipfile
@@ -178,10 +179,26 @@ def test_exact_replay_requires_recorded_numerical_environment():
     job = workflow("checks.yml")["jobs"]["reference-replay"]
     assert job["runs-on"] == "ubuntu-24.04"
     assert job["env"]["TOYTREE_REQUIRE_FROZEN_REPLAY"] == "1"
-    setup = next(
-        s for s in job["steps"] if s.get("uses", "").startswith("actions/setup-python@")
+    assert job["env"]["OPENBLAS_CORETYPE"] == "Haswell"
+    assert "AVX512F" in job["env"]["NPY_DISABLE_CPU_FEATURES"].split(",")
+    setup = next(s["run"] for s in job["steps"] if "micromamba" in s.get("run", ""))
+    assert "sha256sum --check" in setup
+    assert "--file validation/pcm_inference/conda-replay-linux-64.lock" in setup
+    assert '"$RUNNER_TEMP/replay-env/bin" >> "$GITHUB_PATH"' in setup
+    lock = (ROOT / "validation/pcm_inference/conda-replay-linux-64.lock").read_text()
+    assert "@EXPLICIT" in lock
+    packages = [line for line in lock.splitlines() if line.startswith("https://")]
+    assert packages
+    for line in packages:
+        url, digest = line.rsplit("#", 1)
+        assert url.startswith("https://conda.anaconda.org/conda-forge/")
+        assert len(digest) == 64 and all(c in "0123456789abcdef" for c in digest)
+    reference = json.loads(
+        (ROOT / "validation/pcm_inference/fixtures/threshold_gibbs_v1.json").read_text()
     )
-    assert setup["with"]["python-version"] == "3.12.4"
+    for package in ("python", "numpy", "scipy"):
+        assert any(f"/{package}-{reference[package]}-" in line for line in packages)
+    assert any("/libopenblas-" in line for line in packages)
     assert any("requirements-replay-ci.txt" in s.get("run", "") for s in job["steps"])
     assert any(
         "default_matches_pre_refactor_draws" in s.get("run", "") for s in job["steps"]

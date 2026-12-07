@@ -73,3 +73,31 @@ The documentation build completed without issues. Versioned assembly produced
 617 files, and verification confirmed deployment checksums and preservation of
 the frozen published 3.x site. These outputs remain local; no documentation was
 deployed.
+
+## Exact-build replay follow-up
+
+The tagged publication attempt
+https://github.com/eaton-lab/toytree/actions/runs/47927121956 passed all six
+platform jobs but stopped at exact historical replay. Matching Python, NumPy
+and SciPy version labels was insufficient: the hosted PyPI-wheel environment
+differed from the stored liabilities by at most `1.33e-15`. Publication was
+skipped and its repository gate was disabled again.
+
+Fresh local conda-forge and PyPI-wheel environments both replayed exactly,
+showing that the discrepancy cannot be attributed to version numbers or package
+channel alone. The original passing environment uses conda-forge builds and an
+AVX2 CPU. A 36-package explicit lock now records the Python, NumPy, SciPy, BLAS
+and compiled-library dependency builds with SHA256 hashes. The replay job uses
+a checksum-verified micromamba binary and limits CPU dispatch to the reference
+profile. These controls apply only to historical replay; normal package and
+optional-backend jobs retain their default numerical dispatch.
+
+The isolated hosted diagnostic
+https://github.com/eaton-lab/toytree/actions/runs/47936004193 passed both stored
+fixtures with the locked environment, both with default dispatch on its AMD
+EPYC runner and with the explicit reference profile. Local controls also passed
+under Haswell, Sandybridge and Nehalem BLAS dispatch. These checks establish a
+working exact-replay setup, not a general promise of bitwise portability across
+all numerical builds and processors. Sampler code, fixture bytes, random-stream
+order checks and exact-equality assertions are unchanged. The full release
+workflow must still pass on the final tagged candidate before publication.
