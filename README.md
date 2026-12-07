@@ -1,7 +1,7 @@
-Toytree
+toytree
 ==========
 
-Tree plotting with **Toytree** in Python
+Phylogenetic trees, visualization, and comparative analyses in Python
 ----------------------------------------
 Welcome to toytree, a Python library for tree object data parsing, visualization,
 manipulation, and numerical and evolutionary analyses. If you are new to toytree, head to 
@@ -12,37 +12,87 @@ The goal of toytree is to provide a light-weight Python equivalent to widely use
 and plotting libraries in R, and in doing so, to promote further development of phylogenetic and
 evolutionary methods in Python.
 
-Toytree generates rich interactive figures (SVG+HTML+JS) that render in jupyter-notebooks
+toytree generates rich interactive figures (SVG+HTML+JS) that render in jupyter-notebooks
 or webpages, and can be exported as high quality SVG, PDF, or PNG figures for publications.
-It has minimal dependencies, is easy to install, and can be easily incorporated
-into other projects.
+Its base dependencies are from the Python scientific stack. Optional extras add
+numerical acceleration, Bayesian fitting, and PDF/PNG conversion.
 
 In addition to visualization, toytree includes several modules supporting a suite
 of methods to: generate trees (`rtree`); modify trees (`mod`); enumerate
 over trees or treespace (`enum`); perform phylogenetic comparative methods (`pcm`);
-infer phylogenetic trees using (`infer`); and more.
+infer phylogenetic trees (`infer`); and more. A `ToyTree` represents one tree;
+`MultiTree` holds a collection of trees.
 
 
-Current release info
---------------------
-| Name | Downloads | Version | Platforms |
-| --- | --- | --- | --- |
-| [![Conda Recipe](https://img.shields.io/badge/recipe-toytree-green.svg)](https://anaconda.org/conda-forge/toytree) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/toytree.svg)](https://anaconda.org/conda-forge/toytree) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/toytree.svg)](https://anaconda.org/conda-forge/toytree) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/toytree.svg)](https://anaconda.org/conda-forge/toytree) |
+Development status
+------------------
+
+This checkout contains **4.0 development code**, currently `4.0.0.dev1`. The first
+alpha, `4.0.0a1`, is being prepared and has not been published. These changes have
+not yet been pushed to the public default branch. See the
+[draft alpha notes](.github/RELEASE_NOTES_4.0.0a1.md) and
+[migration guide from 3.0.11](docs/pages/migration-4.0.md) for the proposed scope,
+breaking changes, and known limitations.
 
 Installing toytree
--------------------
-Toytree can be installed using conda or pip (conda preferred):
+-----------------
+
+**4.0 requires Python 3.10 or newer.** From the root of a supplied 4.0 source
+checkout, install into your chosen environment:
+
+```bash
+python -m pip install -e .
 ```
-conda install toytree -c conda-forge
+
+To install the published stable package instead, use pip or conda-forge:
+
+```bash
+python -m pip install toytree
 ```
-It is possible to list all of the versions of `toytree` available on your platform with:
+
+```bash
+conda install -c conda-forge toytree
 ```
-conda search toytree --channel conda-forge
+
+After `4.0.0a1` is published, install that exact alpha with:
+
+```bash
+python -m pip install 'toytree==4.0.0a1'
+```
+
+That alpha command is not available yet. Conda-forge releases are distributed
+separately; publication on PyPI does not imply conda availability. Use a separate
+environment to evaluate 4.0 alongside an existing 3.x analysis.
+
+Optional extras include `acceleration` (Numba), `bayesian` (PyTorch/Pyro),
+`export` (CairoSVG), and `docs` (the documentation toolchain). For example,
+`python -m pip install -e '.[export]'` adds PDF/PNG conversion to a source
+installation. The `external` extra installs ipcoal; RAxML-NG is a separate
+executable. See the [installation guide](docs/pages/installation.md) for all
+extras, system dependencies, and environment checks.
+
+```bash
+python -c "import toytree; print(toytree.__version__); print(toytree.__file__)"
+toytree --help
 ```
 
 Documentation
 -------------
-See the full documentation at [http://eaton-lab.org/toytree](http://eaton-lab.org/toytree).
+The [public documentation](https://eaton-lab.org/toytree/) currently describes
+3.x. The updated tutorials and API reference can be built from this checkout:
+
+```bash
+python -m pip install -e '.[docs]'
+python docs/build_docs.py
+python -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open `http://localhost:8000/` to review them locally. The build includes both
+human-readable API pages and agent-readable text/JSON. See the
+[docs workflow](docs/README.md) and [versioned preview guide](docs/VERSIONED_DOCS.md)
+for preserving the 3.x archive alongside 4.0. No public 4.0 docs deployment is
+implied by this local build.
+
 For shell workflows, start with the [CLI guide](docs/command-line.md),
 [figure pipelines](docs/cli-figures.md), and [automation and AI guidance](docs/cli-for-agents.md).
 
@@ -63,7 +113,7 @@ rtre = tre.root('~prz')
 rtre.draw(width=400, tip_labels_align=True);
 
 # or, chain a few functions together to root, modify, and draw a tree
-tre.root('~prz').drop_tips("~tham").ladderize().draw();
+tre.root('~prz').mod.drop_tips("~tham").mod.ladderize().draw();
 
 # or, apply more styling options to tree drawings
 rtre.draw(
@@ -78,15 +128,11 @@ rtre.draw(
 )
 ```
 
-```python
-
-```
-
 External ML inference
 ---------------------
 
 With [RAxML-NG](https://github.com/amkozlov/raxml-ng) installed separately and
-available on your PATH, infer a DNA tree directly from a Toytree alignment or
+available on your PATH, infer a DNA tree directly from an `Alignment` object or
 an alignment file:
 
 ```python
@@ -95,7 +141,7 @@ result = toytree.external.raxml_ng_infer(
     alignment,
     model="GTR+G",
     seed=123,
-    threads=2,
+    threads=1,
     nreplicates=100,
     support_metric="fbp,tbe",
     workdir="raxml-results",
@@ -123,7 +169,7 @@ uses the selected representation.
 Example visualizations
 ----------------------
 
-![./manuscript/ToyTree-figure.svg](./manuscripts/toytree-1.0/ToyTree-figure.svg)
+![Example tree visualizations](./manuscripts/toytree-1.0/ToyTree-figure.svg)
 
 
 Reference
