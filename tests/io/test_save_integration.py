@@ -46,6 +46,88 @@ def _assert_pdf_written(path: Path) -> None:
     assert len(data) > 1500
 
 
+def _rasterize_pdf(path: Path) -> Path:
+    """Render at the CSS pixel density used by CairoSVG."""
+    pdftoppm = shutil.which("pdftoppm")
+    if pdftoppm is None:
+        pytest.skip("PDF pixel checks require Poppler pdftoppm")
+    stem = path.with_name("pdf-raster")
+    subprocess.run(
+        [pdftoppm, "-png", "-r", "96", "-singlefile", str(path), str(stem)],
+        check=True,
+        capture_output=True,
+    )
+    return stem.with_suffix(".png")
+
+
+def test_export_diagnostics_check_actual_glyph_coverage():
+    """A valid PNG and PDF can still contain a missing-glyph box."""
+    report = toytree.io.check_export_dependencies()
+    assert report["ok"], report
+    assert report["cairo"] and report["cairosvg"]
+    assert report["missing_glyphs"] == []
+    # Unicode reserves this noncharacter permanently.
+    report = toytree.io.check_export_dependencies(text="Taxon_1\U0010ffff")
+    assert report["png"] and report["pdf"]
+    assert report["missing_glyphs"] == ["\U0010ffff"]
+    assert not report["ok"]
+
+
+@pytest.mark.parametrize("format_name", ["png", "pdf"])
+def test_export_diagnostics_isolate_conversion_errors(monkeypatch, format_name):
+    """A failed conversion should leave the other format's result available."""
+    import cairosvg
+
+    def fail(**kwargs):
+        raise OSError("conversion failed")
+
+    monkeypatch.setattr(cairosvg, f"svg2{format_name}", fail)
+    report = toytree.io.check_export_dependencies(text="Taxon_1")
+    assert not report["ok"]
+    assert report[format_name] is False
+    other = "pdf" if format_name == "png" else "png"
+    assert report[other] is True
+    assert any("conversion failed" in message for message in report["errors"])
+
+
+@pytest.mark.parametrize("suffix", [".png", ".pdf"])
+def test_tip_letters_have_distinct_shapes(tmp_path, suffix):
+    """An x has ink at its center and an o has a hole, unlike two boxes."""
+    tree = toytree.tree("(o:1,x:1);")
+    canvas, _, _ = tree.draw(
+        width=360, height=240, tip_labels_style={"font-size": 32, "fill": "red"}
+    )
+    output = tmp_path / f"letters{suffix}"
+    toytree.save(canvas, output, background_color="white")
+    if suffix == ".pdf":
+        output = _rasterize_pdf(output)
+    with Image.open(output) as image:
+        pixels = np.asarray(image.convert("RGB"))
+    # Use the ink bounds of each red tip label, independent of the selected
+    # font's exact position, size, antialiasing, and the black tree branches.
+    red = (pixels[..., 0] > 180) & (pixels[..., 1] < 150)
+    for letter, region in zip(("x", "o"), np.vsplit(red, 2)):
+        y, x = np.nonzero(region)
+        assert x.size, f"Missing {letter} in {suffix}"
+        glyph = region[y.min() : y.max() + 1, x.min() : x.max() + 1]
+        h, w = glyph.shape
+        middle = glyph[h * 2 // 5 : h * 3 // 5 + 1, w * 2 // 5 : w * 3 // 5 + 1]
+        assert bool(middle.any()) == (letter == "x"), (letter, suffix)
+
+
+def test_pdf_preserves_tip_label_text(tmp_path):
+    """Require recoverable names as well as recognizable individual glyphs."""
+    pdftotext = shutil.which("pdftotext")
+    if not pdftotext:
+        pytest.skip("PDF text checks require Poppler pdftotext")
+    tree = toytree.tree("((Alpha:1,Beta:1):1,Gamma:2,Delta:2);")
+    canvas, _, _ = tree.draw(width=520, height=300)
+    output = tmp_path / "names.pdf"
+    toytree.save(canvas, output, backend="cairosvg")
+    labels = subprocess.check_output([pdftotext, str(output), "-"], text=True)
+    assert sorted(labels.split()) == sorted(tree.get_tip_labels())
+
+
 def test_save_png_respects_output_width_and_background_override(
     tmp_path: Path,
     make_unittree: Callable[..., toytree.ToyTree],
@@ -90,11 +172,6 @@ def test_save_pie_wedges_preserve_each_state_color(
     capsys,
 ) -> None:
     """Mixed wedges, not just solid controls, survive CairoSVG PNG and PDF export."""
-    if suffix == ".pdf":
-        pdftoppm = shutil.which("pdftoppm")
-        if pdftoppm is None:
-            pytest.skip("PDF pixel checks require Poppler pdftoppm")
-
     tree = toytree.tree("((a:1,b:1):1,(c:1,d:1):1);")
     probabilities = np.array(
         [
@@ -131,21 +208,7 @@ def test_save_pie_wedges_preserve_each_state_color(
     assert not capsys.readouterr().err
     if suffix == ".pdf":
         _assert_pdf_written(output)
-        raster_stem = tmp_path / "pdf-raster"
-        subprocess.run(
-            [
-                pdftoppm,
-                "-png",
-                "-r",
-                "96",
-                "-singlefile",
-                str(output),
-                str(raster_stem),
-            ],
-            check=True,
-            capture_output=True,
-        )
-        output = raster_stem.with_suffix(".png")
+        output = _rasterize_pdf(output)
     with Image.open(output) as image:
         pixels = np.asarray(image.convert("RGB"))
     assert pixels.shape[:2] == (360, 400)

@@ -15,6 +15,11 @@ from typing import Any, Union
 SUFFIXES = (".html", ".svg", ".pdf", ".png")
 PDF_PNG_SUFFIXES = (".pdf", ".png")
 PDF_PNG_BACKENDS = ("auto", "cairosvg", "reportlab")
+_CAIROSVG_INSTALL_HELP = (
+    "Install the Python package with `pip install 'toytree[export]'` and "
+    "the native Cairo library with your system package manager, or install "
+    "both with `conda install -c conda-forge cairosvg cairo`."
+)
 
 
 def save(
@@ -41,7 +46,8 @@ def save(
         Export backend for ``.pdf`` and ``.png`` outputs. Options are
         ``"auto"``, ``"cairosvg"``, and ``"reportlab"``. The default
         uses CairoSVG when available and otherwise falls back to the
-        legacy ReportLab path. This option is ignored for HTML and SVG.
+        legacy ReportLab path. Leave this at ``"auto"`` for HTML and SVG,
+        which Toyplot writes directly without Cairo or CairoSVG.
     dpi : float
         Rasterization DPI passed to CairoSVG for PDF and PNG export.
     scale : float
@@ -63,7 +69,8 @@ def save(
     ValueError
         If ``backend`` is invalid or requested for HTML / SVG export.
     ImportError
-        If ``backend="cairosvg"`` is requested and CairoSVG is unavailable.
+        If ``backend="cairosvg"`` is requested and CairoSVG or its native
+        Cairo library cannot be loaded.
 
     Notes
     -----
@@ -71,6 +78,17 @@ def save(
     export. When CairoSVG is available it is used to convert SVG output
     into PDF and PNG, which gives better support for elliptical arcs, filled paths,
     gradients, clipping, and transforms than the legacy ReportLab path.
+
+    Run ``toytree.io.check_export_dependencies()`` to test Cairo rendering
+    and font coverage. On Linux, the first Cairo export in a conda environment
+    may initialize that environment's Fontconfig cache.
+
+    CairoSVG requires the native Cairo library in addition to its Python
+    dependencies. The pip ``export`` extra installs CairoSVG; install native
+    Cairo separately, or use ``conda install -c conda-forge cairosvg cairo``.
+    Automatic backend selection falls back when CairoSVG cannot be imported
+    or its native library cannot be loaded. Errors during rendering or writing
+    the output file are propagated without retrying another backend.
 
     The ``reportlab`` backend remains available as a fallback for simple
     figures or environments without CairoSVG, but it may not render all
@@ -169,28 +187,38 @@ def _select_pdf_png_backend(
     if backend == "reportlab":
         return "reportlab", None, False
 
-    if backend == "cairosvg":
+    try:
         cairosvg = _import_cairosvg()
-        if cairosvg is None:
+    except OSError as exc:
+        # cairocffi loads native Cairo during import and raises OSError if
+        # the shared library is missing or cannot be loaded.
+        if backend == "cairosvg":
             raise ImportError(
-                "PDF/PNG export with backend='cairosvg' requires cairosvg. "
-                "Install with `pip install cairosvg` or "
-                "`pip install 'toytree[export]'`."
-            )
-        return "cairosvg", cairosvg, False
+                "PDF/PNG export with backend='cairosvg' could not load "
+                f"native Cairo. {_CAIROSVG_INSTALL_HELP}"
+            ) from exc
+        cairosvg = None
 
-    cairosvg = _import_cairosvg()
     if cairosvg is not None:
         return "cairosvg", cairosvg, False
+    if backend == "cairosvg":
+        raise ImportError(
+            "PDF/PNG export with backend='cairosvg' requires an importable "
+            f"CairoSVG package and native Cairo library. {_CAIROSVG_INSTALL_HELP}"
+        )
     return "reportlab", None, True
 
 
 def _import_cairosvg() -> Any | None:
     """Import CairoSVG if available."""
     try:
-        return importlib.import_module("cairosvg")
+        module = importlib.import_module("cairosvg")
     except ImportError:
         return None
+    from toytree.io.src._fontconfig import _prepare_font_cache
+
+    _prepare_font_cache()
+    return module
 
 
 def _get_renderer_for_suffix(suffix: str) -> Callable[[Any, str], Any]:
@@ -349,9 +377,9 @@ def _element_tag_name(element: xml.Element) -> str:
 def _warn_reportlab_fallback(suffix: str, unsupported: list[str]) -> None:
     """Print a warning when auto export falls back to ReportLab."""
     message = (
-        f"warning: cairosvg is not installed; falling back to legacy reportlab "
-        f"{suffix[1:].upper()} export. Install cairosvg or "
-        "`pip install 'toytree[export]'` for more reliable PDF/PNG output."
+        "warning: CairoSVG is unavailable (its Python package or native Cairo "
+        "library could not be loaded); falling back to legacy reportlab "
+        f"{suffix[1:].upper()} export. {_CAIROSVG_INSTALL_HELP}"
     )
     if unsupported:
         message += (

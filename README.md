@@ -59,13 +59,20 @@ To select the alpha explicitly, use:
 python -m pip install 'toytree==4.0.0a1'
 ```
 
-Conda-forge releases are distributed separately; publication on PyPI does not
-imply conda availability. Use a separate environment to evaluate 4.0 alongside an existing 3.x analysis.
+The conda-forge alpha includes CairoSVG and native Cairo for PNG and PDF export:
+
+```bash
+conda install -c conda-forge/label/toytree_dev -c conda-forge toytree=4.0.0a1
+```
+
+Use a separate environment to evaluate 4.0 alongside an existing 3.x analysis.
 
 Optional extras include `acceleration` (Numba), `bayesian` (PyTorch/Pyro),
 `export` (CairoSVG), and `docs` (the documentation toolchain). For example,
-`python -m pip install -e '.[export]'` adds PDF/PNG conversion to a source
-installation. The `external` extra installs ipcoal; RAxML-NG is a separate
+`python -m pip install -e '.[export]'` installs CairoSVG for a source
+checkout. With pip, install native Cairo separately for full PNG and PDF
+support. The base package exports HTML and SVG without either dependency.
+The `external` extra installs ipcoal; RAxML-NG is a separate
 executable. See the [installation guide](docs/pages/installation.md) for all
 extras, system dependencies, and environment checks.
 

@@ -45,7 +45,7 @@ jobs:
         if: matrix.name == 'linux-full'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libcairo2 poppler-utils
+          sudo apt-get install -y --no-install-recommends libcairo2 poppler-utils fonts-dejavu-core
       - name: Install test environment
         run: python -m pip install ".[${{ matrix.extra }}]"
       - name: Validate Actions syntax with a checksum-verified linter

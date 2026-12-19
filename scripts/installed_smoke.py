@@ -5,14 +5,23 @@ from __future__ import annotations
 import importlib.abc
 import importlib.metadata
 import sys
+import tempfile
+import xml.etree.ElementTree as xml
 from pathlib import Path
 
 
 class NoOptionalBackends(importlib.abc.MetaPathFinder):
-    """Ensure ordinary workflows work without accelerator/Bayesian packages."""
+    """Exercise the base installation without optional compute or export packages."""
 
     def find_spec(self, fullname, path=None, target=None):
-        if fullname.split(".")[0] in {"numba", "torch", "pyro"}:
+        """Reject optional imports even if a build runner has them installed."""
+        if fullname.split(".")[0] in {
+            "numba",
+            "torch",
+            "pyro",
+            "cairosvg",
+            "cairocffi",
+        }:
             raise ModuleNotFoundError(fullname)
         return None
 
@@ -40,10 +49,15 @@ assert "diagnostics" in result
 consensus = toytree.infer.consensus_tree([tree, tree.copy()])
 assert consensus.ntips == 4
 canvas, _, _ = tree.draw(width=400, height=250)
-import toyplot.svg  # noqa: E402
-
-assert toyplot.svg.render(canvas).tag.endswith("svg")
+with tempfile.TemporaryDirectory() as tmp:
+    for extension in ("html", "svg"):
+        path = Path(tmp) / f"tree.{extension}"
+        toytree.save(canvas, path)
+        root = xml.parse(path).getroot()
+        labels = {"".join(node.itertext()) for node in root.findall(".//{*}text")}
+        assert set(tree.get_tip_labels()) <= labels, (extension, labels)
+assert not toytree.io.check_export_dependencies()["ok"]
 print(
-    f"Installed ToyTree {toytree.__version__}: "
-    "I/O, metadata, inference, consensus, drawing passed"
+    f"Installed toytree {toytree.__version__} passed I/O, metadata, inference, "
+    "consensus, and HTML/SVG export checks without optional backends."
 )

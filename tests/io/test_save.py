@@ -121,6 +121,116 @@ def test_save_png_explicit_cairosvg_missing_raises(
             save(canvas, "tmp-output.png", backend="cairosvg")
 
 
+@pytest.mark.parametrize("suffix", [".png", ".pdf"])
+@pytest.mark.parametrize("error", [ImportError("No CairoSVG"), OSError("No Cairo DLL")])
+def test_auto_falls_back_when_cairosvg_cannot_load(suffix, error, tmp_path, capsys):
+    """Missing Python or native dependencies follow the same fallback policy."""
+    canvas, _, _ = toytree.tree("(a:1,b:1);").draw()
+    output = tmp_path / f"tree{suffix}"
+    with (
+        patch(
+            "toytree.io.src.save.importlib",
+            SimpleNamespace(import_module=Mock(side_effect=error)),
+        ),
+        patch("toytree.io.src.save._get_renderer_for_suffix") as get_renderer,
+    ):
+        save(canvas, output)
+    get_renderer.return_value.assert_called_once_with(canvas, str(output))
+    warning = capsys.readouterr().err
+    assert "falling back to legacy reportlab" in warning
+    assert "native Cairo" in warning
+    assert "pip install 'toytree[export]'" in warning
+    assert "conda install -c conda-forge cairosvg cairo" in warning
+
+
+@pytest.mark.parametrize("suffix", [".png", ".pdf"])
+def test_explicit_cairosvg_reports_native_load_failure(suffix, tmp_path):
+    """An explicit backend reports installation help and preserves the cause."""
+    canvas, _, _ = toytree.tree("(a:1,b:1);").draw()
+    error = OSError("cannot load library libcairo.so.2")
+    output = tmp_path / f"tree{suffix}"
+    with (
+        patch(
+            "toytree.io.src.save.importlib",
+            SimpleNamespace(import_module=Mock(side_effect=error)),
+        ),
+        patch("toytree.io.src.save._get_renderer_for_suffix") as get_renderer,
+        pytest.raises(ImportError, match="native Cairo") as caught,
+    ):
+        save(canvas, output, backend="cairosvg")
+    assert caught.value.__cause__ is error
+    assert "pip install 'toytree[export]'" in str(caught.value)
+    assert "conda install -c conda-forge cairosvg cairo" in str(caught.value)
+    get_renderer.assert_not_called()
+    assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "suffix,backend",
+    [(".html", "auto"), (".svg", "auto"), (".pdf", "reportlab"), (".png", "reportlab")],
+)
+def test_other_export_paths_do_not_load_cairosvg(suffix, backend, tmp_path):
+    """A broken optional Cairo installation does not affect other backends."""
+    canvas, _, _ = toytree.tree("(a:1,b:1);").draw()
+    output = tmp_path / f"tree{suffix}"
+    with (
+        patch(
+            "toytree.io.src.save.importlib",
+            SimpleNamespace(import_module=Mock(side_effect=OSError("No Cairo DLL"))),
+        ) as load,
+        patch("toytree.io.src.save._get_renderer_for_suffix") as get_renderer,
+    ):
+        save(canvas, output, backend=backend)
+    load.import_module.assert_not_called()
+    get_renderer.return_value.assert_called_once_with(canvas, str(output))
+
+
+@pytest.mark.parametrize("suffix", [".png", ".pdf"])
+@pytest.mark.parametrize("backend", ["auto", "cairosvg"])
+def test_cairosvg_output_errors_are_not_treated_as_missing_library(
+    suffix,
+    backend,
+    tmp_path,
+    capsys,
+):
+    """Once CairoSVG loads, output errors propagate without a fallback attempt."""
+    canvas, _, _ = toytree.tree("(a:1,b:1);").draw()
+    error = PermissionError("output is not writable")
+    cairo = SimpleNamespace(
+        svg2png=Mock(side_effect=error),
+        svg2pdf=Mock(side_effect=error),
+    )
+    with (
+        patch(
+            "toytree.io.src.save.importlib",
+            SimpleNamespace(import_module=Mock(return_value=cairo)),
+        ),
+        patch("toytree.io.src.save._get_renderer_for_suffix") as get_renderer,
+        pytest.raises(PermissionError) as caught,
+    ):
+        save(canvas, tmp_path / f"tree{suffix}", backend=backend)
+    assert caught.value is error
+    get_renderer.assert_not_called()
+    assert not capsys.readouterr().err
+
+
+def test_unexpected_cairosvg_import_error_propagates(tmp_path):
+    """Programming errors in an installed backend are not hidden by fallback."""
+    canvas, _, _ = toytree.tree("(a:1,b:1);").draw()
+    with (
+        patch(
+            "toytree.io.src.save.importlib",
+            SimpleNamespace(
+                import_module=Mock(
+                    side_effect=RuntimeError("unexpected initialization failure"),
+                ),
+            ),
+        ),
+        pytest.raises(RuntimeError, match="unexpected initialization"),
+    ):
+        save(canvas, tmp_path / "tree.pdf")
+
+
 @patch("toyplot.pdf.render")
 def test_save_pdf_auto_falls_back_to_reportlab_and_warns(
     mock_render,

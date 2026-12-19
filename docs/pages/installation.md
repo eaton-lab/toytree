@@ -24,8 +24,7 @@ conda install -c conda-forge toytree
 ```
 
 These commands select a stable release. To select the 4.0 alpha, pin its
-version as shown below. Conda-forge availability is separate from PyPI releases;
-do not assume that an alpha published on PyPI is also available through conda.
+version as shown below.
 
 ## Work with the 4.0 source
 
@@ -51,10 +50,17 @@ dependencies; the dependencies of an older conda release may differ.
 
 ## Install the alpha
 
-Select the alpha explicitly:
+Select the alpha explicitly with pip:
 
 ```bash
 python -m pip install 'toytree==4.0.0a1'
+```
+
+Alternatively, install the alpha from the conda-forge development label.
+This package includes both CairoSVG and native Cairo for PNG and PDF export.
+
+```bash
+conda install -c conda-forge/label/toytree_dev -c conda-forge toytree=4.0.0a1
 ```
 
 Pinning the alpha version makes the intended installation explicit. Pip accepts
@@ -65,8 +71,8 @@ Keep an existing 3.x analysis environment separate when evaluating 4.0.
 ## Dependencies and optional features
 
 The base installation includes NumPy, SciPy, pandas, Toyplot (`>=2.1.0`),
-Loguru, Requests, statsmodels, and wcwidth (`>=0.2.13`). Optional dependencies
-are installed only when requested:
+Loguru, Requests, statsmodels, and wcwidth (`>=0.2.13`). With pip you can
+request these extras:
 
 | Extra | Use | Added dependencies |
 | --- | --- | --- |
@@ -94,8 +100,10 @@ Extras can be combined, such as `'.[acceleration,bayesian]'` for an editable
 source install. Optional backends have their own Python and platform
 requirements; let the installer resolve compatible versions.
 
-HTML and SVG export do not require CairoSVG. PDF/PNG conversion also needs the
-system Cairo library; consult the
+The base pip installation writes HTML and SVG directly. Neither format
+requires CairoSVG or native Cairo. The viewer chooses from its installed fonts.
+For full PNG and PDF support, the pip `export` extra installs CairoSVG.
+Install the native Cairo library separately using the
 [CairoSVG installation instructions](https://cairosvg.org/documentation/#installation)
 for your platform. See [Saving figures](rendering.md) for backend selection and
 format details.
@@ -118,6 +126,41 @@ toytree --help
 The reported path identifies the installed package or editable checkout.
 In Jupyter, select the kernel for that environment and restart it after changing
 dependencies.
+
+### Check PNG and PDF export
+
+In the development checkout after 4.0.0a1, you can check whether Cairo
+can render the characters in a tip label. Run this in the same environment
+you use for drawing:
+
+```python
+import toytree
+```
+
+```python
+report = toytree.io.check_export_dependencies(text="Taxon_1")
+```
+
+```python
+print(report)
+```
+
+If `ok` is false, read `errors`. A font can produce boxes for unsupported
+letters even when both files open. Check `missing_glyphs` and try a font
+that covers those characters. The check uses Helvetica by default, as in
+tree drawings. Supply `font_family` to test another font.
+
+On Linux, another environment's Fontconfig cache can cause even ordinary
+letters to appear as boxes. The development checkout uses the conda
+environment's own font lookup before the first Cairo export when the
+environment cache is writable. If boxes persist, or if you use 4.0.0a1,
+activate the affected conda environment and run:
+
+```bash
+XDG_CACHE_HOME="$CONDA_PREFIX/.cache" "$CONDA_PREFIX/bin/fc-cache" -f
+```
+
+Restart Python or the notebook kernel and export the figure again.
 
 ## Build the documentation locally
 
