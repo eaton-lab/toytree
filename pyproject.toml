@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ dynamic = ["version"]
 description = "tree manipulation, plotting, and evolutionary analysis library"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
-license = { text = "GPL-3.0-only" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
 authors = [{ name = "Deren Eaton", email = "de2356@columbia.edu" }]
 keywords = [
     "phylogeny",
@@ -27,7 +28,6 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
 ]
 dependencies = [
     "numpy",
@@ -80,7 +80,6 @@ external = [
 [tool.setuptools]
 include-package-data = true
 zip-safe = true
-license-files = ["LICENSE.txt"]
 
 [tool.setuptools.dynamic]
 version = { attr = "toytree.__version__" }

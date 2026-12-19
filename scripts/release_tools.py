@@ -85,7 +85,7 @@ def validate_candidate(root: Path, tag: str) -> dict:
 
 
 def check_distributions(directory: Path, version: str) -> dict:
-    """Verify both filename and embedded metadata, and exclude generated sites."""
+    """Check artifact identity, license metadata and text, and package contents."""
     wheels, sdists = sorted(directory.glob("*.whl")), sorted(directory.glob("*.tar.gz"))
     if len(wheels) != 1 or len(sdists) != 1:
         raise ValueError("Expected exactly one wheel and one source distribution")
@@ -96,12 +96,16 @@ def check_distributions(directory: Path, version: str) -> dict:
         name, found, *_ = parse(path.name)
         if name != "toytree" or str(found) != version:
             raise ValueError(f"Wrong distribution identity: {path.name}")
+    notice = (ROOT / "LICENSE.txt").read_bytes()
     with zipfile.ZipFile(wheels[0]) as archive:
         names = archive.namelist()
         metadata = [n for n in names if n.endswith(".dist-info/METADATA")]
         if len(metadata) != 1:
             raise ValueError("Wheel has ambiguous package metadata")
         wheel_meta = email.message_from_bytes(archive.read(metadata[0]))
+        license_name = metadata[0].removesuffix("METADATA") + "licenses/LICENSE.txt"
+        if license_name not in names or archive.read(license_name) != notice:
+            raise ValueError("Wheel must include the project's LICENSE.txt")
         for name in names:
             if name.split("/")[0] not in {"toytree", metadata[0].split("/")[0]}:
                 raise ValueError(f"Unexpected wheel content: {name}")
@@ -110,16 +114,41 @@ def check_distributions(directory: Path, version: str) -> dict:
         roots = {n.split("/")[0] for n in names}
         if len(roots) != 1:
             raise ValueError("Source distribution has multiple roots")
-        metadata_name = next(iter(roots)) + "/PKG-INFO"
+        root = next(iter(roots))
+        metadata_name = root + "/PKG-INFO"
         stream = archive.extractfile(metadata_name)
         if stream is None:
             raise ValueError("Source distribution lacks PKG-INFO")
         sdist_meta = email.message_from_bytes(stream.read())
+        license_name = root + "/LICENSE.txt"
+        license_stream = (
+            archive.extractfile(license_name) if license_name in names else None
+        )
+        if license_stream is None or license_stream.read() != notice:
+            raise ValueError(
+                "Source distribution must include the project's LICENSE.txt"
+            )
         if any(n.split("/")[1:2] in (["site"], ["build"], [".git"]) for n in names):
             raise ValueError(
                 "Source distribution includes generated site/build/Git data"
             )
-    for metadata in (wheel_meta, sdist_meta):
+    for artifact, metadata in (
+        ("Wheel", wheel_meta),
+        ("Source distribution", sdist_meta),
+    ):
+        # A legacy license classifier can contradict the SPDX expression.
+        if (
+            metadata.get_all("License-Expression") != ["BSD-3-Clause"]
+            or "LICENSE.txt" not in metadata.get_all("License-File", [])
+            or metadata["License"] is not None
+            or any(
+                c.startswith("License ::") for c in metadata.get_all("Classifier", [])
+            )
+        ):
+            raise ValueError(
+                f"{artifact} must declare BSD-3-Clause with LICENSE.txt and "
+                "omit legacy license fields and classifiers"
+            )
         if metadata["Name"].lower() != "toytree" or metadata["Version"] != version:
             raise ValueError(
                 "Embedded distribution metadata does not match the candidate"

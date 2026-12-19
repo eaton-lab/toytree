@@ -177,6 +177,11 @@ Example visualizations
 ![Example tree visualizations](./manuscripts/toytree-1.0/ToyTree-figure.svg)
 
 
+License
+-------
+
+toytree is distributed under the [BSD 3-Clause License](./LICENSE.txt).
+
 Reference
 ----------
  Eaton DAR. Toytree: A minimalist tree visualization and manipulation library for Python. Methods Ecol Evol. 2020; 11: 187–191. https://doi.org/10.1111/2041-210X.13313
