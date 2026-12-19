@@ -7,16 +7,19 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+import xml.etree.ElementTree as xml
 from collections.abc import Callable
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
 import pytest
+import toyplot.color
 import toyplot.svg
 
 import toytree
 
-pytest.importorskip("cairosvg")
+cairosvg = pytest.importorskip("cairosvg")
 Image = pytest.importorskip("PIL.Image")
 
 pytestmark = pytest.mark.integration
@@ -224,6 +227,84 @@ def test_save_pie_wedges_preserve_each_state_color(
                 assert colored.sum() > 12, (suffix, backend, index, channel)
             else:
                 assert colored.sum() == 0, (suffix, backend, index, channel)
+
+
+def _export_pixels(path):
+    """Inspect the saved file, including the SVG embedded in an HTML figure."""
+    if path.suffix == ".pdf":
+        path = _rasterize_pdf(path)
+    elif path.suffix in (".html", ".svg"):
+        svg = next(xml.parse(path).getroot().iter("{http://www.w3.org/2000/svg}svg"))
+        path = BytesIO(cairosvg.svg2png(bytestring=xml.tostring(svg)))
+    with Image.open(path) as image:
+        return np.asarray(image.convert("RGBA"), dtype=float) / 255
+
+
+@pytest.mark.parametrize("suffix", [".html", ".svg", ".png", ".pdf"])
+@pytest.mark.parametrize("opacity", [0.5, [0.5, 0.25, 0]], ids=["group", "per-edge"])
+def test_export_gradient_and_fill_opacity(tmp_path, suffix, opacity):
+    """Check actual color and coverage of strokes, gradient fills, and solid fills."""
+    tree = toytree.tree("(a:1,b:1,c:1);")
+    canvas, axes, _ = tree.draw(
+        width=560, height=420, edge_type="c", edge_widths=0, tip_labels=False
+    )
+    red, blue = (1, 0, 0, 0.25), (0, 0, 1, 0.75)
+    tree.annotate.add_edges(
+        axes,
+        color=[blue, blue, blue, red],
+        width=20,
+        opacity=opacity,
+        use_color_gradient=True,
+    )
+    tree.annotate.add_tip_tiles(
+        axes, color=["lime", "red", "blue"], opacity=[0.5, 0, 1], depth=40, offset=14
+    )
+    tree.annotate.add_color_scale(
+        axes,
+        0,
+        1,
+        colormap=toyplot.color.LinearMap(toyplot.color.Palette([red, blue])),
+        side="bottom",
+        position=(-0.5, -1),
+        ticks=[],
+        length=280,
+        thickness=28,
+        style={"fill-opacity": 0.5, "stroke": "lime", "stroke-width": 6},
+    )
+    path = tmp_path / f"paint{suffix}"
+    toytree.save(canvas, path)
+    pixels = _export_pixels(path)
+
+    def check(x, y, color, alpha):
+        # Poppler composites onto white. Compare the same background everywhere
+        # and also require the native alpha channel where it is available.
+        r, g, b, a = pixels[round(y), round(x)]
+        expected = np.array(color) * alpha + (1 - alpha)
+        actual = np.array([r, g, b]) * a + (1 - a)
+        # Allow subpixel sampling and 8-bit rounding inside the painted region.
+        np.testing.assert_allclose(actual, expected, atol=4 / 255, err_msg=str((x, y)))
+        if suffix != ".pdf":
+            assert a == pytest.approx(alpha, abs=2 / 255)
+
+    for tip, (color, alpha) in enumerate(
+        [((0, 1, 0), 0.5), ((1, 0, 0), 0), ((0, 0, 1), 1)]
+    ):
+        check(axes.project("x", 0) + 34, axes.project("y", tip), color, alpha)
+
+    # The border stays opaque even when the gradient fill is translucent.
+    check(axes.project("x", -0.5), axes.project("y", -1) - 14, (0, 1, 0), 1)
+
+    # The same ramp on the scale and the branches must preserve both endpoint
+    # alphas, then apply the independent fill, group or path opacity once.
+    for fraction in (0.25, 0.5, 0.75):
+        rgb = (1 - fraction, 0, fraction)
+        alpha = 0.25 + 0.5 * fraction
+        x = axes.project("x", -0.5) + 280 * (fraction - 0.5)
+        check(x, axes.project("y", -1), rgb, alpha * 0.5)
+        for tip, factor in enumerate(np.broadcast_to(opacity, (3,))):
+            x = axes.project("x", fraction - 1)
+            y = axes.project("y", 1 + fraction * (tip - 1))
+            check(x, y, rgb, alpha * factor)
 
 
 def test_save_pdf_png_gradient_edges_render_nonblank(

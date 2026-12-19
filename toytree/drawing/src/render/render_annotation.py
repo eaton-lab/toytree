@@ -306,6 +306,9 @@ def render_gradient_lines(
         xpx = axes.project("x", xdat)
         ypx = axes.project("y", ydat)
         paths.append((xpx, ypx))
+        # Interpolate endpoint alpha separately from the group or edge opacity.
+        start = ToyColor(mark.start_colors[idx])
+        end = ToyColor(mark.end_colors[idx])
         gradients.append(
             LinearGradient(
                 id=f"g{short_mark_id}-{idx}",
@@ -317,12 +320,8 @@ def render_gradient_lines(
                     "y2": f"{ypx[-1]:.8g}",
                 },
                 stops=[
-                    LinearGradientStop(
-                        offset="0%", color=ToyColor(mark.start_colors[idx]).rgb_css
-                    ),
-                    LinearGradientStop(
-                        offset="100%", color=ToyColor(mark.end_colors[idx]).rgb_css
-                    ),
+                    LinearGradientStop("0%", start.rgb_css, start.rgba[3]),
+                    LinearGradientStop("100%", end.rgb_css, end.rgba[3]),
                 ],
             )
         )

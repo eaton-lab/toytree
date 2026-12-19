@@ -75,7 +75,11 @@ def _render(axes, mark, context):
         fill = style.pop("fill", None) if kind == "gradient" else None
         attrs = {"style": concat_style_fix_color(style)}
         if fill is not None:
+            # URL fills bypass solid-color formatting. Retain the rectangle's
+            # fill opacity independently of the stops and the border stroke.
             attrs["style"] += f";fill:{fill}"
+            if style.get("fill-opacity") is not None:
+                attrs["style"] += f";fill-opacity:{style['fill-opacity']}"
         if kind == "line":
             attrs.update(x1=str(x1), y1=str(y1), x2=str(x2), y2=str(y2))
             xml.SubElement(group, "line", attrs)

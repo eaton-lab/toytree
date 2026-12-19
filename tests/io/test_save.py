@@ -55,6 +55,29 @@ def test_detector_true_on_gradient_edge_canvas(
     assert _canvas_has_toytree_linear_gradients(canvas)
 
 
+@pytest.mark.parametrize("suffix", [".html", ".svg"])
+def test_vector_gradient_opacity_without_cairo(tmp_path, suffix):
+    """Preserve stop alpha and fill opacity in the actual saved vector markup."""
+    tree = toytree.tree("(a:1,b:1);")
+    canvas, axes, _ = tree.draw()
+    tree.annotate.add_edges(
+        axes,
+        color=[(0, 0, 1, 0.75), (0, 0, 1, 1), (1, 0, 0, 0.25)],
+        use_color_gradient=True,
+    )
+    tree.annotate.add_color_scale(axes, 0, 1, style={"fill_opacity": 0.5})
+    path = tmp_path / f"paint{suffix}"
+    save(canvas, path)
+    root = xml.parse(path)
+    edge = root.find(".//*[@id='GradientLine-0']")
+    ref = edge.get("stroke").removeprefix("url(#").removesuffix(")")
+    gradient = root.find(f".//{{*}}linearGradient[@id='{ref}']")
+    assert [float(stop.get("stop-opacity", 1)) for stop in gradient] == [0.25, 0.75]
+    scale = root.find(".//*[@class='toytree-Annotation-ColorScale']/{*}rect")
+    assert "fill:url(#" in scale.get("style")
+    assert "fill-opacity:0.5" in scale.get("style").split(";")
+
+
 @patch("toyplot.svg.render")
 def test_save_svg_allows_gradient_canvas(
     mock_render,

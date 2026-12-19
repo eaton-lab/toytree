@@ -119,10 +119,10 @@ def add_color_scale(
     label_style : mapping or None, default=None
         Title CSS style, default bold 12px Helvetica.
     style : mapping or None, default=None
-        Rectangle border CSS style; defaults to a 0.75px #262626 stroke. Fill is
-        supplied by the colormap, sampled at 256 evenly spaced values and
-        rendered as an SVG gradient. Export through toytree.save uses the
-        existing gradient-aware renderer selection.
+        Rectangle CSS style. The border defaults to a 0.75px #262626 stroke.
+        The fill is a gradient sampled at 256 evenly spaced values from the
+        colormap. Use ``fill-opacity`` to scale the opacity of the colors
+        without changing the border.
 
     Returns
     -------
@@ -461,10 +461,10 @@ def add_color_scale_from_annotation_marker(
     label_style : mapping or None, default=None
         Title CSS style, default bold 12px Helvetica.
     style : mapping or None, default=None
-        Rectangle border CSS style; defaults to a 0.75px #262626 stroke. Fill is
-        supplied by the colormap, sampled at 256 evenly spaced values and
-        rendered as an SVG gradient. Export through toytree.save uses the
-        existing gradient-aware renderer selection.
+        Rectangle CSS style. The border defaults to a 0.75px #262626 stroke.
+        The fill is a gradient sampled at 256 evenly spaced values from the
+        colormap. Use ``fill-opacity`` to scale the opacity of the colors
+        without changing the border.
 
     Returns
     -------

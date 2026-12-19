@@ -99,7 +99,9 @@ def add_edges(
     use_color_gradient: bool
         If True, and if ``color`` resolves to per-node colors, each edge is
         stroked with a linear gradient from parent-node color (rootward end)
-        to child-node color (tipward end). If ``color`` is None (or resolves to
+        to child-node color (tipward end). The gradient interpolates the
+        alpha values of both colors. The group or per-edge ``opacity``
+        multiplies this alpha. If ``color`` is None (or resolves to
         a single shared color), the function falls back to solid strokes.
     stroke_linecap: {"round", "butt", "square"}, default="round"
         SVG line-cap style applied to all rendered edge overlay paths.
