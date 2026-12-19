@@ -84,7 +84,11 @@ jobs:
           ref: ${{ inputs.ref }}
       - name: Install checksummed historical numerical builds
         run: |
-          curl --fail --location --output "$RUNNER_TEMP/micromamba" https://github.com/mamba-org/micromamba-releases/releases/download/2.10.0-0/micromamba-linux-64
+          # Use the original conda-forge archive. The standalone mirror changed
+          # under the same version. Verify the archive and the binary independently.
+          curl --fail --location --output "$RUNNER_TEMP/micromamba.tar.bz2" https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.10.0-0.tar.bz2
+          echo "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b  $RUNNER_TEMP/micromamba.tar.bz2" | sha256sum --check
+          tar -xOjf "$RUNNER_TEMP/micromamba.tar.bz2" bin/micromamba > "$RUNNER_TEMP/micromamba"
           echo "701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd  $RUNNER_TEMP/micromamba" | sha256sum --check
           chmod +x "$RUNNER_TEMP/micromamba"
           "$RUNNER_TEMP/micromamba" create --yes --root-prefix "$RUNNER_TEMP/replay-mamba" --prefix "$RUNNER_TEMP/replay-env" --file validation/pcm_inference/conda-replay-linux-64.lock

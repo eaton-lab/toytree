@@ -241,7 +241,26 @@ def test_exact_replay_requires_recorded_numerical_environment():
     assert job["env"]["OPENBLAS_CORETYPE"] == "Haswell"
     assert "AVX512F" in job["env"]["NPY_DISABLE_CPU_FEATURES"].split(",")
     setup = next(s["run"] for s in job["steps"] if "micromamba" in s.get("run", ""))
-    assert "sha256sum --check" in setup
+    assert (
+        "https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.10.0-0.tar.bz2"
+        in setup
+    )
+    # Reject changes to the archive before extracting, and to the binary before use.
+    archive_check = setup.index(
+        "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b"
+        '  $RUNNER_TEMP/micromamba.tar.bz2" | sha256sum --check'
+    )
+    extract = setup.index('tar -xOjf "$RUNNER_TEMP/micromamba.tar.bz2" bin/micromamba')
+    binary_check = setup.index(
+        "701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd"
+        '  $RUNNER_TEMP/micromamba" | sha256sum --check'
+    )
+    assert (
+        archive_check
+        < extract
+        < binary_check
+        < setup.index('"$RUNNER_TEMP/micromamba" create')
+    )
     assert "--file validation/pcm_inference/conda-replay-linux-64.lock" in setup
     assert '"$RUNNER_TEMP/replay-env/bin" >> "$GITHUB_PATH"' in setup
     lock = (ROOT / "validation/pcm_inference/conda-replay-linux-64.lock").read_text()
