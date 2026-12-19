@@ -1,0 +1,68 @@
+[
+  {
+    "taxa": 5,
+    "seed": 11,
+    "stop_reason": "no_improving_nni",
+    "accepted_moves": 1,
+    "proposals": 8,
+    "log_likelihood": -5406.79449289893,
+    "initial_log_likelihood": -5507.8294801808015,
+    "recovered": true,
+    "warnings": []
+  },
+  {
+    "taxa": 5,
+    "seed": 22,
+    "stop_reason": "no_improving_nni",
+    "accepted_moves": 1,
+    "proposals": 8,
+    "log_likelihood": -5450.235179331187,
+    "initial_log_likelihood": -5551.244173577998,
+    "recovered": true,
+    "warnings": []
+  },
+  {
+    "taxa": 5,
+    "seed": 33,
+    "stop_reason": "no_improving_nni",
+    "accepted_moves": 1,
+    "proposals": 8,
+    "log_likelihood": -5363.6786479508555,
+    "initial_log_likelihood": -5399.859300953029,
+    "recovered": true,
+    "warnings": []
+  },
+  {
+    "taxa": 10,
+    "seed": 11,
+    "stop_reason": "no_improving_nni",
+    "accepted_moves": 1,
+    "proposals": 28,
+    "log_likelihood": -9075.826665375407,
+    "initial_log_likelihood": -9116.290667372,
+    "recovered": true,
+    "warnings": []
+  },
+  {
+    "taxa": 10,
+    "seed": 22,
+    "stop_reason": "no_improving_nni",
+    "accepted_moves": 1,
+    "proposals": 28,
+    "log_likelihood": -9396.88479005853,
+    "initial_log_likelihood": -9443.098513827608,
+    "recovered": true,
+    "warnings": []
+  },
+  {
+    "taxa": 10,
+    "seed": 33,
+    "stop_reason": "no_improving_nni",
+    "accepted_moves": 1,
+    "proposals": 28,
+    "log_likelihood": -9270.248241699326,
+    "initial_log_likelihood": -9306.769553471378,
+    "recovered": true,
+    "warnings": []
+  }
+]

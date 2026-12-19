@@ -1,0 +1,26 @@
+{
+  "default_inference": {
+    "passed": 2193,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 140.17
+  },
+  "accelerated_inference_core_distance_rooting": {
+    "passed": 2684,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 75.03
+  },
+  "focused_sweeps_and_coordinate": {
+    "passed": 48,
+    "warnings": 1,
+    "seconds": 3.64
+  },
+  "skip_reason": "Alien-tree tests temporarily disabled pending redesign",
+  "documentation": {
+    "build": "passed",
+    "notebook": "prose only; existing executed outputs preserved",
+    "desktop": "1265px, inspected revised paragraph",
+    "narrow": "620px, inspected revised paragraph; viewport reset"
+  }
+}

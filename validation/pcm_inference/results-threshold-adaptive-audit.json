@@ -1,0 +1,272 @@
+{
+  "cases": [
+    {
+      "adaptive_status": "converged",
+      "id": "star_binary",
+      "loglik_error": 1.4412915305683782e-10,
+      "ntips": 3,
+      "passed": true,
+      "probability_error": 7.819345171355963e-11,
+      "reference": {
+        "log_likelihood": -3.104771769946428,
+        "mean": -0.02825719417046685,
+        "probabilities": [
+          0.513449639010154,
+          0.486550360989846
+        ],
+        "relative_quadrature_error": 1.0609248742397302e-12,
+        "sd": 0.4523895638290412
+      },
+      "scaled_moment_error": 3.3031674617767237e-10
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "fixed_root_boundary",
+      "loglik_error": 0.0,
+      "ntips": 3,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -2.7197971371752003,
+        "mean": 0.0,
+        "probabilities": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "confirmation/221",
+      "loglik_error": 0.0,
+      "ntips": 64,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -43.575270608769834,
+        "mean": 21.373768448020186,
+        "probabilities": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "confirmation/199",
+      "loglik_error": 5.293955920339377e-23,
+      "ntips": 64,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -6.31416093135598e-08,
+        "mean": -6.0,
+        "probabilities": [
+          1.0,
+          0.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "confirmation/207",
+      "loglik_error": 1.4210854715202004e-14,
+      "ntips": 64,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -42.82756675617246,
+        "mean": 0.03,
+        "probabilities": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "scaling/64/2",
+      "loglik_error": 4.163336342344337e-17,
+      "ntips": 64,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -0.05071268950166247,
+        "mean": -3.158810638934201,
+        "probabilities": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "scaling/128/2",
+      "loglik_error": 1.6653345369377348e-16,
+      "ntips": 128,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -0.38108277246987593,
+        "mean": 3.0555869630876784,
+        "probabilities": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "scaling/256/2",
+      "loglik_error": 1.8474111129762605e-13,
+      "ntips": 256,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -60.82452911114302,
+        "mean": -1.5170562247269272,
+        "probabilities": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "scaling/512/2",
+      "loglik_error": 3.808509063674137e-12,
+      "ntips": 512,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -479.4856947002997,
+        "mean": -0.16870123536252463,
+        "probabilities": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "scaling/1024/2",
+      "loglik_error": 4.888534022029489e-12,
+      "ntips": 1024,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -480.5462165896264,
+        "mean": 1.844775997714249,
+        "probabilities": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "adaptive-heldout/32/2",
+      "loglik_error": 6.330935775622493e-12,
+      "ntips": 32,
+      "passed": true,
+      "probability_error": 1.7419399256368706e-12,
+      "reference": {
+        "log_likelihood": -28.491538154755037,
+        "mean": 2.1890053212800096,
+        "probabilities": [
+          0.15312698753754564,
+          0.8468730124624543,
+          1.5737547815473586e-27,
+          6.419441540328367e-122
+        ],
+        "relative_quadrature_error": 2.434070613342549e-13,
+        "sd": 2.139818898672132
+      },
+      "scaled_moment_error": 1.952051853493231e-11
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "adaptive-heldout/128/2",
+      "loglik_error": 7.105427357601002e-14,
+      "ntips": 128,
+      "passed": true,
+      "probability_error": 0.0,
+      "reference": {
+        "log_likelihood": -88.0585967952467,
+        "mean": 0.3,
+        "probabilities": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_quadrature_error": 0.0,
+        "sd": 0.0
+      },
+      "scaled_moment_error": 0.0
+    },
+    {
+      "adaptive_status": "converged",
+      "id": "adaptive-heldout/512/2",
+      "loglik_error": 2.842170943040401e-14,
+      "ntips": 512,
+      "passed": true,
+      "probability_error": 1.1102230246251565e-16,
+      "reference": {
+        "log_likelihood": -123.13149870897365,
+        "mean": 0.15347232688197143,
+        "probabilities": [
+          1.1059607919880603e-104,
+          1.0
+        ],
+        "relative_quadrature_error": 6.979870996503002e-12,
+        "sd": 0.008699328667778762
+      },
+      "scaled_moment_error": 8.049116928532385e-15
+    }
+  ],
+  "reference": "Independent mode-scaled adaptive scalar integration.",
+  "source_sha256": "0f63d5f97fae93c594042bdde4743ad1aae5a3e8834caee0b21668a7f5a2cd37",
+  "summary": {
+    "cases": 13,
+    "passed": 13
+  }
+}

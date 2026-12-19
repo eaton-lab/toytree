@@ -1,121 +1,69 @@
-"""Runtime implementation for the ``rtree`` CLI command."""
+"""Runtime implementation for the nested ``rtree`` CLI commands."""
 
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
-
-def _provided(args, *names: str) -> bool:
-    """Return True when any named optional argument is not None/False."""
-    return any(getattr(args, name, None) not in (None, False) for name in names)
-
-
-def _validate_method_args(args) -> None:
-    """Reject options that do not apply to the selected generator."""
-    from toytree.utils import ToytreeError
-
-    method = args.method
-    if method != "random-topology" and args.topology_model != "yule":
-        raise ToytreeError("--topology-model is only valid with random-topology.")
-    if method not in {"unittree", "imbtree", "baltree"} and args.treeheight is not None:
-        raise ToytreeError("--treeheight is only valid with fixed-shape methods.")
-    if method != "birth-death-process" and _provided(
-        args,
-        "stop_time",
-        "stop_ntips",
-        "start",
-        "max_restarts",
-        "max_events",
-        "complete",
-        "stats",
-    ):
-        raise ToytreeError(
-            "process stopping and output options require birth-death-process."
-        )
-    if method != "birth-death-conditioned" and _provided(
-        args, "crown_age", "origin_age"
-    ):
-        raise ToytreeError("--crown-age/--origin-age require birth-death-conditioned.")
-    if method not in {"birth-death-process", "birth-death-conditioned"} and _provided(
-        args, "birth_rate", "death_rate"
-    ):
-        raise ToytreeError("--birth-rate/--death-rate require a birth-death method.")
-    if method != "coalescent-tree" and _provided(args, "Ne", "ploidy"):
-        raise ToytreeError("--Ne/--ploidy require coalescent-tree.")
+from ._rtree_cli import FUNCTIONS
 
 
 def run_rtree(args) -> None:
-    """Generate a tree from parsed CLI arguments and write it."""
+    """Run one public simulation and serialize it before publishing output."""
+    from toytree import rtree
     from toytree.cli._tree_transport import write_tree_output
-    from toytree.rtree import (
-        baltree,
-        birth_death_conditioned_tree,
-        birth_death_process,
-        coalescent_tree,
-        imbtree,
-        random_topology,
-        unittree,
-    )
     from toytree.utils import ToytreeError
 
-    _validate_method_args(args)
-    common = {
-        "names": args.names,
-        "randomize_labels": args.randomize_labels,
-        "seed": args.seed,
+    if getattr(args, "list", False) or getattr(args, "json", False):
+        raise ToytreeError(
+            "--list/--json are overview options; omit the simulation method"
+        )
+    if args.output is not None and str(args.output) != "-":
+        path = Path(args.output)
+        if not path.parent.is_dir() or (path.exists() and not path.is_file()):
+            raise ToytreeError(f"Invalid output destination: {path}")
+    function = getattr(rtree, FUNCTIONS[args.method])
+    kwargs = {
+        key: getattr(args, key) for key in args._rtree_parameters if hasattr(args, key)
     }
+    if args.method == "simulate-branch-rates":
+        from toytree.cli._tree_transport import read_tree_auto, resolve_input_arg
 
-    if args.method == "random-topology":
-        tree = random_topology(ntips=args.ntips, model=args.topology_model, **common)
-    elif args.method == "unittree":
-        tree = unittree(
-            args.ntips,
-            treeheight=1.0 if args.treeheight is None else args.treeheight,
-            **common,
+        kwargs["model"] = kwargs["model"].replace("-", "_")
+        from toytree.rtree._src._utils import get_rng
+        from toytree.rtree._src.rates import (
+            rate_feature_names,
+            validate_rate_parameters,
         )
-    elif args.method == "imbtree":
-        tree = imbtree(
-            args.ntips,
-            treeheight=1.0 if args.treeheight is None else args.treeheight,
-            **common,
+
+        validate_rate_parameters(
+            **{
+                key: value
+                for key, value in kwargs.items()
+                if key
+                in {"model", "mean_rate", "sigma", "category_rates", "category_weights"}
+            }
         )
-    elif args.method == "baltree":
-        tree = baltree(
-            args.ntips,
-            treeheight=1.0 if args.treeheight is None else args.treeheight,
-            **common,
+        rate_feature_names(kwargs.get("prefix"))
+        get_rng(kwargs.get("seed"))
+        kwargs["tree"] = read_tree_auto(
+            resolve_input_arg(args.input),
+            internal_labels=args.internal_labels,
         )
-    elif args.method == "coalescent-tree":
-        tree = coalescent_tree(
-            args.ntips,
-            Ne=100.0 if args.Ne is None else args.Ne,
-            ploidy=2.0 if args.ploidy is None else args.ploidy,
-            **common,
-        )
-    elif args.method == "birth-death-conditioned":
-        tree = birth_death_conditioned_tree(
-            args.ntips,
-            birth_rate=1.0 if args.birth_rate is None else args.birth_rate,
-            death_rate=0.0 if args.death_rate is None else args.death_rate,
-            crown_age=args.crown_age,
-            origin_age=args.origin_age,
-            **common,
-        )
-    else:
-        result = birth_death_process(
-            birth_rate=1.0 if args.birth_rate is None else args.birth_rate,
-            death_rate=0.0 if args.death_rate is None else args.death_rate,
-            stop_time=args.stop_time,
-            stop_ntips=(
-                None
-                if args.stop_time is not None
-                else (args.ntips if args.stop_ntips is None else args.stop_ntips)
-            ),
-            start="stem" if args.start is None else args.start,
-            max_restarts=1000 if args.max_restarts is None else args.max_restarts,
-            max_events=1_000_000 if args.max_events is None else args.max_events,
-            **common,
-        )
+    tree = function(**kwargs)
+    if args.method == "bd-process":
+        result = tree
+        tree = result.complete_tree if args.complete else result.reconstructed_tree
+        if tree is None:
+            raise ToytreeError(
+                "the process ended with no reconstructed extant tree; "
+                "use --complete to write the extinct history."
+            )
+    write_tree_output(
+        tree,
+        output=args.output,
+    )
+    if args.method == "bd-process":
         if args.stats:
             for key in (
                 "elapsed_time",
@@ -130,8 +78,3 @@ def run_rtree(args) -> None:
                 "start",
             ):
                 print(f"{key}={getattr(result, key)}", file=sys.stderr)
-        tree = result.complete_tree if args.complete else result.reconstructed_tree
-        if tree is None:
-            raise ToytreeError("the process ended with no reconstructed extant tree.")
-
-    write_tree_output(tree, output=args.output, binary_out=args.binary_out)

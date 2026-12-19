@@ -1,0 +1,389 @@
+--- a/toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py
++++ b/toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py
+@@ -189,12 +189,9 @@
+     Counters include burnin; tuning freezes before retained sampling. A fixed
+     alpha has no proposals. OU blocked runs also report optimum_joint_updates,
+     root_joint_updates and shared_joint_updates (exact conditional draws), plus
+-    joint_roundoff_corrections (scalar inward rounding steps). Their additional
+-    alpha_joint_proposals, alpha_joint_accepts, alpha_joint_invalid_proposals,
+-    alpha_joint_support_rejections and alpha_joint_tuning_steps describe the
+-    innovation-coordinate alpha move; alpha_joint_proposal_sd is its final
+-    log-alpha proposal SD. These counts include burnin. R-hat/ESS assess the
+-    retained chains.
++    joint_roundoff_corrections (scalar inward rounding steps). These counts
++    describe sampler behavior, while
++    R-hat/ESS assess the retained chains.
+ 
+     ``probability_diagnostics`` is populated when an ancestral
+     probability precision target is requested; its index is (group, state),
+@@ -833,15 +830,10 @@
+         and a shared shift when multiple mean parameters are free. These
+         preserve OU branch innovations at the current alpha and condition on
+         category bounds. They retain fixed parameters, thresholds and diffusion;
+-        these mean updates require no proposal tuning. When alpha is estimated,
+-        a second log-alpha Metropolis update moves liabilities while preserving
+-        standardized branch innovations. Its Gaussian density normalization
+-        cancels the transformation Jacobian; category support and the log-alpha
+-        prior determine acceptance. Its separate proposal SD adapts only during
+-        burnin. Both centered and joint alpha updates are retained. All these
+-        moves target the same posterior. Inspect ESS per second and ancestral
++        alpha still uses the centered Metropolis update. They require no proposal
++        tuning and target the same posterior. Inspect ESS per second and ancestral
+         probability diagnostics: joint updates do not guarantee adequate mixing.
+-        With fixed alpha, optima and root there are no extra OU moves.
++        If all optima and the root are fixed, there are no extra OU moves.
+         For BM, Gibbs uses local liabilities, whole-tree and subtree translations,
+         and conditional log-gap updates. Blocked adds a
+         Metropolis scale move of free liabilities/gaps and, for an estimated
+@@ -875,12 +867,8 @@
+         changes no posterior draws. Reconstruction has the same option.
+     max_probability_mcse : float, optional
+         With max_steps, additionally require every nonfixed ancestral category
+-        probability estimator (including the root) to have R-hat <= 1.01,
+-        bulk and mean ESS >= 400, and Monte Carlo standard error <= this value
+-        in probability units. Tail ESS remains reported but does not gate a
+-        probability mean. Binary estimator sequences additionally require at
+-        least 20 effective occurrences of each outcome and every chain must
+-        move; insufficient events retain an explicit diagnostic status. Must be
++        probability estimator (including the root) to pass R-hat/ESS checks and have
++        Monte Carlo standard error <= this value in probability units. Must be
+         strictly between 0 and 0.5; e.g. 0.02 requests two percentage points.
+         None monitors continuous coordinates only. A numerically constant estimator has
+         undefined precision unless its constancy follows analytically from the
+@@ -1024,19 +1012,6 @@
+     return model
+ 
+ 
+-def _summarize_probability_block(values, fixed):
+-    """Retain estimator diagnostics but assess the posterior probability mean."""
+-    from toytree.pcm.src.traits._threshold_probability_diagnostics import (
+-        probability_status,
+-    )
+-
+-    summaries = _summarize_block(values, fixed, True)
+-    for index, row in enumerate(summaries):
+-        if not fixed[index]:
+-            row["status"] = probability_status(row, values[..., index])
+-    return summaries
+-
+-
+ def _indicator_probability_summary(model, model_fit):
+     """Summarize paired category indicators, distinguishing fixed from unvisited.
+ 
+@@ -1080,9 +1055,14 @@
+                 and index == 0
+             ):
+                 indicator_fixed[model.root - start] = True
+-            summaries = _summarize_probability_block(indicators, indicator_fixed)
++            summaries = _summarize_block(indicators, indicator_fixed, True)
+             for offset, summary in enumerate(summaries):
+                 group = start + offset
++                indicator = indicators[:, :, offset]
++                if not indicator_fixed[offset] and np.all(
++                    indicator == indicator.flat[0]
++                ):
++                    summary["status"] = "unvisited_or_unmoving"
+                 probabilities[group, index] = summary["mean"]
+                 errors[group, index] = summary["mcse_mean"]
+                 records[(group, label)] = summary
+@@ -1111,10 +1091,12 @@
+     records = {}
+     for group in range(model.ngroups):
+         values, fixed = conditional_category_draws(model, model_fit, group)
+-        summaries = _summarize_probability_block(values, fixed)
++        summaries = _summarize_block(values, fixed, True)
+         for index, label in enumerate(model.labels):
+             row = summaries[index]
+             row["estimator"] = "conditional"
++            if not fixed[index] and np.all(values[..., index] == values[0, 0, index]):
++                row["status"] = "unvisited_or_unmoving"
+             probabilities[group, index] = row["mean"]
+             errors[group, index] = row["mcse_mean"]
+             records[(group, label)] = row
+@@ -1220,15 +1202,7 @@
+         probabilities have zero MCSE (fixed=True in these diagnostics). This
+         need not imply that the ancestral category itself is certain. SD and
+         quantiles in probability_diagnostics describe the estimator sequence,
+-        not a credible interval for a category probability. Its status assesses
+-        the mean using R-hat <= 1.01, bulk and mean ESS >= 400, finite MCSE,
+-        and movement in every chain. Tail ESS is reported without gating the
+-        mean: ties can make quantile ESS undefined. For balanced binary draws
+-        whose folded sequence is constant, R-hat uses the informative rank
+-        statistic alone. Binary sequences need at least 20 effective occurrences
+-        of each outcome; otherwise status is insufficient_events. This guard
+-        does not treat a smooth small conditional expectation as an event count.
+-        These checks cannot prove that unvisited posterior regions are absent.
++        not a credible interval for a category probability.
+ 
+         Liabilities and cuts from the same draw determine its category. These
+         probabilities integrate estimated root/cut and OU process uncertainty
+--- a/toytree/pcm/src/traits/_threshold_ou_sampler.py
++++ b/toytree/pcm/src/traits/_threshold_ou_sampler.py
+@@ -1,11 +1,7 @@
+-"""OU centered sweeps interleaved with mean and attraction/liability moves."""
++"""OU centered sweeps with optional exact joint mean/liability updates."""
+ 
+ import numpy as np
+ 
+-from toytree.pcm.src.traits._threshold_ou_alpha import (
+-    ALPHA_JOINT_COUNTERS,
+-    update_joint_alpha,
+-)
+ from toytree.pcm.src.traits._threshold_ou_moves import (
+     JOINT_COUNTERS,
+     update_joint_means,
+@@ -33,10 +29,9 @@
+     """Initialize the small, fully checkpointed process-update state."""
+     for name in OU_COUNTERS:
+         setattr(sampler, name, 0)
+-    for name in JOINT_COUNTERS + ALPHA_JOINT_COUNTERS:
++    for name in JOINT_COUNTERS:
+         setattr(sampler, name, 0)
+     sampler.log_alpha_step = float(np.log(0.25))
+-    sampler.log_alpha_joint_step = float(np.log(0.25))
+ 
+ 
+ def _initial_state(model, sampler):
+@@ -129,16 +124,13 @@
+             )
+     if getattr(model, "sampler", "gibbs") == "blocked":
+         update_joint_means(model, values, cuts, sampler)
+-        update_joint_alpha(model, values, cuts, sampler, step=step, burnin=burnin)
+     return _update_gaps(model, values, logs, sampler) if model.free_thresholds else cuts
+ 
+ 
+ def counter_names(model):
+     """Keep existing Gibbs checkpoint/diagnostic fields unchanged."""
+     return OU_COUNTERS + (
+-        JOINT_COUNTERS + ALPHA_JOINT_COUNTERS
+-        if getattr(model, "sampler", "gibbs") == "blocked"
+-        else ()
++        JOINT_COUNTERS if getattr(model, "sampler", "gibbs") == "blocked" else ()
+     )
+ 
+ 
+@@ -148,11 +140,6 @@
+         ou_alpha=model.alpha,
+         ou_optima=model.optima.tolist(),
+         log_alpha_step=sampler.log_alpha_step,
+-        **(
+-            {"log_alpha_joint_step": sampler.log_alpha_joint_step}
+-            if getattr(model, "sampler", "gibbs") == "blocked"
+-            else {}
+-        ),
+         **{name: getattr(sampler, name) for name in counter_names(model)},
+     )
+ 
+@@ -161,8 +148,6 @@
+     """Restore only an already validated checkpoint, without consuming randomness."""
+     model.set_process(state["ou_alpha"], state["ou_optima"])
+     sampler.log_alpha_step = state["log_alpha_step"]
+-    if getattr(model, "sampler", "gibbs") == "blocked":
+-        sampler.log_alpha_joint_step = state["log_alpha_joint_step"]
+     for name in counter_names(model):
+         setattr(sampler, name, state[name])
+ 
+@@ -212,15 +197,3 @@
+             > 8 * sum(expected) * state["completed"]
+         ):
+             raise ValueError("Invalid OU joint update counts in checkpoint.")
+-
+-        if (
+-            any(type(state[k]) is not int or state[k] < 0 for k in ALPHA_JOINT_COUNTERS)
+-            or state["alpha_joint_proposals"] != count
+-            or sum(state[k] for k in ALPHA_JOINT_COUNTERS[1:4]) > count
+-            or state["alpha_joint_tuning_steps"]
+-            != (min(state["completed"], burnin) if count else 0)
+-            or type(state["log_alpha_joint_step"]) not in (int, float)
+-            or not np.isfinite(state["log_alpha_joint_step"])
+-            or not np.log(0.001) <= state["log_alpha_joint_step"] <= np.log(3.0)
+-        ):
+-            raise ValueError("Invalid OU joint alpha counters or tuning in checkpoint.")
+--- a/toytree/pcm/src/traits/_threshold_execution.py
++++ b/toytree/pcm/src/traits/_threshold_execution.py
+@@ -47,8 +47,7 @@
+     """Keep the supported kernels compatible with their existing checkpoints."""
+     result = provenance(model.sampler)
+     if getattr(model, "is_ou", False):
+-        version = 2 if model.sampler == "blocked" else 1
+-        result["sampler"] = f"threshold-ou-{model.sampler}-v{version}"
++        result["sampler"] = f"threshold-ou-{model.sampler}-v1"
+     return result
+ 
+ 
+@@ -452,10 +451,6 @@
+             {name: getattr(sampler, name) for name in kernel.counter_names(model)}
+         )
+         record["alpha_proposal_sd"] = float(np.exp(sampler.log_alpha_step))
+-        if model.sampler == "blocked":
+-            record["alpha_joint_proposal_sd"] = float(
+-                np.exp(sampler.log_alpha_joint_step)
+-            )
+     return record
+ 
+ 
+--- a/toytree/pcm/src/traits/_threshold_ou_alpha.py
++++ /dev/null
+@@ -1,104 +0,0 @@
+-"""Noncentered OU attraction updates at fixed standardized branch innovations.
+-
+-For each positive edge, z = (x_child - a*x_parent - d*theta) / sqrt(v).
+-At a proposed alpha, propagate the same z from the unchanged root. The triangular
+-liability transformation has log Jacobian 0.5*sum(log(v_new)-log(v_old)). This
+-cancels the Gaussian transition normalization; standardized quadratic terms are
+-unchanged. With fixed root, optima and cutpoints, only the log-alpha Normal prior
+-and category support enter the Metropolis ratio. The proposal is symmetric in
+-log-alpha coordinates, so no additional alpha-coordinate Jacobian is needed.
+-"""
+-
+-import numpy as np
+-
+-from toytree.pcm.src.traits._threshold_ou_model import affine_ou
+-from toytree.utils import ToytreeError
+-
+-ALPHA_JOINT_COUNTERS = (
+-    "alpha_joint_proposals",
+-    "alpha_joint_accepts",
+-    "alpha_joint_invalid_proposals",
+-    "alpha_joint_support_rejections",
+-    "alpha_joint_tuning_steps",
+-)
+-
+-
+-def transport_innovations(model, values, alpha):
+-    """Return transformed liabilities and log Jacobian without mutating the model.
+-
+-    The contracted tree contains one positive incoming edge per nonroot group,
+-    in preorder. Root liabilities, whether fixed, independently sampled or tied
+-    to an optimum, stay unchanged. Exact zero-edge identities are thus preserved.
+-    No covariance matrix or numerical matrix factorization is needed.
+-    """
+-    if not np.isfinite(alpha) or alpha <= 0:
+-        raise ToytreeError("Proposed OU attraction is not positive and finite.")
+-    a, d, variance = affine_ou(alpha, model.edge_time)
+-    if not np.isfinite(variance).all() or np.any(variance <= 0):
+-        raise ToytreeError("Proposed OU transition variance is not representable.")
+-    innovations = (
+-        values[model.edge_child] - model.a * values[model.edge_parent] - model.b
+-    ) / np.sqrt(model.v)
+-    increments = d * model.optima[model.edge_regime] + np.sqrt(variance) * innovations
+-    proposed = values.copy()
+-    for edge, (parent, child) in enumerate(zip(model.edge_parent, model.edge_child)):
+-        proposed[child] = a[edge] * proposed[parent] + increments[edge]
+-    if not np.isfinite(proposed).all():
+-        raise ToytreeError("Proposed OU liabilities are not representable.")
+-    log_jacobian = 0.5 * np.sum(np.log(variance) - np.log(model.v))
+-    return proposed, float(log_jacobian)
+-
+-
+-def update_joint_alpha(model, values, cuts, sampler, *, step, burnin):
+-    """Interleave an innovation-coordinate move with the existing centered move.
+-
+-    This move has its own proposal scale, adapted only during discarded burnin.
+-    Failed proposals never modify the live process or liability arrays. Invalid
+-    arithmetic and ordinary category-support rejection are reported separately.
+-    Fixed-alpha calls consume no random numbers and perform no adaptation.
+-    """
+-    if model.alpha_input is not None:
+-        return
+-    sampler.alpha_joint_proposals += 1
+-    previous = np.log(model.alpha)
+-    proposed_log = previous + sampler.rng.normal(
+-        scale=np.exp(sampler.log_alpha_joint_step)
+-    )
+-    accepted = False
+-    with np.errstate(over="ignore", under="ignore", invalid="ignore", divide="ignore"):
+-        alpha = np.exp(proposed_log)
+-        try:
+-            proposed, _ = transport_innovations(model, values, alpha)
+-        except (ToytreeError, FloatingPointError):
+-            sampler.alpha_joint_invalid_proposals += 1
+-        else:
+-            lower, upper = model.intervals(cuts)
+-            if np.any(proposed < lower) or np.any(proposed >= upper):
+-                sampler.alpha_joint_support_rejections += 1
+-            else:
+-                mean, sd = model.priors["log_alpha_mean"], model.priors["log_alpha_sd"]
+-                # Difference of Normal log densities; product form avoids
+-                # subtracting two nearly equal squared standardized coordinates.
+-                ratio = (
+-                    -0.5
+-                    * ((proposed_log - previous) / sd)
+-                    * ((proposed_log - mean) / sd + (previous - mean) / sd)
+-                )
+-                if np.isfinite(ratio):
+-                    accepted = np.log(sampler.rng.uniform()) < ratio
+-                else:
+-                    sampler.alpha_joint_invalid_proposals += 1
+-                if accepted:
+-                    model.set_process(alpha, model.optima)
+-                    values[:] = proposed
+-                    sampler.alpha_joint_accepts += 1
+-    if step < burnin:
+-        sampler.alpha_joint_tuning_steps += 1
+-        gain = (sampler.alpha_joint_tuning_steps + 10.0) ** -0.6
+-        sampler.log_alpha_joint_step = float(
+-            np.clip(
+-                sampler.log_alpha_joint_step + gain * (float(accepted) - 0.44),
+-                np.log(0.001),
+-                np.log(3.0),
+-            )
+-        )
+--- a/toytree/pcm/src/traits/_threshold_probability_diagnostics.py
++++ /dev/null
+@@ -1,55 +0,0 @@
+-"""Sampling checks for a posterior probability mean, including discrete draws.
+-
+-Tail ESS describes estimation of quantiles of the estimator sequence. It can be
+-undefined when a quantile falls on a large atom, even though the sequence has a
+-well-estimated mean. Keep it in the output, but do not use it as a mean-precision
+-gate. Parameter/credible-interval diagnostics retain their existing tail checks.
+-"""
+-
+-import numpy as np
+-
+-from toytree.pcm.src._mcmc_diagnostics import _rank_normalize, _rhat, _split
+-
+-
+-def probability_status(record, draws):
+-    """Classify a nonfixed probability estimator; update a degenerate folded R-hat.
+-
+-    A finite rank/folded split R-hat <= 1.01, bulk and mean ESS >= 400, and
+-    finite MCSE are required. Every chain must move. Binary estimators also
+-    require at least 20 effective occurrences of each outcome, a conservative
+-    rare-event guard rather than a guarantee of normal-approximation coverage.
+-    Analytically fixed expectations are handled separately by the caller.
+-    """
+-    values = np.asarray(draws)
+-    if not np.isfinite(values).all():
+-        return "check_mixing"
+-    if np.all(values == values.flat[0]):
+-        return "unvisited_or_unmoving"
+-    if np.any(np.all(values == values[:, :1], axis=1)):
+-        return "check_mixing"
+-
+-    # For exactly balanced binary draws, folding about 0.5 makes every value
+-    # identical. The ordinary rank R-hat still checks between-chain agreement;
+-    # the folded statistic contains no additional information in this case.
+-    if np.isnan(record["rhat"]):
+-        folded = np.abs(values - np.median(values))
+-        if np.all(folded == folded.flat[0]):
+-            record["rhat"] = _rhat(_rank_normalize(_split(values)))
+-
+-    required = ("rhat", "ess_bulk", "ess_mean", "mcse_mean")
+-    if not all(np.isfinite(record[key]) for key in required):
+-        return "check_mixing"
+-    if (
+-        record["rhat"] > 1.01
+-        or record["ess_bulk"] < 400
+-        or record["ess_mean"] < 400
+-    ):
+-        return "check_mixing"
+-    if np.all((values == 0) | (values == 1)):
+-        # Cap at the actual count even for negatively correlated chains whose
+-        # estimated ESS exceeds their length. Smooth conditional expectations
+-        # are not event counts and must not be subject to this Bernoulli guard.
+-        effective = min(values.size, record["ess_mean"])
+-        if effective * min(record["mean"], 1 - record["mean"]) < 20:
+-            return "insufficient_events"
+-    return "passed"

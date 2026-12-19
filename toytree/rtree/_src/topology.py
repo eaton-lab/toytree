@@ -14,6 +14,7 @@ from toytree.utils import ToytreeError
 from ._utils import (
     RNGSeed,
     assign_tip_names,
+    checked_simulation,
     get_rng,
     normalize_names,
     validate_bool,
@@ -73,6 +74,7 @@ def _pda_root(ntips: int, rng: np.random.Generator) -> Node:
     return root
 
 
+@checked_simulation
 def random_topology(
     ntips: int,
     model: TopologyModel = "yule",

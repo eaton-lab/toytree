@@ -1,0 +1,35 @@
+{
+  "taxa": 5,
+  "seed": 29,
+  "gamma": true,
+  "seconds": 2.380173287994694,
+  "stop": "coordinate_stall",
+  "baseline": -2282.2385759477484,
+  "tree": "(r2:0.288473101157,(r1:0.0863503189682,r0:0.0921702899022):0.0819394891119,(r3:0.350048756488,r4:0.465378358545):0.056591707133);",
+  "neighbors": [
+    {
+      "topology": "49dadb45f873388db8d68630efce2321",
+      "score": -2283.4220388240765,
+      "gain": -1.1834628763281216
+    },
+    {
+      "topology": "5664ced4317f601588bd7002280f9275",
+      "score": -2283.3672363703117,
+      "gain": -1.128660422563371
+    },
+    {
+      "topology": "6655858708c2d6f01ecbee9e0f28388c",
+      "score": -2287.8084380527494,
+      "gain": -5.569862105000993
+    },
+    {
+      "topology": "b90685bb39949f7e8e493f854d257b4c",
+      "score": -2287.9590439807944,
+      "gain": -5.720468033046018
+    }
+  ],
+  "audit_seconds": 2.3992860349826515,
+  "warnings": [
+    "Sequence topology search stopped: max_rounds; returning best verified tree."
+  ]
+}

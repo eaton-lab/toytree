@@ -1,0 +1,106 @@
+         3897611 function calls (3755895 primitive calls) in 11.931 seconds
+
+   Ordered by: internal time
+   List reduced from 1125 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      211    4.304    0.020    4.305    0.020 /home/deren/Documents/tools/toytree/validation/fast_search/profile_complete.py:30(call)
+     2982    3.339    0.001    3.364    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_local.py:8(refine_local)
+    26131    0.718    0.000    0.762    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:132(objective)
+        1    0.409    0.409    0.533    0.533 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_sweep.py:149(_refine)
+        2    0.301    0.151    0.301    0.151 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_sweep.py:73(run)
+     5004    0.212    0.000    0.324    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:116(_message)
+       16    0.203    0.013    0.350    0.022 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:94(__init__)
+        3    0.182    0.061    0.266    0.089 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:28(__init__)
+      150    0.174    0.001    0.175    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:600(expand)
+    30765    0.117    0.000    0.117    0.000 {method 'copy' of 'numpy.ndarray' objects}
+      157    0.086    0.001    4.546    0.029 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_pruning_backend.py:52(evaluate)
+      160    0.081    0.001    4.705    0.029 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:244(_evaluate_category)
+      144    0.074    0.001    4.587    0.032 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:606(objective)
+135993/18    0.071    0.000    0.200    0.011 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/copy.py:118(deepcopy)
+     5815    0.060    0.000    0.067    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/numeric.py:136(ones)
+     2991    0.056    0.000    0.056    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:72(_normalized)
+    50900    0.055    0.000    0.055    0.000 {built-in method numpy.core._multiarray_umath.c_einsum}
+     2002    0.050    0.000    1.290    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_verification.py:6(adaptive_derivative)
+       51    0.049    0.001    0.057    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:153(_transition_derivatives)
+        2    0.046    0.023    5.396    2.698 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:301(joint_fit)
+        3    0.042    0.014    0.374    0.125 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:86(_complete_messages)
+     5973    0.038    0.000    0.098    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_nni_state.py:82(proposal)
+    10456    0.036    0.000    0.082    0.000 {built-in method builtins.sum}
+        1    0.035    0.035    0.040    0.040 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_sweep.py:52(prepare)
+     7292    0.033    0.000    0.033    0.000 {built-in method numpy.zeros}
+    35402    0.030    0.000    0.036    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_nni_state.py:59(neighbors)
+    23388    0.029    0.000    0.029    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     2007    0.029    0.000    0.114    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/nucleotide_model.py:122(transition_matrix)
+   282659    0.027    0.000    0.027    0.000 {method 'get' of 'dict' objects}
+        9    0.026    0.003    0.062    0.007 /home/deren/Documents/tools/toytree/toytree/core/_copy.py:33(copy_node_graph)
+        2    0.023    0.012    0.452    0.226 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:38(__init__)
+  3096/54    0.022    0.000    0.157    0.003 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/copy.py:217(_deepcopy_dict)
+64635/64626    0.022    0.000    0.022    0.000 {built-in method numpy.asarray}
+    10991    0.021    0.000    0.043    0.000 /home/deren/Documents/tools/toytree/toytree/core/_copy.py:8(_copy_state)
+    41811    0.021    0.000    0.031    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_nni_state.py:86(<genexpr>)
+     2982    0.019    0.000    0.122    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:300(__init__)
+    21902    0.019    0.000    0.022    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_nni_state.py:70(_slot)
+        3    0.019    0.006    6.494    2.165 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:422(fit_sequence_tree)
+    22501    0.017    0.000    0.032    0.000 /home/deren/Documents/tools/toytree/toytree/core/node.py:519(_traverse_idxorder)
+       19    0.017    0.001    0.074    0.004 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:31(_validate_tree_model)
+   254500    0.016    0.000    0.016    0.000 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/numpy/core/einsumfunc.py:1001(_einsum_dispatcher)
+186727/186450    0.016    0.000    0.016    0.000 {built-in method builtins.len}
+    90877    0.016    0.000    0.016    0.000 /home/deren/Documents/tools/toytree/toytree/core/tree.py:235(__getitem__)
+   242421    0.016    0.000    0.016    0.000 {built-in method builtins.id}
+      160    0.015    0.000    0.015    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni_backend.py:55(compiled_transitions)
+
+
+         3897611 function calls (3755895 primitive calls) in 11.931 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1125 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   11.938   11.938 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_search_config.py:89(wrapped)
+        1    0.000    0.000   11.937   11.937 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_joint_search.py:34(search_sequence_tree_joint)
+        3    0.019    0.006    6.494    2.165 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:422(fit_sequence_tree)
+        2    0.001    0.001    5.967    2.984 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_search.py:176(_search_sequence_tree)
+        2    0.012    0.006    5.966    2.983 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_search.py:33(fast_search)
+        2    0.002    0.001    5.741    2.871 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_joint_search.py:245(parameter_fit)
+        2    0.046    0.023    5.396    2.698 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:301(joint_fit)
+      160    0.081    0.001    4.705    0.029 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:244(_evaluate_category)
+      157    0.000    0.000    4.659    0.030 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:182(evaluate)
+      144    0.074    0.001    4.587    0.032 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:606(objective)
+      157    0.086    0.001    4.546    0.029 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_pruning_backend.py:52(evaluate)
+      131    0.000    0.000    4.330    0.033 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:323(evaluate)
+      211    4.304    0.020    4.305    0.020 /home/deren/Documents/tools/toytree/validation/fast_search/profile_complete.py:30(call)
+     2982    3.339    0.001    3.364    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_local.py:8(refine_local)
+        2    0.001    0.000    2.874    1.437 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:268(_joint_minimize)
+        2    0.000    0.000    2.874    1.437 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/scipy/optimize/_minimize.py:53(minimize)
+        2    0.007    0.003    2.871    1.435 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/scipy/optimize/_lbfgsb_py.py:250(_minimize_lbfgsb)
+       98    0.001    0.000    2.858    0.029 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/scipy/optimize/_optimize.py:70(_compute_if_needed)
+       51    0.000    0.000    2.858    0.056 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py:292(_update_fun)
+       49    0.000    0.000    2.858    0.058 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py:15(wrapped)
+       49    0.000    0.000    2.857    0.058 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/scipy/optimize/_optimize.py:77(__call__)
+       49    0.000    0.000    2.857    0.058 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:280(transformed)
+       49    0.000    0.000    2.740    0.056 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py:340(fun_and_grad)
+    23220    0.009    0.000    2.053    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:406(probe)
+     2002    0.050    0.000    1.290    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_verification.py:6(adaptive_derivative)
+    13218    0.004    0.000    1.204    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_parameters.py:422(<lambda>)
+        1    0.000    0.000    0.831    0.831 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_search.py:105(refit)
+    26131    0.718    0.000    0.762    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:132(objective)
+    23140    0.008    0.000    0.681    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:659(probe)
+        1    0.000    0.000    0.533    0.533 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_sweep.py:140(refine)
+        1    0.409    0.409    0.533    0.533 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_sweep.py:149(_refine)
+        1    0.001    0.001    0.467    0.467 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_coordinate.py:118(coordinate_candidate)
+        2    0.023    0.012    0.452    0.226 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:38(__init__)
+        8    0.002    0.000    0.402    0.050 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:358(sequence_tree_loglikelihood)
+        3    0.042    0.014    0.374    0.125 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:86(_complete_messages)
+       16    0.203    0.013    0.350    0.022 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:94(__init__)
+     5004    0.212    0.000    0.324    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:116(_message)
+        2    0.301    0.151    0.301    0.151 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_sweep.py:73(run)
+        3    0.182    0.061    0.266    0.089 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_edge.py:28(__init__)
+        3    0.000    0.000    0.222    0.074 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_fast_search.py:115(verify)
+     2985    0.004    0.000    0.209    0.000 /home/deren/Documents/tools/toytree/toytree/infer/src/_sequence_nni.py:187(neighborhoods)
+135993/18    0.071    0.000    0.200    0.011 /home/deren/miniconda3/envs/toytree-dev/lib/python3.12/copy.py:118(deepcopy)
+        2    0.000    0.000    0.186    0.093 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:654(verification_probes)
+        5    0.001    0.000    0.182    0.036 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_joint_search.py:193(verify)
+      150    0.174    0.001    0.175    0.001 /home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py:600(expand)
+
+

@@ -1,0 +1,54 @@
+[
+  {
+    "mode": "before",
+    "shape": "star",
+    "size": 1000,
+    "operation": "prune_half",
+    "seconds": 0.21485968795605004,
+    "samples": [
+      0.21420908503932878,
+      0.21557069703703746,
+      0.21485968795605004
+    ],
+    "peak_rss_kib": 37576
+  },
+  {
+    "mode": "after",
+    "shape": "star",
+    "size": 1000,
+    "operation": "prune_half",
+    "seconds": 0.05413338297512382,
+    "samples": [
+      0.054269634012598544,
+      0.05403109500184655,
+      0.05413338297512382
+    ],
+    "peak_rss_kib": 37692
+  },
+  {
+    "mode": "before",
+    "shape": "star",
+    "size": 10000,
+    "operation": "prune_half",
+    "seconds": 26.03057381202234,
+    "samples": [
+      26.450608491024468,
+      26.03057381202234,
+      25.94576037902152
+    ],
+    "peak_rss_kib": 53360
+  },
+  {
+    "mode": "after",
+    "shape": "star",
+    "size": 10000,
+    "operation": "prune_half",
+    "seconds": 5.936364156019408,
+    "samples": [
+      5.936364156019408,
+      5.9205793279688805,
+      6.029280001006555
+    ],
+    "peak_rss_kib": 55444
+  }
+]

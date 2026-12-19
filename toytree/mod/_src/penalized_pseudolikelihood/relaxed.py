@@ -183,8 +183,8 @@ def _fit_relaxed(
     calibrations: Calibrations | None = None,
     full: bool = False,
     inplace: bool = False,
-    max_iter: int = 1e5,
-    max_fun: int = 1e5,
+    max_iter: int = 100_000,
+    max_fun: int = 100_000,
     max_refine: int = 20,
     nstarts: int = 1,
     ncores: int = 1,
@@ -464,7 +464,25 @@ def edges_make_ultrametric_relaxed(
     :class:`ToytreeError`. Set ``full=True`` to always receive the candidate
     tree and diagnostics, including ``fit_usable`` and ``failure_reasons``.
     ``inplace=True`` mutates the input only after the fit is declared usable.
+
+    The supplied root position and root stem are retained. The stem is
+    excluded from fitting and its preserved value is not an estimated duration.
+    Tips are contemporaneous; at least two tips are required. Optimization
+    counts must be integers (positive, except max_refine may be zero).
     """
+    from .utils import _validate_fit_controls
+
+    _validate_fit_controls(
+        tree,
+        full=full,
+        inplace=inplace,
+        max_iter=max_iter,
+        max_fun=max_fun,
+        max_refine=max_refine,
+        nstarts=nstarts,
+        ncores=ncores,
+        seed=seed,
+    )
     return _fit_relaxed(
         tree=tree,
         lam=lam,

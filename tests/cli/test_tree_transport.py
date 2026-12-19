@@ -13,9 +13,9 @@ import toytree
 from toytree.cli._tree_transport import (
     read_tree_auto,
     resolve_input_arg,
-    serialize_tree_binary,
 )
 from toytree.core.tree import ToyTree
+from toytree.io.src.transport.binary import serialize_tree_binary
 from toytree.utils import ToytreeError
 
 
@@ -55,7 +55,7 @@ class TestTreeTransport(PytestCompat):
         path = self.tmpdir / "tree.nwk"
         path.write_text(self.tree.write(None) + "\n", encoding="utf-8")
         with patch(
-            "toytree.cli._tree_transport.deserialize_tree_binary",
+            "pickle.loads",
             side_effect=AssertionError("deserialize_tree_binary should not be called"),
         ):
             tre = read_tree_auto(str(path))
@@ -93,28 +93,15 @@ class TestTreeTransport(PytestCompat):
         with self.assertRaisesRegex(ToytreeError, "--index 2 is out of range"):
             read_tree_auto(str(path), tree_index=2)
 
-    def test_read_tree_auto_binary_path(self):
+    def test_read_tree_auto_rejects_binary_paths_without_unpickling(self):
         path = self.tmpdir / "tree.bin"
         path.write_bytes(serialize_tree_binary(self.tree))
-        tre = read_tree_auto(str(path))
-        self.assertIsInstance(tre, ToyTree)
-        self.assertEqual(tre.ntips, self.tree.ntips)
-        self.assertEqual(tre.get_tip_labels(), self.tree.get_tip_labels())
-
-    def test_read_tree_auto_binary_path_accepts_index_zero(self):
-        path = self.tmpdir / "tree_idx0.bin"
-        path.write_bytes(serialize_tree_binary(self.tree))
-        tre = read_tree_auto(str(path), tree_index=0)
-        self.assertEqual(tre.get_tip_labels(), self.tree.get_tip_labels())
-
-    def test_read_tree_auto_binary_path_rejects_nonzero_index(self):
-        path = self.tmpdir / "tree_idx1.bin"
-        path.write_bytes(serialize_tree_binary(self.tree))
-        with self.assertRaisesRegex(
-            ToytreeError,
-            "--index 1 is invalid for input containing a single tree",
-        ):
-            read_tree_auto(str(path), tree_index=1)
+        for index in (None, 0, 1):
+            with patch("pickle.loads", side_effect=AssertionError("must not unpickle")):
+                with self.assertRaisesRegex(
+                    ToytreeError, "Binary CLI tree transport has been removed"
+                ):
+                    read_tree_auto(str(path), tree_index=index)
 
     def test_read_tree_auto_legacy_pickled_toytree_raises(self):
         path = self.tmpdir / "legacy-tree.bin"

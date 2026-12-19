@@ -1,0 +1,36 @@
+import importlib,pickle,time,copy
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor,as_completed
+import numpy as np
+from validation.pcm_inference.pgls_nonlinear.study import ROOT,write,source_hashes
+from validation.pcm_inference.pgls_nonlinear.parallel_checkpoint import _chain
+m=importlib.import_module('toytree.pcm.src.phylolinalg.pgls_nonlinear_hierarchical')
+out=ROOT/'width-prior-sensitivity';originals={};paths={};tasks=[]
+for label in ['narrow','wide']:
+ for suffix in ['.json','.diagnostics.csv','.draws.npz']:
+  source=out/f'{label}{suffix}';target=out/f'{label}-initial{suffix}'
+  if not target.exists():target.write_bytes(source.read_bytes())
+ path=Path(f'/tmp/toytree-nonlinear-width-{label}-extended-v2.pkl');paths[label]=path
+ c=pickle.load(path.open('rb'))
+ assert c['target_samples']==6000
+ originals[label]=c
+ folder=path.with_suffix('.chains');folder.mkdir(exist_ok=True)
+ for i,record in enumerate(c['chains']):
+  target=folder/f'chain-{i}.pkl'
+  saved=pickle.load(target.open('rb')) if target.exists() else {**c,'chains':[record]}
+  tasks.append((saved,0,target))
+# Preserve the original manifest and interruption history.
+start=time.monotonic()
+with ProcessPoolExecutor(8) as pool:
+ for future in as_completed([pool.submit(_chain,t) for t in tasks]):future.result()
+for label,path in paths.items():
+ original=originals[label];merged={**original,'chains':[],'failures':list(original['failures'])}
+ for i in range(4):
+  part=pickle.load((path.with_suffix('.chains')/f'chain-{i}.pkl').open('rb'));merged['chains']+=part['chains']
+  merged['failures'] +=[{**r,'chain':i} for r in part['failures'][len(original['failures']):]]
+ merged['seconds']+=time.monotonic()-start;m._save(merged,path);f=m._run(merged,path)
+ assert f.draws['width'].shape[:2] == (4,6000), 'Incomplete extension draw count'
+ f.diagnostics.to_csv(out/f'{label}.diagnostics.csv',index=False)
+ np.savez_compressed(out/f'{label}.draws.npz',width=f.draws['width'],cutoff=f.draws['cutoff'],cutoff_difference=f.draws['cutoff_difference'])
+ write(out/f'{label}.json',dict(started=True,finished=True,complete=f.complete,converged=f.converged,source_hashes=source_hashes(),settings=[.5 if label=='narrow' else 2,1],failures=f.failures.to_dict('records'),retained=6000,extension=4000,execution_interruptions=[{'exit_code':143,'checkpoint_preserved':True,'reason':'Execution session terminated externally; continued unfinished sweeps from saved random streams.'}],width_mean=f.draws['width'].mean(axis=(0,1)),width_interval=np.quantile(f.draws['width'],[.025,.975],axis=(0,1)),seconds=f.seconds))
+ print(label,f.complete,f.converged,flush=True)

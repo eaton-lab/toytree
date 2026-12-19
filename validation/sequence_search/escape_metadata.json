@@ -1,0 +1,18 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "max_rounds": 40,
+  "max_evaluations": 2000,
+  "max_refits": 200,
+  "n_perturbations": 8,
+  "perturbation_steps": 3,
+  "seed": 17,
+  "timeout_seconds": 300,
+  "repetitions": 1
+}

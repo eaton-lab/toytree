@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "description": "Pre-change source and current source with alpha move omitted: 12 matched 80-sweep, two-chain prefixes; Gibbs and mean-only blocked draws remain byte-identical.",
+  "cases": {
+    "prior-False-gibbs": {
+      "group_liability_draws": "935929b0c9b2035a946a4341d29383dec298c3fd65ac39ced7ed4fe65dec1009",
+      "threshold_draws": "c45b2df1fe418b39205b66b774cf2fad33b75cb74bcadc11cfba5ad25b99d099",
+      "process_draws": "94384cf4fb10ecb3cf420cea3471651b22c3d8b7f0b6c20ad7d8787c37773013"
+    },
+    "prior-False-blocked": {
+      "group_liability_draws": "463aa5b9d673d6b391e2a5fe4b4c9859e668383d96b6b75ceef1835954687de2",
+      "threshold_draws": "e0dbd1abe37be49dff8fbbf9bd925be2d970923dcf42d4f31a84c16ae04e9f02",
+      "process_draws": "31ee3df02bf4334cfa9e84ca9344f26890a5de9d593a9934670b12d008997021"
+    },
+    "prior-True-gibbs": {
+      "group_liability_draws": "a37f798b0101d31d59edb4acf5551bf8eb73c03cc81a4f1ad31334247cd426c5",
+      "threshold_draws": "12867b85cdf362c2e181138e16e5776ae9891673d2c3703e9fae5420897f7bf0",
+      "process_draws": "5cd751beb27fdf2b9f8ecd671eafe7fc9e3b64148974561927cd268f37e1e3aa"
+    },
+    "prior-True-blocked": {
+      "group_liability_draws": "f446398723e6f42f4b6c531e285d822e9bf5ffcb591e08df585d31ef8c3c2f61",
+      "threshold_draws": "b8cde593ecccec7d908feb4248855bbc42cb1a1a93b9c70f7ccce5c6b414958d",
+      "process_draws": "b241e45667674b79a6cc3e1f8dd80cccca1d4bdcee88a7007dce4157d84c3d23"
+    },
+    "optimum-False-gibbs": {
+      "group_liability_draws": "0cabe0230a95f7085a1543095e79774a88233fa6aaf8ed3de9f2ca0c3635b868",
+      "threshold_draws": "9c16b31f46a8dc02705907d796aaf71438f622f3d5ea717ef2370f2eb6ce0ed7",
+      "process_draws": "b5952b61a1b7aa7dfa8f688cffe9081f7aee6fe0d4e67938c04fcccbfa180401"
+    },
+    "optimum-False-blocked": {
+      "group_liability_draws": "8bc730d42432e9025efc7660bf3d853b411a5eff36749f94c6438a429339fec2",
+      "threshold_draws": "3894dfbe3e9e6f06239df84dd7714dbd5c834120907e2ff09360845e676888c7",
+      "process_draws": "bd64e736a9c9e1ac83f5accf2e31b24f8f2d7e9195a5b53942102a209b159464"
+    },
+    "optimum-True-gibbs": {
+      "group_liability_draws": "9ef8ab8324251dbc2c398915764b24b6d535880ff13e870c45b38fd9702ecc5c",
+      "threshold_draws": "f4e96e3762aa53195e4a85f029be9d2c26e657ddcf9562373d0bc952929c2d64",
+      "process_draws": "91be29b05835ca9049ec070d38eb1bd9de1b5bd183e9f690006cbece22e2e3a4"
+    },
+    "optimum-True-blocked": {
+      "group_liability_draws": "9ae804484c811750c32a0e0f658b4f7db8a250d6af50e1773b04ed9fa61d3587",
+      "threshold_draws": "415144bdd31a1f38c8a1ebed02213ad95a713b66a10f062a0156fe119d14c4ae",
+      "process_draws": "4dc1410199d7f61b2e8971a7f749cb5e737f84da5e1d8a0baf2eaf1d44ac55d3"
+    },
+    "fixed-False-gibbs": {
+      "group_liability_draws": "927e7151744c6efde03258f33dcf4e9b4336d1028bfe189ed574d8e06d2b371e",
+      "threshold_draws": "8f52db2f1f6c54c4d606d04eed6504742835ffedbf4e1e0f7fb47a31c3954db0",
+      "process_draws": "ed71aa43afb6271353357af2052656c0108110d0c55d7561b1673df787399528"
+    },
+    "fixed-False-blocked": {
+      "group_liability_draws": "5f8ea66e7858103ad6fb690dd7732718513a1e0d67e386bb333ab546acf0ff75",
+      "threshold_draws": "4168edcf161e2c3e539446765a52465a2dc7aec05d78bcaffe4ba5dea3daa526",
+      "process_draws": "5527bd2bd351a8a1a70ad0d0870f5bef8bfd2d3173477cfb9687b3cc973b1975"
+    },
+    "fixed-True-gibbs": {
+      "group_liability_draws": "58ddefe83345839e816c3dd5ddcdbd08d12af104be08dda0beeb28c51bfc5b25",
+      "threshold_draws": "0ea34659f3c437a9c62dc8cc7c533ea715bed1ab852825447625fd26459ea38f",
+      "process_draws": "24e26dcbc3be218781baedb666d18b3d05c1a8c28574bd196ea60ae000b420d7"
+    },
+    "fixed-True-blocked": {
+      "group_liability_draws": "d43a838f44ae7d64564602287baa736dd28c5d99f71f52946ee23154faf0b3e9",
+      "threshold_draws": "c1c9b123f7f61fbfe30db9c88cc8c115cc990ab9413f13154f1a9577450f5416",
+      "process_draws": "21b664a93e7f1e1c13db19965b40b914eec486892b810d702517aebfa042cb7a"
+    }
+  }
+}

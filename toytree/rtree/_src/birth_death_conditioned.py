@@ -13,6 +13,7 @@ from toytree.utils import ToytreeError
 from ._utils import (
     RNGSeed,
     assign_tip_names,
+    checked_simulation,
     get_rng,
     normalize_names,
     validate_bool,
@@ -55,16 +56,29 @@ def _sample_conditional_times(
     if count == 0:
         return np.empty(0, dtype=float)
     uniform = rng.random(count)
-    delta = birth_rate - death_rate
-    if np.isclose(delta, 0.0, rtol=0.0, atol=1e-12 * birth_rate):
-        maximum_transform = maximum_age / (1.0 + birth_rate * maximum_age)
-        transformed = uniform * maximum_transform
-        return transformed / (1.0 - birth_rate * transformed)
-    exp_maximum = np.exp(-delta * maximum_age)
-    maximum_transform = (1.0 - exp_maximum) / (birth_rate - death_rate * exp_maximum)
-    transformed = uniform * maximum_transform
-    ratio = (1.0 - birth_rate * transformed) / (1.0 - death_rate * transformed)
-    return -np.log(ratio) / delta
+    # Extended precision keeps intermediate products representable while the
+    # public result remains float64. expm1/log1p avoid cancellation at small ages.
+    age, birth, death = map(np.longdouble, (maximum_age, birth_rate, death_rate))
+    u = uniform.astype(np.longdouble)
+    delta = birth - death
+    if np.isclose(float(delta), 0.0, rtol=0.0, atol=1e-12 * birth_rate):
+        sampled = u * age / (1 + birth * age * (1 - u))
+    else:
+        q = -np.expm1(-delta * age)
+        transformed = u * q / (delta + death * q)
+        sampled = -np.log1p(-delta * transformed / (1 - death * transformed)) / delta
+    sampled = np.asarray(sampled, dtype=float)
+    if (
+        not np.isfinite(sampled).all()
+        or np.any(sampled < 0)
+        or np.any(sampled > maximum_age)
+        or np.any((uniform > 0) & (sampled <= 0))
+    ):
+        raise ToytreeError(
+            "conditioned branching ages exceed numeric precision; "
+            "rescale the parameters."
+        )
+    return sampled
 
 
 def _tree_from_branching_ages(
@@ -94,6 +108,7 @@ def _tree_from_branching_ages(
     return ToyTree(active[0])
 
 
+@checked_simulation
 def birth_death_conditioned_tree(
     ntips: int,
     birth_rate: float = 1.0,
@@ -187,21 +202,21 @@ def birth_death_conditioned_tree(
         raise ToytreeError("supply exactly one of crown_age or origin_age.")
     randomize_labels = validate_bool(randomize_labels, "randomize_labels")
     labels = normalize_names(names, ntips)
+    maximum_age = validate_real(
+        crown_age if crown_age is not None else origin_age,
+        "crown_age" if crown_age is not None else "origin_age",
+        minimum=0,
+        strict_minimum=True,
+    )
     rng = get_rng(seed)
 
     if crown_age is not None:
-        maximum_age = validate_real(
-            crown_age, "crown_age", minimum=0, strict_minimum=True
-        )
         sampled = _sample_conditional_times(
             ntips - 2, maximum_age, birth_rate, death_rate, rng
         )
         branching_ages = np.concatenate((sampled, [maximum_age]))
         stem_duration = 0.0
     else:
-        maximum_age = validate_real(
-            origin_age, "origin_age", minimum=0, strict_minimum=True
-        )
         branching_ages = _sample_conditional_times(
             ntips - 1, maximum_age, birth_rate, death_rate, rng
         )
@@ -209,6 +224,11 @@ def birth_death_conditioned_tree(
 
     tree = _tree_from_branching_ages(ntips, branching_ages, rng)
     tree.treenode._dist = stem_duration
-    tree.treenode.origin_age = maximum_age if origin_age is not None else None
+    tree.set_node_data(
+        "origin_age",
+        {tree.treenode: maximum_age if origin_age is not None else None},
+        metadata={"association": "node"},
+        inplace=True,
+    )
     assign_tip_names(tree, labels, randomize_labels, rng)
     return tree

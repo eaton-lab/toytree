@@ -1,0 +1,737 @@
+{
+  "phangorn_version": "2.12.1",
+  "ape_version": "5.8.1",
+  "alignment": {
+    "a": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGT",
+    "b": "GCGTACGAACGTACGTACGTACGTACGTACGTACGTACGTACGTRCGN",
+    "c": "ACATACGTACGTACGTACGTACGTACGTACGTACGTTCGTACGTAC?T"
+  },
+  "base_frequencies": [
+    0.4,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "cases": [
+    {
+      "model": "JC69",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0447894276297145,
+      "log_likelihood": -74.1936311738262,
+      "n_sites": 46
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0438080735156339,
+      "log_likelihood": -75.6238904295595,
+      "n_sites": 47
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0946134623653285,
+      "log_likelihood": -80.2758752653757,
+      "n_sites": 45
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0458157680815049,
+      "log_likelihood": -72.7623835314526,
+      "n_sites": 45
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0458157680815049,
+      "log_likelihood": -72.7623835314526,
+      "n_sites": 45
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0946134623653285,
+      "log_likelihood": -80.2758752653757,
+      "n_sites": 45
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0441399282567804,
+      "log_likelihood": -75.609128344448,
+      "n_sites": 47
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0438080735156339,
+      "log_likelihood": -75.6238904295595,
+      "n_sites": 47
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0931877211193666,
+      "log_likelihood": -81.7228096718559,
+      "n_sites": 46
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0451366122207362,
+      "log_likelihood": -74.1785347621993,
+      "n_sites": 46
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0447894265683755,
+      "log_likelihood": -74.1936311738262,
+      "n_sites": 46
+    },
+    {
+      "model": "JC69",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0931877211193666,
+      "log_likelihood": -81.7228096718559,
+      "n_sites": 46
+    },
+    {
+      "model": "K80",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.044999779557291,
+      "log_likelihood": -74.1120409535547,
+      "n_sites": 46
+    },
+    {
+      "model": "K80",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0440093832310473,
+      "log_likelihood": -75.5423984577409,
+      "n_sites": 47
+    },
+    {
+      "model": "K80",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0955336856223445,
+      "log_likelihood": -80.1030923601326,
+      "n_sites": 45
+    },
+    {
+      "model": "K80",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0460357846926006,
+      "log_likelihood": -72.6806907109842,
+      "n_sites": 45
+    },
+    {
+      "model": "K80",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0460357820127261,
+      "log_likelihood": -72.6806907109842,
+      "n_sites": 45
+    },
+    {
+      "model": "K80",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0955336856223445,
+      "log_likelihood": -80.1030923601326,
+      "n_sites": 45
+    },
+    {
+      "model": "K80",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0445975392463456,
+      "log_likelihood": -75.5160939938384,
+      "n_sites": 47
+    },
+    {
+      "model": "K80",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0440093832310473,
+      "log_likelihood": -75.5423984577409,
+      "n_sites": 47
+    },
+    {
+      "model": "K80",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0946247637613086,
+      "log_likelihood": -81.526694813258,
+      "n_sites": 46
+    },
+    {
+      "model": "K80",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0456148714609606,
+      "log_likelihood": -74.0851469600156,
+      "n_sites": 46
+    },
+    {
+      "model": "K80",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0449997731764951,
+      "log_likelihood": -74.1120409535547,
+      "n_sites": 46
+    },
+    {
+      "model": "K80",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0946247637613086,
+      "log_likelihood": -81.526694813258,
+      "n_sites": 46
+    },
+    {
+      "model": "F81",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0412462263324951,
+      "log_likelihood": -80.4694801258965,
+      "n_sites": 46
+    },
+    {
+      "model": "F81",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0407832011081002,
+      "log_likelihood": -80.5976928445173,
+      "n_sites": 47
+    },
+    {
+      "model": "F81",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0867540618091151,
+      "log_likelihood": -85.7135326256317,
+      "n_sites": 45
+    },
+    {
+      "model": "F81",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0422435828106318,
+      "log_likelihood": -78.812626166725,
+      "n_sites": 45
+    },
+    {
+      "model": "F81",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0423771713436987,
+      "log_likelihood": -78.4010258705553,
+      "n_sites": 45
+    },
+    {
+      "model": "F81",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0867540618091151,
+      "log_likelihood": -85.7135326256317,
+      "n_sites": 45
+    },
+    {
+      "model": "F81",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0407760458351747,
+      "log_likelihood": -81.4087950648933,
+      "n_sites": 47
+    },
+    {
+      "model": "F81",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0407832011081002,
+      "log_likelihood": -80.5976928445173,
+      "n_sites": 47
+    },
+    {
+      "model": "F81",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0857390614109083,
+      "log_likelihood": -86.6773003707785,
+      "n_sites": 46
+    },
+    {
+      "model": "F81",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0417507605778205,
+      "log_likelihood": -79.7524846006365,
+      "n_sites": 46
+    },
+    {
+      "model": "F81",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0416287686398584,
+      "log_likelihood": -79.3528835657984,
+      "n_sites": 46
+    },
+    {
+      "model": "F81",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0857390614109083,
+      "log_likelihood": -86.6773003707785,
+      "n_sites": 46
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0400228513175629,
+      "log_likelihood": -80.4099511349421,
+      "n_sites": 46
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0403147764272206,
+      "log_likelihood": -80.5011167845519,
+      "n_sites": 47
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0851537978754049,
+      "log_likelihood": -85.5557052361521,
+      "n_sites": 45
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0411784821159991,
+      "log_likelihood": -78.7440500369468,
+      "n_sites": 45
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0417051141487908,
+      "log_likelihood": -78.3133754733934,
+      "n_sites": 45
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0851537978754049,
+      "log_likelihood": -85.5557052361521,
+      "n_sites": 45
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0397448889757501,
+      "log_likelihood": -81.3400895639399,
+      "n_sites": 47
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0403147764272206,
+      "log_likelihood": -80.5011167845519,
+      "n_sites": 47
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0845277458330678,
+      "log_likelihood": -86.5011031988128,
+      "n_sites": 46
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0408843336039082,
+      "log_likelihood": -79.6745825590501,
+      "n_sites": 46
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0409665005063706,
+      "log_likelihood": -79.2653468284574,
+      "n_sites": 46
+    },
+    {
+      "model": "HKY85",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0845277458330678,
+      "log_likelihood": -86.5011031988128,
+      "n_sites": 46
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0381295949071982,
+      "log_likelihood": -80.7273346210225,
+      "n_sites": 46
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0378727803757656,
+      "log_likelihood": -80.8466502342127,
+      "n_sites": 47
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0801910017362582,
+      "log_likelihood": -86.2345042845198,
+      "n_sites": 45
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0389902383388199,
+      "log_likelihood": -79.0736856855199,
+      "n_sites": 45
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0391464825460902,
+      "log_likelihood": -78.6605278875722,
+      "n_sites": 45
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0801910017362582,
+      "log_likelihood": -86.2345042845198,
+      "n_sites": 45
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0378537692623507,
+      "log_likelihood": -81.658077674796,
+      "n_sites": 47
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0378727803757656,
+      "log_likelihood": -80.8466502342127,
+      "n_sites": 47
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0795850047832178,
+      "log_likelihood": -87.1808165946279,
+      "n_sites": 46
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0387018864697416,
+      "log_likelihood": -80.0047500810856,
+      "n_sites": 46
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0385693655869092,
+      "log_likelihood": -79.6063729634365,
+      "n_sites": 46
+    },
+    {
+      "model": "TN93",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0795850047832178,
+      "log_likelihood": -87.1808165946279,
+      "n_sites": 46
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0410785962800454,
+      "log_likelihood": -81.0679539593809,
+      "n_sites": 46
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0406606320818084,
+      "log_likelihood": -81.194032656146,
+      "n_sites": 47
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "missing",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.087511701910529,
+      "log_likelihood": -86.8667739617874,
+      "n_sites": 45
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0422090141187011,
+      "log_likelihood": -79.4046676326537,
+      "n_sites": 45
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0422571457295887,
+      "log_likelihood": -78.9971647800072,
+      "n_sites": 45
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "missing",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.087511701910529,
+      "log_likelihood": -86.8667739617874,
+      "n_sites": 45
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0407205126234437,
+      "log_likelihood": -82.0017447633954,
+      "n_sites": 47
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0406606320818084,
+      "log_likelihood": -81.194032656146,
+      "n_sites": 47
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "likelihood",
+      "deletion": "pairwise",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0867128241691507,
+      "log_likelihood": -87.8196718299305,
+      "n_sites": 46
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "b",
+      "distance": 0.0418312050277116,
+      "log_likelihood": -80.3389300167457,
+      "n_sites": 46
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "a",
+      "taxon2": "c",
+      "distance": 0.0417214531697156,
+      "log_likelihood": -79.9387735423855,
+      "n_sites": 46
+    },
+    {
+      "model": "GTR",
+      "ambiguity": "likelihood",
+      "deletion": "complete",
+      "taxon1": "b",
+      "taxon2": "c",
+      "distance": 0.0867128241691507,
+      "log_likelihood": -87.8196718299305,
+      "n_sites": 46
+    }
+  ]
+}

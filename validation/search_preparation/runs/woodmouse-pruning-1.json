@@ -1,0 +1,107 @@
+{
+  "status": "returned",
+  "score": -1758.4805100422254,
+  "rescored": -1758.4805100422254,
+  "tree": "((No306:0,(No0913S:0.0031470105316526581,No304:0.0026196174575061769):0.0026126996926641045):0.0020856450664672372,(No0908S:0.0052442947747031307,(No1206S:0.005258929153496926,(No0906S:0.0052791744288784642,(No1202S:0.0010430879530648615,No0910S:0.002100861507724617):0.0021060617054773794):0.0010455459581271767):0.0010428491055311897):0,(((No1007S:2.0554097655083694e-16,(No1208S:0.0010471797669233686,No0909S:0.0010444912094713476):0.0010444903224435191):0.0073487001158767124,(No1103S:0.0010458674388773789,No0912S:0.0031395254013883238):5.9170543056187943e-17):0.0021024642670720017,(No1114S:0.0099900061311528083,No305:0.0059042492497680963):0.0035501265238307551):0.0020860372043590091);",
+  "topology_id": "9680b14ecabf011d54d5d6159fa028a2",
+  "frequencies": [
+    0.3045413568994243,
+    0.267470976388316,
+    0.13025134643826694,
+    0.2977363202739927
+  ],
+  "exchangeabilities": [
+    1.0,
+    21.486355927606034,
+    1.0,
+    1.0,
+    21.486355927606034,
+    1.0
+  ],
+  "complete": false,
+  "stop": "max_refits",
+  "neighborhood_verified": false,
+  "joint_neighborhood_verified": false,
+  "proposals": 72,
+  "full_refits": 30,
+  "errors": [],
+  "history": [
+    {
+      "cycle": 0,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -1759.4588502640981,
+      "best_log_likelihood": -1759.4588502640981,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "topology",
+      "accepted": true,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -1758.4837769825535,
+      "best_log_likelihood": -1758.4837769825535,
+      "proposals": 48,
+      "full_refits": 26,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -1758.4805100422254,
+      "best_log_likelihood": -1758.4805100422254,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "topology",
+      "accepted": false,
+      "status": "max_refits",
+      "log_likelihood": -1758.4805100422238,
+      "best_log_likelihood": -1758.4805100422254,
+      "proposals": 24,
+      "full_refits": 2,
+      "search_complete": false,
+      "error": ""
+    }
+  ],
+  "case": [
+    "woodmouse",
+    "distance",
+    "small"
+  ],
+  "seconds": 3.862571706995368,
+  "options": {
+    "max_evaluations": 100,
+    "max_refits": 30,
+    "max_cycles": 10,
+    "max_rounds": 30,
+    "verify_neighbors": true,
+    "fit_parameters": [
+      "kappa",
+      "base_frequencies"
+    ],
+    "full": true
+  },
+  "start_tree": "(((No0913S:0.0027742915622858987,No304:0.0024576794282952369):0.0020300181161496925,No306:0.00058323287738530291):0.0014759985333083617,((No1206S:0.0049596626152812176,No0908S:0.0044645451549922537):0.00087574170998211734,((No1202S:0.00082573321296763207,No0910S:0.0023025299250360198):0.0018856301556817558,No0906S:0.0054479454326019743):0.0013034997120474061):0.00038265793821321757,((((No1208S:0.0018842102611032227,No0909S:0.00020638342703659668):0.00063447745293668863,No1007S:0.00040755169967006795):0.0056615831308087818,(No1103S:0.00098142283329536372,No0912S:0.0031925009829788962):0.0011363222642980651):0.0014224136504349979,(No1114S:0.0089141864967881429,No305:0.0065616757825194506):0.0029439950159062178):0.0019911152296224043);",
+  "start_topology_id": "258c4cae5fd8d67be86d825ec43c36e5",
+  "warnings": [
+    "Sequence topology search stopped: max_refits; returning best verified tree.; Alternating sequence search stopped: max_refits; returning best verified tree and model."
+  ],
+  "nseqs": 15,
+  "nsites": 965,
+  "non_acgt_fraction": 0.007253886010362694,
+  "mode": "pruning",
+  "warm_seconds": 3.928609439986758,
+  "peak_rss_kib": 221396
+}

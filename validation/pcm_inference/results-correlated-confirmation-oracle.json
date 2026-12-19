@@ -1,0 +1,113 @@
+{
+  "meaning": "Known-generating-parameter oracle; not an empirical estimator, R comparison, or a refit.",
+  "limitations": "Finite simulation averages can favor another predictor. All saved ancestral outputs are retained, including nonconverged fits. Oracle contrasts describe parameter-estimation and model-misspecification costs together; they do not establish a causal decomposition.",
+  "config": {
+    "mode": "confirmation",
+    "ntips": 64,
+    "repetitions": 64,
+    "seed": 20260912,
+    "suites": [
+      "correlated"
+    ]
+  },
+  "fit_provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "66af9d7e7312bcc65d7b06da1c66b5beb3b15a042538dabbf18e922bc6f9f2bb",
+    "toytree": "3.1.0.dev1"
+  },
+  "oracle_runtime_provenance": {
+    "source_hash": "f7c8331af9a44f4c46e9322dbb83662a6d4b9a5dfe3c40ac1ee0ef03bca27c5e",
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "pandas": "2.2.2",
+    "toytree": "3.1.0.dev1"
+  },
+  "postprocessing_sha256": "de860f8ecb82f9ac3892a475e93c67e664d0a86711e9f88e708e4ce4033be322",
+  "regeneration_sha256": "9188c2e9afe1e778b0e5f1da9dff4fa7427369cfeb41c63a48bb398f252ca1af",
+  "summaries": {
+    "independent": {
+      "datasets": 64,
+      "task_errors": 0,
+      "converged_pairs": 64,
+      "maximum_fitted_loglik_difference": 7.815970093361102e-14,
+      "maximum_fitted_posterior_difference": 0.0,
+      "ancestral_nodes": 3040,
+      "oracle": {
+        "node_weighted_joint_brier": 0.15876364640683774,
+        "dataset_weighted_joint_brier": 0.11970407373490774
+      },
+      "independent": {
+        "node_weighted_joint_brier": 0.31680886972519157,
+        "dataset_weighted_joint_brier": 0.4233877158465804
+      },
+      "dependent": {
+        "node_weighted_joint_brier": 0.41655528616318455,
+        "dataset_weighted_joint_brier": 0.49859320820396186
+      }
+    },
+    "dependent": {
+      "datasets": 64,
+      "task_errors": 0,
+      "converged_pairs": 63,
+      "maximum_fitted_loglik_difference": 7.815970093361102e-14,
+      "maximum_fitted_posterior_difference": 0.0,
+      "ancestral_nodes": 3040,
+      "oracle": {
+        "node_weighted_joint_brier": 0.08201928888452781,
+        "dataset_weighted_joint_brier": 0.07722306066813771
+      },
+      "independent": {
+        "node_weighted_joint_brier": 0.2375017858542747,
+        "dataset_weighted_joint_brier": 0.3635924443792596
+      },
+      "dependent": {
+        "node_weighted_joint_brier": 0.25179844657663797,
+        "dataset_weighted_joint_brier": 0.37437173952704084
+      }
+    },
+    "independent_rare": {
+      "datasets": 64,
+      "task_errors": 0,
+      "converged_pairs": 64,
+      "maximum_fitted_loglik_difference": 6.394884621840902e-14,
+      "maximum_fitted_posterior_difference": 0.0,
+      "ancestral_nodes": 3040,
+      "oracle": {
+        "node_weighted_joint_brier": 0.07452540040326112,
+        "dataset_weighted_joint_brier": 0.0561897864136984
+      },
+      "independent": {
+        "node_weighted_joint_brier": 0.20054131192678853,
+        "dataset_weighted_joint_brier": 0.2748327314711016
+      },
+      "dependent": {
+        "node_weighted_joint_brier": 0.22339085197298875,
+        "dataset_weighted_joint_brier": 0.2920601119469889
+      }
+    },
+    "dependent_rare": {
+      "datasets": 64,
+      "task_errors": 0,
+      "converged_pairs": 64,
+      "maximum_fitted_loglik_difference": 7.105427357601002e-14,
+      "maximum_fitted_posterior_difference": 0.0,
+      "ancestral_nodes": 3040,
+      "oracle": {
+        "node_weighted_joint_brier": 0.08699532605048949,
+        "dataset_weighted_joint_brier": 0.06559171415876203
+      },
+      "independent": {
+        "node_weighted_joint_brier": 0.21348813471977157,
+        "dataset_weighted_joint_brier": 0.284594206282688
+      },
+      "dependent": {
+        "node_weighted_joint_brier": 0.20719093401704808,
+        "dataset_weighted_joint_brier": 0.27984583158784415
+      }
+    }
+  }
+}

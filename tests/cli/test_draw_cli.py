@@ -9,11 +9,10 @@ import tempfile
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from conftest import PytestCompat
+from conftest import PytestCompat, metadata_bytes
 
 import toytree
 from toytree.cli._subparser_helpers import parse_node_mask
-from toytree.cli._tree_transport import serialize_tree_binary
 from toytree.cli.cli_draw import run_draw
 from toytree.cli.subparsers import get_parser_draw
 
@@ -143,35 +142,35 @@ class TestDrawCLI(PytestCompat):
         self.assertIn("-L, --node-labels-style", help_text)
         self.assertIn("-nl idx -L font-size=12px fill=red", help_text)
 
-    def test_draw_accepts_binary_input_path_ascii_mode(self):
-        """Render deprecated text mode from a binary input path."""
+    def test_draw_accepts_metadata_input_path_spec_mode(self):
+        """Render specification output from a metadata input path."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
-        bpath = self.tmpdir / "tree.bin"
-        bpath.write_bytes(serialize_tree_binary(tree))
-        args = self.parser.parse_args(["-i", str(bpath), "-a"])
+        bpath = self.tmpdir / "tree.nwk"
+        bpath.write_bytes(metadata_bytes(tree))
+        args = self.parser.parse_args(["-i", str(bpath), "--spec"])
         out = io.StringIO()
         err = io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
             run_draw(args)
         self.assertTrue(out.getvalue().strip())
-        self.assertIn("toytree view", err.getvalue())
+        self.assertIn("toytree.figure", out.getvalue())
 
-    def test_draw_accepts_binary_stdin_ascii_mode(self):
-        """Render deprecated text mode from binary stdin."""
+    def test_draw_accepts_metadata_stdin_spec_mode(self):
+        """Render specification output from metadata stdin."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
-        payload = serialize_tree_binary(tree)
-        cmd = [sys.executable, "-m", "toytree.cli.main", "draw", "-i", "-", "-a"]
+        payload = metadata_bytes(tree)
+        cmd = [sys.executable, "-m", "toytree.cli.main", "draw", "-i", "-", "--spec"]
         proc = subprocess.run(cmd, input=payload, capture_output=True)
         self.assertEqual(
             proc.returncode, 0, msg=proc.stderr.decode("utf-8", errors="replace")
         )
         self.assertTrue(proc.stdout.decode("utf-8", errors="replace").strip())
-        self.assertIn("toytree view", proc.stderr.decode("utf-8", errors="replace"))
+        self.assertIn("toytree.figure", proc.stdout.decode("utf-8", errors="replace"))
 
     def test_draw_accepts_implicit_stdin_without_i(self):
-        """Allow deprecated text mode to infer stdin input."""
+        """Allow specification output to infer stdin input."""
         payload = "((a:1,b:1):1,c:1);\n"
-        cmd = [sys.executable, "-m", "toytree.cli.main", "draw", "-a"]
+        cmd = [sys.executable, "-m", "toytree.cli.main", "draw", "--spec"]
         proc = subprocess.run(
             cmd,
             input=payload,
@@ -180,28 +179,28 @@ class TestDrawCLI(PytestCompat):
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         self.assertTrue(proc.stdout.strip())
-        self.assertIn("toytree view", proc.stderr)
+        self.assertIn("toytree.figure", proc.stdout)
 
     def test_draw_implicit_stdin_empty_input_errors_cleanly(self):
-        """Return a clean error when draw text mode gets empty stdin."""
-        cmd = [sys.executable, "-m", "toytree.cli.main", "draw", "-a"]
+        """Return a clean error when draw specification output gets empty stdin."""
+        cmd = [sys.executable, "-m", "toytree.cli.main", "draw", "--spec"]
         proc = subprocess.run(cmd, input="", capture_output=True, text=True)
         self.assertEqual(proc.returncode, 1)
         self.assertIn("Error: no data received on stdin.", proc.stderr)
         self.assertNotIn("Traceback", proc.stderr)
 
-    def test_binary_pipe_into_draw_with_bare_ta(self):
-        """Keep binary pipelines working through deprecated text mode."""
+    def test_metadata_pipe_into_draw_with_bare_ta(self):
+        """Keep metadata pipelines working through specification output."""
         tree_path = self.tmpdir / "tree.nwk"
         tree_path.write_text("((a:1,b:1):1,c:1);\n", encoding="utf-8")
         set_cmd = (
             f"{sys.executable} -m toytree.cli.main "
-            f"set-node-data -i {tree_path} -f X -s a=1 -d 0 -b"
+            f"set-node-data -i {tree_path} -f X -s a=1 -d 0"
         )
-        draw_cmd = f"{sys.executable} -m toytree.cli.main draw -i - -a -ta"
+        draw_cmd = f"{sys.executable} -m toytree.cli.main draw -i - --spec -ta"
         cmd = f"{set_cmd} | " f"{draw_cmd}"
         proc = subprocess.run(["bash", "-lc", cmd], capture_output=True)
         self.assertEqual(
             proc.returncode, 0, msg=proc.stderr.decode("utf-8", errors="replace")
         )
-        self.assertIn("toytree view", proc.stderr.decode("utf-8", errors="replace"))
+        self.assertIn("toytree.figure", proc.stdout.decode("utf-8", errors="replace"))

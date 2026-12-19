@@ -1,0 +1,16 @@
+[
+  {
+    "case": "12-short_internal-41-random-adaptive",
+    "score_difference": 0.0,
+    "identical_decisions": true,
+    "proposals": 180,
+    "full_refits": 13
+  },
+  {
+    "case": "6-unequal_gamma-53-random-adaptive",
+    "score_difference": 0.0,
+    "identical_decisions": true,
+    "proposals": 78,
+    "full_refits": 31
+  }
+]

@@ -16,6 +16,8 @@ All methods accept finite, nonnegative additive branch lengths; expected substit
 
 ## Current evidence
 
+- [CLI and shared API safeguards](cli-hardening-2026-10.md): input validation, fit reports, portable data, and publication contracts (October 2026).
+
 - [V7](README-v7.md): strict-clock numerical and recovery validation.
 - [V10](README-v10.md): discrete chronos-compatibility finalization; discrete-Gamma retirement.
 - [V12](README-v12.md): fixed-lambda UCLN validation.

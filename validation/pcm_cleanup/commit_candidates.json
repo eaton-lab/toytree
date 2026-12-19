@@ -1,0 +1,3046 @@
+{
+  "pcm_source": [
+    {
+      "path": "toytree/pcm/__init__.py",
+      "git_status": " M"
+    },
+    {
+      "path": "toytree/pcm/src/_bayesian_nuts.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/_inference_utils.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/_mcmc_diagnostics.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/diversification/__init__.py",
+      "git_status": " M"
+    },
+    {
+      "path": "toytree/pcm/src/diversification/blomberg.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/diversification/diversification.py",
+      "git_status": " M"
+    },
+    {
+      "path": "toytree/pcm/src/diversification/red.py",
+      "git_status": " M"
+    },
+    {
+      "path": "toytree/pcm/src/phylocom/__init__.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/phylocom/metrics.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/phylocom/phylocom.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/__init__.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/_glm_families.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pglm.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_anova.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/phylolinalg/pgls_infer.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/picante.R",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/__init__.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/_continuous_sim_shared.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/_regression_sim_shared.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/_utils.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_continuous.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_continuous_mvn.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_discrete.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_discrete_correlated.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_discrete_hidden.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_discrete_threshold.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_pglm.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_pgls.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/sim/sim_stochastic_mapping.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/__init__.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_ctmc_fit.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_ctmc_pruning.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_ctmc_state_labels.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_gaussian_tree.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_multivariate_gaussian.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_diagnostics.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_execution.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_model.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_alpha.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_model.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_moves.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_reuse.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_ou_sampler.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_probabilities.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_probability_diagnostics.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/_threshold_sampler.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/aic_table.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_continuous_ml.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_continuous_regime_ml.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_discrete_correlated_ctmc.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_discrete_ctmc.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/fit_multivariate_continuous_ml.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/parsimony.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/pgls_matrix.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/phylo_anova.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/phylosignal_k.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/phylosignal_lambda.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/traits/pic.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/utils.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/src/vcv.py",
+      "git_status": " D"
+    },
+    {
+      "path": "toytree/pcm/ARCHITECTURE.md",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/_registry.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/examples/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/examples/flower_pigments.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/_bayesian_nuts.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/_inference_utils.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/_mcmc_diagnostics.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/aic_table.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/continuous.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/utils.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/validation.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/_shared/vcv.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/_gaussian_tree.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/_multivariate_gaussian.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/fit_continuous_ml.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/fit_continuous_regime_ml.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/fit_multivariate_continuous_ml.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/continuous/pic.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/_ctmc_fit.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/_ctmc_pruning.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/_ctmc_state_labels.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/fit_discrete_correlated_ctmc.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/fit_discrete_ctmc.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/fit_discrete_hidden_ctmc.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/discrete/markov_model.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/experimental/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/experimental/birth_death.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/experimental/birth_death_notes.md",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/experimental/phylocom.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/parsimony/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/parsimony/parsimony.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_checkpoint_migrations.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_glm_families.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_nonlinear_checkpoint.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_pgls_gaussian.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_pgls_hierarchical_data.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_pgls_hierarchical_model.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/_pgls_nonlinear_sampler.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pglm.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_anova.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_bayesian.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_curve.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_hierarchical.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_infer.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_matrix.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_multivariate.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_nonlinear_hierarchical.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_nonlinear_prediction.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/regression/pgls_threshold.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/signal/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/signal/phylosignal_k.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/signal/phylosignal_lambda.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/_regression_sim_shared.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_continuous.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_continuous_mvn.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_discrete.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_discrete_correlated.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_discrete_hidden.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_discrete_threshold.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_pglm.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_pgls.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_pgls_multivariate.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_sequence.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/simulation/sim_stochastic_mapping.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/__init__.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_result.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_execution.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_model.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_alpha.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_model.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_moves.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_reuse.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_ou_sampler.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_probabilities.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_probability_diagnostics.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/_threshold_sampler.py",
+      "git_status": "??"
+    },
+    {
+      "path": "toytree/pcm/src/threshold/fit_discrete_threshold_mcmc.py",
+      "git_status": "??"
+    }
+  ],
+  "pcm_tests": [
+    {
+      "path": "tests/pcm/test_aic_table.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_bayesian_nuts.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_continuous_regime_ml.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_ctmc_pruning.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_ctmc_state_labels.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_discrete_correlated_ctmc.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_discrete_hidden_ctmc.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_discrete_threshold_mcmc.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_discrete_threshold_simulation.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_fit_continuous_ml.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_fit_discrete_ctmc.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_fit_multivariate_continuous_ml.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_gaussian_tree.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_inference_hardening.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_multivariate_gaussian.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_multivariate_ou_gaussian.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_multivariate_r_references.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_parsimony_indices.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_pglm.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_pgls_anova.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_pgls_pruning.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_pgls_sim.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_phylosignal_k.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_phylosignal_lambda.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_pic.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_sim_continuous.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_sim_discrete.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_sim_pglm.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_sim_stochastic_mapping.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_simulation_validation_runner.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_adaptive.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_batch_diagnostics.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_blocked_sampler.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_budget.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_collapsed.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_conditional_probabilities.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_cutpoint_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_diagnostics.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_execution.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_metadata.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_model.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_move_schedules.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_multigap_reference.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_alpha.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_alpha_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_execution.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_joint_moves.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_model.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_posterior.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_r_references.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_ou_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_probability_diagnostics.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_pruning.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_pruning_bounds.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_pruning_sampler.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_pyro.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_r_references.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_release.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_root_probabilities.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_sampler.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_subtree_updates.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_threshold_tail_refinement.py",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/pcm/test_cleanup_contracts.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_cleanup_diversification.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_parsimony_utilities.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_pgls_bayesian.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_pgls_hierarchical.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_pgls_multivariate.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_pgls_nonlinear.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_pgls_threshold.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_pgls_uncertainty.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_phylosignal_hardening.py",
+      "git_status": "??"
+    },
+    {
+      "path": "tests/pcm/test_threshold_rare_root_probabilities.py",
+      "git_status": "??"
+    }
+  ],
+  "pcm_validation": [
+    {
+      "path": "validation/pcm_inference/README-threshold-root.md",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/README.md",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/analysis/audit_multivariate.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/audit_hidden_selection.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/audit_threshold_probabilities.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/audit_threshold_pruning_posterior.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/benchmark_compound_pruning.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/benchmark_threshold.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/compare_threshold_samplers.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/multivariate_validation.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/pyro_nuts_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_adaptive.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_collapsed.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_execution.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_pruning.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_pruning_sampler.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_pyro.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/_threshold_sampler.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/research/threshold/fit.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/run_validation.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_adaptive_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_collapsed_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_cutpoint_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_move_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_ou_alpha_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_probability_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_pruning_posterior_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_pruning_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_rejection_audit.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_root_reanalysis.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_root_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_subtree_study.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_validation.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_simulation/run_continuous_analytic.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_simulation/run_discrete_analytic.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_simulation/run_hidden_analytic.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_simulation/run_multivariate_analytic.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_simulation/run_pglm_analytic.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_simulation/run_pgls_analytic.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_simulation/run_threshold_analytic.py",
+      "git_status": " M"
+    },
+    {
+      "path": "validation/pcm_cleanup/README.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/ast_comparison.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/audit_relocation.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/f42d51c3e4a84599b8efd4079a3ccdbf/chain-0.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/f42d51c3e4a84599b8efd4079a3ccdbf/chain-1.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/f42d51c3e4a84599b8efd4079a3ccdbf/liabilities.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/f42d51c3e4a84599b8efd4079a3ccdbf/thresholds.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-blocked/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/eaca9df99ea444bc9b1a40bbd477eb6f/chain-0.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/eaca9df99ea444bc9b1a40bbd477eb6f/chain-1.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/eaca9df99ea444bc9b1a40bbd477eb6f/liabilities.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/eaca9df99ea444bc9b1a40bbd477eb6f/thresholds.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/BM-gibbs/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/chain-0.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/chain-1.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/liabilities.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/process.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/c8a423c0e1b043b7933310ae611bda97/thresholds.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-blocked/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/chain-0.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/chain-1.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/liabilities.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/process.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/8ae40ffc5c1e4d91a3f46e848f15a48a/thresholds.npy",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/OU-gibbs/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/environment.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/interrupted-step.pkl",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/linear.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/linear.pkl",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/nonlinear-source-hashes.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/sigmoid.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/sigmoid.pkl",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/step.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures/step.pkl",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoint_fixtures_sha256.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/checkpoints.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/differential.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/documentation_updates.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/import_updates.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/installed_probe.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/baseline-optional-tests.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/baseline-tests.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/checkpoints-capture.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/continuation-contracts.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/ctmc-cli.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/ctmc-ownership.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/ctmc-reference.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/diff-check.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/docs-build.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/docs-publish.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/final-lint.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/focused.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/import-regression.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/installed-optional-probe.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/installed-probe.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/legacy-interruption-capture.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/optional-tests.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/regressions.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/research-collection.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/tests-0.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/tests-1.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/tests-2.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/tests-3.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/wheel-build.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/logs/wheel-install.log",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/moves.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/performance.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/probe.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/public_api.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/references/README.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/references/picante.R",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/removals.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/results.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/splits.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/test_shards.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/timing-after-1.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/timing-after-2.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/timing-before-1.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/timing-before-2.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/README-hidden-tutorial.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/README-pgls.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/README-signal.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/hidden_tutorial_audit.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls-extensions-implementation-plan.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_bayesian_study.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_bootstrap_study.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_example.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/README.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/reference.R",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/results-estimated_effect.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/results-estimated_null.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/results-fixed_effect-expanded.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/results-fixed_effect.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/results-fixed_null-expanded.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/results-fixed_null.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/results-known_error.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/source-state.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_extensions/study.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/README.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/checks.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/results-fixed.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/results-flower-partial-pooling.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/results-known.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/results-quadrature.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/run-history.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_hierarchical/study.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/.gitignore",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/README.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoint-index.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/checkpoint-source-audit.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/cookbook-diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/cookbook-result.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/examples.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/parallel_checkpoint.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/recovery.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/recovery_manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/release-checks.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/linear_vs_sigmoid-00000.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/linear_vs_sigmoid-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/linear_vs_sigmoid-00001.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/linear_vs_sigmoid-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/report.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/shared_vs_separate_sigmoid-00000.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/shared_vs_separate_sigmoid-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/shared_vs_separate_sigmoid-00001.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/shared_vs_separate_sigmoid-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/sigmoid_vs_step-00000.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/sigmoid_vs_step-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/sigmoid_vs_step-00001.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke-v2/sigmoid_vs_step-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke/linear_vs_sigmoid-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke/linear_vs_sigmoid-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke/report.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke/shared_vs_separate_step-00000.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke/shared_vs_separate_step-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke/shared_vs_separate_step-00001.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-fixed-smoke/shared_vs_separate_step-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00000.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00001.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00002.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00002.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00003.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00003.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00004.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00004.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00005.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00005.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00006.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00006.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00007.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00007.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00008.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00008.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00009.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00009.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00010.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00010.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00011.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00011.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00012.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00012.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00013.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00013.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00014.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00014.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00015.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00015.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00016.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00016.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00017.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00017.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00018.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00018.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00019.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00019.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00020.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00020.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00021.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00021.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00022.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00022.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00023.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00023.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00024.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00024.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00025.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00025.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00026.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00026.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00027.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00027.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00028.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00028.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00029.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00029.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00030.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00030.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00031.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00031.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00032.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00032.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00033.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00033.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00034.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00034.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00035.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00035.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00036.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00036.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00037.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00037.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00038.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00038.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00039.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00039.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00040.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00040.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00041.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00041.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00042.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00042.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00043.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00043.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00044.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00044.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00045.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00045.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00046.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00046.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00047.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00047.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00048.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00048.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00049.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00049.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00050.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00050.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00051.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00051.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00052.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00052.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00053.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00053.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00054.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00054.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00055.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00055.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00056.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00056.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00057.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00057.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00058.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00058.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00059.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00059.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00060.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00060.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00061.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00061.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00062.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00062.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00063.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00063.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00064.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00064.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00065.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00065.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00066.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00066.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00067.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00067.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00068.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00068.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00069.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00069.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00070.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00070.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00071.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00071.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00072.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00072.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00073.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00073.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00074.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00074.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00075.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00075.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00076.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00076.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00077.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00077.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00078.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00078.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00079.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00079.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00080.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00080.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00081.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00081.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00082.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00082.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00083.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00083.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00084.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00084.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00085.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00085.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00086.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00086.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00087.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00087.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00088.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00088.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00089.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00089.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00090.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00090.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00091.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00091.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00092.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00092.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00093.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00093.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00094.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00094.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00095.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00095.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00096.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00096.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00097.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00097.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00098.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00098.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00099.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/linear_vs_shared_step-00099.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-pilot/report.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-recovery-smoke/baseline-step-response_specific-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-recovery-smoke/baseline-step-response_specific-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-recovery-smoke/baseline-step-response_specific-00000.recovery.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-recovery-smoke/recovery-report.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-recovery-smoke/recovery-summary.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/linear-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/linear-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/linear-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/linear-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/report.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/sigmoid_separate-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/sigmoid_separate-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/sigmoid_separate-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/sigmoid_separate-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/sigmoid_shared-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/sigmoid_shared-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/sigmoid_shared-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/sigmoid_shared-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/step_separate-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/step_separate-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/step_separate-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/step_separate-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/step_shared-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/step_shared-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/step_shared-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-final/step_shared-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/linear-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/linear-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/linear-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/linear-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/report.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/sigmoid_separate-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/sigmoid_separate-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/sigmoid_separate-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/sigmoid_separate-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/sigmoid_shared-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/sigmoid_shared-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/sigmoid_shared-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/sigmoid_shared-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/step_separate-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/step_separate-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/step_separate-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/step_separate-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/step_shared-00000.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/step_shared-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/step_shared-00001.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke-v2/step_shared-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke/report.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke/step_shared-00000.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/results-smoke/step_shared-00001.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/checkpoint-source-audit.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/curve-before-recovery.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/hierarchical-v3.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/hierarchical-v4.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/tutorial-comparison-driver.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/tutorial-comparison-report-repair.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/width-extension-driver-initial.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/width-extension-driver.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/width-extension-resume-driver.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/source-snapshots/width-sensitivity-driver.py.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/study.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v2/gradual.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v2/linear.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v2/separate_step.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v2/shared_step.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v2/steep.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/gradual.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/gradual.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/gradual.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/linear.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/linear.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/linear.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/separate_step.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/separate_step.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/separate_step.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/shared_step.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/shared_step.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/shared_step.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/steep.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/steep.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching-v3/steep.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/fixed-models.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/gradual.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/gradual.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/linear.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/linear.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/separate_step.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/separate_step.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/shared_step.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/shared_step.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/steep.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/teaching/steep.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/linear_sigmoid_test.failed-profiles.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/linear_sigmoid_test.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/linear_sigmoid_test.replicates.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/linear_step_test.failed-profiles.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/linear_step_test.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/linear_step_test.replicates.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/location_test.failed-profiles.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/location_test.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/location_test.replicates.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/shape_test.failed-profiles.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/shape_test.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery/shape_test.replicates.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/tutorial-initial-comparisons.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/default.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/default.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/default.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/extension-manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/narrow-extension-driver-error.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/narrow-initial.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/narrow-initial.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/narrow-initial.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/narrow.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/narrow.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/narrow.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/wide-extension-driver-error.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/wide-initial.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/wide-initial.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/wide-initial.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/wide.diagnostics.csv",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/wide.draws.npz",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_nonlinear/width-prior-sensitivity/wide.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_quadrature.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_study.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/README.md",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/checks.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/final-source-replay.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/manifest.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/model-at-start.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/replay.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/results.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/study-at-start.txt",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/pgls_threshold/study.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-hardening-20261006.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-hidden-tutorial-audit.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-pgls-bayesian-example.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-pgls-bayesian-sbc.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-pgls-bootstrap.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-pgls-quadrature.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-pgls-study.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-pgls-weak-example.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-threshold-bm-ou-tutorial.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/results-threshold-warning-audit.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_inference/threshold_warning_audit.py",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/commit_candidates.json",
+      "git_status": "??"
+    },
+    {
+      "path": "validation/pcm_cleanup/file_manifest.json",
+      "git_status": "??"
+    }
+  ],
+  "required_external_changes": [
+    {
+      "path": "docs/pages/pcm-asr-discrete-threshold.md",
+      "git_status": " M"
+    },
+    {
+      "path": "docs/pgls.ipynb",
+      "git_status": " M"
+    },
+    {
+      "path": "docs/src/pcm-asr-discrete-threshold.ipynb",
+      "git_status": " M"
+    },
+    {
+      "path": "tests/cli/test_cli_lazy_imports.py",
+      "git_status": " M"
+    },
+    {
+      "path": "toytree/infer/src/trees/mrp.py",
+      "git_status": "??"
+    }
+  ]
+}

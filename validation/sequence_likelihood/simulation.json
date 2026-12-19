@@ -1,0 +1,286 @@
+{
+  "seed": 421,
+  "numpy_version": "1.26.4",
+  "scipy_version": "1.14.0",
+  "runtime_seconds": 2.805570081982296,
+  "cases": [
+    {
+      "model": "JC69",
+      "length": 100,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.0020755606544261194,
+      "rmse": 0.022407110771645672
+    },
+    {
+      "model": "JC69",
+      "length": 100,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0055676724064166825,
+      "rmse": 0.06790539103206071
+    },
+    {
+      "model": "JC69",
+      "length": 100,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 18,
+      "failures": [
+        "upper_boundary",
+        "upper_boundary"
+      ],
+      "bias": 0.1191516486796765,
+      "rmse": 0.5253185892587646
+    },
+    {
+      "model": "JC69",
+      "length": 1000,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0019179653125531067,
+      "rmse": 0.006380345879926621
+    },
+    {
+      "model": "JC69",
+      "length": 1000,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.008770919387645371,
+      "rmse": 0.031091096604293038
+    },
+    {
+      "model": "JC69",
+      "length": 1000,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.07015102153392858,
+      "rmse": 0.2441707755090549
+    },
+    {
+      "model": "JC69",
+      "length": 10000,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0005639474580767286,
+      "rmse": 0.0018708935558576824
+    },
+    {
+      "model": "JC69",
+      "length": 10000,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0005772509117603797,
+      "rmse": 0.009491520524956836
+    },
+    {
+      "model": "JC69",
+      "length": 10000,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.012566240022430319,
+      "rmse": 0.07390039533934983
+    },
+    {
+      "model": "HKY85",
+      "length": 100,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.000267492062882233,
+      "rmse": 0.01655793169999957
+    },
+    {
+      "model": "HKY85",
+      "length": 100,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.017623471871553914,
+      "rmse": 0.08509174105801724
+    },
+    {
+      "model": "HKY85",
+      "length": 100,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 18,
+      "failures": [
+        "upper_boundary",
+        "upper_boundary"
+      ],
+      "bias": 0.04341681904339115,
+      "rmse": 0.5430090296949027
+    },
+    {
+      "model": "HKY85",
+      "length": 1000,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.00017751015644096522,
+      "rmse": 0.0072745834920576674
+    },
+    {
+      "model": "HKY85",
+      "length": 1000,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.005562642153965597,
+      "rmse": 0.0308581755795804
+    },
+    {
+      "model": "HKY85",
+      "length": 1000,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.018216537299651704,
+      "rmse": 0.18269703490857744
+    },
+    {
+      "model": "HKY85",
+      "length": 10000,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0009278349773716155,
+      "rmse": 0.002284852563445852
+    },
+    {
+      "model": "HKY85",
+      "length": 10000,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0001363873293154738,
+      "rmse": 0.010622142558587342
+    },
+    {
+      "model": "HKY85",
+      "length": 10000,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.028744129557319243,
+      "rmse": 0.04799484158750474
+    },
+    {
+      "model": "GTR",
+      "length": 100,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0017956289649329583,
+      "rmse": 0.020833108953974527
+    },
+    {
+      "model": "GTR",
+      "length": 100,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.07523022013971799,
+      "rmse": 0.1556113175191856
+    },
+    {
+      "model": "GTR",
+      "length": 100,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 19,
+      "failures": [
+        "upper_boundary"
+      ],
+      "bias": 0.05263693023014974,
+      "rmse": 0.5559854688293081
+    },
+    {
+      "model": "GTR",
+      "length": 1000,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0012112977433093944,
+      "rmse": 0.006883179628639765
+    },
+    {
+      "model": "GTR",
+      "length": 1000,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.00514599800951,
+      "rmse": 0.026940625851330818
+    },
+    {
+      "model": "GTR",
+      "length": 1000,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.14695535765295084,
+      "rmse": 0.3026865187240755
+    },
+    {
+      "model": "GTR",
+      "length": 10000,
+      "distance": 0.05,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.000477080961344414,
+      "rmse": 0.0020972390029336038
+    },
+    {
+      "model": "GTR",
+      "length": 10000,
+      "distance": 0.5,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": -0.0017286955613182997,
+      "rmse": 0.010168851476064663
+    },
+    {
+      "model": "GTR",
+      "length": 10000,
+      "distance": 2.0,
+      "n_requested": 20,
+      "n_successful": 20,
+      "failures": [],
+      "bias": 0.018097186607775716,
+      "rmse": 0.05255293934199687
+    }
+  ]
+}

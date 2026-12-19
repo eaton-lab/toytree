@@ -1,0 +1,18 @@
+[
+  {
+    "gamma": false,
+    "median_seconds": {
+      "original": 0.15482725203037262,
+      "guarded": 0.13894063793122768
+    },
+    "saving": 0.10260864215318144
+  },
+  {
+    "gamma": true,
+    "median_seconds": {
+      "original": 0.635185907012783,
+      "guarded": 0.6164338439702988
+    },
+    "saving": 0.029522164826788044
+  }
+]

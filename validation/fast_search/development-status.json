@@ -1,0 +1,147 @@
+{
+  "goal_met": false,
+  "public_documentation_hold": true,
+  "accepted_this_work": [
+    "retained pendant transformations",
+    "common mixture scaling with shared cached Newton helper",
+    "BLAS reverse sensitivities with scalar boundary fallback",
+    "fused flank and spectral preparation with reused scratch",
+    "hot coordinate evaluation with unchanged positive-state fallback",
+    "compiled fixed-edge verification cache (4\u20135% HKY complete-search gain; neutral GTR)",
+    "combined final joint fit (2.5\u20137.5% complete-search gain; certified checkpoint retained)",
+    "guarded local flank products with original fragile-category normalization",
+    "guarded reverse sibling products with original normalized BLAS fallback",
+    "30-pair L-BFGS history under the scoped fast-start policy",
+    "portable four-state vector forward pruning",
+    "bounded 128 MiB mixture buffers with logical evaluation accounting",
+    "prepared positive-state mixture verification probes with log-space fallback",
+    "ordered four-site constant-rate coordinate evaluations (1\u20134% complete-search HKY gains, with recorded timing variation)"
+  ],
+  "latest_broad_regressions": {
+    "passed": 4217,
+    "skipped": 1,
+    "deselected": 1,
+    "warnings": 4,
+    "seconds": 322.16,
+    "log": "site_vector_integration/regressions.log",
+    "exclusion": "test_public_docs_have_scoped_statuses_without_selector_claims (public-documentation hold)"
+  },
+  "fused_preparation": {
+    "bitwise_boundary_checks": 12,
+    "complete_search_benchmark": "complete; 24 measured runs, exact final scores"
+  },
+  "unadopted": [
+    "per-pattern scaling (slower)",
+    "index-keyed warm trials (no reuse)",
+    "clade-keyed warm trials (no speed benefit)",
+    "fused arithmetic contraction (about 1% gain)",
+    "column-oriented point projection (slower)",
+    "node-boundary scaling (slower)",
+    "compiled finite-difference loop (prototype only; accounting/fallback integration pending)",
+    "joint branch warm start (13% slowdown on 100 HKY)",
+    "alternating branch/model warm start (5\u201342% slower)",
+    "positive-bound forward pruning (500-tip complete-search regression)",
+    "pattern-loop forward reordering (gradient regression)",
+    "state-major scratch pruning (layout conversion regression)",
+    "zero-aware flank scaling (fresh-cache local timing 0.2%/0.5% slower; 39 correctness checks passed)"
+  ],
+  "next": [
+    "Wait for the user to resume; no optimization or benchmark is running.",
+    "If resumed, finish the remaining GTR-500 primary repetitions using the frozen source and inputs.",
+    "Use the remaining HKY gap to guide the next structural change; do not claim full parity from the historical practical thresholds.",
+    "Refresh empirical, long-alignment and difficult-recovery controls before goal completion."
+  ],
+  "matched_pilot": {
+    "record": "complete_hot_cache/checked-summary.json",
+    "ratios": {
+      "hky100": 1.370150461325534,
+      "hky500": 1.8587484422367124,
+      "gtr100": 1.3144101323603126
+    },
+    "independently_checked_outputs": 30,
+    "full_panel_complete": false
+  },
+  "in_progress": [],
+  "matched_guarded_history": {
+    "record": "complete_guarded_history/checked-summary.json",
+    "valid_fast_and_reference_outputs": 120,
+    "geomean_ratio": 1.3209002348871055,
+    "maximum_ratio": 1.592795650088463,
+    "all_generating_topologies_recovered": true,
+    "goal_met": false,
+    "standard_route_rerun": false
+  },
+  "vector_pruning": {
+    "integrated": true,
+    "record": "simd_pruning/complete-summary.json",
+    "complete_search_outputs": 24,
+    "score_spread": 0.0,
+    "all_topologies_unchanged": true,
+    "integration_tests_passed": 267,
+    "full_regression_rerun_pending": false
+  },
+  "mixture_reuse": {
+    "integrated": true,
+    "record": "mixture_reuse/results/summary.json",
+    "complete_search_outputs": 30,
+    "independent_rescore": true,
+    "gtr_runtime_saving_range": [
+      0.119877,
+      0.136699
+    ]
+  },
+  "matched_vector_mixture": {
+    "record": "complete_vector_mixture",
+    "timing_panel_complete": true,
+    "geomean_ratio": 1.1344433940180558,
+    "maximum_ratio": 1.4536359159905903,
+    "measured_runs": 120,
+    "failures": 0,
+    "goal_met": true,
+    "remaining": null
+  },
+  "acceptance_record": "parity-acceptance.json",
+  "hky_followup": {
+    "status": "complete; paused at user request",
+    "record": "hky_index_mapping/README.md",
+    "retained": "one-to-one edge mapping",
+    "measured_outputs": 52,
+    "exact_tree_model_and_score": true,
+    "public_docs_changed": false
+  },
+  "prior_practical_parity_goal_met": true,
+  "current_objective": "Final refinement toward parity or better accuracy and speed compared to phangorn.",
+  "current_goal_status": "paused at user request after completing HKY checks; extended primary panel saved incomplete",
+  "site_vector_followup": {
+    "record": "site_vector_integration/README.md",
+    "integrated": true,
+    "measured_outputs": 75,
+    "exact_tree_model_and_score": true,
+    "focused_tests_passed": 81,
+    "broad_regressions": "passed",
+    "public_docs_changed": false
+  },
+  "zero_aware_followup": {
+    "record": "zero_aware_local/README.md",
+    "integrated": false,
+    "tests_passed": 39,
+    "reason": "No measured benefit; historical cache-dependent timing is not acceptance evidence."
+  },
+  "final_pass": {
+    "record": "final_pass/README.md",
+    "summary": "final_pass/pause-summary.json",
+    "independently_checked_outputs": 101,
+    "complete_cases": 10,
+    "completed_cases_quality_not_worse": true,
+    "primary_panel_complete": false,
+    "hky_ratio_range": [
+      1.0298837603745992,
+      1.3824502392813112
+    ],
+    "pending_primary_cases": [
+      "gtr-500-17",
+      "gtr-500-29"
+    ],
+    "paused_at_user_request": true
+  }
+}

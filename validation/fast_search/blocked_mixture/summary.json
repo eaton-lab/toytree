@@ -1,0 +1,18 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "original": 14.842463159002364,
+    "blocked": 14.499701056978665,
+    "reduction_percent": 2.309334362846671,
+    "all_complete": true,
+    "rf_zero": true
+  },
+  {
+    "dataset": "gtr-300-17",
+    "original": 48.63918460899731,
+    "blocked": 46.32450979598798,
+    "reduction_percent": 4.758868454758513,
+    "all_complete": true,
+    "rf_zero": true
+  }
+]

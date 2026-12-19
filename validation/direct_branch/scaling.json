@@ -1,0 +1,227 @@
+[
+  {
+    "size": 30,
+    "mode": "current",
+    "rep": 0,
+    "seconds": 0.3428879749844782,
+    "report": {
+      "score": -44431.749653833554,
+      "verified": true
+    }
+  },
+  {
+    "size": 30,
+    "mode": "direct",
+    "rep": 0,
+    "seconds": 0.21410422603366897,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 7,
+      "evaluations": 2173,
+      "violation": 1.1451948186786965e-06,
+      "score": -44431.749653834086,
+      "messages": 689
+    }
+  },
+  {
+    "size": 30,
+    "mode": "direct",
+    "rep": 1,
+    "seconds": 0.21426742000039667,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 7,
+      "evaluations": 2173,
+      "violation": 1.1451948186786965e-06,
+      "score": -44431.749653834086,
+      "messages": 689
+    }
+  },
+  {
+    "size": 30,
+    "mode": "current",
+    "rep": 1,
+    "seconds": 0.34374536998802796,
+    "report": {
+      "score": -44431.749653833554,
+      "verified": true
+    }
+  },
+  {
+    "size": 30,
+    "mode": "current",
+    "rep": 2,
+    "seconds": 0.33999232400674373,
+    "report": {
+      "score": -44431.749653833554,
+      "verified": true
+    }
+  },
+  {
+    "size": 30,
+    "mode": "direct",
+    "rep": 2,
+    "seconds": 0.21746040001744404,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 7,
+      "evaluations": 2173,
+      "violation": 1.1451948186786965e-06,
+      "score": -44431.749653834086,
+      "messages": 689
+    }
+  },
+  {
+    "size": 100,
+    "mode": "current",
+    "rep": 0,
+    "seconds": 2.067856263020076,
+    "report": {
+      "score": -129728.18921932802,
+      "verified": true
+    }
+  },
+  {
+    "size": 100,
+    "mode": "direct",
+    "rep": 0,
+    "seconds": 0.9740609109867364,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 8,
+      "evaluations": 12373,
+      "violation": 5.512299269670784e-06,
+      "score": -129728.18921933693,
+      "messages": 2708
+    }
+  },
+  {
+    "size": 100,
+    "mode": "direct",
+    "rep": 1,
+    "seconds": 0.9706788240000606,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 8,
+      "evaluations": 12373,
+      "violation": 5.512299269670784e-06,
+      "score": -129728.18921933693,
+      "messages": 2708
+    }
+  },
+  {
+    "size": 100,
+    "mode": "current",
+    "rep": 1,
+    "seconds": 2.096716957981698,
+    "report": {
+      "score": -129728.18921932802,
+      "verified": true
+    }
+  },
+  {
+    "size": 100,
+    "mode": "current",
+    "rep": 2,
+    "seconds": 2.081688584003132,
+    "report": {
+      "score": -129728.18921932802,
+      "verified": true
+    }
+  },
+  {
+    "size": 100,
+    "mode": "direct",
+    "rep": 2,
+    "seconds": 0.986611392989289,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 8,
+      "evaluations": 12373,
+      "violation": 5.512299269670784e-06,
+      "score": -129728.18921933693,
+      "messages": 2708
+    }
+  },
+  {
+    "size": 300,
+    "mode": "current",
+    "rep": 0,
+    "seconds": 37.49894920701627,
+    "report": {
+      "score": -419756.715723746,
+      "verified": true
+    }
+  },
+  {
+    "size": 300,
+    "mode": "direct",
+    "rep": 0,
+    "seconds": 5.022800299979281,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 9,
+      "evaluations": 54614,
+      "violation": 9.677903588331093e-06,
+      "score": -419756.71572381153,
+      "messages": 9135
+    }
+  },
+  {
+    "size": 300,
+    "mode": "direct",
+    "rep": 1,
+    "seconds": 5.142332492978312,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 9,
+      "evaluations": 54614,
+      "violation": 9.677903588331093e-06,
+      "score": -419756.71572381153,
+      "messages": 9135
+    }
+  },
+  {
+    "size": 300,
+    "mode": "current",
+    "rep": 1,
+    "seconds": 37.6615900460165,
+    "report": {
+      "score": -419756.715723746,
+      "verified": true
+    }
+  },
+  {
+    "size": 300,
+    "mode": "current",
+    "rep": 2,
+    "seconds": 37.47447147598723,
+    "report": {
+      "score": -419756.715723746,
+      "verified": true
+    }
+  },
+  {
+    "size": 300,
+    "mode": "direct",
+    "rep": 2,
+    "seconds": 4.985612293006852,
+    "report": {
+      "converged": true,
+      "verified": true,
+      "sweeps": 9,
+      "evaluations": 54614,
+      "violation": 9.677903588331093e-06,
+      "score": -419756.71572381153,
+      "messages": 9135
+    }
+  }
+]

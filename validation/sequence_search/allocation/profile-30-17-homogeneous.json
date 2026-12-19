@@ -1,0 +1,593 @@
+{
+  "taxa": 30,
+  "sites": 200,
+  "mixture": "homogeneous",
+  "score": -5509.1173564957835,
+  "solver": {
+    "success": true,
+    "method": "L-BFGS-B",
+    "iterations": 41,
+    "evaluations": 45,
+    "total_likelihood_evaluations": 240,
+    "failed_starts": [],
+    "attempted_starts": 1,
+    "projected_gradient": 3.2853391797316167e-07,
+    "optimality_tolerance": 1e-05,
+    "max_length": 10.0,
+    "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+  },
+  "seconds": 0.9465258470154367,
+  "warnings": [],
+  "functions": [
+    {
+      "file": "sequence_tree.py",
+      "line": 352,
+      "name": "fit_sequence_tree",
+      "calls": 1,
+      "self_seconds": 0.001936931,
+      "cumulative_seconds": 0.9463823570000001
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 512,
+      "name": "objective",
+      "calls": 239,
+      "self_seconds": 0.008741267,
+      "cumulative_seconds": 0.92257792
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 156,
+      "name": "evaluate",
+      "calls": 240,
+      "self_seconds": 0.0007300140000000001,
+      "cumulative_seconds": 0.887569865
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 200,
+      "name": "_evaluate_category",
+      "calls": 240,
+      "self_seconds": 0.236372468,
+      "cumulative_seconds": 0.8868398510000001
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 65,
+      "name": "_normalized",
+      "calls": 20212,
+      "self_seconds": 0.162939506,
+      "cumulative_seconds": 0.42344603000000003
+    },
+    {
+      "file": "_minimize.py",
+      "line": 53,
+      "name": "minimize",
+      "calls": 1,
+      "self_seconds": 8.5659e-05,
+      "cumulative_seconds": 0.39193201
+    },
+    {
+      "file": "_lbfgsb_py.py",
+      "line": 250,
+      "name": "_minimize_lbfgsb",
+      "calls": 1,
+      "self_seconds": 0.002410272,
+      "cumulative_seconds": 0.391497666
+    },
+    {
+      "file": "_differentiable_functions.py",
+      "line": 292,
+      "name": "_update_fun",
+      "calls": 46,
+      "self_seconds": 9.7217e-05,
+      "cumulative_seconds": 0.38495736
+    },
+    {
+      "file": "_optimize.py",
+      "line": 70,
+      "name": "_compute_if_needed",
+      "calls": 90,
+      "self_seconds": 0.0006169000000000001,
+      "cumulative_seconds": 0.38495631700000005
+    },
+    {
+      "file": "_differentiable_functions.py",
+      "line": 15,
+      "name": "wrapped",
+      "calls": 45,
+      "self_seconds": 0.000290572,
+      "cumulative_seconds": 0.38486014300000004
+    },
+    {
+      "file": "_optimize.py",
+      "line": 77,
+      "name": "__call__",
+      "calls": 45,
+      "self_seconds": 9.440800000000001e-05,
+      "cumulative_seconds": 0.38436796500000003
+    },
+    {
+      "file": "_differentiable_functions.py",
+      "line": 340,
+      "name": "fun_and_grad",
+      "calls": 45,
+      "self_seconds": 0.000264457,
+      "cumulative_seconds": 0.379805119
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "calls": 27381,
+      "self_seconds": 0.26828712800000004,
+      "cumulative_seconds": 0.26828712800000004
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'max' of 'numpy.ndarray' objects>",
+      "calls": 20223,
+      "self_seconds": 0.014080120000000002,
+      "cumulative_seconds": 0.25734122400000004
+    },
+    {
+      "file": "_methods.py",
+      "line": 39,
+      "name": "_amax",
+      "calls": 20223,
+      "self_seconds": 0.007445895,
+      "cumulative_seconds": 0.243261104
+    },
+    {
+      "file": "_ufunc_config.py",
+      "line": 33,
+      "name": "seterr",
+      "calls": 28804,
+      "self_seconds": 0.033821923000000004,
+      "cumulative_seconds": 0.07111105300000001
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 107,
+      "name": "_transitions",
+      "calls": 240,
+      "self_seconds": 0.019139946,
+      "cumulative_seconds": 0.06117080900000001
+    },
+    {
+      "file": "_ufunc_config.py",
+      "line": 430,
+      "name": "__enter__",
+      "calls": 14402,
+      "self_seconds": 0.009679078,
+      "cumulative_seconds": 0.046744469000000004
+    },
+    {
+      "file": "_ufunc_config.py",
+      "line": 435,
+      "name": "__exit__",
+      "calls": 14402,
+      "self_seconds": 0.010039865,
+      "cumulative_seconds": 0.044085527
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 2177,
+      "name": "sum",
+      "calls": 5244,
+      "self_seconds": 0.006259167,
+      "cumulative_seconds": 0.040820709000000004
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 71,
+      "name": "_wrapreduction",
+      "calls": 6067,
+      "self_seconds": 0.008822382,
+      "cumulative_seconds": 0.039041014000000006
+    },
+    {
+      "file": "numeric.py",
+      "line": 136,
+      "name": "ones",
+      "calls": 9298,
+      "self_seconds": 0.022891484,
+      "cumulative_seconds": 0.029714448
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 506,
+      "name": "expand",
+      "calls": 240,
+      "self_seconds": 0.028130192000000002,
+      "cumulative_seconds": 0.028388705
+    },
+    {
+      "file": "_ufunc_config.py",
+      "line": 132,
+      "name": "geterr",
+      "calls": 28804,
+      "self_seconds": 0.020317021,
+      "cumulative_seconds": 0.023639568000000003
+    },
+    {
+      "file": "numeric.py",
+      "line": 2170,
+      "name": "allclose",
+      "calls": 240,
+      "self_seconds": 0.001014165,
+      "cumulative_seconds": 0.019830164
+    },
+    {
+      "file": "numeric.py",
+      "line": 2249,
+      "name": "isclose",
+      "calls": 241,
+      "self_seconds": 0.00326735,
+      "cumulative_seconds": 0.017430729000000002
+    },
+    {
+      "file": "arraysetops.py",
+      "line": 138,
+      "name": "unique",
+      "calls": 241,
+      "self_seconds": 0.000767994,
+      "cumulative_seconds": 0.012521686
+    },
+    {
+      "file": "arraysetops.py",
+      "line": 323,
+      "name": "_unique1d",
+      "calls": 241,
+      "self_seconds": 0.005812752,
+      "cumulative_seconds": 0.011364353
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<built-in method numpy.seterrobj>",
+      "calls": 28804,
+      "self_seconds": 0.009559695,
+      "cumulative_seconds": 0.009559695
+    },
+    {
+      "file": "numeric.py",
+      "line": 2330,
+      "name": "within_tol",
+      "calls": 241,
+      "self_seconds": 0.00303455,
+      "cumulative_seconds": 0.008909004
+    },
+    {
+      "file": "_optimize.py",
+      "line": 200,
+      "name": "_prepare_scalar_function",
+      "calls": 1,
+      "self_seconds": 1.2318000000000001e-05,
+      "cumulative_seconds": 0.008694945
+    },
+    {
+      "file": "_differentiable_functions.py",
+      "line": 165,
+      "name": "__init__",
+      "calls": 1,
+      "self_seconds": 4.0756e-05,
+      "cumulative_seconds": 0.008682379
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<built-in method numpy.geterrobj>",
+      "calls": 57608,
+      "self_seconds": 0.007412414000000001,
+      "cumulative_seconds": 0.007412414000000001
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 2421,
+      "name": "all",
+      "calls": 815,
+      "self_seconds": 0.0011547530000000001,
+      "cumulative_seconds": 0.006554058000000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<built-in method numpy.empty>",
+      "calls": 9832,
+      "self_seconds": 0.005777597000000001,
+      "cumulative_seconds": 0.005777597000000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'sum' of 'numpy.ndarray' objects>",
+      "calls": 485,
+      "self_seconds": 0.000512284,
+      "cumulative_seconds": 0.003217207
+    },
+    {
+      "file": "multiarray.py",
+      "line": 346,
+      "name": "where",
+      "calls": 20212,
+      "self_seconds": 0.003213085,
+      "cumulative_seconds": 0.003213085
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 2512,
+      "name": "cumsum",
+      "calls": 241,
+      "self_seconds": 0.000387922,
+      "cumulative_seconds": 0.0031549900000000003
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 53,
+      "name": "_wrapfunc",
+      "calls": 249,
+      "self_seconds": 0.00034948300000000004,
+      "cumulative_seconds": 0.0028283170000000003
+    },
+    {
+      "file": "_methods.py",
+      "line": 47,
+      "name": "_sum",
+      "calls": 485,
+      "self_seconds": 0.000257823,
+      "cumulative_seconds": 0.002704923
+    },
+    {
+      "file": "_sequence_parameters.py",
+      "line": 198,
+      "name": "table",
+      "calls": 1,
+      "self_seconds": 7.1424e-05,
+      "cumulative_seconds": 0.0024853510000000002
+    },
+    {
+      "file": "_ufunc_config.py",
+      "line": 426,
+      "name": "__init__",
+      "calls": 14402,
+      "self_seconds": 0.002467026,
+      "cumulative_seconds": 0.002467026
+    },
+    {
+      "file": "_methods.py",
+      "line": 61,
+      "name": "_all",
+      "calls": 584,
+      "self_seconds": 0.000360932,
+      "cumulative_seconds": 0.002421777
+    },
+    {
+      "file": "frame.py",
+      "line": 694,
+      "name": "__init__",
+      "calls": 2,
+      "self_seconds": 6.4874e-05,
+      "cumulative_seconds": 0.002420545
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 75,
+      "name": "__init__",
+      "calls": 1,
+      "self_seconds": 0.000332911,
+      "cumulative_seconds": 0.002259362
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'cumsum' of 'numpy.ndarray' objects>",
+      "calls": 241,
+      "self_seconds": 0.002232383,
+      "cumulative_seconds": 0.002232383
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<built-in method numpy.zeros>",
+      "calls": 2923,
+      "self_seconds": 0.002110527,
+      "cumulative_seconds": 0.002110527
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'all' of 'numpy.ndarray' objects>",
+      "calls": 342,
+      "self_seconds": 0.00045140100000000004,
+      "cumulative_seconds": 0.0020579170000000003
+    },
+    {
+      "file": "twodim_base.py",
+      "line": 158,
+      "name": "eye",
+      "calls": 240,
+      "self_seconds": 0.0013515360000000002,
+      "cumulative_seconds": 0.001837625
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<built-in method builtins.isinstance>",
+      "calls": 6679,
+      "self_seconds": 0.001348905,
+      "cumulative_seconds": 0.001611755
+    },
+    {
+      "file": "multiarray.py",
+      "line": 1080,
+      "name": "copyto",
+      "calls": 9330,
+      "self_seconds": 0.001585332,
+      "cumulative_seconds": 0.001585332
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'items' of 'dict' objects>",
+      "calls": 6135,
+      "self_seconds": 0.001575493,
+      "cumulative_seconds": 0.001575493
+    },
+    {
+      "file": "_differentiable_functions.py",
+      "line": 302,
+      "name": "_update_grad",
+      "calls": 46,
+      "self_seconds": 0.00011474,
+      "cumulative_seconds": 0.0015695070000000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'fill' of 'numpy.ndarray' objects>",
+      "calls": 240,
+      "self_seconds": 0.001499806,
+      "cumulative_seconds": 0.001499806
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'all' of 'numpy.generic' objects>",
+      "calls": 242,
+      "self_seconds": 0.000667288,
+      "cumulative_seconds": 0.001482549
+    },
+    {
+      "file": "frame.py",
+      "line": 5993,
+      "name": "set_index",
+      "calls": 2,
+      "self_seconds": 6.3249e-05,
+      "cumulative_seconds": 0.0014706930000000001
+    },
+    {
+      "file": "_differentiable_functions.py",
+      "line": 38,
+      "name": "wrapped",
+      "calls": 45,
+      "self_seconds": 0.000339672,
+      "cumulative_seconds": 0.001454767
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<method 'argsort' of 'numpy.ndarray' objects>",
+      "calls": 246,
+      "self_seconds": 0.001429333,
+      "cumulative_seconds": 0.001429333
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "name": "<built-in method builtins.next>",
+      "calls": 482,
+      "self_seconds": 0.0004913130000000001,
+      "cumulative_seconds": 0.001399753
+    },
+    {
+      "file": "construction.py",
+      "line": 96,
+      "name": "arrays_to_mgr",
+      "calls": 2,
+      "self_seconds": 1.8881e-05,
+      "cumulative_seconds": 0.001381337
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 24,
+      "name": "_validate_tree_model",
+      "calls": 1,
+      "self_seconds": 0.000116027,
+      "cumulative_seconds": 0.0008047210000000001
+    },
+    {
+      "file": "_minimize.py",
+      "line": 1038,
+      "name": "standardize_bounds",
+      "calls": 2,
+      "self_seconds": 1.2463e-05,
+      "cumulative_seconds": 0.000265766
+    },
+    {
+      "file": "_sequence_parameters.py",
+      "line": 154,
+      "name": "decode",
+      "calls": 240,
+      "self_seconds": 0.00012373400000000002,
+      "cumulative_seconds": 0.00012373400000000002
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 51,
+      "name": "<genexpr>",
+      "calls": 115,
+      "self_seconds": 6.8273e-05,
+      "cumulative_seconds": 0.000100835
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 41,
+      "name": "<genexpr>",
+      "calls": 59,
+      "self_seconds": 6.9132e-05,
+      "cumulative_seconds": 8.1044e-05
+    },
+    {
+      "file": "_minimize.py",
+      "line": 1022,
+      "name": "_validate_bounds",
+      "calls": 1,
+      "self_seconds": 1.1139000000000001e-05,
+      "cumulative_seconds": 3.7475e-05
+    },
+    {
+      "file": "_sequence_parameters.py",
+      "line": 23,
+      "name": "__init__",
+      "calls": 1,
+      "self_seconds": 2.2459000000000003e-05,
+      "cumulative_seconds": 3.0201e-05
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 94,
+      "name": "<genexpr>",
+      "calls": 115,
+      "self_seconds": 2.1040000000000002e-05,
+      "cumulative_seconds": 2.7607000000000002e-05
+    },
+    {
+      "file": "sequence_tree.py",
+      "line": 32,
+      "name": "<genexpr>",
+      "calls": 31,
+      "self_seconds": 1.5501e-05,
+      "cumulative_seconds": 2.2169e-05
+    },
+    {
+      "file": "_minimize.py",
+      "line": 1051,
+      "name": "standardize_constraints",
+      "calls": 1,
+      "self_seconds": 4.322e-06,
+      "cumulative_seconds": 5.698e-06
+    },
+    {
+      "file": "_sequence_parameters.py",
+      "line": 37,
+      "name": "<genexpr>",
+      "calls": 1,
+      "self_seconds": 4.42e-07,
+      "cumulative_seconds": 4.42e-07
+    }
+  ],
+  "peak_rss_kib": 130244,
+  "process_seconds": 1.821480287995655
+}

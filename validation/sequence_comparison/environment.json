@@ -1,0 +1,20 @@
+{
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "/home/deren/Documents/tools/toytree/validation/sequence_comparison/summarize.py": "a6ab26fd89f334346c367f9cf639b9e585f4547899eb1eb482867ffb6a2d0241",
+    "/home/deren/Documents/tools/toytree/validation/sequence_comparison/benchmark.py": "102d01148ae4a231896bb3ea6b085c6dd6c13f3af40c3a6a3dc3647ae3884d63",
+    "/home/deren/Documents/tools/toytree/validation/sequence_comparison/study.py": "6f990da012dadb71be7fdb9bfd63690d1eb78982cdf59fdf8df7eb32145aff04",
+    "/home/deren/Documents/tools/toytree/validation/sequence_comparison/generate_references.py": "74274db9b1f1bb0764030d082ecd615b586a5493c47abb4c5c005ffd4556e4c1",
+    "/home/deren/Documents/tools/toytree/validation/sequence_comparison/reference.R": "93bfba5a0e008237466d7145e1d0922c6f1e53006c5e64008d2f5f0624654c23",
+    "toytree/infer/src/sequence_comparison.py": "9897c6ca0436574cf75363ebc8695d137ccc2e7cb8724c79184e0a66295c7a60",
+    "tests/infer/test_sequence_comparison.py": "e4773a3064fca01ccdc7a85c7a9783514728cbbc2667990420302d8e85d1c553"
+  }
+}

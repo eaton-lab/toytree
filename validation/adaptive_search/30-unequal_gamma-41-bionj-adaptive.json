@@ -1,0 +1,66 @@
+{
+  "score": -3325.1892326026286,
+  "topology": "ac389212c5b62c7fe80686b7367a49a1",
+  "tree": "((r1:0.092724699411973435,(r5:0.12410474629118119,(((r9:0.054452260006162469,(r8:0.01029313958671898,r7:0.027946042048411678):0):0.003677670942864396,(r13:0.092163173952616806,(r12:0.020503413104695292,r11:0.035868222011355824):0.0051886958717986828):0.010249557282041369):0.010037503760343097,(r0:0.017270636109647963,(r4:0.0046784097247693163,r3:0.02778642757501662):0.0092825016165434607):0):0):0):0.024559442865741528,(((r21:0.068146454548674795,r18:0.19754328738679916):0.01305205679272981,(r20:0.022376359965543983,r19:0.034191473179045209):0):0.012156291226579198,(r17:0.095028282125224808,(r16:0.017003780859488903,r15:0.052646728801573818):0):0.012698613295689153):0.0053417768704443827,(((r28:0.010472401104309094,r27:0.04300196233707216):0.0067587914867520277,(r24:0.013936063117470839,r23:0.028588506645159582):0.013787415623300702):0,(r29:0.13995752168328032,((r10:0.21559164826376406,(r26:0.21850569347338789,(r6:0.33536393278177229,(r14:0.30544114028146391,r2:0.22429432570610688):0):0.034345353298736662):0.0069596755876729505):0.019712379905942854,(r25:0.13416767258722423,r22:0.24375162374180601):0.021121564262372574):0):0):0.006921056214722783);",
+  "rf": 0.7777777777777778,
+  "proposals": 180,
+  "full_refits": 6,
+  "proposal_limit": 180,
+  "refit_limit": 40,
+  "chunks": [
+    {
+      "attempt": 0,
+      "start": 0,
+      "kind": "initial",
+      "initial_topology": "0b91ec262a055d4031a1f24bfa3e0be0",
+      "duplicate": false,
+      "walk": [],
+      "proposal_limit": 60,
+      "refit_limit": 13,
+      "proposals": 60,
+      "full_refits": 3,
+      "accepted": true,
+      "search_complete": false,
+      "log_likelihood": -3329.243704699024,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "budget_scope": "attempt",
+      "best_log_likelihood": -3329.243704699024,
+      "continue_eligible": true
+    },
+    {
+      "attempt": 1,
+      "start": 0,
+      "kind": "continuation",
+      "initial_topology": "71f95a0ea0570bebe841b7be9d072c1a",
+      "duplicate": false,
+      "walk": [],
+      "proposal_limit": 120,
+      "refit_limit": 26,
+      "proposals": 120,
+      "full_refits": 3,
+      "accepted": true,
+      "search_complete": false,
+      "log_likelihood": -3325.1892326026286,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "budget_scope": "total",
+      "best_log_likelihood": -3325.1892326026286,
+      "continue_eligible": true
+    }
+  ],
+  "stop": "max_evaluations",
+  "best_stop": "max_evaluations",
+  "neighborhood_verified": false,
+  "config": {
+    "n": 30,
+    "scenario": "unequal_gamma",
+    "seed": 41,
+    "start": "bionj",
+    "strategy": "adaptive"
+  },
+  "seconds": 13.614642065018415,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6"
+  ]
+}

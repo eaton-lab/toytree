@@ -1,0 +1,114 @@
+{
+  "status": "returned",
+  "score": -26715.08914858013,
+  "rescored": -26715.08914858013,
+  "tree": "((GuineaPig:0.094812067770515263,(Vole:0.094410535974043239,(Possum:0.084524591281703074,Platypus:0.13091813834982358):0.044210828312958354):0.016402561087637612):0.013585680438803318,(Pika:0.084419509300931408,(Cebus:0.07319978378783977,Human:0.073937041586250765):0.040249038516112445):0.012509051182052059,((Aardvark:0.076379044018455786,Armadillo:0.092539707225655826):0.018705249038386242,(LongTBat:0.098407695526061698,((((Pig:0.047871904351268847,(Cow:0.053360965531486622,(SpermWhale:0.036960091902961616,FinWhale:0.031123057443292069):0.033635513682249381):0.01287856000050192):0.013129612687127569,(Donkey:0.04129757534914142,RyFlyFox:0.060615259285227617):0.011826429634578146):0.01085223801906382,(GraySeal:0.0066593257143481507,HarbSeal:0.0031202419674014287):0.056512244515917041):0.0065057610810009868,(Gymnure:0.10679389734945566,Shrew:0.049647833678281253):0.015665070690961635):0.0087518640876171738):0.0083079225092785123):0.011739730821440643);",
+  "topology_id": "a3b0e93dd783a3875310acfd5cf0b7af",
+  "frequencies": [
+    0.3214742873877161,
+    0.23145098366383798,
+    0.17318987685868295,
+    0.27388485208976304
+  ],
+  "exchangeabilities": [
+    1.0,
+    5.07819292435248,
+    1.0,
+    1.0,
+    5.07819292435248,
+    1.0
+  ],
+  "complete": true,
+  "stop": "coordinate_stall",
+  "neighborhood_verified": true,
+  "joint_neighborhood_verified": false,
+  "proposals": 306,
+  "full_refits": 80,
+  "errors": [],
+  "history": [
+    {
+      "cycle": 0,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -26793.330908528133,
+      "best_log_likelihood": -26793.330908528133,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "topology",
+      "accepted": true,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -26715.210461424456,
+      "best_log_likelihood": -26715.210461424456,
+      "proposals": 272,
+      "full_refits": 42,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -26715.08914858013,
+      "best_log_likelihood": -26715.08914858013,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "topology",
+      "accepted": false,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -26715.08914858,
+      "best_log_likelihood": -26715.08914858013,
+      "proposals": 34,
+      "full_refits": 35,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "parameters",
+      "accepted": false,
+      "status": "fitted",
+      "log_likelihood": -26715.089148579984,
+      "best_log_likelihood": -26715.08914858013,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    }
+  ],
+  "case": [
+    "laurasiatherian",
+    "71",
+    "large"
+  ],
+  "seconds": 204.44845151196932,
+  "options": {
+    "max_evaluations": 1000,
+    "max_refits": 300,
+    "max_cycles": 10,
+    "max_rounds": 30,
+    "verify_neighbors": true,
+    "fit_parameters": [
+      "kappa",
+      "base_frequencies"
+    ],
+    "full": true
+  },
+  "start_tree": "((Cebus:0.070720162052126972,Human:0.073084677743709345):0.022819331612209417,(Aardvark:0.073883203593906599,Armadillo:0.08961135276663236):0.0022116867893714007,((((Shrew:0.054870118970312055,(((Pig:0.048020430413495171,((SpermWhale:0.036179778751012449,FinWhale:0.031936718913614236):0.026022227539999644,Cow:0.050798388373184088):0.0015967317035923499):0.0060588625043881969,(Donkey:0.046633362127261796,RyFlyFox:0.053503947984967687):0.0046263822584517592):0.0027020832551267978,(GraySeal:0.0063677730007592453,HarbSeal:0.0034476705230114678):0.053109888688775732):0.0011751286279881152):0.0020074878425348744,LongTBat:0.082788716739272586):0.0038891878268964785,Gymnure:0.094628040866173754):0.0014820888551178343,(((Vole:0.091071834280938013,GuineaPig:0.084648574501782703):0.0011636275608398869,(Possum:0.085290818847530647,Platypus:0.12003202681409871):0.026458625481828563):0.0038171692172844604,Pika:0.080914955360077645):0.0032403682926732363):0.0018309030356235246);",
+  "start_topology_id": "f756de883fd0790d8e32f2df9eb20b06",
+  "warnings": [],
+  "nseqs": 20,
+  "nsites": 3179,
+  "non_acgt_fraction": 0.0
+}

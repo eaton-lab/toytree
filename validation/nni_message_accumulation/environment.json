@@ -1,0 +1,21 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "threads": 1,
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/nni_message_accumulation/benchmark.py": "83caa9ef956055ab145304512642628d9003f3ec3a50f43ff0c7c17f165963c2",
+    "/home/deren/Documents/tools/toytree/validation/nni_message_accumulation/final_benchmark.py": "d8b1965c1cec4ef5b38cde6d59baa14b1a46555a5c3e1c422524bacc5b093595",
+    "/home/deren/Documents/tools/toytree/validation/nni_message_accumulation/check.py": "9cbdcf9b5006309c55eef7e08e0955c9430f76b39295ad0390d332d655eec63d",
+    "/home/deren/Documents/tools/toytree/validation/nni_message_accumulation/reference.py": "eab05a1d6683ad25755fea74d1453ad1ececb6f89399f1dc4a9bcb560288b140",
+    "/home/deren/Documents/tools/toytree/validation/nni_message_accumulation/scaling.py": "3521fe526c24b19ad54b773025d26ed15469fe93aa842a66d062b592d19bc86b",
+    "/home/deren/Documents/tools/toytree/validation/nni_message_accumulation/candidate.py": "082e855d6a395dc26c9e62c8e671ab83c443f46d1452017b309a83ee7a54c98c",
+    "toytree/infer/src/_sequence_nni.py": "9331ff23f0aa7a50aae1a4278422987e6ed4844f50de7977fb60700bd6835aaa",
+    "tests/infer/test_nni_message_accumulation.py": "6f226d7bef069a661929dd665c3dfb1e85020727411b7b467c6a125e47230cd5"
+  }
+}

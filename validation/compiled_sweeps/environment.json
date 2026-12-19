@@ -1,0 +1,32 @@
+{
+  "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "llvmlite": "0.44.0",
+    "toytree": "3.1.0.dev1"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "validation/compiled_sweeps/benchmark.py": "63cbd2f93e1259f19e7ae63508e2a1ad8fd4993f173f0497fdeb13c2dd235da6",
+    "validation/compiled_sweeps/check_fixed.py": "87141881afd2c598ec9e6653ba4f9b4be0a81f0e1cca9a9831fee54d662c7110",
+    "validation/compiled_sweeps/profile_search.py": "f0712d1c119e7b97122e33a991d710e994b5d8c40f1ba288c28e6f1e6aa0aa02",
+    "validation/compiled_sweeps/check.py": "b1919f57a48dd33d45d92c339980baa06a3bfe00012d282d5f19573cdbeb0197",
+    "validation/compiled_sweeps/repeat.py": "002956bbee4dc665407bfbb0da80ea3d38dd735ea299b037c23e87f193afc765",
+    "validation/compiled_sweeps/reference.py": "7070e1546125eed705712ce4d812e4ba1f1a35fd59ab97d0d057dd22e1febfd1",
+    "validation/compiled_sweeps/memory.py": "d85209679aa38640bbdfd02f9a797d92df1f7fd7052c4024c285ee00fef26e4e",
+    "validation/compiled_sweeps/fixed.py": "e929fec0d811ad85c33db04927ad4141456d7f93cb31336b9defca4a2fbe9923",
+    "validation/compiled_sweeps/large.py": "b1b3eeef435be8b5c198ec3b4f318bb437da43acfa30df3cb5e5546e00052739",
+    "toytree/infer/src/_sequence_coordinate.py": "160a2c0bf9995ff3f390ea2adcd8b396e55381b222af7920162f9828c8caa712",
+    "toytree/infer/src/_sequence_sweep.py": "1abaa7bcc109655fd7f1456478c9f60e3ff73a03ca7fd50efd64f10abdacd439",
+    "toytree/infer/src/_sequence_sweep_numba.py": "2ff471cae224c4255d0d3b0afe9ce3b2944d8c77209ea80ae88bd9d193eca64c",
+    "toytree/infer/src/_sequence_coordinate_numba.py": "9aac5702e1779e4effb0b7988937cee15e8586e326e309191c4f8817e92d71e0",
+    "tests/infer/test_compiled_sweep.py": "fa448d436b52420fdfff99a7cb840dc8c506273e13bf6deb9ac68aad42f2f64e"
+  }
+}

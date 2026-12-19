@@ -1,0 +1,23 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "numba": "0.61.0",
+  "cpu": "x86_64",
+  "load": [
+    2.0537109375,
+    1.81982421875,
+    6.85302734375
+  ],
+  "source_hashes": {
+    "/home/deren/Documents/tools/toytree/validation/compiled_likelihood/kernels.py": "616063c5ec14a0a8a06ec9c6779307944f9c0429e78a81938825ec9ab57543c1",
+    "/home/deren/Documents/tools/toytree/validation/compiled_likelihood/adapters.py": "4810d6481ab96ea70bc7145452279dd3f98f3264b750f85cba789e2d287c3271",
+    "toytree/infer/src/sequence_tree.py": "0428a87e6ffba6850af1e88c512857ab43c9ca49350b973185a9a81bc0d09d26",
+    "toytree/infer/src/_sequence_nni.py": "12112e3037ee656b19d11e1ffa4f28005fc145a04a748cab4721e31e9395d7c3"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "original": 2.004135266994126,
+    "combined": 1.8760663120192476,
+    "reduction_percent": 6.3902350846288485,
+    "score_range": 2.6193447411060333e-10,
+    "complete": true,
+    "refits": {
+      "original": [
+        3
+      ],
+      "combined": [
+        2
+      ]
+    }
+  },
+  {
+    "dataset": "hky85-500-17",
+    "original": 13.351933499041479,
+    "combined": 13.01733071403578,
+    "reduction_percent": 2.5060249515901245,
+    "score_range": 1.862645149230957e-09,
+    "complete": true,
+    "refits": {
+      "original": [
+        3
+      ],
+      "combined": [
+        2
+      ]
+    }
+  },
+  {
+    "dataset": "gtr-100-17",
+    "original": 12.390511673002038,
+    "combined": 11.46386465098476,
+    "reduction_percent": 7.478682450510654,
+    "score_range": 2.9103830456733704e-11,
+    "complete": true,
+    "refits": {
+      "original": [
+        3
+      ],
+      "combined": [
+        2
+      ]
+    }
+  }
+]

@@ -1,0 +1,341 @@
+{
+  "date": "2026-12-07",
+  "source_commit": "3b9650673b0161d048542ad843b7e311b6d928de",
+  "version": "4.0.0.dev1",
+  "scope": "Core and export dependency readiness; broad Numba/PyTorch/Pyro execution deferred after user clarification.",
+  "environment": {
+    "python": "3.12.4",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "toyplot": "2.1.0",
+      "cairosvg": "2.9.1",
+      "cairocffi": "1.7.1",
+      "Pillow": "13.0.0",
+      "pytest": "9.2.0",
+      "toytree": "4.0.0.dev1"
+    },
+    "absent": [
+      "numba",
+      "torch",
+      "pyro"
+    ]
+  },
+  "runs": {
+    "install-cpu-network": {
+      "command": [
+        "/tmp/toytree-optional-20261207/env/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "torch",
+        "--index-url",
+        "https://download.pytorch.org/whl/cpu"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207/candidate",
+      "exit_code": 0,
+      "elapsed_seconds": 50.46,
+      "minimum_system_available_mib": 12179.52,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 149.9
+    },
+    "install-extras": {
+      "command": [
+        "/tmp/toytree-optional-20261207/env/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        ".[test,acceleration,bayesian,export]",
+        "build",
+        "twine",
+        "pillow"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207/candidate",
+      "exit_code": 0,
+      "elapsed_seconds": 68.54,
+      "minimum_system_available_mib": 11802.22,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 206.62
+    },
+    "build-distributions": {
+      "command": [
+        "/tmp/toytree-optional-20261207/env/bin/python",
+        "-m",
+        "build",
+        "--no-isolation",
+        "--outdir",
+        "/tmp/toytree-optional-20261207/dist"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207/candidate",
+      "exit_code": 0,
+      "elapsed_seconds": 6.0,
+      "minimum_system_available_mib": 12429.31,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 63.47
+    },
+    "install-export-wheel": {
+      "command": [
+        "/tmp/toytree-optional-20261207/export-env/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "/tmp/toytree-optional-20261207/dist/toytree-4.0.0.dev1-py3-none-any.whl[test,export]",
+        "pillow"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207",
+      "exit_code": 0,
+      "elapsed_seconds": 42.35,
+      "minimum_system_available_mib": 11963.59,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 179.71
+    },
+    "wheel-smoke": {
+      "command": [
+        "/tmp/toytree-optional-20261207/export-env/bin/python",
+        "-I",
+        "/tmp/toytree-optional-20261207/candidate/scripts/installed_smoke.py"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207",
+      "exit_code": 0,
+      "elapsed_seconds": 2.0,
+      "minimum_system_available_mib": 12511.03,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 0.67
+    },
+    "export-tests": {
+      "command": [
+        "/tmp/toytree-optional-20261207/export-env/bin/python",
+        "-m",
+        "pytest",
+        "tests/io/test_save.py",
+        "tests/io/test_save_integration.py",
+        "tests/drawing/test_annotate_keys.py",
+        "-q",
+        "--tb=short",
+        "--durations=10",
+        "--junitxml=/tmp/toytree-optional-20261207/export-tests.xml"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207/candidate",
+      "exit_code": 0,
+      "elapsed_seconds": 38.02,
+      "minimum_system_available_mib": 12414.93,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 170.92,
+      "junit": {
+        "tests": 236,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 236
+      }
+    },
+    "core-regressions": {
+      "command": [
+        "/tmp/toytree-optional-20261207/export-env/bin/python",
+        "-m",
+        "pytest",
+        "tests/core",
+        "tests/data",
+        "tests/io",
+        "tests/mod",
+        "tests/rtree",
+        "tests/distance",
+        "tests/drawing",
+        "tests/style",
+        "tests/color",
+        "tests/network",
+        "--ignore=tests/io/test_save.py",
+        "--ignore=tests/io/test_save_integration.py",
+        "--ignore=tests/drawing/test_annotate_keys.py",
+        "-q",
+        "--tb=short",
+        "--maxfail=10",
+        "--durations=12",
+        "--junitxml=/tmp/toytree-optional-20261207/core-regressions.xml"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207/candidate",
+      "exit_code": 0,
+      "elapsed_seconds": 144.06,
+      "minimum_system_available_mib": 11863.52,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 243.47,
+      "junit": {
+        "tests": 3732,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "passed": 3731
+      }
+    },
+    "sdist-wheel": {
+      "command": [
+        "/tmp/toytree-optional-20261207/env/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-build-isolation",
+        "--no-index",
+        "/tmp/toytree-optional-20261207/dist/toytree-4.0.0.dev1.tar.gz",
+        "--wheel-dir",
+        "/tmp/toytree-optional-20261207/sdist-wheel"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207/candidate",
+      "exit_code": 0,
+      "elapsed_seconds": 2.0,
+      "minimum_system_available_mib": 12563.53,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 0.54
+    },
+    "wheel-export-smoke": {
+      "command": [
+        "/tmp/toytree-optional-20261207/export-env/bin/python",
+        "-I",
+        "/tmp/toytree-optional-20261207/export_smoke.py",
+        "wheel-export"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207",
+      "exit_code": 0,
+      "elapsed_seconds": 2.0,
+      "minimum_system_available_mib": 12512.55,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 0.53
+    },
+    "git-artifact-check": {
+      "command": [
+        "/tmp/toytree-optional-20261207/export-env/bin/python",
+        "-m",
+        "pytest",
+        "tests/mod/test_pl_release_status.py::test_no_tracked_validation_artifact_exceeds_20_mib",
+        "-q",
+        "--junitxml=/tmp/toytree-optional-20261207/git-artifact-check.xml"
+      ],
+      "cwd": "/home/deren/Documents/tools/toytree",
+      "exit_code": 0,
+      "elapsed_seconds": 2.0,
+      "minimum_system_available_mib": 12511.72,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 0.75,
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1
+      }
+    },
+    "sdist-smoke": {
+      "command": [
+        "/tmp/toytree-optional-20261207/export-env/bin/python",
+        "-I",
+        "/tmp/toytree-optional-20261207/candidate/scripts/installed_smoke.py"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207",
+      "exit_code": 0,
+      "elapsed_seconds": 2.0,
+      "minimum_system_available_mib": 12569.52,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 0.66
+    },
+    "sdist-export-smoke": {
+      "command": [
+        "/tmp/toytree-optional-20261207/export-env/bin/python",
+        "-I",
+        "/tmp/toytree-optional-20261207/export_smoke.py",
+        "sdist-export"
+      ],
+      "cwd": "/tmp/toytree-optional-20261207",
+      "exit_code": 0,
+      "elapsed_seconds": 2.0,
+      "minimum_system_available_mib": 12491.07,
+      "memory_guard": null,
+      "sampled_peak_process_tree_rss_mib": 0.68
+    }
+  },
+  "total_passed": 3968,
+  "skip_disposition": "The one Git-index check skipped in the clean export passed separately in the checkout.",
+  "warnings": "One root-highlight warning and eight threshold-chain mixing warnings; no dependency compatibility warnings in the regression panel.",
+  "resource_policy": {
+    "serial_jobs": true,
+    "numerical_threads": 1,
+    "sampling_interval_seconds": 2,
+    "rss_limit_mib": 6144,
+    "minimum_available_mib": 4096,
+    "timeout_seconds": 5400,
+    "note": "RSS values are sampled process-tree totals, not exact maxima; short jobs can complete between samples."
+  },
+  "protected_files_unchanged": 344,
+  "remaining": [
+    "Exact 4.0.0a1 version/artifact validation",
+    "Hosted OS/Python matrix and release publication gates",
+    "Broad optional acceleration and Bayesian runtime validation (not required by the downstream use case)"
+  ],
+  "artifact_directory": "/home/deren/Documents/tools/toytree-recovery/2026-12-07-optional-validation",
+  "artifacts_sha256": {
+    "sdist-smoke-memory.jsonl": "bcd8caa23f56b578a747176f9d5a1ea9453245e6a708f1b339421a84db54db52",
+    "status-before.txt": "8beafcd6b50bcbe0b59d6adbbbecfb60e4489b3c64472ba7caa99dd4f91cf4df",
+    "wheel-export-smoke.json": "ab5f682d60d60b8eb99983761373f62e62146afcccb3062355b54108b5fb549d",
+    "install-sdist-wheel.log": "0e888c1299bbaf64b4e8a1ed43209ba5c9523fb96b922c403fce5a59b943655b",
+    "wheel-export-smoke.log": "fc282d6e8b937b5ffb38dcdb25f990f23593a06a76c8f8c9782efefbe6d75e93",
+    "sdist-export-smoke.log": "fc282d6e8b937b5ffb38dcdb25f990f23593a06a76c8f8c9782efefbe6d75e93",
+    "git-artifact-check.json": "36d36b5693ba311a0453e25b0bb6f3fa91c67577e4575034580a11d28a2a89f1",
+    "sdist-wheel.log": "dd1c044c257ac304c2b4fcf36ee64c7c37c4c9394dcaf0b01289718b8aae1e27",
+    "core-regressions.log": "bccb010a05481913daa32d576e0a530f9dfb1c89ed0fd092adee2cf4b8016a3f",
+    "install-extras.json": "52fe61885458685318fd254fb9f8526418a0711e016fa9d3315955535e2519e1",
+    "install-export-wheel-memory.jsonl": "f8362e42534af8e24f65e4c68bb0c61e9642f9a063421b18ca4eeddc457fcf07",
+    "install-cpu-network-memory.jsonl": "b6b3d4b1cb6479e408d2aff84d5fda3a6d746b032f4b7db0c4789713bf7ae020",
+    "build-distributions.log": "e1157fca4d89f3b67bb404e481a546b388962ff9af346fe8cf14191bdec658c8",
+    "install-export-wheel.log": "a8b0bd6d0f56b400725ce90779d997e41530dbbd667893d6a9e9d1874a44db1e",
+    "wheel-cli-help.txt": "90f0009890e4b20d74f8f83158953fe503495a8d905aaa8751215ab159d3acfb",
+    "core-regressions.xml": "c5476d4fa9d45e2ea6bbb1873a1da0526498d1d1f0967dab1fc3db8b82480a88",
+    "sdist-export-smoke.json": "aeef260c1f080579700a489c151584c1808ad982bec7d22e03903a1a451e39a3",
+    "git-artifact-check.xml": "cd87cb2c34c55a1dc1dc461a4fac220b982297f29c25378e1e4efb8fef5cc0bd",
+    "wheel-smoke.log": "b4349dea0cbdb0354761ea37c1793359f331e2974a60fe4e9e2118a7eb8efce6",
+    "export_smoke.py": "b4a81e000ff270244bb1588cd016053907b9a2719d30365961ca714a2e4f556e",
+    "sdist-wheel-memory.jsonl": "3a4dd8467733dec9fa94784cee719e13a6d8caa21914bef95b06baa0e45506cd",
+    "install-cpu.log": "ccc51c94fa5bacc4b251d75720ee5bbdd335fcabb47f5d514ba8be4595a4c11d",
+    "sdist-wheel.json": "4ac6590a05067d1ac4fd54ab53a1655236512775b4b54d74df77489de7096a26",
+    "sdist-cli-help.txt": "90f0009890e4b20d74f8f83158953fe503495a8d905aaa8751215ab159d3acfb",
+    "sdist-export-smoke-memory.jsonl": "184b81fc6e6f31a3cb8155729f158a8921c3ff290677bb33ea9cad1719934a22",
+    "build-distributions.json": "f30baed26158cd52b742e02f2f94bb256f8fdf0a6c1232876c587b9b81120b59",
+    "git-artifact-check-memory.jsonl": "5c894cc30dbfe69ed5b7a4f75a1e633d3ab9eb06af13d746d0987e39aca15f48",
+    "monitor.py": "fb0aac8c2bdb6ebdff8460d5a198aef4879b0cc51b5a9862f6fae234df62b195",
+    "wheel-export-smoke-memory.jsonl": "1bd0e999e7842431104bdad417941620f1668fefce7a0dc9b411a128adc5ba24",
+    "core-regressions.json": "f18c3d9049331f4bfbbac0e69bf9dc273e6557d1f19a1b272dbbef14f9747263",
+    "install-cpu.json": "3a004889346b7c4dac58c148a2d4789b79c8a7bde7ef74fed5091431314855fd",
+    "install-extras.log": "04f96ab5e8f2b8cab2320aedb9a0c0054bb277877615e4e4faf68565daf1eb51",
+    "install-export-wheel.json": "0c6ff8c7a5440ebc230020f61d862f11388aa9b16f2e4791daefd0473edc0b70",
+    "wheel-smoke-memory.jsonl": "e2e03150ad72a453bcc7b2161e0598c0e06daf68137709c25eec88ec16f7ce8f",
+    "export-tests.xml": "3fc2f5ef1c9b998b2b2bd35a0c59a2d56029cacc9e659c1a7ff792468c097045",
+    "export-tests.log": "adc7f5c217ed7a1d3bead0c45618e728fccc69d6b5cce8041135adb86428fe8e",
+    "build-distributions-memory.jsonl": "6a9c749c401c386e857e5894bba10d376ff0ad8fe4a29dbccca54a9d42941eea",
+    "install-cpu-network.json": "9889565b73df61d1c8f6719c4343028fe07c9b9ea9c64fc6381d8ceb78231b17",
+    "export-tests.json": "3c376fd8ef09be9eda97d4302aa757e911189c7abda6c6a4f5163b8658eee0f7",
+    "export-tests-memory.jsonl": "cc07c6e57e9ce38f36405aba0686971337396d8f3e785e48f61dc204e4f4ae10",
+    "git-artifact-check.log": "59907462a8d5fd93406cdf4c7d1eb2f7b7a96664ae85c4ec202693d419cd019e",
+    "install-extras-memory.jsonl": "57b34c4277f6d3ae7c2f4ec429073ad20af7544b7c64b6ff8fd8c692cb16f93e",
+    "install-cpu-memory.jsonl": "e4b82726e03e2f4c409f0d3924caf85c7f1888763e71f398a2090e15521dc699",
+    "wheel-smoke.json": "66ec860354e4c2ac858a4cd5e957655887b8dfd19c753fc924bdb8236f1673bf",
+    "head.txt": "6512f31c2daa4bd7337a5f722f7659db2b3eff1a965be3dba3caf7e3a1d49d41",
+    "sdist-smoke.log": "b4349dea0cbdb0354761ea37c1793359f331e2974a60fe4e9e2118a7eb8efce6",
+    "core-regressions-memory.jsonl": "7cc69a9bb29b7cc7c42d964f85f40d3fad00588d735e75130cdace12cb3470d0",
+    "protected-before.json": "d4532a6c504afbf6230dea1440b529fcb2360d43bb09d0b979bc8cab3bedc186",
+    "install-cpu-network.log": "f1e6312138f1bda43ed93f7f5136d50348dc5e58dd8f465aa4bcb084d99de8e5",
+    "export-environment.json": "a2e8530eea8bd19ad198369d20bbfed0301d6a83ef0d65c9a2ba1dc657578fae",
+    "sdist-smoke.json": "e4c29e9b9ce72d3ff6daac3ba8a77ed1c7a9abe2e432a176e36d612d0eae83b9",
+    "dist/toytree-4.0.0.dev1-py3-none-any.whl": "997dbc073b091aee919d536f935dc3b38006334e269e07d188e109ebf73539f0",
+    "dist/toytree-4.0.0.dev1.tar.gz": "cc1f275e71e889994a64d6df35df3b6b0ead4aeeb5c51dafe1114d81f0c83043",
+    "sdist-wheel/toytree-4.0.0.dev1-py3-none-any.whl": "155e135283fe675af9bd7bf01f96e82259ea3527bf9c7e2fd8e76248c9f2e79e",
+    "wheel-export/tree.png": "afc5a6a004e71bd68e84d82fea488be16e730ae0fb13b02138c40984b2440895",
+    "wheel-export/tree.svg": "1d8dc2a92d777d71a2eb3daa19d7c72b14d29ad1367c755338dc21412319d2b0",
+    "wheel-export/tree.pdf": "02ec802b1e002fa04b46d9083c839ab4272fb0ace283b53af96c867a24853ca9",
+    "sdist-export/tree.png": "afc5a6a004e71bd68e84d82fea488be16e730ae0fb13b02138c40984b2440895",
+    "sdist-export/tree.svg": "b6f96da9ff278d48293958b7d7f49a9661ead179a9dea13cb634f3e9e8e134ab",
+    "sdist-export/tree.pdf": "9ce8487bfecc2fe4dd2ad5370a658aa540dc2b604e024a28d513661f3504a5b4"
+  }
+}

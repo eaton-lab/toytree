@@ -1,0 +1,4854 @@
+{
+  "config": {
+    "mode": "confirmation",
+    "ntips": 64,
+    "repetitions": 64,
+    "seed": 20260912,
+    "suites": [
+      "multivariate"
+    ]
+  },
+  "failed_tasks": [],
+  "git_commit": "21ec5c316e2d1a2dc149e01d03408d44292f9b20",
+  "kind": "empirical diagnostics; not exact correctness gates",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "ae9fb63a58465f5f04ff31fcde53d0b496104352c667e74b3e88efcbc942f953",
+    "toytree": "3.1.0.dev1"
+  },
+  "summaries": {
+    "multivariate/BM": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "multivariate_diagnostics": {
+        "by_correlation_truth": {
+          "0.0": {
+            "diffusion_relative_frobenius_mean": 0.20177558770041418,
+            "diffusion_relative_frobenius_median": 0.16530499683641925,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9086021505376344,
+                "dataset_mean_marginal_95_coverage": 0.931899641577061,
+                "joint_95_coverage": 0.9086021505376344,
+                "marginal_95_coverage": 0.9314516129032258,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.268437492043761
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9381720430107526,
+                "dataset_mean_marginal_95_coverage": 0.9454525089605733,
+                "joint_95_coverage": 0.9381720430107527,
+                "marginal_95_coverage": 0.9451612903225807,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.26000439438788947
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.3168934658004537
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "0.7": {
+            "diffusion_relative_frobenius_mean": 0.12511807765764868,
+            "diffusion_relative_frobenius_median": 0.11551485493660857,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9280913978494624,
+                "dataset_mean_marginal_95_coverage": 0.9593413978494625,
+                "joint_95_coverage": 0.9280913978494624,
+                "marginal_95_coverage": 0.957258064516129,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.24688834248919214
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.950268817204301,
+                "dataset_mean_marginal_95_coverage": 0.9643817204301076,
+                "joint_95_coverage": 0.9502688172043011,
+                "marginal_95_coverage": 0.9623655913978495,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.23624429703314717
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.3133930038989912
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_ntraits": {
+          "2": {
+            "diffusion_relative_frobenius_mean": 0.14814503177426563,
+            "diffusion_relative_frobenius_median": 0.14092327180460207,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.926747311827957,
+                "dataset_mean_marginal_95_coverage": 0.9519489247311829,
+                "joint_95_coverage": 0.926747311827957,
+                "marginal_95_coverage": 0.9519489247311828,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2521668673947287
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9489247311827956,
+                "dataset_mean_marginal_95_coverage": 0.9606854838709676,
+                "joint_95_coverage": 0.9489247311827957,
+                "marginal_95_coverage": 0.9606854838709677,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.24676700229648174
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.30808834663487383
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "3": {
+            "diffusion_relative_frobenius_mean": 0.17874863358379722,
+            "diffusion_relative_frobenius_median": 0.15245333042078413,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9099462365591396,
+                "dataset_mean_marginal_95_coverage": 0.9392921146953407,
+                "joint_95_coverage": 0.9099462365591398,
+                "marginal_95_coverage": 0.9392921146953405,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.26163275403777386
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.939516129032258,
+                "dataset_mean_marginal_95_coverage": 0.9491487455197133,
+                "joint_95_coverage": 0.9395161290322581,
+                "marginal_95_coverage": 0.9491487455197133,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2494969776767272
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.31976801499171276
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_shape": {
+          "asymmetric": {
+            "diffusion_relative_frobenius_mean": 0.17659026221679555,
+            "diffusion_relative_frobenius_median": 0.19625563893044834,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.903225806451613,
+                "dataset_mean_marginal_95_coverage": 0.940356182795699,
+                "joint_95_coverage": 0.9032258064516129,
+                "marginal_95_coverage": 0.9375,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.20228624490409522
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9465725806451613,
+                "dataset_mean_marginal_95_coverage": 0.9588373655913979,
+                "joint_95_coverage": 0.9465725806451613,
+                "marginal_95_coverage": 0.9564516129032258,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.1822590281083243
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.39896678477628283
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "balanced": {
+            "diffusion_relative_frobenius_mean": 0.16228435519265216,
+            "diffusion_relative_frobenius_median": 0.1488887341657182,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9304435483870968,
+                "dataset_mean_marginal_95_coverage": 0.9517809139784946,
+                "joint_95_coverage": 0.9304435483870968,
+                "marginal_95_coverage": 0.9516129032258065,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.259850323291383
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9465725806451614,
+                "dataset_mean_marginal_95_coverage": 0.9546370967741935,
+                "joint_95_coverage": 0.9465725806451613,
+                "marginal_95_coverage": 0.9540322580645161,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2567276066340607
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.3410992492028074
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "non_ultrametric": {
+            "diffusion_relative_frobenius_mean": 0.14157884326810122,
+            "diffusion_relative_frobenius_median": 0.13751729531514334,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9213709677419355,
+                "dataset_mean_marginal_95_coverage": 0.9447244623655915,
+                "joint_95_coverage": 0.9213709677419355,
+                "marginal_95_coverage": 0.9439516129032258,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.30178948920675064
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9395161290322581,
+                "dataset_mean_marginal_95_coverage": 0.9512768817204302,
+                "joint_95_coverage": 0.9395161290322581,
+                "marginal_95_coverage": 0.9508064516129032,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.29324573677635046
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.32363613909221844
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "star": {
+            "diffusion_relative_frobenius_mean": 0.17333387003857686,
+            "diffusion_relative_frobenius_median": 0.1525660275561686,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.13042140710692965
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "diffusion_relative_frobenius_mean": 0.16344683267903143,
+        "diffusion_relative_frobenius_median": 0.14912583556184886,
+        "n_converged": 64,
+        "n_datasets": 64,
+        "n_with_output": 64,
+        "nonroot": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.9183467741935484,
+            "dataset_mean_marginal_95_coverage": 0.9456205197132617,
+            "joint_95_coverage": 0.9183467741935484,
+            "marginal_95_coverage": 0.9443548387096774,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.2578880966541543
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 0.944220430107527,
+            "dataset_mean_marginal_95_coverage": 0.9549171146953405,
+            "joint_95_coverage": 0.9442204301075269,
+            "marginal_95_coverage": 0.953763440860215,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.24840858779609357
+          }
+        },
+        "root": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.0,
+            "dataset_mean_marginal_95_coverage": 0.0,
+            "joint_95_coverage": 0.0,
+            "marginal_95_coverage": 0.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.3151480949965083
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 1.0,
+            "dataset_mean_marginal_95_coverage": 1.0,
+            "joint_95_coverage": 1.0,
+            "marginal_95_coverage": 1.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.0
+          }
+        }
+      },
+      "n": 64,
+      "parameters": {
+        "R_0_0": {
+          "bias": 0.00013962379080410207,
+          "median": 0.35267164382894,
+          "n_finite": 64,
+          "rmse": 0.05154785168686241
+        },
+        "R_0_1": {
+          "bias": 0.009088221919931862,
+          "median": 0.2706281161061486,
+          "n_finite": 64,
+          "rmse": 0.08239707012309819
+        },
+        "R_0_2": {
+          "bias": -6.604527655493589e-05,
+          "median": 0.251830712740629,
+          "n_finite": 32,
+          "rmse": 0.09360860670830827
+        },
+        "R_1_1": {
+          "bias": 0.006243290059110779,
+          "median": 1.0460535524194103,
+          "n_finite": 64,
+          "rmse": 0.17617860989850162
+        },
+        "R_1_2": {
+          "bias": 0.013065215833479655,
+          "median": 0.4342374099202861,
+          "n_finite": 32,
+          "rmse": 0.1241022508322315
+        },
+        "R_2_2": {
+          "bias": -0.003000301022596595,
+          "median": 1.428797745560872,
+          "n_finite": 32,
+          "rmse": 0.2507588419125197
+        },
+        "root_0": {
+          "bias": -0.011888514696657408,
+          "median": -0.31161012598245896,
+          "n_finite": 64,
+          "rmse": 0.16198039725301733
+        },
+        "root_1": {
+          "bias": -0.06093543477867349,
+          "median": 0.06511968451221073,
+          "n_finite": 64,
+          "rmse": 0.34694163196533595
+        },
+        "root_2": {
+          "bias": -0.08809891648619582,
+          "median": 0.3028472025762789,
+          "n_finite": 32,
+          "rmse": 0.45097596247428673
+        }
+      },
+      "seconds_total": 14.753419819520786
+    },
+    "multivariate/BM_error": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "multivariate_diagnostics": {
+        "by_correlation_truth": {
+          "0.0": {
+            "diffusion_relative_frobenius_mean": 0.2306492940204082,
+            "diffusion_relative_frobenius_median": 0.21706706799836517,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9334677419354839,
+                "dataset_mean_marginal_95_coverage": 0.9517249103942653,
+                "joint_95_coverage": 0.9334677419354839,
+                "marginal_95_coverage": 0.9521505376344086,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.27560799819243187
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9509408602150539,
+                "dataset_mean_marginal_95_coverage": 0.9591173835125448,
+                "joint_95_coverage": 0.9509408602150538,
+                "marginal_95_coverage": 0.9604838709677419,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.27407776084642604
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.2336556105142907
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "0.7": {
+            "diffusion_relative_frobenius_mean": 0.20309508580800484,
+            "diffusion_relative_frobenius_median": 0.16043016151681316,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9092741935483871,
+                "dataset_mean_marginal_95_coverage": 0.9399641577060932,
+                "joint_95_coverage": 0.9092741935483871,
+                "marginal_95_coverage": 0.9422043010752689,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.27993042046715505
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9502688172043011,
+                "dataset_mean_marginal_95_coverage": 0.9540770609318997,
+                "joint_95_coverage": 0.9502688172043011,
+                "marginal_95_coverage": 0.9545698924731183,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.272127158238277
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.27212829426086416
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_ntraits": {
+          "2": {
+            "diffusion_relative_frobenius_mean": 0.19317022539144765,
+            "diffusion_relative_frobenius_median": 0.17399955523111332,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9213709677419355,
+                "dataset_mean_marginal_95_coverage": 0.9391801075268816,
+                "joint_95_coverage": 0.9213709677419355,
+                "marginal_95_coverage": 0.9391801075268817,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2826044026961873
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9442204301075269,
+                "dataset_mean_marginal_95_coverage": 0.9519489247311829,
+                "joint_95_coverage": 0.9442204301075269,
+                "marginal_95_coverage": 0.9519489247311828,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2776107607136002
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.2608413567322305
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "3": {
+            "diffusion_relative_frobenius_mean": 0.2405741544369654,
+            "diffusion_relative_frobenius_median": 0.23074700675457144,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9213709677419355,
+                "dataset_mean_marginal_95_coverage": 0.9525089605734768,
+                "joint_95_coverage": 0.9213709677419355,
+                "marginal_95_coverage": 0.9525089605734767,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.274512613905601
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.956989247311828,
+                "dataset_mean_marginal_95_coverage": 0.9612455197132617,
+                "joint_95_coverage": 0.956989247311828,
+                "marginal_95_coverage": 0.9612455197132617,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.27005805189231064
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.24869355667267296
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_shape": {
+          "asymmetric": {
+            "diffusion_relative_frobenius_mean": 0.22009236431159157,
+            "diffusion_relative_frobenius_median": 0.23261292495535876,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9485887096774194,
+                "dataset_mean_marginal_95_coverage": 0.957997311827957,
+                "joint_95_coverage": 0.9485887096774194,
+                "marginal_95_coverage": 0.9596774193548387,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.18231807989363355
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9717741935483871,
+                "dataset_mean_marginal_95_coverage": 0.9695900537634409,
+                "joint_95_coverage": 0.9717741935483871,
+                "marginal_95_coverage": 0.9725806451612903,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.17875569842155356
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.24797135572878995
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "balanced": {
+            "diffusion_relative_frobenius_mean": 0.2399374809008846,
+            "diffusion_relative_frobenius_median": 0.26969058538605606,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.8991935483870968,
+                "dataset_mean_marginal_95_coverage": 0.9371639784946236,
+                "joint_95_coverage": 0.8991935483870968,
+                "marginal_95_coverage": 0.9383064516129033,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.31210462850303355
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.936491935483871,
+                "dataset_mean_marginal_95_coverage": 0.9485887096774194,
+                "joint_95_coverage": 0.936491935483871,
+                "marginal_95_coverage": 0.9483870967741935,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.30573727201802536
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.35615335505756623
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "non_ultrametric": {
+            "diffusion_relative_frobenius_mean": 0.18715623561810213,
+            "diffusion_relative_frobenius_median": 0.16277446661825698,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9163306451612904,
+                "dataset_mean_marginal_95_coverage": 0.942372311827957,
+                "joint_95_coverage": 0.9163306451612904,
+                "marginal_95_coverage": 0.9435483870967742,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.3175405990841465
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9435483870967742,
+                "dataset_mean_marginal_95_coverage": 0.9516129032258065,
+                "joint_95_coverage": 0.9435483870967742,
+                "marginal_95_coverage": 0.9516129032258065,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.3135742888741757
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.23454170650977998
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "star": {
+            "diffusion_relative_frobenius_mean": 0.22030267882624782,
+            "diffusion_relative_frobenius_median": 0.19719030193977521,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.11812149698937995
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "diffusion_relative_frobenius_mean": 0.21687218991420654,
+        "diffusion_relative_frobenius_median": 0.19934478639867004,
+        "n_converged": 64,
+        "n_datasets": 64,
+        "n_with_output": 64,
+        "nonroot": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.9213709677419355,
+            "dataset_mean_marginal_95_coverage": 0.9458445340501792,
+            "joint_95_coverage": 0.9213709677419355,
+            "marginal_95_coverage": 0.9471774193548387,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.2777776169623443
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 0.9506048387096774,
+            "dataset_mean_marginal_95_coverage": 0.9565972222222223,
+            "joint_95_coverage": 0.9506048387096774,
+            "marginal_95_coverage": 0.9575268817204301,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.2731042010308803
+          }
+        },
+        "root": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.0,
+            "dataset_mean_marginal_95_coverage": 0.0,
+            "joint_95_coverage": 0.0,
+            "marginal_95_coverage": 0.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.25362250773751666
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 1.0,
+            "dataset_mean_marginal_95_coverage": 1.0,
+            "joint_95_coverage": 1.0,
+            "marginal_95_coverage": 1.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.0
+          }
+        }
+      },
+      "n": 64,
+      "parameters": {
+        "R_0_0": {
+          "bias": 0.008140682618324771,
+          "median": 0.35760872662481397,
+          "n_finite": 64,
+          "rmse": 0.08056775210445638
+        },
+        "R_0_1": {
+          "bias": 0.010110557252988397,
+          "median": 0.25098786834122044,
+          "n_finite": 64,
+          "rmse": 0.11134362793544877
+        },
+        "R_0_2": {
+          "bias": 0.051033267558455345,
+          "median": 0.22885220768022912,
+          "n_finite": 32,
+          "rmse": 0.13640032900612387
+        },
+        "R_1_1": {
+          "bias": 0.028800018500216906,
+          "median": 1.0826618308860123,
+          "n_finite": 64,
+          "rmse": 0.2587188494856395
+        },
+        "R_1_2": {
+          "bias": 0.04580702299251632,
+          "median": 0.3019213188818467,
+          "n_finite": 32,
+          "rmse": 0.2147254178487685
+        },
+        "R_2_2": {
+          "bias": -0.07800787774118584,
+          "median": 1.3470947395550745,
+          "n_finite": 32,
+          "rmse": 0.28683920025418314
+        },
+        "root_0": {
+          "bias": -0.007887405385302568,
+          "median": -0.30665431701995244,
+          "n_finite": 64,
+          "rmse": 0.16815651138354198
+        },
+        "root_1": {
+          "bias": -0.012456916476634518,
+          "median": 0.2087747276003778,
+          "n_finite": 64,
+          "rmse": 0.2902343684861754
+        },
+        "root_2": {
+          "bias": -0.10135987281500836,
+          "median": 0.3499636436534589,
+          "n_finite": 32,
+          "rmse": 0.31080006469244625
+        }
+      },
+      "seconds_total": 2000.8832821715623
+    },
+    "multivariate/BM_highdim": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "multivariate_diagnostics": {
+        "by_correlation_truth": {
+          "0.0": {
+            "diffusion_relative_frobenius_mean": 0.4743546966119811,
+            "diffusion_relative_frobenius_median": 0.46889089216036733,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.6686827956989249,
+                "dataset_mean_marginal_95_coverage": 0.933635752688172,
+                "joint_95_coverage": 0.6686827956989247,
+                "marginal_95_coverage": 0.933635752688172,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 23808,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2533131647202158
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.948252688172043,
+                "dataset_mean_marginal_95_coverage": 0.9496387768817205,
+                "joint_95_coverage": 0.948252688172043,
+                "marginal_95_coverage": 0.9496387768817204,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 23808,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2460259656257805
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 512,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.2848805583207696
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 512,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "0.7": {
+            "diffusion_relative_frobenius_mean": 0.20171115519448268,
+            "diffusion_relative_frobenius_median": 0.15901339643308443,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.6827956989247314,
+                "dataset_mean_marginal_95_coverage": 0.9447244623655914,
+                "joint_95_coverage": 0.6827956989247311,
+                "marginal_95_coverage": 0.9447244623655914,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 23808,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.24462359287530266
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9583333333333334,
+                "dataset_mean_marginal_95_coverage": 0.9550571236559139,
+                "joint_95_coverage": 0.9583333333333334,
+                "marginal_95_coverage": 0.955057123655914,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 23808,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2395678197206943
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 512,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.2756844372582326
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 512,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_ntraits": {
+          "16": {
+            "diffusion_relative_frobenius_mean": 0.33803292590323186,
+            "diffusion_relative_frobenius_median": 0.39984628195287675,
+            "n_converged": 64,
+            "n_datasets": 64,
+            "n_with_output": 64,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.675739247311828,
+                "dataset_mean_marginal_95_coverage": 0.9391801075268816,
+                "joint_95_coverage": 0.675739247311828,
+                "marginal_95_coverage": 0.9391801075268817,
+                "n_datasets": 48,
+                "n_nodes": 2976,
+                "n_trait_values": 47616,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.24900628667946623
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9532930107526884,
+                "dataset_mean_marginal_95_coverage": 0.9523479502688171,
+                "joint_95_coverage": 0.9532930107526881,
+                "marginal_95_coverage": 0.9523479502688172,
+                "n_datasets": 48,
+                "n_nodes": 2976,
+                "n_trait_values": 47616,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2428183642229566
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 64,
+                "n_nodes": 64,
+                "n_trait_values": 1024,
+                "rank_deficient_nodes": 64,
+                "rmse": 0.28032021105830185
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 64,
+                "n_nodes": 64,
+                "n_trait_values": 1024,
+                "rank_deficient_nodes": 64,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_shape": {
+          "asymmetric": {
+            "diffusion_relative_frobenius_mean": 0.3345279083984728,
+            "diffusion_relative_frobenius_median": 0.37692611739100723,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.6653225806451613,
+                "dataset_mean_marginal_95_coverage": 0.937436995967742,
+                "joint_95_coverage": 0.6653225806451613,
+                "marginal_95_coverage": 0.9374369959677419,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 15872,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.18635256700025798
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9566532258064517,
+                "dataset_mean_marginal_95_coverage": 0.9567792338709677,
+                "joint_95_coverage": 0.9566532258064516,
+                "marginal_95_coverage": 0.9567792338709677,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 15872,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.17499470640166748
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 256,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.30526665974331446
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 256,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "balanced": {
+            "diffusion_relative_frobenius_mean": 0.3452018828576413,
+            "diffusion_relative_frobenius_median": 0.39984628195287675,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.6975806451612904,
+                "dataset_mean_marginal_95_coverage": 0.9412802419354839,
+                "joint_95_coverage": 0.6975806451612904,
+                "marginal_95_coverage": 0.9412802419354839,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 15872,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2592983857332456
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9566532258064516,
+                "dataset_mean_marginal_95_coverage": 0.9504788306451613,
+                "joint_95_coverage": 0.9566532258064516,
+                "marginal_95_coverage": 0.9504788306451613,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 15872,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.25567523094314354
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 256,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.3526049039087662
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 256,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "non_ultrametric": {
+            "diffusion_relative_frobenius_mean": 0.3342033723707323,
+            "diffusion_relative_frobenius_median": 0.40107914338622364,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.6643145161290323,
+                "dataset_mean_marginal_95_coverage": 0.9388230846774194,
+                "joint_95_coverage": 0.6643145161290323,
+                "marginal_95_coverage": 0.9388230846774194,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 15872,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2899128495707579
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9465725806451614,
+                "dataset_mean_marginal_95_coverage": 0.9497857862903225,
+                "joint_95_coverage": 0.9465725806451613,
+                "marginal_95_coverage": 0.9497857862903226,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 15872,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2844104481647987
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 256,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.2924037038575966
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 256,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "star": {
+            "diffusion_relative_frobenius_mean": 0.3381985399860812,
+            "diffusion_relative_frobenius_median": 0.3661596179799853,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 256,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.10630054125022963
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 256,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "diffusion_relative_frobenius_mean": 0.33803292590323186,
+        "diffusion_relative_frobenius_median": 0.39984628195287675,
+        "n_converged": 64,
+        "n_datasets": 64,
+        "n_with_output": 64,
+        "nonroot": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.675739247311828,
+            "dataset_mean_marginal_95_coverage": 0.9391801075268816,
+            "joint_95_coverage": 0.675739247311828,
+            "marginal_95_coverage": 0.9391801075268817,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 47616,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.24900628667946623
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 0.9532930107526884,
+            "dataset_mean_marginal_95_coverage": 0.9523479502688171,
+            "joint_95_coverage": 0.9532930107526881,
+            "marginal_95_coverage": 0.9523479502688172,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 47616,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.2428183642229566
+          }
+        },
+        "root": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.0,
+            "dataset_mean_marginal_95_coverage": 0.0,
+            "joint_95_coverage": 0.0,
+            "marginal_95_coverage": 0.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 1024,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.28032021105830185
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 1.0,
+            "dataset_mean_marginal_95_coverage": 1.0,
+            "joint_95_coverage": 1.0,
+            "marginal_95_coverage": 1.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 1024,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.0
+          }
+        }
+      },
+      "n": 64,
+      "parameters": {
+        "R_0_0": {
+          "bias": -0.004473957666608471,
+          "median": 0.3514983062687813,
+          "n_finite": 64,
+          "rmse": 0.06305529909674448
+        },
+        "R_0_1": {
+          "bias": -0.0016653003137879375,
+          "median": 0.10546176215172318,
+          "n_finite": 64,
+          "rmse": 0.06238166176888063
+        },
+        "R_0_10": {
+          "bias": 0.0019481200463509025,
+          "median": 0.18266611265804186,
+          "n_finite": 64,
+          "rmse": 0.08975451627350979
+        },
+        "R_0_11": {
+          "bias": 0.008517759425402692,
+          "median": 0.22208472227251796,
+          "n_finite": 64,
+          "rmse": 0.09634716224301572
+        },
+        "R_0_12": {
+          "bias": 0.0029849969512632316,
+          "median": 0.22374450868812806,
+          "n_finite": 64,
+          "rmse": 0.08739774206314865
+        },
+        "R_0_13": {
+          "bias": 0.0028265019263224393,
+          "median": 0.21361347817012416,
+          "n_finite": 64,
+          "rmse": 0.10200301897067282
+        },
+        "R_0_14": {
+          "bias": 0.014958962320860409,
+          "median": 0.22622145723606918,
+          "n_finite": 64,
+          "rmse": 0.10023872637598709
+        },
+        "R_0_15": {
+          "bias": 0.004445288549132739,
+          "median": 0.2467245638360962,
+          "n_finite": 64,
+          "rmse": 0.10553693618583108
+        },
+        "R_0_2": {
+          "bias": -0.0012857552795297817,
+          "median": 0.13403492550382162,
+          "n_finite": 64,
+          "rmse": 0.05494381523769702
+        },
+        "R_0_3": {
+          "bias": 0.00023977643644591167,
+          "median": 0.15769734993991572,
+          "n_finite": 64,
+          "rmse": 0.06578601854197104
+        },
+        "R_0_4": {
+          "bias": -0.007484501131327868,
+          "median": 0.16036771039803427,
+          "n_finite": 64,
+          "rmse": 0.06812039162820288
+        },
+        "R_0_5": {
+          "bias": 0.0012257946017117357,
+          "median": 0.1425008587478332,
+          "n_finite": 64,
+          "rmse": 0.06802082850482555
+        },
+        "R_0_6": {
+          "bias": -0.002349318478946528,
+          "median": 0.16218415043531673,
+          "n_finite": 64,
+          "rmse": 0.07110650208344275
+        },
+        "R_0_7": {
+          "bias": 0.005643628755244142,
+          "median": 0.18726181467684688,
+          "n_finite": 64,
+          "rmse": 0.07971411492841378
+        },
+        "R_0_8": {
+          "bias": 0.004444743559398255,
+          "median": 0.1542776535087421,
+          "n_finite": 64,
+          "rmse": 0.0779217339507184
+        },
+        "R_0_9": {
+          "bias": -0.008825802694175978,
+          "median": 0.16881257739879618,
+          "n_finite": 64,
+          "rmse": 0.09354721745119442
+        },
+        "R_10_10": {
+          "bias": -0.023251738142318394,
+          "median": 0.975213247753756,
+          "n_finite": 64,
+          "rmse": 0.17488896968702256
+        },
+        "R_10_11": {
+          "bias": 0.010146458112418011,
+          "median": 0.3676753134341101,
+          "n_finite": 64,
+          "rmse": 0.14367078547845957
+        },
+        "R_10_12": {
+          "bias": -4.959142911488759e-06,
+          "median": 0.3996438657110083,
+          "n_finite": 64,
+          "rmse": 0.13218883683119967
+        },
+        "R_10_13": {
+          "bias": 0.017152875576615413,
+          "median": 0.3624932760242905,
+          "n_finite": 64,
+          "rmse": 0.16160986940045782
+        },
+        "R_10_14": {
+          "bias": 0.010856000008436568,
+          "median": 0.38100271538405495,
+          "n_finite": 64,
+          "rmse": 0.15212725669688212
+        },
+        "R_10_15": {
+          "bias": -0.022195688265823008,
+          "median": 0.3750367432576675,
+          "n_finite": 64,
+          "rmse": 0.16039588696279353
+        },
+        "R_11_11": {
+          "bias": -0.019922216014816453,
+          "median": 1.033361865952735,
+          "n_finite": 64,
+          "rmse": 0.18298968890657535
+        },
+        "R_11_12": {
+          "bias": -0.012204739508835705,
+          "median": 0.41098282485278587,
+          "n_finite": 64,
+          "rmse": 0.15726839552136462
+        },
+        "R_11_13": {
+          "bias": 0.0172928497983122,
+          "median": 0.37021995302522726,
+          "n_finite": 64,
+          "rmse": 0.1698981655876597
+        },
+        "R_11_14": {
+          "bias": 0.005192763614299099,
+          "median": 0.4188004275389018,
+          "n_finite": 64,
+          "rmse": 0.14884964976205434
+        },
+        "R_11_15": {
+          "bias": -0.00929615973020357,
+          "median": 0.4785169817956445,
+          "n_finite": 64,
+          "rmse": 0.18659868605289626
+        },
+        "R_12_12": {
+          "bias": -0.03177526238897205,
+          "median": 1.1105740271591067,
+          "n_finite": 64,
+          "rmse": 0.21332055426130467
+        },
+        "R_12_13": {
+          "bias": -0.006503530538382913,
+          "median": 0.47664178553025616,
+          "n_finite": 64,
+          "rmse": 0.17045482058860126
+        },
+        "R_12_14": {
+          "bias": -0.013740709843757104,
+          "median": 0.458263620078761,
+          "n_finite": 64,
+          "rmse": 0.1720194940934648
+        },
+        "R_12_15": {
+          "bias": -0.01609047822605121,
+          "median": 0.472968027730865,
+          "n_finite": 64,
+          "rmse": 0.1859678322566402
+        },
+        "R_13_13": {
+          "bias": -0.03965257203162968,
+          "median": 1.1895697748339282,
+          "n_finite": 64,
+          "rmse": 0.23681050895378655
+        },
+        "R_13_14": {
+          "bias": 0.029989342796205982,
+          "median": 0.4086006691440654,
+          "n_finite": 64,
+          "rmse": 0.19154885793249912
+        },
+        "R_13_15": {
+          "bias": -0.013323933846947921,
+          "median": 0.41267488452766915,
+          "n_finite": 64,
+          "rmse": 0.18926972454910473
+        },
+        "R_14_14": {
+          "bias": -0.03409002263034756,
+          "median": 1.2794561235106476,
+          "n_finite": 64,
+          "rmse": 0.20191301968361947
+        },
+        "R_14_15": {
+          "bias": 0.012159615260999887,
+          "median": 0.6072261646420862,
+          "n_finite": 64,
+          "rmse": 0.1911380076712842
+        },
+        "R_15_15": {
+          "bias": -0.005554485283381101,
+          "median": 1.4317380654723746,
+          "n_finite": 64,
+          "rmse": 0.24435662797898489
+        },
+        "R_1_1": {
+          "bias": 0.008788057327305018,
+          "median": 0.40920021352634933,
+          "n_finite": 64,
+          "rmse": 0.08068588445127681
+        },
+        "R_1_10": {
+          "bias": 0.0028260806159696025,
+          "median": 0.1682434225889094,
+          "n_finite": 64,
+          "rmse": 0.09427156458128183
+        },
+        "R_1_11": {
+          "bias": -0.010097563824654592,
+          "median": 0.20864506316820913,
+          "n_finite": 64,
+          "rmse": 0.09663156096781617
+        },
+        "R_1_12": {
+          "bias": -0.015631585519281524,
+          "median": 0.2111741459587434,
+          "n_finite": 64,
+          "rmse": 0.0928843133115007
+        },
+        "R_1_13": {
+          "bias": 0.0055760761766329835,
+          "median": 0.2723416836832693,
+          "n_finite": 64,
+          "rmse": 0.11630304406641903
+        },
+        "R_1_14": {
+          "bias": -0.016573501128382292,
+          "median": 0.2689759092767635,
+          "n_finite": 64,
+          "rmse": 0.12229337769515057
+        },
+        "R_1_15": {
+          "bias": 0.0068024726703040765,
+          "median": 0.22131224161303908,
+          "n_finite": 64,
+          "rmse": 0.11004953199564595
+        },
+        "R_1_2": {
+          "bias": -0.00026066093694011557,
+          "median": 0.1627787044862729,
+          "n_finite": 64,
+          "rmse": 0.06565131255323269
+        },
+        "R_1_3": {
+          "bias": 0.0037902002510863363,
+          "median": 0.13412943184196574,
+          "n_finite": 64,
+          "rmse": 0.07173506694750686
+        },
+        "R_1_4": {
+          "bias": -0.015173456052443694,
+          "median": 0.14450705672827868,
+          "n_finite": 64,
+          "rmse": 0.0652468428579618
+        },
+        "R_1_5": {
+          "bias": -0.010319838845414162,
+          "median": 0.1286457766190947,
+          "n_finite": 64,
+          "rmse": 0.07943724295296246
+        },
+        "R_1_6": {
+          "bias": -0.005020709333738227,
+          "median": 0.15830077546189994,
+          "n_finite": 64,
+          "rmse": 0.07637715681626205
+        },
+        "R_1_7": {
+          "bias": -0.00911788767762367,
+          "median": 0.18939116047756094,
+          "n_finite": 64,
+          "rmse": 0.09156310890311731
+        },
+        "R_1_8": {
+          "bias": 0.004136730708412212,
+          "median": 0.20132689674374937,
+          "n_finite": 64,
+          "rmse": 0.08765911020725603
+        },
+        "R_1_9": {
+          "bias": 0.006564229038653498,
+          "median": 0.18198807422465055,
+          "n_finite": 64,
+          "rmse": 0.10243050128330768
+        },
+        "R_2_10": {
+          "bias": -0.0018491039479868218,
+          "median": 0.2079160028261165,
+          "n_finite": 64,
+          "rmse": 0.09108002815506139
+        },
+        "R_2_11": {
+          "bias": -0.0024778881148808506,
+          "median": 0.22503952731992663,
+          "n_finite": 64,
+          "rmse": 0.09097491662549934
+        },
+        "R_2_12": {
+          "bias": -0.011763961861347906,
+          "median": 0.2903375855889908,
+          "n_finite": 64,
+          "rmse": 0.09688506964046883
+        },
+        "R_2_13": {
+          "bias": -0.006547995235179382,
+          "median": 0.27515020662036904,
+          "n_finite": 64,
+          "rmse": 0.10012733148454621
+        },
+        "R_2_14": {
+          "bias": -0.016065680806477464,
+          "median": 0.24679875644998872,
+          "n_finite": 64,
+          "rmse": 0.10587753027527791
+        },
+        "R_2_15": {
+          "bias": -0.009512627908232459,
+          "median": 0.29497156998384966,
+          "n_finite": 64,
+          "rmse": 0.09651269974419424
+        },
+        "R_2_2": {
+          "bias": -0.012188922881517883,
+          "median": 0.4476791422594099,
+          "n_finite": 64,
+          "rmse": 0.08577308757591103
+        },
+        "R_2_3": {
+          "bias": -0.0012319085640159159,
+          "median": 0.15871954186999165,
+          "n_finite": 64,
+          "rmse": 0.07945164471123474
+        },
+        "R_2_4": {
+          "bias": -0.007900207683588456,
+          "median": 0.132839604583819,
+          "n_finite": 64,
+          "rmse": 0.0626984538901456
+        },
+        "R_2_5": {
+          "bias": -0.0024731508264664937,
+          "median": 0.1885241589568673,
+          "n_finite": 64,
+          "rmse": 0.07673331606508783
+        },
+        "R_2_6": {
+          "bias": 0.012250556438916434,
+          "median": 0.24463437345588046,
+          "n_finite": 64,
+          "rmse": 0.08501770341487615
+        },
+        "R_2_7": {
+          "bias": -0.01048674137669657,
+          "median": 0.1805565245181205,
+          "n_finite": 64,
+          "rmse": 0.08284639939147645
+        },
+        "R_2_8": {
+          "bias": -0.01606919088784978,
+          "median": 0.18093919416959384,
+          "n_finite": 64,
+          "rmse": 0.07970649833959673
+        },
+        "R_2_9": {
+          "bias": -0.00043845366910814833,
+          "median": 0.224518449697846,
+          "n_finite": 64,
+          "rmse": 0.08093600885741264
+        },
+        "R_3_10": {
+          "bias": 0.027446982470440043,
+          "median": 0.2486943459452932,
+          "n_finite": 64,
+          "rmse": 0.1148964670557613
+        },
+        "R_3_11": {
+          "bias": -0.0018033764510252217,
+          "median": 0.22109283986140438,
+          "n_finite": 64,
+          "rmse": 0.1063697878480746
+        },
+        "R_3_12": {
+          "bias": 0.0032452193209032937,
+          "median": 0.29073869139140907,
+          "n_finite": 64,
+          "rmse": 0.12058838045684674
+        },
+        "R_3_13": {
+          "bias": 0.0005769778841744795,
+          "median": 0.24087319716448774,
+          "n_finite": 64,
+          "rmse": 0.11851453722552363
+        },
+        "R_3_14": {
+          "bias": -2.816437873703545e-05,
+          "median": 0.27493127737268325,
+          "n_finite": 64,
+          "rmse": 0.1206647564796455
+        },
+        "R_3_15": {
+          "bias": 0.010849724827538848,
+          "median": 0.3543466457870049,
+          "n_finite": 64,
+          "rmse": 0.12998072497892615
+        },
+        "R_3_3": {
+          "bias": -0.007916943065977237,
+          "median": 0.49986856551729153,
+          "n_finite": 64,
+          "rmse": 0.08896639586036084
+        },
+        "R_3_4": {
+          "bias": -0.00561247454370614,
+          "median": 0.2050951005569272,
+          "n_finite": 64,
+          "rmse": 0.08527450066519711
+        },
+        "R_3_5": {
+          "bias": 0.0057402619955213875,
+          "median": 0.16572673954745717,
+          "n_finite": 64,
+          "rmse": 0.08597619415739229
+        },
+        "R_3_6": {
+          "bias": 0.0028368192862044854,
+          "median": 0.2124547390600371,
+          "n_finite": 64,
+          "rmse": 0.09415490453406926
+        },
+        "R_3_7": {
+          "bias": 0.019992172078200206,
+          "median": 0.17759155400041374,
+          "n_finite": 64,
+          "rmse": 0.10205341123315327
+        },
+        "R_3_8": {
+          "bias": 0.0006468368689473416,
+          "median": 0.2129704185592855,
+          "n_finite": 64,
+          "rmse": 0.09868021647778027
+        },
+        "R_3_9": {
+          "bias": -0.0021229663515336525,
+          "median": 0.21428080811249717,
+          "n_finite": 64,
+          "rmse": 0.09993668035256123
+        },
+        "R_4_10": {
+          "bias": 0.0022941836745925745,
+          "median": 0.2913712520724207,
+          "n_finite": 64,
+          "rmse": 0.1063339299789863
+        },
+        "R_4_11": {
+          "bias": 0.007303950568004236,
+          "median": 0.3156531878036559,
+          "n_finite": 64,
+          "rmse": 0.11314961906623805
+        },
+        "R_4_12": {
+          "bias": -0.008107140065743534,
+          "median": 0.261254225730512,
+          "n_finite": 64,
+          "rmse": 0.0939201401188238
+        },
+        "R_4_13": {
+          "bias": -0.007397948510816257,
+          "median": 0.29827350080763304,
+          "n_finite": 64,
+          "rmse": 0.12787006144080745
+        },
+        "R_4_14": {
+          "bias": 0.001293667877092058,
+          "median": 0.309183460771736,
+          "n_finite": 64,
+          "rmse": 0.11829464965168615
+        },
+        "R_4_15": {
+          "bias": -0.007844949853426765,
+          "median": 0.30447746434312983,
+          "n_finite": 64,
+          "rmse": 0.11195353859958997
+        },
+        "R_4_4": {
+          "bias": -0.01117837303096256,
+          "median": 0.5686139585687155,
+          "n_finite": 64,
+          "rmse": 0.08393682412114133
+        },
+        "R_4_5": {
+          "bias": -0.005907901605246973,
+          "median": 0.1713630671958126,
+          "n_finite": 64,
+          "rmse": 0.0946500232425813
+        },
+        "R_4_6": {
+          "bias": 0.0014790122966960601,
+          "median": 0.22182139939426943,
+          "n_finite": 64,
+          "rmse": 0.08700150339510372
+        },
+        "R_4_7": {
+          "bias": -0.010302736448286536,
+          "median": 0.20187110334695757,
+          "n_finite": 64,
+          "rmse": 0.09471176500450916
+        },
+        "R_4_8": {
+          "bias": 0.010153916409429482,
+          "median": 0.23297048568332374,
+          "n_finite": 64,
+          "rmse": 0.09449889920791833
+        },
+        "R_4_9": {
+          "bias": 0.005939449276818459,
+          "median": 0.25563260020500195,
+          "n_finite": 64,
+          "rmse": 0.10213813560514426
+        },
+        "R_5_10": {
+          "bias": 0.004016855093496203,
+          "median": 0.2403965799651704,
+          "n_finite": 64,
+          "rmse": 0.1167041424838401
+        },
+        "R_5_11": {
+          "bias": 0.0011880867121276681,
+          "median": 0.23994552668256572,
+          "n_finite": 64,
+          "rmse": 0.1133097773852778
+        },
+        "R_5_12": {
+          "bias": -0.0022423379551884926,
+          "median": 0.3196568523564337,
+          "n_finite": 64,
+          "rmse": 0.11881774667087809
+        },
+        "R_5_13": {
+          "bias": -0.0070533436817916215,
+          "median": 0.2754088664245452,
+          "n_finite": 64,
+          "rmse": 0.13944848469128937
+        },
+        "R_5_14": {
+          "bias": -0.010179419929896488,
+          "median": 0.26104813644247554,
+          "n_finite": 64,
+          "rmse": 0.13205253859309554
+        },
+        "R_5_15": {
+          "bias": -0.007750413152521829,
+          "median": 0.3540845981301949,
+          "n_finite": 64,
+          "rmse": 0.14443491239270878
+        },
+        "R_5_5": {
+          "bias": -0.002005250581639504,
+          "median": 0.6477111817760877,
+          "n_finite": 64,
+          "rmse": 0.10572149757074557
+        },
+        "R_5_6": {
+          "bias": -0.0033894390346695434,
+          "median": 0.23783199646672828,
+          "n_finite": 64,
+          "rmse": 0.10140805520315019
+        },
+        "R_5_7": {
+          "bias": -0.01704757417691196,
+          "median": 0.23828722192522056,
+          "n_finite": 64,
+          "rmse": 0.11669417472450781
+        },
+        "R_5_8": {
+          "bias": 0.003119123502970042,
+          "median": 0.2127500267577525,
+          "n_finite": 64,
+          "rmse": 0.10424527240335774
+        },
+        "R_5_9": {
+          "bias": 0.008478233476874958,
+          "median": 0.2330976362417818,
+          "n_finite": 64,
+          "rmse": 0.11429276345392783
+        },
+        "R_6_10": {
+          "bias": 0.014199538845281781,
+          "median": 0.2671304392397437,
+          "n_finite": 64,
+          "rmse": 0.11112647237387804
+        },
+        "R_6_11": {
+          "bias": 0.013535471750737892,
+          "median": 0.2661646581410957,
+          "n_finite": 64,
+          "rmse": 0.11431391822962345
+        },
+        "R_6_12": {
+          "bias": -0.009644157407606678,
+          "median": 0.3488848939296483,
+          "n_finite": 64,
+          "rmse": 0.10121731876961317
+        },
+        "R_6_13": {
+          "bias": 0.009032658139955577,
+          "median": 0.32487252333501726,
+          "n_finite": 64,
+          "rmse": 0.13357681052502832
+        },
+        "R_6_14": {
+          "bias": -0.008024641245732636,
+          "median": 0.33444133478703775,
+          "n_finite": 64,
+          "rmse": 0.1316682690897844
+        },
+        "R_6_15": {
+          "bias": -0.029336704986683143,
+          "median": 0.3043811844814536,
+          "n_finite": 64,
+          "rmse": 0.13842809219474164
+        },
+        "R_6_6": {
+          "bias": -0.023329577897940455,
+          "median": 0.6567693610876415,
+          "n_finite": 64,
+          "rmse": 0.1285656708389549
+        },
+        "R_6_7": {
+          "bias": -0.0021451589944909543,
+          "median": 0.2537080769021348,
+          "n_finite": 64,
+          "rmse": 0.10819972064538858
+        },
+        "R_6_8": {
+          "bias": -0.0047576857029405775,
+          "median": 0.22887131993443033,
+          "n_finite": 64,
+          "rmse": 0.10683988972421117
+        },
+        "R_6_9": {
+          "bias": -0.009294424034680997,
+          "median": 0.23929249734240665,
+          "n_finite": 64,
+          "rmse": 0.11792169962813112
+        },
+        "R_7_10": {
+          "bias": 0.011734320885107272,
+          "median": 0.3042801994113143,
+          "n_finite": 64,
+          "rmse": 0.12628159396308117
+        },
+        "R_7_11": {
+          "bias": -0.0002026891008318401,
+          "median": 0.3491449421232644,
+          "n_finite": 64,
+          "rmse": 0.14246141315206443
+        },
+        "R_7_12": {
+          "bias": 0.0044107614049417555,
+          "median": 0.36497116119808715,
+          "n_finite": 64,
+          "rmse": 0.12995888463985314
+        },
+        "R_7_13": {
+          "bias": -0.03062521402819026,
+          "median": 0.24547818408808159,
+          "n_finite": 64,
+          "rmse": 0.16444011404388642
+        },
+        "R_7_14": {
+          "bias": 0.016620328045821114,
+          "median": 0.3487745346028692,
+          "n_finite": 64,
+          "rmse": 0.15257989237362415
+        },
+        "R_7_15": {
+          "bias": -0.00851739882997135,
+          "median": 0.3538668477772587,
+          "n_finite": 64,
+          "rmse": 0.14732791336048034
+        },
+        "R_7_7": {
+          "bias": -0.01835343895409656,
+          "median": 0.7372266025451084,
+          "n_finite": 64,
+          "rmse": 0.13215286477446314
+        },
+        "R_7_8": {
+          "bias": 0.005696509236964481,
+          "median": 0.27187295692855185,
+          "n_finite": 64,
+          "rmse": 0.11195682855751186
+        },
+        "R_7_9": {
+          "bias": 0.0013255500607662497,
+          "median": 0.2520148085562535,
+          "n_finite": 64,
+          "rmse": 0.11959754565287015
+        },
+        "R_8_10": {
+          "bias": -0.009473982142061039,
+          "median": 0.2628787973324262,
+          "n_finite": 64,
+          "rmse": 0.12373886294070066
+        },
+        "R_8_11": {
+          "bias": -0.003057594988724762,
+          "median": 0.3006300066493295,
+          "n_finite": 64,
+          "rmse": 0.1305829260069796
+        },
+        "R_8_12": {
+          "bias": -0.013753793724906233,
+          "median": 0.3179598988341972,
+          "n_finite": 64,
+          "rmse": 0.1295692892714951
+        },
+        "R_8_13": {
+          "bias": -0.011924700926984073,
+          "median": 0.22733802229468408,
+          "n_finite": 64,
+          "rmse": 0.14870973187370023
+        },
+        "R_8_14": {
+          "bias": -0.0063856346803085745,
+          "median": 0.2781775229265331,
+          "n_finite": 64,
+          "rmse": 0.14623419766045873
+        },
+        "R_8_15": {
+          "bias": 0.03712128396544229,
+          "median": 0.4008951202480034,
+          "n_finite": 64,
+          "rmse": 0.15489745501761748
+        },
+        "R_8_8": {
+          "bias": -0.01958335776688825,
+          "median": 0.8211940091626118,
+          "n_finite": 64,
+          "rmse": 0.18032950240352966
+        },
+        "R_8_9": {
+          "bias": -0.009691257528954542,
+          "median": 0.23461320884265147,
+          "n_finite": 64,
+          "rmse": 0.12024122086530228
+        },
+        "R_9_10": {
+          "bias": -0.0001089877586164037,
+          "median": 0.309300794881064,
+          "n_finite": 64,
+          "rmse": 0.1379973253790795
+        },
+        "R_9_11": {
+          "bias": 0.025004796981126853,
+          "median": 0.3887859572091727,
+          "n_finite": 64,
+          "rmse": 0.15343777192681934
+        },
+        "R_9_12": {
+          "bias": 0.006578703319121624,
+          "median": 0.2930214357120356,
+          "n_finite": 64,
+          "rmse": 0.13573693820351823
+        },
+        "R_9_13": {
+          "bias": -0.00946741280900798,
+          "median": 0.2841284829638433,
+          "n_finite": 64,
+          "rmse": 0.14872003866446074
+        },
+        "R_9_14": {
+          "bias": -0.00163233733876492,
+          "median": 0.3584477008188504,
+          "n_finite": 64,
+          "rmse": 0.14848058209375842
+        },
+        "R_9_15": {
+          "bias": 0.013830230699110466,
+          "median": 0.41475414725874715,
+          "n_finite": 64,
+          "rmse": 0.15672318371085006
+        },
+        "R_9_9": {
+          "bias": 0.0015265452066310775,
+          "median": 0.922554739820141,
+          "n_finite": 64,
+          "rmse": 0.17061835806041065
+        },
+        "root_0": {
+          "bias": 0.002311311326990091,
+          "median": -0.30969792902643056,
+          "n_finite": 64,
+          "rmse": 0.1840233901121452
+        },
+        "root_1": {
+          "bias": 0.0008394850696200988,
+          "median": -0.254658448166566,
+          "n_finite": 64,
+          "rmse": 0.21688469960066362
+        },
+        "root_10": {
+          "bias": -0.011005092480830519,
+          "median": 0.14581669732483538,
+          "n_finite": 64,
+          "rmse": 0.31004864636339
+        },
+        "root_11": {
+          "bias": 0.015052696154994426,
+          "median": 0.2311940929648762,
+          "n_finite": 64,
+          "rmse": 0.31105477174782237
+        },
+        "root_12": {
+          "bias": 0.05449076138116824,
+          "median": 0.36505262353005397,
+          "n_finite": 64,
+          "rmse": 0.3182300505875306
+        },
+        "root_13": {
+          "bias": -0.06176414410656017,
+          "median": 0.2989087284397023,
+          "n_finite": 64,
+          "rmse": 0.3680480718741942
+        },
+        "root_14": {
+          "bias": -0.0842032056217613,
+          "median": 0.2714188006519961,
+          "n_finite": 64,
+          "rmse": 0.38697336118027537
+        },
+        "root_15": {
+          "bias": 0.023613576873931813,
+          "median": 0.3948893650736873,
+          "n_finite": 64,
+          "rmse": 0.362799225935902
+        },
+        "root_2": {
+          "bias": -0.002817512922543574,
+          "median": -0.22441598715982022,
+          "n_finite": 64,
+          "rmse": 0.21241855273953297
+        },
+        "root_3": {
+          "bias": 0.0019059081130525998,
+          "median": -0.15172849951391315,
+          "n_finite": 64,
+          "rmse": 0.20392003619377996
+        },
+        "root_4": {
+          "bias": 0.0018770540300105344,
+          "median": -0.12096583422076973,
+          "n_finite": 64,
+          "rmse": 0.1947873772478072
+        },
+        "root_5": {
+          "bias": -0.006820211191956256,
+          "median": -0.07592633993617964,
+          "n_finite": 64,
+          "rmse": 0.2317753015816244
+        },
+        "root_6": {
+          "bias": 0.04002915678396888,
+          "median": 0.0020490341429539316,
+          "n_finite": 64,
+          "rmse": 0.223079325220229
+        },
+        "root_7": {
+          "bias": -0.013906155987876624,
+          "median": 0.00618487335459421,
+          "n_finite": 64,
+          "rmse": 0.24381513559030688
+        },
+        "root_8": {
+          "bias": 0.00040145329772824263,
+          "median": 0.05550376576682131,
+          "n_finite": 64,
+          "rmse": 0.29236427951135463
+        },
+        "root_9": {
+          "bias": -0.028924790845811454,
+          "median": 0.08204122123822759,
+          "n_finite": 64,
+          "rmse": 0.3038527513134356
+        }
+      },
+      "seconds_total": 13.224514021771029
+    },
+    "multivariate/OU_diagonal": {
+      "boundary_fraction": 0.375,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "multivariate_diagnostics": {
+        "by_correlation_truth": {
+          "0.0": {
+            "diffusion_relative_frobenius_mean": 3.584312418539982,
+            "diffusion_relative_frobenius_median": 0.4993596018607873,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9213709677419356,
+                "dataset_mean_marginal_95_coverage": 0.9397401433691756,
+                "joint_95_coverage": 0.9213709677419355,
+                "marginal_95_coverage": 0.9387096774193548,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.306822878795197
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9509408602150536,
+                "dataset_mean_marginal_95_coverage": 0.9469086021505376,
+                "joint_95_coverage": 0.9509408602150538,
+                "marginal_95_coverage": 0.9459677419354838,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.29585876666382144
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.12313543240751185
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "0.7": {
+            "diffusion_relative_frobenius_mean": 3.260916673678767,
+            "diffusion_relative_frobenius_median": 0.46962810256237963,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.8958333333333334,
+                "dataset_mean_marginal_95_coverage": 0.929883512544803,
+                "joint_95_coverage": 0.8958333333333334,
+                "marginal_95_coverage": 0.928763440860215,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.30490159823441315
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9475806451612904,
+                "dataset_mean_marginal_95_coverage": 0.9407482078853047,
+                "joint_95_coverage": 0.9475806451612904,
+                "marginal_95_coverage": 0.9419354838709677,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.28099992819928
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.12761119011347943
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_ntraits": {
+          "2": {
+            "diffusion_relative_frobenius_mean": 3.7440284181433183,
+            "diffusion_relative_frobenius_median": 0.5197366950703355,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9206989247311829,
+                "dataset_mean_marginal_95_coverage": 0.9401881720430109,
+                "joint_95_coverage": 0.9206989247311828,
+                "marginal_95_coverage": 0.9401881720430108,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.3202442321461003
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9495967741935485,
+                "dataset_mean_marginal_95_coverage": 0.9432123655913979,
+                "joint_95_coverage": 0.9495967741935484,
+                "marginal_95_coverage": 0.9432123655913979,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.29241852209020985
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.12280607413793955
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "3": {
+            "diffusion_relative_frobenius_mean": 3.1012006740754305,
+            "diffusion_relative_frobenius_median": 0.4265833354129053,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.896505376344086,
+                "dataset_mean_marginal_95_coverage": 0.9294354838709676,
+                "joint_95_coverage": 0.896505376344086,
+                "marginal_95_coverage": 0.9294354838709677,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2958887304655182
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9489247311827956,
+                "dataset_mean_marginal_95_coverage": 0.9444444444444445,
+                "joint_95_coverage": 0.9489247311827957,
+                "marginal_95_coverage": 0.9444444444444444,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2858998889627568
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.12708883074522137
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_shape": {
+          "asymmetric": {
+            "diffusion_relative_frobenius_mean": 1.4978713960764312,
+            "diffusion_relative_frobenius_median": 0.5203410499818246,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9254032258064516,
+                "dataset_mean_marginal_95_coverage": 0.9448924731182796,
+                "joint_95_coverage": 0.9254032258064516,
+                "marginal_95_coverage": 0.9463709677419355,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2606462791022173
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9556451612903226,
+                "dataset_mean_marginal_95_coverage": 0.952116935483871,
+                "joint_95_coverage": 0.9556451612903226,
+                "marginal_95_coverage": 0.9512096774193548,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.22264586506522707
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.14776084181772872
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "balanced": {
+            "diffusion_relative_frobenius_mean": 0.330683691726342,
+            "diffusion_relative_frobenius_median": 0.23483432884228989,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9254032258064517,
+                "dataset_mean_marginal_95_coverage": 0.9406922043010753,
+                "joint_95_coverage": 0.9254032258064516,
+                "marginal_95_coverage": 0.9387096774193548,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2876931862775668
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9546370967741936,
+                "dataset_mean_marginal_95_coverage": 0.947244623655914,
+                "joint_95_coverage": 0.9546370967741935,
+                "marginal_95_coverage": 0.9475806451612904,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2798845953518446
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.15060190089778921
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "non_ultrametric": {
+            "diffusion_relative_frobenius_mean": 1.1300869996268443,
+            "diffusion_relative_frobenius_median": 0.30216883851023457,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.875,
+                "dataset_mean_marginal_95_coverage": 0.9188508064516129,
+                "joint_95_coverage": 0.875,
+                "marginal_95_coverage": 0.9161290322580645,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.3604913911548204
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9375,
+                "dataset_mean_marginal_95_coverage": 0.9321236559139785,
+                "joint_95_coverage": 0.9375,
+                "marginal_95_coverage": 0.9330645161290323,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.34904653879368003
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.12104986234220635
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "star": {
+            "diffusion_relative_frobenius_mean": 10.73181609700788,
+            "diffusion_relative_frobenius_median": 11.36787786308264,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.06104615475972698
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "diffusion_relative_frobenius_mean": 3.422614546109375,
+        "diffusion_relative_frobenius_median": 0.48303944459982096,
+        "n_converged": 64,
+        "n_datasets": 64,
+        "n_with_output": 64,
+        "nonroot": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.9086021505376344,
+            "dataset_mean_marginal_95_coverage": 0.9348118279569894,
+            "joint_95_coverage": 0.9086021505376344,
+            "marginal_95_coverage": 0.9337365591397849,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.30586374708199043
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 0.949260752688172,
+            "dataset_mean_marginal_95_coverage": 0.9438284050179212,
+            "joint_95_coverage": 0.949260752688172,
+            "marginal_95_coverage": 0.9439516129032258,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.28852501577838796
+          }
+        },
+        "root": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.0,
+            "dataset_mean_marginal_95_coverage": 0.0,
+            "joint_95_coverage": 0.0,
+            "marginal_95_coverage": 0.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.1253932824284529
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 1.0,
+            "dataset_mean_marginal_95_coverage": 1.0,
+            "joint_95_coverage": 1.0,
+            "marginal_95_coverage": 1.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.0
+          }
+        }
+      },
+      "n": 64,
+      "parameters": {
+        "R_0_0": {
+          "bias": 2.285151015591284,
+          "median": 0.498814141537122,
+          "n_finite": 64,
+          "rmse": 4.739442205589662
+        },
+        "R_0_1": {
+          "bias": 0.9414898289331356,
+          "median": 0.272378203323969,
+          "n_finite": 64,
+          "rmse": 2.528130457250584
+        },
+        "R_0_2": {
+          "bias": 0.7366048424626874,
+          "median": 0.289873459278736,
+          "n_finite": 32,
+          "rmse": 2.578574771551203
+        },
+        "R_1_1": {
+          "bias": 3.247874052107882,
+          "median": 1.6207945718491463,
+          "n_finite": 64,
+          "rmse": 6.148780089918957
+        },
+        "R_1_2": {
+          "bias": 0.9298944043978894,
+          "median": 0.3768478224269215,
+          "n_finite": 32,
+          "rmse": 3.0050286189131
+        },
+        "R_2_2": {
+          "bias": 3.1571749536553475,
+          "median": 1.6433921932544084,
+          "n_finite": 32,
+          "rmse": 6.38067408812796
+        },
+        "alpha_0": {
+          "bias": 4.681100488257983,
+          "median": 0.8554946463828257,
+          "n_finite": 64,
+          "rmse": 9.216874766418014
+        },
+        "alpha_1": {
+          "bias": 4.96076675821004,
+          "median": 2.1503102613699774,
+          "n_finite": 64,
+          "rmse": 9.280032373777987
+        },
+        "alpha_2": {
+          "bias": 4.788433804474528,
+          "median": 2.4981960243242503,
+          "n_finite": 32,
+          "rmse": 8.98051617879215
+        },
+        "root_0": {
+          "bias": 0.01228834929242328,
+          "median": -0.27832882075971993,
+          "n_finite": 64,
+          "rmse": 0.14108294940473548
+        },
+        "root_1": {
+          "bias": 0.005492665868741442,
+          "median": 0.2574367609345175,
+          "n_finite": 64,
+          "rmse": 0.10652900490957957
+        },
+        "root_2": {
+          "bias": 0.017268528393939407,
+          "median": 0.42270099087593027,
+          "n_finite": 32,
+          "rmse": 0.1269319557533879
+        }
+      },
+      "seconds_total": 18931.933059494477
+    },
+    "multivariate/OU_error": {
+      "boundary_fraction": 0.3125,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "multivariate_diagnostics": {
+        "by_correlation_truth": {
+          "0.0": {
+            "diffusion_relative_frobenius_mean": 4.870677437978378,
+            "diffusion_relative_frobenius_median": 0.6748907064295426,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9112903225806451,
+                "dataset_mean_marginal_95_coverage": 0.9411962365591399,
+                "joint_95_coverage": 0.9112903225806451,
+                "marginal_95_coverage": 0.9381720430107527,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.32947959329991344
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9583333333333334,
+                "dataset_mean_marginal_95_coverage": 0.9555331541218638,
+                "joint_95_coverage": 0.9583333333333334,
+                "marginal_95_coverage": 0.9556451612903226,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.3105024909034756
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.1454420001141346
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "0.7": {
+            "diffusion_relative_frobenius_mean": 4.350973759459408,
+            "diffusion_relative_frobenius_median": 0.8575712364967959,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.7923387096774194,
+                "dataset_mean_marginal_95_coverage": 0.9439964157706093,
+                "joint_95_coverage": 0.7923387096774194,
+                "marginal_95_coverage": 0.9446236559139785,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 186,
+                "rmse": 0.3196974536207471
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9583333333333334,
+                "dataset_mean_marginal_95_coverage": 0.9575492831541218,
+                "joint_95_coverage": 0.9583333333333334,
+                "marginal_95_coverage": 0.9583333333333334,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.30603035347878793
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.15626891101477092
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_ntraits": {
+          "2": {
+            "diffusion_relative_frobenius_mean": 4.428445834338084,
+            "diffusion_relative_frobenius_median": 0.8344625532776426,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9401881720430106,
+                "dataset_mean_marginal_95_coverage": 0.9485887096774194,
+                "joint_95_coverage": 0.9401881720430108,
+                "marginal_95_coverage": 0.9485887096774194,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.33663615209369097
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9603494623655914,
+                "dataset_mean_marginal_95_coverage": 0.9543010752688174,
+                "joint_95_coverage": 0.9603494623655914,
+                "marginal_95_coverage": 0.9543010752688172,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.31613236825929353
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.13211134893137702
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "3": {
+            "diffusion_relative_frobenius_mean": 4.793205363099702,
+            "diffusion_relative_frobenius_median": 0.5341757110317888,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.7634408602150536,
+                "dataset_mean_marginal_95_coverage": 0.9366039426523297,
+                "joint_95_coverage": 0.7634408602150538,
+                "marginal_95_coverage": 0.9366039426523297,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 186,
+                "rmse": 0.3163649595213161
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9563172043010754,
+                "dataset_mean_marginal_95_coverage": 0.9587813620071685,
+                "joint_95_coverage": 0.9563172043010753,
+                "marginal_95_coverage": 0.9587813620071685,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.30292275514096434
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.162302754992452
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_shape": {
+          "asymmetric": {
+            "diffusion_relative_frobenius_mean": 1.215377199038771,
+            "diffusion_relative_frobenius_median": 0.5280110863454428,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.8377016129032258,
+                "dataset_mean_marginal_95_coverage": 0.9353158602150538,
+                "joint_95_coverage": 0.8377016129032258,
+                "marginal_95_coverage": 0.9350806451612903,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 62,
+                "rmse": 0.2495246548055425
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9758064516129032,
+                "dataset_mean_marginal_95_coverage": 0.9643817204301075,
+                "joint_95_coverage": 0.9758064516129032,
+                "marginal_95_coverage": 0.9653225806451613,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2181661983459391
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.18677524522090266
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "balanced": {
+            "diffusion_relative_frobenius_mean": 0.574235903348725,
+            "diffusion_relative_frobenius_median": 0.4052451426787572,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.8921370967741936,
+                "dataset_mean_marginal_95_coverage": 0.9616935483870968,
+                "joint_95_coverage": 0.8921370967741935,
+                "marginal_95_coverage": 0.9596774193548387,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 62,
+                "rmse": 0.33860295405421653
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.939516129032258,
+                "dataset_mean_marginal_95_coverage": 0.947244623655914,
+                "joint_95_coverage": 0.9395161290322581,
+                "marginal_95_coverage": 0.9467741935483871,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.33603207669950563
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.16339051240178756
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "non_ultrametric": {
+            "diffusion_relative_frobenius_mean": 2.5636869390513164,
+            "diffusion_relative_frobenius_median": 0.5341757110317888,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.8256048387096775,
+                "dataset_mean_marginal_95_coverage": 0.9307795698924731,
+                "joint_95_coverage": 0.8256048387096774,
+                "marginal_95_coverage": 0.9294354838709677,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 62,
+                "rmse": 0.3731358767646608
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9596774193548387,
+                "dataset_mean_marginal_95_coverage": 0.957997311827957,
+                "joint_95_coverage": 0.9596774193548387,
+                "marginal_95_coverage": 0.9588709677419355,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.3529667328371332
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.15043424827562704
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "star": {
+            "diffusion_relative_frobenius_mean": 14.090002353436759,
+            "diffusion_relative_frobenius_median": 13.7809796943463,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0832753328986718
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "diffusion_relative_frobenius_mean": 4.610825598718893,
+        "diffusion_relative_frobenius_median": 0.7568407498879293,
+        "n_converged": 64,
+        "n_datasets": 64,
+        "n_with_output": 64,
+        "nonroot": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.8518145161290324,
+            "dataset_mean_marginal_95_coverage": 0.9425963261648747,
+            "joint_95_coverage": 0.8518145161290323,
+            "marginal_95_coverage": 0.9413978494623656,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 186,
+            "rmse": 0.3246253719694951
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 0.9583333333333334,
+            "dataset_mean_marginal_95_coverage": 0.9565412186379928,
+            "joint_95_coverage": 0.9583333333333334,
+            "marginal_95_coverage": 0.956989247311828,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.30827453195781096
+          }
+        },
+        "root": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.0,
+            "dataset_mean_marginal_95_coverage": 0.0,
+            "joint_95_coverage": 0.0,
+            "marginal_95_coverage": 0.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.15095255537244529
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 1.0,
+            "dataset_mean_marginal_95_coverage": 1.0,
+            "joint_95_coverage": 1.0,
+            "marginal_95_coverage": 1.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.0
+          }
+        }
+      },
+      "n": 64,
+      "parameters": {
+        "R_0_0": {
+          "bias": 1.533690549065454,
+          "median": 0.5223015434502221,
+          "n_finite": 64,
+          "rmse": 2.8240610963406834
+        },
+        "R_0_1": {
+          "bias": 0.9939196862540537,
+          "median": 0.2516251557091704,
+          "n_finite": 64,
+          "rmse": 2.581486716721521
+        },
+        "R_0_2": {
+          "bias": 1.3032122748013864,
+          "median": 0.5092343681263399,
+          "n_finite": 32,
+          "rmse": 2.930810752662388
+        },
+        "R_1_1": {
+          "bias": 4.802138627450372,
+          "median": 2.0591896483275516,
+          "n_finite": 64,
+          "rmse": 8.758667552327749
+        },
+        "R_1_2": {
+          "bias": 1.9491469063617637,
+          "median": 0.696666025937458,
+          "n_finite": 32,
+          "rmse": 4.7626336498041315
+        },
+        "R_2_2": {
+          "bias": 6.584458573222973,
+          "median": 2.2535344487244164,
+          "n_finite": 32,
+          "rmse": 11.73511138866073
+        },
+        "alpha_0": {
+          "bias": 5.93285983478016,
+          "median": 2.1077770937879845,
+          "n_finite": 64,
+          "rmse": 10.041156330262606
+        },
+        "alpha_1": {
+          "bias": 5.93285983478016,
+          "median": 2.1077770937879845,
+          "n_finite": 64,
+          "rmse": 10.041156330262606
+        },
+        "alpha_2": {
+          "bias": 5.820227192931172,
+          "median": 1.9784730040484741,
+          "n_finite": 32,
+          "rmse": 9.977915079458214
+        },
+        "root_0": {
+          "bias": -0.005692689879583244,
+          "median": -0.30463847642479425,
+          "n_finite": 64,
+          "rmse": 0.08591333235173637
+        },
+        "root_1": {
+          "bias": -0.0026422874275964453,
+          "median": 0.20433308086596286,
+          "n_finite": 64,
+          "rmse": 0.1758118186917145
+        },
+        "root_2": {
+          "bias": 0.001242761513808064,
+          "median": 0.38040197922301533,
+          "n_finite": 32,
+          "rmse": 0.19326556168241513
+        }
+      },
+      "seconds_total": 8929.500585579546
+    },
+    "multivariate/OU_scalar": {
+      "boundary_fraction": 0.265625,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "multivariate_diagnostics": {
+        "by_correlation_truth": {
+          "0.0": {
+            "diffusion_relative_frobenius_mean": 3.9298808663339484,
+            "diffusion_relative_frobenius_median": 0.45497214701358846,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9280913978494624,
+                "dataset_mean_marginal_95_coverage": 0.9455645161290324,
+                "joint_95_coverage": 0.9280913978494624,
+                "marginal_95_coverage": 0.9448924731182796,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.28193925353853255
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9509408602150536,
+                "dataset_mean_marginal_95_coverage": 0.9510528673835125,
+                "joint_95_coverage": 0.9509408602150538,
+                "marginal_95_coverage": 0.9518817204301075,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.27441603920677865
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.1512295451284581
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "0.7": {
+            "diffusion_relative_frobenius_mean": 3.7570237943960407,
+            "diffusion_relative_frobenius_median": 0.24256636293664727,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9314516129032259,
+                "dataset_mean_marginal_95_coverage": 0.945676523297491,
+                "joint_95_coverage": 0.9314516129032258,
+                "marginal_95_coverage": 0.9456989247311828,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.30071492268406036
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.95497311827957,
+                "dataset_mean_marginal_95_coverage": 0.9459005376344085,
+                "joint_95_coverage": 0.9549731182795699,
+                "marginal_95_coverage": 0.9443548387096774,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.29202250001258717
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.13210552129018652
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_ntraits": {
+          "2": {
+            "diffusion_relative_frobenius_mean": 3.8703366417310407,
+            "diffusion_relative_frobenius_median": 0.3288320080844863,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9254032258064516,
+                "dataset_mean_marginal_95_coverage": 0.947244623655914,
+                "joint_95_coverage": 0.9254032258064516,
+                "marginal_95_coverage": 0.947244623655914,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2881349532594858
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9563172043010754,
+                "dataset_mean_marginal_95_coverage": 0.9502688172043011,
+                "joint_95_coverage": 0.9563172043010753,
+                "marginal_95_coverage": 0.9502688172043011,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2856222803753479
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.13428526411309907
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "3": {
+            "diffusion_relative_frobenius_mean": 3.8165680189989484,
+            "diffusion_relative_frobenius_median": 0.3816975692917538,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9341397849462366,
+                "dataset_mean_marginal_95_coverage": 0.9439964157706093,
+                "joint_95_coverage": 0.9341397849462365,
+                "marginal_95_coverage": 0.9439964157706093,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2936860659202676
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9495967741935484,
+                "dataset_mean_marginal_95_coverage": 0.94668458781362,
+                "joint_95_coverage": 0.9495967741935484,
+                "marginal_95_coverage": 0.9466845878136201,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.28183510759852504
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.14690194674445392
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_shape": {
+          "asymmetric": {
+            "diffusion_relative_frobenius_mean": 0.27207816083219305,
+            "diffusion_relative_frobenius_median": 0.2161794974036547,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9082661290322581,
+                "dataset_mean_marginal_95_coverage": 0.9346438172043011,
+                "joint_95_coverage": 0.9082661290322581,
+                "marginal_95_coverage": 0.9354838709677419,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.23146584981537036
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9546370967741936,
+                "dataset_mean_marginal_95_coverage": 0.9489247311827957,
+                "joint_95_coverage": 0.9546370967741935,
+                "marginal_95_coverage": 0.9475806451612904,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.21233476334779205
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.13897037497177564
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "balanced": {
+            "diffusion_relative_frobenius_mean": 0.2224218095927319,
+            "diffusion_relative_frobenius_median": 0.16673738224457413,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9274193548387097,
+                "dataset_mean_marginal_95_coverage": 0.9470766129032258,
+                "joint_95_coverage": 0.9274193548387096,
+                "marginal_95_coverage": 0.9463709677419355,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.28566269965278546
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9536290322580645,
+                "dataset_mean_marginal_95_coverage": 0.9497647849462365,
+                "joint_95_coverage": 0.9536290322580645,
+                "marginal_95_coverage": 0.9504032258064516,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2823228360153289
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.2138717454179979
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "non_ultrametric": {
+            "diffusion_relative_frobenius_mean": 1.192329414050112,
+            "diffusion_relative_frobenius_median": 0.4226508021807337,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9536290322580645,
+                "dataset_mean_marginal_95_coverage": 0.955141129032258,
+                "joint_95_coverage": 0.9536290322580645,
+                "marginal_95_coverage": 0.9540322580645161,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.3459757123158343
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9506048387096775,
+                "dataset_mean_marginal_95_coverage": 0.9467405913978495,
+                "joint_95_coverage": 0.9506048387096774,
+                "marginal_95_coverage": 0.9463709677419355,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.34070473898906284
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.10312684243557471
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "star": {
+            "diffusion_relative_frobenius_mean": 13.68697993698494,
+            "diffusion_relative_frobenius_median": 12.721778894519527,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.07039498498867561
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "diffusion_relative_frobenius_mean": 3.843452330364995,
+        "diffusion_relative_frobenius_median": 0.36600200897195123,
+        "n_converged": 64,
+        "n_datasets": 64,
+        "n_with_output": 64,
+        "nonroot": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.929771505376344,
+            "dataset_mean_marginal_95_coverage": 0.9456205197132617,
+            "joint_95_coverage": 0.9297715053763441,
+            "marginal_95_coverage": 0.9452956989247312,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.2914783074353436
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 0.9529569892473119,
+            "dataset_mean_marginal_95_coverage": 0.9484767025089607,
+            "joint_95_coverage": 0.9529569892473119,
+            "marginal_95_coverage": 0.9481182795698925,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.28335605083316795
+          }
+        },
+        "root": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.0,
+            "dataset_mean_marginal_95_coverage": 0.0,
+            "joint_95_coverage": 0.0,
+            "marginal_95_coverage": 0.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.1419898659678082
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 1.0,
+            "dataset_mean_marginal_95_coverage": 1.0,
+            "joint_95_coverage": 1.0,
+            "marginal_95_coverage": 1.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.0
+          }
+        }
+      },
+      "n": 64,
+      "parameters": {
+        "R_0_0": {
+          "bias": 1.2231594354164352,
+          "median": 0.41917918711603397,
+          "n_finite": 64,
+          "rmse": 2.34323659730198
+        },
+        "R_0_1": {
+          "bias": 0.7592333408166245,
+          "median": 0.31030066804234147,
+          "n_finite": 64,
+          "rmse": 2.138086335904503
+        },
+        "R_0_2": {
+          "bias": 0.7527934155838991,
+          "median": 0.2776584076031758,
+          "n_finite": 32,
+          "rmse": 2.441305850556655
+        },
+        "R_1_1": {
+          "bias": 4.386547853807726,
+          "median": 1.4559575537351963,
+          "n_finite": 64,
+          "rmse": 8.92964722432189
+        },
+        "R_1_2": {
+          "bias": 1.4819173232231542,
+          "median": 0.6903528831723629,
+          "n_finite": 32,
+          "rmse": 3.8160014206676047
+        },
+        "R_2_2": {
+          "bias": 5.054248215309924,
+          "median": 1.8498135881019513,
+          "n_finite": 32,
+          "rmse": 9.428739674672855
+        },
+        "alpha_0": {
+          "bias": 5.213375337100237,
+          "median": 1.7352721562524398,
+          "n_finite": 64,
+          "rmse": 9.705674727769386
+        },
+        "alpha_1": {
+          "bias": 5.213375337100237,
+          "median": 1.7352721562524398,
+          "n_finite": 64,
+          "rmse": 9.705674727769386
+        },
+        "alpha_2": {
+          "bias": 5.542102414087986,
+          "median": 1.8812161597283548,
+          "n_finite": 32,
+          "rmse": 9.98764737490108
+        },
+        "root_0": {
+          "bias": -0.008600946857827882,
+          "median": -0.2979245828620535,
+          "n_finite": 64,
+          "rmse": 0.10367221917504384
+        },
+        "root_1": {
+          "bias": -0.020491384948563625,
+          "median": 0.18951117218929558,
+          "n_finite": 64,
+          "rmse": 0.155693179323959
+        },
+        "root_2": {
+          "bias": -0.023202486747963907,
+          "median": 0.39986375242746747,
+          "n_finite": 32,
+          "rmse": 0.175581946550376
+        }
+      },
+      "seconds_total": 67.05524910800159
+    },
+    "multivariate/OU_weak": {
+      "boundary_fraction": 0.515625,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "multivariate_diagnostics": {
+        "by_correlation_truth": {
+          "0.0": {
+            "diffusion_relative_frobenius_mean": 9.33075141449561,
+            "diffusion_relative_frobenius_median": 0.2598756270589514,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.922043010752688,
+                "dataset_mean_marginal_95_coverage": 0.940636200716846,
+                "joint_95_coverage": 0.9220430107526881,
+                "marginal_95_coverage": 0.9395161290322581,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2668151800849801
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9489247311827956,
+                "dataset_mean_marginal_95_coverage": 0.9517249103942653,
+                "joint_95_coverage": 0.9489247311827957,
+                "marginal_95_coverage": 0.9505376344086022,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.25269458175685766
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.32584268057758276
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "0.7": {
+            "diffusion_relative_frobenius_mean": 8.26179672863144,
+            "diffusion_relative_frobenius_median": 0.27758935634755455,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9327956989247314,
+                "dataset_mean_marginal_95_coverage": 0.938508064516129,
+                "joint_95_coverage": 0.9327956989247311,
+                "marginal_95_coverage": 0.9395161290322581,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.26986453330892585
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9516129032258065,
+                "dataset_mean_marginal_95_coverage": 0.9398521505376344,
+                "joint_95_coverage": 0.9516129032258065,
+                "marginal_95_coverage": 0.9397849462365592,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 3720,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2569870631523637
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.28887241679132686
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 80,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_ntraits": {
+          "2": {
+            "diffusion_relative_frobenius_mean": 8.277250699595687,
+            "diffusion_relative_frobenius_median": 0.26731410053258375,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9334677419354839,
+                "dataset_mean_marginal_95_coverage": 0.9398521505376344,
+                "joint_95_coverage": 0.9334677419354839,
+                "marginal_95_coverage": 0.9398521505376344,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2686502937430437
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9603494623655914,
+                "dataset_mean_marginal_95_coverage": 0.9489247311827956,
+                "joint_95_coverage": 0.9603494623655914,
+                "marginal_95_coverage": 0.9489247311827957,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 2976,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.25473929794254974
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.32524143119229676
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 64,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          },
+          "3": {
+            "diffusion_relative_frobenius_mean": 9.315297443531364,
+            "diffusion_relative_frobenius_median": 0.2701508828739222,
+            "n_converged": 32,
+            "n_datasets": 32,
+            "n_with_output": 32,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9213709677419355,
+                "dataset_mean_marginal_95_coverage": 0.9392921146953405,
+                "joint_95_coverage": 0.9213709677419355,
+                "marginal_95_coverage": 0.9392921146953405,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2681399236705309
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9401881720430106,
+                "dataset_mean_marginal_95_coverage": 0.942652329749104,
+                "joint_95_coverage": 0.9401881720430108,
+                "marginal_95_coverage": 0.942652329749104,
+                "n_datasets": 24,
+                "n_nodes": 1488,
+                "n_trait_values": 4464,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.25492354138698736
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.29579713602630303
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 32,
+                "n_nodes": 32,
+                "n_trait_values": 96,
+                "rank_deficient_nodes": 32,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "by_shape": {
+          "asymmetric": {
+            "diffusion_relative_frobenius_mean": 0.23097581609467463,
+            "diffusion_relative_frobenius_median": 0.2530199367633249,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.904233870967742,
+                "dataset_mean_marginal_95_coverage": 0.9301075268817205,
+                "joint_95_coverage": 0.9042338709677419,
+                "marginal_95_coverage": 0.930241935483871,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.21664291011469272
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9516129032258065,
+                "dataset_mean_marginal_95_coverage": 0.9438844086021505,
+                "joint_95_coverage": 0.9516129032258065,
+                "marginal_95_coverage": 0.9407258064516129,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.1862542779875785
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.4001571440774081
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "balanced": {
+            "diffusion_relative_frobenius_mean": 0.2711146205993885,
+            "diffusion_relative_frobenius_median": 0.18609632042829927,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9566532258064517,
+                "dataset_mean_marginal_95_coverage": 0.9590053763440861,
+                "joint_95_coverage": 0.9566532258064516,
+                "marginal_95_coverage": 0.9588709677419355,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.2667822301697984
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9566532258064517,
+                "dataset_mean_marginal_95_coverage": 0.9517809139784946,
+                "joint_95_coverage": 0.9566532258064516,
+                "marginal_95_coverage": 0.9528225806451613,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.25720894850372233
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.37914925902897745
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "non_ultrametric": {
+            "diffusion_relative_frobenius_mean": 0.23184298087551347,
+            "diffusion_relative_frobenius_median": 0.18654968909693295,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.9213709677419355,
+                "dataset_mean_marginal_95_coverage": 0.929603494623656,
+                "joint_95_coverage": 0.9213709677419355,
+                "marginal_95_coverage": 0.9294354838709677,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.31291995966285524
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 0.9425403225806452,
+                "dataset_mean_marginal_95_coverage": 0.9417002688172044,
+                "joint_95_coverage": 0.9425403225806451,
+                "marginal_95_coverage": 0.9419354838709677,
+                "n_datasets": 16,
+                "n_nodes": 992,
+                "n_trait_values": 2480,
+                "rank_deficient_nodes": 0,
+                "rmse": 0.3065913471648549
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.2547890082882617
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          },
+          "star": {
+            "diffusion_relative_frobenius_mean": 34.45116286868453,
+            "diffusion_relative_frobenius_median": 35.95442056373871,
+            "n_converged": 16,
+            "n_datasets": 16,
+            "n_with_output": 16,
+            "nonroot": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": null,
+                "dataset_mean_marginal_95_coverage": null,
+                "joint_95_coverage": null,
+                "marginal_95_coverage": null,
+                "n_datasets": 0,
+                "n_nodes": 0,
+                "n_trait_values": 0,
+                "rank_deficient_nodes": 0,
+                "rmse": null
+              }
+            },
+            "root": {
+              "fitted": {
+                "dataset_mean_joint_95_coverage": 0.0,
+                "dataset_mean_marginal_95_coverage": 0.0,
+                "joint_95_coverage": 0.0,
+                "marginal_95_coverage": 0.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.10219643836635067
+              },
+              "oracle": {
+                "dataset_mean_joint_95_coverage": 1.0,
+                "dataset_mean_marginal_95_coverage": 1.0,
+                "joint_95_coverage": 1.0,
+                "marginal_95_coverage": 1.0,
+                "n_datasets": 16,
+                "n_nodes": 16,
+                "n_trait_values": 40,
+                "rank_deficient_nodes": 16,
+                "rmse": 0.0
+              }
+            }
+          }
+        },
+        "diffusion_relative_frobenius_mean": 8.796274071563527,
+        "diffusion_relative_frobenius_median": 0.2701508828739222,
+        "n_converged": 64,
+        "n_datasets": 64,
+        "n_with_output": 64,
+        "nonroot": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.9274193548387096,
+            "dataset_mean_marginal_95_coverage": 0.9395721326164875,
+            "joint_95_coverage": 0.9274193548387096,
+            "marginal_95_coverage": 0.9395161290322581,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.26834418818173117
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 0.950268817204301,
+            "dataset_mean_marginal_95_coverage": 0.9457885304659498,
+            "joint_95_coverage": 0.9502688172043011,
+            "marginal_95_coverage": 0.9451612903225807,
+            "n_datasets": 48,
+            "n_nodes": 2976,
+            "n_trait_values": 7440,
+            "rank_deficient_nodes": 0,
+            "rmse": 0.2548498599930459
+          }
+        },
+        "root": {
+          "fitted": {
+            "dataset_mean_joint_95_coverage": 0.0,
+            "dataset_mean_marginal_95_coverage": 0.0,
+            "joint_95_coverage": 0.0,
+            "marginal_95_coverage": 0.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.3079129143677208
+          },
+          "oracle": {
+            "dataset_mean_joint_95_coverage": 1.0,
+            "dataset_mean_marginal_95_coverage": 1.0,
+            "joint_95_coverage": 1.0,
+            "marginal_95_coverage": 1.0,
+            "n_datasets": 64,
+            "n_nodes": 64,
+            "n_trait_values": 160,
+            "rank_deficient_nodes": 64,
+            "rmse": 0.0
+          }
+        }
+      },
+      "n": 64,
+      "parameters": {
+        "R_0_0": {
+          "bias": 3.1880940920020575,
+          "median": 0.41489108053829504,
+          "n_finite": 64,
+          "rmse": 6.40344772511317
+        },
+        "R_0_1": {
+          "bias": 1.6106021564700062,
+          "median": 0.31291639573366786,
+          "n_finite": 64,
+          "rmse": 4.9434574160184575
+        },
+        "R_0_2": {
+          "bias": 2.041899855301779,
+          "median": 0.37251246999396337,
+          "n_finite": 32,
+          "rmse": 5.893381094821012
+        },
+        "R_1_1": {
+          "bias": 9.691051513664517,
+          "median": 1.4561870053398847,
+          "n_finite": 64,
+          "rmse": 19.971633809349743
+        },
+        "R_1_2": {
+          "bias": 4.051677186706487,
+          "median": 0.7000899139696427,
+          "n_finite": 32,
+          "rmse": 10.095924083551235
+        },
+        "R_2_2": {
+          "bias": 12.99435778552313,
+          "median": 1.6505667911083948,
+          "n_finite": 32,
+          "rmse": 26.345914682561283
+        },
+        "alpha_0": {
+          "bias": 5.110682143994353,
+          "median": 0.2985179605562281,
+          "n_finite": 64,
+          "rmse": 9.978627661089565
+        },
+        "alpha_1": {
+          "bias": 5.110682143994353,
+          "median": 0.2985179605562281,
+          "n_finite": 64,
+          "rmse": 9.978627661089565
+        },
+        "alpha_2": {
+          "bias": 5.118888475542387,
+          "median": 0.2985179605562281,
+          "n_finite": 32,
+          "rmse": 9.977934910001707
+        },
+        "root_0": {
+          "bias": -0.033381126176037904,
+          "median": -0.30607417648801094,
+          "n_finite": 64,
+          "rmse": 0.16893992471289757
+        },
+        "root_1": {
+          "bias": -0.017079603802302588,
+          "median": 0.1830073196352991,
+          "n_finite": 64,
+          "rmse": 0.3610155004489985
+        },
+        "root_2": {
+          "bias": 0.005601541339936497,
+          "median": 0.38973540156011977,
+          "n_finite": 32,
+          "rmse": 0.39535558010383026
+        }
+      },
+      "seconds_total": 155.14060521218926
+    }
+  }
+}

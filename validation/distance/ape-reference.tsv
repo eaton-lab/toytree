@@ -1,0 +1,8 @@
+ape_version	5.8.1
+a	b	c	d
+a	0	3	14	15
+b	3	0	15	16
+c	14	15	0	9
+d	15	16	9	0
+rf	2
+branch_score	14.212670403551895

@@ -1,0 +1,1087 @@
+{
+  "cases": [
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 48384,
+        "internal_groups": 63,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -126.85911416680824,
+        "log_relative_tail_proxy": -70.7433375439823,
+        "max_kernel_mass_error": 5.355715870791755e-13,
+        "max_normalization_residual": 3.1086244689504383e-15,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 3.3645392851904035,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 1.0821565865626326e-11,
+        "moment": 9.19467625903792e-14,
+        "passed": true,
+        "probability": 1.9695356456850277e-13
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 3.369199689012021,
+      "id": "scaling/64/0",
+      "kernel_checks_passed": true,
+      "log_likelihood": -56.115776622825926,
+      "ntips": 64,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 1.3500311979441904e-12,
+          "moment": 1.326716514427062e-14,
+          "passed": true,
+          "probability": 2.9531932455029164e-14,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 2.7853275241795927e-12,
+          "moment": 4.0822403925778147e-14,
+          "passed": true,
+          "probability": 6.017408793468348e-14,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 8.839009976480156,
+      "shape": "balanced",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 48384,
+        "internal_groups": 63,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -126.85911416680824,
+        "log_relative_tail_proxy": -77.36384157505361,
+        "max_kernel_mass_error": 0.002028688146250568,
+        "max_normalization_residual": 8.881784197001252e-15,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 3.339512152131647,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 1.1610268302320037e-11,
+        "moment": 2.0724542597926538e-13,
+        "passed": true,
+        "probability": 4.933831121434196e-13
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 3.34662659605965,
+      "id": "scaling/64/1",
+      "kernel_checks_passed": false,
+      "log_likelihood": -49.495272591754635,
+      "ntips": 64,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 1.752340494931559e-10,
+          "moment": 5.177774089961032e-11,
+          "passed": true,
+          "probability": 2.006128596576673e-11,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 1.8396864803094104e-05,
+          "moment": 2.802084804967653e-06,
+          "passed": false,
+          "probability": 1.7023275912242397e-06,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 13.791139679495245,
+      "shape": "asymmetric",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 1,
+        "internal_groups": 1,
+        "largest_grid": 1,
+        "log_prior_tail_bound": null,
+        "log_relative_tail_proxy": null,
+        "max_kernel_mass_error": 0.0,
+        "max_normalization_residual": 0.0,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 0.00667612487450242,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 0.0,
+        "moment": 0.0,
+        "passed": true,
+        "probability": 0.0
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 0.009293241892009974,
+      "id": "scaling/64/2",
+      "kernel_checks_passed": true,
+      "log_likelihood": -0.050712689501662425,
+      "ntips": 64,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 0.04821930360049009,
+      "shape": "star",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 48384,
+        "internal_groups": 63,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -126.85911416680824,
+        "log_relative_tail_proxy": -114.6560501970795,
+        "max_kernel_mass_error": 7.72715225139109e-13,
+        "max_normalization_residual": 2.6645352591003757e-15,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 3.476146907079965,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 2.447819724693545e-12,
+        "moment": 6.832997494667916e-14,
+        "passed": true,
+        "probability": 2.1094237467877974e-15
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 3.4812352200970054,
+      "id": "scaling/64/3",
+      "kernel_checks_passed": true,
+      "log_likelihood": -12.203063969728746,
+      "ntips": 64,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 1.7763568394002505e-14,
+          "moment": 4.7305367270777885e-14,
+          "passed": true,
+          "probability": 9.992007221626409e-16,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 5.207532183248986e-10,
+          "moment": 8.377195176515961e-10,
+          "passed": true,
+          "probability": 8.789635685957364e-13,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 13.721322246827185,
+      "shape": "non_ultrametric",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 97536,
+        "internal_groups": 127,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -126.15806180674119,
+        "log_relative_tail_proxy": -105.36984345819408,
+        "max_kernel_mass_error": 6.057376822354854e-13,
+        "max_normalization_residual": 3.1086244689504383e-15,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 16.38362465798855,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 1.2079226507921703e-12,
+        "moment": 1.352684220113547e-13,
+        "passed": true,
+        "probability": 3.93574062229618e-14
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 16.400133489165455,
+      "id": "scaling/128/0",
+      "kernel_checks_passed": true,
+      "log_likelihood": -20.78821834854711,
+      "ntips": 128,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 5.044853423896711e-13,
+          "moment": 5.29644458084541e-14,
+          "passed": true,
+          "probability": 9.43689570931383e-15,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 8.704148513061227e-13,
+          "moment": 8.598933554784312e-14,
+          "passed": true,
+          "probability": 3.425038030968608e-14,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 30.15233773458749,
+      "shape": "balanced",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 97536,
+        "internal_groups": 127,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -126.15806180674119,
+        "log_relative_tail_proxy": -53.744321420623976,
+        "max_kernel_mass_error": 0.07197114481454969,
+        "max_normalization_residual": 3.552713678800501e-14,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 6.441293682903051,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 8.858565081482084e-07,
+        "moment": 6.216715616913235e-07,
+        "passed": true,
+        "probability": 6.598652735334554e-09
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 6.449185256846249,
+      "id": "scaling/128/1",
+      "kernel_checks_passed": false,
+      "log_likelihood": -72.41374038611721,
+      "ntips": 128,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 0.0010173372861999042,
+          "moment": 0.000310550775540672,
+          "passed": false,
+          "probability": 4.808557548474646e-06,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 0.21863615393613145,
+          "moment": 0.03946890655635605,
+          "passed": false,
+          "probability": 0.0008341635715812812,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 15.989803197793663,
+      "shape": "asymmetric",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 1,
+        "internal_groups": 1,
+        "largest_grid": 1,
+        "log_prior_tail_bound": null,
+        "log_relative_tail_proxy": null,
+        "max_kernel_mass_error": 0.0,
+        "max_normalization_residual": 0.0,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 0.008609806187450886,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 0.0,
+        "moment": 0.0,
+        "passed": true,
+        "probability": 0.0
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 0.012435352895408869,
+      "id": "scaling/128/2",
+      "kernel_checks_passed": true,
+      "log_likelihood": -0.38108277246987576,
+      "ntips": 128,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 0.06794690154492855,
+      "shape": "star",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 97536,
+        "internal_groups": 127,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -126.15806180674119,
+        "log_relative_tail_proxy": -95.1290954543079,
+        "max_kernel_mass_error": 1.0254019855437946e-12,
+        "max_normalization_residual": 3.1086244689504383e-15,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 8.506389900110662,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 2.7746693831431912e-12,
+        "moment": 1.3222404971201478e-13,
+        "passed": true,
+        "probability": 1.0347278589506459e-13
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 8.514458157122135,
+      "id": "scaling/128/3",
+      "kernel_checks_passed": true,
+      "log_likelihood": -31.028966352433287,
+      "ntips": 128,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 3.019806626980426e-13,
+          "moment": 4.977104231070639e-14,
+          "passed": true,
+          "probability": 1.432187701766452e-14,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 1.0570612829496895e-08,
+          "moment": 9.02476479433721e-09,
+          "passed": true,
+          "probability": 8.567591081032333e-11,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 38.91938788397238,
+      "shape": "non_ultrametric",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 195840,
+        "internal_groups": 255,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -125.46098534804135,
+        "log_relative_tail_proxy": -47.07357133465811,
+        "max_kernel_mass_error": 7.105427357601002e-13,
+        "max_normalization_residual": 8.43769498715119e-15,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 11.49612731905654,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 9.706013770482969e-12,
+        "moment": 1.9320687885025802e-13,
+        "passed": true,
+        "probability": 2.474687121889474e-13
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 11.507173689082265,
+      "id": "scaling/256/0",
+      "kernel_checks_passed": true,
+      "log_likelihood": -78.38741401338324,
+      "ntips": 256,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 2.7569058147491887e-12,
+          "moment": 4.1196208985269226e-14,
+          "passed": true,
+          "probability": 3.963496197911809e-14,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 2.3732127374387346e-12,
+          "moment": 1.225718846079134e-13,
+          "passed": true,
+          "probability": 7.560618797697316e-14,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 31.56914183590561,
+      "shape": "balanced",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 195840,
+        "internal_groups": 255,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -125.46098534804135,
+        "log_relative_tail_proxy": -48.84168932848732,
+        "max_kernel_mass_error": 0.39317753830434987,
+        "max_normalization_residual": 6.52811138479592e-14,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 85.39622537605464,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 0.024361829320312722,
+        "moment": 0.0022125075431498873,
+        "passed": false,
+        "probability": 1.5452911217295195e-07
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 85.42682376690209,
+      "id": "scaling/256/1",
+      "kernel_checks_passed": false,
+      "log_likelihood": -76.61929601955403,
+      "ntips": 256,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 1.6155003636642675,
+          "moment": 0.07945670424197193,
+          "passed": false,
+          "probability": 1.449328355063173e-05,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 27.49929875880111,
+          "moment": 0.31869960487090027,
+          "passed": false,
+          "probability": 0.0008762711270825507,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 129.42112958151847,
+      "shape": "asymmetric",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 1,
+        "internal_groups": 1,
+        "largest_grid": 1,
+        "log_prior_tail_bound": null,
+        "log_relative_tail_proxy": null,
+        "max_kernel_mass_error": 0.0,
+        "max_normalization_residual": 0.0,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 0.013460708782076836,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 0.0,
+        "moment": 0.0,
+        "passed": true,
+        "probability": 0.0
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 0.01894905185326934,
+      "id": "scaling/256/2",
+      "kernel_checks_passed": true,
+      "log_likelihood": -60.82452911114284,
+      "ntips": 256,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 0.10697990795597434,
+      "shape": "star",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 195840,
+        "internal_groups": 255,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -125.46098534804135,
+        "log_relative_tail_proxy": 67.85975346216186,
+        "max_kernel_mass_error": 5.0168758036761574e-11,
+        "max_normalization_residual": 3.8191672047105385e-14,
+        "order": 256,
+        "relative_tail_passed": false,
+        "seconds": 12.203400243073702,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 2.970068635477219e-11,
+        "moment": 1.6019333717032244e-13,
+        "passed": true,
+        "probability": 2.5435209494162336e-13
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 12.217537958640605,
+      "id": "scaling/256/3",
+      "kernel_checks_passed": true,
+      "log_likelihood": -193.3207388102032,
+      "ntips": 256,
+      "relative_tail_passed": false,
+      "resolution": [
+        {
+          "loglik": 4.121147867408581e-12,
+          "moment": 2.1665248309399446e-14,
+          "passed": true,
+          "probability": 3.552713678800501e-14,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 4.345679371908773e-11,
+          "moment": 4.784326936324539e-11,
+          "passed": true,
+          "probability": 2.74724687443495e-12,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 29.142099702730775,
+      "shape": "non_ultrametric",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 392448,
+        "internal_groups": 511,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -124.76587930299607,
+        "log_relative_tail_proxy": 40.3741268242114,
+        "max_kernel_mass_error": 8.375522497772181e-13,
+        "max_normalization_residual": 3.019806626980426e-14,
+        "order": 256,
+        "relative_tail_passed": false,
+        "seconds": 26.72505553299561,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 3.2230218494078144e-11,
+        "moment": 2.1418689011772795e-13,
+        "passed": true,
+        "probability": 2.728928194528635e-13
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 26.75107972184196,
+      "id": "scaling/512/0",
+      "kernel_checks_passed": true,
+      "log_likelihood": -165.14000612720747,
+      "ntips": 512,
+      "relative_tail_passed": false,
+      "resolution": [
+        {
+          "loglik": 7.048583938740194e-12,
+          "moment": 5.766332699912463e-14,
+          "passed": true,
+          "probability": 4.596323321948148e-14,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 5.144329406903125e-12,
+          "moment": 1.4210856407615052e-13,
+          "passed": true,
+          "probability": 8.01581023779363e-14,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 80.00022537773475,
+      "shape": "balanced",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 392448,
+        "internal_groups": 511,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -124.76587930299607,
+        "log_relative_tail_proxy": 350.1869823479202,
+        "max_kernel_mass_error": 0.9693570349944782,
+        "max_normalization_residual": 3.774758283725532e-13,
+        "order": 256,
+        "relative_tail_passed": false,
+        "seconds": 141.6587145878002,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 1.268600897219585e-06,
+        "moment": 1.8783804719679978e-06,
+        "passed": false,
+        "probability": 5.155282230551173e-07
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 141.71405844390392,
+      "id": "scaling/512/1",
+      "kernel_checks_passed": false,
+      "log_likelihood": -474.95286165091625,
+      "ntips": 512,
+      "relative_tail_passed": false,
+      "resolution": [
+        {
+          "loglik": 0.0028658634134330896,
+          "moment": 0.0001778566525167814,
+          "passed": false,
+          "probability": 0.0003225179588158822,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 0.2794851603737811,
+          "moment": 0.007339721909537261,
+          "passed": false,
+          "probability": 0.017316010372983304,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 208.50796054210514,
+      "shape": "asymmetric",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 1,
+        "internal_groups": 1,
+        "largest_grid": 1,
+        "log_prior_tail_bound": null,
+        "log_relative_tail_proxy": null,
+        "max_kernel_mass_error": 0.0,
+        "max_normalization_residual": 0.0,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 0.07325379271060228,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 0.0,
+        "moment": 0.0,
+        "passed": true,
+        "probability": 0.0
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 0.09604491479694843,
+      "id": "scaling/512/2",
+      "kernel_checks_passed": true,
+      "log_likelihood": -479.4856947003035,
+      "ntips": 512,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 0.5479470393620431,
+      "shape": "star",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 392448,
+        "internal_groups": 511,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -124.76587930299607,
+        "log_relative_tail_proxy": 402.9168651734493,
+        "max_kernel_mass_error": 4.603105008271768e-09,
+        "max_normalization_residual": 1.0791367799356522e-13,
+        "order": 256,
+        "relative_tail_passed": false,
+        "seconds": 37.3542526406236,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 6.8098415795248e-11,
+        "moment": 1.2730257993166419e-13,
+        "passed": true,
+        "probability": 3.999023334699814e-13
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 37.380497951991856,
+      "id": "scaling/512/3",
+      "kernel_checks_passed": true,
+      "log_likelihood": -527.6827444764454,
+      "ntips": 512,
+      "relative_tail_passed": false,
+      "resolution": [
+        {
+          "loglik": 8.86757334228605e-12,
+          "moment": 2.1825325193071185e-14,
+          "passed": true,
+          "probability": 6.006306563222097e-14,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 2.091837814077735e-11,
+          "moment": 7.66843377521882e-13,
+          "passed": true,
+          "probability": 2.0761170560490427e-13,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 77.02126887114719,
+      "shape": "non_ultrametric",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 785664,
+        "internal_groups": 1023,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -124.07175412724816,
+        "log_relative_tail_proxy": 357.78728906017903,
+        "max_kernel_mass_error": 6.297184995673888e-13,
+        "max_normalization_residual": 7.194245199571014e-14,
+        "order": 256,
+        "relative_tail_passed": false,
+        "seconds": 72.72085514105856,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 9.947598300641403e-11,
+        "moment": 2.1562603099257183e-13,
+        "passed": true,
+        "probability": 2.545741395465484e-13
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 72.82902814121917,
+      "id": "scaling/1024/0",
+      "kernel_checks_passed": true,
+      "log_likelihood": -481.8590431874272,
+      "ntips": 1024,
+      "relative_tail_passed": false,
+      "resolution": [
+        {
+          "loglik": 1.5802470443304628e-11,
+          "moment": 6.636915714816256e-14,
+          "passed": true,
+          "probability": 4.263256414560601e-14,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 2.2168933355715126e-11,
+          "moment": 1.3080867780197865e-12,
+          "passed": true,
+          "probability": 8.415490526658687e-14,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 169.38310700515285,
+      "shape": "balanced",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 785664,
+        "internal_groups": 1023,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -124.07175412724816,
+        "log_relative_tail_proxy": 207.16739027219904,
+        "max_kernel_mass_error": 1.7910190301325057,
+        "max_normalization_residual": 4.554134847012392e-13,
+        "order": 256,
+        "relative_tail_passed": false,
+        "seconds": 79.81790004717186,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 77.087901227033,
+        "moment": 0.4095408090922397,
+        "passed": false,
+        "probability": 3.4604945419292044e-05
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 79.87467572791502,
+      "id": "scaling/1024/1",
+      "kernel_checks_passed": false,
+      "log_likelihood": -331.2391443994472,
+      "ntips": 1024,
+      "relative_tail_passed": false,
+      "resolution": [
+        {
+          "loglik": 302.77185048350674,
+          "moment": 0.34098561578030073,
+          "passed": false,
+          "probability": 3.581786981898816e-05,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 592.2272596234756,
+          "moment": 0.41855835021440646,
+          "passed": false,
+          "probability": 1.2129244011394036e-06,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 166.82855888688937,
+      "shape": "asymmetric",
+      "stable": false
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 1,
+        "internal_groups": 1,
+        "largest_grid": 1,
+        "log_prior_tail_bound": null,
+        "log_relative_tail_proxy": null,
+        "max_kernel_mass_error": 0.0,
+        "max_normalization_residual": 0.0,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 0.14810897409915924,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 0.0,
+        "moment": 0.0,
+        "passed": true,
+        "probability": 0.0
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 0.19596013380214572,
+      "id": "scaling/1024/2",
+      "kernel_checks_passed": true,
+      "log_likelihood": -480.5462165896313,
+      "ntips": 1024,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 0.0,
+          "moment": 0.0,
+          "passed": true,
+          "probability": 0.0,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 1.1903745695017278,
+      "shape": "star",
+      "stable": true
+    },
+    {
+      "complete": true,
+      "diagnostics": {
+        "evidence_exceeds_one": false,
+        "grid_points": 785664,
+        "internal_groups": 1023,
+        "largest_grid": 768,
+        "log_prior_tail_bound": -124.07175412724816,
+        "log_relative_tail_proxy": -88.18219510021498,
+        "max_kernel_mass_error": 6.318998657661723e-10,
+        "max_normalization_residual": 7.105427357601002e-15,
+        "order": 256,
+        "relative_tail_passed": true,
+        "seconds": 51.84481065813452,
+        "stable": null,
+        "tail_sd": 16.0,
+        "version": "threshold-pruning-legendre-v1"
+      },
+      "domain_change": {
+        "loglik": 1.7777779248717707e-11,
+        "moment": 6.219406361331316e-13,
+        "passed": true,
+        "probability": 2.886579864025407e-15
+      },
+      "errors": 0,
+      "evaluations": 6,
+      "final_seconds": 51.913770684972405,
+      "id": "scaling/1024/3",
+      "kernel_checks_passed": true,
+      "log_likelihood": -35.889559027033165,
+      "ntips": 1024,
+      "relative_tail_passed": true,
+      "resolution": [
+        {
+          "loglik": 4.135358722123783e-12,
+          "moment": 1.7993061394185701e-13,
+          "passed": true,
+          "probability": 1.2212453270876722e-15,
+          "tail_sd": 8.0
+        },
+        {
+          "loglik": 0.00012155750062703419,
+          "moment": 3.0554610080838474e-05,
+          "passed": false,
+          "probability": 7.738933194278985e-08,
+          "tail_sd": 16.0
+        }
+      ],
+      "seconds": 140.71434670686722,
+      "shape": "non_ultrametric",
+      "stable": false
+    }
+  ],
+  "conditioning": "Fixed generating/reference cutpoints; not free-cut MCMC.",
+  "config": {
+    "orders": [
+      64,
+      128,
+      256
+    ],
+    "tail_sds": [
+      8.0,
+      16.0
+    ]
+  },
+  "mode": "confirmation",
+  "provenance": {
+    "environment": {
+      "dtype": "float64",
+      "machine": "x86_64",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "python": "3.12.4",
+      "sampler": "threshold-gibbs-v1",
+      "scipy": "1.14.0",
+      "system": "Linux",
+      "toytree": "3.1.0.dev1"
+    },
+    "hash_kind": "python_ast_without_docstrings",
+    "source_sha256": "4530e3236c03a98c310e981308c30a9e720bab1466db6f8eaf449f9044755776"
+  },
+  "suite": "scaling",
+  "summary": {
+    "cases": 20,
+    "complete": 20,
+    "evaluation_seconds": 1155.9623069511726,
+    "failed_evaluations": 0,
+    "stable": 10
+  },
+  "tolerances": {
+    "loglik": 1e-06,
+    "moment": 1e-05,
+    "probability": 1e-06,
+    "tail": 1e-06
+  },
+  "version": "threshold-pruning-legendre-v1"
+}

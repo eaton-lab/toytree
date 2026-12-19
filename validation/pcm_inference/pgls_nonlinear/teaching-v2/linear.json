@@ -1,0 +1,39 @@
+{
+  "example": "linear",
+  "started": true,
+  "finished": false,
+  "hashes": {
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_data.py": "762126a77eba68208bebaa1fc6a5be1ce8fc5b7c161e533da9d146ca2beeea45",
+    "toytree/pcm/src/phylolinalg/pgls_nonlinear_prediction.py": "aea744a587defe0b95714eb4b034e2fa56e3c8c8ceed6ef3f22271cae5035156",
+    "toytree/pcm/src/phylolinalg/pgls_infer.py": "38a773987ea2788eef809ab4e1b4ed39e8987e454d94ebb7cad91b2ab39e9b54",
+    "toytree/pcm/src/phylolinalg/pgls_threshold.py": "06bfbf53dc87fd6560df06eca949668501650634425fa0927feb6d36cc0805d0",
+    "toytree/pcm/src/phylolinalg/pgls_bayesian.py": "c18bf59e04d3dca9a3936370f8e4343ba3f603c06576438be918e6a40b4b18e8",
+    "toytree/pcm/src/phylolinalg/pgls_multivariate.py": "aa50026e65b700abce6e018c32e5dcb6bfa3637d36a95ed00ec00da50b5f2359",
+    "toytree/pcm/src/phylolinalg/_pgls_gaussian.py": "7a91c2762e0f95bb85947d68fa7d8b54c8d176ade81cfc2e2710ee58c4cb81b3",
+    "toytree/pcm/src/phylolinalg/_pgls_nonlinear_sampler.py": "9a22f4c3efdb2214fe66b140ed4b83ee05e79ff78a85773f34b0dfa7927e53b9",
+    "toytree/pcm/src/phylolinalg/pgls_nonlinear_hierarchical.py": "775253d7a3f7639afe85e201aff62109665e20a20fe6aa614bb8b1c649c3a374",
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_model.py": "ece83d216cabd544a23b6bb6029650504acec868c17e73cc957da6bf65c2f9ac",
+    "toytree/pcm/src/phylolinalg/pgls.py": "dcf38e1d6d8d24e37365a0b5fb57d2ea5fc4ccca3496b4dd32590b336fcc8f53",
+    "toytree/pcm/src/phylolinalg/pgls_curve.py": "9169e49734abaf8727d4551ba789daeee91b79bc7cfdb9fd4ea5c76c7e03010f",
+    "toytree/pcm/src/phylolinalg/pgls_anova.py": "c51713e6dcf69a62e4e1f0aded7ac01b5caa2cccd6d37e45343162914667f971",
+    "toytree/pcm/src/phylolinalg/pgls_hierarchical.py": "64f0e9d57d1d73a7921d3c5e7f81bec33a07339ff430540b8759ef19163f248f",
+    "validation/pcm_inference/pgls_nonlinear/study.py": "5cf975b0df2c9be51fef80a4790e1ec1ce1acd856940f44bfddbc001eb123251",
+    "validation/pcm_inference/pgls_nonlinear/manifest.json": "f6f4bb0d48fe3a7f53f5c67dec6abd97650b3cbcc663bdb360c8bb3e32d1df5b"
+  },
+  "seed": 91035,
+  "error": null,
+  "stopped": true,
+  "stop_reason": "Stopped after v1 diagnostics motivated population-wise assay-variance updates; checkpoints retained.",
+  "retained_at_stop": [
+    1750,
+    0,
+    0,
+    0
+  ],
+  "warmup_at_stop": [
+    1000,
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-13",
+  "scope": "Approved public API naming step; behavior and defaults unchanged.",
+  "renames": {
+    "neighbor_joining_tree": "matrix_to_nj",
+    "bionj_tree": "matrix_to_bionj",
+    "upgma_tree": "matrix_to_upgma",
+    "infer_sequence_tree": "infer_distance_tree",
+    "infer_sequence_tree_ml": "infer_likelihood_tree",
+    "bootstrap_sequence_tree": "bootstrap_distance_tree",
+    "bootstrap_sequence_tree_ml": "bootstrap_likelihood_tree"
+  },
+  "deprecated_aliases": false,
+  "public_docs_changed": false,
+  "frozen_reference_sources_changed": false,
+  "reference_loader": "Private import adaptation preserves archived function bodies and names without production aliases.",
+  "validation": {
+    "focused_passed": 135,
+    "regressions_passed": 3166,
+    "skipped": 1,
+    "skip_reason": "Existing alien-tree redesign skip.",
+    "warnings": 4,
+    "seconds": 288.18,
+    "scope": [
+      "tests/infer",
+      "tests/core/test_alignment.py",
+      "tests/pcm/test_vcv.py"
+    ],
+    "lint": "Changed inference, test and baseline-loader files pass; pre-existing I001 import-order issue in PCM vcv.py preserved."
+  },
+  "pending_organization_steps": [
+    "Shared distance-matrix/alignment workflow and UPGMA options.",
+    "Rooted-clade bootstrap support for UPGMA.",
+    "Structured parameter docstrings and method-appropriate length policies.",
+    "Public documentation updates after code organization approval."
+  ]
+}

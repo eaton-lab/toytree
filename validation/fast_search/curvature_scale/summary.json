@@ -1,0 +1,23 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "seconds": {
+      "original": 0.6549010769813322,
+      "curvature": 1.1947645090403967
+    }
+  },
+  {
+    "dataset": "hky85-300-17",
+    "seconds": {
+      "original": 2.7841189360478893,
+      "curvature": 3.11972615000559
+    }
+  },
+  {
+    "dataset": "gtr-100-17",
+    "seconds": {
+      "original": 5.478352236968931,
+      "curvature": 7.678407442988828
+    }
+  }
+]

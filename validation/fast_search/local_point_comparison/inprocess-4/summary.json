@@ -1,0 +1,20 @@
+{
+  "dataset": "hky85-300-17",
+  "median_seconds": {
+    "original": 5.678620580001734,
+    "prepared": 5.597082250053063,
+    "blocked": 5.451765979989432
+  },
+  "saving": {
+    "original": 0.0,
+    "prepared": 0.014358826901699095,
+    "blocked": 0.03994889195647455
+  },
+  "median_cpu_seconds": {
+    "original": 5.646981334000003,
+    "prepared": 5.564021894000007,
+    "blocked": 5.449379777999994
+  },
+  "exact_tree_model_and_score": true,
+  "maximum_wall_over_cpu": 1.0077124920623797
+}

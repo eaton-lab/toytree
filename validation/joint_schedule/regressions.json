@@ -1,0 +1,18 @@
+{
+  "full_accelerated": {
+    "passed": 2754,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 80.17,
+    "scope": "tests/infer tests/core tests/distance tests/mod/test_root_unroot.py tests/mod/test_rooting_hardening.py",
+    "policy": "default all",
+    "skip": "Alien-tree redesign"
+  },
+  "optin": {
+    "passed": 119,
+    "seconds": 9.86,
+    "scope": "test_sequence_joint_search.py test_sequence_parameters.py test_joint_verification.py test_joint_start_policy.py",
+    "policy": "first_verified"
+  },
+  "ruff": "passed"
+}

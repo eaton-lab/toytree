@@ -29,7 +29,7 @@ def _example_distance_matrix() -> pd.DataFrame:
 def test_neighbor_joining_tree_from_ndarray():
     """Build a tree from ndarray and preserve tip count."""
     data = _example_distance_matrix().to_numpy()
-    tree = toytree.infer.neighbor_joining_tree(data)
+    tree = toytree.infer.matrix_to_nj(data)
     assert isinstance(tree, toytree.ToyTree)
     assert tree.ntips == data.shape[0]
 
@@ -37,22 +37,16 @@ def test_neighbor_joining_tree_from_ndarray():
 def test_neighbor_joining_tree_from_dataframe_preserves_labels():
     """Build a tree from DataFrame and preserve tip label set."""
     data = _example_distance_matrix()
-    tree = toytree.infer.neighbor_joining_tree(data)
+    tree = toytree.infer.matrix_to_nj(data)
     assert set(tree.get_tip_labels()) == set(data.index)
 
 
-def test_neighbor_joining_tree_duplicate_labels_falls_back_to_int_and_warns(capsys):
-    """Fallback to integer tip labels when duplicate DataFrame labels are present."""
+def test_neighbor_joining_tree_duplicate_labels_rejected():
+    """Ambiguous taxa must not be silently renamed."""
     data = _example_distance_matrix().copy()
-    dup = ["a", "b", "c", "d", "d"]
-    data.index = dup
-    data.columns = dup
-
-    tree = toytree.infer.neighbor_joining_tree(data)
-    assert set(tree.get_tip_labels()) == {str(i) for i in range(data.shape[0])}
-    captured = capsys.readouterr()
-    assert "duplicate labels found" in captured.err.lower()
-    assert "neighbor-joining tree" in captured.err.lower()
+    data.index = data.columns = ["a", "b", "c", "d", "d"]
+    with pytest.raises(ToytreeError, match="unique"):
+        toytree.infer.matrix_to_nj(data)
 
 
 def test_neighbor_joining_tree_equal_distances_case_runs() -> None:
@@ -68,7 +62,7 @@ def test_neighbor_joining_tree_equal_distances_case_runs() -> None:
         dtype=float,
     )
     data = pd.DataFrame(dist, index=list("abcde"), columns=list("abcde"))
-    tree = toytree.infer.neighbor_joining_tree(data)
+    tree = toytree.infer.matrix_to_nj(data)
     assert isinstance(tree, toytree.ToyTree)
     assert tree.ntips == data.shape[0]
     assert all(float(node.dist) >= 0.0 for node in tree if not node.is_root())
@@ -86,7 +80,7 @@ def test_neighbor_joining_tree_polytomy_like_case_runs() -> None:
         ],
         dtype=float,
     )
-    tree = toytree.infer.neighbor_joining_tree(dist)
+    tree = toytree.infer.matrix_to_nj(dist)
     assert isinstance(tree, toytree.ToyTree)
     assert tree.ntips == dist.shape[0]
     assert all(float(node.dist) >= 0.0 for node in tree if not node.is_root())
@@ -108,11 +102,11 @@ def test_neighbor_joining_tree_polytomy_like_case_runs() -> None:
                 index=["a", "b", "c"],
                 columns=["a", "c", "b"],
             ),
-            "identical index/columns",
+            "index and columns",
         ),
     ],
 )
 def test_neighbor_joining_tree_validation_errors(data, message):
     """Raise ToytreeError for invalid distance matrix inputs."""
     with pytest.raises(ToytreeError, match=message):
-        toytree.infer.neighbor_joining_tree(data)
+        toytree.infer.matrix_to_nj(data)

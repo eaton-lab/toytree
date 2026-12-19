@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "audit_source_sha256": "c4acc3d75b75cf2dbfb8fb2f23317e7b491949cb10ee00f0ee67f0e429e3e40f",
+  "numpy_version": "1.26.4",
+  "nfits": 6,
+  "scalar_observation_checks": 14592000,
+  "scalar_liabilities": 28956000,
+  "parameters": 14,
+  "max_parameter_mean_error": 2.220446049250313e-16,
+  "ancestors": 378,
+  "max_probability_error": 0.0,
+  "rows": [
+    {
+      "key": "9391d5098bf768f18f6c770eb3bda68c85fdaa1964eb5fe4a23a0c35940966d5",
+      "draw_sha256": "e6cf494b723590c3cbb759f7edcd0b805e52e0e52c0f275144299df199d646d8",
+      "id": "threshold/binary_sbc/45",
+      "variant": "gibbs",
+      "scalar_observation_checks": 2432000,
+      "scalar_liabilities": 4826000,
+      "parameters": 1,
+      "max_parameter_mean_error": 5.551115123125783e-17,
+      "ancestors": 63,
+      "max_probability_error": 0.0
+    },
+    {
+      "key": "a7099f7b27258116b39ee3722c0ba6852b0931dc55a0eb862de3827939034dba",
+      "draw_sha256": "636acddf70ed0bd885cac2ebfef3ea2e188210a537d7da9e1c8616187dab35a8",
+      "id": "threshold/binary_sbc/45",
+      "variant": "both",
+      "scalar_observation_checks": 2432000,
+      "scalar_liabilities": 4826000,
+      "parameters": 1,
+      "max_parameter_mean_error": 0.0,
+      "ancestors": 63,
+      "max_probability_error": 0.0
+    },
+    {
+      "key": "4df0e930ea9b59c747dead5295be5920289ece2d40bcce36991219a7de96c97f",
+      "draw_sha256": "c2386e6da0c79c3519dcd2ad45c82d86ecebacd985d25913b92db41d1d20a196",
+      "id": "threshold/ordered_absent/37",
+      "variant": "gibbs",
+      "scalar_observation_checks": 2432000,
+      "scalar_liabilities": 4826000,
+      "parameters": 3,
+      "max_parameter_mean_error": 0.0,
+      "ancestors": 63,
+      "max_probability_error": 0.0
+    },
+    {
+      "key": "9a2944a7075cc86a1547b664840fb9eeff7c5662f166734735ada9d13cc79271",
+      "draw_sha256": "0bd71d3aa5311d448c0c55a77cc47d1568bf389646fc3f47bebff88b7f0f4a27",
+      "id": "threshold/ordered_absent/37",
+      "variant": "both",
+      "scalar_observation_checks": 2432000,
+      "scalar_liabilities": 4826000,
+      "parameters": 3,
+      "max_parameter_mean_error": 1.1102230246251565e-16,
+      "ancestors": 63,
+      "max_probability_error": 0.0
+    },
+    {
+      "key": "67c2170859ce1faa39628f9a671d5ec1c3c51a32c3843b78dce261d157b47ed0",
+      "draw_sha256": "412d4d6d3392c7fc28194dda01fa256244256a8272a46c8604d8570f000f3c6a",
+      "id": "threshold/ordered_rare/37",
+      "variant": "gibbs",
+      "scalar_observation_checks": 2432000,
+      "scalar_liabilities": 4826000,
+      "parameters": 3,
+      "max_parameter_mean_error": 2.220446049250313e-16,
+      "ancestors": 63,
+      "max_probability_error": 0.0
+    },
+    {
+      "key": "6873787705faddfb821c438e0941dedf6828dbb59100697535e5febadefdc891",
+      "draw_sha256": "aad27ee27eddbec5bf2801aa88e9f7a1b74bd645ab9061d9c218ecd3d6cffebf",
+      "id": "threshold/ordered_rare/37",
+      "variant": "both",
+      "scalar_observation_checks": 2432000,
+      "scalar_liabilities": 4826000,
+      "parameters": 3,
+      "max_parameter_mean_error": 2.7755575615628914e-17,
+      "ancestors": 63,
+      "max_probability_error": 0.0
+    }
+  ]
+}

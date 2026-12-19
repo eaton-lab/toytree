@@ -1,0 +1,21 @@
+{
+  "system": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "13th Gen Intel(R) Core(TM) i7-1365U",
+  "memory": "MemTotal:       32499552 kB",
+  "benchmark_cpu_affinity": [
+    2
+  ],
+  "benchmark_threads": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "llvmlite": "0.44.0"
+  },
+  "timing_note": "Serial warmed alternating pairs; fresh processes for peak-memory runs. No timing overlaps with tests or profiling."
+}

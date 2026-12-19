@@ -1,0 +1,17 @@
+{
+  "accelerated_regressions": {
+    "passed": 2798,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 73.76
+  },
+  "new_message_tests": 21,
+  "independent_new_empirical_endpoints": 20,
+  "independent_scaling_endpoints": 24,
+  "previous_R_endpoints_rechecked": 6,
+  "ruff": "passed",
+  "default_nni_selection": {
+    "passed": 148,
+    "seconds": 5.84
+  }
+}

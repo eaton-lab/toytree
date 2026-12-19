@@ -1,0 +1,223 @@
+{
+  "model_sha256": "717dbf64e156f41c2a4ca07b43016a7a4ac2df4807d587b3b1e16056311c4f1c",
+  "records": [
+    {
+      "scenario": "no_association",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.11,
+      "statistic": 7.580269235668098,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 21,
+      "interval": [
+        -0.15870909397914457,
+        -0.1456501374756895
+      ],
+      "one_clade": false,
+      "step_lambda": 0.7,
+      "linear_lambda": 0.7,
+      "bootstrap_errors": [],
+      "seconds": 4.164215693017468
+    },
+    {
+      "scenario": "strong_linear",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.28,
+      "statistic": -73.01809803323673,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 21,
+      "interval": [
+        -0.16284335896076418,
+        -0.05503337148821487
+      ],
+      "one_clade": false,
+      "step_lambda": 0.7,
+      "linear_lambda": 0.7,
+      "bootstrap_errors": [],
+      "seconds": 3.925984103931114
+    },
+    {
+      "scenario": "phylogenetic_linear",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.26,
+      "statistic": -36.059334498443036,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 21,
+      "interval": [
+        -0.20659959430298855,
+        0.04850997581660535
+      ],
+      "one_clade": false,
+      "step_lambda": 0.7,
+      "linear_lambda": 0.7,
+      "bootstrap_errors": [],
+      "seconds": 3.647396881948225
+    },
+    {
+      "scenario": "one_clade_linear",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.08,
+      "statistic": 1.9481548443293235,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 21,
+      "interval": [
+        -0.8916873898484029,
+        0.865297413757276
+      ],
+      "one_clade": true,
+      "step_lambda": 0.7,
+      "linear_lambda": 0.7,
+      "bootstrap_errors": [],
+      "seconds": 3.4844665669370443
+    },
+    {
+      "scenario": "estimated_lambda_null",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.45,
+      "statistic": 3.1658498416838796,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 15,
+      "interval": [
+        0.13764505162567436,
+        0.248070775400859
+      ],
+      "one_clade": false,
+      "step_lambda": 0.9722714669430214,
+      "linear_lambda": 0.8339235613873609,
+      "bootstrap_errors": [],
+      "seconds": 43.26135163800791
+    },
+    {
+      "scenario": "estimated_lambda_linear",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.3,
+      "statistic": -35.04764215152798,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 15,
+      "interval": [
+        0.18079913575961776,
+        0.2013542609426977
+      ],
+      "one_clade": false,
+      "step_lambda": 1.0,
+      "linear_lambda": 0.8549130037374973,
+      "bootstrap_errors": [],
+      "seconds": 31.628458500956185
+    },
+    {
+      "scenario": "step_recovery",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.01,
+      "statistic": 55.7912679874368,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 21,
+      "interval": [
+        -0.05717614005361806,
+        0.06065610090675224
+      ],
+      "one_clade": false,
+      "step_lambda": 0.7,
+      "linear_lambda": 0.7,
+      "bootstrap_errors": [],
+      "true_cutoff": 0.0,
+      "exact_partition": true,
+      "allocation_accuracy": 1.0,
+      "seconds": 2.350468338932842
+    },
+    {
+      "scenario": "asymmetric_step",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.01,
+      "statistic": 57.864650296797464,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 21,
+      "interval": [
+        0.5410349204835497,
+        0.7404320231384438
+      ],
+      "one_clade": false,
+      "step_lambda": 0.7,
+      "linear_lambda": 0.7,
+      "bootstrap_errors": [],
+      "true_cutoff": 0.6407334718109967,
+      "exact_partition": true,
+      "allocation_accuracy": 1.0,
+      "seconds": 2.350613511982374
+    },
+    {
+      "scenario": "noisy_predictor",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.23,
+      "statistic": -4.993516189297438,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 21,
+      "interval": [
+        -0.17534036722741744,
+        -0.13830089159048686
+      ],
+      "one_clade": false,
+      "step_lambda": 0.7,
+      "linear_lambda": 0.7,
+      "bootstrap_errors": [],
+      "seconds": 2.6674392509739846
+    },
+    {
+      "scenario": "sigmoid",
+      "trial": 0,
+      "success": true,
+      "error": "",
+      "pvalue": 0.01,
+      "statistic": 9.940705886299881,
+      "failed_bootstraps": 0,
+      "failed_candidates": 0,
+      "partition_count": 21,
+      "interval": [
+        -0.09464169790674481,
+        -0.04594115514849354
+      ],
+      "one_clade": false,
+      "step_lambda": 0.7,
+      "linear_lambda": 0.7,
+      "bootstrap_errors": [],
+      "seconds": 1.9141257560113445
+    }
+  ],
+  "matched": [
+    "no_association",
+    "strong_linear",
+    "phylogenetic_linear",
+    "one_clade_linear",
+    "estimated_lambda_null",
+    "estimated_lambda_linear",
+    "step_recovery",
+    "asymmetric_step",
+    "noisy_predictor",
+    "sigmoid"
+  ]
+}

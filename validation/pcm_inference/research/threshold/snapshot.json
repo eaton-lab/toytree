@@ -1,0 +1,13 @@
+{
+  "description": "Pre-cleanup source checksums; module imports are relocated in this archive. Numerical kernels, random streams and algorithm versions are preserved. The model, diagnostics and result summaries remain shared and are included in study provenance.",
+  "original_sha256": {
+    "toytree/pcm/src/traits/_threshold_adaptive.py": "c1be559d8aa3625ef62cde3b46ed7f30f960731bce38522e11e1bce255661c0d",
+    "toytree/pcm/src/traits/_threshold_collapsed.py": "f85e91441858777f6d14f54e1ea142ecca5da1aac61a3d4b766eb2d730c7f29c",
+    "toytree/pcm/src/traits/_threshold_execution.py": "28b758bcb288a102bd231871badb673caead128eeb0b842797d40c0b91d1cff7",
+    "toytree/pcm/src/traits/_threshold_pruning.py": "48e113148fcc7ce6a29f17f265d67f2f455f20b923286f1a3636a029f0feb7e3",
+    "toytree/pcm/src/traits/_threshold_pruning_bounds.py": "eef58095058dcb3bce179dce21545e8ae6b52aee24be721e0ee8dec28647d492",
+    "toytree/pcm/src/traits/_threshold_pruning_sampler.py": "dc2b89f87a507166a65a0c0d473528f81697c7baf6c7b1782b436097ff47a21e",
+    "toytree/pcm/src/traits/_threshold_sampler.py": "6989ad884539f3337381fbcbede586c418c7b5794fca3f17407d85552787332c",
+    "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py:_fit": "7a2b66ee52960c26add75164d39783900d6f4180af78aa8c203b8b54e59d353d"
+  }
+}

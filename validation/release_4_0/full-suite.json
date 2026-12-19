@@ -1,0 +1,319 @@
+{
+  "accelerator_verification": {
+    "artifact_sha256": {
+      "-memory.jsonl": "d04309edb2fb7bf8d85c7dbc6f645bd9d7f7ecdab98fd479b90bb0559aee786b",
+      ".log": "4d128efa5daf8ca4a38d1a093406e7a9f0043b616933a4d7b28cdb3c25aa1f14",
+      ".xml": "90c995c639d5e3aff7b91eb6a15f4dc63f252c3603ab07adb97b09db9a4e3385"
+    },
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+      "-m",
+      "pytest",
+      "tests/infer/test_fast_search.py",
+      "tests/infer/test_combined_final_fit.py",
+      "-vv",
+      "--tb=short",
+      "--durations=25",
+      "--junitxml=/tmp/toytree-full-suite-20261116/accelerated.xml"
+    ],
+    "elapsed_seconds": 25.0,
+    "environment": {
+      "numba": "0.61.0",
+      "numpy": "1.26.4",
+      "python": "3.12.4",
+      "scipy": "1.14.0",
+      "toyplot": "2.0.1.dev0"
+    },
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 20,
+      "skipped": 0,
+      "tests": 20
+    },
+    "log": "/tmp/toytree-full-suite-20261116/accelerated.log",
+    "memory_guard": null,
+    "metrics": "/tmp/toytree-full-suite-20261116/accelerated-memory.jsonl",
+    "minimum_system_available_mib": 17439.91,
+    "peak_process_tree_rss_mib": 347.39,
+    "pytest_seconds": 20.297,
+    "scope": "Focused source-level search checks in the available accelerator environment; not a supported 4.0 wheel-installation claim."
+  },
+  "archived_research_deselected": 212,
+  "base_head": "f339b46cbfbff89e54e682037c9eeeeaf642d557",
+  "candidate_source_sha256": "1d9c8c3a30c922956fa4dd68c099edc860850475d4993e43e5c597aaad90af52",
+  "collection_skips": [
+    {
+      "name": "tests.infer.test_alien_tree",
+      "reason": "('/home/deren/Documents/tools/toytree/tests/infer/test_alien_tree.py', 11, 'Skipped: Alien-tree tests are temporarily disabled pending redesign.')"
+    },
+    {
+      "name": "tests.infer.test_compiled_likelihood_prototypes",
+      "reason": "('/home/deren/Documents/tools/toytree/tests/infer/test_compiled_likelihood_prototypes.py', 17, \"Skipped: could not import 'numba': No module named 'numba'\")"
+    },
+    {
+      "name": "tests.infer.test_compiled_transitions",
+      "reason": "('/home/deren/Documents/tools/toytree/tests/infer/test_compiled_transitions.py', 11, \"Skipped: could not import 'numba': No module named 'numba'\")"
+    },
+    {
+      "name": "tests.infer.test_nni_message_accumulation",
+      "reason": "('/home/deren/Documents/tools/toytree/tests/infer/test_nni_message_accumulation.py', 12, \"Skipped: could not import 'numba': No module named 'numba'\")"
+    },
+    {
+      "name": "tests.infer.test_reverse_normalization",
+      "reason": "('/home/deren/Documents/tools/toytree/tests/infer/test_reverse_normalization.py', 10, \"Skipped: could not import 'toytree.infer.src.likelihood._sequence_pruning_numba': No module named 'numba'\")"
+    },
+    {
+      "name": "tests.io.test_save_integration",
+      "reason": "('/home/deren/Documents/tools/toytree/tests/io/test_save_integration.py', 19, \"Skipped: could not import 'cairosvg': No module named 'cairosvg'\")"
+    },
+    {
+      "name": "tests.pcm.test_threshold_pyro",
+      "reason": "('/home/deren/Documents/tools/toytree/tests/pcm/test_threshold_pyro.py', 21, \"Skipped: could not import 'pyro': No module named 'pyro'\")"
+    }
+  ],
+  "environment": {
+    "packages": {
+      "cairosvg": null,
+      "numba": null,
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pyro-ppl": null,
+      "pytest": "9.0.2",
+      "scipy": "1.15.1",
+      "torch": null,
+      "toyplot": "2.1.0"
+    },
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+    "python": "3.11.9"
+  },
+  "failure_resolution": [
+    {
+      "cause": "NumPy 2.4/pandas 2.2 array protocol can alias a float DataFrame despite np.array(copy=True); normalization changed caller distances or failed on read-only storage.",
+      "fix": "Copy the already-converted ndarray before normalization. Added twelve writable/read-only ndarray/DataFrame ownership and repeated-inference regressions.",
+      "initial_failures": 32
+    },
+    {
+      "cause": "Frozen benchmark joining code has the same DataFrame aliasing behavior on the modern environment, corrupting its downstream fit inputs.",
+      "fix": "The active reference adapter supplies an independently owned DataFrame. Archived algorithm bytes, arithmetic and comparison tolerances remain unchanged. Added two ownership checks.",
+      "initial_failures": 1
+    },
+    {
+      "cause": "Accelerator-only tests imported Numba kernels before the optional-dependency guard, or asserted the fast path without Numba installed.",
+      "fix": "Guard those tests at their dependency boundary. Twenty fast/combined-search tests separately passed with Numba installed; fallback tests still run in the default environment.",
+      "initial_failures": 6
+    },
+    {
+      "cause": "Snapshot bookkeeping unit tests unnecessarily required installed Numba distribution metadata.",
+      "fix": "Supply deterministic version metadata in the unit fixture and also assert changed compiler versions invalidate the snapshot. The production snapshot recorder and paused study are unchanged.",
+      "initial_failures": 2
+    },
+    {
+      "cause": "CLI help-example test assumed a console script existed beside a source-testing interpreter.",
+      "fix": "Invoke the current interpreter/module with explicit checkout PYTHONPATH. Installed console entrypoints retain separate distribution smoke coverage.",
+      "initial_failures": 1
+    },
+    {
+      "cause": "Exact historical draw comparisons used different Python/NumPy/SciPy versions; differences were at floating-point rounding scale.",
+      "fix": "Keep exact equality in the recorded environment, explicitly skip that historical comparison elsewhere, and add a sequential CI replay job whose environment mismatch is a failure. Two exact cases passed locally with the CI numerical/Toyplot pins. Same-environment execution/resume checks remain exact throughout the default suite.",
+      "initial_failures": 2
+    }
+  ],
+  "final_full_run": {
+    "artifact_sha256": {
+      "-memory.jsonl": "506c94d04a3a2d12f408e42639c5c0bbe4569434f1444e8851f144e9faa66c7f",
+      ".log": "55fcb9e24eeae90f595bdaea150c96322a5a8c49b9728d355509ffe64981bd60",
+      ".xml": "a8cd74abfd743749ffedef18bc8d85187ccc628ff977b1381be92fd88769f2da"
+    },
+    "command": [
+      "/tmp/toytree-api-reference/venv/bin/python",
+      "-m",
+      "pytest",
+      "tests",
+      "-vv",
+      "--tb=short",
+      "--durations=25",
+      "--junitxml=/tmp/toytree-full-suite-20261116/full-2.xml"
+    ],
+    "elapsed_seconds": 1445.24,
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 9891,
+      "skipped": 1151,
+      "tests": 11042
+    },
+    "log": "/tmp/toytree-full-suite-20261116/full-2.log",
+    "memory_guard": null,
+    "metrics": "/tmp/toytree-full-suite-20261116/full-2-memory.jsonl",
+    "minimum_system_available_mib": 16988.58,
+    "peak_process_tree_rss_mib": 627.15,
+    "pytest_seconds": 1439.84
+  },
+  "final_skip_reasons": {
+    "Exact legacy continuation requires the captured environment.": 1,
+    "Historical frozen draws run in the recorded numerical environment; separately passed exact replay.": 2,
+    "Set HYPHY_BINARY or install hyphy for the interoperability check": 2,
+    "collection skipped": 7,
+    "could not import 'cairosvg': No module named 'cairosvg'": 4,
+    "could not import 'numba': No module named 'numba'": 1092,
+    "could not import 'pyro': No module named 'pyro'": 33,
+    "could not import 'torch': No module named 'torch'": 5,
+    "set TOYTREE_RUN_LIVE_OTOL=1 to run live OTOL tests": 4,
+    "set TOYTREE_RUN_PERF_TESTS=1 to run performance tests": 1
+  },
+  "first_full_run": {
+    "artifact_sha256": {
+      "-memory.jsonl": "509c5f07a8cce07508dc548185382990e95a613f72c01f072dab9d4d9641f1be",
+      ".log": "32990a6cc7369adde89a916e3a1dc4ea328e2a1e63f327c19b41192af5b9ece6",
+      ".xml": "72f95d5448b017237ae0c8f0b72a704cdcac2e7f29f7c9996c04c737ba006ba1"
+    },
+    "command": [
+      "/tmp/toytree-api-reference/venv/bin/python",
+      "-m",
+      "pytest",
+      "tests",
+      "-vv",
+      "--tb=short",
+      "--durations=25",
+      "--junitxml=/tmp/toytree-full-suite-20261116/full-1.xml"
+    ],
+    "elapsed_seconds": 1545.27,
+    "exit_code": 1,
+    "junit": {
+      "errors": 0,
+      "failures": 44,
+      "passed": 9840,
+      "skipped": 1143,
+      "tests": 11027
+    },
+    "log": "/tmp/toytree-full-suite-20261116/full-1.log",
+    "memory_guard": null,
+    "metrics": "/tmp/toytree-full-suite-20261116/full-1-memory.jsonl",
+    "minimum_system_available_mib": 16893.17,
+    "peak_process_tree_rss_mib": 625.69,
+    "pytest_seconds": 1536.872
+  },
+  "focused_after_fixes": {
+    "artifact_sha256": {
+      "-memory.jsonl": "41957e2487ca89fda471c90ffb7c74c9479ecbfa220d70bf405ad442dc7895c3",
+      ".log": "800c2ab9071d4997d2fb39495d7bd28b37c3479a7eb52fafd79f3c4f7188031b",
+      ".xml": "3b2226341eebc9f9eb23782859e1e26972d54820959943739b217ff54c2477a8"
+    },
+    "command": [
+      "/tmp/toytree-api-reference/venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/cli/test_cli_relabel_hardening.py",
+      "tests/infer/test_automatic_model.py",
+      "tests/infer/test_benchmark_snapshot.py",
+      "tests/infer/test_combined_final_fit.py",
+      "tests/infer/test_distance_inference_hardening.py",
+      "tests/infer/test_fast_search.py",
+      "tests/infer/test_inference_performance.py",
+      "tests/infer/test_sequence_distance_fit.py",
+      "tests/infer/test_sequence_workflow.py",
+      "tests/pcm/test_threshold_execution.py",
+      "tests/release/test_release_policy.py",
+      "-vv",
+      "--tb=short",
+      "--durations=25",
+      "--junitxml=/tmp/toytree-full-suite-20261116/focused-2.xml"
+    ],
+    "elapsed_seconds": 25.01,
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 392,
+      "skipped": 19,
+      "tests": 411
+    },
+    "log": "/tmp/toytree-full-suite-20261116/focused-2.log",
+    "memory_guard": null,
+    "metrics": "/tmp/toytree-full-suite-20261116/focused-2-memory.jsonl",
+    "minimum_system_available_mib": 17554.43,
+    "peak_process_tree_rss_mib": 210.13,
+    "pytest_seconds": 22.488
+  },
+  "historical_replay": {
+    "artifact_sha256": {
+      "-memory.jsonl": "ac1f24e3d556be67d0fea9a8556388db43a59daedea6764ca0c9233b09460586",
+      ".log": "a30d55663c08330d87af3d13473dab7a82ed90664c44654ce0d6731e22d65b02",
+      ".xml": "6546aa1a6edeaf9a265ebb30ce673addeb7968945a72392ca0c8d9376920e520"
+    },
+    "command": [
+      "/tmp/toytree-full-suite-20261116/replay-env/bin/python",
+      "-m",
+      "pytest",
+      "tests/pcm/test_threshold_execution.py",
+      "-k",
+      "default_matches_pre_refactor_draws",
+      "-vv",
+      "--tb=short",
+      "--durations=25",
+      "--junitxml=/tmp/toytree-full-suite-20261116/ci-reference-replay.xml"
+    ],
+    "elapsed_seconds": 5.0,
+    "environment": {
+      "packages": {
+        "numba": "0.61.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.2",
+        "pytest": "9.0.2",
+        "scipy": "1.14.0",
+        "statsmodels": "0.14.4",
+        "toyplot": "2.0.0"
+      },
+      "python": "3.12.4"
+    },
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 2,
+      "skipped": 0,
+      "tests": 2
+    },
+    "log": "/tmp/toytree-full-suite-20261116/ci-reference-replay.log",
+    "memory_guard": null,
+    "metrics": "/tmp/toytree-full-suite-20261116/ci-reference-replay-memory.jsonl",
+    "minimum_system_available_mib": 17770.54,
+    "peak_process_tree_rss_mib": 0.65,
+    "pytest_seconds": 0.438,
+    "scope": "Exact frozen draws using recorded numerical versions and CI Toyplot pin; temporary venv leaves existing environments unchanged."
+  },
+  "memory_policy": {
+    "available_memory_guard_mib": 4096,
+    "guard_triggered": false,
+    "measurement": "Sampled sum of RSS over pytest and descendants; shared pages can be counted more than once. Brief between-sample peaks are not measured.",
+    "rss_guard_mib": 8192,
+    "runner_sha256": "084e2fb941b3dcde2bb71c77296cd7ac2f05a56037bc8a5805c874e1a9be7c38",
+    "sampling_seconds": 5
+  },
+  "not_performed": [
+    "No staging, commits, pushes, tags, publication, deployment, or issue closure.",
+    "No hosted CI run. Full modern-environment accelerator/Bayesian/rendering jobs remain CI gates.",
+    "No fresh wheel/sdist build or docs rebuild in this follow-up; earlier artifacts predate the distance-input ownership fix.",
+    "No changes to optimization tolerances, scientific expected values, historical fixture bytes, or archived-study contents."
+  ],
+  "other_checks": {
+    "actionlint": "passed",
+    "compatibility_audit": "refreshed source provenance; name/signature counts unchanged",
+    "git_diff_check": "passed",
+    "ruff_E_F_I_and_format": "passed for changed Python files"
+  },
+  "protection": {
+    "files_sha256_verified": 344,
+    "frozen_reference_sources_and_draw_fixtures_unchanged": true,
+    "head_and_index_unchanged": true,
+    "no_added_study_files": true,
+    "paused_study_and_todo_unchanged": true
+  },
+  "record_date": "2026-11-16",
+  "scope": "Full default suite; existing archived threshold-research deselection unchanged. One test job at a time, numerical thread counts set to one. No publication or Git staging.",
+  "version": "4.0.0.dev1",
+  "warnings_in_each_full_run": 22
+}

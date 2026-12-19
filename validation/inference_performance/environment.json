@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-09",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "repetitions": 3,
+  "timeout_seconds": 300,
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1365U"
+}

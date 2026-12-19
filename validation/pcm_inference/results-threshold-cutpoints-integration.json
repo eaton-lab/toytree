@@ -1,0 +1,143 @@
+{
+  "browser_review": {
+    "assessment": true,
+    "errors": 0,
+    "figures": 4,
+    "hasReferences": true,
+    "tables": 4,
+    "title": "threshold-pruning",
+    "viewport": 1280,
+    "width": 1280
+  },
+  "changed_production_files": [
+    "toytree/pcm/src/traits/_threshold_pruning.py"
+  ],
+  "compatibility": {
+    "development": {
+      "provenance": {
+        "environment": {
+          "dtype": "float64",
+          "machine": "x86_64",
+          "numpy": "1.26.4",
+          "pandas": "2.2.2",
+          "python": "3.12.4",
+          "sampler": "threshold-gibbs-v1",
+          "scipy": "1.14.0",
+          "system": "Linux",
+          "toytree": "3.1.0.dev1"
+        },
+        "hash_kind": "python_ast_without_docstrings",
+        "source_sha256": "ab42f8bce86d3861263b43ef24d08439323ef81154978aefc9f4facc83ce07c0"
+      },
+      "summary": {
+        "development": {
+          "accepted": 12,
+          "cases": 12,
+          "exceptions": 0,
+          "exhausted": 0,
+          "max_peak_rss_mib": 121.33984375,
+          "missing": 0,
+          "seconds": 11.484936660155654
+        }
+      }
+    },
+    "references": {
+      "max_category_error": 8.90227475069949e-11,
+      "max_evidence_error": 6.317529832600144e-12,
+      "provenance": {
+        "environment": {
+          "dtype": "float64",
+          "machine": "x86_64",
+          "numpy": "1.26.4",
+          "pandas": "2.2.2",
+          "python": "3.12.4",
+          "sampler": "threshold-gibbs-v1",
+          "scipy": "1.14.0",
+          "system": "Linux",
+          "toytree": "3.1.0.dev1"
+        },
+        "hash_kind": "python_ast_without_docstrings",
+        "source_sha256": "ab42f8bce86d3861263b43ef24d08439323ef81154978aefc9f4facc83ce07c0"
+      },
+      "summary": {
+        "references": {
+          "accepted": 6,
+          "cases": 6,
+          "exceptions": 0,
+          "exhausted": 0,
+          "max_peak_rss_mib": 119.14453125,
+          "missing": 0,
+          "seconds": 0.321220634970814
+        }
+      }
+    }
+  },
+  "docs_build": {
+    "command": "python -m zensical build -f /tmp/toytree-threshold-cutpoint-site/mkdocs.yml",
+    "isolated_snapshot": true,
+    "passed": true
+  },
+  "focused_final": {
+    "command": "python -m pytest tests/pcm/test_threshold_cutpoint_study.py tests/pcm/test_threshold_adaptive.py tests/pcm/test_threshold_adaptive_study.py tests/pcm/test_threshold_pruning.py tests/pcm/test_threshold_pruning_study.py -q",
+    "passed": 95,
+    "seconds": 2.13
+  },
+  "full_suite": {
+    "note": "The previous full run has a clean-HEAD-reproduced unrelated network failure. This milestone verifies the changed private pruning path with 95 focused tests, all six R references and all twelve frozen difficult cases; it does not claim a new complete full-suite run.",
+    "previous_record": "results-threshold-adaptive-integration.json",
+    "rerun": false
+  },
+  "limitations": [
+    "Reference trees are small stars and analytically collapsible clades, not arbitrary large trees.",
+    "Only one threshold gap varies in each sweep; no multigap posterior sampler or calibration is implemented.",
+    "Targets use represented floating-point cuts and do not validate derivatives or unrepresentable gaps.",
+    "The earlier 1024-tip asymmetric-tree time-budget exhaustion remains unresolved."
+  ],
+  "lint": "Ruff format/check passed for the four added or modified Python files.",
+  "notebook": {
+    "executed_code_cells": 11,
+    "output_errors": 0,
+    "path": "threshold-pruning.ipynb",
+    "sha256": "d49ea9ac65f8f7eb8f418b7f8fa94a3d697cf534527ee0342c2716db81bff37c"
+  },
+  "provenance": {
+    "environment": {
+      "dtype": "float64",
+      "machine": "x86_64",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "python": "3.12.4",
+      "sampler": "threshold-gibbs-v1",
+      "scipy": "1.14.0",
+      "system": "Linux",
+      "toytree": "3.1.0.dev1"
+    },
+    "hash_kind": "python_ast_without_docstrings",
+    "source_sha256": "666574b9a9927474804860776ce58a96be8354e92acba715776e9ed228eeb3e9"
+  },
+  "recorded_utc": "2026-10-01T23:13:51.122506+00:00",
+  "reproduced_regressions": {
+    "description": "Narrow observed category centering on star and non-star trees; gaps 1e-12 and 1e-14.",
+    "failed_before_fix": 4,
+    "passed_reference_before_fix": 1
+  },
+  "scope": "Private fixed-cut likelihood accuracy as gaps change; public threshold fitter unchanged.",
+  "status": "complete_private_changing_cutpoint_milestone",
+  "study": {
+    "report": "results-threshold-cutpoints-confirmation.json",
+    "score_only_identical": true,
+    "summary": {
+      "exhausted": 0,
+      "grid_changes": 78,
+      "max_acceptance_error": 1.8058288198119499e-10,
+      "max_log_ratio_error": 2.0606449879778665e-10,
+      "max_loglik_error": 2.8393998263709364e-10,
+      "missing": 0,
+      "pairs": 352,
+      "passed_pairs": 352,
+      "passed_points": 363,
+      "points": 363,
+      "seconds": 18.423526098951697
+    }
+  }
+}

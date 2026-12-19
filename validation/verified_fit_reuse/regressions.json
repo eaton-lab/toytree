@@ -1,0 +1,14 @@
+{
+  "broad_regressions_before_final_boundary_fix": {
+    "passed": 2772,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 75.94
+  },
+  "first_verified_final": "73 passed in 27.17s",
+  "default_final": "68 passed in 36.50s",
+  "ruff": "passed",
+  "independent_empirical_endpoints": 20,
+  "previous_R_endpoints_rechecked": 6,
+  "independent_scaling_endpoints": 12
+}

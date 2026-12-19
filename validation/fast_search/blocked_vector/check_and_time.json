@@ -1,0 +1,128 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "blocked",
+    "seconds": 0.030978649330791086
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.03439227365500604
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.033805057678061225
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "blocked",
+    "seconds": 0.030674574004175763
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "blocked",
+    "seconds": 0.031098661323388416
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.03393684467300773
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "blocked",
+    "seconds": 0.13206512533361092
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.13169622498874864
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.13285261233492443
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "blocked",
+    "seconds": 0.13087005166259283
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "blocked",
+    "seconds": 0.1304531096636007
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.1315697650037085
+  },
+  {
+    "dataset": "gtr-500-29",
+    "gradient": true,
+    "rep": 0,
+    "mode": "blocked",
+    "seconds": 0.2135302356715935
+  },
+  {
+    "dataset": "gtr-500-29",
+    "gradient": true,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.2754439253282423
+  },
+  {
+    "dataset": "gtr-500-29",
+    "gradient": true,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.276321309657457
+  },
+  {
+    "dataset": "gtr-500-29",
+    "gradient": true,
+    "rep": 1,
+    "mode": "blocked",
+    "seconds": 0.2136071019922383
+  },
+  {
+    "dataset": "gtr-500-29",
+    "gradient": true,
+    "rep": 2,
+    "mode": "blocked",
+    "seconds": 0.21282877266639844
+  },
+  {
+    "dataset": "gtr-500-29",
+    "gradient": true,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.27693680999800563
+  }
+]

@@ -4,32 +4,27 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any, Literal
 
+import numpy as np
+import toyplot.units
+
+from toytree.annotate.src._shared.style import _check_style, _finite_number
 from toytree.core import ToyTree
 from toytree.core.apis import AnnotationAPI, add_subpackage_method
 from toytree.drawing import Cartesian
+from toytree.drawing.src.axes.lifecycle import invalidate_cartesian_fit_cache
 
-# from toytree.annotate.src.annotation_mark import (
-#     get_last_toytree_mark_from_cartesian,
-#     assert_tree_matches_mark,
-# )
-
-__all__ = ["add_axes_box_outline"]
+__all__ = ["add_axes_box_outline", "set_axes_ticks_external"]
 
 
-def _stroke_width(style: dict[str, Any]) -> float:
-    """Extract numeric stroke-width from a style mapping."""
-    value = style.get("stroke-width", 1.0)
-    if isinstance(value, (int, float)):
-        return float(value)
-    text = str(value).strip().lower()
-    if text.endswith("px"):
-        text = text[:-2]
-    try:
-        return float(text)
-    except ValueError:
-        return 1.0
+def _stroke_width(style):
+    """Return a finite nonnegative stroke width in pixels."""
+    value = toyplot.units.convert(style.get("stroke-width", 1.0), "px", default="px")
+    if _finite_number(value, "stroke-width") < 0:
+        raise ValueError("stroke-width must be nonnegative.")
+    return value
 
 
 @add_subpackage_method(AnnotationAPI)
@@ -66,6 +61,12 @@ def add_axes_box_outline(
     overlay axes object used only to render the box rectangle.
     """
     _ = tree
+    if not isinstance(axes, Cartesian):
+        raise TypeError("axes must be a Cartesian object.")
+    if not isinstance(behind, (bool, np.bool_)):
+        raise TypeError("behind must be Boolean.")
+    if style is not None and not isinstance(style, Mapping):
+        raise TypeError("style must be a mapping.")
     if region not in ("canvas", "axes"):
         raise ValueError("region must be one of: 'canvas', 'axes'.")
 
@@ -77,6 +78,8 @@ def add_axes_box_outline(
     }
     if style is not None:
         style_.update(style)
+
+    _check_style(style_)
 
     # nudge stroke from edges to ensure fully visible
     inset = _stroke_width(style_) / 2.0
@@ -102,11 +105,11 @@ def add_axes_box_outline(
     # Apply optional outward / inward expansion.
     if expand is not None:
         if isinstance(expand, (int, float)):
-            eml = emr = emt = emb = float(expand)
+            eml = emr = emt = emb = _finite_number(expand, "expand")
         else:
             if len(expand) != 4:
                 raise ValueError("expand tuple must be (left, right, top, bottom).")
-            eml, emr, emt, emb = [float(i) for i in expand]
+            eml, emr, emt, emb = [_finite_number(i, "expand") for i in expand]
         left -= eml
         right += emr
         top -= emt
@@ -142,13 +145,23 @@ def set_axes_ticks_external(
     axes: Cartesian,
     show_domain: bool = True,
 ) -> Cartesian:
-    """Add custom generic style to plot axes.
+    """Style existing axes with outward ticks and return the same axes.
 
-    Sets tick marks to extend 5px outside of spine, tick mark labels
-    to 10px outside of spine, and text labels to 30px outside of spine.
-    To make sure that labels can still fit, the margin is also increased
-    by 10px, so that it is 60px on top, bottom, left and right.
+    Tick lengths are 5 px, tick-label offsets 10 px, and axis-label offsets
+    30 px. The plot range is inset by 10 px on each side once. Repeated
+    calls update styling without progressively shrinking the plot. This
+    does not enable hidden axes or style separate companion scale axes.
     """
+    if not isinstance(axes, Cartesian):
+        raise TypeError("axes must be a Cartesian object.")
+    if not isinstance(show_domain, (bool, np.bool_)):
+        raise TypeError("show_domain must be Boolean.")
+    first = not getattr(axes, "_toytree_external_ticks_inset", False)
+    if first and (
+        axes._xmax_range - axes._xmin_range <= 20
+        or axes._ymax_range - axes._ymin_range <= 20
+    ):
+        raise ValueError("axes range is too small for the 10 px inset.")
     axes.x.ticks.show = True
     axes.x.domain.show = show_domain
     axes.y.domain.show = show_domain
@@ -164,12 +177,11 @@ def set_axes_ticks_external(
     axes.label.offset = 20
 
     # this is equivalent to increasing margin from default=50 to 60.
-    axes._xmin_range += 10
-    axes._xmax_range -= 10
-    axes._ymin_range += 10
-    axes._ymax_range -= 10
+    if first:
+        axes._xmin_range += 10
+        axes._xmax_range -= 10
+        axes._ymin_range += 10
+        axes._ymax_range -= 10
+        axes._toytree_external_ticks_inset = True
+    invalidate_cartesian_fit_cache(axes)
     return axes
-
-
-if __name__ == "__main__":
-    pass

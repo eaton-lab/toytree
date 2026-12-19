@@ -1,0 +1,10 @@
+{
+  "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "OPENBLAS_NUM_THREADS": "1",
+  "source_sha256": {
+    "toytree/core/tree.py": "e4f494cd308f8e813a2ef9524719391fd970be713843da899d5ea47b91939cde",
+    "validation/tree_update/full_checks_reference.json": "b75ac51450593a4e52f6621981b0e15c56d6ac1fc663c86f69f9994f7733ba3d",
+    "validation/tree_update/reference.json": "ee7185c29350f9f7dcbbcb2f5d243af6d07abf222fd857aa87445b1b433fe260"
+  }
+}

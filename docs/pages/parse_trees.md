@@ -4,6 +4,9 @@
 
 Tree data is typically stored in a serialized (text) format containing the topology and sometimes additional metadata. ``toytree`` can parse serialized tree data from a variety of formats (Newick, Nexus, NHX), accepted as text, local file paths, HTTP(S) URLs, and UTF-8 bytes. Parsed data is returned as a ``ToyTree`` or ``MultiTree`` object. Most users only need `toytree.tree()` for one tree and `toytree.mtree()` for many trees. These methods will auto-detect the input type and format and return a tree object.
 
+For CSV/TSV trait tables, categorical types, and metadata transfer, see [Tabular data and pandas](data-pandas.md).
+
+
 
 ```python
 import toytree
@@ -22,7 +25,7 @@ tree
 
 
 
-    <toytree.ToyTree at 0x78b1fc16ec90>
+    <toytree.ToyTree at 0x7951301c3750>
 
 
 
@@ -75,7 +78,7 @@ NHX1 = "((tip1[&trait=2],tip2[&trait=4])[&trait=3],tip3[&trait=1])[&trait=5];"
 
 
 ```python
-# nexus: newick/NHX data with other code blocks between (begin... end;)  
+# nexus: newick/NHX data with other code blocks between (begin... end;)
 NEXUS1 = """
 #NEXUS
 begin trees;
@@ -122,13 +125,13 @@ trees
 
 
 
-    [<toytree.ToyTree at 0x78b17583f2f0>,
-     <toytree.ToyTree at 0x78b175fd06b0>,
-     <toytree.ToyTree at 0x78b17583f6b0>,
-     <toytree.ToyTree at 0x78b17583fda0>,
-     <toytree.ToyTree at 0x78b175860110>,
-     <toytree.ToyTree at 0x78b175860440>,
-     <toytree.ToyTree at 0x78b17646eea0>]
+    [<toytree.ToyTree at 0x795110f2ab90>,
+     <toytree.ToyTree at 0x7950ed41ce10>,
+     <toytree.ToyTree at 0x7950ed258f10>,
+     <toytree.ToyTree at 0x7950ed2595d0>,
+     <toytree.ToyTree at 0x7950ed259c10>,
+     <toytree.ToyTree at 0x7950ed259e50>,
+     <toytree.ToyTree at 0x7950ed25a910>]
 
 
 
@@ -622,7 +625,7 @@ NEXUS wraps tree strings inside a `trees` block and may include other unrelated 
 
 
 ```python
-# nexus: Newick/NHX data with other code blocks between (begin... end;)  
+# nexus: Newick/NHX data with other code blocks between (begin... end;)
 NEXUS_EXAMPLE = """
 #NEXUS
 begin data;
@@ -764,7 +767,6 @@ MULTILINE_NEWICK = """
 # parse with .mtree
 mtree = toytree.mtree(MULTILINE_NEWICK)
 mtree
-
 ```
 
 
@@ -839,7 +841,7 @@ toytree.tree(MULTILINE_NEWICK)
 
 
 
-    <toytree.ToyTree at 0x78b1758c99a0>
+    <toytree.ToyTree at 0x7950ed2a2dd0>
 
 
 
@@ -861,6 +863,18 @@ toytree.tree("https://eaton-lab.org/data/Cyathophora.tre")
 
 
 
-    <toytree.ToyTree at 0x78b17583f080>
+    <toytree.ToyTree at 0x7951101ce110>
 
 
+
+## Restore metadata-preserving exports
+
+`toytree.tree()` and `toytree.mtree()` automatically read the versioned
+metadata written by `write(include_metadata=True)`. Version 2 restores
+supported value types, missing sequence entries, feature ownership, state
+labels, and notes. Existing version 1 exports remain readable. See
+[writing trees](write_trees.md#preserve-values-and-feature-interpretation) for
+an executable round-trip example and the supported value types.
+
+An explicitly written root branch length is preserved as a stem. A root
+without a branch-length token retains distance zero.

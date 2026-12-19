@@ -1,0 +1,120 @@
+{
+  "full_suite": {
+    "passed": 3032,
+    "failed": 1,
+    "skipped": 6,
+    "seconds": 2073.29,
+    "failure": "tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge",
+    "failure_detail": "Existing 0.49 versus 0.51 gamma-order failure, also recorded before this milestone.",
+    "log_sha256": "2d8114a21532c2dc1749629a0732f3302401fdd88c038df6fc0123895d6230bf"
+  },
+  "new_focused_tests": {
+    "total": 44,
+    "bounded": 21,
+    "subtree": 17,
+    "study": 6,
+    "note": "Eight of these were added after full-suite collection and passed separately."
+  },
+  "additional_checks": {
+    "execution_budget_and_schedule_cases": 68,
+    "subtree_and_multigap_cases": 29,
+    "clade_quadrature_cases": 4,
+    "study_and_archive_cases": 16
+  },
+  "notebooks": {
+    "fit": {
+      "executed_code_cells": 23,
+      "errors": 0
+    },
+    "reconstruction": {
+      "executed_code_cells": 12,
+      "errors": 0
+    }
+  },
+  "documentation": {
+    "build_passed": true,
+    "seconds": 7.4,
+    "isolated_build_reason": "The shared site directory was in use by zensical serve. Built a separate snapshot and restored only missing generated preview files.",
+    "responsive": [
+      {
+        "title": "Ordered traits from a continuous liability - toytree documentation",
+        "pageWidth": 1350,
+        "viewport": 1365,
+        "figures": 6,
+        "articleWidth": 688,
+        "overflowingTables": 0,
+        "clippedLabels": [],
+        "missingReferences": false,
+        "page": "pcm-fit-discrete-threshold",
+        "width": 1365
+      },
+      {
+        "title": "Ordered traits from a continuous liability - toytree documentation",
+        "pageWidth": 685,
+        "viewport": 700,
+        "figures": 6,
+        "articleWidth": 653,
+        "overflowingTables": 0,
+        "clippedLabels": [],
+        "missingReferences": false,
+        "page": "pcm-fit-discrete-threshold",
+        "width": 700
+      },
+      {
+        "title": "Ordered traits from a continuous liability - toytree documentation",
+        "pageWidth": 375,
+        "viewport": 390,
+        "figures": 6,
+        "articleWidth": 343,
+        "overflowingTables": 0,
+        "clippedLabels": [],
+        "missingReferences": false,
+        "page": "pcm-fit-discrete-threshold",
+        "width": 390
+      },
+      {
+        "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+        "pageWidth": 1350,
+        "viewport": 1365,
+        "figures": 4,
+        "articleWidth": 688,
+        "overflowingTables": 0,
+        "clippedLabels": [],
+        "missingReferences": false,
+        "page": "pcm-asr-discrete-threshold",
+        "width": 1365
+      },
+      {
+        "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+        "pageWidth": 685,
+        "viewport": 700,
+        "figures": 4,
+        "articleWidth": 653,
+        "overflowingTables": 0,
+        "clippedLabels": [],
+        "missingReferences": false,
+        "page": "pcm-asr-discrete-threshold",
+        "width": 700
+      },
+      {
+        "title": "Reconstruct ancestral categories and liabilities - toytree documentation",
+        "pageWidth": 375,
+        "viewport": 390,
+        "figures": 4,
+        "articleWidth": 343,
+        "overflowingTables": 0,
+        "clippedLabels": [],
+        "missingReferences": false,
+        "page": "pcm-asr-discrete-threshold",
+        "width": 390
+      }
+    ],
+    "visual_review": "Inspected desktop bounded-control section and phone-width diagnostic table; table scrolls inside its output area."
+  },
+  "audits": {
+    "development": true,
+    "confirmation": true,
+    "nfits": 100,
+    "scalar_observation_checks": 154289088
+  }
+}

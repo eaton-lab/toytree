@@ -1,0 +1,49 @@
+{
+  "attempted": 10,
+  "finished": 10,
+  "success": 10,
+  "frequentist": {},
+  "SBC": {
+    "linear": {
+      "attempted": 2,
+      "eligible": 0,
+      "simultaneous_bound": null,
+      "flagged": [],
+      "gate": false,
+      "note": "Any incomplete/nonconverged dataset withholds the gate; eligible-subset ranks alone are insufficient."
+    },
+    "step_shared": {
+      "attempted": 2,
+      "eligible": 0,
+      "simultaneous_bound": null,
+      "flagged": [],
+      "gate": false,
+      "note": "Any incomplete/nonconverged dataset withholds the gate; eligible-subset ranks alone are insufficient."
+    },
+    "step_separate": {
+      "attempted": 2,
+      "eligible": 0,
+      "simultaneous_bound": null,
+      "flagged": [],
+      "gate": false,
+      "note": "Any incomplete/nonconverged dataset withholds the gate; eligible-subset ranks alone are insufficient."
+    },
+    "sigmoid_shared": {
+      "attempted": 2,
+      "eligible": 0,
+      "simultaneous_bound": null,
+      "flagged": [],
+      "gate": false,
+      "note": "Any incomplete/nonconverged dataset withholds the gate; eligible-subset ranks alone are insufficient."
+    },
+    "sigmoid_separate": {
+      "attempted": 2,
+      "eligible": 0,
+      "simultaneous_bound": null,
+      "flagged": [],
+      "gate": false,
+      "note": "Any incomplete/nonconverged dataset withholds the gate; eligible-subset ranks alone are insufficient."
+    }
+  },
+  "calibration_claim": false
+}

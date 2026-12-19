@@ -1,0 +1,22 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "threads": 1,
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/benchmark.py": "018a4b5587d8e774f5d7007d5d889abcf85a106d6b7c2b705925f8941702f276",
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/quartet.py": "2d14bd08118c0c7d0fcc059376756faed53b80a657e1d627be0d6ca9dcd91823",
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/check.py": "610587b049a68098eaa3e00263aff849ce26d273b658a4dbd0c06b6339d9b9eb",
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/coordinate.py": "0c8ea2577820c2cb32e4ca17fd4f3b5c3811c1c323d9571a0297251f3d597252",
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/sweep_benchmark.py": "7ba301d9cb2828b3c3e72a634f422fe2e91df6923cb2e39496480bc70b163e8c",
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/check_sweep.py": "980ac01a30186f4e9ece25242d7344d437a5119046c1cbd05bd14ef818c72cbc",
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/check_local.py": "25a2339b7db42d1ba606a803e6f91f4082542fc9105314b08a2f2b44f1f0655c",
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/check_sweep_endpoints.py": "d618c2c0f5f82bd55300d81aacd7b5f4033331996f9c29750f60b287ca3b1bd5",
+    "/home/deren/Documents/tools/toytree/validation/nni_fma/candidate.py": "1b36aa73736747f5266eb4144618d709cdf18d366491e38d7c579953d352358f"
+  }
+}

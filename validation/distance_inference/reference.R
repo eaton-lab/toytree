@@ -1,0 +1,6 @@
+library(ape)
+args <- commandArgs(trailingOnly=TRUE)
+d <- as.matrix(read.csv(args[1], row.names=1, check.names=FALSE))
+write.tree(nj(as.dist(d)), file=args[2], digits=17)
+write.tree(bionj(as.dist(d)), file=args[3], digits=17)
+cat(as.character(packageVersion('ape')))

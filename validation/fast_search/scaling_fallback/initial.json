@@ -1,0 +1,95 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "factor": 1,
+    "fallbacks": [
+      false
+    ]
+  },
+  {
+    "dataset": "hky85-100-17",
+    "factor": 0.5,
+    "fallbacks": [
+      false
+    ]
+  },
+  {
+    "dataset": "hky85-100-17",
+    "factor": 2,
+    "fallbacks": [
+      false
+    ]
+  },
+  {
+    "dataset": "hky85-300-17",
+    "factor": 1,
+    "fallbacks": [
+      true
+    ]
+  },
+  {
+    "dataset": "hky85-300-17",
+    "factor": 0.5,
+    "fallbacks": [
+      true
+    ]
+  },
+  {
+    "dataset": "hky85-300-17",
+    "factor": 2,
+    "fallbacks": [
+      true
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "factor": 1,
+    "fallbacks": [
+      true
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "factor": 0.5,
+    "fallbacks": [
+      true
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "factor": 2,
+    "fallbacks": [
+      true
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "factor": 1,
+    "fallbacks": [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "factor": 0.5,
+    "fallbacks": [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "factor": 2,
+    "fallbacks": [
+      true,
+      false,
+      false,
+      false
+    ]
+  }
+]

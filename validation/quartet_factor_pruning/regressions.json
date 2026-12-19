@@ -1,0 +1,7 @@
+{
+  "exact_kernel_comparisons": 72,
+  "independent_new_endpoints": 20,
+  "previous_R_endpoints_rechecked": 6,
+  "ruff": "passed",
+  "production_changed": false
+}

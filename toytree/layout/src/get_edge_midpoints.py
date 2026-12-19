@@ -65,6 +65,8 @@ def get_edge_midpoints(
     ntable: np.ndarray,
     layout: str,
     edge_type: str,
+    *,
+    center=None,
 ) -> np.ndarray:
     """Return annotation coordinates for plotted edges.
 
@@ -84,7 +86,9 @@ def get_edge_midpoints(
     """
     nnodes = int(ntable.shape[0])
     midpoints = np.zeros((nnodes, 2), dtype=float)
-    root = ntable[-1].astype(float, copy=False)
+    root = (
+        ntable[-1].astype(float, copy=False) if center is None else np.asarray(center)
+    )
     layout = str(layout)
 
     for cidx, pidx in etable:

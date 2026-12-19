@@ -1,0 +1,36 @@
+{
+  "status": "returned",
+  "time_limit": 120,
+  "proposal_limit": 180,
+  "refit_limit": 40,
+  "baseline_peak_rss_mib": 125.56640625,
+  "stop": "max_evaluations",
+  "complete": false,
+  "errors": [],
+  "search_seconds": 3.5003902440075763,
+  "peak_process_rss_mib": 130.45703125,
+  "proposals": 180,
+  "full_refits": 5,
+  "local_seconds": 2.3700371657614596,
+  "refit_seconds": 1.0575167029746808,
+  "failures": [],
+  "chunks": [],
+  "score": -4442.637112604643,
+  "tree": "(((r27:0.09209670869862191,(r13:0.12287019758564961,(r21:0.10018027693819888,r18:0.080648921290252931):0.019992053812078373):0):0,(r26:0.077170855317339901,((r22:0.14158383665998162,(r17:0.08339991240368351,(r24:0.10103574224044187,r12:0.11915242467821341):0.0046376417506011104):0.0005519268574260387):0.0010820509232197031,((r6:0.078160920435394229,r4:0.059496172779480966):0.035867669600739782,(r14:0.073517963285159665,(r8:0.0871036499401103,r11:0.099223261560728998):0.0010123349843550553):0.009472448859259552):0.0083095902688078444):0):0):0,((r9:0.11118155305666139,(r20:0.12680738612440892,r5:0.1268072081179924):0):0,(r16:0.074383695075885409,(r19:0.1020486088163632,r29:0.11609175650384197):0.010550592740667041):0.0073230565714404354):0,(((r10:0.084596588801232248,(r28:0.062536243944098249,(r15:0.13874397923829615,r25:0.10348934653690546):0):0):0,(r2:0.15496064780028793,(r23:0.12723974203800076,r7:0.13122501463902594):0.0037216428039249095):0):0,(r1:0.081148499932411841,(r0:0.16960223193244373,r3:0.1294192049188374):0):0.034646602455119531):0);",
+  "topology": "3e31929d4906c7c9f1f2aacba38f1735",
+  "rf": 1.0,
+  "input_hash": "4723a726506df05ce0bf154d24f2c8eaf2711f6848aaf9d97be861b0e5165dbc",
+  "config": {
+    "n": 30,
+    "scenario": "short_internal",
+    "seed": 73,
+    "start": "random",
+    "strategy": "single",
+    "budget": "work",
+    "repetition": 0
+  },
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6",
+    "Sequence topology search stopped: max_evaluations; returning best verified tree."
+  ]
+}

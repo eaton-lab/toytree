@@ -1,0 +1,122 @@
+[
+  {
+    "shape": "unittree",
+    "mode": "before",
+    "selector": "name",
+    "total": 0.3359647539909929,
+    "selection": 0.2185591,
+    "copy": 0.017912214000000003,
+    "deletion": 0.018065943,
+    "refresh": 0.002934149
+  },
+  {
+    "shape": "unittree",
+    "mode": "before",
+    "selector": "index",
+    "total": 0.21995706402231008,
+    "selection": 0.103018437,
+    "copy": 0.017441753,
+    "deletion": 0.018111492,
+    "refresh": 0.0028948090000000004
+  },
+  {
+    "shape": "unittree",
+    "mode": "before",
+    "selector": "node",
+    "total": 0.32147041999269277,
+    "selection": 0.20479813800000002,
+    "copy": 0.017264292,
+    "deletion": 0.018042446,
+    "refresh": 0.0028317010000000003
+  },
+  {
+    "shape": "unittree",
+    "mode": "after",
+    "selector": "name",
+    "total": 0.03085577901219949,
+    "selection": 0.003202986,
+    "copy": 0.017042964,
+    "deletion": 0.002220957,
+    "refresh": 0.0021424680000000002
+  },
+  {
+    "shape": "unittree",
+    "mode": "after",
+    "selector": "index",
+    "total": 0.029181159974541515,
+    "selection": 0.00135789,
+    "copy": 0.017295209000000002,
+    "deletion": 0.001881952,
+    "refresh": 0.002453068
+  },
+  {
+    "shape": "unittree",
+    "mode": "after",
+    "selector": "node",
+    "total": 0.02980333101004362,
+    "selection": 0.0015452390000000001,
+    "copy": 0.017698416,
+    "deletion": 0.0019323040000000001,
+    "refresh": 0.002176082
+  },
+  {
+    "shape": "imbtree",
+    "mode": "before",
+    "selector": "name",
+    "total": 1.8773201549774967,
+    "selection": 0.21847719100000002,
+    "copy": 0.017606628000000003,
+    "deletion": 1.067530518,
+    "refresh": 0.002756596
+  },
+  {
+    "shape": "imbtree",
+    "mode": "before",
+    "selector": "index",
+    "total": 1.7510803900077008,
+    "selection": 0.10427417300000001,
+    "copy": 0.01731709,
+    "deletion": 1.0709729430000001,
+    "refresh": 0.0027113550000000004
+  },
+  {
+    "shape": "imbtree",
+    "mode": "before",
+    "selector": "node",
+    "total": 1.8520059540169314,
+    "selection": 0.201773383,
+    "copy": 0.017490765000000002,
+    "deletion": 1.0722980850000001,
+    "refresh": 0.002804561
+  },
+  {
+    "shape": "imbtree",
+    "mode": "after",
+    "selector": "name",
+    "total": 0.038414134993217885,
+    "selection": 0.00315175,
+    "copy": 0.023115489000000003,
+    "deletion": 0.0020623760000000003,
+    "refresh": 0.002039225
+  },
+  {
+    "shape": "imbtree",
+    "mode": "after",
+    "selector": "index",
+    "total": 0.030753719969652593,
+    "selection": 0.0014076450000000001,
+    "copy": 0.017366858000000002,
+    "deletion": 0.001998413,
+    "refresh": 0.002020589
+  },
+  {
+    "shape": "imbtree",
+    "mode": "after",
+    "selector": "node",
+    "total": 0.03082384599838406,
+    "selection": 0.001674116,
+    "copy": 0.017019864000000003,
+    "deletion": 0.001996308,
+    "refresh": 0.002164098
+  }
+]

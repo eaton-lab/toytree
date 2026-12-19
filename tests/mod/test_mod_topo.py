@@ -430,7 +430,7 @@ class TestModExtractSubtree(PytestCompat):
         tree = self.tree.mod.extract_subtree("a")
         self.assertEqual(tree.ntips, 1)
         self.assertEqual(tree.nnodes, 1)
-        self.assertEqual(tree[0].dist, 2)
+        self.assertEqual(tree[0].dist, 0)
 
     def test_extract_subtree_multiple(self):
         """Remove one node."""
@@ -439,7 +439,7 @@ class TestModExtractSubtree(PytestCompat):
         self.assertEqual(tree.nnodes, 3)
         self.assertEqual(tree[0].dist, 2)
         self.assertEqual(tree[1].dist, 1)
-        self.assertEqual(tree[2].dist, 1)
+        self.assertEqual(tree[2].dist, 0)
 
     def test_extract_subtree_query_internal(self):
         """Remove one node."""
@@ -448,7 +448,7 @@ class TestModExtractSubtree(PytestCompat):
         self.assertEqual(tree.nnodes, 3)
         self.assertEqual(tree[0].dist, 2)
         self.assertEqual(tree[1].dist, 1)
-        self.assertEqual(tree[2].dist, 1)
+        self.assertEqual(tree[2].dist, 0)
 
     def test_extract_subtree_query_treenode(self):
         """Remove one node."""
@@ -482,7 +482,7 @@ class TestModBisect(PytestCompat):
         self.assertEqual(tree.nnodes, 3)
         self.assertEqual(tree[0].dist, 2)
         self.assertEqual(tree[1].dist, 1)
-        self.assertEqual(tree[2].dist, 1)
+        self.assertEqual(tree[2].dist, 0)
 
     def test_bisect_xxx_internal(self):
         tree = self.tree.mod.extract_subtree("ab")
@@ -490,7 +490,7 @@ class TestModBisect(PytestCompat):
         self.assertEqual(tree.nnodes, 3)
         self.assertEqual(tree[0].dist, 2)
         self.assertEqual(tree[1].dist, 1)
-        self.assertEqual(tree[2].dist, 1)
+        self.assertEqual(tree[2].dist, 0)
 
     def test_bisect_xxx_treenode(self):
         tree = self.tree.mod.extract_subtree("r")

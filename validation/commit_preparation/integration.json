@@ -1,0 +1,204 @@
+{
+  "date": "2026-11-11",
+  "branch": "fix/pcm-inference-hardening",
+  "base_head": "26be26c61729325e8f555997475b06d639ef7ab2",
+  "environment": {
+    "python": "3.12.4",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.14.0",
+      "pandas": "2.2.2",
+      "pytest": "9.0.2",
+      "numba": "0.61.0",
+      "torch": null,
+      "pyro-ppl": null,
+      "setuptools": "70.3.0"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "default_collection": "11061/11273 tests collected (212 deselected) in 17.56s",
+  "default_suite": {
+    "primary_command": "python -m pytest -q",
+    "source": "isolated final-source export; runtime, tests and required fixture bytes compared with the final index export",
+    "interruption": "Tool session disappeared after 10599 case reports; the process was no longer running. No complete-run summary was emitted. An earlier interrupted attempt is not included in coverage.",
+    "continuation_command": "python -m pytest -q NODEIDS... (exact ordered IDs in the persistent suite-continuation-plan.json)",
+    "continuation_policy": "Continue the unchanged complete collection from the last reported case, repeating it to cover a potentially interrupted teardown; also repeat the restored-fixture regression.",
+    "coverage": {
+      "selected_cases": 11061,
+      "unique_outcomes": {
+        ".": 11015,
+        "s": 46
+      },
+      "complete_selection_covered": true,
+      "unresolved_failures": 0,
+      "reported_before_interruption": 10599,
+      "continuation_requested_cases": 464,
+      "continuation_summary": "464 passed in 444.84s (0:07:24)",
+      "overlap": "tests/pcm/test_threshold_ou_posterior.py::test_joint_gaussian_conditioning_with_one_observed_tip[gibbs-prior]",
+      "corrected_fixture_case": "tests/infer/test_sequence_multistart.py::test_screening_scope_reference",
+      "collected_nodeids_sha256": "30aa8ac29ef01a659abc4e54ff3da834c89b2cbe9134f98dc8242397f78245e3",
+      "outcomes_sha256": "b96906f66a20bbb12a1454f5e7706f81b6dcc58b945cf0b29270edb35f9cd569",
+      "continuation_plan_sha256": "f938228dc3cd3ede2b6e484a0c9fc4980dbd33fc7f813d4d20fb69bbb7605ba7"
+    },
+    "fixture_correction": "The required multistart reference validation/sequence_search/reliability.jsonl was initially deferred as raw output. It is now included and its regression passes.",
+    "prefix_log_sha256": "9660077977e2c9666843d2c534dc52546a2431770bb95e552ba507230f318988",
+    "continuation_log_sha256": "e20346ec562dd573584c5744f7d5433ea6aafaa79fd991595d58fa3454b3fb55",
+    "skip_reasons": [
+      "SKIPPED [2] tests/cli/test_conjunctive_hyphy.py:114: Set HYPHY_BINARY or install hyphy for the interoperability check",
+      "SKIPPED [1] tests/cli/test_metadata_transport_perf.py:17: set TOYTREE_RUN_PERF_TESTS=1 to run performance tests",
+      "SKIPPED [1] tests/mod/test_pl_release_status.py:109: Git index unavailable",
+      "SKIPPED [1] tests/otol/test_otol_live.py:25: set TOYTREE_RUN_LIVE_OTOL=1 to run live OTOL tests",
+      "SKIPPED [1] tests/otol/test_otol_live.py:32: set TOYTREE_RUN_LIVE_OTOL=1 to run live OTOL tests",
+      "SKIPPED [1] tests/otol/test_otol_live.py:39: set TOYTREE_RUN_LIVE_OTOL=1 to run live OTOL tests",
+      "SKIPPED [1] tests/otol/test_otol_live.py:50: set TOYTREE_RUN_LIVE_OTOL=1 to run live OTOL tests",
+      "SKIPPED [4] tests/pcm/test_bayesian_nuts.py:37: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [1] tests/pcm/test_bayesian_nuts.py:155: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [1] tests/pcm/test_pcm_cleanup_contracts.py:39: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [1] tests/pcm/test_pcm_cleanup_contracts.py:55: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [1] tests/pcm/test_pgls_bayesian.py:21: could not import 'torch': No module named 'torch'",
+      "SKIPPED [1] tests/pcm/test_pgls_bayesian.py:65: could not import 'torch': No module named 'torch'",
+      "SKIPPED [6] tests/pcm/test_pgls_hierarchical.py:49: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [1] tests/pcm/test_pgls_hierarchical.py:282: could not import 'torch': No module named 'torch'",
+      "SKIPPED [1] tests/pcm/test_pgls_hierarchical.py:318: could not import 'torch': No module named 'torch'",
+      "SKIPPED [1] tests/pcm/test_pgls_hierarchical.py:358: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [1] tests/pcm/test_pgls_hierarchical.py:420: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [1] tests/pcm/test_pgls_hierarchical.py:469: could not import 'torch': No module named 'torch'",
+      "SKIPPED [2] tests/pcm/test_pgls_hierarchical.py:494: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [15] tests/pcm/test_pgls_nonlinear.py:168: could not import 'pyro': No module named 'pyro'",
+      "SKIPPED [1] tests/pcm/test_pgls_nonlinear.py:651: could not import 'pyro': No module named 'pyro'"
+    ],
+    "module_collection_skips": [
+      "Alien-tree research pending redesign",
+      "Optional threshold Pyro module: Pyro unavailable"
+    ],
+    "configured_deselection": "212 threshold_research cases; existing default selection unchanged. Archived research remains opt-in."
+  },
+  "final_index_comparison": {
+    "runtime_and_tests_and_required_validation_files_identical": true,
+    "documentation_only_difference": [
+      "toytree/network/ARCHITECTURE.md"
+    ]
+  },
+  "checks": {
+    "group14-tests": {
+      "evidence_file": "group14-tests.log",
+      "sha256": "65147ca19f111058101f99c2425efa3cdf99f99926c6639cf4d2083a32ded920",
+      "last_line": "17 passed in 116.93s (0:01:56)"
+    },
+    "group14-wheel": {
+      "evidence_file": "group14-wheel.log",
+      "sha256": "ff69b552093280bd535c53eedb514d5caef4257140fc68070d556ed726117714",
+      "last_line": "Installed wheel import, parsing and Alignment passed: /tmp/toytree-commit-prep/installed/toytree/__init__.py"
+    },
+    "final-installed-fallback": {
+      "evidence_file": "final-installed-fallback.log",
+      "sha256": "2403bce0e0a416a4c698f97ec256a9773068c947179e8eb0222cbfc3e8d917a6",
+      "last_line": "Installed inference/PCM public exports, likelihood, bootstrap, FBP/TBE passed with optional backends blocked"
+    },
+    "final-installed-cli": {
+      "evidence_file": "final-installed-cli.log",
+      "sha256": "5b984c2498369288016aab1922db9e483bd128ad0cfbf08ff6b160f9b9891cf8",
+      "last_line": "Installed CLI table import, metadata-preserving text pipeline and inspection passed: /tmp/toytree-commit-prep/installed/toytree/__init__.py"
+    },
+    "git-index-check": {
+      "evidence_file": "git-index-check.log",
+      "sha256": "3605abb09038ce24e90d81df8f7c0d87bb6f647a5e016bf461d8a8fcb408f6e9",
+      "last_line": "1 passed in 0.06s"
+    },
+    "metadata-pipeline-performance": {
+      "evidence_file": "metadata-pipeline-performance.log",
+      "sha256": "d69fb9721bab643519d9d6955cdfdb5016bb641dad007296a1bed37d94c2cbe5",
+      "last_line": "1 passed in 35.08s"
+    },
+    "screening-fixture-check": {
+      "evidence_file": "screening-fixture-check.log",
+      "sha256": "51618742eeb866d8fc291a2afa8556ab2397c1e4d001580e539b09705b91792c",
+      "last_line": "1 passed in 1.25s"
+    },
+    "default-skip-audit": {
+      "evidence_file": "default-skip-audit.log",
+      "sha256": "f1af33ded8dc93476a1ee28f6777c117e32fce9100dd73f79566158f265c78e8",
+      "last_line": "46 skipped in 1.86s"
+    }
+  },
+  "docs": {
+    "built_pages": 169,
+    "broken_local_links": [],
+    "source_notebooks": 173,
+    "changed_notebooks": 145,
+    "unpaired_changed_notebooks": [],
+    "saved_errors_changed": [],
+    "legacy_unpaired_drafts": [
+      "anno-add-todo.ipynb",
+      "backup-drawing-basics.ipynb",
+      "backup-drawing-options.ipynb",
+      "barplot.ipynb",
+      "bipartitions.ipynb",
+      "consensus-trees.ipynb",
+      "consensus2.ipynb",
+      "docs-drafts.ipynb",
+      "drawing-cloud-trees-bkp.ipynb",
+      "drawing-companion-axes.ipynb",
+      "gentime-figure-1.ipynb",
+      "gentime-ne.ipynb",
+      "heatmap.ipynb",
+      "highlights.ipynb",
+      "infer-alien-tree.ipynb",
+      "network_draw.ipynb",
+      "network_parse.ipynb",
+      "quadripartitions.ipynb",
+      "quartets.ipynb",
+      "ridge-plot.ipynb",
+      "scratch.ipynb",
+      "spacing.ipynb",
+      "tree-annotations.ipynb",
+      "vcv.ipynb"
+    ],
+    "legacy_saved_errors": [
+      [
+        "infer-alien-tree.ipynb",
+        20,
+        "TypeError"
+      ],
+      [
+        "gentime-ne.ipynb",
+        20,
+        "KeyError"
+      ],
+      [
+        "anno-add-todo.ipynb",
+        10,
+        "ToytreeError"
+      ],
+      [
+        "consensus-trees.ipynb",
+        8,
+        "NameError"
+      ],
+      [
+        "consensus-trees.ipynb",
+        9,
+        "NameError"
+      ],
+      [
+        "docs-drafts.ipynb",
+        17,
+        "AttributeError"
+      ]
+    ]
+  },
+  "deferred_files": {
+    "count": 2486,
+    "all_match_recovery_snapshot": true,
+    "original_pending_paths_accounted_for": 6880
+  },
+  "limitations": [
+    "Pyro/PyTorch and HyPhy runtime checks unavailable; their skips are explicit. Available numerical backends and fallback inference were exercised.",
+    "Archived threshold-research and alien-tree experiments are not claimed as validated default functionality.",
+    "Not every remote or optional Bayesian notebook was reexecuted. Changed canonical notebook/page pairs and their saved outputs were audited; representative examples were executed.",
+    "Short timing samples were noisy during concurrent regression jobs; see performance.json for the investigated bootstrap increase."
+  ],
+  "commit_blockers": [],
+  "raw_evidence": "Persistent recovery directory, commit-evidence subdirectory, including exact collected IDs, per-case prefix statuses and continuation IDs. No deferred raw per-run files were removed from the checkout."
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "seed": 12,
+    "mode": "homogeneous",
+    "log_likelihood": -10721.477312796962,
+    "generating_lengths": [
+      0.15,
+      0.25,
+      0.3,
+      0.2,
+      0.15,
+      0.0
+    ],
+    "fitted_lengths": [
+      0.12110081829760203,
+      0.14167224302492087,
+      0.16833445081940157,
+      0.13378774230346052,
+      0.06934766385021668,
+      0.0
+    ],
+    "mean_absolute_length_error": 0.08315141634087966,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 14,
+      "evaluations": 25,
+      "total_likelihood_evaluations": 46,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 1.1441730199142815e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "seed": 12,
+    "mode": "mixture",
+    "log_likelihood": -10356.249908883996,
+    "generating_lengths": [
+      0.15,
+      0.25,
+      0.3,
+      0.2,
+      0.15,
+      0.0
+    ],
+    "fitted_lengths": [
+      0.1734557955851196,
+      0.23385663306501586,
+      0.316148617009605,
+      0.2070769077192449,
+      0.13547947229085716,
+      0.0
+    ],
+    "mean_absolute_length_error": 0.015469042991619292,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 9,
+      "evaluations": 10,
+      "total_likelihood_evaluations": 84,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 2.0568422797554813e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    }
+  },
+  {
+    "seed": 24,
+    "mode": "homogeneous",
+    "log_likelihood": -10755.890518132608,
+    "generating_lengths": [
+      0.15,
+      0.25,
+      0.3,
+      0.2,
+      0.15,
+      0.0
+    ],
+    "fitted_lengths": [
+      0.11022957133226147,
+      0.15388674281016165,
+      0.16517172921402842,
+      0.13814033224404781,
+      0.07314400665385343,
+      0.0
+    ],
+    "mean_absolute_length_error": 0.08188552354912944,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 15,
+      "evaluations": 25,
+      "total_likelihood_evaluations": 46,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 3.252159075373129e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "seed": 24,
+    "mode": "mixture",
+    "log_likelihood": -10388.37660213104,
+    "generating_lengths": [
+      0.15,
+      0.25,
+      0.3,
+      0.2,
+      0.15,
+      0.0
+    ],
+    "fitted_lengths": [
+      0.13817532993585985,
+      0.27135899100131916,
+      0.3053318600929416,
+      0.24038716451429168,
+      0.1473737811499172,
+      0.0
+    ],
+    "mean_absolute_length_error": 0.01630578090455508,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 7,
+      "evaluations": 8,
+      "total_likelihood_evaluations": 76,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 7.84233981973396e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    }
+  },
+  {
+    "seed": 48,
+    "mode": "homogeneous",
+    "log_likelihood": -10885.195508046982,
+    "generating_lengths": [
+      0.15,
+      0.25,
+      0.3,
+      0.2,
+      0.15,
+      0.0
+    ],
+    "fitted_lengths": [
+      0.11686163610627615,
+      0.14799018213374887,
+      0.17575494744480938,
+      0.15042034087243808,
+      0.07013559819681522,
+      0.0
+    ],
+    "mean_absolute_length_error": 0.07776745904918245,
+    "solver": {
+      "success": true,
+      "method": "SLSQP (after L-BFGS-B)",
+      "iterations": 13,
+      "evaluations": 23,
+      "total_likelihood_evaluations": 44,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 6.536401626059766e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "Optimization terminated successfully"
+    }
+  },
+  {
+    "seed": 48,
+    "mode": "mixture",
+    "log_likelihood": -10508.748809575918,
+    "generating_lengths": [
+      0.15,
+      0.25,
+      0.3,
+      0.2,
+      0.15,
+      0.0
+    ],
+    "fitted_lengths": [
+      0.14979068057225353,
+      0.27048076546592487,
+      0.3579168409348928,
+      0.2562075647814646,
+      0.15295884741556437,
+      0.0
+    ],
+    "mean_absolute_length_error": 0.02755466760511862,
+    "solver": {
+      "success": true,
+      "method": "L-BFGS-B",
+      "iterations": 9,
+      "evaluations": 10,
+      "total_likelihood_evaluations": 84,
+      "failed_starts": [],
+      "attempted_starts": 1,
+      "projected_gradient": 1.0486864768862366e-08,
+      "optimality_tolerance": 1e-05,
+      "max_length": 10.0,
+      "message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+    }
+  }
+]

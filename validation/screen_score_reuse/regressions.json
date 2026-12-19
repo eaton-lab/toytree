@@ -1,0 +1,8 @@
+{
+  "full": "3291 passed, 1 skipped, 1 deselected, 3 warnings in 91.26s",
+  "focused": "27 passed in 2.56s",
+  "boundaries": 1494,
+  "initial": "3289 passed, three failures: two environment-policy assumptions and one unchanged documentation phrase",
+  "unrelated": "tests/mod/test_pl_release_status.py::test_public_docs_have_scoped_statuses_without_selector_claims",
+  "ruff": "passed"
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.00041196901991497726
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.0004074545204639435
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.0004104967397870496
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.0004133808898041025
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.0004068064596503973
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.0004053099098382518
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.00040868979005608707
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.00040844870964065196
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.0004086719296174124
+  },
+  {
+    "taxa": 30,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.00040974187955725936
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.0014800734200980513
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.0013551611895672977
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.0013360696495510638
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.0013389979803469032
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.0013425392098724842
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.0013370473502436653
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.0013685075100511312
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.0013487769599305466
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.001333018619916402
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.0013679852604400367
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.00041120581037830563
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.00041462587018031627
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.0004124705697176978
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.00041517330042552204
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.0004133274999912828
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.00041215223027393224
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.00041490838979370894
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.0004134411201812327
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.0004117735399631783
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.000413801139802672
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.0016387571301311255
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.0016369825298897921
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.001638227580115199
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.0016439565399196
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.0016391984396614135
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.0016355895600281656
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.0016372630995465443
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.00164309868006967
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.0016325724497437478
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.0016952813405077905
+  }
+]

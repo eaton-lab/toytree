@@ -1,0 +1,8 @@
+library(ape)
+options(digits=17)
+a <- read.tree(text='((a:1,b:2):3,(c:4,d:5):6);')
+b <- read.tree(text='((a:1,c:4):4,(b:2,d:5):7);')
+cat('ape_version\t', as.character(packageVersion('ape')), '\n', sep='')
+write.table(cophenetic(a)[c('a','b','c','d'),c('a','b','c','d')], sep='\t', quote=FALSE)
+cat('rf\t', as.numeric(dist.topo(unroot(a), unroot(b), method='PH85')), '\n', sep='')
+cat('branch_score\t', as.numeric(dist.topo(unroot(a), unroot(b), method='score')), '\n', sep='')

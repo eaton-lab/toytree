@@ -1,0 +1,114 @@
+{
+  "status": "returned",
+  "score": -1764.5129878805737,
+  "rescored": -1764.5129878805737,
+  "tree": "((((No1007S:0,(No1208S:0.0010470698677572819,No0909S:0.0010444279598676141):0.0010444297386958503):0.0063145760196809909,(No1103S:0.0010462605448067562,No0912S:0.003144011282855028):0.0010333054972054573):0.0031625922517408162,(No306:0,(No0913S:0.0031469196129827195,No304:0.0026195873125798744):0.0026127807497841717):0.0020857918495269033):0,(No0906S:0.0052843000230232079,(No1202S:0.0010430403305943397,No0910S:0.0021009498362061772):0.0021010737989231375):0.0020967174808943475,((No1206S:0.0052753616908042178,No0908S:0.0042116326992030825):0.001033020215121346,(No1114S:0.010014258480227614,No305:0.005765731459610993):0.005799932169133745):0);",
+  "topology_id": "e9eb6d6e45bf4abb9f0cf809053eb3df",
+  "frequencies": [
+    0.30436815496598485,
+    0.2662247292006404,
+    0.13007094463153188,
+    0.2993361712018428
+  ],
+  "exchangeabilities": [
+    1.0,
+    21.861932630333158,
+    1.0,
+    1.0,
+    21.861932630333158,
+    1.0
+  ],
+  "complete": true,
+  "stop": "coordinate_stall",
+  "neighborhood_verified": true,
+  "joint_neighborhood_verified": false,
+  "proposals": 72,
+  "full_refits": 54,
+  "errors": [],
+  "history": [
+    {
+      "cycle": 0,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -1775.9970339043884,
+      "best_log_likelihood": -1775.9970339043884,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "topology",
+      "accepted": true,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -1764.5195550067635,
+      "best_log_likelihood": -1764.5195550067635,
+      "proposals": 48,
+      "full_refits": 26,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -1764.5129878805737,
+      "best_log_likelihood": -1764.5129878805737,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "topology",
+      "accepted": false,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -1764.512987880571,
+      "best_log_likelihood": -1764.5129878805737,
+      "proposals": 24,
+      "full_refits": 25,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "parameters",
+      "accepted": false,
+      "status": "fitted",
+      "log_likelihood": -1764.512987880572,
+      "best_log_likelihood": -1764.5129878805737,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    }
+  ],
+  "case": [
+    "woodmouse",
+    "71",
+    "large"
+  ],
+  "seconds": 29.51450665196171,
+  "options": {
+    "max_evaluations": 1000,
+    "max_refits": 300,
+    "max_cycles": 10,
+    "max_rounds": 30,
+    "verify_neighbors": true,
+    "fit_parameters": [
+      "kappa",
+      "base_frequencies"
+    ],
+    "full": true
+  },
+  "start_tree": "(((No0913S:0.0027742915622858987,No304:0.0024576794282952369):0.0020300181161496925,(No306:0.00058323287738530291,(((No1208S:0.0018842102611032227,No0909S:0.00020638342703659668):0.00063447745293668863,No1007S:0.00040755169967006795):0.0056615831308087818,(No1103S:0.00098142283329536372,No0912S:0.0031925009829788962):0.0011363222642980651):0.0014224136504349979):0.0014759985333083617):0.0019911152296224043,((No1202S:0.00082573321296763207,No0910S:0.0023025299250360198):0.0018856301556817558,No0906S:0.0054479454326019743):0.0013034997120474061,((No1206S:0.0049596626152812176,No0908S:0.0044645451549922537):0.00087574170998211734,(No1114S:0.0089141864967881429,No305:0.0065616757825194506):0.0029439950159062178):0.00038265793821321757);",
+  "start_topology_id": "cab49463ba962a67e5316547b98b609d",
+  "warnings": [],
+  "nseqs": 15,
+  "nsites": 965,
+  "non_acgt_fraction": 0.007253886010362694
+}

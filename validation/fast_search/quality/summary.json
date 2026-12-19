@@ -1,0 +1,471 @@
+{
+  "cases": 24,
+  "usable": 24,
+  "rows": [
+    {
+      "dataset": "distance_start-8-17",
+      "scenario": "distance_start",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 8.147281550918706e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distance_start-8-29",
+      "scenario": "distance_start",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 1.4657229257863946e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "short_missing-8-17",
+      "scenario": "short_missing",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 9.949452760338318e-06,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "short_missing-8-29",
+      "scenario": "short_missing",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 7.2878992796177045e-06,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distant_start-8-17",
+      "scenario": "distant_start",
+      "starting_rf": 8,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": -9.094947017729282e-13,
+      "fast_minus_phangorn": 1.8133978301193565e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distant_start-8-29",
+      "scenario": "distant_start",
+      "starting_rf": 8,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 1.8189894035458565e-12,
+      "fast_minus_phangorn": 3.530510548443999e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "misspecified-8-17",
+      "scenario": "misspecified",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 4.724723839899525e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "misspecified-8-29",
+      "scenario": "misspecified",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 1.3297481928020716e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distance_start-16-17",
+      "scenario": "distance_start",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 8.872202306520194e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distance_start-16-29",
+      "scenario": "distance_start",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 1.6389694792451337e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "short_missing-16-17",
+      "scenario": "short_missing",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 2,
+        "standard": 2,
+        "fast": 2
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": -1.8189894035458565e-12,
+      "fast_minus_phangorn": 6.460243184847059e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "short_missing-16-29",
+      "scenario": "short_missing",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 9.024487371789292e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distant_start-16-17",
+      "scenario": "distant_start",
+      "starting_rf": 18,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 3.637978807091713e-12,
+      "fast_minus_phangorn": 2.5079874831135385e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distant_start-16-29",
+      "scenario": "distant_start",
+      "starting_rf": 20,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": -1.8189894035458565e-12,
+      "fast_minus_phangorn": 3.528791603457648e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "misspecified-16-17",
+      "scenario": "misspecified",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 2,
+        "standard": 2,
+        "fast": 2
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 1.8189894035458565e-12,
+      "fast_minus_phangorn": 5.03357223351486e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "misspecified-16-29",
+      "scenario": "misspecified",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 4.409587745612953e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distance_start-30-17",
+      "scenario": "distance_start",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 0.0005661340110236779,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distance_start-30-29",
+      "scenario": "distance_start",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 7.352121610892937e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "short_missing-30-17",
+      "scenario": "short_missing",
+      "starting_rf": 6,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 2,
+        "standard": 2,
+        "fast": 2
+      },
+      "errors": [],
+      "warnings": [
+        "Sequence topology search stopped: final_refinement; returning best verified tree."
+      ],
+      "fast_minus_standard": -9.094947017729282e-13,
+      "fast_minus_phangorn": 5.639990558847785e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "short_missing-30-29",
+      "scenario": "short_missing",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 2,
+        "fast": 2
+      },
+      "errors": [],
+      "warnings": [
+        "Sequence topology search stopped: final_refinement; returning best verified tree."
+      ],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 0.059328851328245946,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 2,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distant_start-30-17",
+      "scenario": "distant_start",
+      "starting_rf": 50,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 3.637978807091713e-12,
+      "fast_minus_phangorn": 7.454395017703064e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "distant_start-30-29",
+      "scenario": "distant_start",
+      "starting_rf": 42,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": -3.637978807091713e-12,
+      "fast_minus_phangorn": 1.1794541933340952e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "misspecified-30-17",
+      "scenario": "misspecified",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 3.5838842450175434e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    },
+    {
+      "dataset": "misspecified-30-29",
+      "scenario": "misspecified",
+      "starting_rf": 0,
+      "usable": true,
+      "rf_to_truth": {
+        "phangorn": 0,
+        "standard": 0,
+        "fast": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "fast_minus_standard": 0.0,
+      "fast_minus_phangorn": 5.7114000810543075e-05,
+      "fast_vs_standard_rf": 0,
+      "fast_vs_phangorn_rf": 0,
+      "lower_than_standard": false,
+      "lower_than_phangorn": false
+    }
+  ],
+  "lower_than_standard": 0,
+  "lower_than_phangorn": 0,
+  "different_topology_standard": 0,
+  "different_topology_phangorn": 1,
+  "parity_established": false
+}

@@ -13,7 +13,8 @@ from multipledispatch import dispatch
 from toytree.color import COLORS2
 from toytree.color.src.concat import concat_style_fix_color
 from toytree.drawing import ToyTreeMark
-from toytree.drawing.src.path_edges import PATH_FORMAT, get_tree_edge_svg_paths
+from toytree.drawing.src.geometry._tip_orientation import radial_tip_orientation
+from toytree.drawing.src.geometry.path_edges import PATH_FORMAT, get_tree_edge_svg_paths
 from toytree.drawing.src.render.render_marker import render_marker
 from toytree.drawing.src.render.render_text import render_text
 from toytree.layout.src.get_edge_midpoints import get_edge_midpoints
@@ -78,7 +79,11 @@ class RenderToytree:
         self.tips_x = self.axes.project("x", self.mark.ttable[:, 0])
         self.tips_y = self.axes.project("y", self.mark.ttable[:, 1])
         mcoords = get_edge_midpoints(
-            self.mark.etable, self.mark.ntable, self.mark.layout, self.mark.edge_type
+            self.mark.etable,
+            self.mark.ntable,
+            self.mark.layout,
+            self.mark.edge_type,
+            center=getattr(self.mark, "layout_center", None),
         )
         self.mid_x = self.axes.project("x", mcoords[:, 0])
         self.mid_y = self.axes.project("y", mcoords[:, 1])
@@ -90,6 +95,7 @@ class RenderToytree:
         self.mark_admixture_edges()
         self.mark_nodes()
         self.mark_node_labels()
+        self.mark_edge_labels()
 
         # for multitrees tips are sometimes not drawn.
         self.mark_tip_labels()
@@ -151,18 +157,9 @@ class RenderToytree:
         # for node_style.fill-opacity (except for fill=transparent)
         unique_styles = get_unique_node_styles(self.mark)
 
-        # get nnodes to draw (fewer if drawing edges or unrooted)
-        if self.mark.node_as_edge_data:
-            nedges = self.mark.nnodes - 2
-            if np.count_nonzero(self.mark.etable[:, 1] == self.mark.etable[-1, 1]) > 2:
-                nedges += 1
-            nmarkers = nedges
-            xcoords = self.mid_x
-            ycoords = self.mid_y
-        else:
-            nmarkers = self.mark.nnodes
-            xcoords = self.nodes_x
-            ycoords = self.nodes_y
+        nmarkers = self.mark.nnodes
+        xcoords = self.nodes_x
+        ycoords = self.nodes_y
 
         # add node markers in reverse idx order (levelorder traversal)
         # for nidx in range(self.mark.nnodes):
@@ -231,18 +228,9 @@ class RenderToytree:
             style=concat_style_fix_color(shared_style, "stroke:none"),
         )
 
-        # get nnodes to draw (fewer if drawing edges or unrooted)
-        if self.mark.node_as_edge_data:
-            nedges = self.mark.nnodes - 2
-            if np.count_nonzero(self.mark.etable[:, 1] == self.mark.etable[-1, 1]) > 2:
-                nedges += 1
-            nmarkers = nedges
-            xcoords = self.mid_x
-            ycoords = self.mid_y
-        else:
-            nmarkers = self.mark.nnodes
-            xcoords = self.nodes_x
-            ycoords = self.nodes_y
+        nmarkers = self.mark.nnodes
+        xcoords = self.nodes_x
+        ycoords = self.nodes_y
 
         # apply unique styles to each node label
         for idx in range(nmarkers):
@@ -269,6 +257,27 @@ class RenderToytree:
                 attributes={"class": "toytree-NodeLabel"},
                 style=nlstyle,
                 title=title,
+            )
+
+    def mark_edge_labels(self) -> None:
+        """Render independent edge text at the selected branch midpoints."""
+        coords, labels = self.mark.get_edge_label_data()
+        if not len(labels):
+            return
+        group = xml.SubElement(
+            self.mark_xml, "g", attrib={"class": "toytree-EdgeLabels"}
+        )
+        xcoords = self.axes.project("x", coords[:, 0])
+        ycoords = self.axes.project("y", coords[:, 1])
+        for x, y, label in zip(xcoords, ycoords, labels):
+            render_text(
+                root=group,
+                text=label,
+                xpos=x,
+                ypos=y,
+                angle=0,
+                attributes={"class": "toytree-EdgeLabel"},
+                style=self.mark.get_edge_label_style(),
             )
 
     def mark_tip_labels(self):
@@ -337,11 +346,10 @@ class RenderToytree:
 
             # 'c' or unrooted
             else:
-                angle = self.mark.tip_labels_angles[idx]
-                if 90 < angle < 270:
+                angle, flip = radial_tip_orientation(self.mark.tip_labels_angles[idx])
+                if flip:
                     tstyle["text-anchor"] = "end"
                     tstyle["-toyplot-anchor-shift"] = -offset
-                    angle -= 180
 
             # add text
             render_text(
@@ -424,7 +432,8 @@ class RenderToytree:
 
             if self.mark.layout not in ("r", "l", "u", "d"):
                 raise ValueError(
-                    f"admixture_edges drawing not supported for layout={self.mark.layout}"
+                    "admixture_edges drawing not supported for "
+                    f"layout={self.mark.layout}"
                 )
 
             if self.mark.layout in ("r", "l"):
@@ -450,7 +459,7 @@ class RenderToytree:
             p_src_span, p_src_depth = span_coords[p_src], depth_coords[p_src]
             p_dst_span, p_dst_depth = span_coords[p_dst], depth_coords[p_dst]
 
-            # get pos of admix on src edge from src_dist else select midpoint on src edge
+            # Locate the source attachment using src_dist or the edge midpoint.
             if aedge.src_dist is None:
                 a_src_span, a_src_depth = span_mid[c_src], depth_mid[c_src]
             else:
@@ -464,7 +473,7 @@ class RenderToytree:
                 a, b = self.axes.project(depth_axis, [0.0, aedge.src_dist])
                 a_src_depth = c_src_depth + (depth_sign * abs(a - b))
 
-            # get ypos of admix on dst edge from dst_dist else select midpoint on dst edge
+            # Locate the destination attachment using dst_dist or its midpoint.
             if aedge.dst_dist is None:
                 a_dst_span, a_dst_depth = span_mid[c_dst], depth_mid[c_dst]
             else:
@@ -483,7 +492,7 @@ class RenderToytree:
                     return depth_value, span_value
                 return span_value, depth_value
 
-            # build the SVG path from top of src node edge to src-admix to dst-admix to dst node.
+            # Join the source edge, admixture attachments, and destination edge.
             sdx, sdy = to_screen(
                 p_src_depth,
                 c_src_span if self.mark.edge_type == "p" else p_src_span,
@@ -521,19 +530,24 @@ class RenderToytree:
 
 # HELPER FUNCTIONS ----------------------
 def get_unique_edge_styles(mark) -> List[Dict]:
-    """Return dicts of unique edge stroke or width or each Node
+    """Return dictionaries of unique edge strokes and widths per node.
 
     Reduces node styles to prevent redundancy in HTML.
     """
     # minimum styling of node markers
-    unique_styles = [{} for i in range(mark.etable.shape[0])]
+    count = (
+        mark.nnodes
+        if getattr(mark, "stem_coords", None) is not None
+        else mark.etable.shape[0]
+    )
+    unique_styles = [{} for i in range(count)]
 
     # if edge widths and edge colors are both None then just return
     if (mark.edge_colors is None) & (mark.edge_widths is None):
         return unique_styles
 
     # iterate through styled node marks to get shared styles and expand axes
-    for idx in range(mark.etable.shape[0]):
+    for idx in range(count):
         if mark.edge_widths is not None:
             unique_styles[idx]["stroke-width"] = mark.edge_widths[idx]
 

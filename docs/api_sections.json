@@ -1,0 +1,94 @@
+{
+  "sections": [
+    {
+      "module": "toytree",
+      "title": "Core objects and constructors",
+      "tutorial": "core-toytree.md"
+    },
+    {
+      "module": "toytree.core",
+      "title": "Styles",
+      "group": "Drawing",
+      "tutorial": "drawing-options.md"
+    },
+    {
+      "module": "toytree.drawing",
+      "title": "Drawing objects",
+      "group": "Drawing",
+      "tutorial": "drawing-basics.md"
+    },
+    {
+      "module": "toytree.io",
+      "title": "Input and output",
+      "tutorial": "parse_trees.md"
+    },
+    {
+      "module": "toytree.data",
+      "title": "Features and tabular data",
+      "tutorial": "data-pandas.md"
+    },
+    {
+      "module": "toytree.mod",
+      "title": "Tree modification",
+      "tutorial": "mod.md"
+    },
+    {
+      "module": "toytree.distance",
+      "title": "Tree and node distances",
+      "tutorial": "distance-node.md"
+    },
+    {
+      "module": "toytree.enum",
+      "title": "Enumeration",
+      "tutorial": null
+    },
+    {
+      "module": "toytree.rtree",
+      "title": "Random trees",
+      "tutorial": "random-trees.md"
+    },
+    {
+      "module": "toytree.infer",
+      "title": "Phylogenetic inference",
+      "tutorial": "infer.md"
+    },
+    {
+      "module": "toytree.pcm",
+      "title": "Comparative methods",
+      "tutorial": "pcm.md"
+    },
+    {
+      "module": "toytree.annotate",
+      "title": "Annotations",
+      "group": "Drawing",
+      "tutorial": "anno-add-tip-markers.md"
+    },
+    {
+      "module": "toytree.color",
+      "title": "Colors",
+      "group": "Drawing",
+      "tutorial": "color-mapping.md"
+    },
+    {
+      "module": "toytree.layout",
+      "title": "Layouts",
+      "group": "Drawing",
+      "tutorial": "drawing-coordinates.md"
+    },
+    {
+      "module": "toytree.network",
+      "title": "Networks",
+      "tutorial": null
+    },
+    {
+      "module": "toytree.otol",
+      "title": "Open Tree of Life",
+      "tutorial": "otol.md"
+    },
+    {
+      "module": "toytree.external",
+      "title": "External inference tools",
+      "tutorial": "infer.md"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "production_snapshot": "validation/fast_search/complete_guarded_history/implementation.zip",
+  "files": {
+    "validation/fast_search/simd_factors/check_and_time.py": "e848be71f953352a175ad0fcb2106c2b7cb4f5f4688fe0bd838027aa1f01b9b3",
+    "validation/fast_search/simd_factors/refine.py": "0ed99a6ca619f59ff4175f7d80a66e3a7a5d3f9c56cbfc2aaa26e03b8187a5d5",
+    "validation/fast_search/simd_factors/vector.py": "716f3645dae9c81e15b66209c26752b4df280adee512282a9e5afd385fe047d2"
+  },
+  "threads": 1,
+  "cpu_affinity": [
+    2
+  ],
+  "cache": "/tmp/toytree-vector-validation-v1"
+}

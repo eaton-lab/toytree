@@ -1,0 +1,12 @@
+{
+  "toytree/infer/src/_sequence_resume.py": "e4975078ef0765e69c9c8ca502abb30ed5c74c905516f656d5dca6b50122a1fc",
+  "toytree/infer/src/_sequence_adaptive.py": "358899d7b8e1fec21218630bd637789c25cf5655024c566831602f9985e91d1a",
+  "toytree/infer/src/sequence_perturb.py": "083f2999cee663ccb891d85b48130731d047c4d18fbff567440672900042c541",
+  "toytree/infer/src/sequence_search.py": "5d40c9382940575f4c19de783aa241af7e1db248d2773f224a2b1414f6dfa813",
+  "toytree/infer/src/sequence_tree.py": "a30d1264a52ade78b9264716082c5d50fbef51bd2fcba226f973f7f1926a0dd2",
+  "tests/infer/test_sequence_resume.py": "7c650ed86125642e0b7ebc1169b42b16a3e7184a45d4d18baa331f02ec4a5f21",
+  "tests/infer/test_sequence_adaptive_allocation.py": "c87fbfea56f3039d0880e9bfbf56a1db1f7810d94a2df30ad22e37bce341487b",
+  "validation/search_recovery/study.py": "95c7d56679c8ab45b0d3d17a4d0876e5462622415342dfe8056b2ef98e51b32c",
+  "validation/resumable_search/study.py": "a1d2088ffd7e813d2984e898d10c465d1ad1486cbd4535932a74b74e10560595",
+  "validation/resumable_search/reference_adaptive.py": "ead869bb4253fe299ef97137d24ba4820c4ffee93f3de8d47c103bf6184fee52"
+}

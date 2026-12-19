@@ -1,0 +1,116 @@
+[
+  {
+    "step": "benchmark",
+    "status": 0,
+    "seconds": 347.1943254119833,
+    "log": "/tmp/compiled-final-benchmark.log",
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+      "-m",
+      "validation.compiled_likelihood.benchmark"
+    ]
+  },
+  {
+    "step": "summary",
+    "status": 0,
+    "seconds": 0.11503793904557824,
+    "log": "/tmp/compiled-final-summary.log",
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+      "-m",
+      "validation.compiled_likelihood.summarize"
+    ]
+  },
+  {
+    "step": "cold",
+    "status": 0,
+    "seconds": 4.325510329043027,
+    "log": "/tmp/compiled-final-cold.log",
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+      "-m",
+      "validation.compiled_likelihood.cold"
+    ]
+  },
+  {
+    "step": "R-reference",
+    "status": 0,
+    "seconds": 3.130152929981705,
+    "log": "/tmp/compiled-final-R-reference.log",
+    "command": [
+      "/usr/bin/Rscript",
+      "validation/compiled_likelihood/reference.R"
+    ]
+  },
+  {
+    "step": "profile",
+    "status": 0,
+    "seconds": 51.692809947009664,
+    "log": "/tmp/compiled-final-profile.log",
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+      "-m",
+      "validation.compiled_likelihood.profile"
+    ]
+  },
+  {
+    "step": "diagnosis",
+    "status": 0,
+    "seconds": 17.859592773020267,
+    "log": "/tmp/compiled-final-diagnosis.log",
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+      "-m",
+      "validation.compiled_likelihood.diagnose"
+    ]
+  },
+  {
+    "step": "inference-tests",
+    "status": 0,
+    "seconds": 148.8083672869834,
+    "log": "/tmp/compiled-final-inference-tests.log",
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+      "-m",
+      "pytest",
+      "tests/infer",
+      "-q"
+    ]
+  },
+  {
+    "step": "related-tests",
+    "status": 4,
+    "seconds": 0.5159583849599585,
+    "log": "/tmp/compiled-final-related-tests.log",
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/python",
+      "-m",
+      "pytest",
+      "tests/core",
+      "tests/distance",
+      "tests/rtree",
+      "tests/mod/test_root.py",
+      "-q"
+    ]
+  },
+  {
+    "step": "documentation-build",
+    "status": 0,
+    "seconds": 0.816575925971847,
+    "log": "/tmp/compiled-final-documentation-build.log",
+    "command": [
+      "/home/deren/miniconda3/envs/toytree-dev/bin/zensical",
+      "build",
+      "-f",
+      "/tmp/toytree-empirical-preview/mkdocs.yml"
+    ]
+  },
+  {
+    "step": "related-tests-corrected",
+    "status": 0,
+    "seconds": 10.43,
+    "tests": 535,
+    "command": "python -m pytest tests/core tests/distance tests/rtree tests/mod/test_root_unroot.py tests/mod/test_rooting_hardening.py -q",
+    "note": "Corrects the nonexistent test_root.py path in the earlier command."
+  }
+]

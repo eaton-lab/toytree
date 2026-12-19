@@ -27,7 +27,6 @@ from typing import (
     Literal,
     Mapping,
     Sequence,
-    Set,
     TextIO,
     Tuple,
     TypeAlias,
@@ -91,12 +90,13 @@ _TOYTREE_METHOD_MODULES = (
     "toytree.data._src",
     "toytree.enum.src",
     "toytree.mod._src",
-    "toytree.io.src.writer",
+    "toytree.io.src.trees.writer",
 )
 _TOYTREE_METHOD_MODULES_BY_ATTR = {
     "get_node_data": "toytree.data._src.get_node_data",
     "get_tip_data": "toytree.data._src.get_node_data",
     "set_node_data": "toytree.data._src.set_node_data",
+    "load_data": "toytree.data._src.load_data",
     "set_node_data_from_dataframe": "toytree.data._src.set_node_data",
     "relabel": "toytree.data._src.relabel",
     "get_color_mapped_feature": "toytree.data._src.map_colors",
@@ -205,7 +205,7 @@ class ToyTree(metaclass=ToyTreeMeta):
         self.treenode = treenode
         self.nnodes: int = 0
         self.ntips: int = 0
-        self.edge_features: Set = set(("dist", "support"))
+        self._feature_metadata: dict = {}
         self._idx_dict: Dict[int, Node] = {}
         """Private dict mapping Node idx labels to Node instances."""
 
@@ -362,6 +362,45 @@ class ToyTree(metaclass=ToyTreeMeta):
         defaults = ("idx", "name", "height", "dist", "support")
         return defaults + tuple(sorted(feats))
 
+    @property
+    def edge_features(self):
+        """Live set-like view of edge associations in feature metadata.
+
+        dist/support are mandatory. Assignment and set mutations update custom
+        ownership only; there is no separately stored edge registry.
+        """
+        from toytree.data._src.metadata.ownership import EdgeFeatureView
+
+        return EdgeFeatureView(self)
+
+    @edge_features.setter
+    def edge_features(self, values):
+        self.edge_features.replace(values)
+
+    def __setstate__(self, state):
+        """Restore current trees and migrate legacy ownership/descriptive tags."""
+        from toytree.data._src.metadata import restore_metadata
+
+        state = dict(state)
+        edges = state.pop("edge_features", ())
+        metadata = state.pop("_feature_metadata", {})
+        self.__dict__.update(state)
+        self._feature_metadata = {}
+        restore_metadata(self, metadata, legacy=True, edge_features=edges)
+
+    @property
+    def feature_metadata(self) -> dict:
+        """Return a defensive copy of metadata keyed by node feature name.
+
+        Set metadata through set_node_data or set_node_data_from_dataframe.
+        State labels describe categorical values or probability tuple positions;
+        descriptive fields belong under notes and do not control calculations.
+        Copies and native transport preserve metadata. Text output preserves
+        schemas when write(include_metadata=True) is requested.
+        Direct Node attribute assignment bypasses metadata validation.
+        """
+        return deepcopy(getattr(self, "_feature_metadata", {}))
+
     def remove_features(self, *feature: str, inplace: bool = False) -> ToyTree:
         """Remove one or more non-default data features from all Nodes.
 
@@ -381,6 +420,7 @@ class ToyTree(metaclass=ToyTreeMeta):
             for node in tree.traverse():
                 if hasattr(node, feat):
                     delattr(node, feat)
+            getattr(tree, "_feature_metadata", {}).pop(feat, None)
             if feat in tree.edge_features:
                 tree.edge_features.discard(feat)
         return tree
@@ -416,8 +456,18 @@ class ToyTree(metaclass=ToyTreeMeta):
         heights = [i._height for i in self[: self.ntips]]
         return np.allclose(heights, 0.0, atol=tol)
 
+    def __deepcopy__(self, memo):
+        """Copy nodes without recursion proportional to tree depth."""
+        from toytree.core._copy import copy_tree
+
+        return copy_tree(self, memo)
+
     def copy(self) -> ToyTree:
-        """Return a deepcopy of the ToyTree."""
+        """Return an independent tree, deeply copying mutable features.
+
+        Structural copying is iterative; nested custom feature objects retain
+        Python's usual deepcopy behavior. Node order and cached values persist.
+        """
         return deepcopy(self)
 
     #####################################################
@@ -476,6 +526,9 @@ class ToyTree(metaclass=ToyTreeMeta):
         idxorder traversal is used to fill the ToyTree._idx_dict to
         make Nodes easily indexable. While doing this it also calculates
         Node heights and spacing (_x) and counts nnodes and ntips.
+        Parent links are checked before any cached values change. This is
+        a cache refresh, not a comprehensive graph validator; duplicate
+        sibling entries are not checked. Invalid parent links raise ToytreeError.
 
         If a topology has been modified then idx labels must be
         updated. This function is called by all internal `toytree.mod`
@@ -483,61 +536,39 @@ class ToyTree(metaclass=ToyTreeMeta):
         rotate, etc) but not if users modify Nodes adhoc. This is why
         Node objects are immutable.
         """
-        # clear depth counters used to get heights during traversal
-        # Node hashes depend on mutable display metadata, so use object ids for
-        # temporary traversal bookkeeping. This also prevents the collision
-        # cascade among newly constructed Nodes whose idx values are all -1.
-        depths = {id(self.treenode): 0.0}
+        # Cheap parent-link guards prevent invalid paths and cycles without
+        # maintaining a visited-node set on every refresh.
+        root = self.treenode
+        if not isinstance(root, Node) or root._up is not None:
+            raise ToytreeError("Tree root must be a Node with no parent.")
+        pending = [(root, 0.0)]
+        outer_stack = []
+        inner_stack = []
+        max_depth = 0.0
+        while pending:
+            node, depth = pending.pop()
+            if depth > max_depth:
+                max_depth = depth
+            children = node._children
+            (inner_stack if children else outer_stack).append((node, depth))
+            # Right-first depth-first traversal, reversed below to retain
+            # left-to-right tips followed by internal nodes in postorder.
+            for child in children:
+                if child._up is not node:
+                    raise ToytreeError("Tree child has an inconsistent parent pointer.")
+                pending.append((child, depth + child._dist))
 
-        # queue starts with root children, and stack starts with root.
-        queue = list(self.treenode._children)
-
-        # start w/ root on stack, as either an inner or a tip.
-        if queue:
-            inner_stack = [self.treenode]
-            outer_stack = []
-        else:
-            inner_stack = []
-            outer_stack = [self.treenode]
-
-        # traverse left then right subtrees to fill and pull from queue
-        while queue:
-            # get node from start of queue to proceed levelorder
-            node = queue.pop()
-
-            # set depth of this node from the root
-            depths[id(node)] = depths[id(node._up)] + node._dist
-
-            # if leaf add to output stack and update farthest depth
-            if node.is_leaf():
-                outer_stack.append(node)
-            else:
-                inner_stack.append(node)
-
-            # add node's children to the queue (left child on end)
-            queue.extend(node._children)
-
-        # get max_depth from root, height is measured relative to this.
-        max_depth = max(depths.values())
-
-        # clear idx cache and counter to be filled next
-        idx = 0
         self._idx_dict.clear()
-
-        # return nodes in reverse order they were added to stack
-        while outer_stack:
-            node = outer_stack.pop()
-            node._height = max_depth - depths[id(node)]
+        idx = 0
+        for node, depth in reversed(outer_stack):
+            node._height = max_depth - depth
             node._x = idx
             node._idx = idx
             self._idx_dict[idx] = node
             idx += 1
         self.ntips = idx
-
-        # return internal nodes, or just root if only a single Node.
-        while inner_stack:
-            node = inner_stack.pop()
-            node._height = max_depth - depths[id(node)]
+        for node, depth in reversed(inner_stack):
+            node._height = max_depth - depth
             node._x = sum(i._x for i in node._children) / len(node._children)
             node._idx = idx
             self._idx_dict[idx] = node
@@ -562,32 +593,29 @@ class ToyTree(metaclass=ToyTreeMeta):
 
         Allows for regular expression matched of names.
         """
-        # compile regex strings
-        comps = []
+        # Exact names share one membership test per node; only regex
+        # queries require evaluating each expression against each name.
+        if not query:
+            return
+        exact = {que for que in query if not que.startswith("~")}
+        regexes = []
         for que in query:
-            if not que.startswith("~"):
-                comps.append((que, None))
-            else:
+            if que.startswith("~"):
                 try:
-                    comps.append((que, re.compile(que[1:])))
+                    regexes.append((que, re.compile(que[1:])))
                 except re.error as exc:
                     msg = f"invalid regex query {query} raised re.error:\n{exc}"
                     raise ToytreeError(msg) from exc
-
-        # traverse tree in idxorder checking each Node for a name match
         matched = set()
         for node in self:
-            for que, regex in comps:
-                if regex:
-                    # match() is faster but search() is more flexible...
-                    # if regex.match(node.name):
-                    if regex.search(node.name):
-                        matched.add(que)
-                        yield node
-                else:
-                    if que == node.name:
-                        yield node
-                        matched.add(que)
+            name = node.name
+            if name in exact:
+                matched.add(name)
+                yield node
+            for que, regex in regexes:
+                if regex.search(name):
+                    matched.add(que)
+                    yield node
 
         # raise exception for non-matched queries
         not_matched = set(query) - set(matched)
@@ -638,8 +666,11 @@ class ToyTree(metaclass=ToyTreeMeta):
             if isinstance(que, int):
                 nodes.add(self[que])
             elif isinstance(que, Node):
-                if que not in self:
-                    raise ValueError(NODE_NOT_IN_TREE_ERROR)
+                if self._idx_dict.get(que.idx) is not que:
+                    # Retain support for an owned Node with a stale private
+                    # idx, while the normal validated-tree path is constant time.
+                    if not any(node is que for node in self):
+                        raise ValueError(NODE_NOT_IN_TREE_ERROR)
                 nodes.add(que)
             elif isinstance(que, str):
                 names.add(que)  # names are expanded to Nodes below.
@@ -945,7 +976,7 @@ class ToyTree(metaclass=ToyTreeMeta):
 
         Parameters
         ----------
-        features: str
+        feature: str
             The feature used to represent tip Nodes (default='name').
             This should be a feature that is unique among tip Nodes,
             and is relevant to identifying similarity among the trees
@@ -1125,7 +1156,9 @@ class ToyTree(metaclass=ToyTreeMeta):
         node_style: Mapping[str, Any] | None = None,
         node_hover: bool | str | Sequence[str] | None = None,
         node_markers: str | Sequence[Any] | None = None,
-        node_as_edge_data: bool = False,
+        edge_mask: bool | Sequence[bool] | tuple[bool, bool, bool] | None = None,
+        edge_labels: bool | str | Sequence[Any] | tuple[str, Any] | None = None,
+        edge_labels_style: Mapping[str, Any] | None = None,
         edge_colors: ColorType
         | Sequence[ColorType]
         | str
@@ -1150,6 +1183,7 @@ class ToyTree(metaclass=ToyTreeMeta):
         fixed_position: Sequence[int | float] | None = None,
         interior_algorithm: int = 0,
         label: str | None = None,
+        root_stem: bool = True,
         **kwargs,
     ) -> tuple[Canvas, Cartesian, ToyTreeMark]:
         """Return a drawing of the tree as a Toyplot figure.
@@ -1168,13 +1202,14 @@ class ToyTree(metaclass=ToyTreeMeta):
 
         Parameters
         ----------
+        root_stem: bool
+            Show positive root distances as stems. Ignored by unrooted layouts.
+            With edge lengths disabled, a positive stem occupies one unit.
         tree_style: str or None
             Select a builtin base TreeStyle on top of which to add other
             style modifications. Options include "n", "s", "p", "o",
             "c", "d", "b", "u", and "r"; you can also create your own
             style combinations (see docs).
-        ts: str or None
-            A shorter alias that can be used for `tree_style`.
         height: int or None
             If None the plot height is auto-sized. If 'axes' arg is
             used tree is drawn on an existing Axes and this arg is
@@ -1195,9 +1230,10 @@ class ToyTree(metaclass=ToyTreeMeta):
             drawn. Options are 'r' 'l', 'u', 'd' for 'right', 'left',
             'up', or 'down' respectively. 'c' draws circular trees from
             angle 0-360 degrees, or cX-Y draws circular trees on an arc
-            from X degrees to Y degrees. Strings beginning with 'un'
-            (e.g., 'un', 'unrooted') draw an unrooted layout, and any
-            other unrecognized string also falls back to unrooted.
+            from X degrees to Y degrees, wrapping across 360 if needed.
+            Unambiguous prefixes of 'unrooted' (at least 'un') select
+            unrooted layouts. Case and surrounding whitespace are ignored;
+            unknown strings and invalid circular spans raise errors.
             None means no draw-time override, so the base tree style
             layout is used.
         tip_labels: bool or Sequence[str]
@@ -1207,7 +1243,9 @@ class ToyTree(metaclass=ToyTreeMeta):
             ntips and is applied in Node idx order (0-ntips).
         tip_labels_colors: Color, Sequence[Color], str, tuple, or dict
             A valid toyplot Color or Sequence[Color] of len=ntips, or
-            a feature-to-color mapping. Feature mapping can be entered
+            a feature-to-color mapping. Declared categorical state order takes
+            precedence over literal color names; probability features require
+            scalar extraction or pie markers. Feature mapping can be entered
             as a feature-name string, tuple format
             ``(feature, colormap[, domain_min, domain_max, nan_value])``,
             or dict format
@@ -1239,8 +1277,10 @@ class ToyTree(metaclass=ToyTreeMeta):
             Controls node marker sizes. Options from simple to complex:
             - scalar number: apply one size to all nodes.
             - numeric sequence: per-node sizes in node idx order.
-            - feature name (str): map a node feature to a size range.
-            - tuple: `(feature, min, max[, nan])` for explicit mapping.
+            - feature name (str): use raw numeric values, with missing values zero.
+            - tuple: `(feature[, min[, max[, nan]]])` for rescaling (defaults 5–20).
+            Constant measurements map to the midpoint. Numeric strings, Booleans,
+            infinities, and categorical/probability features are rejected.
             Node size 0 is hidden. Nodes hidden by `node_mask` are not
             drawn regardless of size.
         node_colors: Color, Sequence[Color], str, tuple, or dict
@@ -1274,19 +1314,38 @@ class ToyTree(metaclass=ToyTreeMeta):
             The shape of node markers: 'o'=circle, 's'=square. See
             toyplot documentation for all available options:
             https://toyplot.readthedocs.io/en/stable/markers.html
-        node_as_edge_data: bool
-            If True then node markers / labels are drawn at edge midpoints
-            instead of node coordinates. For separate edge annotation marks
-            see `toytree.annotate.add_edge_markers` and
-            `toytree.annotate.add_edge_labels`.
+        edge_labels: bool, str, tuple, or Sequence
+            Text at edge midpoints. True labels child indices; a feature name
+            or (feature, formatter[, *args]) tuple reads node data. Explicit
+            arrays have length nnodes-1 or nnodes in child-node index order.
+            The last entry of a full array can label a visible root stem.
+            Missing values are blank and are skipped before formatting.
+        edge_labels_style: Mapping[str, Any]
+            Independent text styling, with the same keys as node_labels_style.
+        edge_mask: bool, tuple, Sequence[bool], or None
+            Select edge annotations without hiding branch paths. None shows
+            internal edges and labels equal finite root-adjacent support once
+            (retaining the smaller child index). This applies only to named
+            support inputs, including formatted tuples. False shows all
+            ordinary edges; True hides all. A tuple selects
+            (show_tips, show_internal, show_root_stem). Boolean arrays of
+            length nnodes-1 or nnodes select edges by child index. Explicit
+            masks override support deduplication. A stem requires explicit
+            root selection and a feature or full-length label array.
         edge_colors: Color, Sequence[Color], str, tuple, or dict
-            A color or collection of colors nnodes in length to apply
-            to edges in node idx order. Feature mapping can be entered
+            A color or collection of nnodes - 1 or nnodes colors in child-node
+            index order. The last entry of a full array styles a visible
+            root stem; a short array leaves it using edge_style.
+            Feature mapping can be entered
             as a feature-name string, tuple format, or dict format as
             described for `node_colors`.
-        edge_widths: float or Sequence[float]
-            A width arg in px units, or collection of widths to apply
-            to edges in node idx order.
+        edge_widths: float, Sequence[float], str, or tuple
+            A width in pixels, or nnodes - 1 or nnodes widths in child-node
+            index order. Full arrays include the stem last; shorter arrays
+            use edge_style for it. Both lengths are accepted even when the
+            stem is absent or hidden. A feature name uses raw numeric values;
+            `(feature[, min[, max[, nan]]])` rescales measurements, defaulting
+            to 2–5 pixels. The node_sizes measurement and missing-value rules apply.
         edge_type: str
             Edges can be phylogram ('p') or cladogram ('c') type.
         edge_style: Dict[str, Any]
@@ -1341,6 +1400,11 @@ class ToyTree(metaclass=ToyTreeMeta):
             3 descendant-tip median; 4 descendant-tip trimmed mean.
             Effects are most visible with `fixed_order` / `fixed_position`.
 
+        Other Parameters
+        ----------------
+        ts : str or None
+            A shorter alias for `tree_style`, accepted through keyword arguments.
+
         Examples
         --------
         >>> tree = toytree.rtree.unittree(ntips=10)
@@ -1356,6 +1420,7 @@ class ToyTree(metaclass=ToyTreeMeta):
         kwargs = dict(
             # toytree=self,
             tree_style=tree_style,
+            root_stem=root_stem,
             axes=axes,
             height=height,
             width=width,
@@ -1373,7 +1438,9 @@ class ToyTree(metaclass=ToyTreeMeta):
             node_style=node_style,
             node_colors=node_colors,
             node_markers=node_markers,
-            node_as_edge_data=node_as_edge_data,
+            edge_mask=edge_mask,
+            edge_labels=edge_labels,
+            edge_labels_style=edge_labels_style,
             edge_type=edge_type,
             edge_colors=edge_colors,
             edge_widths=edge_widths,
@@ -1414,6 +1481,12 @@ class ToyTree(metaclass=ToyTreeMeta):
         heavier: bool = False,
         ladderize: bool = False,
         file: TextIO | None = None,
+        *,
+        features: list[str] | tuple[str, ...] | None = None,
+        feature_formats: dict[str, str] | None = None,
+        tip_labels_format: str | None = None,
+        missing: str = "",
+        highlight_nodes: list[str | int] | None = None,
     ) -> None:
         """Print an ASCII or Unicode rendering of this tree.
 
@@ -1456,11 +1529,38 @@ class ToyTree(metaclass=ToyTreeMeta):
             open file handle, ``sys.stderr``, or any compatible text
             stream. If ``None``, output is written to stdout.
 
+        features : sequence of str | None, default=None
+            Display these raw tip features as headed columns in the requested
+            order. Known sparse features use ``missing`` for absent values.
+        feature_formats : dict[str, str] | None, default=None
+            Format strings for displayed columns, e.g. ``{"dist": "{:.2f}"}``.
+            Brace syntax is checked even when all values are missing; value-specific
+            formatting is checked only on nonmissing values.
+        tip_labels_format : str | None, default=None
+            Format the primary label feature. Use either this option or a
+            ``tip_labels`` formatter tuple; existing callables remain supported.
+        missing : str, default=""
+            Display text for absent values and missing scalars. Literal strings
+            such as ``"nan"`` remain visible; containers are displayed as text.
+        highlight_nodes : sequence of str or int | None, default=None
+            Highlight incoming branches by original index, ``idx:``, ``name:``,
+            exact name, or ``~regex`` query. Combined with ``heavy`` by union.
+            The root has no incoming branch. Display ordering never edits the tree.
+
         Returns
         -------
         None
             This method prints the rendered tree and does not return a
             string.
+
+        Notes
+        -----
+        Text controls are escaped and widths measured in terminal cells.
+        Width is a target: labels and topology are never silently truncated.
+        Previews exceeding 1,000,000 cells raise an error before grid allocation;
+        prune the tree or shorten displayed data. Width overflow and selecting
+        the root for highlighting produce warnings. Internal/edge labels are
+        not displayed; use drawing annotations for graphical output.
 
         Examples
         --------
@@ -1492,6 +1592,11 @@ class ToyTree(metaclass=ToyTreeMeta):
             heavy=heavy,
             heavier=heavier,
             ladderize=ladderize,
+            features=features,
+            feature_formats=feature_formats,
+            tip_labels_format=tip_labels_format,
+            missing=missing,
+            highlight_nodes=highlight_nodes,
         )
         print(rendered, file=file)
 

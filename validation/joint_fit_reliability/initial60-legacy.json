@@ -1,0 +1,41 @@
+{
+  "config": {
+    "task": "fit",
+    "implementation": "legacy",
+    "n": 60
+  },
+  "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed",
+  "diagnostics": {
+    "legacy_failures": [
+      {
+        "reasons": [
+          "derivative_disagreement"
+        ],
+        "coordinate": 41,
+        "value": 0.002451501259141105,
+        "derivative_error": 1.60647722110074e-05,
+        "analytic": 4.510929725942692e-07,
+        "numeric": -1.561367923841313e-05,
+        "projected_gradient": 2.0346937380850693e-06,
+        "improvement": 0.0,
+        "tolerance": 1e-05
+      },
+      {
+        "reasons": [
+          "derivative_disagreement"
+        ],
+        "coordinate": 41,
+        "value": 0.002451501259141105,
+        "derivative_error": 1.60647722110074e-05,
+        "analytic": 4.510929725942692e-07,
+        "numeric": -1.561367923841313e-05,
+        "projected_gradient": 2.0346937380850693e-06,
+        "improvement": 0.0,
+        "tolerance": 1e-05
+      }
+    ]
+  },
+  "seconds": 6.300204828963615,
+  "peak_mib": 129.16796875,
+  "warnings": []
+}

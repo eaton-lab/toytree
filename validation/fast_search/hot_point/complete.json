@@ -1,0 +1,488 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "rep": 0,
+    "mode": "hot",
+    "seconds": 2.096581719000824,
+    "score": -68283.4649762672,
+    "independent_score": -68283.46497626719,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 2.4632064449833706,
+    "score": -68283.4649762672,
+    "independent_score": -68283.46497626719,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 2.4624604919808917,
+    "score": -68283.4649762672,
+    "independent_score": -68283.46497626719,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 1,
+    "mode": "hot",
+    "seconds": 2.101997090037912,
+    "score": -68283.4649762672,
+    "independent_score": -68283.46497626719,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 2,
+    "mode": "hot",
+    "seconds": 2.1572315400117077,
+    "score": -68283.4649762672,
+    "independent_score": -68283.46497626719,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "hky85-100-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 2.4764493399998173,
+    "score": -68283.4649762672,
+    "independent_score": -68283.46497626719,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "hky85-300-17",
+    "rep": 0,
+    "mode": "hot",
+    "seconds": 8.431603242002893,
+    "score": -206722.17798654223,
+    "independent_score": -206722.17798654223,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-300-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 9.806819193006959,
+    "score": -206722.17798654223,
+    "independent_score": -206722.17798654223,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-300-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 9.48341954202624,
+    "score": -206722.17798654223,
+    "independent_score": -206722.17798654223,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-300-17",
+    "rep": 1,
+    "mode": "hot",
+    "seconds": 8.741557073022705,
+    "score": -206722.17798654223,
+    "independent_score": -206722.17798654223,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-300-17",
+    "rep": 2,
+    "mode": "hot",
+    "seconds": 8.53118530800566,
+    "score": -206722.17798654223,
+    "independent_score": -206722.17798654223,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-300-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 9.688502283999696,
+    "score": -206722.17798654223,
+    "independent_score": -206722.17798654223,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 0,
+    "mode": "hot",
+    "seconds": 14.260536232031882,
+    "score": -340686.08691487426,
+    "independent_score": -340686.08691487426,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 2982,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 16.404692579002585,
+    "score": -340686.08691487426,
+    "independent_score": -340686.08691487426,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 2982,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 16.793006232997868,
+    "score": -340686.08691487426,
+    "independent_score": -340686.08691487426,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 2982,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 1,
+    "mode": "hot",
+    "seconds": 14.164490117982496,
+    "score": -340686.08691487426,
+    "independent_score": -340686.08691487426,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 2982,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 2,
+    "mode": "hot",
+    "seconds": 14.330300296016503,
+    "score": -340686.08691487426,
+    "independent_score": -340686.08691487426,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 2982,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "hky85-500-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 16.15478634100873,
+    "score": -340686.08691487426,
+    "independent_score": -340686.08691487426,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 2982,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 0,
+    "mode": "hot",
+    "seconds": 13.214004431036301,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 14.129737275012303,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 13.730271475971676,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 1,
+    "mode": "hot",
+    "seconds": 13.00296779902419,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 2,
+    "mode": "hot",
+    "seconds": 13.099583427014295,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-100-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 14.462142711039633,
+    "score": -60464.944563273435,
+    "independent_score": -60464.944563273435,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 582,
+    "refits": 3,
+    "warnings": [
+      "Sequence topology search stopped: final_refinement; returning best verified tree."
+    ]
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 0,
+    "mode": "hot",
+    "seconds": 42.14763643400511,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 0,
+    "mode": "original",
+    "seconds": 45.98274286900414,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 1,
+    "mode": "original",
+    "seconds": 45.53432550304569,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 1,
+    "mode": "hot",
+    "seconds": 41.33860289299628,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 2,
+    "mode": "hot",
+    "seconds": 42.017060826998204,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  },
+  {
+    "dataset": "gtr-300-17",
+    "rep": 2,
+    "mode": "original",
+    "seconds": 45.776571694004815,
+    "score": -177176.67833690473,
+    "independent_score": -177176.67833690473,
+    "complete": true,
+    "stop": "coordinate_stall",
+    "errors": [],
+    "rf": 0,
+    "proposals": 1782,
+    "refits": 3,
+    "warnings": []
+  }
+]

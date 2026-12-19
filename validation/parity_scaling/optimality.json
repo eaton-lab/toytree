@@ -1,0 +1,392 @@
+[
+  {
+    "dataset": "taxa30",
+    "program": "toytree",
+    "epsilon": null,
+    "rep": 0,
+    "seconds": 0.712020046019461,
+    "score": -10871.11429460865,
+    "projected_gradient": 1.1860574424815696e-08,
+    "largest_model_finite_differences": null,
+    "largest_coordinate": 25,
+    "largest_kind": "branch",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": true
+  },
+  {
+    "dataset": "taxa30",
+    "program": "toytree",
+    "epsilon": null,
+    "rep": 1,
+    "seconds": 0.718426011968404,
+    "score": -10871.11429460865,
+    "projected_gradient": 1.1860574424815696e-08,
+    "largest_model_finite_differences": null,
+    "largest_coordinate": 25,
+    "largest_kind": "branch",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": true
+  },
+  {
+    "dataset": "taxa30",
+    "program": "toytree",
+    "epsilon": null,
+    "rep": 2,
+    "seconds": 0.70988814602606,
+    "score": -10871.11429460865,
+    "projected_gradient": 1.1860574424815696e-08,
+    "largest_model_finite_differences": null,
+    "largest_coordinate": 25,
+    "largest_kind": "branch",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": true
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-08,
+    "rep": 1,
+    "seconds": 0.23,
+    "score": -10871.114323520404,
+    "projected_gradient": 0.00011651569192460887,
+    "largest_model_finite_differences": [
+      0.00011651613007757078,
+      0.00011651579256977129
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-08,
+    "rep": 2,
+    "seconds": 0.215,
+    "score": -10871.114323520404,
+    "projected_gradient": 0.00011651569192460887,
+    "largest_model_finite_differences": [
+      0.00011651613007757078,
+      0.00011651579256977129
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-08,
+    "rep": 3,
+    "seconds": 0.234,
+    "score": -10871.114323520404,
+    "projected_gradient": 0.00011651569192460887,
+    "largest_model_finite_differences": [
+      0.00011651613007757078,
+      0.00011651579256977129
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-10,
+    "rep": 1,
+    "seconds": 0.223,
+    "score": -10871.114323520404,
+    "projected_gradient": 0.00011651569192460887,
+    "largest_model_finite_differences": [
+      0.00011651613007757078,
+      0.00011651579256977129
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-10,
+    "rep": 2,
+    "seconds": 0.216,
+    "score": -10871.114323520404,
+    "projected_gradient": 0.00011651569192460887,
+    "largest_model_finite_differences": [
+      0.00011651613007757078,
+      0.00011651579256977129
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-10,
+    "rep": 3,
+    "seconds": 0.232,
+    "score": -10871.114323520404,
+    "projected_gradient": 0.00011651569192460887,
+    "largest_model_finite_differences": [
+      0.00011651613007757078,
+      0.00011651579256977129
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-12,
+    "rep": 1,
+    "seconds": 0.235,
+    "score": -10871.114323520047,
+    "projected_gradient": 0.00011653334698165008,
+    "largest_model_finite_differences": [
+      0.00011653376041920183,
+      0.00011653344955675493
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-12,
+    "rep": 2,
+    "seconds": 0.236,
+    "score": -10871.114323520047,
+    "projected_gradient": 0.00011653334698165008,
+    "largest_model_finite_differences": [
+      0.00011653376041920183,
+      0.00011653344955675493
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa30",
+    "program": "phangorn",
+    "epsilon": 1e-12,
+    "rep": 3,
+    "seconds": 0.235,
+    "score": -10871.114323520047,
+    "projected_gradient": 0.00011653334698165008,
+    "largest_model_finite_differences": [
+      0.00011653376041920183,
+      0.00011653344955675493
+    ],
+    "largest_coordinate": 60,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "toytree",
+    "epsilon": null,
+    "rep": 0,
+    "seconds": 2.660098598978948,
+    "score": -34540.67880328043,
+    "projected_gradient": 1.988113932550606e-07,
+    "largest_model_finite_differences": null,
+    "largest_coordinate": 151,
+    "largest_kind": "branch",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": true
+  },
+  {
+    "dataset": "taxa100",
+    "program": "toytree",
+    "epsilon": null,
+    "rep": 1,
+    "seconds": 2.645557240990456,
+    "score": -34540.67880328043,
+    "projected_gradient": 1.988113932550606e-07,
+    "largest_model_finite_differences": null,
+    "largest_coordinate": 151,
+    "largest_kind": "branch",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": true
+  },
+  {
+    "dataset": "taxa100",
+    "program": "toytree",
+    "epsilon": null,
+    "rep": 2,
+    "seconds": 2.685275672003627,
+    "score": -34540.67880328043,
+    "projected_gradient": 1.988113932550606e-07,
+    "largest_model_finite_differences": null,
+    "largest_coordinate": 151,
+    "largest_kind": "branch",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": true
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-08,
+    "rep": 1,
+    "seconds": 0.936,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-08,
+    "rep": 2,
+    "seconds": 0.938,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-08,
+    "rep": 3,
+    "seconds": 0.939,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-10,
+    "rep": 1,
+    "seconds": 0.942,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-10,
+    "rep": 2,
+    "seconds": 0.927,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-10,
+    "rep": 3,
+    "seconds": 0.933000000000001,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-12,
+    "rep": 1,
+    "seconds": 0.914000000000001,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-12,
+    "rep": 2,
+    "seconds": 0.946999999999999,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  },
+  {
+    "dataset": "taxa100",
+    "program": "phangorn",
+    "epsilon": 1e-12,
+    "rep": 3,
+    "seconds": 0.932,
+    "score": -34540.67886066588,
+    "projected_gradient": 0.0002208383413672088,
+    "largest_model_finite_differences": [
+      0.0002208394889180454,
+      0.00022083852968535211
+    ],
+    "largest_coordinate": 200,
+    "largest_kind": "model",
+    "toytree_gradient_gate": 1e-05,
+    "passes_gradient_gate": false
+  }
+]

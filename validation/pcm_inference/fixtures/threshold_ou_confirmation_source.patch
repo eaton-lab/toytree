@@ -1,0 +1,273 @@
+--- a/toytree/pcm/src/traits/_threshold_ou_model.py
++++ b/toytree/pcm/src/traits/_threshold_ou_model.py
+@@ -90,13 +90,9 @@
+ def regime_values(value, labels, name, *, allow_none=False):
+     """Broadcast scalars or match a complete label map without positional guesses."""
+     if isinstance(value, Mapping):
+-        try:
+-            keys = validate_state_labels(list(value), len(labels))
+-        except (ToytreeError, TypeError, ValueError) as exc:
+-            raise ToytreeError(
+-                f"{name} must map exactly the declared, typed regime labels."
+-            ) from exc
+-        if set(keys) != set(labels):
++        if set(value) != set(labels) or any(
++            isinstance(k, (bool, np.bool_)) for k in value
++        ):
+             raise ToytreeError(f"{name} must map exactly the declared regime labels.")
+         raw = [value[label] for label in labels]
+     else:
+--- a/toytree/pcm/src/traits/_threshold_probabilities.py
++++ b/toytree/pcm/src/traits/_threshold_probabilities.py
+@@ -193,20 +193,4 @@
+     if constant:
+         fixed[:] = not model.free_thresholds
+         fixed[0] = True
+-    # A terminal conditional centered exactly on the first cut has probability
+-    # one half below zero at every positive variance. Estimated alpha changes
+-    # its variance but cannot change this probability. Infer this from fixed
+-    # model inputs, never from numerically constant sampled values.
+-    if len(edges) == 1:
+-        edge = edges[0]
+-        centered_terminal = (
+-            model.edge_child[edge] == group
+-            and model.edge_parent[edge] == model.root
+-            and model.root_fixed == 0.0
+-            and model.optimum_input[model.edge_regime[edge]] == 0.0
+-        )
+-        if centered_terminal:
+-            fixed[0] = True
+-            if model.nstates == 2:
+-                fixed[:] = True
+     return probabilities, fixed
+--- a/validation/pcm_inference/threshold_ou_study.py
++++ b/validation/pcm_inference/threshold_ou_study.py
+@@ -7,17 +7,18 @@
+ 
+ import argparse
+ import ast
++from concurrent.futures import ProcessPoolExecutor, as_completed
+ import hashlib
+ import json
++from pathlib import Path
+ import resource
+ import time
+ import warnings
+-from concurrent.futures import ProcessPoolExecutor, as_completed
+-from pathlib import Path
+ 
+ import numpy as np
+ import pandas as pd
+ 
++import toytree
+ from validation.pcm_inference.run_validation import StripDocstrings, task_tree
+ 
+ HERE = Path(__file__).resolve().parent
+@@ -29,26 +30,13 @@
+     "quick": {"datasets_per_model": 16, "nsteps": 3000, "burnin": 750},
+     "confirmation": {"datasets_per_model": 128, "nsteps": 20000, "burnin": 5000},
+     "groups": {"sbc": 64, "recovery": 32, "stress": 32},
+-    "sensitivity": (
+-        "First 32 datasets per model, wider alpha and narrower " "optimum priors."
+-    ),
+-    "extension": (
+-        "First four nonconverged datasets per model in task order, "
+-        "80000 sweeps; initial fits retained."
+-    ),
+-    "scaling": (
+-        "Two shapes (balanced, star) at 256 and 1024 tips, " "1000 sweeps / 250 burnin."
+-    ),
++    "sensitivity": "First 32 datasets per model, wider alpha and narrower optimum priors.",
++    "extension": "First four nonconverged datasets per model in task order, 80000 sweeps; initial fits retained.",
++    "scaling": "Two shapes (balanced, star) at 256 and 1024 tips, 1000 sweeps / 250 burnin.",
+     "chains": 4,
+     "thin": 1,
+-    "sbc_ranks": (
+-        "One independently selected retained draw per chain "
+-        "(four posterior draws); report mixing separately."
+-    ),
+-    "coverage": (
+-        "Equal-tailed 90% intervals, all completed fits retained "
+-        "even if diagnostics fail."
+-    ),
++    "sbc_ranks": "One independently selected retained draw per chain (four posterior draws); report mixing separately.",
++    "coverage": "Equal-tailed 90% intervals, all completed fits retained even if diagnostics fail.",
+ }
+ 
+ 
+@@ -78,41 +66,16 @@
+ 
+ def provenance():
+     """Hash numerical syntax; prose and notebook edits cannot invalidate fits."""
+-    paths = sorted(
+-        path
+-        for package in ["pcm", "core", "data", "rtree"]
+-        for path in (ROOT / "toytree" / package).rglob("*.py")
+-    ) + [
+-        Path(__file__),
+-        HERE / "run_validation.py",
+-        HERE / "references.py",
+-    ]
++    paths = sorted((ROOT / "toytree/pcm").rglob("*.py")) + [Path(__file__)]
+     hashes = {}
+     for path in paths:
+         syntax = ast.dump(StripDocstrings().visit(ast.parse(path.read_text())))
+         hashes[str(path.relative_to(ROOT))] = hashlib.sha256(
+             syntax.encode()
+         ).hexdigest()
+-    import platform
+-    import sys
+-
+-    import scipy
+-
+-    environment = dict(
+-        python=sys.version,
+-        numpy=np.__version__,
+-        scipy=scipy.__version__,
+-        pandas=pd.__version__,
+-        platform=platform.platform(),
+-    )
+     return dict(
+-        environment=environment,
+         files=hashes,
+-        sha256=hashlib.sha256(
+-            json.dumps(
+-                {"files": hashes, "environment": environment}, sort_keys=True
+-            ).encode()
+-        ).hexdigest(),
++        sha256=hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest(),
+     )
+ 
+ 
+@@ -235,7 +198,6 @@
+     record = dict(id=task["id"], task=task, complete=False, converged=False)
+     try:
+         tree, data, k, settings, truth, details = generate(task)
+-        record.update(truth=truth, details=details)
+         with warnings.catch_warnings(record=True) as captured:
+             warnings.simplefilter("always")
+             fit = tree.pcm.fit_discrete_threshold_mcmc(
+@@ -248,16 +210,6 @@
+                 seed=task["fitting_seed"],
+                 njobs=1,
+             )
+-            record.update(
+-                complete=fit.complete,
+-                converged=fit.converged,
+-                summary=fit.summary.reset_index().to_dict("records"),
+-                chain_diagnostics=fit.chain_diagnostics.to_dict("records"),
+-            )
+-            if not fit.complete:
+-                raise RuntimeError(
+-                    "Incomplete chains; inspect saved chain_diagnostics."
+-                )
+             asr = tree.pcm.infer_ancestral_states_discrete_threshold(
+                 data, k, model_fit=fit
+             )
+@@ -367,12 +319,12 @@
+     return tasks
+ 
+ 
+-def score(manifest, output, cache=None):
++def score(manifest, output):
+     """Summarize saved outcomes without constructing models or executing fits."""
+     tasks = manifest["tasks"]
+     records, missing, metrics = [], [], []
+     for task in tasks:
+-        path = (Path(cache) / Path(task["path"]).name) if cache else Path(task["path"])
++        path = Path(task["path"])
+         if not path.exists():
+             missing.append(task["id"])
+             continue
+@@ -384,27 +336,11 @@
+         with np.load(path.with_suffix(".npz")) as arrays:
+             for name, truth in record["truth"].items():
+                 draws = arrays[name]
+-                # Declared fixed quantities are excluded; a numerically unmoving
+-                # estimated parameter remains an empirical outcome to inspect.
+-                if any(
+-                    row.get("quantity") == name and row.get("fixed", False)
+-                    for row in record.get("summary", [])
+-                ):
+-                    continue
+-                # Pool errors only after undoing the deliberately varied time
+-                # units. Interval coverage and ranks are invariant to this map.
+-                units = record.get("details", {}).get("units", 1.0)
+-                if name == "alpha":
+-                    draws, truth = draws * units, truth * units
+-                elif name == "root_liability" or name.startswith("optimum["):
+-                    draws, truth = draws / np.sqrt(units), truth / np.sqrt(units)
+-                elif name.startswith("log_gap["):
+-                    draws, truth = (
+-                        draws - 0.5 * np.log(units),
+-                        truth - 0.5 * np.log(units),
+-                    )
+                 lo, hi = np.quantile(draws, [0.05, 0.95])
+                 selected = draws[np.arange(4), rng.integers(draws.shape[1], size=4)]
++                # Fixed roots have no calibration rank or inferential interval.
++                if np.all(draws == draws.flat[0]):
++                    continue
+                 metrics.append(
+                     dict(
+                         id=task["id"],
+@@ -432,7 +368,6 @@
+                 dict(
+                     zip(["model", "category", "variant", "quantity"], keys),
+                     n=len(part),
+-                    calibration_eligible=keys[1] == "sbc" and keys[2] == "initial",
+                     bias=part.error.mean(),
+                     rmse=np.sqrt(np.mean(part.error**2)),
+                     coverage90=part.covered.mean(),
+@@ -443,12 +378,6 @@
+     report = dict(
+         spec=manifest["spec"],
+         source=manifest["source"],
+-        scoring_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+-        metric_units={
+-            "alpha": "alpha * tree_duration",
+-            "root_liability/optimum": "liability / sqrt(tree_duration)",
+-            "log_gap": "log_gap - log(tree_duration)/2",
+-        },
+         tasks_expected=len(tasks),
+         missing=missing,
+         complete=sum(r.get("complete", False) and "error" not in r for r in records),
+@@ -482,17 +411,9 @@
+         "--stage", choices=["fit", "score", "both", "extend"], default="both"
+     )
+     parser.add_argument("--workers", type=int, default=1)
+-    parser.add_argument(
+-        "--subset",
+-        choices=["all", "initial", "extended"],
+-        default="all",
+-        help="Select saved original or extended tasks in the score-only stage.",
+-    )
+     parser.add_argument("--cache", type=Path, required=True)
+     parser.add_argument("--output", type=Path, required=True)
+     args = parser.parse_args()
+-    if args.subset != "all" and args.stage != "score":
+-        parser.error("--subset applies only to --stage score.")
+     args.cache.mkdir(parents=True, exist_ok=True)
+     path = args.cache / "manifest.json"
+     if args.stage in ("score", "extend"):
+@@ -548,19 +469,9 @@
+             for result in pool.map(fit_task, extensions):
+                 print(*result, flush=True)
+     if args.stage in ("score", "both", "extend"):
+-        if args.subset != "all":
+-            manifest = {
+-                **manifest,
+-                "tasks": [
+-                    t
+-                    for t in manifest["tasks"]
+-                    if bool(t.get("extended")) == (args.subset == "extended")
+-                ],
+-            }
+-        report = score(manifest, args.output, cache=args.cache)
++        report = score(manifest, args.output)
+         print(
+-            f"Saved {args.output}: "
+-            f"{report['complete']}/{report['tasks_expected']} complete; "
++            f"Saved {args.output}: {report['complete']}/{report['tasks_expected']} complete; "
+             f"{report['converged']} converged",
+             flush=True,
+         )

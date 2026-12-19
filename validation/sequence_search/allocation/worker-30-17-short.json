@@ -1,0 +1,90 @@
+{
+  "taxa": 30,
+  "seed": 17,
+  "shape": "balanced",
+  "sites": 200,
+  "strategy": "short",
+  "proposal_budget": 324,
+  "refit_budget": 9,
+  "proposals_per_attempt": 108,
+  "refits_per_attempt": 3,
+  "max_rounds": 20,
+  "max_iter": 500,
+  "verify_neighbors": false,
+  "attempts": [
+    {
+      "attempt": 0,
+      "initial_topology": "6258812994e3ff791a164e09676c4fa2",
+      "duplicate": false,
+      "walk": [],
+      "log_likelihood": -5457.375481458468,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 108,
+      "full_refits": 3,
+      "proposal_limit": 108,
+      "refit_limit": 3,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -5457.375481458468
+    },
+    {
+      "attempt": 1,
+      "initial_topology": "c065fbe634375fefdd5ca34225a304a4",
+      "duplicate": false,
+      "walk": [
+        "c065fbe634375fefdd5ca34225a304a4"
+      ],
+      "log_likelihood": -5419.075196213016,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 108,
+      "full_refits": 3,
+      "proposal_limit": 108,
+      "refit_limit": 3,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -5419.075196213016
+    },
+    {
+      "attempt": 2,
+      "initial_topology": "cee96bcb7f781c086d61ef679cd313ee",
+      "duplicate": false,
+      "walk": [
+        "cee96bcb7f781c086d61ef679cd313ee"
+      ],
+      "log_likelihood": -5401.3744349101635,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 108,
+      "full_refits": 3,
+      "proposal_limit": 108,
+      "refit_limit": 3,
+      "budget_scope": "total",
+      "best_log_likelihood": -5401.3744349101635
+    }
+  ],
+  "full_refits": 9,
+  "proposals": 324,
+  "complete": false,
+  "stop_reason": "max_refits",
+  "initial_score": -5509.117356495783,
+  "score": -5401.3744349101635,
+  "gain": 107.74292158561911,
+  "tree": "(r0:0.237799352286,(r16:0.260248118751,(r18:0.293534816018,((r22:0.23603878913,(r26:0.203971694724,(r1:0.54959010834,(r28:0.225019973834,(r20:0.390145575111,r23:0.273102728438):0.0126261475474):0):0):0):0,(r27:0.237141335181,(r25:0.304890379286,(r29:0.199457852653,(r15:0.339019024273,(r14:0.189021902396,((r10:0.0566474563307,r9:0.0503610139711):0.195864811486,(r17:0.464086641531,r11:0.14628361925):0):0):0.19932631664):0.0778277832553):0):0):0):0.102059761809):0.0171274740358):0.14330162241,(((r2:0.292812259978,(r19:0.247199963585,r24:0.391972363958):0.141757338423):0,((r4:0.167333513403,(r7:0.254929408354,r13:0.247869275169):0.159457350466):0,(r5:0.142424716954,r3:0.145076337997):0.00925762126456):0.121853128602):0,((r6:0.256424629069,r21:0.41023358947):0,(r12:0.278067274331,r8:0.295466486949):0.079889288843):0):0);",
+  "rf": 0.9629629629629629,
+  "attempts_run": 3,
+  "gain_per_proposal": 0.332539881437096,
+  "gain_per_full_refit": 11.971435731735458,
+  "warnings": [
+    "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+  ],
+  "seconds": 7.021952259005047,
+  "peak_rss_kib": 135076,
+  "gain_per_second": 15.343727443809964,
+  "process_seconds": 7.688071611977648
+}

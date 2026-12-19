@@ -8,7 +8,7 @@ with trees as data, or data on trees. All subpackages make use only of
 standard Python data science libs (e.g., numpy, scipy, pandas).
 """
 
-__version__ = "3.1.0.dev1"
+__version__ = "4.0.0a2"
 __author__ = "Deren Eaton"
 
 # toytree v3 supported subpackages (lazy-loaded for faster imports)
@@ -37,12 +37,13 @@ _LAZY_SUBMODULES = {
 
 # attrs mapped to module-API available at toytree.[attr]
 _LAZY_ATTRS = {
+    "Alignment": ("toytree.core.alignment", "Alignment"),
     "Node": ("toytree.core.node", "Node"),
     "ToyTree": ("toytree.core.tree", "ToyTree"),
     "MultiTree": ("toytree.core.multitree", "MultiTree"),
     "AdmixtureEvent": ("toytree.network", "AdmixtureEvent"),
-    "tree": ("toytree.io.src.treeio", "tree"),
-    "mtree": ("toytree.io.src.mtreeio", "mtree"),
+    "tree": ("toytree.io.src.trees.treeio", "tree"),
+    "mtree": ("toytree.io.src.trees.mtreeio", "mtree"),
     "save": ("toytree.io.src.save", "save"),
     "ToytreeError": ("toytree.utils.src.exceptions", "ToytreeError"),
     "set_log_level": ("toytree.utils.src.logger_setup", "set_log_level"),

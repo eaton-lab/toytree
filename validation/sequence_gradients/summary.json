@@ -1,0 +1,70 @@
+[
+  {
+    "taxa": 30,
+    "mode": "fixed",
+    "reference": {
+      "seconds": 1.4805068090208806,
+      "peak_mib": 99.13671875,
+      "evaluations": 229
+    },
+    "current": {
+      "seconds": 1.2756438650540076,
+      "peak_mib": 98.328125,
+      "evaluations": 229
+    },
+    "reduction_percent": 13.837352366002097,
+    "likelihood_difference": 0.0,
+    "max_parameter_difference": 0.0
+  },
+  {
+    "taxa": 30,
+    "mode": "joint",
+    "reference": {
+      "seconds": 9.328360936953686,
+      "peak_mib": 99.3828125,
+      "evaluations": 1983
+    },
+    "current": {
+      "seconds": 4.5889570959843695,
+      "peak_mib": 98.57421875,
+      "evaluations": 881
+    },
+    "reduction_percent": 50.80639431729621,
+    "likelihood_difference": 0.0,
+    "max_parameter_difference": 1.5139947073805615e-09
+  },
+  {
+    "taxa": 100,
+    "mode": "fixed",
+    "reference": {
+      "seconds": 14.14612017897889,
+      "peak_mib": 116.2578125,
+      "evaluations": 682
+    },
+    "current": {
+      "seconds": 12.692601566028316,
+      "peak_mib": 111.0859375,
+      "evaluations": 682
+    },
+    "reduction_percent": 10.275033681040691,
+    "likelihood_difference": 0.0,
+    "max_parameter_difference": 0.0
+  },
+  {
+    "taxa": 100,
+    "mode": "joint",
+    "reference": {
+      "seconds": 47.242485153954476,
+      "peak_mib": 113.4296875,
+      "evaluations": 3110
+    },
+    "current": {
+      "seconds": 37.89990956202382,
+      "peak_mib": 109.41015625,
+      "evaluations": 2494
+    },
+    "reduction_percent": 19.775791983603185,
+    "likelihood_difference": -2.1827872842550278e-11,
+    "max_parameter_difference": 1.1743017669374467e-10
+  }
+]

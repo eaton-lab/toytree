@@ -1,0 +1,98 @@
+[
+  {
+    "mode": "reference",
+    "ntips": 300,
+    "nsites": 2000,
+    "seconds": 1.3175050619756803,
+    "baseline_peak_mib": 203.14453125,
+    "peak_mib": 535.71484375,
+    "score": -196214.25293317233,
+    "topology": "d98e61471829cfba0acb4708c703d2ad",
+    "full_refits": 1,
+    "stop": "max_rounds",
+    "warnings": [
+      "Sequence topology search stopped: max_rounds; returning best verified tree."
+    ],
+    "rep": 0
+  },
+  {
+    "mode": "reference",
+    "ntips": 300,
+    "nsites": 2000,
+    "seconds": 1.255513975978829,
+    "baseline_peak_mib": 202.671875,
+    "peak_mib": 535.23046875,
+    "score": -196214.25293317233,
+    "topology": "d98e61471829cfba0acb4708c703d2ad",
+    "full_refits": 1,
+    "stop": "max_rounds",
+    "warnings": [
+      "Sequence topology search stopped: max_rounds; returning best verified tree."
+    ],
+    "rep": 1
+  },
+  {
+    "mode": "reference",
+    "ntips": 300,
+    "nsites": 2000,
+    "seconds": 1.3333930969820358,
+    "baseline_peak_mib": 203.1875,
+    "peak_mib": 535.828125,
+    "score": -196214.25293317233,
+    "topology": "d98e61471829cfba0acb4708c703d2ad",
+    "full_refits": 1,
+    "stop": "max_rounds",
+    "warnings": [
+      "Sequence topology search stopped: max_rounds; returning best verified tree."
+    ],
+    "rep": 2
+  },
+  {
+    "mode": "production",
+    "ntips": 300,
+    "nsites": 2000,
+    "seconds": 1.1372859590337612,
+    "baseline_peak_mib": 202.56640625,
+    "peak_mib": 432.72265625,
+    "score": -196214.25293317233,
+    "topology": "d98e61471829cfba0acb4708c703d2ad",
+    "full_refits": 1,
+    "stop": "max_rounds",
+    "warnings": [
+      "Sequence topology search stopped: max_rounds; returning best verified tree."
+    ],
+    "rep": 0
+  },
+  {
+    "mode": "production",
+    "ntips": 300,
+    "nsites": 2000,
+    "seconds": 1.1371142090065405,
+    "baseline_peak_mib": 202.90234375,
+    "peak_mib": 431.97265625,
+    "score": -196214.25293317233,
+    "topology": "d98e61471829cfba0acb4708c703d2ad",
+    "full_refits": 1,
+    "stop": "max_rounds",
+    "warnings": [
+      "Sequence topology search stopped: max_rounds; returning best verified tree."
+    ],
+    "rep": 1
+  },
+  {
+    "mode": "production",
+    "ntips": 300,
+    "nsites": 2000,
+    "seconds": 1.2224970750394277,
+    "baseline_peak_mib": 202.93359375,
+    "peak_mib": 433.9921875,
+    "score": -196214.25293317233,
+    "topology": "d98e61471829cfba0acb4708c703d2ad",
+    "full_refits": 1,
+    "stop": "max_rounds",
+    "warnings": [
+      "Sequence topology search stopped: max_rounds; returning best verified tree."
+    ],
+    "rep": 2
+  }
+]

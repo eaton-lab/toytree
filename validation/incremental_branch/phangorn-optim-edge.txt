@@ -1,0 +1,61 @@
+function (tree, data, eig = eig, w = w, g = g, bf = bf, rate = rate, 
+    ll.0 = ll.0, control = pml.control(epsilon = 1e-08, maxit = 10, 
+        trace = 0, tau = 1e-08), ...) 
+{
+    tree <- reorder(tree, "postorder")
+    nTips <- length(tree$tip.label)
+    el <- tree$edge.length
+    tau <- control$tau
+    tree$edge.length[el < tau] <- tau
+    oldtree <- tree
+    k <- length(w)
+    data <- subset(data, tree$tip.label)
+    loglik <- pml.fit4(tree, data, bf = bf, g = g, w = w, eig = eig, 
+        ll.0 = ll.0, ...)
+    start.ll <- old.ll <- loglik
+    contrast <- attr(data, "contrast")
+    contrast2 <- contrast %*% eig[[2]]
+    evi <- (t(eig[[3]]) * bf)
+    weight <- attr(data, "weight")
+    eps <- 1
+    iter <- 0
+    treeP <- tree
+    tree <- reorder(tree)
+    child <- tree$edge[, 2]
+    parent <- tree$edge[, 1]
+    m <- max(tree$edge)
+    pvec <- integer(m)
+    pvec[child] <- parent
+    EL <- numeric(m)
+    EL[child] <- tree$edge.length
+    n <- length(tree$edge.length)
+    nr <- as.integer(length(weight))
+    nc <- as.integer(length(bf))
+    nco <- as.integer(nrow(contrast))
+    lg <- k
+    ScaleEPS <- 1/4294967296
+    anc <- Ancestors(tree, 1:m, "parent")
+    anc0 <- as.integer(c(0L, anc))
+    while (eps > control$eps && iter < control$maxit) {
+        EL <- .Call("optE", as.integer(parent), as.integer(child), 
+            as.integer(anc0), eig, evi, EL, w, g, as.integer(nr), 
+            as.integer(nc), as.integer(nTips), as.double(contrast), 
+            as.double(contrast2), nco, data, as.double(weight), 
+            as.double(ll.0), as.double(tau))
+        iter <- iter + 1
+        treeP$edge.length <- EL[treeP$edge[, 2]]
+        newll <- pml.fit4(treeP, data, bf = bf, g = g, w = w, 
+            eig = eig, ll.0 = ll.0, ...)
+        eps <- (old.ll - newll)/newll
+        if (eps < 0) 
+            return(list(tree = oldtree, logLik = old.ll))
+        oldtree <- treeP
+        old.ll <- newll
+    }
+    if (control$trace > 0) 
+        cat("optimize edge weights: ", start.ll, "-->", newll, 
+            "\n")
+    list(tree = treeP, logLik = newll, c(eps, iter))
+}
+<bytecode: 0x580f70bd4790>
+<environment: namespace:phangorn>

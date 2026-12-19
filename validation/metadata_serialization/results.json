@@ -1,0 +1,135 @@
+{
+  "method": "Median of three timed repetitions after one warmup; 1000 and 10000 tips, seed 123. No timing thresholds. Measurements were made separately from the broad test suite.",
+  "stages": {
+    "baseline": "Original implementation",
+    "parser": "Reuse protected tokens and scan structural delimiters",
+    "writer": "Direct default-path validation and emitted-feature tracking",
+    "final": "Resolve formatter modes once; reuse native value checks; normalize optional types lazily"
+  },
+  "invariants": [
+    "All four stages have identical serialized tree SHA-256 digests and byte counts.",
+    "Baseline and final CLI pipeline SHA-256 digests are identical.",
+    "Public parse/write replay is byte-identical at every stage.",
+    "Explicit formatting and unusual syntax retain parser audits."
+  ],
+  "tests": {
+    "command": "python -m pytest -q tests/io tests/cli tests/core tests/drawing tests/style tests/network",
+    "passed": 2510,
+    "skipped": 6,
+    "skip_reasons": "Five require unavailable cairosvg; one is the separate opt-in binary transport benchmark.",
+    "new_regressions": "77 test cases, including comparison of 4680 generated payloads and 16 pre-optimization serialization digests."
+  },
+  "reproduce": "PYTHONPATH=. python validation/metadata_serialization/benchmark.py --stage local --pipeline --output /tmp/metadata-timings.json",
+  "limitations": "Timings are machine/load dependent; raw repetitions are retained. Baseline annotated measurements show more variability than the final run. No byte-size reduction or cross-machine speed guarantee is claimed.",
+  "results": [
+    {
+      "tips": 1000,
+      "annotated": false,
+      "stages": {
+        "baseline": {
+          "write": 0.09181837399955839,
+          "read": 0.07043154002167284
+        },
+        "parser": {
+          "write": 0.06390402396209538,
+          "read": 0.042191616958007216
+        },
+        "writer": {
+          "write": 0.022689528996124864,
+          "read": 0.04152445204090327
+        },
+        "final": {
+          "write": 0.019200726062990725,
+          "read": 0.04148609901312739
+        }
+      },
+      "speedup": {
+        "write": 4.782026143091417,
+        "read": 1.6977142150527649
+      }
+    },
+    {
+      "tips": 1000,
+      "annotated": true,
+      "stages": {
+        "baseline": {
+          "write": 0.30209730099886656,
+          "read": 0.21830033604055643
+        },
+        "parser": {
+          "write": 0.18433419789653271,
+          "read": 0.09953394799958915
+        },
+        "writer": {
+          "write": 0.1297642010031268,
+          "read": 0.09831197303719819
+        },
+        "final": {
+          "write": 0.07229684200137854,
+          "read": 0.09829900693148375
+        }
+      },
+      "speedup": {
+        "write": 4.178568422021895,
+        "read": 2.2207786513318073
+      }
+    },
+    {
+      "tips": 10000,
+      "annotated": false,
+      "stages": {
+        "baseline": {
+          "write": 1.0854328010464087,
+          "read": 0.8719919070135802
+        },
+        "parser": {
+          "write": 0.7860549449687824,
+          "read": 0.5742526489775628
+        },
+        "writer": {
+          "write": 0.2417455289978534,
+          "read": 0.5609069589991122
+        },
+        "final": {
+          "write": 0.20093406597152352,
+          "read": 0.5724448239197955
+        }
+      },
+      "speedup": {
+        "write": 5.401935186043748,
+        "read": 1.5232767780877934
+      }
+    },
+    {
+      "tips": 10000,
+      "annotated": true,
+      "stages": {
+        "baseline": {
+          "write": 3.619087883969769,
+          "read": 3.1785316440509632
+        },
+        "parser": {
+          "write": 2.0776789468945935,
+          "read": 1.221654940978624
+        },
+        "writer": {
+          "write": 1.2400119239464402,
+          "read": 1.263198207016103
+        },
+        "final": {
+          "write": 0.7474544270662591,
+          "read": 1.2498677269322798
+        }
+      },
+      "speedup": {
+        "write": 4.841884338252705,
+        "read": 2.543094421561284
+      },
+      "pipeline": {
+        "before": 27.19052965589799,
+        "after": 7.207612395053729,
+        "speedup": 3.77247390197587
+      }
+    }
+  ]
+}

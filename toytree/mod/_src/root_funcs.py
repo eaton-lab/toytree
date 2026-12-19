@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-"""Functions for finding/estimating the root of a tree
+"""Functions for finding/estimating the root of a tree.
 
 Methods
 -------
@@ -28,8 +28,19 @@ from loguru import logger
 
 from toytree import Node, ToyTree
 from toytree.core.apis import TreeModAPI, add_subpackage_method
-from toytree.infer.src.dlc_reconcile import reconcile_gene_tree_dlc
+from toytree.infer.src.dlc_reconcile import _validate_inputs, reconcile_gene_tree_dlc
+from toytree.mod._src.root_unroot import Rooter, _unroot, _validate_rooting_lengths
 from toytree.utils import ToytreeError
+
+from ._rooting_validation import (
+    boolean,
+    clock_cv,
+    score_options,
+)
+from ._rooting_validation import (
+    edge_features as validate_edges,
+)
+from ._validation import commit_tree, finite_nonnegative
 
 Query = TypeVar("Query", str, int, Node)
 
@@ -51,9 +62,12 @@ def root_on_balanced_midpoint(
     """Return ToyTree rooted on the balanced midpoint.
 
     Rooting on the "balanced midpoint" assumes a clock-like evol. rate
-    (i.e., branch lengths are equal to time) and may yield odd results
-    when this assumption is violated. This algorithm minimizes the max
-    distance to all other tips. It solves the "tree center" problem.
+    (i.e., branch lengths are proportional to elapsed time for contemporaneous
+    tips) and may yield odd results
+    when this assumption is violated. Minimizing the maximum tip distance
+    solves the tree-center problem, whose solution is the diameter midpoint.
+    This compatibility method delegates to root_on_midpoint; it is not a
+    distinct, outlier-resistant estimator.
 
     Parameters
     ----------
@@ -69,77 +83,23 @@ def root_on_balanced_midpoint(
         and 'support' features are always treated as edge features.
         Add additional edge features here. See docs for example.
     tolerance: float
-        The minimum improvement used as a stopping criterion when
-        optimizing the rooting position on the treenode edge.
+        Positive finite compatibility argument. The shared implementation
+        locates the midpoint directly, without iterative optimization.
 
     Example
     -------
     >>> tree = toytree.rtree.unittree(10).unroot()
     >>> rtree = tree.mod.root_on_balanced_midpoint()
     """
-    # get matrix of pairwise node distances
-    dmat = tree.distance.get_node_distance_matrix()
-
-    # set dists between internal nodes to zero on an array copy
-    nmat = dmat.copy()
-    nmat[tree.ntips :, tree.ntips :] = 0.0
-
-    # get node idx's with smallest max dist to all other tips
-    dists = np.max(dmat, axis=0)
-    n0, n1 = dists.argsort()[:2]
-
-    # going up this dist from one of the two Nodes will hit the
-    # pseudo-root, but not for the other. Optimize position on other.
-    rdists = {i: nmat[i].sum() for i in [n0, n1]}
-    rpos = {i: 0 for i in [n0, n1]}
-    for idx in [n0, n1]:
-        node = tree[idx]
-        idxs_d = set([i.idx for i in node.get_leaves()])
-        idxs_u = set([i.idx for i in tree[: tree.ntips]]) - idxs_d
-
-        # skip if node is root
-        if node.is_root():
-            continue
-
-        # optimize position on the branch
-        lmin = 0.0
-        lmax = node._dist
-        while 1:
-            # get dists to each side from the new position
-            pos = lmin + (lmax - lmin) / 2.0
-            dists_d = nmat[idx][list(idxs_d)] + pos
-            dists_u = nmat[idx][list(idxs_u)] - pos
-
-            # minimize the mean dist to each side
-            bias = np.max(dists_d) - np.max(dists_u)
-            diff = abs(bias) - rdists[idx]
-
-            # end if difference less than tolerance
-            if abs(diff) < tolerance:
-                break
-
-            # if dist to down is greater, move down.
-            if bias < 0:
-                lmin = pos
-            # if dist to up is greater, move up.
-            else:
-                lmax = pos
-            rpos[idx] = pos
-            rdists[idx] = abs(bias)
-
-    # keep node with min dist
-    root_node_idx = sorted(rdists, key=lambda x: rdists[x])[0]
-    root_node_dist = rpos[root_node_idx]
-
-    # return tree or copy re-rooted
-    # tree = tree if inplace else tree.copy()
-    tree = tree.root(
-        root_node_idx,
-        root_dist=root_node_dist,
-        edge_features=edge_features,
-        inplace=inplace,
-    )
-    return tree
+    if isinstance(tolerance, (bool, np.bool_)) or not np.isscalar(tolerance):
+        raise ToytreeError("tolerance must be finite and positive.")
+    try:
+        valid = np.isfinite(float(tolerance)) and float(tolerance) > 0
+    except (TypeError, ValueError):
+        valid = False
+    if not valid:
+        raise ToytreeError("tolerance must be finite and positive.")
+    return root_on_midpoint(tree, inplace=inplace, edge_features=edge_features)
 
 
 @add_subpackage_method(TreeModAPI)
@@ -148,18 +108,20 @@ def root_on_midpoint(
     inplace: bool = False,
     edge_features: Optional[Sequence[str]] = None,
 ) -> ToyTree:
-    """Return ToyTree rooted on midpoint of longest edge.
+    """Return ToyTree rooted halfway along the longest tip-to-tip path.
 
     Rooting on the "midpoint" assumes a clock-like evolutionary rate
-    (i.e., branch lengths are equal to time) and may yield odd results
+    (i.e., branch lengths are proportional to elapsed time for contemporaneous
+    tips) and may yield odd results
     when this assumption is violated. This algorithm calculates the
     pairwise path length between all tips in an unrooted tree and roots
     on the midpoint of the longest path.
 
     Note
     ----
-    This method performs less accurately than balanced midpoint rooting
-    or minimal ancestor deviation rooting on highly imbalanced trees.
+    Branch lengths must be finite and non-negative, with at least one
+    positive edge. Rate heterogeneity can move the midpoint away from the
+    biological root. Balanced midpoint uses the same tree-center objective.
 
     Parameters
     ----------
@@ -183,47 +145,32 @@ def root_on_midpoint(
     Example
     -------
     >>> tree = toytree.rtree.unittree(10).unroot()
-    >>> rtree = tree.mod.root_by_midpoint()
+    >>> rtree = tree.mod.root_on_midpoint()
     """
-    # get matrix of pairwise tip distances
+    boolean(inplace, "inplace")
+    edge_features = validate_edges(tree, edge_features)
+    _validate_rooting_lengths(tree, informative=True)
+    if tree.ntips < 2:
+        raise ToytreeError("Midpoint rooting requires at least two tips.")
     dmat = tree.distance.get_tip_distance_matrix()
-
-    # get any pair of Nodes that span the max distance
-    pairs = np.where(dmat == dmat.max())
-    n0, n1 = pairs[0][0], pairs[1][0]
-
-    # midpoint is half this distance
-    dist_to_new_root = dmat[n0, n1] / 2.0
-
-    # going up this dist from one of the two Nodes will hit the
-    # pseudo-root, but not for the other. Select the other.
-    for idx in [n0, n1]:
-        node = tree[idx]
-        dist_below = 0.0
-        while 1:
-            # this is the correct edge to root on
-            if (node._dist + dist_below) >= dist_to_new_root:
-                root_node = node
-                root_node_dist = dist_to_new_root - dist_below
-                break
-
-            # cannot test any higher, restart from other tip Node.
-            if node._up.is_root():
-                break
-
-            # add blen and check further up from this Node.
-            dist_below += node._dist
-            node = node._up
-
-    # return tree or copy re-rooted
-    # tree = tree if inplace else tree.copy()
-    tree = tree.root(
-        root_node.idx,
-        root_dist=root_node_dist,
-        edge_features=edge_features,
-        inplace=inplace,
-    )
-    return tree
+    if not np.isfinite(dmat).all():
+        raise ToytreeError("Tip distances overflowed; rescale branch lengths.")
+    i, j = np.unravel_index(np.argmax(dmat), dmat.shape)
+    remaining = float(dmat[i, j]) / 2.0
+    path = list(tree.distance.get_node_path(int(i), int(j)))
+    for left, right in zip(path, path[1:]):
+        child = left if left.up is right else right
+        length = child.dist
+        if remaining <= length:
+            position = remaining if child is left else length - remaining
+            return tree.root(
+                child.idx,
+                root_dist=position,
+                inplace=inplace,
+                edge_features=edge_features,
+            )
+        remaining -= length
+    raise ToytreeError("Could not locate the midpoint on the diameter path.")
 
 
 @add_subpackage_method(TreeModAPI)
@@ -233,8 +180,11 @@ def root_on_minimal_ancestor_deviation(
     inplace: bool = False,
     return_stats: bool = False,
     min_dist: float = 1e-12,
+    store_scores: bool = True,
+    prefix: Optional[str] = None,
+    overwrite_features: bool = False,
     edge_features: Optional[Sequence[str]] = None,
-) -> Union[ToyTree, Dict[ToyTree, Dict[str, float]]]:
+) -> Union[ToyTree, tuple[ToyTree, Dict[str, float]]]:
     """Return ToyTree rooted on edge that minimizes ancestor deviations.
 
     The minimal ancestor deviation (MAD) rooting method attempts to
@@ -264,8 +214,15 @@ def root_on_minimal_ancestor_deviation(
     return_stats: bool
         If True the returned value is a (ToyTree, Dict) instead of just
         a ToyTree and the Dict contains the 'root_ambiguity_index' and
-        the coefficient of variation in MAD. Note: edge features MAD
-        and MAD_root_prob are always set to Nodes of the returned tree.
+        the root-to-tip distance coefficient of variation. Note: edge features MAD
+        and MAD_root_prob are saved only when store_scores=True.
+    store_scores: bool
+        Save scores as edge features (default True). False leaves existing score
+        fields untouched. The CLI defaults to False unless --store-scores is set.
+    prefix: str or None
+        Prefix generated names with PREFIX_; requires store_scores=True.
+    overwrite_features: bool
+        Explicitly replace score fields and metadata; otherwise collisions raise.
     min_dist: float
         Zero length edges use a min_dist value of default=1e-12 to
         prevent division by zero errors.
@@ -278,21 +235,24 @@ def root_on_minimal_ancestor_deviation(
 
     Note
     ----
-    Returns a ToyTree with MAD and MAD_root_prob features mapped to each
+    With store_scores=True, returns MAD and MAD_root_prob mapped to each
     Node as an edge_feature. These represent the minimum ancestor
-    deviations if the tree is rooted on each edge, and the relative
-    probability that each is the correct root. If rooting is unknown
-    then downstream analysis can integrate over alternative root
-    hypotheses weighted by their probability.
+    deviations if the tree is rooted on each edge, and normalized weights
+    proportional to (1 - MAD). These are descriptive weights, not posterior
+    probabilities or calibrated confidence. Both basal edges repeat the
+    score of one unrooted split. Undefined normalized weights are NaN.
 
-    Compared to Tria et al's mad.py script this function yields
-    identical results when edges are non-zero, but varies *slightly* in
-    how zero-length branches affect results.
+    Zero pairwise distances are regularized with min_dist for scoring;
+    the returned tree retains its original branch lengths. The global
+    minimum and ambiguity index describe the full search, even when query
+    selects another edge; root_clock_coefficient_of_variation describes
+    the returned root (percentage, sample standard deviation).
 
     Examples
     --------
     >>> tree = toytree.rtree.unittree(4, seed=123).unroot()
-    >>> tree.set_node_data('name', dict(zip(range(tree.nnodes), list("abcdCA"))), inplace=True)
+    >>> names = dict(zip(range(tree.nnodes), "abcdCA"))
+    >>> tree.set_node_data("name", names, inplace=True)
     >>> tree.set_node_data('dist', {'b': 1, 'd': 4, 'C': 1}, default=3, inplace=True)
     >>> rtree, stats = root_on_minimal_ancestor_deviation(tree, return_stats=True)
     >>> rtree.draw('p', node_sizes=18, node_labels="MAD")
@@ -304,16 +264,42 @@ def root_on_minimal_ancestor_deviation(
     minimal ancestor deviation. Nat Ecol Evol 1, 0193 (2017).
     https://doi.org/10.1038/s41559-017-0193
     """
-    # tell user to resolve polytomies.
-    assert tree.is_bifurcating(include_root=False), (
-        "tree contains polytomies, first resolve manually or with "
-        "`tree.mod.resolve_polytomies()`."
-    )
-
-    # get a copy of the tree and translatable query
+    boolean(inplace, "inplace")
+    edge_features = validate_edges(tree, edge_features)
+    _validate_rooting_lengths(tree, informative=True)
+    if tree.ntips < 3:
+        raise ToytreeError("MAD rooting requires at least three tips.")
+    if not tree.is_bifurcating(include_root=False) or len(tree.treenode.children) > 3:
+        raise ToytreeError(
+            "MAD requires a binary tree; do not resolve biological "
+            "polytomies arbitrarily."
+        )
+    try:
+        if isinstance(min_dist, (bool, np.bool_)) or not np.isscalar(min_dist):
+            raise ValueError
+        min_dist = float(min_dist)
+        if not np.isfinite(min_dist) or min_dist <= 0:
+            raise ValueError
+    except (TypeError, ValueError) as exc:
+        raise ToytreeError("min_dist must be finite and positive.") from exc
+    boolean(return_stats, "return_stats")
+    names = score_options(tree, "MAD", store_scores, prefix, overwrite_features)
+    original = tree
+    selected_indices = None
     if query:
-        query = tree.get_mrca_node(*query).get_leaf_names()
-    tree = tree.unroot(inplace=inplace)
+        selected = Rooter(tree, *query).node
+        if selected.is_root():
+            raise ToytreeError("Select an edge rather than the root node.")
+        selected_indices = [n.idx for n in selected.get_leaves()]
+    # Work on a copy so failures never partially unroot the caller's tree.
+    tree = tree.copy()
+    selected_tips = {tree[i] for i in selected_indices} if selected_indices else None
+    if store_scores and overwrite_features:
+        tree.remove_features(*names, inplace=True)
+    tree.edge_features |= set(
+        [edge_features] if isinstance(edge_features, str) else (edge_features or [])
+    )
+    _unroot(tree, inplace=True)
 
     # warn user about zero len edges
     zero_len_edges = sum(1 for i in tree[:-1] if i._dist < min_dist)
@@ -324,6 +310,8 @@ def root_on_minimal_ancestor_deviation(
 
     # get pairwise dist matrix w/ min_dist for zero len edges
     dmat = tree.distance.get_node_distance_matrix()
+    if not np.isfinite(dmat).all():
+        raise ToytreeError("Node distances overflowed; rescale branch lengths.")
     dmat[dmat < min_dist] = min_dist
     dmat[np.diag_indices_from(dmat)] = 0.0
 
@@ -361,12 +349,15 @@ def root_on_minimal_ancestor_deviation(
                 rho_bot += (2 * dij) * (dbc**-2)
 
         # the relative position of root on edge (idx, jdx) constrained in [0, 1]
+        if not np.isfinite(rho_top) or not np.isfinite(rho_bot) or rho_bot <= 0:
+            raise ToytreeError(
+                "MAD calculation is numerically undefined; rescale lengths or min_dist."
+            )
         rho = rho_top / rho_bot
         rho_i = min(max(0, rho), 1)
 
         # distance from i or j to ancestor
         dio = dmat[idx, jdx] * rho_i
-        # logger.debug(f"ij={idx, jdx}, dio={dio:.3g}, rho={rho:.3f} rho_i={rho_i} dij={dmat[idx, jdx]}")
 
         # get sum sq rel deviation for this rooting over all tip pairs
         relative_deviations = np.zeros(npairs)
@@ -417,35 +408,50 @@ def root_on_minimal_ancestor_deviation(
         # make sum-squares into root-mean-square and save to rij_dict
         rbranch = np.sqrt(np.mean(relative_deviations**2))
 
+        if not np.isfinite(rbranch):
+            raise ToytreeError(
+                "MAD calculation is numerically undefined; rescale branch lengths."
+            )
+
         # warn user if rbranch exceeds 1.
         if rbranch > 1:
             constrained_rbranch = min(max(0, rbranch), 1)
             logger.warning(
-                f"edge {idx, jdx} MAD={rbranch:.2f} outlier constrained to {constrained_rbranch:.0f}))"
+                f"edge {idx, jdx} MAD={rbranch:.2f} outlier "
+                f"constrained to {constrained_rbranch:.0f}"
             )
             rbranch = constrained_rbranch
-        # logger.info(f"edge {idx, jdx} rho={rho_i:.3f} R={rbranch:.4f}")
+        # logger.debug(f"edge {idx, jdx} rho={rho_i:.3f} R={rbranch:.4f}")
         rij_dict[(idx, jdx, rho_i)] = rbranch
 
     # root ambiguity index is ratio of best to second best
     r_sorted = sorted(rij_dict, key=lambda x: rij_dict[x])
-    root_ambiguity_index = rij_dict[r_sorted[0]] / rij_dict[r_sorted[1]]
+    best, second = rij_dict[r_sorted[0]], rij_dict[r_sorted[1]]
+    root_ambiguity_index = best / second if second > 0 else 1.0
 
     # warn user if equally likely rootings
     if root_ambiguity_index == 1:
         logger.warning(
-            ">1 optimal rootings exist. Check the 'MAD' and 'MAD_root_prob' "
-            "features on the returned tree to examine alternative rootings."
+            ">1 optimal rootings exist. "
+            + (
+                f"Inspect {names[0]} and {names[1]} for alternative rootings."
+                if store_scores
+                else "Use store_scores=True (--store-scores) to inspect alternatives."
+            )
         )
 
     # select node to root the tree on. Choose the optimal MAD edge.
     if not query:
         ridx, uidx, rho_i = r_sorted[0]
-        logger.info(f"rooting on MAD edge {ridx, uidx} w/ optimized rho={rho_i:.2f}")
 
     # or, root on user-selected edge which may not be the optimal
     else:
-        root_node = tree.get_mrca_node(*query)
+        # Leaf objects survive unrooting; names need not be unique.
+        complement = set(tree[: tree.ntips]) - selected_tips
+        candidates = [n for n in tree[:-1] if set(n.get_leaves()) == selected_tips]
+        if not candidates:
+            candidates = [n for n in tree[:-1] if set(n.get_leaves()) == complement]
+        root_node = candidates[0]
         if root_node.is_root():
             raise ToytreeError(
                 f"Cannot root on current root {root_node}, select another Node."
@@ -456,9 +462,6 @@ def root_on_minimal_ancestor_deviation(
         for edge in r_sorted:
             if edge[0] == ridx:
                 _, _, rho_i = edge
-        logger.info(
-            f"rooting on user-selected edge {ridx, root_node._up._idx} w/ optimized rho={rho_i:.2f}"
-        )
 
     # set values to Nodes
     root_probs = {}
@@ -467,12 +470,32 @@ def root_on_minimal_ancestor_deviation(
     for edge, value in rij_dict.items():
         nidx, _, _ = edge
         mads[nidx] = value
-        root_probs[nidx] = (1 - value) / summed
-    tree.set_node_data("MAD", mads, inplace=True)
-    tree.set_node_data("MAD_root_prob", root_probs, inplace=True)
-
-    # add these features as edge features
-    tree.edge_features = tree.edge_features | {"MAD", "MAD_root_prob"}
+        root_probs[nidx] = (1 - value) / summed if summed > 0 else np.nan
+    if store_scores:
+        tree.set_node_data(
+            names[0],
+            mads,
+            edge=True,
+            metadata={
+                "notes": {"method": "MAD", "meaning": "minimum ancestor deviation"}
+            },
+            inplace=True,
+        )
+        tree.set_node_data(
+            names[1],
+            root_probs,
+            edge=True,
+            metadata={
+                "notes": {
+                    "method": "MAD",
+                    "meaning": (
+                        "normalized 1 - MAD; "
+                        "descriptive weights, not posterior probabilities"
+                    ),
+                }
+            },
+            inplace=True,
+        )
 
     # root the tree
     tree.root(
@@ -487,13 +510,15 @@ def root_on_minimal_ancestor_deviation(
     # usage of ddof=1 to match the results of Tria et al.
     dmat = tree.distance.get_node_distance_matrix()
     dists = np.array([dmat[i, tree.treenode._idx] for i in range(tree.ntips)])
-    root_clock_coefficient_of_variation = 100 * (dists.std(ddof=1) / dists.mean())
+    root_clock_coefficient_of_variation = clock_cv(dists, ddof=1)
     stats = dict(
         minimal_ancestor_deviation=rij_dict[r_sorted[0]],
         root_ambiguity_index=root_ambiguity_index,
         root_clock_coefficient_of_variation=root_clock_coefficient_of_variation,
     )
-    logger.info(f"stats={stats}")
+    if inplace:
+        commit_tree(original, tree)
+        tree = original
     if return_stats:
         return tree, stats
     return tree
@@ -508,6 +533,8 @@ def root_on_minimal_dlc(
     inplace: bool = False,
     return_stats: bool = False,
     store_scores: bool = False,
+    prefix: Optional[str] = None,
+    overwrite_features: bool = False,
     weight_duplications: float = 3.0,
     weight_losses: float = 1.0,
     weight_coalescences: float = 0.0,
@@ -517,7 +544,13 @@ def root_on_minimal_dlc(
 
     This method roots the input gene tree by testing all rootable edges on the
     unrooted gene topology and selecting the edge with minimal weighted DLC
-    cost against a rooted species tree.
+    cost against a rooted species tree. Counts use deterministic LCA mapping,
+    not a full DLCpar optimization or a probabilistic DLC model. The default
+    extra-lineage weight is zero. Ties are broken by root-to-tip coefficient
+    of variation, then candidate index, and the selected edge is bisected.
+    DLC_root_prob stores equal weight on tied minimum-cost candidates, not
+    posterior probabilities. score_table edge indices refer to the unrooted
+    search tree, not the returned tree.
 
     Parameters
     ----------
@@ -542,23 +575,37 @@ def root_on_minimal_dlc(
         Weight on loss count in objective.
     weight_coalescences: float
         Weight on extra-lineage (coalescence) count in objective.
+    prefix: str or None
+        Prefix generated score names with PREFIX_. Requires store_scores=True.
+    overwrite_features: bool
+        Replace existing score fields and their metadata explicitly. Otherwise
+        attribute or metadata collisions raise before the search.
     edge_features: Sequence[str]
         Additional edge features to preserve/re-polarize on rooting.
     """
-    # Validate weights up front to avoid ambiguous optimization behavior.
-    weights = np.array(
-        [weight_duplications, weight_losses, weight_coalescences], dtype=float
-    )
-    if not np.isfinite(weights).all():
-        raise ToytreeError("DLC rooting weights must be finite.")
-    if (weights < 0).any():
-        raise ToytreeError("DLC rooting weights must be non-negative.")
+    boolean(inplace, "inplace")
+    boolean(return_stats, "return_stats")
+    names = score_options(tree, "DLC", store_scores, prefix, overwrite_features)
+    edge_features = validate_edges(tree, edge_features)
+    _validate_rooting_lengths(tree)
+    if tree.ntips < 3:
+        raise ToytreeError("DLC rooting requires at least three tips.")
+    weight_duplications = finite_nonnegative(weight_duplications, "weight_duplications")
+    weight_losses = finite_nonnegative(weight_losses, "weight_losses")
+    weight_coalescences = finite_nonnegative(weight_coalescences, "weight_coalescences")
+
+    if imap is None:
+        imap = {name: name for name in tree.get_tip_labels()}
 
     # We always search on unrooted topology, regardless of current root state.
     search_tree = tree.unroot()
 
     # Candidate edges are represented by descendant-node idx labels.
     candidates = list(range(search_tree.nnodes - 1))
+    # Validate reconciliation inputs once before enumerating candidate costs.
+    _validate_inputs(
+        search_tree.root(candidates[0]), species_tree, imap, check_binary=False
+    )
     rows = []
     best_score = np.inf
     for edge_idx in candidates:
@@ -580,15 +627,17 @@ def root_on_minimal_dlc(
             + weight_coalescences * coals
         )
 
+        if not np.isfinite(score):
+            raise ToytreeError("DLC score overflowed; reduce the weights.")
+
         # Secondary tie-break criterion: minimize root-to-tip CV (clock-likeness).
         dmat = rooted.distance.get_node_distance_matrix()
+        if not np.isfinite(dmat).all():
+            raise ToytreeError("DLC path distances overflowed; rescale branch lengths.")
         rdists = np.array(
             [dmat[i, rooted.treenode.idx] for i in range(rooted.ntips)], dtype=float
         )
-        if rdists.mean() == 0:
-            cv = 0.0
-        else:
-            cv = float(100.0 * rdists.std(ddof=0) / rdists.mean())
+        cv = clock_cv(rdists, ddof=0)
 
         rows.append(
             {
@@ -610,7 +659,9 @@ def root_on_minimal_dlc(
         )
         .reset_index(drop=True)
     )
-    best_rows = table[np.isclose(table["score"].to_numpy(dtype=float), best_score)]
+    best_rows = table[
+        np.isclose(table["score"].to_numpy(dtype=float), best_score, rtol=1e-12, atol=0)
+    ]
     best_rows = best_rows.sort_values(
         ["root_clock_cv", "edge_idx"], ascending=[True, True]
     ).reset_index(drop=True)
@@ -618,7 +669,12 @@ def root_on_minimal_dlc(
     tied_best_edge_idxs = [int(i) for i in best_rows["edge_idx"].to_list()]
 
     # Apply chosen root to the return tree (inplace or copied).
-    retree = tree if inplace else tree.copy()
+    retree = tree.copy()
+    if store_scores and overwrite_features:
+        retree.remove_features(*names, inplace=True)
+    retree.edge_features |= set(
+        [edge_features] if isinstance(edge_features, str) else (edge_features or [])
+    )
     retree.unroot(inplace=True)
 
     # Optionally cache all candidate edge scores before rooting so feature
@@ -631,13 +687,36 @@ def root_on_minimal_dlc(
         dlc_probs = {
             idx: (prob if idx in tied_best_edge_idxs else 0.0) for idx in dlc_scores
         }
-        retree.set_node_data("DLC", dlc_scores, inplace=True)
-        retree.set_node_data("DLC_root_prob", dlc_probs, inplace=True)
-        retree.edge_features = retree.edge_features | {"DLC", "DLC_root_prob"}
+        retree.set_node_data(
+            names[0],
+            dlc_scores,
+            edge=True,
+            metadata={
+                "notes": {"method": "DLC", "meaning": "weighted reconciliation cost"}
+            },
+            inplace=True,
+        )
+        retree.set_node_data(
+            names[1],
+            dlc_probs,
+            edge=True,
+            metadata={
+                "notes": {
+                    "method": "DLC",
+                    "meaning": (
+                        "equal weights on tied "
+                        "minimum-cost candidates; not posterior probabilities"
+                    ),
+                }
+            },
+            inplace=True,
+        )
 
-    ef = set(edge_features or [])
+    ef = set(
+        [edge_features] if isinstance(edge_features, str) else (edge_features or [])
+    )
     if store_scores:
-        ef |= {"DLC", "DLC_root_prob"}
+        ef |= set(names)
     retree.root(best_edge_idx, root_dist=None, edge_features=list(ef), inplace=True)
 
     stats = {
@@ -658,6 +737,9 @@ def root_on_minimal_dlc(
         "tied_best_edge_idxs": tied_best_edge_idxs,
         "score_table": table,
     }
+    if inplace:
+        commit_tree(tree, retree)
+        retree = tree
     if return_stats:
         return retree, stats
     return retree
@@ -686,7 +768,6 @@ if __name__ == "__main__":
 
     # test1 rtree 5-tips variable edgelens
     # tree = toytree.rtree.random_topology(5, seed=123).unroot()
-    # tree.set_node_data('name', {i: j for (i, j) in enumerate("abcdeXYR")}, inplace=True)
     # tree.set_node_data('dist', {'e': 5, 'Y': 3}, inplace=True)
     # tree.write("/tmp/test1.tree")
     # c1, a, m = tree.draw(ts='p', layout='r', node_hover=True)
@@ -698,7 +779,6 @@ if __name__ == "__main__":
 
     # test1 alt-rooting rtree 5-tips variable edgelens
     # tree = toytree.rtree.random_topology(5, seed=123).unroot()
-    # tree.set_node_data('name', {i: j for (i, j) in enumerate("abcdeXYR")}, inplace=True)
     # tree.set_node_data('dist', {'e': 5, 'Y': 3}, inplace=True)
     # tree.write("/tmp/test1.tree")
     # c1, a, m = tree.draw(ts='p', layout='r', node_hover=True)
@@ -710,7 +790,6 @@ if __name__ == "__main__":
 
     # test2
     # tree = toytree.rtree.random_topology(5, seed=123).unroot()
-    # tree.set_node_data('name', {i: j for (i, j) in enumerate("abcdeXYR")}, inplace=True)
     # tree.set_node_data('dist', {'e': 5, 'Y': 3, 'X': 10}, inplace=True)
     # tree.write("/tmp/test2.tree")
     # c1, a, m = tree.draw(ts='p', layout='r', node_hover=True)

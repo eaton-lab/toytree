@@ -9,7 +9,7 @@ import numpy as np
 from conftest import PytestCompat
 
 import toytree
-from toytree.drawing.src.setup_canvas import (
+from toytree.drawing.src.axes.setup_canvas import (
     get_circular_width_and_height,
     get_linear_width_and_height,
 )

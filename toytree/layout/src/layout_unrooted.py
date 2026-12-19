@@ -31,13 +31,18 @@ def _get_tip_label_angles(tree: ToyTree, coords: np.ndarray) -> np.ndarray:
             continue
 
         cx, cy = coords[node.idx]
-        if node.up.up:
-            px, py = coords[node.up.up.idx]
-        else:
-            px, py = coords[node.up.idx]
+        # Preserve the usual grandparent direction, then seek a usable
+        # ancestor when zero-length branches collapse its coordinates.
+        parent = node.up
+        ancestor = parent.up if parent is not None and parent.up else parent
+        dx = dy = 0.0
+        while ancestor is not None:
+            px, py = coords[ancestor.idx]
+            dx, dy = cx - px, cy - py
+            if dx != 0.0 or dy != 0.0:
+                break
+            ancestor = ancestor.up
 
-        dx = cx - px
-        dy = cy - py
         angles[node.idx] = np.rad2deg(np.arctan2(dy, dx))
     return angles
 
@@ -340,6 +345,12 @@ def equal_angle_algorithm(
     ----------
     - Felsenstein (2004), page 578.
     """
+    if use_edge_lengths:
+        lengths = np.array([n.dist for n in tree if not n.is_root()])
+        if not np.isfinite(lengths).all() or (lengths < 0).any():
+            raise ToytreeError(
+                "Unrooted layout requires finite, non-negative branch lengths."
+            )
     coords = np.zeros(shape=(tree.nnodes, 2), dtype=float)
 
     # if tree is rooted then use root Node as the central vertex.

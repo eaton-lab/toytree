@@ -147,6 +147,7 @@ class TreeStyleD(TreeStyle):
         self.edge_style.stroke = "rgba(40.0%,76.1%,64.7%,1.000)"
         self.edge_style.stroke_width = 2
         self.node_labels_style.fill = "rgba(98.8%,55.3%,38.4%,1.000)"
+        self.edge_labels_style.fill = self.node_labels_style.fill
         self.node_style.stroke = None
         self.node_style.stroke_width = 1.5
         self.node_style.fill = "rgba(40.0%,76.1%,64.7%,1.000)"

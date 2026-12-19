@@ -45,7 +45,7 @@ jobs:
         if: matrix.name == 'linux-full'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libcairo2 poppler-utils
+          sudo apt-get install -y --no-install-recommends libcairo2 poppler-utils fonts-dejavu-core
       - name: Install test environment
         run: python -m pip install ".[${{ matrix.extra }}]"
       - name: Validate Actions syntax with a checksum-verified linter
@@ -68,18 +68,31 @@ jobs:
 
   reference-replay:
     needs: tests
-    # The recorded Python patch release has builds for Ubuntu 24.04, not 26.04.
+    # Exact replay needs the recorded numerical builds, not just version labels.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       TOYTREE_REQUIRE_FROZEN_REPLAY: "1"
+      MAMBA_DOWNLOAD_THREADS: "1"
+      MAMBA_EXTRACT_THREADS: "1"
+      # Match the reference host's AVX2 ceiling; other jobs use normal dispatch.
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL
+      OPENBLAS_CORETYPE: Haswell
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12.4"
+      - name: Install checksummed historical numerical builds
+        run: |
+          # Use the original conda-forge archive. The standalone mirror changed
+          # under the same version. Verify the archive and the binary independently.
+          curl --fail --location --output "$RUNNER_TEMP/micromamba.tar.bz2" https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.10.0-0.tar.bz2
+          echo "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b  $RUNNER_TEMP/micromamba.tar.bz2" | sha256sum --check
+          tar -xOjf "$RUNNER_TEMP/micromamba.tar.bz2" bin/micromamba > "$RUNNER_TEMP/micromamba"
+          echo "701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd  $RUNNER_TEMP/micromamba" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/micromamba"
+          "$RUNNER_TEMP/micromamba" create --yes --root-prefix "$RUNNER_TEMP/replay-mamba" --prefix "$RUNNER_TEMP/replay-env" --file validation/pcm_inference/conda-replay-linux-64.lock
+          echo "$RUNNER_TEMP/replay-env/bin" >> "$GITHUB_PATH"
       # Historical draw replay is separate from supported-package installation:
       # Toyplot 2.1 requires NumPy 2, while this fixture records NumPy 1.26.
       - run: python -m pip install -r validation/pcm_inference/requirements-replay-ci.txt
@@ -107,8 +120,9 @@ jobs:
           python-version: "3.12"
       - name: Install CPU Bayesian backend
         run: |
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'torch>=2,<2.16' --index-url https://download.pytorch.org/whl/cpu
           python -m pip install '.[test,bayesian]'
+          python -c "import torch, pyro; print(torch.__version__, pyro.__version__)"
       - name: Exercise optional runtime and checkpoint contracts
         run: >-
           python -m pytest tests/pcm/test_bayesian_nuts.py

@@ -1,0 +1,323 @@
+{
+  "cases": [
+    {
+      "case": "optimum",
+      "coarse": {
+        "case": "optimum",
+        "estimated_integrated_error_bound": 1.1247265343251789e-13,
+        "evidence": 0.011137827270878399,
+        "maximum_quadrature_error": 1.1247265343251789e-13,
+        "moments": {
+          "alpha": 0.8000000000000003,
+          "alpha**2": 0.6400000000000001,
+          "log_alpha": -0.2231435513142098,
+          "log_alpha**2": 0.04979304449311735,
+          "optimum[0]": 0.22144468202693748,
+          "optimum[0]**2": 0.17859306211354814,
+          "root": 0.22144468202693748,
+          "root**2": 0.17859306211354814,
+          "root*optimum[-1]": 0.17859306211354814,
+          "root_probability[0]": 0.2666553796086703,
+          "root_probability[1]": 0.6809467180867149,
+          "root_probability[2]": 0.052397902304614816
+        },
+        "normal_prior_tail_probability_bound": 2.2571768119076647e-19,
+        "prior_moment_tail_error_bound": 7.68001420939698e-08,
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "case": "optimum",
+        "estimated_integrated_error_bound": 1.1247265343251789e-13,
+        "evidence": 0.011137827270878399,
+        "maximum_quadrature_error": 1.1247265343251789e-13,
+        "moments": {
+          "alpha": 0.8000000000000003,
+          "alpha**2": 0.6400000000000001,
+          "log_alpha": -0.2231435513142098,
+          "log_alpha**2": 0.04979304449311735,
+          "optimum[0]": 0.22144468202693748,
+          "optimum[0]**2": 0.17859306211354814,
+          "root": 0.22144468202693748,
+          "root**2": 0.17859306211354814,
+          "root*optimum[-1]": 0.17859306211354814,
+          "root_probability[0]": 0.2666553796086703,
+          "root_probability[1]": 0.6809467180867149,
+          "root_probability[2]": 0.052397902304614816
+        },
+        "normal_prior_tail_probability_bound": 2.2571768119076647e-19,
+        "prior_moment_tail_error_bound": 7.68001420939698e-08,
+        "tolerance": 2e-10
+      },
+      "maximum_difference": 0.0,
+      "passed": true
+    },
+    {
+      "case": "alpha",
+      "coarse": {
+        "case": "alpha",
+        "estimated_integrated_error_bound": 1.751474091392294e-09,
+        "evidence": 0.02953054146547461,
+        "maximum_quadrature_error": 1.751474091392294e-09,
+        "moments": {
+          "alpha": 0.8243401144081381,
+          "alpha**2": 1.015178837435556,
+          "log_alpha": -0.40436710030104855,
+          "log_alpha**2": 0.5954440334990672,
+          "optimum[0]": 0.29999999999999993,
+          "optimum[0]**2": 0.08999999999999998,
+          "root": 0.29999999999999993,
+          "root**2": 0.08999999999999998,
+          "root*optimum[-1]": 0.08999999999999998,
+          "root_probability[0]": 0.0,
+          "root_probability[1]": 1.0,
+          "root_probability[2]": 0.0
+        },
+        "normal_prior_tail_probability_bound": 2.2571768119076647e-19,
+        "prior_moment_tail_error_bound": 6.268330335286323e-08,
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "case": "alpha",
+        "estimated_integrated_error_bound": 6.324537411068985e-13,
+        "evidence": 0.02953054146547461,
+        "maximum_quadrature_error": 6.324537411068985e-13,
+        "moments": {
+          "alpha": 0.824340114408138,
+          "alpha**2": 1.015178837435556,
+          "log_alpha": -0.4043671003010487,
+          "log_alpha**2": 0.5954440334990672,
+          "optimum[0]": 0.29999999999999993,
+          "optimum[0]**2": 0.08999999999999998,
+          "root": 0.29999999999999993,
+          "root**2": 0.08999999999999998,
+          "root*optimum[-1]": 0.08999999999999998,
+          "root_probability[0]": 0.0,
+          "root_probability[1]": 1.0,
+          "root_probability[2]": 0.0
+        },
+        "normal_prior_tail_probability_bound": 2.2571768119076647e-19,
+        "prior_moment_tail_error_bound": 6.268330335286323e-08,
+        "tolerance": 2e-10
+      },
+      "maximum_difference": 1.6653345369377348e-16,
+      "passed": true
+    },
+    {
+      "case": "joint",
+      "coarse": {
+        "case": "joint",
+        "estimated_integrated_error_bound": 1.0283609358734379e-07,
+        "evidence": 0.011034324511595136,
+        "maximum_quadrature_error": 5.1418046793671896e-08,
+        "moments": {
+          "alpha": 0.760455561451116,
+          "alpha**2": 0.7863574777321949,
+          "log_alpha": -0.43141189538047703,
+          "log_alpha**2": 0.504921516033343,
+          "optimum[0]": 0.2112600506721102,
+          "optimum[0]**2": 0.18120390009960516,
+          "root": 0.2112600506721102,
+          "root**2": 0.18120390009960516,
+          "root*optimum[-1]": 0.18120390009960516,
+          "root_probability[0]": 0.27727983241153525,
+          "root_probability[1]": 0.6708050189292177,
+          "root_probability[2]": 0.05191514865924689
+        },
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "prior_moment_tail_error_bound": 1.4104555389687633e-07,
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "case": "joint",
+        "estimated_integrated_error_bound": 1.5818895647712756e-10,
+        "evidence": 0.01103432451159514,
+        "maximum_quadrature_error": 7.909447823856378e-11,
+        "moments": {
+          "alpha": 0.7604555614511155,
+          "alpha**2": 0.7863574777321947,
+          "log_alpha": -0.4314118953804769,
+          "log_alpha**2": 0.5049215160333429,
+          "optimum[0]": 0.21126005067211015,
+          "optimum[0]**2": 0.1812039000996051,
+          "root": 0.21126005067211015,
+          "root**2": 0.1812039000996051,
+          "root*optimum[-1]": 0.1812039000996051,
+          "root_probability[0]": 0.2772798324115353,
+          "root_probability[1]": 0.6708050189292177,
+          "root_probability[2]": 0.051915148659246874
+        },
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "prior_moment_tail_error_bound": 1.4104555389687628e-07,
+        "tolerance": 2e-10
+      },
+      "maximum_difference": 5.551115123125783e-16,
+      "passed": true
+    },
+    {
+      "case": "root_gap",
+      "coarse": {
+        "case": "root_gap",
+        "estimated_integrated_error_bound": 5.544682768157659e-09,
+        "evidence": 0.01526925140660402,
+        "maximum_quadrature_error": 2.7723413840788296e-09,
+        "moments": {
+          "alpha": 0.8,
+          "alpha**2": 0.6400000000000001,
+          "log_alpha": -0.2231435513142097,
+          "log_alpha**2": 0.04979304449311733,
+          "log_gap[0]": -0.40600261259162745,
+          "log_gap[0]**2": 0.3172881979141569,
+          "optimum[0]": 0.3000000000000001,
+          "optimum[0]**2": 0.08999999999999997,
+          "root": -0.06116000466140875,
+          "root**2": 0.2782314964575055,
+          "root*optimum[-1]": -0.01834800139842262,
+          "root_probability[0]": 0.5396169554507239,
+          "root_probability[1]": 0.3863913260068891,
+          "root_probability[2]": 0.07399171854238713,
+          "threshold[1]": 0.7174681849360508,
+          "threshold[1]**2": 0.5916117199774539
+        },
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "prior_moment_tail_error_bound": 8.017827924920686e-08,
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "case": "root_gap",
+        "estimated_integrated_error_bound": 1.2038175312701867e-10,
+        "evidence": 0.015269251406604019,
+        "maximum_quadrature_error": 6.019087656350934e-11,
+        "moments": {
+          "alpha": 0.8000000000000003,
+          "alpha**2": 0.6400000000000003,
+          "log_alpha": -0.22314355131420974,
+          "log_alpha**2": 0.04979304449311734,
+          "log_gap[0]": -0.4060026125916274,
+          "log_gap[0]**2": 0.3172881979141569,
+          "optimum[0]": 0.3000000000000001,
+          "optimum[0]**2": 0.08999999999999998,
+          "root": -0.061160004661408765,
+          "root**2": 0.2782314964575054,
+          "root*optimum[-1]": -0.01834800139842262,
+          "root_probability[0]": 0.539616955450724,
+          "root_probability[1]": 0.3863913260068891,
+          "root_probability[2]": 0.07399171854238715,
+          "threshold[1]": 0.7174681849360511,
+          "threshold[1]**2": 0.5916117199774539
+        },
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "prior_moment_tail_error_bound": 8.017827924920687e-08,
+        "tolerance": 2e-10
+      },
+      "maximum_difference": 3.3306690738754696e-16,
+      "passed": true
+    },
+    {
+      "case": "root_observation",
+      "coarse": {
+        "case": "root_observation",
+        "estimated_integrated_error_bound": 6.2101306318837e-14,
+        "evidence": 0.007584266926721359,
+        "maximum_quadrature_error": 6.2101306318837e-14,
+        "moments": {
+          "alpha": 0.7999999999999999,
+          "alpha**2": 0.6400000000000002,
+          "log_alpha": -0.2231435513142097,
+          "log_alpha**2": 0.04979304449311734,
+          "optimum[0]": 0.33994806354861545,
+          "optimum[0]**2": 0.15858723780799977,
+          "root": 0.33994806354861545,
+          "root**2": 0.15858723780799977,
+          "root*optimum[-1]": 0.15858723780799977,
+          "root_probability[0]": 0.0,
+          "root_probability[1]": 1.0,
+          "root_probability[2]": 0.0
+        },
+        "normal_prior_tail_probability_bound": 2.2571768119076647e-19,
+        "prior_moment_tail_error_bound": 1.1278436338427711e-07,
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "case": "root_observation",
+        "estimated_integrated_error_bound": 6.2101306318837e-14,
+        "evidence": 0.007584266926721359,
+        "maximum_quadrature_error": 6.2101306318837e-14,
+        "moments": {
+          "alpha": 0.7999999999999999,
+          "alpha**2": 0.6400000000000002,
+          "log_alpha": -0.2231435513142097,
+          "log_alpha**2": 0.04979304449311734,
+          "optimum[0]": 0.33994806354861545,
+          "optimum[0]**2": 0.15858723780799977,
+          "root": 0.33994806354861545,
+          "root**2": 0.15858723780799977,
+          "root*optimum[-1]": 0.15858723780799977,
+          "root_probability[0]": 0.0,
+          "root_probability[1]": 1.0,
+          "root_probability[2]": 0.0
+        },
+        "normal_prior_tail_probability_bound": 2.2571768119076647e-19,
+        "prior_moment_tail_error_bound": 1.1278436338427711e-07,
+        "tolerance": 2e-10
+      },
+      "maximum_difference": 0.0,
+      "passed": true
+    },
+    {
+      "case": "regime",
+      "coarse": {
+        "case": "regime",
+        "estimated_integrated_error_bound": 3.1209243051928996e-08,
+        "evidence": 0.005228842878533354,
+        "maximum_quadrature_error": 1.5604621525964498e-08,
+        "moments": {
+          "alpha": 0.7999999999999998,
+          "alpha**2": 0.64,
+          "log_alpha": -0.22314355131420963,
+          "log_alpha**2": 0.04979304449311733,
+          "optimum[0]": 0.08990746600891285,
+          "optimum[0]**2": 0.14787200887934335,
+          "optimum[1]": 0.5742257399900894,
+          "optimum[1]**2": 0.8099361062623613,
+          "root": 0.08990746600891285,
+          "root**2": 0.14787200887934335,
+          "root*optimum[-1]": -0.009636461950572162,
+          "root_probability[0]": 0.399145110591973,
+          "root_probability[1]": 0.5745093851227148,
+          "root_probability[2]": 0.026345504285312196
+        },
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "prior_moment_tail_error_bound": 1.5116813016842227e-07,
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "case": "regime",
+        "estimated_integrated_error_bound": 3.6789077299548903e-10,
+        "evidence": 0.005228842878533355,
+        "maximum_quadrature_error": 1.8394538649774452e-10,
+        "moments": {
+          "alpha": 0.7999999999999997,
+          "alpha**2": 0.6399999999999998,
+          "log_alpha": -0.2231435513142096,
+          "log_alpha**2": 0.04979304449311731,
+          "optimum[0]": 0.08990746600891286,
+          "optimum[0]**2": 0.1478720088793433,
+          "optimum[1]": 0.5742257399900892,
+          "optimum[1]**2": 0.8099361062623612,
+          "root": 0.08990746600891286,
+          "root**2": 0.1478720088793433,
+          "root*optimum[-1]": -0.00963646195057215,
+          "root_probability[0]": 0.39914511059197294,
+          "root_probability[1]": 0.5745093851227147,
+          "root_probability[2]": 0.026345504285312193
+        },
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "prior_moment_tail_error_bound": 1.5116813016842225e-07,
+        "tolerance": 2e-10
+      },
+      "maximum_difference": 2.220446049250313e-16,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

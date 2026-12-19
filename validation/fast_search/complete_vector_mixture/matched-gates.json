@@ -1,0 +1,143 @@
+{
+  "rows": [
+    {
+      "dataset": "hky85-100-17",
+      "complete": true,
+      "median_seconds": {
+        "fast": 2.0857697459869087,
+        "phangorn": 1.794
+      },
+      "ratio": 1.1626364247418666,
+      "minimum_score_difference": 0.00022255440126173198,
+      "quality_ok": true
+    },
+    {
+      "dataset": "hky85-100-29",
+      "complete": true,
+      "median_seconds": {
+        "fast": 2.1486017119605094,
+        "phangorn": 1.545
+      },
+      "ratio": 1.3906807197155402,
+      "minimum_score_difference": 0.0007504470995627344,
+      "quality_ok": true
+    },
+    {
+      "dataset": "gtr-100-17",
+      "complete": true,
+      "median_seconds": {
+        "fast": 7.995601964008529,
+        "phangorn": 9.663
+      },
+      "ratio": 0.8274450961407978,
+      "minimum_score_difference": 0.000391799614590127,
+      "quality_ok": true
+    },
+    {
+      "dataset": "gtr-100-29",
+      "complete": true,
+      "median_seconds": {
+        "fast": 7.625252411002293,
+        "phangorn": 10.209
+      },
+      "ratio": 0.7469147233815548,
+      "minimum_score_difference": 0.00035204125742893666,
+      "quality_ok": true
+    },
+    {
+      "dataset": "hky85-300-17",
+      "complete": true,
+      "median_seconds": {
+        "fast": 6.233516750042327,
+        "phangorn": 4.465
+      },
+      "ratio": 1.3960843785089199,
+      "minimum_score_difference": 0.0005711447156500071,
+      "quality_ok": true
+    },
+    {
+      "dataset": "hky85-300-29",
+      "complete": true,
+      "median_seconds": {
+        "fast": 6.177952642960008,
+        "phangorn": 4.25
+      },
+      "ratio": 1.4536359159905903,
+      "minimum_score_difference": 0.0007525594264734536,
+      "quality_ok": true
+    },
+    {
+      "dataset": "gtr-300-17",
+      "complete": true,
+      "median_seconds": {
+        "fast": 26.877861840999685,
+        "phangorn": 27.026
+      },
+      "ratio": 0.9945186798268217,
+      "minimum_score_difference": 0.002409105043625459,
+      "quality_ok": true
+    },
+    {
+      "dataset": "gtr-300-29",
+      "complete": true,
+      "median_seconds": {
+        "fast": 28.659409667016007,
+        "phangorn": 28.041
+      },
+      "ratio": 1.022053766521023,
+      "minimum_score_difference": 0.0014407795097213238,
+      "quality_ok": true
+    },
+    {
+      "dataset": "hky85-500-17",
+      "complete": true,
+      "median_seconds": {
+        "fast": 10.411646498017944,
+        "phangorn": 7.56
+      },
+      "ratio": 1.3772019177272414,
+      "minimum_score_difference": 0.00020902761025354266,
+      "quality_ok": true
+    },
+    {
+      "dataset": "hky85-500-29",
+      "complete": true,
+      "median_seconds": {
+        "fast": 10.089338910009246,
+        "phangorn": 7.353
+      },
+      "ratio": 1.3721391146483404,
+      "minimum_score_difference": 0.00019655312644317746,
+      "quality_ok": true
+    },
+    {
+      "dataset": "gtr-500-17",
+      "complete": true,
+      "median_seconds": {
+        "fast": 49.414662040013354,
+        "phangorn": 54.905
+      },
+      "ratio": 0.900002951279726,
+      "minimum_score_difference": 0.00172552588628605,
+      "quality_ok": true
+    },
+    {
+      "dataset": "gtr-500-29",
+      "complete": true,
+      "median_seconds": {
+        "fast": 56.105610077036545,
+        "phangorn": 43.29
+      },
+      "ratio": 1.2960408888204331,
+      "minimum_score_difference": 0.003339971066452563,
+      "quality_ok": true
+    }
+  ],
+  "complete": true,
+  "geomean_ratio": 1.1344433940180558,
+  "maximum_ratio": 1.4536359159905903,
+  "timing_gate": true,
+  "quality_gate": true,
+  "parity_established": false,
+  "note": "Primary timing and score gates only; recovery, empirical and long-site controls remain separate."
+}

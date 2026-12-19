@@ -1,0 +1,476 @@
+{
+  "panels": {
+    "confirmation": {
+      "input": "results-threshold-root-confirmation.json",
+      "sha256": "8b0772b3f57e9fbf184d3248ace3bd33a936110c86cd1806d64665032084fd5b",
+      "totals": {
+        "complete": 48,
+        "coordinate_passes": 43,
+        "errors": 0,
+        "probability_passes": 35,
+        "tasks": 48
+      },
+      "coordinate_failures": [
+        "single-013",
+        "single-021",
+        "single-023",
+        "single-034",
+        "regime-021"
+      ],
+      "probability_only_failures": [
+        "single-015",
+        "single-016",
+        "single-017",
+        "single-033",
+        "single-035",
+        "regime-016",
+        "regime-017",
+        "regime-035"
+      ],
+      "flagged_root_status_counts": {
+        "check_mixing": 14,
+        "unvisited_or_unmoving": 14
+      },
+      "flagged_fits": [
+        {
+          "id": "single-013",
+          "coordinate_passed": false,
+          "all_node_probability_flags": 43,
+          "root_flags": [
+            {
+              "state": 0,
+              "status": "check_mixing",
+              "mean": 0.5189579502413192,
+              "mcse_mean": 0.021937430497344076,
+              "rhat": 1.0165190632491068,
+              "ess_mean": 446.7449747369475
+            },
+            {
+              "state": 1,
+              "status": "check_mixing",
+              "mean": 0.48104204975868076,
+              "mcse_mean": 0.021937430497344083,
+              "rhat": 1.0165840254034415,
+              "ess_mean": 446.7449747369473
+            }
+          ],
+          "nonroot_flags": 41
+        },
+        {
+          "id": "single-015",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 2,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "unvisited_or_unmoving",
+              "mean": 1.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            },
+            {
+              "state": 2,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "single-016",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 1,
+          "root_flags": [
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "single-017",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 3,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "check_mixing",
+              "mean": 0.9999997127271778,
+              "mcse_mean": 2.8723451150302504e-07,
+              "rhat": 1.0,
+              "ess_mean": 60016.006402276376
+            },
+            {
+              "state": 2,
+              "status": "check_mixing",
+              "mean": 2.872728222076146e-07,
+              "mcse_mean": 2.8723451150302334e-07,
+              "rhat": 1.0,
+              "ess_mean": 60016.006402276376
+            },
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "single-021",
+          "coordinate_passed": false,
+          "all_node_probability_flags": 39,
+          "root_flags": [
+            {
+              "state": 0,
+              "status": "check_mixing",
+              "mean": 0.35598883210613735,
+              "mcse_mean": 0.01777291258551207,
+              "rhat": 1.0069725320678162,
+              "ess_mean": 665.8744317971511
+            }
+          ],
+          "nonroot_flags": 38
+        },
+        {
+          "id": "single-023",
+          "coordinate_passed": false,
+          "all_node_probability_flags": 20,
+          "root_flags": [
+            {
+              "state": 0,
+              "status": "check_mixing",
+              "mean": 0.48059645158990155,
+              "mcse_mean": 0.022374459033287598,
+              "rhat": 1.00699855440485,
+              "ess_mean": 422.9103313741029
+            },
+            {
+              "state": 2,
+              "status": "check_mixing",
+              "mean": 0.34251647406936825,
+              "mcse_mean": 0.019609209413426802,
+              "rhat": 1.0087659042311423,
+              "ess_mean": 471.58800263879084
+            }
+          ],
+          "nonroot_flags": 18
+        },
+        {
+          "id": "single-033",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 2,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "unvisited_or_unmoving",
+              "mean": 1.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            },
+            {
+              "state": 2,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "single-034",
+          "coordinate_passed": false,
+          "all_node_probability_flags": 3,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "unvisited_or_unmoving",
+              "mean": 1.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            },
+            {
+              "state": 2,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            },
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "single-035",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 1,
+          "root_flags": [
+            {
+              "state": 3,
+              "status": "check_mixing",
+              "mean": 1.871467039554249e-07,
+              "mcse_mean": 1.0907885207633129e-07,
+              "rhat": 0.9999911190088849,
+              "ess_mean": 60020.300328097124
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "regime-016",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 3,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "check_mixing",
+              "mean": 0.9999910784004563,
+              "mcse_mean": 3.1169510339854145e-06,
+              "rhat": 1.000112935510663,
+              "ess_mean": 39051.948541777296
+            },
+            {
+              "state": 2,
+              "status": "check_mixing",
+              "mean": 8.921599543745201e-06,
+              "mcse_mean": 3.1169510339854116e-06,
+              "rhat": 1.000112935510663,
+              "ess_mean": 39051.94854177731
+            },
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "regime-017",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 3,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "unvisited_or_unmoving",
+              "mean": 1.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            },
+            {
+              "state": 2,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            },
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "regime-021",
+          "coordinate_passed": false,
+          "all_node_probability_flags": 42,
+          "root_flags": [
+            {
+              "state": 0,
+              "status": "check_mixing",
+              "mean": 0.40361463602653685,
+              "mcse_mean": 0.0197283397373043,
+              "rhat": 1.0095577744573403,
+              "ess_mean": 506.92092265733
+            },
+            {
+              "state": 1,
+              "status": "check_mixing",
+              "mean": 0.4619920310997479,
+              "mcse_mean": 0.014723909985187161,
+              "rhat": 1.0147562704671247,
+              "ess_mean": 855.2055900292142
+            }
+          ],
+          "nonroot_flags": 40
+        },
+        {
+          "id": "regime-035",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 3,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "check_mixing",
+              "mean": 0.9999987217825966,
+              "mcse_mean": 9.359464843649836e-07,
+              "rhat": 1.0000294524323778,
+              "ess_mean": 55781.51369917425
+            },
+            {
+              "state": 2,
+              "status": "check_mixing",
+              "mean": 1.2782174034672029e-06,
+              "mcse_mean": 9.359464843649832e-07,
+              "rhat": 1.0000294524323778,
+              "ess_mean": 55781.51369917427
+            },
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        }
+      ]
+    },
+    "extensions": {
+      "input": "results-threshold-root-extensions.json",
+      "sha256": "80112805fca45fcb94d927783df9c1face749600b7508df8d45e5f6481a48010",
+      "totals": {
+        "complete": 4,
+        "coordinate_passes": 4,
+        "errors": 0,
+        "probability_passes": 1,
+        "tasks": 4
+      },
+      "coordinate_failures": [],
+      "probability_only_failures": [
+        "regime-016-extended",
+        "regime-017-extended",
+        "regime-035-extended"
+      ],
+      "flagged_root_status_counts": {
+        "unvisited_or_unmoving": 5,
+        "check_mixing": 2
+      },
+      "flagged_fits": [
+        {
+          "id": "regime-016-extended",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 1,
+          "root_flags": [
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "regime-017-extended",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 3,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "unvisited_or_unmoving",
+              "mean": 1.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            },
+            {
+              "state": 2,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            },
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        },
+        {
+          "id": "regime-035-extended",
+          "coordinate_passed": true,
+          "all_node_probability_flags": 3,
+          "root_flags": [
+            {
+              "state": 1,
+              "status": "check_mixing",
+              "mean": 0.9999991516798274,
+              "mcse_mean": 4.711635872221111e-07,
+              "rhat": 1.0000097461009818,
+              "ess_mean": 296678.09431707836
+            },
+            {
+              "state": 2,
+              "status": "check_mixing",
+              "mean": 8.483201725211986e-07,
+              "mcse_mean": 4.7116358722211e-07,
+              "rhat": 1.0000097461009818,
+              "ess_mean": 296678.09431707836
+            },
+            {
+              "state": 3,
+              "status": "unvisited_or_unmoving",
+              "mean": 0.0,
+              "mcse_mean": null,
+              "rhat": null,
+              "ess_mean": null
+            }
+          ],
+          "nonroot_flags": 0
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "This is an audit of saved summaries, not a new fit or draw-level replay.",
+    "Constant conditional zeros may reflect empty feasible intervals, floating-point underflow, or unexplored posterior regions; summaries cannot distinguish these.",
+    "A conditional zero at every retained draw does not prove a posterior category impossible.",
+    "A check_mixing flag with acceptable aggregate R-hat/ESS may reflect a constant individual chain; chain draws are required to diagnose it."
+  ],
+  "decision": "Retain all original flags and thresholds. Test numerical interval masses independently before changing production calculations."
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "taxa": 4,
+    "sites": 1000,
+    "mode": "homogeneous",
+    "median_seconds": 0.0226971129886806,
+    "peak_mib": 94.30859375
+  },
+  {
+    "taxa": 4,
+    "sites": 1000,
+    "mode": "fixed",
+    "median_seconds": 0.062410861952230334,
+    "peak_mib": 94.2578125
+  },
+  {
+    "taxa": 4,
+    "sites": 1000,
+    "mode": "estimated",
+    "median_seconds": 0.11753377399872988,
+    "peak_mib": 94.06640625
+  },
+  {
+    "taxa": 30,
+    "sites": 1000,
+    "mode": "homogeneous",
+    "median_seconds": 0.981391220993828,
+    "peak_mib": 97.80859375
+  },
+  {
+    "taxa": 30,
+    "sites": 1000,
+    "mode": "fixed",
+    "median_seconds": 3.056768349953927,
+    "peak_mib": 97.0703125
+  },
+  {
+    "taxa": 30,
+    "sites": 1000,
+    "mode": "estimated",
+    "median_seconds": 5.919394280994311,
+    "peak_mib": 97.3671875
+  }
+]

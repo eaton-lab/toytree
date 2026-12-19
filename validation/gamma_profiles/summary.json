@@ -1,0 +1,18 @@
+[
+  {
+    "taxa": 4,
+    "sites": 1000,
+    "grid_points": 5,
+    "failures": [],
+    "median_seconds": 0.3409896600060165,
+    "peak_mib": 94.36328125
+  },
+  {
+    "taxa": 30,
+    "sites": 1000,
+    "grid_points": 5,
+    "failures": [],
+    "median_seconds": 17.537882994976826,
+    "peak_mib": 97.46484375
+  }
+]

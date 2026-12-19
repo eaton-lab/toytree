@@ -1,0 +1,14 @@
+[
+  {
+    "gamma": false,
+    "original": 0.11003075999906287,
+    "reciprocal": 0.10890461999224499,
+    "reduction_percent": 1.0234774410605385
+  },
+  {
+    "gamma": true,
+    "original": 0.5509079430485144,
+    "reciprocal": 0.5439455229789019,
+    "reduction_percent": 1.2638082564366715
+  }
+]

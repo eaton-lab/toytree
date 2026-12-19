@@ -1,0 +1,161 @@
+{
+  "adapter": {
+    "bm_calculations_unchanged": true,
+    "ou_rejected_before_optional_imports": true,
+    "path": "research/threshold/_threshold_pyro.py",
+    "snapshot": "research/threshold/pyro-adapter-snapshot.json"
+  },
+  "documentation": {
+    "developer_guides": [
+      "../../tests/README.md",
+      "research/threshold/README.md",
+      "README-pyro-nuts.md",
+      "README-threshold.md"
+    ],
+    "manual_notebook_edits_preserved": true,
+    "no_writes_under_docs": true,
+    "research_notebook": "Only the archived adapter import path was updated; saved outputs retained"
+  },
+  "environment": {
+    "python": "3.11.9"
+  },
+  "public_inference_code_changed": false,
+  "scope": "Archive the BM Pyro adapter and separate historical experiments from release checks",
+  "shared_mcmc_diagnostics_retained": true,
+  "shared_nuts_runner_retained": true,
+  "test_selection": {
+    "added": [
+      "tests/pcm/test_threshold_release.py::test_threshold_pyro_rejects_ou_before_loading_optional_backend",
+      "tests/test_research_selection.py::test_research_selection_can_be_overridden[all]",
+      "tests/test_research_selection.py::test_research_selection_can_be_overridden[release]",
+      "tests/test_research_selection.py::test_research_selection_can_be_overridden[research]"
+    ],
+    "all": 3462,
+    "all_tests": "python -m pytest -m \"\"",
+    "before": 3458,
+    "default_expression": "not threshold_research",
+    "environment_note": "Counts use the standard environment without Pyro; its adapter module is skipped during collection.",
+    "lost": [],
+    "marked_modules": [
+      "test_threshold_adaptive.py",
+      "test_threshold_adaptive_study.py",
+      "test_threshold_collapsed.py",
+      "test_threshold_collapsed_study.py",
+      "test_threshold_move_schedules.py",
+      "test_threshold_move_study.py",
+      "test_threshold_subtree_updates.py",
+      "test_threshold_subtree_study.py",
+      "test_threshold_pruning.py",
+      "test_threshold_pruning_bounds.py",
+      "test_threshold_pruning_sampler.py",
+      "test_threshold_pruning_study.py",
+      "test_threshold_pruning_posterior_study.py",
+      "test_threshold_tail_refinement.py",
+      "test_threshold_pyro.py",
+      "test_pyro_nuts_study.py"
+    ],
+    "mixed_modules": [
+      "test_threshold_r_references.py: collapsed only",
+      "test_threshold_multigap_reference.py: scale-only, shift-only and collapsed",
+      "test_threshold_cutpoint_study.py: adaptive-engine checks only"
+    ],
+    "opt_in": "python -m pytest -m threshold_research",
+    "release": 3250,
+    "research": 212
+  },
+  "verification": {
+    "archived_smoke": {
+      "deselected": 6,
+      "passed": 33,
+      "seconds": 11.84
+    },
+    "focused_release": {
+      "passed": 125,
+      "records": [
+        "122 existing/new public checks passed in the focused run",
+        "The 3 new selection tests passed after correcting their collection-output parser"
+      ],
+      "seconds": [
+        412.69,
+        13.53
+      ],
+      "skipped": 5
+    },
+    "full_repository_execution": "Not repeated for this relocation/selection-only cleanup; complete collection audit performed",
+    "historical_test_bodies_unchanged": true,
+    "lint": "All changed Python files passed Ruff",
+    "optional_backend": {
+      "passed": 49,
+      "seconds": 78.01
+    },
+    "original_failure_reproduced": "OU model reached optional_pyro before validation; corrected regression passes",
+    "scoring": {
+      "benchmark": "byte-identical",
+      "pyro_installed": false,
+      "reference": "byte-identical",
+      "refitting": false
+    },
+    "source": {
+      "bm_adapter_calculations_identical": true,
+      "documentation_files_changed": [
+        "docs/src/pcm-fit-discrete-threshold.ipynb",
+        "docs/src/.ipynb_checkpoints/pcm-fit-discrete-threshold-checkpoint.ipynb"
+      ],
+      "installed_pcm_modified": [],
+      "installed_pcm_removed": [
+        "toytree/pcm/src/traits/_threshold_pyro.py"
+      ]
+    },
+    "wheel": {
+      "adapter_absent": true,
+      "checks": [
+        {
+          "checkpoint_identical": true,
+          "complete": true,
+          "model": "BM",
+          "normalized_probabilities": true,
+          "sampler": "gibbs"
+        },
+        {
+          "checkpoint_identical": true,
+          "complete": true,
+          "model": "BM",
+          "normalized_probabilities": true,
+          "sampler": "blocked"
+        },
+        {
+          "checkpoint_identical": true,
+          "complete": true,
+          "model": "OU",
+          "normalized_probabilities": true,
+          "sampler": "gibbs"
+        },
+        {
+          "checkpoint_identical": true,
+          "complete": true,
+          "model": "OU",
+          "normalized_probabilities": true,
+          "sampler": "blocked"
+        },
+        {
+          "checkpoint_identical": true,
+          "complete": true,
+          "model": "regime",
+          "normalized_probabilities": true,
+          "sampler": "gibbs"
+        },
+        {
+          "checkpoint_identical": true,
+          "complete": true,
+          "model": "regime",
+          "normalized_probabilities": true,
+          "sampler": "blocked"
+        }
+      ],
+      "name": "toytree-3.1.0.dev1-py3-none-any.whl",
+      "optional_and_research_imports_blocked": true,
+      "package": "/tmp/toytree-threshold-cleanup/installed/toytree/__init__.py",
+      "sha256": "b0c23be9c09bc696d3dfa843e0627248b529601bc6090bc08242bf8df605f8be"
+    }
+  }
+}

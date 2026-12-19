@@ -1,0 +1,29 @@
+Kernel milliseconds per evaluation (median of three 100-evaluation batches):
+woodmouse        pruning  reference  1.077 ms; 1.00x
+woodmouse        pruning  batch      1.083 ms; 0.99x
+woodmouse        pruning  pruning    0.243 ms; 4.43x
+woodmouse        pruning  local      1.106 ms; 0.97x
+woodmouse        pruning  combined   0.235 ms; 4.57x
+woodmouse        nni      reference  0.315 ms; 1.00x
+woodmouse        nni      batch      0.186 ms; 1.69x
+woodmouse        nni      pruning    0.315 ms; 1.00x
+woodmouse        nni      local      0.090 ms; 3.48x
+woodmouse        nni      combined   0.090 ms; 3.49x
+laurasiatherian  pruning  reference  3.986 ms; 1.00x
+laurasiatherian  pruning  batch      3.903 ms; 1.02x
+laurasiatherian  pruning  pruning    4.305 ms; 0.93x
+laurasiatherian  pruning  local      3.894 ms; 1.02x
+laurasiatherian  pruning  combined   4.561 ms; 0.87x
+laurasiatherian  nni      reference  0.637 ms; 1.00x
+laurasiatherian  nni      batch      0.521 ms; 1.22x
+laurasiatherian  nni      pruning    0.647 ms; 0.98x
+laurasiatherian  nni      local      0.243 ms; 2.62x
+laurasiatherian  nni      combined   0.246 ms; 2.59x
+
+Search elapsed times (failures remain in the record; not qualified speedups):
+woodmouse        reference  median=6.485s; stops=['max_refits', 'max_refits', 'max_refits']; proposals=[72, 72, 72]; refits=[30, 30, 30]; score_range=-1758.480510042234..-1758.480510042234; equivalent_endpoint_status=[True, True, True]
+woodmouse        batch      median=5.777s; stops=['max_refits', 'max_refits', 'max_refits']; proposals=[72, 72, 72]; refits=[30, 30, 30]; score_range=-1758.480510042234..-1758.480510042234; equivalent_endpoint_status=[True, True, True]
+woodmouse        combined   median=4.627s; stops=['max_refits', 'max_refits', 'max_refits']; proposals=[72, 72, 72]; refits=[30, 30, 30]; score_range=-1758.480510042228..-1758.480510042228; equivalent_endpoint_status=[True, True, True]
+laurasiatherian  reference  median=32.436s; stops=['coordinate_stall', 'coordinate_stall', 'coordinate_stall']; proposals=[272, 272, 272]; refits=[79, 79, 79]; score_range=-26738.726494089467..-26738.726494089467; equivalent_endpoint_status=[True, True, True]
+laurasiatherian  batch      median=30.463s; stops=['coordinate_stall', 'coordinate_stall', 'coordinate_stall']; proposals=[272, 272, 272]; refits=[79, 79, 79]; score_range=-26738.726494089467..-26738.726494089467; equivalent_endpoint_status=[True, True, True]
+laurasiatherian  combined   median=26.809s; stops=['coordinate_stall', 'coordinate_stall', 'coordinate_stall']; proposals=[272, 272, 272]; refits=[79, 79, 79]; score_range=-26738.726494089486..-26738.726494089486; equivalent_endpoint_status=[True, True, True]

@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 from patsy import dmatrix
 
-from toytree.pcm.src.sim._regression_sim_shared import (
+from toytree.pcm.src.simulation._regression_sim_shared import (
     prepare_lambda_tree,
     simulate_phylogenetic_residual,
 )
@@ -216,3 +216,61 @@ def test_uniform_tree_rescaling_does_not_change_seeded_response(tree, data):
     original = tree.pcm.simulate_pgls_trait(**kwargs)
     rescaled = scaled.pcm.simulate_pgls_trait(**kwargs)
     pd.testing.assert_series_equal(original, rescaled)
+
+
+def test_inplace_matches_series_and_clears_stale_values(tree, data, tips):
+    """Store by tip identity and clear excluded tips and ancestral values."""
+    tree.set_node_data("y", {n.idx: 99 for n in tree}, inplace=True)
+    tree.treenode.name = tips[1]
+    data = data.copy()
+    data.loc[tips[0], "x1"] = np.nan
+    tree.set_node_data("x1", dict(enumerate(data.x1)), inplace=True)
+    kwargs = dict(formula="y ~ x1", betas={"Intercept": 0.2, "x1": 0.8}, seed=3)
+    expected = tree.pcm.simulate_pgls_trait(**kwargs)
+    assert (tree.get_node_data("y") == 99).all()
+    lengths = tree.get_node_data("dist").copy()
+    out = tree.pcm.simulate_pgls_trait(**kwargs, inplace=True)
+    pd.testing.assert_series_equal(out, expected)
+    for node in tree:
+        wanted = out.get(node.name, np.nan) if node.is_leaf() else np.nan
+        assert node.y == wanted or (np.isnan(node.y) and np.isnan(wanted))
+    pd.testing.assert_series_equal(tree.get_node_data("dist"), lengths)
+
+
+@pytest.mark.parametrize(
+    "response", ["name", "dist", "height", "_idx", "children", "y + z"]
+)
+def test_inplace_rejects_unsafe_names_before_mutation(tree, response):
+    """A simulated trait must not overwrite tree structure or identifiers."""
+    before = tree.write()
+    with pytest.raises(ToytreeError, match="feature name"):
+        tree.pcm.simulate_pgls_trait(f"{response} ~ 1", {"Intercept": 0}, inplace=True)
+    assert tree.write() == before
+
+
+def test_duplicate_tip_names_without_dataframe_rejected(tree):
+    """Tree-backed predictors require unambiguous tip identities too."""
+    tree[1].name = tree[0].name
+    with pytest.raises(ToytreeError, match="unique"):
+        tree.pcm.simulate_pgls_trait("y ~ 1", {"Intercept": 0}, inplace=True)
+
+
+@pytest.mark.parametrize(
+    "betas", [{"Intercept": [1]}, {"Intercept": 1e308, "height": 1e308}]
+)
+def test_nonscalar_or_overflowing_mean_rejected(tree, betas):
+    """Reject malformed coefficients and overflow before storing any data."""
+    formula = "y ~ height" if "height" in betas else "y ~ 1"
+    if "height" in betas:
+        tree.set_node_data("x", {n.idx: 10 for n in tree}, inplace=True)
+        formula = "y ~ x"
+        betas = {"Intercept": 1e308, "x": 1e308}
+    with pytest.raises(ToytreeError, match="finite"):
+        tree.pcm.simulate_pgls_trait(formula, betas, inplace=True)
+    assert "y" not in tree.features
+
+
+def test_inplace_requires_boolean(tree):
+    """Reject ambiguous truthy flags."""
+    with pytest.raises(ToytreeError, match="bool"):
+        tree.pcm.simulate_pgls_trait("y ~ 1", {"Intercept": 0}, inplace="yes")

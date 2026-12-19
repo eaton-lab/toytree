@@ -1,0 +1,54 @@
+[
+  {
+    "dataset": "hky85-100-29",
+    "median_seconds": {
+      "original": 1.7084837319562212,
+      "candidate": 1.677510582958348
+    },
+    "saving": 0.018129027756330296,
+    "median_cpu_seconds": {
+      "original": 1.7070806420000002,
+      "candidate": 1.676578336
+    },
+    "exact_tree_model_and_score": true
+  },
+  {
+    "dataset": "hky85-300-29",
+    "median_seconds": {
+      "original": 5.580693779047579,
+      "candidate": 5.518230580026284
+    },
+    "saving": 0.011192730060876954,
+    "median_cpu_seconds": {
+      "original": 5.577559384,
+      "candidate": 5.515769838000001
+    },
+    "exact_tree_model_and_score": true
+  },
+  {
+    "dataset": "hky85-500-29",
+    "median_seconds": {
+      "original": 9.222649206989445,
+      "candidate": 8.973282287013717
+    },
+    "saving": 0.027038534631322997,
+    "median_cpu_seconds": {
+      "original": 9.216370414,
+      "candidate": 8.938839079000001
+    },
+    "exact_tree_model_and_score": true
+  },
+  {
+    "dataset": "gtr-100-29",
+    "median_seconds": {
+      "original": 7.170070441905409,
+      "candidate": 7.1872586800018325
+    },
+    "saving": -0.0023972202554618516,
+    "median_cpu_seconds": {
+      "original": 7.165518986,
+      "candidate": 7.183788090999999
+    },
+    "exact_tree_model_and_score": true
+  }
+]

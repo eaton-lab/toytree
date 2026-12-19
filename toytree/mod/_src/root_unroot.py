@@ -80,9 +80,28 @@ from toytree.core.node import Node
 from toytree.core.tree import ToyTree
 from toytree.utils import NON_MONOPHYLETIC_OUTGROUP, ToytreeError
 
+from ._rooting_validation import boolean
+from ._rooting_validation import edge_features as validate_edges
+from ._validation import atomic_edit
+
 Query = TypeVar("Query", int, str, Node)
 
 __all__ = ["root", "unroot"]
+
+
+def _validate_rooting_lengths(tree, *, informative=False):
+    """Validate a tree metric before any structural changes."""
+    lengths = np.array([n.dist for n in tree if not n.is_root()], dtype=float)
+    if not np.isfinite(lengths).all() or (lengths < 0).any():
+        raise ToytreeError("Rooting requires finite, non-negative branch lengths.")
+    if informative and (not lengths.size or not np.any(lengths > 0)):
+        raise ToytreeError("All branch lengths are zero: no rooting information.")
+
+
+def _checked_update(tree):
+    tree._update()
+    if any(not np.isfinite(node.height) for node in tree):
+        raise ToytreeError("Root path lengths overflowed; rescale branch lengths.")
 
 
 class Rooter:
@@ -100,6 +119,7 @@ class Rooter:
         edge_features: Optional[Sequence[str]] = None,
         inplace: bool = False,
     ):
+        boolean(inplace, "inplace")
         self.tree = tree
         self.query = query
         self.root_dist = root_dist
@@ -118,24 +138,8 @@ class Rooter:
         any features in self.tree.edge_features, and also adds any that
         were entered as args to the Rooter class.
         """
-        default = {"_dist", "support"}
-        disallowed = {"dist", "idx", "up", "children"}
-
-        # start with tree's designated edge features
-        efeatures = self.tree.edge_features
-        # add user entered single feature
-        if isinstance(edge_features, str):
-            efeatures = self.tree.edge_features | {edge_features}
-        # add user entered sequence of features
-        elif isinstance(edge_features, (tuple, list, set)):
-            efeatures = efeatures | set(edge_features)
-        # add default features
-        efeatures = efeatures | default
-        # remove unallowed features
-        efeatures = efeatures - disallowed
-        # logger.debug(f"edge_features: {efeatures}")
-        return efeatures
-        # return (default | set(edge_features)) - disallowed
+        entered = validate_edges(self.tree, edge_features)
+        return (self.tree.edge_features | entered | {"_dist", "support"}) - {"dist"}
 
     def _get_edge_to_split(self) -> Node:
         """Return the Node below new root edge from input query.
@@ -162,7 +166,7 @@ class Rooter:
                     tips = str(sorted(i.name for i in tips))
                     raise ToytreeError(NON_MONOPHYLETIC_OUTGROUP.format(tips))
 
-            # root mrca. Reciprocal tip set may be monophyletic, all tips, or non-monophyletic
+            # Try the reciprocal tip set when the MRCA is the current root.
             else:
                 all_tips = set(self.tree[: self.tree.ntips])
                 tips = all_tips - tips
@@ -178,30 +182,53 @@ class Rooter:
 
     def run(self):
         """Return ToyTree rooted on the input selection."""
+        # Reject invalid placements before changing pointers or edge data.
+        _validate_rooting_lengths(self.tree)
+        if self.root_dist is not None:
+            if isinstance(self.root_dist, (bool, np.bool_)):
+                raise ToytreeError("root_dist must be a finite, non-negative distance.")
+            try:
+                self.root_dist = float(self.root_dist)
+            except (TypeError, ValueError) as exc:
+                raise ToytreeError("root_dist must be a finite distance.") from exc
+            length = self.node.dist
+            if self.tree.is_rooted() and self.node.up is self.tree.treenode:
+                length = sum(n.dist for n in self.tree.treenode.children)
+            if not np.isfinite(self.root_dist) or not 0 <= self.root_dist <= length:
+                raise ToytreeError(
+                    f"root_dist must lie between 0 and the edge length ({length})."
+                )
+
+        if not self.tree.is_rooted() and self.node.is_root():
+            raise ToytreeError(
+                "Cannot root unrooted tree on the pseudo-root, it has no "
+                "edge. Select a valid outgroup"
+            )
+
         # get tree and node copies
         if not self.inplace:
             self.tree = self.tree.copy()
             self.node = self.tree[self.node.idx]
 
+        self.tree.edge_features |= self.edge_features - {"_dist"}
+
         # tree is currently rooted, return it or unroot it.
         if self.tree.is_rooted():
             # return same if rooting on current rooting.
             if self.tree.treenode in [self.node, self.node.up]:
-                # logger.debug("tree is already rooted this way.")
+                if self.node.up is self.tree.treenode and self.root_dist is not None:
+                    other = next(
+                        n for n in self.tree.treenode.children if n is not self.node
+                    )
+                    total = self.node.dist + other.dist
+                    self.node._dist = self.root_dist
+                    other._dist = total - self.root_dist
+                    _checked_update(self.tree)
                 return self.tree
-            self.tree.unroot(inplace=True)
-
-        # tree is currently unrooted, raise exception if no outgroup.
-        else:
-            if self.node.is_root():
-                msg = (
-                    "Cannot root unrooted tree on the pseudo-root, it has no "
-                    "edge. Select a valid outgroup"
-                )
-                raise ToytreeError(msg)
+            _unroot(self.tree, inplace=True)
 
         self._insert_root_node()
-        self.tree._update()
+        _checked_update(self.tree)
         return self.tree
 
     def _insert_root_node(self):
@@ -236,7 +263,10 @@ class Rooter:
         path = (self.node,) + self.node.get_ancestors()
 
         # cache the edge feature data
-        feats = {n: {i: getattr(n, i, None) for i in self.edge_features} for n in path}
+        absent = object()
+        feats = {
+            n: {i: getattr(n, i, absent) for i in self.edge_features} for n in path
+        }
 
         # iterate along path re-polarizing edge feature data
         for idx in range(1, len(path)):
@@ -257,7 +287,7 @@ class Rooter:
             giver = path[idx - 1]
             for fname in self.edge_features:
                 value = feats[giver][fname]
-                if value is not None:
+                if value is not absent:
                     setattr(node, fname, value)
                 else:
                     if hasattr(node, fname):
@@ -282,14 +312,14 @@ class Rooter:
             edge[0]._dist = self.root_dist
             edge[1]._dist = odist - self.root_dist
 
-        # update as ToyTree
+        # The caller performs the checked refresh after root insertion.
         self.tree.treenode = newroot
-        self.tree._update()
         return self.tree
 
 
 @add_toytree_method(ToyTree)
 @add_subpackage_method(TreeModAPI)
+@atomic_edit(refresh=False)
 def root(
     tree: ToyTree,
     *query: Query,
@@ -332,8 +362,9 @@ def root(
     root_dist: None or float
         The length (dist) along the root edge above the Node query
         where the new root edge should be placed. Default is None
-        which will place root at the midpoint of the edge. A float
-        can be entered, but will raise ToyTreeError if > len of edge.
+        which places a new root at the midpoint of the edge and retains
+        an existing root on the selected split. Explicit distances must
+        be finite and between zero and the full selected edge length.
     edge_features: Sequence[str]
         One or more Node features that should be treated as a feature
         of its edge, not the Node itself. On rooting, edge features
@@ -370,20 +401,36 @@ def unroot(tree: ToyTree, inplace: bool = False) -> ToyTree:
 
     Note
     ----
-    The unrooting process is not destructive of information, you can
-    re-root a tree on the same edge position as before to recover the
-    same tree, and all edge lengths (dist values) are retained. Only
-    the position of the root Node along the rooted edge is lost, which
-    can be re-set when rooting using the root_dist argument.
+    Unrooting preserves tip-to-tip distances and unrooted splits. The
+    two basal lengths are combined. The root position and arbitrary
+    metadata on the removed root node are not retained. Registered edge
+    features follow their splits; conflicting basal annotations cannot
+    both describe the single remaining edge.
 
     Parameters
     ----------
     inplace: bool
         If True modify and return original tree, else return a copy.
     """
-    # fast: return current tree if already unrooted
+    boolean(inplace, "inplace")
+    _validate_rooting_lengths(tree)
     if not tree.is_rooted():
-        return tree
+        return tree if inplace else tree.copy()
+    return _atomic_unroot(tree, inplace=inplace)
+
+
+@atomic_edit(refresh=False)
+def _atomic_unroot(tree, inplace=False):
+    return _unroot(tree, inplace=inplace)
+
+
+def _unroot(tree, inplace=False):
+    """Unroot an owned work tree; public entrypoint commits atomically."""
+    boolean(inplace, "inplace")
+    _validate_rooting_lengths(tree)
+    # Copy semantics also apply when there is no root to remove.
+    if not tree.is_rooted():
+        return tree if inplace else tree.copy()
 
     # get tree or copy to return
     tree = tree if inplace else tree.copy()
@@ -403,17 +450,33 @@ def unroot(tree: ToyTree, inplace: bool = False) -> ToyTree:
     else:
         raise ToytreeError("Cannot unroot a tree with only two leaves")
 
+    total = ochild.dist + newroot.dist
+    if not np.isfinite(total):
+        raise ToytreeError("Basal edge lengths overflowed; rescale branch lengths.")
+
     # child becomes ochild's new parent
     ochild._up = newroot
     newroot._children += (ochild,)
 
     # other child's dist extends to include child->oldrootnode dist
-    ochild._dist += newroot.dist
+    ochild._dist = total
     newroot._dist = 0.0
 
     # ochild->child edge inherits features from child->oldrootnode edge
-    ochild.support = newroot.support
-    newroot.support = np.nan
+    for feature in tree.edge_features - {"dist", "_dist"}:
+        value = getattr(newroot, feature, None)
+        # Missing support falls back to the other basal edge. For custom
+        # data, explicit null/NaN is a stored value, distinct from absence.
+        missing_support = feature == "support" and (
+            value is None
+            or (isinstance(value, (float, np.floating)) and np.isnan(value))
+        )
+        if hasattr(newroot, feature) and not missing_support:
+            setattr(ochild, feature, value)
+        if feature == "support":
+            newroot.support = np.nan
+        elif hasattr(newroot, feature):
+            delattr(newroot, feature)
 
     # make child the new rootnode and remove old rootnode
     newroot._up = None
@@ -422,7 +485,7 @@ def unroot(tree: ToyTree, inplace: bool = False) -> ToyTree:
     del rootnode
 
     # update idxs and return
-    tree._update()
+    _checked_update(tree)
     return tree
 
 

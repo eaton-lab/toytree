@@ -1,0 +1,86 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "original": 0.006577704664474974,
+    "bounded": 0.006802481987203161,
+    "saving": -0.03417260795276644
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "original": 0.034628605004400015,
+    "bounded": 0.03489152999827638,
+    "saving": -0.00759271110814197
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": false,
+    "original": 0.02455401133435468,
+    "bounded": 0.024508387335420895,
+    "saving": 0.001858107757323979
+  },
+  {
+    "dataset": "gtr-300-17",
+    "gradient": true,
+    "original": 0.13241557699317733,
+    "bounded": 0.13282766967313364,
+    "saving": -0.003112116333394477
+  },
+  {
+    "dataset": "gtr-500-29",
+    "gradient": false,
+    "original": 0.08061034533117588,
+    "bounded": 0.0730359436517271,
+    "saving": 0.09396314639678638
+  },
+  {
+    "dataset": "gtr-500-29",
+    "gradient": true,
+    "original": 0.27764474666522193,
+    "bounded": 0.26122199967115495,
+    "saving": 0.059150216927638
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "original": 0.0020062620169483125,
+    "bounded": 0.001958599993182967,
+    "saving": 0.02375662967384662
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "original": 0.008183645317330956,
+    "bounded": 0.008205593350188186,
+    "saving": -0.0026819384279459513
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "original": 0.006422932007505248,
+    "bounded": 0.00655907600109155,
+    "saving": -0.021196549088051464
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "original": 0.024676203650111955,
+    "bounded": 0.024788516340777278,
+    "saving": -0.004551457438827455
+  },
+  {
+    "dataset": "hky85-500-17",
+    "gradient": false,
+    "original": 0.011110534678058078,
+    "bounded": 0.010892289341427386,
+    "saving": 0.019643099360618477
+  },
+  {
+    "dataset": "hky85-500-17",
+    "gradient": true,
+    "original": 0.04049092533144479,
+    "bounded": 0.04030185000738129,
+    "saving": 0.004669572812075695
+  }
+]

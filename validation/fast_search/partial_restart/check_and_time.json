@@ -1,0 +1,422 @@
+[
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 0,
+    "mode": "partial_restart",
+    "seconds": 0.002905572595773265
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.002864045201567933
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.0028599712008144707
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 1,
+    "mode": "partial_restart",
+    "seconds": 0.0028882907994557173
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 2,
+    "mode": "partial_restart",
+    "seconds": 0.0029250168998260053
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.002881748997606337
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 3,
+    "mode": "original",
+    "seconds": 0.002828291297191754
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 3,
+    "mode": "partial_restart",
+    "seconds": 0.002933908102568239
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 4,
+    "mode": "partial_restart",
+    "seconds": 0.002899929496925324
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": false,
+    "rep": 4,
+    "mode": "original",
+    "seconds": 0.0028347358980681746
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "partial_restart",
+    "seconds": 0.01398717419942841
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.013967018999392167
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.013932283798931166
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "partial_restart",
+    "seconds": 0.014058815402677283
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "partial_restart",
+    "seconds": 0.013982229901012033
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.014017524098744617
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 3,
+    "mode": "original",
+    "seconds": 0.01397103620111011
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 3,
+    "mode": "partial_restart",
+    "seconds": 0.014013748796423897
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 4,
+    "mode": "partial_restart",
+    "seconds": 0.013972043799003585
+  },
+  {
+    "dataset": "hky85-100-17",
+    "gradient": true,
+    "rep": 4,
+    "mode": "original",
+    "seconds": 0.013955090602394193
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 0,
+    "mode": "partial_restart",
+    "seconds": 0.00917893829755485
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.024842999799875542
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.02478687950060703
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 1,
+    "mode": "partial_restart",
+    "seconds": 0.009162220801226795
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 2,
+    "mode": "partial_restart",
+    "seconds": 0.009159694000845774
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.024855266202939673
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 3,
+    "mode": "original",
+    "seconds": 0.024819479300640525
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 3,
+    "mode": "partial_restart",
+    "seconds": 0.009131417103344575
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 4,
+    "mode": "partial_restart",
+    "seconds": 0.009192949900170787
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": false,
+    "rep": 4,
+    "mode": "original",
+    "seconds": 0.024751805904088542
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "partial_restart",
+    "seconds": 0.04204071389976889
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.0579511530988384
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.05798465749830939
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "partial_restart",
+    "seconds": 0.04203128149965778
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "partial_restart",
+    "seconds": 0.04206474259844981
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.05788684680010192
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 3,
+    "mode": "original",
+    "seconds": 0.057857069495366883
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 3,
+    "mode": "partial_restart",
+    "seconds": 0.04209051130455919
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 4,
+    "mode": "partial_restart",
+    "seconds": 0.042063640599371864
+  },
+  {
+    "dataset": "hky85-300-17",
+    "gradient": true,
+    "rep": 4,
+    "mode": "original",
+    "seconds": 0.05786726449732669
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 0,
+    "mode": "partial_restart",
+    "seconds": 0.009709777898387983
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.01735635349759832
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.017302383203059435
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 1,
+    "mode": "partial_restart",
+    "seconds": 0.00952215950237587
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 2,
+    "mode": "partial_restart",
+    "seconds": 0.009868215501774103
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.017414807103341444
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 3,
+    "mode": "original",
+    "seconds": 0.017560140800196678
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 3,
+    "mode": "partial_restart",
+    "seconds": 0.009721750899916514
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 4,
+    "mode": "partial_restart",
+    "seconds": 0.009556576196337119
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": false,
+    "rep": 4,
+    "mode": "original",
+    "seconds": 0.017463692399905993
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "partial_restart",
+    "seconds": 0.05527805940364487
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 0,
+    "mode": "original",
+    "seconds": 0.07153528440394438
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "original",
+    "seconds": 0.07149320649914444
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 1,
+    "mode": "partial_restart",
+    "seconds": 0.05566973200184293
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "partial_restart",
+    "seconds": 0.05560718619963154
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 2,
+    "mode": "original",
+    "seconds": 0.07148335159872658
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 3,
+    "mode": "original",
+    "seconds": 0.07119181029847824
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 3,
+    "mode": "partial_restart",
+    "seconds": 0.05834087129915133
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 4,
+    "mode": "partial_restart",
+    "seconds": 0.0664083806972485
+  },
+  {
+    "dataset": "gtr-100-17",
+    "gradient": true,
+    "rep": 4,
+    "mode": "original",
+    "seconds": 0.08912928929785266
+  }
+]

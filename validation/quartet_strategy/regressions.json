@@ -1,0 +1,22 @@
+{
+  "accelerated": {
+    "passed": 2732,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 77.68
+  },
+  "default_inference": {
+    "passed": 2241,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 118.62
+  },
+  "focused": {
+    "passed": 25,
+    "seconds": 4.29
+  },
+  "independent_endpoints": 36,
+  "candidate_audits": 302,
+  "ruff": "passed",
+  "docs": "published and built; generated HTML checked; live preview unavailable"
+}

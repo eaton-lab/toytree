@@ -1,0 +1,99 @@
+{
+  "taxa": 30,
+  "sites": 500,
+  "seed": 17,
+  "gamma": false,
+  "shape": "balanced",
+  "seconds": 9.42925267998362,
+  "log_likelihood": -13160.652748613791,
+  "initial_log_likelihood": -13421.448087317764,
+  "stop_reason": "max_evaluations",
+  "complete": false,
+  "proposals": 200,
+  "full_refits": 9,
+  "cycles": 2,
+  "errors": [],
+  "history": [
+    {
+      "cycle": 0,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -13421.448087317764,
+      "best_log_likelihood": -13421.448087317764,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "topology",
+      "accepted": true,
+      "status": "max_rounds",
+      "log_likelihood": -13251.813978593851,
+      "best_log_likelihood": -13251.813978593851,
+      "proposals": 108,
+      "full_refits": 3,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -13251.585971123443,
+      "best_log_likelihood": -13251.585971123443,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "topology",
+      "accepted": true,
+      "status": "max_evaluations",
+      "log_likelihood": -13160.716260411924,
+      "best_log_likelihood": -13160.716260411924,
+      "proposals": 92,
+      "full_refits": 3,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -13160.652748613791,
+      "best_log_likelihood": -13160.652748613791,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    }
+  ],
+  "frequencies": [
+    0.3071416068721036,
+    0.19840845853180689,
+    0.20802007476169676,
+    0.2864298598343928
+  ],
+  "exchangeabilities": [
+    1.0,
+    2.998830946814131,
+    1.0,
+    1.0,
+    2.998830946814131,
+    1.0
+  ],
+  "alpha": null,
+  "rf": 0.9629629629629629,
+  "rescored": -13160.652748613791,
+  "warnings": [
+    "Sequence topology search stopped: max_rounds; returning best verified tree.; Sequence topology search stopped: max_evaluations; returning best verified tree.; Alternating sequence search stopped: max_evaluations; returning best verified tree and model."
+  ],
+  "peak_mib": 135.96484375
+}

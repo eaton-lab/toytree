@@ -1,0 +1,35 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "threads": 1,
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/check_pinned.py": "18b4597cd53ddc6159ced08c5dfb207091eed865d7a600c8ae93ad8a9a2b1ac9",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/benchmark.py": "d905646f7420be38ff914e80d5cdf8867ee454c2d1b865a3da5e3546653c14af",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/check_production_boundaries.py": "40c385f660d8031fe6e0b138518fe350b9633f603c9c585e7d30f6960f70ba2c",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/quartet.py": "59dbe452c3c2878e293d35f91dc23345d480fd271c36e21ff1c493928369962c",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/pinned_benchmark.py": "8f3205a76105821bceb7f4bda00a18164d7b3e2b8a0ddf49bd725cda6ad94b84",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/reference_quartet.py": "f035e9a94785bceeb9711bf1530d08e2256c23fc0e4d40533da0d3625c9fafe0",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/check_kernels.py": "95b66fa44a430385d60987bdf5d53c797e86495d9e71cb008a445c1f86948c18",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/check.py": "cc9fba7019e9ca117207a6375d3b8e73a2876eeed373edf55a6df90a34123bcb",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/coordinate.py": "ae3721d4d246ed08e5258b95813ff5261232adccc6948d7115a21ef7ee64240c",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/pilot-candidate.py": "9322592e3e62143952ffbef6b005cfe00cdfa9f12684ffca40deb29e237d5353",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/production_benchmark.py": "e4719b9cf060388afcf6f0beaf3f898efd066459ec04cc5051836971e30766ec",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/check_boundaries.py": "e5e344fe3532f4ab23cc31ef96b3662fc976170aa62e189d5eac769dc8b91342",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/reference_screen.py": "010f4aaca0785913739ebeba1e950638e1789a2b679d806000de3bc18f370c56",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/check_production.py": "a51fe18b6b458d3a9d9e8409432187747523f529557c1c8609f6c87a6fea1831",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/scaling.py": "3a350d544131e4b8ecae63c990187225f3e8dbc91b4b2fae47f59cd22a9688e2",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/candidate.py": "7158186af0e42c07ec4d834f656b3a714aa8ef5d9d90af942b896da0fb9a0d3a",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/production_scaling.py": "2c0a6ea36d9ed5b850135efdedac9cfdadccd91b79d2317ae47b01573e1af2a7",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/screen_benchmark.py": "1a5f9550dfcfb7a06aa9656eec69177a756be5ec01de4f2359bd4bdcf87ed9c4",
+    "/home/deren/Documents/tools/toytree/validation/screen_score_reuse/reference.R": "e1589db2c36b8be12fe18279f97740921c000c740837c503dec2ecaa666e57f0",
+    "toytree/infer/src/_sequence_coordinate_numba.py": "e232f6cf9b89714740acadfae2296de149ae23368e3093804dc2131fffa6fea8",
+    "toytree/infer/src/_sequence_quartet_numba.py": "c870678c5062ca4e1a693e78aa6867da7acf3faabfffe9baa6a0ddd733efc16c",
+    "toytree/infer/src/_sequence_quartet.py": "7e497a15d8beea78434bf9afac2ab2260a6a647ea1ede11805e76df00aafd53f"
+  }
+}

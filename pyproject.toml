@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ dynamic = ["version"]
 description = "tree manipulation, plotting, and evolutionary analysis library"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
-license = { text = "GPL-3.0-only" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
 authors = [{ name = "Deren Eaton", email = "de2356@columbia.edu" }]
 keywords = [
     "phylogeny",
@@ -27,7 +28,6 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
 ]
 dependencies = [
     "numpy",
@@ -37,6 +37,7 @@ dependencies = [
     "loguru",
     "requests",
     "statsmodels",
+    "wcwidth>=0.2.13",
 ]
 
 [project.urls]
@@ -46,20 +47,29 @@ Homepage = "https://eaton-lab.org/toytree"
 toytree = "toytree.cli.main:main"
 
 [project.optional-dependencies]
+acceleration = ["numba>=0.61"]
+# Pyro 1.9.2 calls torch.jit.script at import time, unavailable in PyTorch 2.16.
+bayesian = ["pyro-ppl>=1.9", "torch>=2,<2.16"]
 dev = [
     "ruff",
     "pytest",
     "pytest-cov",
+    "packaging",
+    "pyyaml>=6",
 ]
 test = [
     "pytest",
     "pytest-cov",
+    "packaging",
+    "pyyaml>=6",
 ]
 docs = [
     "jupyter",
     "nbconvert",
     "pymdown-extensions",
-    "zensical",
+    "zensical>=0.0.57",
+    "mkdocstrings-python>=2.0,<3",
+    "pyyaml>=6",
 ]
 export = [
     "cairosvg",
@@ -71,7 +81,6 @@ external = [
 [tool.setuptools]
 include-package-data = true
 zip-safe = true
-license-files = ["LICENSE.txt"]
 
 [tool.setuptools.dynamic]
 version = { attr = "toytree.__version__" }
@@ -104,12 +113,14 @@ line-ending = "auto"
 minversion = "7.0"
 testpaths = ["tests"]
 python_files = ["test_*.py"]
-addopts = "-ra"
+# Research-only threshold experiments remain explicitly runnable with -m.
+addopts = "-ra -m 'not threshold_research'"
 filterwarnings = [
     "ignore::DeprecationWarning:jupyter_client.*",
     "ignore::DeprecationWarning:reportlab.*",
 ]
 markers = [
+    "threshold_research: archived threshold algorithms and historical experiment replay (opt in with -m threshold_research)",
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks tests requiring optional external tools/deps",
 ]

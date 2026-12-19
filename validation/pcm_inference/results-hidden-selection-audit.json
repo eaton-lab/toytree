@@ -1,0 +1,25 @@
+{
+  "checked_provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "77f69015f44c9815e1636490be26049e6e12149c964b5afe5bd7df044a8f7bf2",
+    "toytree": "3.1.0.dev1"
+  },
+  "datasets": 256,
+  "nonfinite_start_scores": 0,
+  "optimizer_starts": 2560,
+  "reference_provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "d0ddd46cd38526c350f697db7008f70085e9b155cb0643151e2abe7849fe3dc3",
+    "toytree": "3.1.0.dev1"
+  },
+  "reference_report": "results-hidden-confirmation.json",
+  "scope": "Selection replay only; no likelihood evaluations or refits.",
+  "selection_mismatches": 0,
+  "selector_sha256": "1ccd7bb8d11b771d3dc45356b55463f6bcf94ea844c140b4e77131d6c8d56e4f"
+}

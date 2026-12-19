@@ -14,3 +14,94 @@ site/
 
 # resumable statistical-validation fit caches (commit summaries only)
 validation/**/cache-v*/
+
+# Historical validation outputs (archive inventory: validation/commit_preparation/deferred-archive.json).
+# Generated validation transcripts and profiler traces.
+/validation/**/*.log
+/validation/**/*.prof
+/validation/**/*.pstats
+
+# Generated nonlinear posterior draws and per-fit diagnostics.
+/validation/pcm_inference/pgls_nonlinear/**/*.draws.npz
+/validation/pcm_inference/pgls_nonlinear/**/*.diagnostics.csv
+
+# Per-run fast-search records; a numeric final component denotes repetition.
+/validation/fast_search/**/*-after-[0-9].json
+/validation/fast_search/**/*-after--[0-9].json
+/validation/fast_search/**/*-before-[0-9].json
+/validation/fast_search/**/*-before--[0-9].json
+/validation/fast_search/**/*-blocked-[0-9].json
+/validation/fast_search/**/*-blocked--[0-9].json
+/validation/fast_search/**/*-candidate-[0-9].json
+/validation/fast_search/**/*-candidate--[0-9].json
+/validation/fast_search/**/*-fast-[0-9].json
+/validation/fast_search/**/*-fast--[0-9].json
+/validation/fast_search/**/*-original-[0-9].json
+/validation/fast_search/**/*-original--[0-9].json
+/validation/fast_search/**/*-prepared-[0-9].json
+/validation/fast_search/**/*-prepared--[0-9].json
+/validation/fast_search/**/*-standard-[0-9].json
+/validation/fast_search/**/*-standard--[0-9].json
+
+/validation/fast_search/**/*.work.json
+/validation/fast_search/**/*.phases.json
+/validation/fast_search/**/*.phases.csv
+/validation/fast_search/**/*.profile.json
+
+# Per-case external-comparison outputs.
+/validation/fast_search/**/results/hky85-*.tsv
+/validation/fast_search/**/results/gtr-*.tsv
+/validation/fast_search/**/results/distance_start-*.tsv
+/validation/fast_search/**/results/distant_start-*.tsv
+/validation/fast_search/**/results/misspecified-*.tsv
+/validation/fast_search/**/results/short_missing-*.tsv
+/validation/fast_search/**/results/empirical-*.tsv
+
+# Historical compiled-likelihood per-run outputs.
+/validation/compiled_likelihood/**/*-reference-[0-9].json
+/validation/compiled_likelihood/**/*-batch-[0-9].json
+/validation/compiled_likelihood/**/*-combined-[0-9].json
+
+/validation/fast_search/**/*-phangorn-[0-9].tsv
+/validation/fast_search/**/*-phangorn--[0-9].tsv
+
+# Exact reviewed historical outputs; no blanket JSON/TSV/ZIP ignores.
+/validation/adaptive_pruning_scale/scaling.json
+/validation/batched_profile/scaling.json
+/validation/compiled_likelihood/pilot/buffer-contract/results/kernels.json
+/validation/compiled_likelihood/pilot/results/kernels.json
+/validation/fast_search/curvature_scale/check_and_time.json
+/validation/fast_search/hky_index_mapping/confirmation/hky85-500-29.tsv
+/validation/fast_search/lbfgs_history/benchmark.json
+/validation/fast_search/local_point_comparison/inprocess-4/original--1.json
+/validation/fast_search/local_point_comparison/inprocess-4/original-0.json
+/validation/fast_search/local_point_comparison/inprocess-4/original-1.json
+/validation/fast_search/local_point_comparison/inprocess-4/original-2.json
+/validation/fast_search/local_point_comparison/inprocess-4/original-3.json
+/validation/fast_search/local_point_comparison/inprocess-4/original-4.json
+/validation/fast_search/model_coordinate_scale/benchmark.json
+/validation/gamma_profiles/benchmark.jsonl
+/validation/gamma_site_rates/benchmark.jsonl
+/validation/joint_conditioning/benchmark.json
+/validation/joint_conditioning/scaling.json
+/validation/joint_schedule/quality.json
+/validation/pcm_inference/pgls_extensions/results-estimated_effect.json
+/validation/pcm_inference/pgls_extensions/results-fixed_effect-expanded.json
+/validation/pcm_inference/pgls_extensions/results-fixed_effect.json
+/validation/pcm_inference/pgls_extensions/results-fixed_null-expanded.json
+/validation/pcm_inference/pgls_extensions/results-fixed_null.json
+/validation/pcm_inference/pgls_nonlinear/tutorial-initial-comparisons.txt
+/validation/pcm_inference/results-pgls-study.json
+/validation/reverse_contraction/scaling.json
+/validation/reversible_parameters/benchmark.jsonl
+/validation/sequence_comparison/benchmark.jsonl
+/validation/sequence_gradients/benchmark.jsonl
+/validation/sequence_gradients/preliminary_small_joint.jsonl
+/validation/sequence_parameters/benchmark.jsonl
+/validation/sequence_search/benchmark.jsonl
+/validation/site_rates/benchmark.jsonl
+
+# Keep the paused final-pass study visible and preserve future curated evidence.
+!/validation/fast_search/final_pass/**
+!/validation/**/fixtures/**
+!/validation/**/references/**

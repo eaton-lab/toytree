@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "seed": 2026101301,
+  "status": "experimental; gates evaluated separately",
+  "frequentist": {
+    "alpha": 0.05,
+    "acceptable_rejection_range": [0.025, 0.075],
+    "confidence": 0.95,
+    "pilot": {"datasets": 100, "bootstrap": 199},
+    "confirmation": {"datasets": 1000, "bootstrap": 999},
+    "scenarios": {
+      "linear_vs_shared_step": {"truth": "linear", "null": "linear", "alternative": "step_shared"},
+      "linear_vs_sigmoid": {"truth": "linear", "null": "linear", "alternative": "sigmoid_shared"},
+      "shared_vs_separate_step": {"truth": "step", "null": "step_shared", "alternative": "step_separate"},
+      "shared_vs_separate_sigmoid": {"truth": "sigmoid", "null": "sigmoid_shared", "alternative": "sigmoid_separate"},
+      "sigmoid_vs_step": {"truth": "sigmoid", "null": "sigmoid_shared", "alternative": "step_shared"}
+    },
+    "ntips": 40,
+    "lambda_fit": 0.7,
+    "cutoff_bounds": [-2, 2],
+    "width_bounds": [0.05, 4]
+  },
+  "bayesian": {
+    "datasets_per_family": 200,
+    "families": ["linear", "step_shared", "step_separate", "sigmoid_shared", "sigmoid_separate"],
+    "chains": 4,
+    "warmup": 1000,
+    "samples": 2000,
+    "extension_samples": [4000, 8000],
+    "rhat_max": 1.01,
+    "ess_min": 400,
+    "cutoff_bounds": [-2, 2],
+    "simultaneous_rank_alpha": 0.05,
+    "rank_draws": 50
+  },
+  "examples": {
+    "shared_step": {"seed": 91031, "mechanism": "threshold", "cutoffs": [0.2, 0.2], "expression_noise": 0.7},
+    "separate_step": {"seed": 91032, "mechanism": "threshold", "cutoffs": [-0.5, 0.6], "expression_noise": 0.7},
+    "gradual": {"seed": 91033, "mechanism": "sigmoid", "cutoffs": [0.2, 0.2], "widths": [1.8, 2.2], "expression_noise": 0.7},
+    "steep": {"seed": 91034, "mechanism": "sigmoid", "cutoffs": [0.2, 0.2], "widths": [0.08, 0.12], "expression_noise": 0.7},
+    "linear": {"seed": 91035, "mechanism": "reciprocal", "expression_noise": 0.7}
+  },
+  "sensitivity_axes": {
+    "ntips": [20, 40, 80], "replicates": [2, 3, 6], "lambda": [0, 0.7, 1],
+    "response_correlation": [0, 0.6, 0.95], "jump_ratio": [0.2, 1, 3],
+    "pooling": [0, 0.35, 0.7], "missing_fraction": [0, 0.2, 0.5],
+    "predictor_sampling": ["Gaussian", "near_cutoff", "one_clade", "shifted_process"],
+    "ascertainment": ["unselected", "outcome_enriched_separate_sensitivity"]
+  },
+  "release_gates": ["independent_numerical_agreement", "sampler_SBC", "frequentist_calibration", "recovery_and_biological_discrimination"],
+  "policy": "Record every attempted dataset and failure. Do not discard failed fits, choose seeds by significance, force predictive winners, or interpret failed shared-cutoff rejection as equivalence. Smoke runs cannot pass calibration gates."
+}

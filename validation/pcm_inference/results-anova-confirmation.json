@@ -1,0 +1,432 @@
+{
+  "config": {
+    "mode": "confirmation",
+    "ntips": 64,
+    "repetitions": 64,
+    "seed": 20260912,
+    "suites": [
+      "anova"
+    ]
+  },
+  "failed_tasks": [],
+  "git_commit": "39f726d061ee9bfc4da5427989746981cdee5c7f",
+  "kind": "empirical diagnostics; not exact correctness gates",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "3f325aae68d0878a503abf7e005e43297be58efa6c328aaba4d133fe426dfb87",
+    "toytree": "3.1.0.dev1"
+  },
+  "summaries": {
+    "anova/bootstrap_effect": {
+      "bootstrap_failed_total": 0,
+      "bootstrap_failure_messages": [],
+      "boundary_fraction": 0.453125,
+      "calibration": {
+        "all": {
+          "interval_95": [
+            0.9159896735656419,
+            0.9996044874858036
+          ],
+          "n": 64,
+          "n_available": 64,
+          "rejected": 63,
+          "rejection_fraction": 0.984375,
+          "unavailable": 0
+        },
+        "clade_associated": {
+          "interval_95": [
+            0.8378290058184796,
+            0.999209131402025
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 31,
+          "rejection_fraction": 0.96875,
+          "unavailable": 0
+        },
+        "dispersed": {
+          "interval_95": [
+            0.8911188393205571,
+            1.0
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 32,
+          "rejection_fraction": 1.0,
+          "unavailable": 0
+        }
+      },
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "pvalue": {
+          "median": 0.002,
+          "n_finite": 64
+        }
+      },
+      "seconds_total": 378.6148794228211
+    },
+    "anova/bootstrap_null": {
+      "bootstrap_failed_total": 0,
+      "bootstrap_failure_messages": [],
+      "boundary_fraction": 0.453125,
+      "calibration": {
+        "all": {
+          "interval_95": [
+            0.00039551251419647375,
+            0.08401032643435814
+          ],
+          "n": 64,
+          "n_available": 64,
+          "rejected": 1,
+          "rejection_fraction": 0.015625,
+          "unavailable": 0
+        },
+        "clade_associated": {
+          "interval_95": [
+            0.0007908685979749541,
+            0.16217099418152042
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 1,
+          "rejection_fraction": 0.03125,
+          "unavailable": 0
+        },
+        "dispersed": {
+          "interval_95": [
+            0.0,
+            0.10888116067944287
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 0,
+          "rejection_fraction": 0.0,
+          "unavailable": 0
+        }
+      },
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "pvalue": {
+          "median": 0.423,
+          "n_finite": 64
+        }
+      },
+      "seconds_total": 441.4607502473518
+    },
+    "anova/error_effect": {
+      "bootstrap_failed_total": 0,
+      "bootstrap_failure_messages": [],
+      "boundary_fraction": 0.8125,
+      "calibration": {
+        "all": {
+          "interval_95": [
+            0.8690642627585972,
+            0.9902269250455445
+          ],
+          "n": 64,
+          "n_available": 64,
+          "rejected": 61,
+          "rejection_fraction": 0.953125,
+          "unavailable": 0
+        },
+        "clade_associated": {
+          "interval_95": [
+            0.7497730493161467,
+            0.9802328198266976
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 29,
+          "rejection_fraction": 0.90625,
+          "unavailable": 0
+        },
+        "dispersed": {
+          "interval_95": [
+            0.8911188393205571,
+            1.0
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 32,
+          "rejection_fraction": 1.0,
+          "unavailable": 0
+        }
+      },
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "pvalue": {
+          "median": 0.002,
+          "n_finite": 64
+        }
+      },
+      "seconds_total": 15575.465719250962
+    },
+    "anova/error_null": {
+      "bootstrap_failed_total": 0,
+      "bootstrap_failure_messages": [],
+      "boundary_fraction": 0.65625,
+      "calibration": {
+        "all": {
+          "interval_95": [
+            0.0,
+            0.05600908938663658
+          ],
+          "n": 64,
+          "n_available": 64,
+          "rejected": 0,
+          "rejection_fraction": 0.0,
+          "unavailable": 0
+        },
+        "clade_associated": {
+          "interval_95": [
+            0.0,
+            0.10888116067944287
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 0,
+          "rejection_fraction": 0.0,
+          "unavailable": 0
+        },
+        "dispersed": {
+          "interval_95": [
+            0.0,
+            0.10888116067944287
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 0,
+          "rejection_fraction": 0.0,
+          "unavailable": 0
+        }
+      },
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "pvalue": {
+          "median": 0.475,
+          "n_finite": 64
+        }
+      },
+      "seconds_total": 15541.364919076674
+    },
+    "anova/estimated_effect": {
+      "bootstrap_failed_total": 0,
+      "bootstrap_failure_messages": [],
+      "boundary_fraction": 0.6875,
+      "calibration": {
+        "all": {
+          "interval_95": [
+            0.9159896735656419,
+            0.9996044874858036
+          ],
+          "n": 64,
+          "n_available": 64,
+          "rejected": 63,
+          "rejection_fraction": 0.984375,
+          "unavailable": 0
+        },
+        "clade_associated": {
+          "interval_95": [
+            0.8378290058184796,
+            0.999209131402025
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 31,
+          "rejection_fraction": 0.96875,
+          "unavailable": 0
+        },
+        "dispersed": {
+          "interval_95": [
+            0.8911188393205571,
+            1.0
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 32,
+          "rejection_fraction": 1.0,
+          "unavailable": 0
+        }
+      },
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "pvalue": {
+          "median": 0.002,
+          "n_finite": 64
+        }
+      },
+      "seconds_total": 11056.095366647001
+    },
+    "anova/estimated_null": {
+      "bootstrap_failed_total": 0,
+      "bootstrap_failure_messages": [],
+      "boundary_fraction": 0.75,
+      "calibration": {
+        "all": {
+          "interval_95": [
+            0.00039551251419647375,
+            0.08401032643435814
+          ],
+          "n": 64,
+          "n_available": 64,
+          "rejected": 1,
+          "rejection_fraction": 0.015625,
+          "unavailable": 0
+        },
+        "clade_associated": {
+          "interval_95": [
+            0.0,
+            0.10888116067944287
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 0,
+          "rejection_fraction": 0.0,
+          "unavailable": 0
+        },
+        "dispersed": {
+          "interval_95": [
+            0.0007908685979749541,
+            0.16217099418152042
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 1,
+          "rejection_fraction": 0.03125,
+          "unavailable": 0
+        }
+      },
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "pvalue": {
+          "median": 0.512,
+          "n_finite": 64
+        }
+      },
+      "seconds_total": 11112.959183199331
+    },
+    "anova/fixed_effect": {
+      "bootstrap_failed_total": 0,
+      "bootstrap_failure_messages": [],
+      "boundary_fraction": 0.453125,
+      "calibration": {
+        "all": {
+          "interval_95": [
+            0.8476365265773033,
+            0.9827099726189449
+          ],
+          "n": 64,
+          "n_available": 64,
+          "rejected": 60,
+          "rejection_fraction": 0.9375,
+          "unavailable": 0
+        },
+        "clade_associated": {
+          "interval_95": [
+            0.7919305701049926,
+            0.9923392636535437
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 30,
+          "rejection_fraction": 0.9375,
+          "unavailable": 0
+        },
+        "dispersed": {
+          "interval_95": [
+            0.7919305701049926,
+            0.9923392636535437
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 30,
+          "rejection_fraction": 0.9375,
+          "unavailable": 0
+        }
+      },
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "pvalue": {
+          "median": 1.9456740590643232e-05,
+          "n_finite": 64
+        }
+      },
+      "seconds_total": 6.028822163352743
+    },
+    "anova/fixed_null": {
+      "bootstrap_failed_total": 0,
+      "bootstrap_failure_messages": [],
+      "boundary_fraction": 0.453125,
+      "calibration": {
+        "all": {
+          "interval_95": [
+            0.0097730749544555,
+            0.13093573724140273
+          ],
+          "n": 64,
+          "n_available": 64,
+          "rejected": 3,
+          "rejection_fraction": 0.046875,
+          "unavailable": 0
+        },
+        "clade_associated": {
+          "interval_95": [
+            0.0007908685979749541,
+            0.16217099418152042
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 1,
+          "rejection_fraction": 0.03125,
+          "unavailable": 0
+        },
+        "dispersed": {
+          "interval_95": [
+            0.007660736346456222,
+            0.20806942989500746
+          ],
+          "n": 32,
+          "n_available": 32,
+          "rejected": 2,
+          "rejection_fraction": 0.0625,
+          "unavailable": 0
+        }
+      },
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "pvalue": {
+          "median": 0.5187334603563808,
+          "n_finite": 64
+        }
+      },
+      "seconds_total": 16.10445689642802
+    }
+  }
+}

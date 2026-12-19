@@ -1,0 +1,44 @@
+{
+  "design": "unittree seed=42; cyclic tip states; permutation seed=12; one timing per case",
+  "git_commit": "712c2f307f8c245a73a76b77e67d670f2ed994bf",
+  "limitations": "Local workload measurement; no statistical or cross-language performance claim.",
+  "measurements": [
+    {
+      "npermutations": 10000,
+      "nstates": 2,
+      "ntips": 100,
+      "observed_score": 50.0,
+      "seconds": 0.1966483739670366
+    },
+    {
+      "npermutations": 10000,
+      "nstates": 4,
+      "ntips": 100,
+      "observed_score": 75.0,
+      "seconds": 0.1984608129132539
+    },
+    {
+      "npermutations": 10000,
+      "nstates": 2,
+      "ntips": 500,
+      "observed_score": 250.0,
+      "seconds": 0.9067495460622013
+    },
+    {
+      "npermutations": 10000,
+      "nstates": 4,
+      "ntips": 500,
+      "observed_score": 375.0,
+      "seconds": 0.9200986670330167
+    }
+  ],
+  "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "ebf25fc6088c344b824ed62ca8797b92a085a7e70286c3eb012bccab8c93beda",
+    "toytree": "3.1.0.dev1"
+  }
+}

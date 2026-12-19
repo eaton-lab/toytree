@@ -1,0 +1,4275 @@
+{
+  "purpose": "Selected teaching example; not a recovery or calibration study",
+  "selected_case": "contrast-256-804",
+  "provenance": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "pandas": "2.2.2",
+    "source_sha256": {
+      "toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py": "c6dd46b42cab2e61b5f870371c7d0e757828092322fc0565f811dee0ff3dbe42",
+      "toytree/pcm/src/traits/_ctmc_fit.py": "4639e4f12536d4463fb0999985e4ad2f3df83c621c2e3770316c2379a741bf5b",
+      "toytree/pcm/src/traits/_ctmc_pruning.py": "d23925c6948b33d6566499af1b36d29558c79da33d80475cc54bd39b3bc7374b",
+      "toytree/pcm/src/sim/sim_discrete_hidden.py": "33449856652e2cb6c5a9544e90851b1435605577455200a3c8e33eeb32009222",
+      "validation/pcm_inference/hidden_tutorial_audit.py": "93e5ac53119dbfcb2071963cd11b9e5817038b273b9d126f0ac8fe896568728e"
+    }
+  },
+  "screening": [
+    {
+      "case": "birth-death-128-402",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 128,
+        "height": 5,
+        "tree_seed": 401,
+        "observed_rates": [
+          0.03,
+          1.0
+        ],
+        "hidden_rate": 0.08,
+        "trait_seed": 402
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 402,
+      "seconds": 23.828145265579224,
+      "delta_aic_er_minus_hidden": 2.660561292603745,
+      "converged": true,
+      "boundary": true,
+      "rates": [
+        1.2348804946171785,
+        3.8390833538003256e-09
+      ],
+      "switch": 0.2880569098152698,
+      "hidden_brier": 0.1274469166054295,
+      "er_brier": 0.13434004830117668,
+      "hidden_error": 0.1732283464566929,
+      "er_error": 0.14960629921259844,
+      "starts": [
+        -59.439162090662705,
+        -59.43916204800068,
+        -59.439170414837236,
+        -59.43916175545819,
+        -59.439163170800235,
+        -59.43916199975185,
+        -59.43916117995684,
+        -59.43916343665136,
+        -59.43916256379581,
+        -59.439162421316375
+      ]
+    },
+    {
+      "case": "birth-death-128-403",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 128,
+        "height": 5,
+        "tree_seed": 401,
+        "observed_rates": [
+          0.03,
+          1.0
+        ],
+        "hidden_rate": 0.08,
+        "trait_seed": 403
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 403,
+      "seconds": 23.76587200164795,
+      "delta_aic_er_minus_hidden": 7.3183922144723965,
+      "converged": true,
+      "boundary": true,
+      "rates": [
+        3.8390833538003256e-09,
+        2.2562942946365716
+      ],
+      "switch": 0.14573990111313506,
+      "hidden_brier": 0.053357508291613245,
+      "er_brier": 0.06313199641548647,
+      "hidden_error": 0.10236220472440945,
+      "er_error": 0.10236220472440945,
+      "starts": [
+        -47.48240094843862,
+        -47.48240359540967,
+        -47.482406117450175,
+        -47.482401507262246,
+        -47.482400884209305,
+        -47.482482033922324,
+        -47.4824052694817,
+        -47.482405152084056,
+        -47.48240318710738,
+        -47.48240242889313
+      ]
+    },
+    {
+      "case": "birth-death-128-404",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 128,
+        "height": 5,
+        "tree_seed": 401,
+        "observed_rates": [
+          0.03,
+          1.0
+        ],
+        "hidden_rate": 0.08,
+        "trait_seed": 404
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 404,
+      "seconds": 18.144817352294922,
+      "delta_aic_er_minus_hidden": -4.00000000001512,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.6620214942363974,
+        0.6620203080871341
+      ],
+      "switch": 0.3297732323031814,
+      "hidden_brier": 0.14391620413293518,
+      "er_brier": 0.14391620858770554,
+      "hidden_error": 0.25984251968503935,
+      "er_error": 0.25984251968503935,
+      "starts": [
+        -67.86710169489353,
+        -67.86710170534857,
+        -68.56107611582556,
+        -67.867101719125,
+        -67.86710169498134,
+        -67.86710179531927,
+        -67.86712899559204,
+        -67.86710170926087,
+        -67.86710170401469,
+        -67.86710169489453
+      ]
+    },
+    {
+      "case": "birth-death-128-405",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 128,
+        "height": 5,
+        "tree_seed": 401,
+        "observed_rates": [
+          0.03,
+          1.0
+        ],
+        "hidden_rate": 0.08,
+        "trait_seed": 405
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 405,
+      "seconds": 28.66817593574524,
+      "delta_aic_er_minus_hidden": -2.2669337767022455,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        1.5050222249553393e-08,
+        4.841756029469429
+      ],
+      "switch": 0.9153888795362203,
+      "hidden_brier": 0.14362972128971388,
+      "er_brier": 0.15258265876840196,
+      "hidden_error": 0.29133858267716534,
+      "er_error": 0.2755905511811024,
+      "starts": [
+        -78.24933414948309,
+        -78.2493311848042,
+        -79.90991993563617,
+        -88.72254544359586,
+        -78.35142180014992,
+        -78.24933447036474,
+        -78.24933289019482,
+        -78.2493298651669,
+        -78.24958649278983,
+        -78.24933095144252
+      ]
+    },
+    {
+      "case": "balanced-128-502",
+      "configuration": {
+        "kind": "balanced",
+        "ntips": 128,
+        "height": 5,
+        "tree_seed": null,
+        "observed_rates": [
+          0.08,
+          0.8
+        ],
+        "hidden_rate": 0.08,
+        "trait_seed": 502
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 502,
+      "seconds": 4.719427585601807,
+      "delta_aic_er_minus_hidden": -3.851244612974142,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.05182226213404464,
+        0.33522555912355645
+      ],
+      "switch": 0.3508123299804924,
+      "hidden_brier": 0.055482416095732144,
+      "er_brier": 0.057339717774094696,
+      "hidden_error": 0.07086614173228346,
+      "er_error": 0.07086614173228346,
+      "starts": [
+        -68.70194366288911,
+        -68.70203323448133,
+        -68.68861156417658,
+        -68.76291783539394,
+        -68.68861158903962,
+        -68.76298891433525,
+        -68.68861156438409,
+        -68.68861183007012,
+        -68.6886115660092,
+        -68.68861156765799
+      ]
+    },
+    {
+      "case": "balanced-128-503",
+      "configuration": {
+        "kind": "balanced",
+        "ntips": 128,
+        "height": 5,
+        "tree_seed": null,
+        "observed_rates": [
+          0.08,
+          0.8
+        ],
+        "hidden_rate": 0.08,
+        "trait_seed": 503
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 503,
+      "seconds": 4.303847312927246,
+      "delta_aic_er_minus_hidden": -4.000000000943828,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.3012977223375081,
+        0.3012877127096394
+      ],
+      "switch": 0.3447478467688146,
+      "hidden_brier": 0.21573025944861754,
+      "er_brier": 0.2157300371841357,
+      "hidden_error": 0.3543307086614173,
+      "er_error": 0.3543307086614173,
+      "starts": [
+        -80.77870304585254,
+        -80.77872655146189,
+        -81.48497664252083,
+        -88.72283911156639,
+        -80.77870502957855,
+        -80.77870309240117,
+        -80.77871476410364,
+        -80.77875312064329,
+        -80.77871822089669,
+        -80.77870342396454
+      ]
+    },
+    {
+      "case": "balanced-128-504",
+      "configuration": {
+        "kind": "balanced",
+        "ntips": 128,
+        "height": 5,
+        "tree_seed": null,
+        "observed_rates": [
+          0.08,
+          0.8
+        ],
+        "hidden_rate": 0.08,
+        "trait_seed": 504
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 504,
+      "seconds": 5.10033392906189,
+      "delta_aic_er_minus_hidden": -4.000000000024656,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.13602346471284552,
+        0.13602318748781744
+      ],
+      "switch": 0.034535401960231076,
+      "hidden_brier": 0.04816905117674666,
+      "er_brier": 0.04816905084844661,
+      "hidden_error": 0.11023622047244094,
+      "er_error": 0.11023622047244094,
+      "starts": [
+        -62.718918090415706,
+        -62.71888703563867,
+        -62.718871262641585,
+        -62.71890011513819,
+        -63.412022914671105,
+        -62.718874147112565,
+        -63.41203951608069,
+        -63.412018476691074,
+        -62.7188847505765,
+        -63.41203574645347
+      ]
+    },
+    {
+      "case": "balanced-128-505",
+      "configuration": {
+        "kind": "balanced",
+        "ntips": 128,
+        "height": 5,
+        "tree_seed": null,
+        "observed_rates": [
+          0.08,
+          0.8
+        ],
+        "hidden_rate": 0.08,
+        "trait_seed": 505
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 505,
+      "seconds": 5.678664445877075,
+      "delta_aic_er_minus_hidden": -3.9593108803045425,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        1.2860844675679196e-05,
+        0.3668233646843537
+      ],
+      "switch": 1.5327878791207443,
+      "hidden_brier": 0.1436386569170809,
+      "er_brier": 0.14537378134374476,
+      "hidden_error": 0.2047244094488189,
+      "er_error": 0.2047244094488189,
+      "starts": [
+        -69.85730382752632,
+        -69.29181064990635,
+        -69.29181064971239,
+        -69.27146608985628,
+        -69.98495786528126,
+        -69.29180240755625,
+        -69.27147022919436,
+        -69.98495874978943,
+        -69.27147080405821,
+        -69.9849678461595
+      ]
+    },
+    {
+      "case": "balanced-256-602",
+      "configuration": {
+        "kind": "balanced",
+        "ntips": 256,
+        "height": 4,
+        "tree_seed": null,
+        "observed_rates": [
+          0.1,
+          1.5
+        ],
+        "hidden_rate": 0.1,
+        "trait_seed": 602
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 602,
+      "seconds": 8.135688304901123,
+      "delta_aic_er_minus_hidden": -3.3808930870052336,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.9459939572973506,
+        0.17787845932788765
+      ],
+      "switch": 0.36177507594421004,
+      "hidden_brier": 0.229453674481057,
+      "er_brier": 0.24029598501240793,
+      "hidden_error": 0.36470588235294116,
+      "er_error": 0.3607843137254902,
+      "starts": [
+        -162.47909124373246,
+        -162.58278432206262,
+        -163.47536110600475,
+        -177.4456782225662,
+        -162.47909123348106,
+        -162.47909123540884,
+        -162.47909123257986,
+        -162.47909123347313,
+        -162.78862827718876,
+        -162.5822167154795
+      ]
+    },
+    {
+      "case": "balanced-256-603",
+      "configuration": {
+        "kind": "balanced",
+        "ntips": 256,
+        "height": 4,
+        "tree_seed": null,
+        "observed_rates": [
+          0.1,
+          1.5
+        ],
+        "hidden_rate": 0.1,
+        "trait_seed": 603
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 603,
+      "seconds": 7.684075117111206,
+      "delta_aic_er_minus_hidden": -3.449686237284652,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.05655242026593151,
+        0.28469358635462705
+      ],
+      "switch": 0.324579960321981,
+      "hidden_brier": 0.033843180022478464,
+      "er_brier": 0.03325817448913577,
+      "hidden_error": 0.027450980392156862,
+      "er_error": 0.027450980392156862,
+      "starts": [
+        -115.06535157277678,
+        -115.21850673170309,
+        -115.34050845430525,
+        -115.34058669240952,
+        -116.0336579936293,
+        -115.34053605374248,
+        -115.73640577971746,
+        -116.03373027306215,
+        -115.34062277702725,
+        -116.03367693697656
+      ]
+    },
+    {
+      "case": "balanced-256-604",
+      "configuration": {
+        "kind": "balanced",
+        "ntips": 256,
+        "height": 4,
+        "tree_seed": null,
+        "observed_rates": [
+          0.1,
+          1.5
+        ],
+        "hidden_rate": 0.1,
+        "trait_seed": 604
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 604,
+      "seconds": 10.019194602966309,
+      "delta_aic_er_minus_hidden": -3.271220827440743,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.02750696996223398,
+        0.4291989825465054
+      ],
+      "switch": 0.5168654722600724,
+      "hidden_brier": 0.07548571263066531,
+      "er_brier": 0.07620614840960803,
+      "hidden_error": 0.09411764705882353,
+      "er_error": 0.09019607843137255,
+      "starts": [
+        -125.33644809657282,
+        -124.28738336284093,
+        -124.64323352689499,
+        -124.64309564633002,
+        -124.81888484463377,
+        -124.27884393731622,
+        -124.27884396741443,
+        -124.81928411608813,
+        -124.27884412077574,
+        -124.81871063936822
+      ]
+    },
+    {
+      "case": "balanced-256-605",
+      "configuration": {
+        "kind": "balanced",
+        "ntips": 256,
+        "height": 4,
+        "tree_seed": null,
+        "observed_rates": [
+          0.1,
+          1.5
+        ],
+        "hidden_rate": 0.1,
+        "trait_seed": 605
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 605,
+      "seconds": 8.674935579299927,
+      "delta_aic_er_minus_hidden": 0.4913729743905151,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.12259579945312472,
+        0.77647809289235
+      ],
+      "switch": 0.06940158496110825,
+      "hidden_brier": 0.10176606803822436,
+      "er_brier": 0.11078011354036373,
+      "hidden_error": 0.1411764705882353,
+      "er_error": 0.14901960784313725,
+      "starts": [
+        -131.817212871426,
+        -133.21803855978928,
+        -131.81721287079293,
+        -134.06281912675558,
+        -131.81721288282097,
+        -131.81721287107044,
+        -131.81721287285544,
+        -131.81721287065312,
+        -134.06271059393703,
+        -131.81721287512698
+      ]
+    },
+    {
+      "case": "birth-death-256-702",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 8,
+        "tree_seed": 701,
+        "observed_rates": [
+          0.08,
+          1.2
+        ],
+        "hidden_rate": 0.06,
+        "trait_seed": 702
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 702,
+      "seconds": 46.019890785217285,
+      "delta_aic_er_minus_hidden": 1.1089956793072986,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.0766585043653748,
+        1.8330188046558458
+      ],
+      "switch": 0.030304089247231096,
+      "hidden_brier": 0.01984759545425195,
+      "er_brier": 0.022063654638887712,
+      "hidden_error": 0.03529411764705882,
+      "er_error": 0.03529411764705882,
+      "starts": [
+        -89.95799758572193,
+        -89.95799965409311,
+        -91.13995196367384,
+        -89.95799894380305,
+        -88.58545412402167,
+        -89.95800450685635,
+        -91.83333557169294,
+        -88.58545412428504,
+        -89.95799659548436,
+        -88.58545412401938
+      ]
+    },
+    {
+      "case": "birth-death-256-703",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 8,
+        "tree_seed": 701,
+        "observed_rates": [
+          0.08,
+          1.2
+        ],
+        "hidden_rate": 0.06,
+        "trait_seed": 703
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 703,
+      "seconds": 69.24963402748108,
+      "delta_aic_er_minus_hidden": -3.3898929121953643,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        0.5266236639859103,
+        2.6179855617434806
+      ],
+      "switch": 0.28759243936373285,
+      "hidden_brier": 0.18384222244081355,
+      "er_brier": 0.18862944933466813,
+      "hidden_error": 0.3176470588235294,
+      "er_error": 0.32941176470588235,
+      "starts": [
+        -162.1118228272272,
+        -162.15355999338675,
+        -162.78395807061952,
+        -177.44567822366585,
+        -162.81136388822244,
+        -162.1535599058142,
+        -162.15355721943365,
+        -162.15355832460716,
+        -162.15355444965434,
+        -162.11182282733262
+      ]
+    },
+    {
+      "case": "birth-death-256-704",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 8,
+        "tree_seed": 701,
+        "observed_rates": [
+          0.08,
+          1.2
+        ],
+        "hidden_rate": 0.06,
+        "trait_seed": 704
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 704,
+      "seconds": 51.86058855056763,
+      "delta_aic_er_minus_hidden": -4.000000000090438,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        1.1285409129047894,
+        1.1285295470018588
+      ],
+      "switch": 0.3212179420306213,
+      "hidden_brier": 0.17738581693894648,
+      "er_brier": 0.17738581022089306,
+      "hidden_error": 0.3137254901960784,
+      "er_error": 0.3137254901960784,
+      "starts": [
+        -161.5295415688074,
+        -161.52954156918858,
+        -162.22300473521145,
+        -177.44567822258813,
+        -161.52954156882635,
+        -161.5295465974523,
+        -161.52955286393302,
+        -161.5295469543365,
+        -161.5295416034766,
+        -161.5295416061782
+      ]
+    },
+    {
+      "case": "birth-death-256-705",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 8,
+        "tree_seed": 701,
+        "observed_rates": [
+          0.08,
+          1.2
+        ],
+        "hidden_rate": 0.06,
+        "trait_seed": 705
+      },
+      "nstarts": 10,
+      "optimizer_seed": 406,
+      "seed": 705,
+      "seconds": 43.63869047164917,
+      "delta_aic_er_minus_hidden": 7.7744064607636005,
+      "converged": true,
+      "boundary": false,
+      "rates": [
+        1.0576729714558533,
+        1.5337510539614096e-08
+      ],
+      "switch": 0.15455965451334133,
+      "hidden_brier": 0.14383054015255312,
+      "er_brier": 0.15832186167092221,
+      "hidden_error": 0.23921568627450981,
+      "er_error": 0.23529411764705882,
+      "starts": [
+        -138.30242031633392,
+        -138.3024193046078,
+        -144.88299064425385,
+        -144.18950629579533,
+        -138.30242092452485,
+        -138.3024180781961,
+        -138.3024268628027,
+        -138.30242550943933,
+        -144.18961306857844,
+        -138.30242453611493
+      ]
+    },
+    {
+      "case": "contrast-256-803",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 803
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 32.20088069498888,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -117.16497905710891,
+      "ordinary_log_likelihood": -121.29613335170818,
+      "delta_aic_er_minus_hidden": 4.26230858919854,
+      "observed_rates": [
+        0.07431121482649784,
+        2.4450983158663666
+      ],
+      "hidden_switch": 0.12362200371235132,
+      "hidden_brier": 0.07239483973802155,
+      "er_brier": 0.09371739697645155,
+      "hidden_error": 0.10588235294117647,
+      "er_error": 0.12156862745098039,
+      "regime_brier": 0.10115913298587846,
+      "root_observed": [
+        0.41924992026425234,
+        0.5807500797357469
+      ],
+      "root_hidden": [
+        0.5504711278337703,
+        0.449528872166229
+      ],
+      "qmatrix": [
+        [
+          -0.19793321853884915,
+          0.12362200371235132,
+          0.07431121482649784,
+          0.0
+        ],
+        [
+          0.12362200371235132,
+          -2.568720319578718,
+          0.0,
+          2.4450983158663666
+        ],
+        [
+          0.07431121482649784,
+          0.0,
+          -0.19793321853884915,
+          0.12362200371235132
+        ],
+        [
+          0.0,
+          2.4450983158663666,
+          0.12362200371235132,
+          -2.568720319578718
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -2.090542544062731,
+            -2.5994788365092143,
+            0.8940898230066449
+          ],
+          "log_likelihood": -117.16497905751767,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 16,
+          "nfev": 93
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -2.0905221242857714,
+            -2.5994909794434724,
+            0.8940730755390384
+          ],
+          "log_likelihood": -117.16497905733509,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 19,
+          "nfev": 109
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -2.090528242029805,
+            -2.5994933831289377,
+            0.8940759682347529
+          ],
+          "log_likelihood": -117.16497905721003,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 69
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            2.989726759011807,
+            -1.9949363393272226,
+            -1.1617971861358467
+          ],
+          "log_likelihood": -121.29563292477054,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 5,
+          "nfev": 29
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -2.0905267262401477,
+            -2.5994933988573306,
+            0.8940853331066843
+          ],
+          "log_likelihood": -117.16497905710891,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 14,
+          "nfev": 89
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            -2.090533119833028,
+            -2.599487765819455,
+            0.8940797781559037
+          ],
+          "log_likelihood": -117.16497905719392,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 28,
+          "nfev": 193
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-805",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 805
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 40.642228153999895,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -159.2599857816566,
+      "ordinary_log_likelihood": -161.68608431373872,
+      "delta_aic_er_minus_hidden": 0.8521970641642156,
+      "observed_rates": [
+        0.009702839259124144,
+        1.7218797151983753
+      ],
+      "hidden_switch": 0.05065866397962037,
+      "hidden_brier": 0.16692159141064006,
+      "er_brier": 0.18406548181473645,
+      "hidden_error": 0.23921568627450981,
+      "er_error": 0.25098039215686274,
+      "regime_brier": 0.3316123751994891,
+      "root_observed": [
+        0.5843157148885858,
+        0.4156842851114181
+      ],
+      "root_hidden": [
+        0.2322591953369062,
+        0.7677408046630977
+      ],
+      "qmatrix": [
+        [
+          -0.060361503238744514,
+          0.05065866397962037,
+          0.009702839259124144,
+          0.0
+        ],
+        [
+          0.05065866397962037,
+          -1.7725383791779956,
+          0.0,
+          1.7218797151983753
+        ],
+        [
+          0.009702839259124144,
+          0.0,
+          -0.060361503238744514,
+          0.05065866397962037
+        ],
+        [
+          0.0,
+          1.7218797151983753,
+          0.05065866397962037,
+          -1.7725383791779956
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -1.2174924521744368,
+            -0.9631950155888516,
+            1.244381177056105
+          ],
+          "log_likelihood": -161.00083353557397,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "nit": 8,
+          "nfev": 45
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -1.217486054845881,
+            -0.9632010976532088,
+            1.2443751230170599
+          ],
+          "log_likelihood": -161.00083353564563,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 17,
+          "nfev": 101
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -1.003206096299877,
+            -1.3487717407461477,
+            10.743135590024757
+          ],
+          "log_likelihood": -164.34561465566452,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 8,
+          "nfev": 61
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            3.014432855297922,
+            10.634751823664654,
+            10.743953347072967
+          ],
+          "log_likelihood": -177.44567822309682,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 2,
+          "nfev": 45
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -2.9826450070496837,
+            -4.635336729176973,
+            0.5434165517646127
+          ],
+          "log_likelihood": -159.2599857816566,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 13,
+          "nfev": 65
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            -1.2174996937526052,
+            1.244355662004672,
+            -0.9631671428621564
+          ],
+          "log_likelihood": -161.00083353627718,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 121
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-802",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 802
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 51.33709559500858,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -163.33427711522492,
+      "ordinary_log_likelihood": -163.36692318539076,
+      "delta_aic_er_minus_hidden": -3.934707859668322,
+      "observed_rates": [
+        1.1395431470486397,
+        2.8878937966727074
+      ],
+      "hidden_switch": 0.2487991558755946,
+      "hidden_brier": 0.18968046095753283,
+      "er_brier": 0.19146307305430615,
+      "hidden_error": 0.34901960784313724,
+      "er_error": 0.35294117647058826,
+      "regime_brier": 0.242081828649968,
+      "root_observed": [
+        0.5000000000477616,
+        0.499999999952247
+      ],
+      "root_hidden": [
+        0.49933653747100115,
+        0.5006634625290074
+      ],
+      "qmatrix": [
+        [
+          -1.3883423029242343,
+          0.2487991558755946,
+          1.1395431470486397,
+          0.0
+        ],
+        [
+          0.2487991558755946,
+          -3.136692952548302,
+          0.0,
+          2.8878937966727074
+        ],
+        [
+          1.1395431470486397,
+          0.0,
+          -1.3883423029242343,
+          0.2487991558755946
+        ],
+        [
+          0.0,
+          2.8878937966727074,
+          0.2487991558755946,
+          -3.136692952548302
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -1.391109310905848,
+            0.1306274338824357,
+            1.0605274463491043
+          ],
+          "log_likelihood": -163.33427711522492,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 9,
+          "nfev": 49
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            1.0595158706701095,
+            0.608494213681253,
+            0.6085212208073421
+          ],
+          "log_likelihood": -163.36692318547915,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 8,
+          "nfev": 53
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -9.373975934325102,
+            0.6087776580867612,
+            10.743913918101443
+          ],
+          "log_likelihood": -164.06202899895067,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 19,
+          "nfev": 133
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            3.0162825372116653,
+            10.743953347072967,
+            10.743953347072967
+          ],
+          "log_likelihood": -177.4456782223787,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 2,
+          "nfev": 161
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -4.362136001999605,
+            -11.05205950977975,
+            0.6564318831517453
+          ],
+          "log_likelihood": -163.89572103373607,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 24,
+          "nfev": 125
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            3.48386385984128,
+            0.6112595864698654,
+            0.605812741849082
+          ],
+          "log_likelihood": -163.36692330346546,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 101
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-804",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 804
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 67.99414958099078,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -121.97023943800554,
+      "ordinary_log_likelihood": -135.7671767821463,
+      "delta_aic_er_minus_hidden": 23.593874688281517,
+      "observed_rates": [
+        3.9005681841902526,
+        0.12535017436494295
+      ],
+      "hidden_switch": 0.056368555887953635,
+      "hidden_brier": 0.09357309515003578,
+      "er_brier": 0.11348507294830179,
+      "hidden_error": 0.1607843137254902,
+      "er_error": 0.1568627450980392,
+      "regime_brier": 0.02929871611403905,
+      "root_observed": [
+        0.4965666041420673,
+        0.5034333958579289
+      ],
+      "root_hidden": [
+        0.5752449114562419,
+        0.4247550885437543
+      ],
+      "qmatrix": [
+        [
+          -3.956936740078206,
+          0.056368555887953635,
+          3.9005681841902526,
+          0.0
+        ],
+        [
+          0.056368555887953635,
+          -0.1817187302528966,
+          0.0,
+          0.12535017436494295
+        ],
+        [
+          3.9005681841902526,
+          0.0,
+          -3.956936740078206,
+          0.056368555887953635
+        ],
+        [
+          0.0,
+          0.12535017436494295,
+          0.056368555887953635,
+          -0.1817187302528966
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -2.8758281193652766,
+            -2.0766457868534114,
+            1.3611262966164213
+          ],
+          "log_likelihood": -121.97023943816914,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 15,
+          "nfev": 109
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -2.8758324381645246,
+            -2.076644050008039,
+            1.361123554758303
+          ],
+          "log_likelihood": -121.97023943809349,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 101
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -2.9478966984527566,
+            -2.029828081345147,
+            10.684773817765002
+          ],
+          "log_likelihood": -124.6051738591203,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 101
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            -2.8758256332584167,
+            -2.0766473977911866,
+            1.361120835533572
+          ],
+          "log_likelihood": -121.97023943814992,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 27,
+          "nfev": 169
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -2.8758327409464886,
+            -2.0766493667396206,
+            1.361127283635136
+          ],
+          "log_likelihood": -121.97023943802225,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 11,
+          "nfev": 65
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            -2.875843795667164,
+            1.3611222307780086,
+            -2.0766440633541277
+          ],
+          "log_likelihood": -121.97023943800554,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 20,
+          "nfev": 137
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-806",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 806
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 52.249377453990746,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -89.83692812284484,
+      "ordinary_log_likelihood": -91.36864951665395,
+      "delta_aic_er_minus_hidden": -0.9365572123817856,
+      "observed_rates": [
+        3.873844408896825e-08,
+        0.38279600114754686
+      ],
+      "hidden_switch": 0.5161350275696029,
+      "hidden_brier": 0.019838458849849448,
+      "er_brier": 0.017361775971174876,
+      "hidden_error": 0.027450980392156862,
+      "er_error": 0.023529411764705882,
+      "regime_brier": 0.2736383933973217,
+      "root_observed": [
+        0.36218801143870105,
+        0.6378119885612961
+      ],
+      "root_hidden": [
+        0.49458149549622943,
+        0.5054185045037678
+      ],
+      "qmatrix": [
+        [
+          -0.5161350663080471,
+          0.5161350275696029,
+          3.873844408896825e-08,
+          0.0
+        ],
+        [
+          0.5161350275696029,
+          -0.8989310287171498,
+          0.0,
+          0.38279600114754686
+        ],
+        [
+          3.873844408896825e-08,
+          0.0,
+          -0.5161350663080471,
+          0.5161350275696029
+        ],
+        [
+          0.0,
+          0.38279600114754686,
+          0.5161350275696029,
+          -0.8989310287171498
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -0.6614603132805169,
+            -16.632219560895244,
+            -0.9601463666403833
+          ],
+          "log_likelihood": -89.8369283484223,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 27,
+          "nfev": 133
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -0.6616168275633847,
+            -13.066804521481956,
+            -0.9601106946031555
+          ],
+          "log_likelihood": -89.83696042234638,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 28,
+          "nfev": 145
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -2.8799011675221178,
+            -1.8854630551588296,
+            -1.885462284753718
+          ],
+          "log_likelihood": -91.3686495166789,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 5,
+          "nfev": 29
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            -0.6613868663967236,
+            -17.06643334268149,
+            -0.9602530657809238
+          ],
+          "log_likelihood": -89.83692812284484,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 33,
+          "nfev": 257
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -3.7884308130750948,
+            -2.1415957464652915,
+            3.432797300813757
+          ],
+          "log_likelihood": -90.43475267508171,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 57
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            -0.6614648049634078,
+            -14.667293536210087,
+            -0.9600207410440476
+          ],
+          "log_likelihood": -89.83693414947345,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 25,
+          "nfev": 201
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-808",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 808
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 49.52944153499266,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -167.6883947888611,
+      "ordinary_log_likelihood": -167.953069769537,
+      "delta_aic_er_minus_hidden": -3.470650038648216,
+      "observed_rates": [
+        2.1380157607762162e-07,
+        7.537957402009242
+      ],
+      "hidden_switch": 4.224970341916255,
+      "hidden_brier": 0.20109841085995991,
+      "er_brier": 0.20191264145596924,
+      "hidden_error": 0.35294117647058826,
+      "er_error": 0.35294117647058826,
+      "regime_brier": 0.25042137959193356,
+      "root_observed": [
+        0.5000000000000336,
+        0.4999999999999768
+      ],
+      "root_hidden": [
+        0.4999999999999981,
+        0.5000000000000123
+      ],
+      "qmatrix": [
+        [
+          -4.224970555717832,
+          4.224970341916255,
+          2.1380157607762162e-07,
+          0.0
+        ],
+        [
+          4.224970341916255,
+          -11.762927743925498,
+          0.0,
+          7.537957402009242
+        ],
+        [
+          2.1380157607762162e-07,
+          0.0,
+          -4.224970555717832,
+          4.224970341916255
+        ],
+        [
+          0.0,
+          7.537957402009242,
+          4.224970341916255,
+          -11.762927743925498
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -0.5019781284499538,
+            0.00950557191963925,
+            1.5871924855932187
+          ],
+          "log_likelihood": -167.75409038661851,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 49
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            1.4410122411197075,
+            -15.358217466644463,
+            2.0199512437291145
+          ],
+          "log_likelihood": -167.6883947888611,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 27,
+          "nfev": 133
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -7.937649363201325,
+            0.7573179765538002,
+            10.743953347072967
+          ],
+          "log_likelihood": -168.649741845053,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 117
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            3.0224613229820916,
+            10.743953347072967,
+            10.743953347072967
+          ],
+          "log_likelihood": -177.4456782226551,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 2,
+          "nfev": 81
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -3.69519108290378,
+            0.757503355761963,
+            0.7575059983197648
+          ],
+          "log_likelihood": -167.9530697696024,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 77
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            1.4403050917840645,
+            2.0202611447477152,
+            -10.815371562845423
+          ],
+          "log_likelihood": -167.6883971419692,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 38,
+          "nfev": 289
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-807",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 807
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 60.7396582079964,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -150.24588731505668,
+      "ordinary_log_likelihood": -157.6149573841313,
+      "delta_aic_er_minus_hidden": 10.73814013814922,
+      "observed_rates": [
+        0.11335545394479282,
+        2.5509479520129235
+      ],
+      "hidden_switch": 0.08536906730605869,
+      "hidden_brier": 0.15908852748819569,
+      "er_brier": 0.1803642188555287,
+      "hidden_error": 0.3058823529411765,
+      "er_error": 0.3058823529411765,
+      "regime_brier": 0.0950986516523833,
+      "root_observed": [
+        0.48783310767355337,
+        0.5121668923264552
+      ],
+      "root_hidden": [
+        0.31797070305331543,
+        0.6820292969466931
+      ],
+      "qmatrix": [
+        [
+          -0.1987245212508515,
+          0.08536906730605869,
+          0.11335545394479282,
+          0.0
+        ],
+        [
+          0.08536906730605869,
+          -2.636317019318982,
+          0.0,
+          2.5509479520129235
+        ],
+        [
+          0.11335545394479282,
+          0.0,
+          -0.1987245212508515,
+          0.08536906730605869
+        ],
+        [
+          0.0,
+          2.5509479520129235,
+          0.08536906730605869,
+          -2.636317019318982
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -2.460771453332258,
+            -2.177226787219723,
+            0.936465035977373
+          ],
+          "log_likelihood": -150.24588731505668,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 8,
+          "nfev": 45
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -2.460759909823154,
+            -2.1772703530393676,
+            0.9365035734753717
+          ],
+          "log_likelihood": -150.24588732017335,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 81
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -2.0462349531770934,
+            -1.674232966875104,
+            10.743465570046837
+          ],
+          "log_likelihood": -152.99538216705415,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 65
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            3.0184454294062286,
+            10.743953347072967,
+            10.743953347066547
+          ],
+          "log_likelihood": -177.44567822288616,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 2,
+          "nfev": 61
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -2.4607909431542505,
+            -2.1772255788413006,
+            0.936465981819388
+          ],
+          "log_likelihood": -150.245887315332,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 11,
+          "nfev": 61
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            -2.460757049449949,
+            0.9364820726731843,
+            -2.177211629702597
+          ],
+          "log_likelihood": -150.24588731513825,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "nit": 14,
+          "nfev": 101
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-809",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 809
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 86.85065454099094,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -116.34380213857061,
+      "ordinary_log_likelihood": -121.16581243183468,
+      "delta_aic_er_minus_hidden": 5.644020586528143,
+      "observed_rates": [
+        2.9035694919631715e-08,
+        1.255547643913788
+      ],
+      "hidden_switch": 0.4157275531806552,
+      "hidden_brier": 0.0687527764843416,
+      "er_brier": 0.061989993005895944,
+      "hidden_error": 0.10980392156862745,
+      "er_error": 0.08235294117647059,
+      "regime_brier": 0.20953143841438976,
+      "root_observed": [
+        0.5248945893184205,
+        0.4751054106815751
+      ],
+      "root_hidden": [
+        0.49785750878061696,
+        0.5021424912193786
+      ],
+      "qmatrix": [
+        [
+          -0.4157275822163501,
+          0.4157275531806552,
+          2.9035694919631715e-08,
+          0.0
+        ],
+        [
+          0.4157275531806552,
+          -1.6712751970944433,
+          0.0,
+          1.255547643913788
+        ],
+        [
+          2.9035694919631715e-08,
+          0.0,
+          -0.4157275822163501,
+          0.4157275531806552
+        ],
+        [
+          0.0,
+          1.255547643913788,
+          0.4157275531806552,
+          -1.6712751970944433
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -0.8778307966937478,
+            -14.974345447637774,
+            0.22786216691220598
+          ],
+          "log_likelihood": -116.3438056014962,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 24,
+          "nfev": 117
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -0.8774732837023492,
+            -16.22277826688285,
+            0.227468711154297
+          ],
+          "log_likelihood": -116.34380309803747,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 24,
+          "nfev": 129
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -0.8776866099855902,
+            -14.735453119519642,
+            0.2277715456105266
+          ],
+          "log_likelihood": -116.3438065066674,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 36,
+          "nfev": 257
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            -0.8777251535136252,
+            -17.35473990454858,
+            0.22757184705461977
+          ],
+          "log_likelihood": -116.34380213857061,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 32,
+          "nfev": 217
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -0.8777170590580019,
+            -15.16312278957649,
+            0.227564736508552
+          ],
+          "log_likelihood": -116.34380477652397,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 32,
+          "nfev": 221
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            -0.8777262426677394,
+            0.22779896557451046,
+            -16.090180728299323
+          ],
+          "log_likelihood": -116.3438031291449,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 27,
+          "nfev": 205
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-810",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 810
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 79.19888254800753,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -133.67732224531403,
+      "ordinary_log_likelihood": -137.88440701840824,
+      "delta_aic_er_minus_hidden": 4.414169546188418,
+      "observed_rates": [
+        0.10411277799237864,
+        1.6237761444994476
+      ],
+      "hidden_switch": 0.2090402474825407,
+      "hidden_brier": 0.12209154582363275,
+      "er_brier": 0.1333663639186647,
+      "hidden_error": 0.20784313725490197,
+      "er_error": 0.19215686274509805,
+      "regime_brier": 0.10114112436627198,
+      "root_observed": [
+        0.5417315959882286,
+        0.45826840401176216
+      ],
+      "root_hidden": [
+        0.4974719339621174,
+        0.5025280660378734
+      ],
+      "qmatrix": [
+        [
+          -0.3131530254749193,
+          0.2090402474825407,
+          0.10411277799237864,
+          0.0
+        ],
+        [
+          0.2090402474825407,
+          -1.8328163919819884,
+          0.0,
+          1.6237761444994476
+        ],
+        [
+          0.10411277799237864,
+          0.0,
+          -0.3131530254749193,
+          0.2090402474825407
+        ],
+        [
+          0.0,
+          1.6237761444994476,
+          0.2090402474825407,
+          -1.8328163919819884
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -1.5652284738700757,
+            -2.262280563608948,
+            0.4847543901814064
+          ],
+          "log_likelihood": -133.67732224531403,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 9,
+          "nfev": 45
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -1.5652226123963429,
+            -2.2622969360269995,
+            0.48474675242232584
+          ],
+          "log_likelihood": -133.6773222454342,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 93
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -11.116405836495574,
+            -0.7233947098612747,
+            10.697337209754194
+          ],
+          "log_likelihood": -138.5780087075868,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 193
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            3.489786134348334,
+            -0.7341045948464698,
+            -0.7131439297520612
+          ],
+          "log_likelihood": -137.8844078530551,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 24,
+          "nfev": 153
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -1.5652200787119028,
+            -2.2623063177422686,
+            0.4847927437317368
+          ],
+          "log_likelihood": -133.67732225126167,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 57
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            -1.565225116166661,
+            0.48475197428864325,
+            -2.262256799621338
+          ],
+          "log_likelihood": -133.67732224548834,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 15,
+          "nfev": 129
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-811",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 811
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 68.80147451801167,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -135.84221312996266,
+      "ordinary_log_likelihood": -135.93636089719234,
+      "delta_aic_er_minus_hidden": -3.811704465540629,
+      "observed_rates": [
+        1.4270068765075362e-05,
+        1.078043209001591
+      ],
+      "hidden_switch": 1.974827119278356,
+      "hidden_brier": 0.08494481759430919,
+      "er_brier": 0.08590628238915202,
+      "hidden_error": 0.12549019607843137,
+      "er_error": 0.12156862745098039,
+      "regime_brier": 0.2373357998861302,
+      "root_observed": [
+        0.5006562959359182,
+        0.4993437040640745
+      ],
+      "root_hidden": [
+        0.4999998734279673,
+        0.5000001265720253
+      ],
+      "qmatrix": [
+        [
+          -1.974841389347121,
+          1.974827119278356,
+          1.4270068765075362e-05,
+          0.0
+        ],
+        [
+          1.974827119278356,
+          -3.0528703282799468,
+          0.0,
+          1.078043209001591
+        ],
+        [
+          1.4270068765075362e-05,
+          0.0,
+          -1.974841389347121,
+          1.974827119278356
+        ],
+        [
+          0.0,
+          1.078043209001591,
+          1.974827119278356,
+          -3.0528703282799468
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -0.869158442063877,
+            -0.8291457689153721,
+            -0.82904564086903
+          ],
+          "log_likelihood": -135.9363608974924,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 11,
+          "nfev": 53
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            0.680480859979109,
+            -11.157346307631123,
+            0.07514755424529367
+          ],
+          "log_likelihood": -135.84221312996266,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 22,
+          "nfev": 157
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -11.62917427370682,
+            -0.8291885700523606,
+            10.686223832957984
+          ],
+          "log_likelihood": -136.62965503964077,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 21,
+          "nfev": 169
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            2.99171193977932,
+            -1.4289247603441086,
+            -0.4507048813375045
+          ],
+          "log_likelihood": -135.9360242378854,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 4,
+          "nfev": 29
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -3.228768855019445,
+            -1.089270372995567,
+            0.9140171576606481
+          ],
+          "log_likelihood": -136.01325297393223,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 13,
+          "nfev": 69
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            0.6813944573442112,
+            0.07528168907395533,
+            -10.706485487659444
+          ],
+          "log_likelihood": -135.84221507195366,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 30,
+          "nfev": 169
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-812",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 812
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 86.036844251008,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -129.80775693050202,
+      "ordinary_log_likelihood": -130.15716593191942,
+      "delta_aic_er_minus_hidden": -3.3011819971652017,
+      "observed_rates": [
+        0.8955496710559773,
+        7.133558742832357e-08
+      ],
+      "hidden_switch": 1.1299057218951207,
+      "hidden_brier": 0.08723902732709474,
+      "er_brier": 0.09397321740044715,
+      "hidden_error": 0.10588235294117647,
+      "er_error": 0.10980392156862745,
+      "regime_brier": 0.21325512515998143,
+      "root_observed": [
+        0.4982073025347021,
+        0.5017926974652858
+      ],
+      "root_hidden": [
+        0.5000061621052219,
+        0.4999938378947659
+      ],
+      "qmatrix": [
+        [
+          -2.025455392951098,
+          1.1299057218951207,
+          0.8955496710559773,
+          0.0
+        ],
+        [
+          1.1299057218951207,
+          -1.1299057932307082,
+          0.0,
+          7.133558742832357e-08
+        ],
+        [
+          0.8955496710559773,
+          0.0,
+          -2.025455392951098,
+          1.1299057218951207
+        ],
+        [
+          0.0,
+          7.133558742832357e-08,
+          1.1299057218951207,
+          -1.1299057932307082
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            0.12164693001039789,
+            -13.543753548006588,
+            -0.11015374775295567
+          ],
+          "log_likelihood": -129.8077588216206,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 37,
+          "nfev": 225
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            0.12215367920367864,
+            -11.433545350693475,
+            -0.11048667360778817
+          ],
+          "log_likelihood": -129.8077722027659,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 23,
+          "nfev": 141
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -7.210534549593911,
+            -1.1159764615959635,
+            10.743953347072967
+          ],
+          "log_likelihood": -130.85821851787904,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 89
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            0.12178295284056236,
+            -12.924980301095767,
+            -0.11091121581127367
+          ],
+          "log_likelihood": -129.80776277806743,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 37,
+          "nfev": 285
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -19.256046652927033,
+            -1.111564900379433,
+            -2.1842555957305674
+          ],
+          "log_likelihood": -130.8503112840758,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 20,
+          "nfev": 105
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            0.12213419729238985,
+            -0.11031759162043697,
+            -16.455870511629442
+          ],
+          "log_likelihood": -129.80775693050202,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 34,
+          "nfev": 237
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-813",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 813
+      },
+      "optimizer_seed": 406,
+      "nstarts": 6,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 66.39155358300195,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -168.15713436635392,
+      "ordinary_log_likelihood": -168.15713436614158,
+      "delta_aic_er_minus_hidden": -4.000000000424677,
+      "observed_rates": [
+        2.9641129734171305,
+        2.9642869021473532
+      ],
+      "hidden_switch": 0.31295702437488276,
+      "hidden_brier": 0.21216743959126771,
+      "er_brier": 0.21216743948931052,
+      "hidden_error": 0.33725490196078434,
+      "er_error": 0.3333333333333333,
+      "regime_brier": 0.2499993989243639,
+      "root_observed": [
+        0.4999999999999981,
+        0.4999999999999981
+      ],
+      "root_hidden": [
+        0.49999999842785126,
+        0.500000001572145
+      ],
+      "qmatrix": [
+        [
+          -3.2770699977920135,
+          0.31295702437488276,
+          2.9641129734171305,
+          0.0
+        ],
+        [
+          0.31295702437488276,
+          -3.277243926522236,
+          0.0,
+          2.9642869021473532
+        ],
+        [
+          2.9641129734171305,
+          0.0,
+          -3.2770699977920135,
+          0.31295702437488276
+        ],
+        [
+          0.0,
+          2.9642869021473532,
+          0.31295702437488276,
+          -3.277243926522236
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -1.1616894001854783,
+            1.086577821895441,
+            1.086636498345722
+          ],
+          "log_likelihood": -168.15713436635392,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 11,
+          "nfev": 65
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            0.9622546059732706,
+            1.0866449678266061,
+            1.0865583360479494
+          ],
+          "log_likelihood": -168.15713436650054,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 8,
+          "nfev": 45
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -12.66115676462862,
+            1.0878712757316722,
+            10.714927655486893
+          ],
+          "log_likelihood": -168.85027305074365,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 17,
+          "nfev": 173
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            3.029541264781574,
+            10.743953347072967,
+            10.743953347072967
+          ],
+          "log_likelihood": -177.44567822254282,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 2,
+          "nfev": 53
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -4.6027602658645925,
+            -13.995734909068995,
+            1.1664123363226901
+          ],
+          "log_likelihood": -168.43729190760976,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 23,
+          "nfev": 121
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            1.3580715192067991,
+            10.738753746153208,
+            -3.1160736999827607
+          ],
+          "log_likelihood": -171.15937351375635,
+          "converged": false,
+          "optimizer_message": "ABNORMAL_TERMINATION_IN_LNSRCH",
+          "nit": 10,
+          "nfev": 337
+        }
+      ]
+    }
+  ],
+  "selected_checks": [
+    {
+      "case": "contrast-256-804",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 804
+      },
+      "optimizer_seed": 406,
+      "nstarts": 10,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 126.37900210099178,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -121.9702394379547,
+      "ordinary_log_likelihood": -135.7671767821463,
+      "delta_aic_er_minus_hidden": 23.59387468838318,
+      "observed_rates": [
+        0.1253493825287424,
+        3.9005657699404543
+      ],
+      "hidden_switch": 0.05636886907143476,
+      "hidden_brier": 0.09357310072877326,
+      "er_brier": 0.11348507294830179,
+      "hidden_error": 0.1607843137254902,
+      "er_error": 0.1568627450980392,
+      "regime_brier": 0.029298728760244523,
+      "root_observed": [
+        0.4965665586209284,
+        0.5034334413790744
+      ],
+      "root_hidden": [
+        0.4247552472353402,
+        0.5752447527646627
+      ],
+      "qmatrix": [
+        [
+          -0.18171825160017716,
+          0.05636886907143476,
+          0.1253493825287424,
+          0.0
+        ],
+        [
+          0.05636886907143476,
+          -3.956934639011889,
+          0.0,
+          3.9005657699404543
+        ],
+        [
+          0.1253493825287424,
+          0.0,
+          -0.18171825160017716,
+          0.05636886907143476
+        ],
+        [
+          0.0,
+          3.9005657699404543,
+          0.05636886907143476,
+          -3.956934639011889
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -2.8758281193652766,
+            -2.0766457868534114,
+            1.3611262966164213
+          ],
+          "log_likelihood": -121.97023943816914,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 15,
+          "nfev": 109
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -2.8758324381645246,
+            -2.076644050008039,
+            1.361123554758303
+          ],
+          "log_likelihood": -121.97023943809349,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 101
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -2.9478966984527566,
+            -2.029828081345147,
+            10.684773817765002
+          ],
+          "log_likelihood": -124.6051738591203,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 101
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            2.989799188247549,
+            -2.239903365532573,
+            -1.596451130497214
+          ],
+          "log_rates": [
+            -2.8758256332584167,
+            -2.0766473977911866,
+            1.361120835533572
+          ],
+          "log_likelihood": -121.97023943814992,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 27,
+          "nfev": 169
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -3.1673487134127654,
+            -2.8420004596756927,
+            2.8885790849636503
+          ],
+          "log_rates": [
+            -2.8758327409464886,
+            -2.0766493667396206,
+            1.361127283635136
+          ],
+          "log_likelihood": -121.97023943802225,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 11,
+          "nfev": 65
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            1.7655841947511464,
+            0.2890019848293903,
+            -1.3079760255507389
+          ],
+          "log_rates": [
+            -2.875843795667164,
+            1.3611222307780086,
+            -2.0766440633541277
+          ],
+          "log_likelihood": -121.97023943800554,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 20,
+          "nfev": 137
+        },
+        {
+          "start": 6,
+          "initial_log_rates": [
+            1.0588964240991245,
+            1.3961232212504113,
+            -2.446549135187584
+          ],
+          "log_rates": [
+            -2.8758304683228215,
+            1.3611196977203355,
+            -2.076647437573713
+          ],
+          "log_likelihood": -121.97023943802306,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 11,
+          "nfev": 53
+        },
+        {
+          "start": 7,
+          "initial_log_rates": [
+            0.11905885130276928,
+            -1.7661594953295685,
+            3.0690655761112406
+          ],
+          "log_rates": [
+            -2.8758382396864195,
+            -2.0766503803672918,
+            1.3611216118295808
+          ],
+          "log_likelihood": -121.9702394379547,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 57
+        },
+        {
+          "start": 8,
+          "initial_log_rates": [
+            2.8616071693473955,
+            -0.4203594400106425,
+            1.0791686875879498
+          ],
+          "log_rates": [
+            -2.875839797851111,
+            1.361117737619277,
+            -2.0766468485106553
+          ],
+          "log_likelihood": -121.97023943796673,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 27,
+          "nfev": 185
+        },
+        {
+          "start": 9,
+          "initial_log_rates": [
+            1.315224322779903,
+            -1.2873506166390993,
+            3.836227468960525
+          ],
+          "log_rates": [
+            -2.8758354148824887,
+            -2.0766357104852777,
+            1.361092815654311
+          ],
+          "log_likelihood": -121.97023944000141,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 69
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-804",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 804
+      },
+      "optimizer_seed": 407,
+      "nstarts": 20,
+      "time_scale": 1.0,
+      "bounds": [
+        4.337157519084052e-09,
+        46348.923583759424
+      ],
+      "seconds": 151.59498626200366,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -121.97023943793573,
+      "ordinary_log_likelihood": -135.7671767821463,
+      "delta_aic_er_minus_hidden": 23.593874688421124,
+      "observed_rates": [
+        0.12534967893706309,
+        3.9005669144356765
+      ],
+      "hidden_switch": 0.05636882682539093,
+      "hidden_brier": 0.09357309877454326,
+      "er_brier": 0.11348507294830179,
+      "hidden_error": 0.1607843137254902,
+      "er_error": 0.1568627450980392,
+      "regime_brier": 0.029298727858721927,
+      "root_observed": [
+        0.4965665823185844,
+        0.5034334176814176
+      ],
+      "root_hidden": [
+        0.4247552806370629,
+        0.5752447193629391
+      ],
+      "qmatrix": [
+        [
+          -0.18171850576245402,
+          0.05636882682539093,
+          0.12534967893706309,
+          0.0
+        ],
+        [
+          0.05636882682539093,
+          -3.9569357412610673,
+          0.0,
+          3.9005669144356765
+        ],
+        [
+          0.12534967893706309,
+          0.0,
+          -0.18171850576245402,
+          0.05636882682539093
+        ],
+        [
+          0.0,
+          3.9005669144356765,
+          0.05636882682539093,
+          -3.9569357412610673
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -2.8758281193652766,
+            -2.0766457868534114,
+            1.3611262966164213
+          ],
+          "log_likelihood": -121.97023943816914,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 15,
+          "nfev": 109
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -2.8758324381645246,
+            -2.076644050008039,
+            1.361123554758303
+          ],
+          "log_likelihood": -121.97023943809349,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 101
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -2.9478966984527566,
+            -2.029828081345147,
+            10.684773817765002
+          ],
+          "log_likelihood": -124.6051738591203,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 101
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            0.6401641984195681,
+            -0.3989417444951868,
+            1.6557474665188419
+          ],
+          "log_rates": [
+            -2.875834576874303,
+            -2.076648158558236,
+            1.3611277251396243
+          ],
+          "log_likelihood": -121.97023943801592,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 49
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -2.1108785858690116,
+            1.4022294244517688,
+            -0.5418998621921416
+          ],
+          "log_rates": [
+            -2.8758428291606193,
+            1.3611291881608516,
+            -2.0766520436589158
+          ],
+          "log_likelihood": -121.9702394381513,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 129
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            0.4693753662589015,
+            0.8907888278828002,
+            -0.9998996916892247
+          ],
+          "log_rates": [
+            -2.875841424799993,
+            1.3611159885060515,
+            -2.076648671537067
+          ],
+          "log_likelihood": -121.97023943800824,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 69
+        },
+        {
+          "start": 6,
+          "initial_log_rates": [
+            0.2673042365366918,
+            -3.0114221395885092,
+            1.4896638950128598
+          ],
+          "log_rates": [
+            -2.875829440907511,
+            -2.0766494361639505,
+            1.3611225148368555
+          ],
+          "log_likelihood": -121.97023943801705,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 53
+        },
+        {
+          "start": 7,
+          "initial_log_rates": [
+            1.170325367544684,
+            -2.876491981578138,
+            2.9801493100269956
+          ],
+          "log_rates": [
+            -10.042010411399845,
+            -3.3738837360191463,
+            -0.9719161778133415
+          ],
+          "log_likelihood": -136.46074674735053,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 5,
+          "nfev": 33
+        },
+        {
+          "start": 8,
+          "initial_log_rates": [
+            0.5109777510188858,
+            -1.2704942857461674,
+            -0.3984269089682426
+          ],
+          "log_rates": [
+            -2.875833988232479,
+            -2.0766523299702766,
+            1.3611195015458604
+          ],
+          "log_likelihood": -121.97023943800066,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 17,
+          "nfev": 141
+        },
+        {
+          "start": 9,
+          "initial_log_rates": [
+            -0.8526413989569093,
+            0.7462298767856907,
+            -0.3987394489434408
+          ],
+          "log_rates": [
+            -16.24135707623402,
+            -0.9719522301076536,
+            -19.19815031040368
+          ],
+          "log_likelihood": -136.46032575316872,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 22,
+          "nfev": 121
+        },
+        {
+          "start": 10,
+          "initial_log_rates": [
+            0.4557906998332486,
+            -4.174024260382101,
+            -1.6445818339026226
+          ],
+          "log_rates": [
+            -2.9523714533376944,
+            -2.028506019285332,
+            10.648970107110927
+          ],
+          "log_likelihood": -124.6052274660118,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 14,
+          "nfev": 169
+        },
+        {
+          "start": 11,
+          "initial_log_rates": [
+            0.8053325926056705,
+            -6.18972398922784,
+            -1.414259821156631
+          ],
+          "log_rates": [
+            -2.875841296866461,
+            -2.076646972832596,
+            1.3611218539025456
+          ],
+          "log_likelihood": -121.97023943794781,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 21,
+          "nfev": 153
+        },
+        {
+          "start": 12,
+          "initial_log_rates": [
+            0.7423214439941291,
+            2.6837151000835244,
+            0.5618229717254399
+          ],
+          "log_rates": [
+            -2.875848201151454,
+            1.36112168509257,
+            -2.0766434610433375
+          ],
+          "log_likelihood": -121.9702394380747,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 69
+        },
+        {
+          "start": 13,
+          "initial_log_rates": [
+            0.7574690939674291,
+            0.4637283453831139,
+            -0.4581543432266262
+          ],
+          "log_rates": [
+            -2.8758525233476653,
+            1.3611273469372513,
+            -2.076645583229959
+          ],
+          "log_likelihood": -121.97023943821662,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 16,
+          "nfev": 105
+        },
+        {
+          "start": 14,
+          "initial_log_rates": [
+            0.44152552472848394,
+            -2.099691384648057,
+            -1.6876978997571732
+          ],
+          "log_rates": [
+            -2.87586026068253,
+            -2.076645026720229,
+            1.3611298068067417
+          ],
+          "log_likelihood": -121.97023943858736,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 17,
+          "nfev": 121
+        },
+        {
+          "start": 15,
+          "initial_log_rates": [
+            0.3611141373069522,
+            -0.32524534301429053,
+            5.339749916527312
+          ],
+          "log_rates": [
+            -2.875823679215918,
+            -2.076652761173305,
+            1.3611542897160283
+          ],
+          "log_likelihood": -121.97023944002,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 16,
+          "nfev": 125
+        },
+        {
+          "start": 16,
+          "initial_log_rates": [
+            -1.6210063348669799,
+            3.00687331555119,
+            1.6155490738450873
+          ],
+          "log_rates": [
+            -2.8758341139590904,
+            1.3611207769172742,
+            -2.0766500405419914
+          ],
+          "log_likelihood": -121.9702394379548,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "nit": 12,
+          "nfev": 69
+        },
+        {
+          "start": 17,
+          "initial_log_rates": [
+            0.04091374680338156,
+            1.1827396301780624,
+            3.6238859667243886
+          ],
+          "log_rates": [
+            -2.8758322880006992,
+            -2.0766456592605125,
+            1.3611390589968269
+          ],
+          "log_likelihood": -121.9702394385599,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 16,
+          "nfev": 101
+        },
+        {
+          "start": 18,
+          "initial_log_rates": [
+            0.6492320016686713,
+            -0.47792595190259224,
+            0.43383306006405664
+          ],
+          "log_rates": [
+            -2.875838989143706,
+            -2.0766480157128813,
+            1.3611219052472852
+          ],
+          "log_likelihood": -121.97023943793573,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 16,
+          "nfev": 105
+        },
+        {
+          "start": 19,
+          "initial_log_rates": [
+            -1.1879128751001677,
+            -1.0432743040670207,
+            0.37780201276286096
+          ],
+          "log_rates": [
+            -2.875842920013784,
+            -2.076646884778513,
+            1.3611145312929849
+          ],
+          "log_likelihood": -121.97023943804805,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 49
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-804",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 804
+      },
+      "optimizer_seed": 406,
+      "nstarts": 10,
+      "time_scale": 100.0,
+      "bounds": [
+        4.337157519084043e-11,
+        463.48923583759404
+      ],
+      "seconds": 62.9063564149983,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -121.97023943793539,
+      "ordinary_log_likelihood": -135.76717678214456,
+      "delta_aic_er_minus_hidden": 23.59387468841834,
+      "observed_rates": [
+        0.0012534972538971638,
+        0.03900565479949797
+      ],
+      "hidden_switch": 0.0005636887254072086,
+      "hidden_brier": 0.09357309802390269,
+      "er_brier": 0.11348506788172552,
+      "hidden_error": 0.1607843137254902,
+      "er_error": 0.1568627450980392,
+      "regime_brier": 0.029298730082336702,
+      "root_observed": [
+        0.4965665904349732,
+        0.5034334095650277
+      ],
+      "root_hidden": [
+        0.4247553471860259,
+        0.575244652813975
+      ],
+      "qmatrix": [
+        [
+          -0.0018171859793043724,
+          0.0005636887254072086,
+          0.0012534972538971638,
+          0.0
+        ],
+        [
+          0.0005636887254072086,
+          -0.039569343524905175,
+          0.0,
+          0.03900565479949797
+        ],
+        [
+          0.0012534972538971638,
+          0.0,
+          -0.0018171859793043724,
+          0.0005636887254072086
+        ],
+        [
+          0.0,
+          0.03900565479949797,
+          0.0005636887254072086,
+          -0.039569343524905175
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -5.611216838915125,
+            -4.861216838915125,
+            -4.111216838915125
+          ],
+          "log_rates": [
+            -7.481008364128376,
+            -6.6818178311165,
+            -3.244048648504307
+          ],
+          "log_likelihood": -121.97023943793539,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "nit": 15,
+          "nfev": 109
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            -3.6112168389151247,
+            -2.8612168389151247,
+            -2.1112168389151247
+          ],
+          "log_rates": [
+            -7.48100104707401,
+            -6.681816717482214,
+            -3.244049996877039
+          ],
+          "log_likelihood": -121.9702394380333,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 101
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -7.611216838915125,
+            -6.861216838915125,
+            -6.111216838915125
+          ],
+          "log_rates": [
+            -7.536482104986598,
+            -6.64027972771531,
+            6.026164172911243
+          ],
+          "log_likelihood": -124.6054016834851,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 9,
+          "nfev": 85
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            -1.6153709977405422,
+            -6.845073551520665,
+            -6.201621316485305
+          ],
+          "log_rates": [
+            -7.4809882095570295,
+            -6.681794039959851,
+            -3.2440647239363845
+          ],
+          "log_likelihood": -121.97023944211,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 27,
+          "nfev": 169
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            -7.772518899400857,
+            -7.447170645663784,
+            -1.716591101024441
+          ],
+          "log_rates": [
+            -7.481010497494896,
+            -6.68182248117522,
+            -3.2440434656910324
+          ],
+          "log_likelihood": -121.97023943806948,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 11,
+          "nfev": 65
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            -2.839585991236945,
+            -4.3161682011587015,
+            -5.91314621153883
+          ],
+          "log_rates": [
+            -7.4810305275666025,
+            -3.244052196701771,
+            -6.68179156650875
+          ],
+          "log_likelihood": -121.97023944045769,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 20,
+          "nfev": 137
+        },
+        {
+          "start": 6,
+          "initial_log_rates": [
+            -3.546273761888967,
+            -3.20904696473768,
+            -7.051719321175675
+          ],
+          "log_rates": [
+            -7.481000983599513,
+            -3.2440517141332257,
+            -6.681817463939513
+          ],
+          "log_likelihood": -121.97023943802878,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 11,
+          "nfev": 53
+        },
+        {
+          "start": 7,
+          "initial_log_rates": [
+            -4.486111334685322,
+            -6.371329681317659,
+            -1.5361046098768507
+          ],
+          "log_rates": [
+            -7.481009066217088,
+            -6.681818188682797,
+            -3.2440524022939115
+          ],
+          "log_likelihood": -121.97023943795948,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 57
+        },
+        {
+          "start": 8,
+          "initial_log_rates": [
+            -1.743563016640696,
+            -5.025529625998734,
+            -3.5260014984001415
+          ],
+          "log_rates": [
+            -7.481009711736585,
+            -3.2440500196104347,
+            -6.681813881541498
+          ],
+          "log_likelihood": -121.9702394380107,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 34,
+          "nfev": 253
+        },
+        {
+          "start": 9,
+          "initial_log_rates": [
+            -3.2899458632081884,
+            -5.892520802627191,
+            -0.7689427170275662
+          ],
+          "log_rates": [
+            -7.481006167164201,
+            -6.681805565757204,
+            -3.2440718223475358
+          ],
+          "log_likelihood": -121.97023943954046,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 69
+        }
+      ]
+    },
+    {
+      "case": "contrast-256-804",
+      "configuration": {
+        "kind": "birth-death",
+        "ntips": 256,
+        "height": 10,
+        "tree_seed": 801,
+        "observed_rates": [
+          0.15,
+          3.0
+        ],
+        "hidden_rate": 0.05,
+        "trait_seed": 804
+      },
+      "optimizer_seed": 408,
+      "nstarts": 20,
+      "time_scale": 1.0,
+      "bounds": [
+        1e-05,
+        100.0
+      ],
+      "seconds": 109.4219103330106,
+      "converged": true,
+      "boundary": false,
+      "log_likelihood": -121.97023943794218,
+      "ordinary_log_likelihood": -135.7671767821463,
+      "delta_aic_er_minus_hidden": 23.59387468840822,
+      "observed_rates": [
+        0.12534975561677736,
+        3.9005701647150897
+      ],
+      "hidden_switch": 0.05636876280213798,
+      "hidden_brier": 0.09357309911740168,
+      "er_brier": 0.11348507294830179,
+      "hidden_error": 0.1607843137254902,
+      "er_error": 0.1568627450980392,
+      "regime_brier": 0.02929872545539279,
+      "root_observed": [
+        0.49656658416301086,
+        0.5034334158369829
+      ],
+      "root_hidden": [
+        0.4247552296296211,
+        0.5752447703703727
+      ],
+      "qmatrix": [
+        [
+          -0.18171851841891534,
+          0.05636876280213798,
+          0.12534975561677736,
+          0.0
+        ],
+        [
+          0.05636876280213798,
+          -3.9569389275172275,
+          0.0,
+          3.9005701647150897
+        ],
+        [
+          0.12534975561677736,
+          0.0,
+          -0.18171851841891534,
+          0.05636876280213798
+        ],
+        [
+          0.0,
+          3.9005701647150897,
+          0.05636876280213798,
+          -3.9569389275172275
+        ]
+      ],
+      "starts": [
+        {
+          "start": 0,
+          "initial_log_rates": [
+            -1.0060466529270333,
+            -0.2560466529270333,
+            0.4939533470729667
+          ],
+          "log_rates": [
+            -2.875827246622621,
+            -2.0766483470831,
+            1.3611181836681536
+          ],
+          "log_likelihood": -121.97023943809418,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 9,
+          "nfev": 65
+        },
+        {
+          "start": 1,
+          "initial_log_rates": [
+            0.9939533470729667,
+            1.7439533470729667,
+            2.4939533470729667
+          ],
+          "log_rates": [
+            -2.8758324381645246,
+            -2.076644050008039,
+            1.361123554758303
+          ],
+          "log_likelihood": -121.97023943809349,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 18,
+          "nfev": 101
+        },
+        {
+          "start": 2,
+          "initial_log_rates": [
+            -3.0060466529270333,
+            -2.2560466529270333,
+            -1.5060466529270333
+          ],
+          "log_rates": [
+            -2.8758362031771467,
+            -2.0766484340132148,
+            1.3611182690421064
+          ],
+          "log_likelihood": -121.97023943795523,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 12,
+          "nfev": 89
+        },
+        {
+          "start": 3,
+          "initial_log_rates": [
+            -1.478681423188171,
+            -5.160232756439433,
+            -4.993436226537499
+          ],
+          "log_rates": [
+            -2.875838398205099,
+            -2.0766487754219316,
+            1.3611128074695398
+          ],
+          "log_likelihood": -121.97023943806607,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 61
+        },
+        {
+          "start": 4,
+          "initial_log_rates": [
+            0.05011486308721547,
+            2.3656422529192227,
+            -1.8455939928796021
+          ],
+          "log_rates": [
+            -11.512925464970229,
+            -0.9720488437777387,
+            -6.225158291985632
+          ],
+          "log_likelihood": -136.46050313488774,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 5,
+          "nfev": 29
+        },
+        {
+          "start": 5,
+          "initial_log_rates": [
+            -2.145205505725307,
+            0.39723513653988785,
+            -2.7765276189757153
+          ],
+          "log_rates": [
+            -2.8758279694509383,
+            1.3611078773523082,
+            -2.0766416634593363
+          ],
+          "log_likelihood": -121.97023943864943,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 8,
+          "nfev": 41
+        },
+        {
+          "start": 6,
+          "initial_log_rates": [
+            1.227200891819242,
+            2.5345463373647945,
+            -1.5965544737803294
+          ],
+          "log_rates": [
+            -2.8758433289273584,
+            1.3611184833151617,
+            -2.0766484923694724
+          ],
+          "log_likelihood": -121.97023943799259,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 8,
+          "nfev": 41
+        },
+        {
+          "start": 7,
+          "initial_log_rates": [
+            1.077377175976964,
+            -2.64109845704908,
+            2.1731637114734936
+          ],
+          "log_rates": [
+            -2.8758324866767424,
+            -2.0766512235047236,
+            1.3611211355209873
+          ],
+          "log_likelihood": -121.97023943797991,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "nit": 10,
+          "nfev": 49
+        },
+        {
+          "start": 8,
+          "initial_log_rates": [
+            1.6098969182909761,
+            1.1432244193783265,
+            3.553276924138848
+          ],
+          "log_rates": [
+            -11.512925464970229,
+            -6.08055938160579,
+            -0.9720481344963714
+          ],
+          "log_likelihood": -136.46050285614083,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 6,
+          "nfev": 33
+        },
+        {
+          "start": 9,
+          "initial_log_rates": [
+            3.451411032030344,
+            2.7017770543604094,
+            -1.5349223460352799
+          ],
+          "log_rates": [
+            -2.8758408355577405,
+            1.3611179413414807,
+            -2.0766491147388524
+          ],
+          "log_likelihood": -121.97023943797647,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 24,
+          "nfev": 185
+        },
+        {
+          "start": 10,
+          "initial_log_rates": [
+            -1.4776035445051483,
+            0.24801006044206642,
+            1.070930970679173
+          ],
+          "log_rates": [
+            -2.8758407566996924,
+            -2.0766487247496355,
+            1.361125449568643
+          ],
+          "log_likelihood": -121.97023943797257,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 29,
+          "nfev": 181
+        },
+        {
+          "start": 11,
+          "initial_log_rates": [
+            1.028901173709677,
+            1.8502371655305452,
+            -0.24438947430511382
+          ],
+          "log_rates": [
+            -2.8758364289617684,
+            1.3611201136025395,
+            -2.0766468411478494
+          ],
+          "log_likelihood": -121.97023943795155,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 13,
+          "nfev": 73
+        },
+        {
+          "start": 12,
+          "initial_log_rates": [
+            1.4188971802209454,
+            -1.5261082775357169,
+            -2.374737926760342
+          ],
+          "log_rates": [
+            -2.875839499662901,
+            1.3611211587904355,
+            -2.076649638689547
+          ],
+          "log_likelihood": -121.97023943794996,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 25,
+          "nfev": 197
+        },
+        {
+          "start": 13,
+          "initial_log_rates": [
+            2.588083516357247,
+            2.33373356475683,
+            0.3519632645910191
+          ],
+          "log_rates": [
+            -2.875838905094343,
+            1.36111819033083,
+            -2.0766513607110397
+          ],
+          "log_likelihood": -121.9702394380012,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 22,
+          "nfev": 225
+        },
+        {
+          "start": 14,
+          "initial_log_rates": [
+            -4.446241069857253,
+            -0.18213702024521794,
+            0.7590099379972441
+          ],
+          "log_rates": [
+            -2.875845499073393,
+            -2.076647276742734,
+            1.361117525080854
+          ],
+          "log_likelihood": -121.97023943802962,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 9,
+          "nfev": 57
+        },
+        {
+          "start": 15,
+          "initial_log_rates": [
+            -0.8973876352485497,
+            -1.7219534059610662,
+            -3.074486995400345
+          ],
+          "log_rates": [
+            -2.8758354269315705,
+            1.361132474264538,
+            -2.0766459966745665
+          ],
+          "log_likelihood": -121.97023943817855,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 9,
+          "nfev": 45
+        },
+        {
+          "start": 16,
+          "initial_log_rates": [
+            -1.541130907531127,
+            -1.3044592125458223,
+            -0.4341879515207878
+          ],
+          "log_rates": [
+            -2.8758401249361807,
+            -2.076647403986617,
+            1.3611227385307874
+          ],
+          "log_likelihood": -121.97023943794218,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 8,
+          "nfev": 41
+        },
+        {
+          "start": 17,
+          "initial_log_rates": [
+            -1.6921904616059993,
+            0.18727747760705693,
+            -1.0503689369307154
+          ],
+          "log_rates": [
+            -2.8758236747411083,
+            1.361110727555877,
+            -2.0766496098004184
+          ],
+          "log_likelihood": -121.97023943834999,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 10,
+          "nfev": 49
+        },
+        {
+          "start": 18,
+          "initial_log_rates": [
+            2.467654567319291,
+            1.0079651887587857,
+            2.629849042255
+          ],
+          "log_rates": [
+            -2.8758440254747457,
+            -2.0766496683496114,
+            1.3611201041720127
+          ],
+          "log_likelihood": -121.97023943801133,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 21,
+          "nfev": 173
+        },
+        {
+          "start": 19,
+          "initial_log_rates": [
+            0.7764775950486849,
+            -2.0905031555714655,
+            -1.3639589170948856
+          ],
+          "log_rates": [
+            -2.8758386244555414,
+            -2.076645094886237,
+            1.361131062562645
+          ],
+          "log_likelihood": -121.97023943812465,
+          "converged": true,
+          "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+          "nit": 24,
+          "nfev": 157
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "log_likelihood_tolerance": 1e-07,
+    "brier_tolerance": 1e-06,
+    "rate_relative_tolerance": 0.0001,
+    "passed": true
+  }
+}

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as xml
 
+import numpy as np
 import pytest
 import toyplot.html
 
@@ -388,3 +389,67 @@ def test_mtree_draw_auto_size_ignores_blank_cells_when_sizing_marks() -> None:
     width1, _ = _canvas_size(canvas1)
     width2, _ = _canvas_size(canvas2)
     assert width1 / 2.0 == pytest.approx(width2 / 4.0)
+
+
+@pytest.mark.parametrize("layout", ["r", "l", "u", "d"])
+@pytest.mark.parametrize("scale_bar", [False, True])
+def test_shared_axes_preserves_rendered_height_ratio(layout, scale_bar) -> None:
+    """A ruler finalized before domain sharing must not retain the old scale."""
+    mtree = toytree.mtree(["(a:3,b:3);", "(a:4,b:4);"])
+    canvas, axes, marks = mtree.draw(
+        shape=(1, 2),
+        layout=layout,
+        shared_axes=True,
+        scale_bar=scale_bar,
+    )
+    dimension = "x" if layout in ("r", "l") else "y"
+    column = 0 if dimension == "x" else 1
+
+    # Check rendered geometry, not only the requested domain values.
+    for _ in range(2):
+        toyplot.html.render(canvas)
+        lengths = []
+        for axis, mark in zip(axes, marks):
+            root = axis.project(dimension, mark.ntable[-1, column])
+            tip = axis.project(dimension, mark.ntable[0, column])
+            lengths.append(abs(root - tip))
+        assert lengths[0] / lengths[1] == pytest.approx(3 / 4)
+
+
+@pytest.mark.parametrize("layout", ["r", "l", "u", "d"])
+@pytest.mark.parametrize("scale_bar", [False, True])
+def test_shared_axes_fits_tip_text_without_manual_padding(layout, scale_bar):
+    """Every rotated label fits while panels retain identical depth scaling."""
+    from toytree.drawing.src.marks.mark_toytree import set_tip_label_extents
+
+    tree = toytree.tree("((a:1,b:1):2,(c:1,d:1):2,(out1:1,out2:1):3);")
+    near = tree.root("out1", "out2", root_dist=0.5)
+    far = tree.root("out1", "out2", root_dist=2.5)
+    far = far.set_node_data("name", {"out1": "longer_outgroup_label"})
+    canvas, axes, marks = toytree.mtree([near, far]).draw(
+        shape=(1, 2),
+        layout=layout,
+        width=800,
+        height=450,
+        shared_axes=True,
+        scale_bar=scale_bar,
+        tip_labels_style={"font-size": 12, "anchor-shift": 20},
+    )
+    dimension = "x" if layout in ("r", "l") else "y"
+    column = 0 if dimension == "x" else 1
+    for _ in range(2):
+        toyplot.html.render(canvas)
+        scales = []
+        for axis, mark in zip(axes, marks):
+            ext = set_tip_label_extents(mark, [np.zeros(mark.nnodes) for _ in range(4)])
+            positions = axis.project(dimension, mark.ntable[:, column])
+            if dimension == "x":
+                lower, upper = ext[0], ext[1]
+                minimum, maximum = axis._xmin_range, axis._xmax_range
+            else:
+                lower, upper = ext[2], ext[3]
+                minimum, maximum = axis._ymin_range, axis._ymax_range
+            assert np.min(positions + lower) >= minimum - 1e-6
+            assert np.max(positions + upper) <= maximum + 1e-6
+            scales.append(abs(axis.project(dimension, 1) - axis.project(dimension, 0)))
+        assert scales[0] == pytest.approx(scales[1])

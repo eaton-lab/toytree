@@ -1,0 +1,1430 @@
+{
+  "config": {
+    "mode": "quick",
+    "ntips": 24,
+    "repetitions": 8,
+    "seed": 20260912,
+    "suites": [
+      "threshold"
+    ],
+    "threshold_sampling": {
+      "burnin": 1000,
+      "nchains": 4,
+      "nsteps": 4000,
+      "thin": 2
+    }
+  },
+  "failed_tasks": [],
+  "git_commit": "d4e69f615205a2a289b30e63c9509ac842e5ecad",
+  "kind": "empirical diagnostics; not exact correctness gates",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "3241ee75fe2509e6f0adf683f1110a253c2cce59f7c4ef7da01730179c95d1b0",
+    "toytree": "3.1.0.dev1"
+  },
+  "summaries": {
+    "threshold/binary_sbc": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "root": {
+          "bias": -0.2969173812921226,
+          "median": 0.8164197819501925,
+          "n_finite": 8,
+          "rmse": 1.0918833998358823
+        }
+      },
+      "seconds_total": 158.4681809018366,
+      "threshold_diagnostics": {
+        "complete_fraction": 1.0,
+        "interpretation": "Empirical recovery and coarse SBC; complete poorly mixed fits remain included.",
+        "n_complete": 8,
+        "n_mixing_passed": 8,
+        "n_tasks": 8,
+        "prior_sensitivity": [],
+        "recovery": {
+          "all_complete": {
+            "nonroot": {
+              "mean_brier": 0.050651972643097655,
+              "mean_category_accuracy": 0.9696969696969697,
+              "mean_liability_95_coverage": 0.9393939393939394,
+              "n_datasets": 6
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 0,
+                "fraction": null,
+                "interval_95": null,
+                "n": 0
+              },
+              "root": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              }
+            },
+            "root": {
+              "mean_brier": 0.18079283333333335,
+              "mean_category_accuracy": 0.875,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 8
+            }
+          },
+          "mixing_passed": {
+            "nonroot": {
+              "mean_brier": 0.050651972643097655,
+              "mean_category_accuracy": 0.9696969696969697,
+              "mean_liability_95_coverage": 0.9393939393939394,
+              "n_datasets": 6
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 0,
+                "fraction": null,
+                "interval_95": null,
+                "n": 0
+              },
+              "root": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              }
+            },
+            "root": {
+              "mean_brier": 0.18079283333333335,
+              "mean_category_accuracy": 0.875,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 8
+            }
+          }
+        },
+        "sbc": {
+          "all_complete": {
+            "first_internal_liability": {
+              "expected_fraction": 0.2,
+              "n_datasets": 6,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                3,
+                1,
+                0,
+                2
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.4592581264399004
+                ],
+                [
+                  0.11811724875702524,
+                  0.8818827512429748
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ],
+                [
+                  0.0,
+                  0.4592581264399004
+                ],
+                [
+                  0.043271868292889565,
+                  0.7772219044964505
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "root": {
+              "expected_fraction": 0.2,
+              "n_datasets": 8,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                2,
+                1,
+                2,
+                3
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.36941664755281917
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.08523341413759308,
+                  0.7551367836335001
+                ]
+              ],
+              "tied_datasets": 0
+            }
+          },
+          "mixing_passed": {
+            "first_internal_liability": {
+              "expected_fraction": 0.2,
+              "n_datasets": 6,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                3,
+                1,
+                0,
+                2
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.4592581264399004
+                ],
+                [
+                  0.11811724875702524,
+                  0.8818827512429748
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ],
+                [
+                  0.0,
+                  0.4592581264399004
+                ],
+                [
+                  0.043271868292889565,
+                  0.7772219044964505
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "root": {
+              "expected_fraction": 0.2,
+              "n_datasets": 8,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                2,
+                1,
+                2,
+                3
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.36941664755281917
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.08523341413759308,
+                  0.7551367836335001
+                ]
+              ],
+              "tied_datasets": 0
+            }
+          }
+        },
+        "tip_category_absence": {
+          "0": {
+            "count": 3,
+            "fraction": 0.375,
+            "interval_95": [
+              0.08523341413759308,
+              0.7551367836335001
+            ],
+            "n": 8
+          },
+          "1": {
+            "count": 2,
+            "fraction": 0.25,
+            "interval_95": [
+              0.03185402624994424,
+              0.6508557944128243
+            ],
+            "n": 8
+          }
+        }
+      }
+    },
+    "threshold/missing_zero_sbc": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "gap": {
+          "bias": 0.3145023349122815,
+          "median": 1.6262060726341954,
+          "n_finite": 8,
+          "rmse": 0.9118576149020761
+        },
+        "root": {
+          "bias": 0.10834651956213749,
+          "median": -0.5555421703805473,
+          "n_finite": 8,
+          "rmse": 0.6102175014167116
+        }
+      },
+      "seconds_total": 177.00028444780037,
+      "threshold_diagnostics": {
+        "complete_fraction": 1.0,
+        "interpretation": "Empirical recovery and coarse SBC; complete poorly mixed fits remain included.",
+        "n_complete": 8,
+        "n_mixing_passed": 8,
+        "n_tasks": 8,
+        "prior_sensitivity": [],
+        "recovery": {
+          "all_complete": {
+            "nonroot": {
+              "mean_brier": 0.13478883712121212,
+              "mean_category_accuracy": 0.9090909090909092,
+              "mean_liability_95_coverage": 0.9393939393939394,
+              "n_datasets": 6
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              },
+              "root": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              }
+            },
+            "root": {
+              "mean_brier": 0.15522413194444445,
+              "mean_category_accuracy": 0.875,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 8
+            }
+          },
+          "mixing_passed": {
+            "nonroot": {
+              "mean_brier": 0.13478883712121212,
+              "mean_category_accuracy": 0.9090909090909092,
+              "mean_liability_95_coverage": 0.9393939393939394,
+              "n_datasets": 6
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              },
+              "root": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              }
+            },
+            "root": {
+              "mean_brier": 0.15522413194444445,
+              "mean_category_accuracy": 0.875,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 8
+            }
+          }
+        },
+        "sbc": {
+          "all_complete": {
+            "first_internal_liability": {
+              "expected_fraction": 0.2,
+              "n_datasets": 6,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                2,
+                1,
+                2,
+                1
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.4592581264399004
+                ],
+                [
+                  0.043271868292889565,
+                  0.7772219044964505
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ],
+                [
+                  0.043271868292889565,
+                  0.7772219044964505
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "log_gap": {
+              "expected_fraction": 0.2,
+              "n_datasets": 8,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                2,
+                4,
+                0,
+                2
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.36941664755281917
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.15701277048705803,
+                  0.842987229512942
+                ],
+                [
+                  0.0,
+                  0.36941664755281917
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "root": {
+              "expected_fraction": 0.2,
+              "n_datasets": 8,
+              "nposterior": 4,
+              "rank_counts": [
+                3,
+                1,
+                1,
+                0,
+                3
+              ],
+              "rank_intervals_95": [
+                [
+                  0.08523341413759308,
+                  0.7551367836335001
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.0,
+                  0.36941664755281917
+                ],
+                [
+                  0.08523341413759308,
+                  0.7551367836335001
+                ]
+              ],
+              "tied_datasets": 0
+            }
+          },
+          "mixing_passed": {
+            "first_internal_liability": {
+              "expected_fraction": 0.2,
+              "n_datasets": 6,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                2,
+                1,
+                2,
+                1
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.4592581264399004
+                ],
+                [
+                  0.043271868292889565,
+                  0.7772219044964505
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ],
+                [
+                  0.043271868292889565,
+                  0.7772219044964505
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "log_gap": {
+              "expected_fraction": 0.2,
+              "n_datasets": 8,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                2,
+                4,
+                0,
+                2
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.36941664755281917
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.15701277048705803,
+                  0.842987229512942
+                ],
+                [
+                  0.0,
+                  0.36941664755281917
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "root": {
+              "expected_fraction": 0.2,
+              "n_datasets": 8,
+              "nposterior": 4,
+              "rank_counts": [
+                3,
+                1,
+                1,
+                0,
+                3
+              ],
+              "rank_intervals_95": [
+                [
+                  0.08523341413759308,
+                  0.7551367836335001
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.0,
+                  0.36941664755281917
+                ],
+                [
+                  0.08523341413759308,
+                  0.7551367836335001
+                ]
+              ],
+              "tied_datasets": 0
+            }
+          }
+        },
+        "tip_category_absence": {
+          "0": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          },
+          "1": {
+            "count": 2,
+            "fraction": 0.25,
+            "interval_95": [
+              0.03185402624994424,
+              0.6508557944128243
+            ],
+            "n": 8
+          },
+          "2": {
+            "count": 5,
+            "fraction": 0.625,
+            "interval_95": [
+              0.2448632163664999,
+              0.9147665858624069
+            ],
+            "n": 8
+          }
+        }
+      }
+    },
+    "threshold/ordered_absent": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 0.875,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "gap": {
+          "bias": -4.043854290429368,
+          "median": 3.950645916501106,
+          "n_finite": 8,
+          "rmse": 4.13966731134748
+        },
+        "root": {
+          "bias": -0.18086307492318487,
+          "median": 0.033011523468544614,
+          "n_finite": 8,
+          "rmse": 0.49408314172542883
+        }
+      },
+      "seconds_total": 187.23579623131081,
+      "threshold_diagnostics": {
+        "complete_fraction": 1.0,
+        "interpretation": "Empirical recovery and coarse SBC; complete poorly mixed fits remain included.",
+        "n_complete": 8,
+        "n_mixing_passed": 7,
+        "n_tasks": 8,
+        "prior_sensitivity": [],
+        "recovery": {
+          "all_complete": {
+            "nonroot": {
+              "mean_brier": 0.3185068716329967,
+              "mean_category_accuracy": 0.7803030303030304,
+              "mean_liability_95_coverage": 0.9242424242424243,
+              "n_datasets": 6
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              },
+              "root": {
+                "count": 7,
+                "fraction": 0.875,
+                "interval_95": [
+                  0.4734903291248362,
+                  0.9968402764687477
+                ],
+                "n": 8
+              }
+            },
+            "root": {
+              "mean_brier": 0.5258739791666667,
+              "mean_category_accuracy": 0.5,
+              "mean_liability_95_coverage": 0.875,
+              "n_datasets": 8
+            }
+          },
+          "mixing_passed": {
+            "nonroot": {
+              "mean_brier": 0.29031758080808084,
+              "mean_category_accuracy": 0.7909090909090909,
+              "mean_liability_95_coverage": 0.9181818181818182,
+              "n_datasets": 5
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 7,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.5903836027749514,
+                  1.0
+                ],
+                "n": 7
+              },
+              "root": {
+                "count": 6,
+                "fraction": 0.8571428571428571,
+                "interval_95": [
+                  0.42127680295680187,
+                  0.9963897031380992
+                ],
+                "n": 7
+              }
+            },
+            "root": {
+              "mean_brier": 0.5274354920634922,
+              "mean_category_accuracy": 0.5714285714285714,
+              "mean_liability_95_coverage": 0.8571428571428571,
+              "n_datasets": 7
+            }
+          }
+        },
+        "sbc": {
+          "all_complete": {},
+          "mixing_passed": {}
+        },
+        "tip_category_absence": {
+          "0": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          },
+          "1": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          },
+          "2": {
+            "count": 8,
+            "fraction": 1.0,
+            "interval_95": [
+              0.6305833524471808,
+              1.0
+            ],
+            "n": 8
+          }
+        }
+      }
+    },
+    "threshold/ordered_rare": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 0.875,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "gap": {
+          "bias": 1.4953294890499336,
+          "median": 3.932952463657754,
+          "n_finite": 8,
+          "rmse": 1.6179991007965007
+        },
+        "root": {
+          "bias": -0.19742307866946002,
+          "median": 0.08066876598453387,
+          "n_finite": 8,
+          "rmse": 0.4070434872010693
+        }
+      },
+      "seconds_total": 219.74902961379848,
+      "threshold_diagnostics": {
+        "complete_fraction": 1.0,
+        "interpretation": "Empirical recovery and coarse SBC; complete poorly mixed fits remain included.",
+        "n_complete": 8,
+        "n_mixing_passed": 7,
+        "n_tasks": 8,
+        "prior_sensitivity": [],
+        "recovery": {
+          "all_complete": {
+            "nonroot": {
+              "mean_brier": 0.21780505850168352,
+              "mean_category_accuracy": 0.8636363636363634,
+              "mean_liability_95_coverage": 0.9242424242424243,
+              "n_datasets": 6
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              },
+              "root": {
+                "count": 7,
+                "fraction": 0.875,
+                "interval_95": [
+                  0.4734903291248362,
+                  0.9968402764687477
+                ],
+                "n": 8
+              }
+            },
+            "root": {
+              "mean_brier": 0.5574974375,
+              "mean_category_accuracy": 0.5,
+              "mean_liability_95_coverage": 0.875,
+              "n_datasets": 8
+            }
+          },
+          "mixing_passed": {
+            "nonroot": {
+              "mean_brier": 0.2548832196969697,
+              "mean_category_accuracy": 0.8363636363636363,
+              "mean_liability_95_coverage": 0.9090909090909092,
+              "n_datasets": 5
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 7,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.5903836027749514,
+                  1.0
+                ],
+                "n": 7
+              },
+              "root": {
+                "count": 6,
+                "fraction": 0.8571428571428571,
+                "interval_95": [
+                  0.42127680295680187,
+                  0.9963897031380992
+                ],
+                "n": 7
+              }
+            },
+            "root": {
+              "mean_brier": 0.604402142857143,
+              "mean_category_accuracy": 0.42857142857142855,
+              "mean_liability_95_coverage": 0.8571428571428571,
+              "n_datasets": 7
+            }
+          }
+        },
+        "sbc": {
+          "all_complete": {},
+          "mixing_passed": {}
+        },
+        "tip_category_absence": {
+          "0": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          },
+          "1": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          },
+          "2": {
+            "count": 8,
+            "fraction": 1.0,
+            "interval_95": [
+              0.6305833524471808,
+              1.0
+            ],
+            "n": 8
+          }
+        }
+      }
+    },
+    "threshold/ordered_sbc": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 0.625,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "gap": {
+          "bias": -0.2875152916538468,
+          "median": 1.6272676765852325,
+          "n_finite": 8,
+          "rmse": 3.0264145875693322
+        },
+        "root": {
+          "bias": -0.1580384727667757,
+          "median": -0.762625089362923,
+          "n_finite": 8,
+          "rmse": 0.3865369367095558
+        }
+      },
+      "seconds_total": 224.49022308317944,
+      "threshold_diagnostics": {
+        "complete_fraction": 1.0,
+        "interpretation": "Empirical recovery and coarse SBC; complete poorly mixed fits remain included.",
+        "n_complete": 8,
+        "n_mixing_passed": 5,
+        "n_tasks": 8,
+        "prior_sensitivity": [],
+        "recovery": {
+          "all_complete": {
+            "nonroot": {
+              "mean_brier": 0.1727640202020202,
+              "mean_category_accuracy": 0.8712121212121212,
+              "mean_liability_95_coverage": 0.984848484848485,
+              "n_datasets": 6
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 7,
+                "fraction": 0.875,
+                "interval_95": [
+                  0.4734903291248362,
+                  0.9968402764687477
+                ],
+                "n": 8
+              },
+              "root": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              }
+            },
+            "root": {
+              "mean_brier": 0.15763693055555555,
+              "mean_category_accuracy": 0.875,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 8
+            }
+          },
+          "mixing_passed": {
+            "nonroot": {
+              "mean_brier": 0.0833020260942761,
+              "mean_category_accuracy": 0.9545454545454546,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 3
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 4,
+                "fraction": 0.8,
+                "interval_95": [
+                  0.28358206388191054,
+                  0.9949492366205319
+                ],
+                "n": 5
+              },
+              "root": {
+                "count": 5,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.47817624989501856,
+                  1.0
+                ],
+                "n": 5
+              }
+            },
+            "root": {
+              "mean_brier": 0.09133152222222223,
+              "mean_category_accuracy": 1.0,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 5
+            }
+          }
+        },
+        "sbc": {
+          "all_complete": {
+            "first_internal_liability": {
+              "expected_fraction": 0.2,
+              "n_datasets": 6,
+              "nposterior": 4,
+              "rank_counts": [
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "rank_intervals_95": [
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ],
+                [
+                  0.043271868292889565,
+                  0.7772219044964505
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ],
+                [
+                  0.004210744514489595,
+                  0.6412345789974864
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "log_gap": {
+              "expected_fraction": 0.2,
+              "n_datasets": 8,
+              "nposterior": 4,
+              "rank_counts": [
+                1,
+                2,
+                2,
+                2,
+                1
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.03185402624994424,
+                  0.6508557944128243
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "root": {
+              "expected_fraction": 0.2,
+              "n_datasets": 8,
+              "nposterior": 4,
+              "rank_counts": [
+                1,
+                1,
+                1,
+                4,
+                1
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ],
+                [
+                  0.15701277048705803,
+                  0.842987229512942
+                ],
+                [
+                  0.0031597235312522754,
+                  0.5265096708751638
+                ]
+              ],
+              "tied_datasets": 0
+            }
+          },
+          "mixing_passed": {
+            "first_internal_liability": {
+              "expected_fraction": 0.2,
+              "n_datasets": 3,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.7075982261787133
+                ],
+                [
+                  0.0,
+                  0.7075982261787133
+                ],
+                [
+                  0.008403758659612647,
+                  0.9057006759492866
+                ],
+                [
+                  0.008403758659612647,
+                  0.9057006759492866
+                ],
+                [
+                  0.008403758659612647,
+                  0.9057006759492866
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "log_gap": {
+              "expected_fraction": 0.2,
+              "n_datasets": 5,
+              "nposterior": 4,
+              "rank_counts": [
+                0,
+                2,
+                2,
+                0,
+                1
+              ],
+              "rank_intervals_95": [
+                [
+                  0.0,
+                  0.5218237501049814
+                ],
+                [
+                  0.05274495052631566,
+                  0.8533672003653274
+                ],
+                [
+                  0.05274495052631566,
+                  0.8533672003653274
+                ],
+                [
+                  0.0,
+                  0.5218237501049814
+                ],
+                [
+                  0.005050763379468115,
+                  0.7164179361180895
+                ]
+              ],
+              "tied_datasets": 0
+            },
+            "root": {
+              "expected_fraction": 0.2,
+              "n_datasets": 5,
+              "nposterior": 4,
+              "rank_counts": [
+                1,
+                1,
+                0,
+                3,
+                0
+              ],
+              "rank_intervals_95": [
+                [
+                  0.005050763379468115,
+                  0.7164179361180895
+                ],
+                [
+                  0.005050763379468115,
+                  0.7164179361180895
+                ],
+                [
+                  0.0,
+                  0.5218237501049814
+                ],
+                [
+                  0.14663279963467254,
+                  0.9472550494736843
+                ],
+                [
+                  0.0,
+                  0.5218237501049814
+                ]
+              ],
+              "tied_datasets": 0
+            }
+          }
+        },
+        "tip_category_absence": {
+          "0": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          },
+          "1": {
+            "count": 3,
+            "fraction": 0.375,
+            "interval_95": [
+              0.08523341413759308,
+              0.7551367836335001
+            ],
+            "n": 8
+          },
+          "2": {
+            "count": 6,
+            "fraction": 0.75,
+            "interval_95": [
+              0.3491442055871758,
+              0.9681459737500557
+            ],
+            "n": 8
+          }
+        }
+      }
+    },
+    "threshold/prior_sensitivity": {
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 0.375,
+      "errors": [],
+      "failures": 0,
+      "n": 8,
+      "parameters": {
+        "gap": {
+          "bias": -0.11039333904462725,
+          "median": 1.481401126064756,
+          "n_finite": 8,
+          "rmse": 0.4041606581269018
+        },
+        "root": {
+          "bias": 0.13974457707081,
+          "median": 0.43510677595038383,
+          "n_finite": 8,
+          "rmse": 0.3996267711063503
+        }
+      },
+      "seconds_total": 472.29125887388363,
+      "threshold_diagnostics": {
+        "complete_fraction": 1.0,
+        "interpretation": "Empirical recovery and coarse SBC; complete poorly mixed fits remain included.",
+        "n_complete": 8,
+        "n_mixing_passed": 3,
+        "n_tasks": 8,
+        "prior_sensitivity": [
+          {
+            "both_mixing_passed": false,
+            "gap_mean_shift": 0.13418082675746112,
+            "mean_category_total_variation": 0.03118840579710145,
+            "root_mean_shift": -0.14946770114414165,
+            "task": "threshold/prior_sensitivity/0"
+          },
+          {
+            "both_mixing_passed": false,
+            "gap_mean_shift": -0.008067236716218451,
+            "mean_category_total_variation": 0.009920289855072466,
+            "root_mean_shift": -0.21608051708569798,
+            "task": "threshold/prior_sensitivity/1"
+          },
+          {
+            "both_mixing_passed": true,
+            "gap_mean_shift": 0.105692866022979,
+            "mean_category_total_variation": 0.014833333333333351,
+            "root_mean_shift": 0.0017746897458795208,
+            "task": "threshold/prior_sensitivity/2"
+          },
+          {
+            "both_mixing_passed": true,
+            "gap_mean_shift": 0.39930671679084084,
+            "mean_category_total_variation": 0.11112318840579709,
+            "root_mean_shift": 0.1738496868023185,
+            "task": "threshold/prior_sensitivity/3"
+          },
+          {
+            "both_mixing_passed": false,
+            "gap_mean_shift": 0.15204867715621795,
+            "mean_category_total_variation": 0.06582608695652174,
+            "root_mean_shift": -0.16340608826504355,
+            "task": "threshold/prior_sensitivity/4"
+          },
+          {
+            "both_mixing_passed": false,
+            "gap_mean_shift": 0.23017240302895026,
+            "mean_category_total_variation": 0.04456521739130435,
+            "root_mean_shift": 0.02112944929327054,
+            "task": "threshold/prior_sensitivity/5"
+          },
+          {
+            "both_mixing_passed": true,
+            "gap_mean_shift": 0.13063244222465742,
+            "mean_category_total_variation": 0.029833333333333295,
+            "root_mean_shift": 0.01240123707390331,
+            "task": "threshold/prior_sensitivity/6"
+          },
+          {
+            "both_mixing_passed": false,
+            "gap_mean_shift": 0.04933847560750548,
+            "mean_category_total_variation": 0.013043478260869571,
+            "root_mean_shift": -0.14600553426377932,
+            "task": "threshold/prior_sensitivity/7"
+          }
+        ],
+        "recovery": {
+          "all_complete": {
+            "nonroot": {
+              "mean_brier": 0.29117116414141414,
+              "mean_category_accuracy": 0.8030303030303031,
+              "mean_liability_95_coverage": 0.9545454545454546,
+              "n_datasets": 6
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 7,
+                "fraction": 0.875,
+                "interval_95": [
+                  0.4734903291248362,
+                  0.9968402764687477
+                ],
+                "n": 8
+              },
+              "root": {
+                "count": 8,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.6305833524471808,
+                  1.0
+                ],
+                "n": 8
+              }
+            },
+            "root": {
+              "mean_brier": 0.21357614583333334,
+              "mean_category_accuracy": 0.875,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 8
+            }
+          },
+          "mixing_passed": {
+            "nonroot": {
+              "mean_brier": 0.7936994696969696,
+              "mean_category_accuracy": 0.36363636363636365,
+              "mean_liability_95_coverage": 0.8636363636363636,
+              "n_datasets": 1
+            },
+            "parameter_coverage": {
+              "gap": {
+                "count": 2,
+                "fraction": 0.6666666666666666,
+                "interval_95": [
+                  0.09429932405071303,
+                  0.9915962413403874
+                ],
+                "n": 3
+              },
+              "root": {
+                "count": 3,
+                "fraction": 1.0,
+                "interval_95": [
+                  0.2924017738212867,
+                  1.0
+                ],
+                "n": 3
+              }
+            },
+            "root": {
+              "mean_brier": 0.3806175,
+              "mean_category_accuracy": 0.6666666666666666,
+              "mean_liability_95_coverage": 1.0,
+              "n_datasets": 3
+            }
+          }
+        },
+        "sbc": {
+          "all_complete": {},
+          "mixing_passed": {}
+        },
+        "tip_category_absence": {
+          "0": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          },
+          "1": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          },
+          "2": {
+            "count": 0,
+            "fraction": 0.0,
+            "interval_95": [
+              0.0,
+              0.36941664755281917
+            ],
+            "n": 8
+          }
+        }
+      }
+    }
+  }
+}

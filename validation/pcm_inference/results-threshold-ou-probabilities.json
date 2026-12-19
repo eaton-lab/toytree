@@ -1,0 +1,3710 @@
+{
+  "comparisons": 144,
+  "comparisons_detail": [
+    {
+      "case": "alpha",
+      "error": -7.892971905426593e-05,
+      "ess_mean": 3879.884102872366,
+      "fixed": false,
+      "mcse": 0.00032924879860765134,
+      "mean": 0.2974654361004387,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.0009926584162148,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": 0.00015802394598041225,
+      "ess_mean": 3880.249415084624,
+      "fixed": false,
+      "mcse": 0.000731850525305816,
+      "mean": 0.5139917025308471,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.0009939879160552,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": -7.90942269260353e-05,
+      "ess_mean": 3881.5987402873357,
+      "fixed": false,
+      "mcse": 0.0004029234662945591,
+      "mean": 0.18854286136871412,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.0009990407345604,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.005566745291618158,
+      "ess_mean": 17551.305956315256,
+      "fixed": false,
+      "mcse": 0.003469285524072531,
+      "mean": 0.3031111111111111,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 0.9999979198351298,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0038336785848667176,
+      "ess_mean": 17405.037336811292,
+      "fixed": false,
+      "mcse": 0.003789288854869446,
+      "mean": 0.51,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 0.9999353853551791,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": -0.001733066706751274,
+      "ess_mean": 18085.172668290375,
+      "fixed": false,
+      "mcse": 0.0028987944634348444,
+      "mean": 0.18688888888888888,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 0.9998399523948608,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.0002735008789809812,
+      "ess_mean": 3650.853192605847,
+      "fixed": false,
+      "mcse": 0.00033026536874613047,
+      "mean": 0.29781786669847393,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.001330902778764,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0006069446891213692,
+      "ess_mean": 3646.991859249132,
+      "fixed": false,
+      "mcse": 0.0007365294857135901,
+      "mean": 0.5132267338957454,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.0013254305368284,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.0003334438101405268,
+      "ess_mean": 3645.0975086041676,
+      "fixed": false,
+      "mcse": 0.0004065216850139975,
+      "mean": 0.18895539940578068,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.001322109964771,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": -0.004322143597270733,
+      "ess_mean": 17288.419478881824,
+      "fixed": false,
+      "mcse": 0.0034623765822949805,
+      "mean": 0.2932222222222222,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 0.9999846934093356,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": 0.006666321415133236,
+      "ess_mean": 17498.94832536978,
+      "fixed": false,
+      "mcse": 0.0037766849917041305,
+      "mean": 0.5205,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 0.9998716365167717,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": -0.0023441778178623918,
+      "ess_mean": 17940.644995514274,
+      "fixed": false,
+      "mcse": 0.00290677656500288,
+      "mean": 0.18627777777777776,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 0.9998869182706915,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.00041772817038332466,
+      "ess_mean": 3795.8762948612157,
+      "fixed": false,
+      "mcse": 0.00032863367317744515,
+      "mean": 0.2979620939898763,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0003813589891581,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0009620343984878543,
+      "ess_mean": 3804.781662228609,
+      "fixed": false,
+      "mcse": 0.0007299158870888719,
+      "mean": 0.5128716441863789,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0003845972996992,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.0005443062281046684,
+      "ess_mean": 3811.5965943357573,
+      "fixed": false,
+      "mcse": 0.0004017212731508949,
+      "mean": 0.18916626182374482,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0003876839474042,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.00040007862495150537,
+      "ess_mean": 18260.0979334613,
+      "fixed": false,
+      "mcse": 0.003384651037870826,
+      "mean": 0.29794444444444446,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0000759310129101,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0010559008070889497,
+      "ess_mean": 17602.33631474923,
+      "fixed": false,
+      "mcse": 0.0037675155103773315,
+      "mean": 0.5127777777777778,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0001662572022056,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.0006558221821376109,
+      "ess_mean": 18120.052311617867,
+      "fixed": false,
+      "mcse": 0.0029101688877996986,
+      "mean": 0.18927777777777777,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 0.9999359776511699,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": -0.0002457786083231439,
+      "ess_mean": 3824.689926198974,
+      "fixed": false,
+      "mcse": 0.00032297745157910815,
+      "mean": 0.2972985872111698,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.000726516302784,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": 0.000584730623501506,
+      "ess_mean": 3802.866584927689,
+      "fixed": false,
+      "mcse": 0.000722688069975051,
+      "mean": 0.5144184092083682,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.000726516302784,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": -0.00033895201517822326,
+      "ess_mean": 3787.2600857826314,
+      "fixed": false,
+      "mcse": 0.00039990702132057987,
+      "mean": 0.18828300358046193,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.000726516302784,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": -0.00021103248615961245,
+      "ess_mean": 17826.168988933514,
+      "fixed": false,
+      "mcse": 0.0034235725075654746,
+      "mean": 0.29733333333333334,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0000303489183604,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.003778123029311131,
+      "ess_mean": 17255.500618290174,
+      "fixed": false,
+      "mcse": 0.0038056640012440663,
+      "mean": 0.5100555555555556,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0000534185688887,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.003989155515470966,
+      "ess_mean": 17962.494893902574,
+      "fixed": false,
+      "mcse": 0.00294246149056301,
+      "mean": 0.19261111111111112,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 0.9999481279271878,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": -0.0005050280326217571,
+      "ess_mean": 3776.722641901436,
+      "fixed": false,
+      "mcse": 0.00033451620295935265,
+      "mean": 0.2970393377868712,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.001079979919628,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": 0.001132541931815223,
+      "ess_mean": 3770.3702326030348,
+      "fixed": false,
+      "mcse": 0.0007446906458345865,
+      "mean": 0.514966220516682,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.001079979919628,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": -0.0006275138991931606,
+      "ess_mean": 3766.506845734994,
+      "fixed": false,
+      "mcse": 0.00041046279755527915,
+      "mean": 0.187994441696447,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.001079979919628,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.001677856402729272,
+      "ess_mean": 18058.791959762206,
+      "fixed": false,
+      "mcse": 0.0034076485674606073,
+      "mean": 0.2992222222222222,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.000174823015987,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0036670119182000693,
+      "ess_mean": 17077.814532675766,
+      "fixed": false,
+      "mcse": 0.003825393584167236,
+      "mean": 0.5101666666666667,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0000431970128592,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.001989155515470964,
+      "ess_mean": 17910.436464315568,
+      "fixed": false,
+      "mcse": 0.0029350243248438945,
+      "mean": 0.19061111111111112,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 0.9998727522534293,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.0002797413307357166,
+      "ess_mean": 3816.7260840570484,
+      "fixed": false,
+      "mcse": 0.00031453262385262783,
+      "mean": 0.29782410715022867,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0018773810652772,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0005797959785935891,
+      "ess_mean": 3794.873235454977,
+      "fixed": false,
+      "mcse": 0.0007055850474439871,
+      "mean": 0.5132538826062731,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.001897429696285,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.0003000546478580668,
+      "ess_mean": 3778.3062292386826,
+      "fixed": false,
+      "mcse": 0.00039125477281794555,
+      "mean": 0.18892201024349822,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0019181503984982,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.004677856402729275,
+      "ess_mean": 17833.029261213152,
+      "fixed": false,
+      "mcse": 0.0034389136219694374,
+      "mean": 0.3022222222222222,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 0.9998457199837487,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.003500345251533421,
+      "ess_mean": 17302.209796417137,
+      "fixed": false,
+      "mcse": 0.003800480563001888,
+      "mean": 0.5103333333333333,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.000023579149334,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": -0.0011775111511957148,
+      "ess_mean": 17587.93283707256,
+      "fixed": false,
+      "mcse": 0.0029428456438838554,
+      "mean": 0.18744444444444444,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.000087533720754,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 8.166576746226895e-05,
+      "ess_mean": 3683.6011191648527,
+      "fixed": false,
+      "mcse": 0.00033245408439965305,
+      "mean": 0.2976260315869552,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0008611665345535,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0001839832794103824,
+      "ess_mean": 3665.6802894635,
+      "fixed": false,
+      "mcse": 0.0007420719699994018,
+      "mean": 0.5136496953054563,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0008611665345535,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.00010231751194825223,
+      "ess_mean": 3652.7861800309443,
+      "fixed": false,
+      "mcse": 0.00040986937717783615,
+      "mean": 0.1887242731075884,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0008611665345535,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.0019000786249515067,
+      "ess_mean": 17412.29821318641,
+      "fixed": false,
+      "mcse": 0.003471070515827963,
+      "mean": 0.29944444444444446,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 0.9999897277452358,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0020559008070889506,
+      "ess_mean": 17661.292475812013,
+      "fixed": false,
+      "mcse": 0.003761406809257536,
+      "mean": 0.5117777777777778,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 0.999993021935153,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.00015582218213761045,
+      "ess_mean": 18171.022564702293,
+      "fixed": false,
+      "mcse": 0.0029031383611823483,
+      "mean": 0.18877777777777777,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 0.999890284620368,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": 0.00032581318534002923,
+      "ess_mean": 3579.2571469770846,
+      "fixed": false,
+      "mcse": 0.0003435263075104355,
+      "mean": 0.297870179004833,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0020523575969376,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": -0.0007769254133821457,
+      "ess_mean": 3593.132023866232,
+      "fixed": false,
+      "mcse": 0.0007602481517033382,
+      "mean": 0.5130567531714846,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0020523575969376,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.000451112228042283,
+      "ess_mean": 3606.822061999781,
+      "fixed": false,
+      "mcse": 0.0004170723873725326,
+      "mean": 0.18907306782368244,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0020523575969376,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "error": -0.0037665880417151465,
+      "ess_mean": 18143.15104619125,
+      "fixed": false,
+      "mcse": 0.003381706141404285,
+      "mean": 0.2937777777777778,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 0.9998530939706578,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "error": 0.0021107658595777012,
+      "ess_mean": 16584.42918244341,
+      "fixed": false,
+      "mcse": 0.0038807071846514696,
+      "mean": 0.5159444444444444,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 0.9998433273277523,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "error": 0.0016558221821376118,
+      "ess_mean": 18026.98995708598,
+      "fixed": false,
+      "mcse": 0.002923563426103051,
+      "mean": 0.19027777777777777,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0000533282168416,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": -0.0023140693435699244,
+      "ess_mean": 7302.050706213714,
+      "fixed": false,
+      "mcse": 0.0024249070475711107,
+      "mean": 0.37299873238517506,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.001113266902315,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.0021884418823386875,
+      "ess_mean": 7120.609543546913,
+      "fixed": false,
+      "mcse": 0.0012099612342668983,
+      "mean": 0.43328416428184946,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.0004901289973027,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": 0.00012562746123132018,
+      "ess_mean": 8321.132160838575,
+      "fixed": false,
+      "mcse": 0.0016676393497653706,
+      "mean": 0.19371710333297545,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.0011433019987088,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": 0.0016316427156994884,
+      "ess_mean": 11190.945585095804,
+      "fixed": false,
+      "mcse": 0.004581215610515021,
+      "mean": 0.37694444444444447,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.0005743115429586,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": -0.0020401668439551934,
+      "ess_mean": 15458.697995733331,
+      "fixed": false,
+      "mcse": 0.003980881942171187,
+      "mean": 0.4290555555555556,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.0000961978490541,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": 0.0004085241282558716,
+      "ess_mean": 11684.163236709146,
+      "fixed": false,
+      "mcse": 0.003658319584814639,
+      "mean": 0.194,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.000186089301513,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": -0.0004870241376232487,
+      "ess_mean": 7213.864788925775,
+      "fixed": false,
+      "mcse": 0.002460777186780281,
+      "mean": 0.37482577759112173,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.0003992956300944,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.00013225554517914961,
+      "ess_mean": 7536.960266023651,
+      "fixed": false,
+      "mcse": 0.001182952821886848,
+      "mean": 0.4312279779446899,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.0010974408129578,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": 0.0003547685924442101,
+      "ess_mean": 8254.908647954062,
+      "fixed": false,
+      "mcse": 0.0016899977629277812,
+      "mean": 0.19394624446418834,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.0001548214673404,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": -0.0023128017287449842,
+      "ess_mean": 10824.884813030922,
+      "fixed": false,
+      "mcse": 0.004648240694291753,
+      "mean": 0.373,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.0001337469355698,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.0024598331560448106,
+      "ess_mean": 14833.251784157277,
+      "fixed": false,
+      "mcse": 0.004069067726489999,
+      "mean": 0.4335555555555556,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.0001036809463002,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": -0.00014703142729968754,
+      "ess_mean": 11974.618634335206,
+      "fixed": false,
+      "mcse": 0.003609744745631226,
+      "mean": 0.19344444444444445,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 0.9998686713771869,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": 0.0021452334509515225,
+      "ess_mean": 7431.377060573266,
+      "fixed": false,
+      "mcse": 0.0024242048914369417,
+      "mean": 0.3774580351796965,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0003974410647454,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.00011183574433382137,
+      "ess_mean": 7476.507651085819,
+      "fixed": false,
+      "mcse": 0.0011951575986417523,
+      "mean": 0.4312075581438446,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.000747970775248,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": -0.002257069195285122,
+      "ess_mean": 8367.656074045135,
+      "fixed": false,
+      "mcse": 0.001665170900167398,
+      "mean": 0.191334406676459,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0003969646187247,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": 0.002909420493477255,
+      "ess_mean": 11123.69184519364,
+      "fixed": false,
+      "mcse": 0.00459810313901286,
+      "mean": 0.37822222222222224,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0001315692880606,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": -0.0023179446217330146,
+      "ess_mean": 16415.485081691593,
+      "fixed": false,
+      "mcse": 0.0038628147890975135,
+      "mean": 0.42877777777777776,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 0.9999083675372995,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": -0.0005914758717441293,
+      "ess_mean": 11832.890964946899,
+      "fixed": false,
+      "mcse": 0.0036281234392040286,
+      "mean": 0.193,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0001640805219423,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": -0.00413586700576668,
+      "ess_mean": 6761.474037637237,
+      "fixed": false,
+      "mcse": 0.002534900688909639,
+      "mean": 0.3711769347229783,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.000859345573359,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.0022840150912096235,
+      "ess_mean": 6190.910130318777,
+      "fixed": false,
+      "mcse": 0.001303483135956933,
+      "mean": 0.4333797374907204,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0005733413227278,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": 0.001851851914557251,
+      "ess_mean": 8315.876830909512,
+      "fixed": false,
+      "mcse": 0.0016954725206305228,
+      "mean": 0.19544332778630139,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.000745384642532,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": -0.006701690617633871,
+      "ess_mean": 10571.735291462744,
+      "fixed": false,
+      "mcse": 0.004692146922918823,
+      "mean": 0.3686111111111111,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0005996137713435,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.004515388711600343,
+      "ess_mean": 15452.246901551489,
+      "fixed": false,
+      "mcse": 0.003988916512119672,
+      "mean": 0.4356111111111111,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.000081209820586,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": 0.0021863019060336386,
+      "ess_mean": 11514.32753725251,
+      "fixed": false,
+      "mcse": 0.0036979625309738833,
+      "mean": 0.19577777777777777,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0005847185376686,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": -0.002592789858376632,
+      "ess_mean": 7450.355919856929,
+      "fixed": false,
+      "mcse": 0.002404334720376995,
+      "mean": 0.37272001187036835,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0001687224181737,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.0016054189750120407,
+      "ess_mean": 7112.226186054951,
+      "fixed": false,
+      "mcse": 0.0012144755571202462,
+      "mean": 0.4327011413745228,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0002594612163285,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": 0.0009873708833646189,
+      "ess_mean": 8580.586536818828,
+      "fixed": false,
+      "mcse": 0.0016524785110591826,
+      "mean": 0.19457884675510875,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0002047046664961,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": -0.002923912839856102,
+      "ess_mean": 11341.845200194184,
+      "fixed": false,
+      "mcse": 0.004539561198820634,
+      "mean": 0.3723888888888889,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0000544544441083,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.006237610933822579,
+      "ess_mean": 15608.521726139657,
+      "fixed": false,
+      "mcse": 0.003970663296385527,
+      "mean": 0.43733333333333335,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0002526887617498,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": -0.0033136980939663663,
+      "ess_mean": 12553.702841818147,
+      "fixed": false,
+      "mcse": 0.003503387745043786,
+      "mean": 0.19027777777777777,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0000890612197892,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": 0.0005431222132222246,
+      "ess_mean": 7222.994658230801,
+      "fixed": false,
+      "mcse": 0.0024612115073917385,
+      "mean": 0.3758559239419672,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0004268215773011,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": -0.00021650573807147078,
+      "ess_mean": 7529.496903382279,
+      "fixed": false,
+      "mcse": 0.0011845651243827565,
+      "mean": 0.4308792166614393,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0009724917346705,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": -0.00032661647515075387,
+      "ess_mean": 8195.766416476263,
+      "fixed": false,
+      "mcse": 0.0016998661279872074,
+      "mean": 0.19326485939659338,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0002451527352725,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": 0.0034094204934772554,
+      "ess_mean": 11111.882778445146,
+      "fixed": false,
+      "mcse": 0.004601734336943305,
+      "mean": 0.37872222222222224,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0004371014553055,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.0008487220449336919,
+      "ess_mean": 15983.433622134586,
+      "fixed": false,
+      "mcse": 0.00391819796980762,
+      "mean": 0.43194444444444446,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.000136126090837,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": -0.0042581425384108085,
+      "ess_mean": 12147.370203731389,
+      "fixed": false,
+      "mcse": 0.0035547218923068255,
+      "mean": 0.18933333333333333,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0000765572051848,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": -0.0002658202968494061,
+      "ess_mean": 7080.486984296662,
+      "fixed": false,
+      "mcse": 0.002483497338022714,
+      "mean": 0.3750469814318956,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0001006017756937,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": 0.000129310249119996,
+      "ess_mean": 7300.2517727319355,
+      "fixed": false,
+      "mcse": 0.0011996959547855254,
+      "mean": 0.43122503264863077,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.000494717027697,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": 0.00013651004772949338,
+      "ess_mean": 8332.119360956189,
+      "fixed": false,
+      "mcse": 0.001677835768982342,
+      "mean": 0.19372798591947363,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 0.999944289619341,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": 0.0016871982712550193,
+      "ess_mean": 10934.798515265062,
+      "fixed": false,
+      "mcse": 0.004634697247124079,
+      "mean": 0.377,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 0.9998946157192943,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": -0.0009846112883996616,
+      "ess_mean": 16270.287278181388,
+      "fixed": false,
+      "mcse": 0.0038815025805835042,
+      "mean": 0.4301111111111111,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 0.9999365917302663,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": -0.0007025869828552467,
+      "ess_mean": 12426.920809381543,
+      "fixed": false,
+      "mcse": 0.003539570504255009,
+      "mean": 0.1928888888888889,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0001628441380854,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": 0.0014778611879975312,
+      "ess_mean": 7042.3074636504625,
+      "fixed": false,
+      "mcse": 0.0025076052918346077,
+      "mean": 0.3767906629167425,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.000766089824717,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": -0.0006388768341423767,
+      "ess_mean": 6830.217332092716,
+      "fixed": false,
+      "mcse": 0.0012628243330260356,
+      "mean": 0.4304568455653684,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0012013688906074,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": -0.0008389843538549324,
+      "ess_mean": 8163.024415626829,
+      "fixed": false,
+      "mcse": 0.0017013387359854184,
+      "mean": 0.1927524915178892,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0006293275086522,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "error": 0.004742753826810553,
+      "ess_mean": 10803.26035953337,
+      "fixed": false,
+      "mcse": 0.004670190236780987,
+      "mean": 0.38005555555555554,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0007590830461865,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "error": -0.005651277955066314,
+      "ess_mean": 16171.778887299215,
+      "fixed": false,
+      "mcse": 0.003887949446608782,
+      "mean": 0.42544444444444446,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0002951217784457,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "error": 0.000908524128255872,
+      "ess_mean": 12346.709445460101,
+      "fixed": false,
+      "mcse": 0.003562287978232677,
+      "mean": 0.1945,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0002471144661225,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": -0.001429766665497656,
+      "ess_mean": 11538.714458576549,
+      "fixed": false,
+      "mcse": 0.0016203703388434163,
+      "mean": 0.3539642572449706,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 0.9999466338714292,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 0.00015045543356762003,
+      "ess_mean": 13084.57641881566,
+      "fixed": false,
+      "mcse": 0.0006583693214956632,
+      "mean": 0.45632126418996816,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 1.0000332341434452,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": 0.0012793112319301192,
+      "ess_mean": 12017.575128669718,
+      "fixed": false,
+      "mcse": 0.0011783901077785921,
+      "mean": 0.18971447856506127,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 0.9999466338714292,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": -0.004838468354912695,
+      "ess_mean": 13925.14549848628,
+      "fixed": false,
+      "mcse": 0.004043538879925734,
+      "mean": 0.35055555555555556,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 0.9999486443374204,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": -0.0006152532008449896,
+      "ess_mean": 17523.06839266387,
+      "fixed": false,
+      "mcse": 0.0037623088573341137,
+      "mean": 0.45555555555555555,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 0.9999820974872714,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": 0.00545372155575774,
+      "ess_mean": 14697.819269632537,
+      "fixed": false,
+      "mcse": 0.0032610655402519374,
+      "mean": 0.1938888888888889,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 0,
+      "rhat": 0.9998526251114531,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": 0.0005105573911872163,
+      "ess_mean": 10950.996153606791,
+      "fixed": false,
+      "mcse": 0.0016601991002635778,
+      "mean": 0.3559045813016555,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.0000459436583538,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": -0.0002250262955079685,
+      "ess_mean": 13099.233420894156,
+      "fixed": false,
+      "mcse": 0.0006591126227374546,
+      "mean": 0.45594578246089257,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.000040483316339,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.00028553109567924784,
+      "ess_mean": 11341.446597630236,
+      "fixed": false,
+      "mcse": 0.0012086897610691723,
+      "mean": 0.1881496362374519,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 1.0001147862685484,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": 0.002161531645087311,
+      "ess_mean": 13137.5899171049,
+      "fixed": false,
+      "mcse": 0.0041816123279006375,
+      "mean": 0.35755555555555557,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 0.9998805647868634,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": -5.969764528940269e-05,
+      "ess_mean": 16894.68588173661,
+      "fixed": false,
+      "mcse": 0.0038320169613603634,
+      "mean": 0.45611111111111113,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 0.9999544938157897,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.0021018339997978253,
+      "ess_mean": 13748.77207813706,
+      "fixed": false,
+      "mcse": 0.0033208453161096435,
+      "mean": 0.18633333333333332,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 1,
+      "rhat": 0.9999325563668708,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": 0.002469067086012855,
+      "ess_mean": 10289.937071616434,
+      "fixed": false,
+      "mcse": 0.0017133161349953156,
+      "mean": 0.3578630909964811,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0000664060379187,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": -0.0009440186445628385,
+      "ess_mean": 12839.261613742327,
+      "fixed": false,
+      "mcse": 0.0006654770725805798,
+      "mean": 0.4552267901118377,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 0.9999627055335019,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.0015250484414499332,
+      "ess_mean": 10577.45164884198,
+      "fixed": false,
+      "mcse": 0.0012546714099221025,
+      "mean": 0.18691011889168122,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.0000664060379187,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": 0.005383753867309493,
+      "ess_mean": 14127.565703800194,
+      "fixed": false,
+      "mcse": 0.004040398656931318,
+      "mean": 0.36077777777777775,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.000098489647421,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": -0.000726364311956107,
+      "ess_mean": 17735.350609682664,
+      "fixed": false,
+      "mcse": 0.0037396501554649163,
+      "mean": 0.45544444444444443,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.000041946309714,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.004657389555353358,
+      "ess_mean": 13094.098240242543,
+      "fixed": false,
+      "mcse": 0.0033847373341860843,
+      "mean": 0.1837777777777778,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 2,
+      "rhat": 1.000205107424833,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": -0.00025549959683118795,
+      "ess_mean": 11414.620598789968,
+      "fixed": false,
+      "mcse": 0.0016134725916661062,
+      "mean": 0.35513852431363707,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0000449124866617,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 0.0006985482399883836,
+      "ess_mean": 13064.71109429471,
+      "fixed": false,
+      "mcse": 0.0006557353774696445,
+      "mean": 0.4568693569963889,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0001361731158012,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.0004430486431571401,
+      "ess_mean": 11713.80531419639,
+      "fixed": false,
+      "mcse": 0.0011781075906263211,
+      "mean": 0.187992118689974,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0000449124866617,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": -0.00339402391046828,
+      "ess_mean": 13491.739580223715,
+      "fixed": false,
+      "mcse": 0.004111846786732893,
+      "mean": 0.352,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 1.0000261929646899,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 0.004551413465821663,
+      "ess_mean": 16824.758303900115,
+      "fixed": false,
+      "mcse": 0.003842938987460774,
+      "mean": 0.4607222222222222,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 0.9999100540932394,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.001157389555353383,
+      "ess_mean": 14077.452831095015,
+      "fixed": false,
+      "mcse": 0.003288245350945855,
+      "mean": 0.18727777777777777,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 3,
+      "rhat": 0.999937552261982,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": 0.0023695295627060298,
+      "ess_mean": 10590.555086975595,
+      "fixed": false,
+      "mcse": 0.0016813339713136982,
+      "mean": 0.3577635534731743,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0000165597631365,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": -0.0005277855178310031,
+      "ess_mean": 12294.196392709013,
+      "fixed": false,
+      "mcse": 0.0006786448375078725,
+      "mean": 0.45564302323856953,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0001630267900001,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.0018417440448749156,
+      "ess_mean": 11064.126943468586,
+      "fixed": false,
+      "mcse": 0.0012208060558137885,
+      "mean": 0.18659342328825623,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0000165597631365,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": 0.0023281983117539595,
+      "ess_mean": 12924.662768308424,
+      "fixed": false,
+      "mcse": 0.00421635201366242,
+      "mean": 0.3577222222222222,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0002505914476707,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 0.0005514134658216596,
+      "ess_mean": 16865.899928607618,
+      "fixed": false,
+      "mcse": 0.0038356974741526094,
+      "mean": 0.4567222222222222,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.000076323911055,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.0028796117775755914,
+      "ess_mean": 13948.496236172983,
+      "fixed": false,
+      "mcse": 0.0032916684338490953,
+      "mean": 0.18555555555555556,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 4,
+      "rhat": 1.0002015614641937,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": -0.0009857099217299714,
+      "ess_mean": 11075.82253434239,
+      "fixed": false,
+      "mcse": 0.0016336880396435641,
+      "mean": 0.3544083139887383,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0002654091544094,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 0.0010088602269603397,
+      "ess_mean": 12905.258779766173,
+      "fixed": false,
+      "mcse": 0.0006551594660931518,
+      "mean": 0.4571796689833609,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0003232129567803,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -2.3150305230368318e-05,
+      "ess_mean": 11507.355636197582,
+      "fixed": false,
+      "mcse": 0.001189179986444535,
+      "mean": 0.18841201702790078,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0002654091544094,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": 0.004772642756198431,
+      "ess_mean": 13320.300403756351,
+      "fixed": false,
+      "mcse": 0.004159491522931324,
+      "mean": 0.3601666666666667,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 0.9998296569856818,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": -0.003670808756400523,
+      "ess_mean": 16936.381583591334,
+      "fixed": false,
+      "mcse": 0.0038247504343424474,
+      "mean": 0.4525,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 0.9999764545065257,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.0011018339997978244,
+      "ess_mean": 13978.657528013488,
+      "fixed": false,
+      "mcse": 0.003300221469795933,
+      "mean": 0.18733333333333332,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 5,
+      "rhat": 1.0000298622675101,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": 0.0003160695884820708,
+      "ess_mean": 11043.611331305716,
+      "fixed": false,
+      "mcse": 0.0016383315005595648,
+      "mean": 0.35571009349895033,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0003146912584753,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 7.294238369665029e-05,
+      "ess_mean": 12911.109423782298,
+      "fixed": false,
+      "mcse": 0.0006485754194169568,
+      "mean": 0.4562437511400972,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0003747965895096,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.0003890119721786933,
+      "ess_mean": 11878.90460008043,
+      "fixed": false,
+      "mcse": 0.001185158309968921,
+      "mean": 0.18804615536095245,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0003146912584753,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": -0.0001718016882460427,
+      "ess_mean": 13636.14657985893,
+      "fixed": false,
+      "mcse": 0.0040984659145128065,
+      "mean": 0.3552222222222222,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.000108959611277,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 0.0003291912435994804,
+      "ess_mean": 16649.765692085395,
+      "fixed": false,
+      "mcse": 0.003860363192865998,
+      "mean": 0.4565,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 0.9999801447760313,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.00015738955535338217,
+      "ess_mean": 14109.024337861836,
+      "fixed": false,
+      "mcse": 0.003291295094266186,
+      "mean": 0.18827777777777777,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 6,
+      "rhat": 1.0002520778932837,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": -0.00112699430730967,
+      "ess_mean": 11553.308040641092,
+      "fixed": false,
+      "mcse": 0.0016108368023460538,
+      "mean": 0.3542670296031586,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0002629682922204,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 0.00035149970001574493,
+      "ess_mean": 12905.15623562207,
+      "fixed": false,
+      "mcse": 0.0006584361749697323,
+      "mean": 0.4565223084564163,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0001064357971894,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": 0.0007754946072940361,
+      "ess_mean": 12486.986050525968,
+      "fixed": false,
+      "mcse": 0.001154375803659637,
+      "mean": 0.18921066194042518,
+      "method": "conditional",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.0002629682922204,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "error": -0.001727357243801575,
+      "ess_mean": 13342.076129725205,
+      "fixed": false,
+      "mcse": 0.004139288516592561,
+      "mean": 0.3536666666666667,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.000184354798941,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "error": 0.0038291912435994835,
+      "ess_mean": 16932.63513670027,
+      "fixed": false,
+      "mcse": 0.0038302364481188986,
+      "mean": 0.46,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 0.9999974705378127,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "error": -0.0021018339997978253,
+      "ess_mean": 14409.813264360633,
+      "fixed": false,
+      "mcse": 0.003243780259934229,
+      "mean": 0.18633333333333332,
+      "method": "indicator",
+      "passed": true,
+      "repetition": 7,
+      "rhat": 1.000017079027694,
+      "state": 2
+    }
+  ],
+  "passed": true,
+  "references": {
+    "alpha": {
+      "coarse": {
+        "maximum_quadrature_error": 1.3043057819009527e-10,
+        "normal_prior_tail_probability_bound": 2.2571768119076647e-19,
+        "probabilities": [
+          0.29754436581949295,
+          0.5138336785848668,
+          0.18862195559564027
+        ],
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "maximum_quadrature_error": 7.361527466782132e-13,
+        "normal_prior_tail_probability_bound": 2.2571768119076647e-19,
+        "probabilities": [
+          0.29754436581949295,
+          0.5138336785848667,
+          0.18862195559564016
+        ],
+        "tolerance": 2e-10
+      }
+    },
+    "joint": {
+      "coarse": {
+        "maximum_quadrature_error": 3.2946013794643544e-09,
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "probabilities": [
+          0.3753128017287451,
+          0.4310957223995108,
+          0.19359147587174416
+        ],
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "maximum_quadrature_error": 4.5163303005566424e-11,
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "probabilities": [
+          0.375312801728745,
+          0.4310957223995108,
+          0.19359147587174413
+        ],
+        "tolerance": 2e-10
+      }
+    },
+    "regime": {
+      "coarse": {
+        "maximum_quadrature_error": 1.3558842271633318e-08,
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "probabilities": [
+          0.3553940239104684,
+          0.45617080875640054,
+          0.18843516733313118
+        ],
+        "tolerance": 2e-08
+      },
+      "fine": {
+        "maximum_quadrature_error": 8.997448729793875e-11,
+        "normal_prior_tail_probability_bound": 4.514353623815329e-19,
+        "probabilities": [
+          0.35539402391046826,
+          0.45617080875640054,
+          0.18843516733313115
+        ],
+        "tolerance": 2e-10
+      }
+    }
+  },
+  "repetitions": [
+    {
+      "case": "alpha",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 3879.884102872366,
+          "fixed": false,
+          "mcse": 0.00032924879860765134,
+          "mean": 0.2974654361004387,
+          "method": "conditional",
+          "rhat": 1.0009926584162148,
+          "state": 0
+        },
+        {
+          "ess_mean": 3880.249415084624,
+          "fixed": false,
+          "mcse": 0.000731850525305816,
+          "mean": 0.5139917025308471,
+          "method": "conditional",
+          "rhat": 1.0009939879160552,
+          "state": 1
+        },
+        {
+          "ess_mean": 3881.5987402873357,
+          "fixed": false,
+          "mcse": 0.0004029234662945591,
+          "mean": 0.18854286136871412,
+          "method": "conditional",
+          "rhat": 1.0009990407345604,
+          "state": 2
+        },
+        {
+          "ess_mean": 17551.305956315256,
+          "fixed": false,
+          "mcse": 0.003469285524072531,
+          "mean": 0.3031111111111111,
+          "method": "indicator",
+          "rhat": 0.9999979198351298,
+          "state": 0
+        },
+        {
+          "ess_mean": 17405.037336811292,
+          "fixed": false,
+          "mcse": 0.003789288854869446,
+          "mean": 0.51,
+          "method": "indicator",
+          "rhat": 0.9999353853551791,
+          "state": 1
+        },
+        {
+          "ess_mean": 18085.172668290375,
+          "fixed": false,
+          "mcse": 0.0028987944634348444,
+          "mean": 0.18688888888888888,
+          "method": "indicator",
+          "rhat": 0.9998399523948608,
+          "state": 2
+        }
+      ],
+      "repetition": 0,
+      "seed": 424886870
+    },
+    {
+      "case": "alpha",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 3650.853192605847,
+          "fixed": false,
+          "mcse": 0.00033026536874613047,
+          "mean": 0.29781786669847393,
+          "method": "conditional",
+          "rhat": 1.001330902778764,
+          "state": 0
+        },
+        {
+          "ess_mean": 3646.991859249132,
+          "fixed": false,
+          "mcse": 0.0007365294857135901,
+          "mean": 0.5132267338957454,
+          "method": "conditional",
+          "rhat": 1.0013254305368284,
+          "state": 1
+        },
+        {
+          "ess_mean": 3645.0975086041676,
+          "fixed": false,
+          "mcse": 0.0004065216850139975,
+          "mean": 0.18895539940578068,
+          "method": "conditional",
+          "rhat": 1.001322109964771,
+          "state": 2
+        },
+        {
+          "ess_mean": 17288.419478881824,
+          "fixed": false,
+          "mcse": 0.0034623765822949805,
+          "mean": 0.2932222222222222,
+          "method": "indicator",
+          "rhat": 0.9999846934093356,
+          "state": 0
+        },
+        {
+          "ess_mean": 17498.94832536978,
+          "fixed": false,
+          "mcse": 0.0037766849917041305,
+          "mean": 0.5205,
+          "method": "indicator",
+          "rhat": 0.9998716365167717,
+          "state": 1
+        },
+        {
+          "ess_mean": 17940.644995514274,
+          "fixed": false,
+          "mcse": 0.00290677656500288,
+          "mean": 0.18627777777777776,
+          "method": "indicator",
+          "rhat": 0.9998869182706915,
+          "state": 2
+        }
+      ],
+      "repetition": 1,
+      "seed": 2385089461
+    },
+    {
+      "case": "alpha",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 3795.8762948612157,
+          "fixed": false,
+          "mcse": 0.00032863367317744515,
+          "mean": 0.2979620939898763,
+          "method": "conditional",
+          "rhat": 1.0003813589891581,
+          "state": 0
+        },
+        {
+          "ess_mean": 3804.781662228609,
+          "fixed": false,
+          "mcse": 0.0007299158870888719,
+          "mean": 0.5128716441863789,
+          "method": "conditional",
+          "rhat": 1.0003845972996992,
+          "state": 1
+        },
+        {
+          "ess_mean": 3811.5965943357573,
+          "fixed": false,
+          "mcse": 0.0004017212731508949,
+          "mean": 0.18916626182374482,
+          "method": "conditional",
+          "rhat": 1.0003876839474042,
+          "state": 2
+        },
+        {
+          "ess_mean": 18260.0979334613,
+          "fixed": false,
+          "mcse": 0.003384651037870826,
+          "mean": 0.29794444444444446,
+          "method": "indicator",
+          "rhat": 1.0000759310129101,
+          "state": 0
+        },
+        {
+          "ess_mean": 17602.33631474923,
+          "fixed": false,
+          "mcse": 0.0037675155103773315,
+          "mean": 0.5127777777777778,
+          "method": "indicator",
+          "rhat": 1.0001662572022056,
+          "state": 1
+        },
+        {
+          "ess_mean": 18120.052311617867,
+          "fixed": false,
+          "mcse": 0.0029101688877996986,
+          "mean": 0.18927777777777777,
+          "method": "indicator",
+          "rhat": 0.9999359776511699,
+          "state": 2
+        }
+      ],
+      "repetition": 2,
+      "seed": 271254805
+    },
+    {
+      "case": "alpha",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 3824.689926198974,
+          "fixed": false,
+          "mcse": 0.00032297745157910815,
+          "mean": 0.2972985872111698,
+          "method": "conditional",
+          "rhat": 1.000726516302784,
+          "state": 0
+        },
+        {
+          "ess_mean": 3802.866584927689,
+          "fixed": false,
+          "mcse": 0.000722688069975051,
+          "mean": 0.5144184092083682,
+          "method": "conditional",
+          "rhat": 1.000726516302784,
+          "state": 1
+        },
+        {
+          "ess_mean": 3787.2600857826314,
+          "fixed": false,
+          "mcse": 0.00039990702132057987,
+          "mean": 0.18828300358046193,
+          "method": "conditional",
+          "rhat": 1.000726516302784,
+          "state": 2
+        },
+        {
+          "ess_mean": 17826.168988933514,
+          "fixed": false,
+          "mcse": 0.0034235725075654746,
+          "mean": 0.29733333333333334,
+          "method": "indicator",
+          "rhat": 1.0000303489183604,
+          "state": 0
+        },
+        {
+          "ess_mean": 17255.500618290174,
+          "fixed": false,
+          "mcse": 0.0038056640012440663,
+          "mean": 0.5100555555555556,
+          "method": "indicator",
+          "rhat": 1.0000534185688887,
+          "state": 1
+        },
+        {
+          "ess_mean": 17962.494893902574,
+          "fixed": false,
+          "mcse": 0.00294246149056301,
+          "mean": 0.19261111111111112,
+          "method": "indicator",
+          "rhat": 0.9999481279271878,
+          "state": 2
+        }
+      ],
+      "repetition": 3,
+      "seed": 2498718209
+    },
+    {
+      "case": "alpha",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 3776.722641901436,
+          "fixed": false,
+          "mcse": 0.00033451620295935265,
+          "mean": 0.2970393377868712,
+          "method": "conditional",
+          "rhat": 1.001079979919628,
+          "state": 0
+        },
+        {
+          "ess_mean": 3770.3702326030348,
+          "fixed": false,
+          "mcse": 0.0007446906458345865,
+          "mean": 0.514966220516682,
+          "method": "conditional",
+          "rhat": 1.001079979919628,
+          "state": 1
+        },
+        {
+          "ess_mean": 3766.506845734994,
+          "fixed": false,
+          "mcse": 0.00041046279755527915,
+          "mean": 0.187994441696447,
+          "method": "conditional",
+          "rhat": 1.001079979919628,
+          "state": 2
+        },
+        {
+          "ess_mean": 18058.791959762206,
+          "fixed": false,
+          "mcse": 0.0034076485674606073,
+          "mean": 0.2992222222222222,
+          "method": "indicator",
+          "rhat": 1.000174823015987,
+          "state": 0
+        },
+        {
+          "ess_mean": 17077.814532675766,
+          "fixed": false,
+          "mcse": 0.003825393584167236,
+          "mean": 0.5101666666666667,
+          "method": "indicator",
+          "rhat": 1.0000431970128592,
+          "state": 1
+        },
+        {
+          "ess_mean": 17910.436464315568,
+          "fixed": false,
+          "mcse": 0.0029350243248438945,
+          "mean": 0.19061111111111112,
+          "method": "indicator",
+          "rhat": 0.9998727522534293,
+          "state": 2
+        }
+      ],
+      "repetition": 4,
+      "seed": 568610405
+    },
+    {
+      "case": "alpha",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 3816.7260840570484,
+          "fixed": false,
+          "mcse": 0.00031453262385262783,
+          "mean": 0.29782410715022867,
+          "method": "conditional",
+          "rhat": 1.0018773810652772,
+          "state": 0
+        },
+        {
+          "ess_mean": 3794.873235454977,
+          "fixed": false,
+          "mcse": 0.0007055850474439871,
+          "mean": 0.5132538826062731,
+          "method": "conditional",
+          "rhat": 1.001897429696285,
+          "state": 1
+        },
+        {
+          "ess_mean": 3778.3062292386826,
+          "fixed": false,
+          "mcse": 0.00039125477281794555,
+          "mean": 0.18892201024349822,
+          "method": "conditional",
+          "rhat": 1.0019181503984982,
+          "state": 2
+        },
+        {
+          "ess_mean": 17833.029261213152,
+          "fixed": false,
+          "mcse": 0.0034389136219694374,
+          "mean": 0.3022222222222222,
+          "method": "indicator",
+          "rhat": 0.9998457199837487,
+          "state": 0
+        },
+        {
+          "ess_mean": 17302.209796417137,
+          "fixed": false,
+          "mcse": 0.003800480563001888,
+          "mean": 0.5103333333333333,
+          "method": "indicator",
+          "rhat": 1.000023579149334,
+          "state": 1
+        },
+        {
+          "ess_mean": 17587.93283707256,
+          "fixed": false,
+          "mcse": 0.0029428456438838554,
+          "mean": 0.18744444444444444,
+          "method": "indicator",
+          "rhat": 1.000087533720754,
+          "state": 2
+        }
+      ],
+      "repetition": 5,
+      "seed": 1507148550
+    },
+    {
+      "case": "alpha",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 3683.6011191648527,
+          "fixed": false,
+          "mcse": 0.00033245408439965305,
+          "mean": 0.2976260315869552,
+          "method": "conditional",
+          "rhat": 1.0008611665345535,
+          "state": 0
+        },
+        {
+          "ess_mean": 3665.6802894635,
+          "fixed": false,
+          "mcse": 0.0007420719699994018,
+          "mean": 0.5136496953054563,
+          "method": "conditional",
+          "rhat": 1.0008611665345535,
+          "state": 1
+        },
+        {
+          "ess_mean": 3652.7861800309443,
+          "fixed": false,
+          "mcse": 0.00040986937717783615,
+          "mean": 0.1887242731075884,
+          "method": "conditional",
+          "rhat": 1.0008611665345535,
+          "state": 2
+        },
+        {
+          "ess_mean": 17412.29821318641,
+          "fixed": false,
+          "mcse": 0.003471070515827963,
+          "mean": 0.29944444444444446,
+          "method": "indicator",
+          "rhat": 0.9999897277452358,
+          "state": 0
+        },
+        {
+          "ess_mean": 17661.292475812013,
+          "fixed": false,
+          "mcse": 0.003761406809257536,
+          "mean": 0.5117777777777778,
+          "method": "indicator",
+          "rhat": 0.999993021935153,
+          "state": 1
+        },
+        {
+          "ess_mean": 18171.022564702293,
+          "fixed": false,
+          "mcse": 0.0029031383611823483,
+          "mean": 0.18877777777777777,
+          "method": "indicator",
+          "rhat": 0.999890284620368,
+          "state": 2
+        }
+      ],
+      "repetition": 6,
+      "seed": 2793645274
+    },
+    {
+      "case": "alpha",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 3579.2571469770846,
+          "fixed": false,
+          "mcse": 0.0003435263075104355,
+          "mean": 0.297870179004833,
+          "method": "conditional",
+          "rhat": 1.0020523575969376,
+          "state": 0
+        },
+        {
+          "ess_mean": 3593.132023866232,
+          "fixed": false,
+          "mcse": 0.0007602481517033382,
+          "mean": 0.5130567531714846,
+          "method": "conditional",
+          "rhat": 1.0020523575969376,
+          "state": 1
+        },
+        {
+          "ess_mean": 3606.822061999781,
+          "fixed": false,
+          "mcse": 0.0004170723873725326,
+          "mean": 0.18907306782368244,
+          "method": "conditional",
+          "rhat": 1.0020523575969376,
+          "state": 2
+        },
+        {
+          "ess_mean": 18143.15104619125,
+          "fixed": false,
+          "mcse": 0.003381706141404285,
+          "mean": 0.2937777777777778,
+          "method": "indicator",
+          "rhat": 0.9998530939706578,
+          "state": 0
+        },
+        {
+          "ess_mean": 16584.42918244341,
+          "fixed": false,
+          "mcse": 0.0038807071846514696,
+          "mean": 0.5159444444444444,
+          "method": "indicator",
+          "rhat": 0.9998433273277523,
+          "state": 1
+        },
+        {
+          "ess_mean": 18026.98995708598,
+          "fixed": false,
+          "mcse": 0.002923563426103051,
+          "mean": 0.19027777777777777,
+          "method": "indicator",
+          "rhat": 1.0000533282168416,
+          "state": 2
+        }
+      ],
+      "repetition": 7,
+      "seed": 220620018
+    },
+    {
+      "case": "joint",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 7302.050706213714,
+          "fixed": false,
+          "mcse": 0.0024249070475711107,
+          "mean": 0.37299873238517506,
+          "method": "conditional",
+          "rhat": 1.001113266902315,
+          "state": 0
+        },
+        {
+          "ess_mean": 7120.609543546913,
+          "fixed": false,
+          "mcse": 0.0012099612342668983,
+          "mean": 0.43328416428184946,
+          "method": "conditional",
+          "rhat": 1.0004901289973027,
+          "state": 1
+        },
+        {
+          "ess_mean": 8321.132160838575,
+          "fixed": false,
+          "mcse": 0.0016676393497653706,
+          "mean": 0.19371710333297545,
+          "method": "conditional",
+          "rhat": 1.0011433019987088,
+          "state": 2
+        },
+        {
+          "ess_mean": 11190.945585095804,
+          "fixed": false,
+          "mcse": 0.004581215610515021,
+          "mean": 0.37694444444444447,
+          "method": "indicator",
+          "rhat": 1.0005743115429586,
+          "state": 0
+        },
+        {
+          "ess_mean": 15458.697995733331,
+          "fixed": false,
+          "mcse": 0.003980881942171187,
+          "mean": 0.4290555555555556,
+          "method": "indicator",
+          "rhat": 1.0000961978490541,
+          "state": 1
+        },
+        {
+          "ess_mean": 11684.163236709146,
+          "fixed": false,
+          "mcse": 0.003658319584814639,
+          "mean": 0.194,
+          "method": "indicator",
+          "rhat": 1.000186089301513,
+          "state": 2
+        }
+      ],
+      "repetition": 0,
+      "seed": 2868078562
+    },
+    {
+      "case": "joint",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 7213.864788925775,
+          "fixed": false,
+          "mcse": 0.002460777186780281,
+          "mean": 0.37482577759112173,
+          "method": "conditional",
+          "rhat": 1.0003992956300944,
+          "state": 0
+        },
+        {
+          "ess_mean": 7536.960266023651,
+          "fixed": false,
+          "mcse": 0.001182952821886848,
+          "mean": 0.4312279779446899,
+          "method": "conditional",
+          "rhat": 1.0010974408129578,
+          "state": 1
+        },
+        {
+          "ess_mean": 8254.908647954062,
+          "fixed": false,
+          "mcse": 0.0016899977629277812,
+          "mean": 0.19394624446418834,
+          "method": "conditional",
+          "rhat": 1.0001548214673404,
+          "state": 2
+        },
+        {
+          "ess_mean": 10824.884813030922,
+          "fixed": false,
+          "mcse": 0.004648240694291753,
+          "mean": 0.373,
+          "method": "indicator",
+          "rhat": 1.0001337469355698,
+          "state": 0
+        },
+        {
+          "ess_mean": 14833.251784157277,
+          "fixed": false,
+          "mcse": 0.004069067726489999,
+          "mean": 0.4335555555555556,
+          "method": "indicator",
+          "rhat": 1.0001036809463002,
+          "state": 1
+        },
+        {
+          "ess_mean": 11974.618634335206,
+          "fixed": false,
+          "mcse": 0.003609744745631226,
+          "mean": 0.19344444444444445,
+          "method": "indicator",
+          "rhat": 0.9998686713771869,
+          "state": 2
+        }
+      ],
+      "repetition": 1,
+      "seed": 2354360452
+    },
+    {
+      "case": "joint",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 7431.377060573266,
+          "fixed": false,
+          "mcse": 0.0024242048914369417,
+          "mean": 0.3774580351796965,
+          "method": "conditional",
+          "rhat": 1.0003974410647454,
+          "state": 0
+        },
+        {
+          "ess_mean": 7476.507651085819,
+          "fixed": false,
+          "mcse": 0.0011951575986417523,
+          "mean": 0.4312075581438446,
+          "method": "conditional",
+          "rhat": 1.000747970775248,
+          "state": 1
+        },
+        {
+          "ess_mean": 8367.656074045135,
+          "fixed": false,
+          "mcse": 0.001665170900167398,
+          "mean": 0.191334406676459,
+          "method": "conditional",
+          "rhat": 1.0003969646187247,
+          "state": 2
+        },
+        {
+          "ess_mean": 11123.69184519364,
+          "fixed": false,
+          "mcse": 0.00459810313901286,
+          "mean": 0.37822222222222224,
+          "method": "indicator",
+          "rhat": 1.0001315692880606,
+          "state": 0
+        },
+        {
+          "ess_mean": 16415.485081691593,
+          "fixed": false,
+          "mcse": 0.0038628147890975135,
+          "mean": 0.42877777777777776,
+          "method": "indicator",
+          "rhat": 0.9999083675372995,
+          "state": 1
+        },
+        {
+          "ess_mean": 11832.890964946899,
+          "fixed": false,
+          "mcse": 0.0036281234392040286,
+          "mean": 0.193,
+          "method": "indicator",
+          "rhat": 1.0001640805219423,
+          "state": 2
+        }
+      ],
+      "repetition": 2,
+      "seed": 1437442294
+    },
+    {
+      "case": "joint",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 6761.474037637237,
+          "fixed": false,
+          "mcse": 0.002534900688909639,
+          "mean": 0.3711769347229783,
+          "method": "conditional",
+          "rhat": 1.000859345573359,
+          "state": 0
+        },
+        {
+          "ess_mean": 6190.910130318777,
+          "fixed": false,
+          "mcse": 0.001303483135956933,
+          "mean": 0.4333797374907204,
+          "method": "conditional",
+          "rhat": 1.0005733413227278,
+          "state": 1
+        },
+        {
+          "ess_mean": 8315.876830909512,
+          "fixed": false,
+          "mcse": 0.0016954725206305228,
+          "mean": 0.19544332778630139,
+          "method": "conditional",
+          "rhat": 1.000745384642532,
+          "state": 2
+        },
+        {
+          "ess_mean": 10571.735291462744,
+          "fixed": false,
+          "mcse": 0.004692146922918823,
+          "mean": 0.3686111111111111,
+          "method": "indicator",
+          "rhat": 1.0005996137713435,
+          "state": 0
+        },
+        {
+          "ess_mean": 15452.246901551489,
+          "fixed": false,
+          "mcse": 0.003988916512119672,
+          "mean": 0.4356111111111111,
+          "method": "indicator",
+          "rhat": 1.000081209820586,
+          "state": 1
+        },
+        {
+          "ess_mean": 11514.32753725251,
+          "fixed": false,
+          "mcse": 0.0036979625309738833,
+          "mean": 0.19577777777777777,
+          "method": "indicator",
+          "rhat": 1.0005847185376686,
+          "state": 2
+        }
+      ],
+      "repetition": 3,
+      "seed": 2639042123
+    },
+    {
+      "case": "joint",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 7450.355919856929,
+          "fixed": false,
+          "mcse": 0.002404334720376995,
+          "mean": 0.37272001187036835,
+          "method": "conditional",
+          "rhat": 1.0001687224181737,
+          "state": 0
+        },
+        {
+          "ess_mean": 7112.226186054951,
+          "fixed": false,
+          "mcse": 0.0012144755571202462,
+          "mean": 0.4327011413745228,
+          "method": "conditional",
+          "rhat": 1.0002594612163285,
+          "state": 1
+        },
+        {
+          "ess_mean": 8580.586536818828,
+          "fixed": false,
+          "mcse": 0.0016524785110591826,
+          "mean": 0.19457884675510875,
+          "method": "conditional",
+          "rhat": 1.0002047046664961,
+          "state": 2
+        },
+        {
+          "ess_mean": 11341.845200194184,
+          "fixed": false,
+          "mcse": 0.004539561198820634,
+          "mean": 0.3723888888888889,
+          "method": "indicator",
+          "rhat": 1.0000544544441083,
+          "state": 0
+        },
+        {
+          "ess_mean": 15608.521726139657,
+          "fixed": false,
+          "mcse": 0.003970663296385527,
+          "mean": 0.43733333333333335,
+          "method": "indicator",
+          "rhat": 1.0002526887617498,
+          "state": 1
+        },
+        {
+          "ess_mean": 12553.702841818147,
+          "fixed": false,
+          "mcse": 0.003503387745043786,
+          "mean": 0.19027777777777777,
+          "method": "indicator",
+          "rhat": 1.0000890612197892,
+          "state": 2
+        }
+      ],
+      "repetition": 4,
+      "seed": 360360934
+    },
+    {
+      "case": "joint",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 7222.994658230801,
+          "fixed": false,
+          "mcse": 0.0024612115073917385,
+          "mean": 0.3758559239419672,
+          "method": "conditional",
+          "rhat": 1.0004268215773011,
+          "state": 0
+        },
+        {
+          "ess_mean": 7529.496903382279,
+          "fixed": false,
+          "mcse": 0.0011845651243827565,
+          "mean": 0.4308792166614393,
+          "method": "conditional",
+          "rhat": 1.0009724917346705,
+          "state": 1
+        },
+        {
+          "ess_mean": 8195.766416476263,
+          "fixed": false,
+          "mcse": 0.0016998661279872074,
+          "mean": 0.19326485939659338,
+          "method": "conditional",
+          "rhat": 1.0002451527352725,
+          "state": 2
+        },
+        {
+          "ess_mean": 11111.882778445146,
+          "fixed": false,
+          "mcse": 0.004601734336943305,
+          "mean": 0.37872222222222224,
+          "method": "indicator",
+          "rhat": 1.0004371014553055,
+          "state": 0
+        },
+        {
+          "ess_mean": 15983.433622134586,
+          "fixed": false,
+          "mcse": 0.00391819796980762,
+          "mean": 0.43194444444444446,
+          "method": "indicator",
+          "rhat": 1.000136126090837,
+          "state": 1
+        },
+        {
+          "ess_mean": 12147.370203731389,
+          "fixed": false,
+          "mcse": 0.0035547218923068255,
+          "mean": 0.18933333333333333,
+          "method": "indicator",
+          "rhat": 1.0000765572051848,
+          "state": 2
+        }
+      ],
+      "repetition": 5,
+      "seed": 2014836794
+    },
+    {
+      "case": "joint",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 7080.486984296662,
+          "fixed": false,
+          "mcse": 0.002483497338022714,
+          "mean": 0.3750469814318956,
+          "method": "conditional",
+          "rhat": 1.0001006017756937,
+          "state": 0
+        },
+        {
+          "ess_mean": 7300.2517727319355,
+          "fixed": false,
+          "mcse": 0.0011996959547855254,
+          "mean": 0.43122503264863077,
+          "method": "conditional",
+          "rhat": 1.000494717027697,
+          "state": 1
+        },
+        {
+          "ess_mean": 8332.119360956189,
+          "fixed": false,
+          "mcse": 0.001677835768982342,
+          "mean": 0.19372798591947363,
+          "method": "conditional",
+          "rhat": 0.999944289619341,
+          "state": 2
+        },
+        {
+          "ess_mean": 10934.798515265062,
+          "fixed": false,
+          "mcse": 0.004634697247124079,
+          "mean": 0.377,
+          "method": "indicator",
+          "rhat": 0.9998946157192943,
+          "state": 0
+        },
+        {
+          "ess_mean": 16270.287278181388,
+          "fixed": false,
+          "mcse": 0.0038815025805835042,
+          "mean": 0.4301111111111111,
+          "method": "indicator",
+          "rhat": 0.9999365917302663,
+          "state": 1
+        },
+        {
+          "ess_mean": 12426.920809381543,
+          "fixed": false,
+          "mcse": 0.003539570504255009,
+          "mean": 0.1928888888888889,
+          "method": "indicator",
+          "rhat": 1.0001628441380854,
+          "state": 2
+        }
+      ],
+      "repetition": 6,
+      "seed": 3047038288
+    },
+    {
+      "case": "joint",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 7042.3074636504625,
+          "fixed": false,
+          "mcse": 0.0025076052918346077,
+          "mean": 0.3767906629167425,
+          "method": "conditional",
+          "rhat": 1.000766089824717,
+          "state": 0
+        },
+        {
+          "ess_mean": 6830.217332092716,
+          "fixed": false,
+          "mcse": 0.0012628243330260356,
+          "mean": 0.4304568455653684,
+          "method": "conditional",
+          "rhat": 1.0012013688906074,
+          "state": 1
+        },
+        {
+          "ess_mean": 8163.024415626829,
+          "fixed": false,
+          "mcse": 0.0017013387359854184,
+          "mean": 0.1927524915178892,
+          "method": "conditional",
+          "rhat": 1.0006293275086522,
+          "state": 2
+        },
+        {
+          "ess_mean": 10803.26035953337,
+          "fixed": false,
+          "mcse": 0.004670190236780987,
+          "mean": 0.38005555555555554,
+          "method": "indicator",
+          "rhat": 1.0007590830461865,
+          "state": 0
+        },
+        {
+          "ess_mean": 16171.778887299215,
+          "fixed": false,
+          "mcse": 0.003887949446608782,
+          "mean": 0.42544444444444446,
+          "method": "indicator",
+          "rhat": 1.0002951217784457,
+          "state": 1
+        },
+        {
+          "ess_mean": 12346.709445460101,
+          "fixed": false,
+          "mcse": 0.003562287978232677,
+          "mean": 0.1945,
+          "method": "indicator",
+          "rhat": 1.0002471144661225,
+          "state": 2
+        }
+      ],
+      "repetition": 7,
+      "seed": 2467870053
+    },
+    {
+      "case": "regime",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 11538.714458576549,
+          "fixed": false,
+          "mcse": 0.0016203703388434163,
+          "mean": 0.3539642572449706,
+          "method": "conditional",
+          "rhat": 0.9999466338714292,
+          "state": 0
+        },
+        {
+          "ess_mean": 13084.57641881566,
+          "fixed": false,
+          "mcse": 0.0006583693214956632,
+          "mean": 0.45632126418996816,
+          "method": "conditional",
+          "rhat": 1.0000332341434452,
+          "state": 1
+        },
+        {
+          "ess_mean": 12017.575128669718,
+          "fixed": false,
+          "mcse": 0.0011783901077785921,
+          "mean": 0.18971447856506127,
+          "method": "conditional",
+          "rhat": 0.9999466338714292,
+          "state": 2
+        },
+        {
+          "ess_mean": 13925.14549848628,
+          "fixed": false,
+          "mcse": 0.004043538879925734,
+          "mean": 0.35055555555555556,
+          "method": "indicator",
+          "rhat": 0.9999486443374204,
+          "state": 0
+        },
+        {
+          "ess_mean": 17523.06839266387,
+          "fixed": false,
+          "mcse": 0.0037623088573341137,
+          "mean": 0.45555555555555555,
+          "method": "indicator",
+          "rhat": 0.9999820974872714,
+          "state": 1
+        },
+        {
+          "ess_mean": 14697.819269632537,
+          "fixed": false,
+          "mcse": 0.0032610655402519374,
+          "mean": 0.1938888888888889,
+          "method": "indicator",
+          "rhat": 0.9998526251114531,
+          "state": 2
+        }
+      ],
+      "repetition": 0,
+      "seed": 4163935799
+    },
+    {
+      "case": "regime",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 10950.996153606791,
+          "fixed": false,
+          "mcse": 0.0016601991002635778,
+          "mean": 0.3559045813016555,
+          "method": "conditional",
+          "rhat": 1.0000459436583538,
+          "state": 0
+        },
+        {
+          "ess_mean": 13099.233420894156,
+          "fixed": false,
+          "mcse": 0.0006591126227374546,
+          "mean": 0.45594578246089257,
+          "method": "conditional",
+          "rhat": 1.000040483316339,
+          "state": 1
+        },
+        {
+          "ess_mean": 11341.446597630236,
+          "fixed": false,
+          "mcse": 0.0012086897610691723,
+          "mean": 0.1881496362374519,
+          "method": "conditional",
+          "rhat": 1.0001147862685484,
+          "state": 2
+        },
+        {
+          "ess_mean": 13137.5899171049,
+          "fixed": false,
+          "mcse": 0.0041816123279006375,
+          "mean": 0.35755555555555557,
+          "method": "indicator",
+          "rhat": 0.9998805647868634,
+          "state": 0
+        },
+        {
+          "ess_mean": 16894.68588173661,
+          "fixed": false,
+          "mcse": 0.0038320169613603634,
+          "mean": 0.45611111111111113,
+          "method": "indicator",
+          "rhat": 0.9999544938157897,
+          "state": 1
+        },
+        {
+          "ess_mean": 13748.77207813706,
+          "fixed": false,
+          "mcse": 0.0033208453161096435,
+          "mean": 0.18633333333333332,
+          "method": "indicator",
+          "rhat": 0.9999325563668708,
+          "state": 2
+        }
+      ],
+      "repetition": 1,
+      "seed": 513063652
+    },
+    {
+      "case": "regime",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 10289.937071616434,
+          "fixed": false,
+          "mcse": 0.0017133161349953156,
+          "mean": 0.3578630909964811,
+          "method": "conditional",
+          "rhat": 1.0000664060379187,
+          "state": 0
+        },
+        {
+          "ess_mean": 12839.261613742327,
+          "fixed": false,
+          "mcse": 0.0006654770725805798,
+          "mean": 0.4552267901118377,
+          "method": "conditional",
+          "rhat": 0.9999627055335019,
+          "state": 1
+        },
+        {
+          "ess_mean": 10577.45164884198,
+          "fixed": false,
+          "mcse": 0.0012546714099221025,
+          "mean": 0.18691011889168122,
+          "method": "conditional",
+          "rhat": 1.0000664060379187,
+          "state": 2
+        },
+        {
+          "ess_mean": 14127.565703800194,
+          "fixed": false,
+          "mcse": 0.004040398656931318,
+          "mean": 0.36077777777777775,
+          "method": "indicator",
+          "rhat": 1.000098489647421,
+          "state": 0
+        },
+        {
+          "ess_mean": 17735.350609682664,
+          "fixed": false,
+          "mcse": 0.0037396501554649163,
+          "mean": 0.45544444444444443,
+          "method": "indicator",
+          "rhat": 1.000041946309714,
+          "state": 1
+        },
+        {
+          "ess_mean": 13094.098240242543,
+          "fixed": false,
+          "mcse": 0.0033847373341860843,
+          "mean": 0.1837777777777778,
+          "method": "indicator",
+          "rhat": 1.000205107424833,
+          "state": 2
+        }
+      ],
+      "repetition": 2,
+      "seed": 3794134399
+    },
+    {
+      "case": "regime",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 11414.620598789968,
+          "fixed": false,
+          "mcse": 0.0016134725916661062,
+          "mean": 0.35513852431363707,
+          "method": "conditional",
+          "rhat": 1.0000449124866617,
+          "state": 0
+        },
+        {
+          "ess_mean": 13064.71109429471,
+          "fixed": false,
+          "mcse": 0.0006557353774696445,
+          "mean": 0.4568693569963889,
+          "method": "conditional",
+          "rhat": 1.0001361731158012,
+          "state": 1
+        },
+        {
+          "ess_mean": 11713.80531419639,
+          "fixed": false,
+          "mcse": 0.0011781075906263211,
+          "mean": 0.187992118689974,
+          "method": "conditional",
+          "rhat": 1.0000449124866617,
+          "state": 2
+        },
+        {
+          "ess_mean": 13491.739580223715,
+          "fixed": false,
+          "mcse": 0.004111846786732893,
+          "mean": 0.352,
+          "method": "indicator",
+          "rhat": 1.0000261929646899,
+          "state": 0
+        },
+        {
+          "ess_mean": 16824.758303900115,
+          "fixed": false,
+          "mcse": 0.003842938987460774,
+          "mean": 0.4607222222222222,
+          "method": "indicator",
+          "rhat": 0.9999100540932394,
+          "state": 1
+        },
+        {
+          "ess_mean": 14077.452831095015,
+          "fixed": false,
+          "mcse": 0.003288245350945855,
+          "mean": 0.18727777777777777,
+          "method": "indicator",
+          "rhat": 0.999937552261982,
+          "state": 2
+        }
+      ],
+      "repetition": 3,
+      "seed": 2164545786
+    },
+    {
+      "case": "regime",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 10590.555086975595,
+          "fixed": false,
+          "mcse": 0.0016813339713136982,
+          "mean": 0.3577635534731743,
+          "method": "conditional",
+          "rhat": 1.0000165597631365,
+          "state": 0
+        },
+        {
+          "ess_mean": 12294.196392709013,
+          "fixed": false,
+          "mcse": 0.0006786448375078725,
+          "mean": 0.45564302323856953,
+          "method": "conditional",
+          "rhat": 1.0001630267900001,
+          "state": 1
+        },
+        {
+          "ess_mean": 11064.126943468586,
+          "fixed": false,
+          "mcse": 0.0012208060558137885,
+          "mean": 0.18659342328825623,
+          "method": "conditional",
+          "rhat": 1.0000165597631365,
+          "state": 2
+        },
+        {
+          "ess_mean": 12924.662768308424,
+          "fixed": false,
+          "mcse": 0.00421635201366242,
+          "mean": 0.3577222222222222,
+          "method": "indicator",
+          "rhat": 1.0002505914476707,
+          "state": 0
+        },
+        {
+          "ess_mean": 16865.899928607618,
+          "fixed": false,
+          "mcse": 0.0038356974741526094,
+          "mean": 0.4567222222222222,
+          "method": "indicator",
+          "rhat": 1.000076323911055,
+          "state": 1
+        },
+        {
+          "ess_mean": 13948.496236172983,
+          "fixed": false,
+          "mcse": 0.0032916684338490953,
+          "mean": 0.18555555555555556,
+          "method": "indicator",
+          "rhat": 1.0002015614641937,
+          "state": 2
+        }
+      ],
+      "repetition": 4,
+      "seed": 4200558853
+    },
+    {
+      "case": "regime",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 11075.82253434239,
+          "fixed": false,
+          "mcse": 0.0016336880396435641,
+          "mean": 0.3544083139887383,
+          "method": "conditional",
+          "rhat": 1.0002654091544094,
+          "state": 0
+        },
+        {
+          "ess_mean": 12905.258779766173,
+          "fixed": false,
+          "mcse": 0.0006551594660931518,
+          "mean": 0.4571796689833609,
+          "method": "conditional",
+          "rhat": 1.0003232129567803,
+          "state": 1
+        },
+        {
+          "ess_mean": 11507.355636197582,
+          "fixed": false,
+          "mcse": 0.001189179986444535,
+          "mean": 0.18841201702790078,
+          "method": "conditional",
+          "rhat": 1.0002654091544094,
+          "state": 2
+        },
+        {
+          "ess_mean": 13320.300403756351,
+          "fixed": false,
+          "mcse": 0.004159491522931324,
+          "mean": 0.3601666666666667,
+          "method": "indicator",
+          "rhat": 0.9998296569856818,
+          "state": 0
+        },
+        {
+          "ess_mean": 16936.381583591334,
+          "fixed": false,
+          "mcse": 0.0038247504343424474,
+          "mean": 0.4525,
+          "method": "indicator",
+          "rhat": 0.9999764545065257,
+          "state": 1
+        },
+        {
+          "ess_mean": 13978.657528013488,
+          "fixed": false,
+          "mcse": 0.003300221469795933,
+          "mean": 0.18733333333333332,
+          "method": "indicator",
+          "rhat": 1.0000298622675101,
+          "state": 2
+        }
+      ],
+      "repetition": 5,
+      "seed": 3476854836
+    },
+    {
+      "case": "regime",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 11043.611331305716,
+          "fixed": false,
+          "mcse": 0.0016383315005595648,
+          "mean": 0.35571009349895033,
+          "method": "conditional",
+          "rhat": 1.0003146912584753,
+          "state": 0
+        },
+        {
+          "ess_mean": 12911.109423782298,
+          "fixed": false,
+          "mcse": 0.0006485754194169568,
+          "mean": 0.4562437511400972,
+          "method": "conditional",
+          "rhat": 1.0003747965895096,
+          "state": 1
+        },
+        {
+          "ess_mean": 11878.90460008043,
+          "fixed": false,
+          "mcse": 0.001185158309968921,
+          "mean": 0.18804615536095245,
+          "method": "conditional",
+          "rhat": 1.0003146912584753,
+          "state": 2
+        },
+        {
+          "ess_mean": 13636.14657985893,
+          "fixed": false,
+          "mcse": 0.0040984659145128065,
+          "mean": 0.3552222222222222,
+          "method": "indicator",
+          "rhat": 1.000108959611277,
+          "state": 0
+        },
+        {
+          "ess_mean": 16649.765692085395,
+          "fixed": false,
+          "mcse": 0.003860363192865998,
+          "mean": 0.4565,
+          "method": "indicator",
+          "rhat": 0.9999801447760313,
+          "state": 1
+        },
+        {
+          "ess_mean": 14109.024337861836,
+          "fixed": false,
+          "mcse": 0.003291295094266186,
+          "mean": 0.18827777777777777,
+          "method": "indicator",
+          "rhat": 1.0002520778932837,
+          "state": 2
+        }
+      ],
+      "repetition": 6,
+      "seed": 4241676692
+    },
+    {
+      "case": "regime",
+      "complete": true,
+      "converged": true,
+      "records": [
+        {
+          "ess_mean": 11553.308040641092,
+          "fixed": false,
+          "mcse": 0.0016108368023460538,
+          "mean": 0.3542670296031586,
+          "method": "conditional",
+          "rhat": 1.0002629682922204,
+          "state": 0
+        },
+        {
+          "ess_mean": 12905.15623562207,
+          "fixed": false,
+          "mcse": 0.0006584361749697323,
+          "mean": 0.4565223084564163,
+          "method": "conditional",
+          "rhat": 1.0001064357971894,
+          "state": 1
+        },
+        {
+          "ess_mean": 12486.986050525968,
+          "fixed": false,
+          "mcse": 0.001154375803659637,
+          "mean": 0.18921066194042518,
+          "method": "conditional",
+          "rhat": 1.0002629682922204,
+          "state": 2
+        },
+        {
+          "ess_mean": 13342.076129725205,
+          "fixed": false,
+          "mcse": 0.004139288516592561,
+          "mean": 0.3536666666666667,
+          "method": "indicator",
+          "rhat": 1.000184354798941,
+          "state": 0
+        },
+        {
+          "ess_mean": 16932.63513670027,
+          "fixed": false,
+          "mcse": 0.0038302364481188986,
+          "mean": 0.46,
+          "method": "indicator",
+          "rhat": 0.9999974705378127,
+          "state": 1
+        },
+        {
+          "ess_mean": 14409.813264360633,
+          "fixed": false,
+          "mcse": 0.003243780259934229,
+          "mean": 0.18633333333333332,
+          "method": "indicator",
+          "rhat": 1.000017079027694,
+          "state": 2
+        }
+      ],
+      "repetition": 7,
+      "seed": 1063446693
+    }
+  ],
+  "source": {
+    "files": {
+      "toytree/pcm/__init__.py": "9640e71895b67a33d5e1f6ef964db11f6bcc1c94b255326de2ac02945f138b8c",
+      "toytree/pcm/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/pcm/src/_bayesian_nuts.py": "6632152201e207c4797de1dd6a22bccf11ad4530e7f3339f07664e5e79d5f1e4",
+      "toytree/pcm/src/_inference_utils.py": "13ec72eaf278ea7a7a0cbcdf73074f0136fb9ee4dd4c487e00590ef00ce79371",
+      "toytree/pcm/src/_mcmc_diagnostics.py": "d4f3067a58dc1c5dcac0454d052dae404bf8f4b56c90b24d33bf431d74d6e063",
+      "toytree/pcm/src/diversification/__init__.py": "a1c4bef2fbf486885132e2c14336b58c5db5c382c213b8ef0b27ead277115720",
+      "toytree/pcm/src/diversification/blomberg.py": "5e28889f6f415fcd9f6a391cb44581915bd07ab472147b9d0c036f168065a77c",
+      "toytree/pcm/src/diversification/diversification.py": "537906524d379c2705a7cb7f6a239ec9330adfc1783b2cf94051bbce1ef10042",
+      "toytree/pcm/src/diversification/red.py": "9f7812431f18561b1c7330d9f33be09530f8a37325d75b6fe39ea1007f545ec7",
+      "toytree/pcm/src/phylocom/__init__.py": "677ec87fe42f7cfd4c64fd3364279d6116cb9c98ac7b365e3bf137ace4cccfea",
+      "toytree/pcm/src/phylocom/metrics.py": "176bad22f2796748d6efc220d5537aab12eea474b8895f3a7f18432851092716",
+      "toytree/pcm/src/phylocom/phylocom.py": "893cf85956f70c8de5ba472f61132e92d0bec3453ca1f488f9ee05f4f30c4b8b",
+      "toytree/pcm/src/phylolinalg/__init__.py": "b2d4135b00345fd7214063e06a267c5a0fde4dcd91e6cadb80bd5b1e62c472a8",
+      "toytree/pcm/src/phylolinalg/_glm_families.py": "4b619a41c5c75ad3eca9fd308ec6ee91dc206b22333dff673811f9f9781ceb33",
+      "toytree/pcm/src/phylolinalg/pglm.py": "b76e89e6b7c5ad50a45278dae8f4d3008546ff33ecd7c146dff39857ac3d066a",
+      "toytree/pcm/src/phylolinalg/pgls.py": "f82872629517b25fd45aa95233af19823103c3b96a777f7dbda8d7fda36a1c1a",
+      "toytree/pcm/src/phylolinalg/pgls_anova.py": "e37f0ac05ae5999387998cfdbe791cc3795d21e3caa8d82422724c17a1d9e81c",
+      "toytree/pcm/src/phylolinalg/pgls_infer.py": "517930ded81fb1baf8529cca6a7207290a3081545ea2ec1256d94f46db8b0c35",
+      "toytree/pcm/src/sim/__init__.py": "92be5269acd28e79a33ad762c7d1a85c0110706f4c92c48bfbea838b6eda2bd1",
+      "toytree/pcm/src/sim/_continuous_sim_shared.py": "224bca1c13bb69896d64415875653b30c759a4fdffeb75da03ce741691d54d55",
+      "toytree/pcm/src/sim/_regression_sim_shared.py": "1f09d5a5db17741ff93126d35d983ff9b6dccbcfd40efff120fca050bb83bdc6",
+      "toytree/pcm/src/sim/_utils.py": "4b9292cc234142c73d8bd7e61660d19775c02cbc1a6110aca6327b988ceb8a4f",
+      "toytree/pcm/src/sim/sim_continuous.py": "ed85b7e1272224b712655986fd19e379e373141ab2a40ec336a55e713cdc984e",
+      "toytree/pcm/src/sim/sim_continuous_mvn.py": "fe14f9776a377d2a177ff4f48192d79eacb59d27536d5302e0ab7b37c9ae9758",
+      "toytree/pcm/src/sim/sim_discrete.py": "d52db813e24e6e3d4caf46a685b854e9aa955a651590c28b6bc5f99114f21e2a",
+      "toytree/pcm/src/sim/sim_discrete_correlated.py": "588384880cc9e03a1ebcdf5d2514b5b31153218286d938152d69d5dfdcde9cf6",
+      "toytree/pcm/src/sim/sim_discrete_hidden.py": "eba5e5a5e225bd41fc8e55d5ef5b32457ec797b10e892a196255f072fe29d2f6",
+      "toytree/pcm/src/sim/sim_discrete_threshold.py": "76e3abf35c9537fe996bafd01b52e07efa3a658a820837b4edd605822096f298",
+      "toytree/pcm/src/sim/sim_pglm.py": "806eae72b828f2aae18fb0c32a2c4027595a4b8d05bee8e14d9e46e214573b6c",
+      "toytree/pcm/src/sim/sim_pgls.py": "f598f37f3b5d53f8a811c9ef7e0c255155d1b4c86891b61d234970769f7da2dd",
+      "toytree/pcm/src/sim/sim_stochastic_mapping.py": "fc09930ff5c471a4d171daece9b6fc6f5bc084cb2722a0bec1b52cde2c6100cc",
+      "toytree/pcm/src/traits/__init__.py": "adea6a3e7998995b403b8f1a99370bebc646328f8864597330b2366604bfee6d",
+      "toytree/pcm/src/traits/_ctmc_fit.py": "cc53a512cbc759ea1d4d3c4c00b0e09df57d0a2adb5c4a85f6a04f08df8f58de",
+      "toytree/pcm/src/traits/_ctmc_pruning.py": "36078ddba20a86cf7ff7e945ecc6cb27f3095802f4f73591c540f025e6d2528b",
+      "toytree/pcm/src/traits/_ctmc_state_labels.py": "2434d108f5a658515b3e398e1897835e30fe3789553161c5203376baa556c96b",
+      "toytree/pcm/src/traits/_gaussian_tree.py": "d62f8d3fc510708b60765a655e1ed9125d28d1e0270789b62088fa66de7e99eb",
+      "toytree/pcm/src/traits/_multivariate_gaussian.py": "00a589b2cae7b586cf8fd766a1c64b294d61e2f4ccc1caf4ff5667704084894a",
+      "toytree/pcm/src/traits/_threshold_diagnostics.py": "916db5517e9ca0529a25b95f12b71c8f02c3a61f8590d92fe978822516e960fc",
+      "toytree/pcm/src/traits/_threshold_execution.py": "3129294d8f3a1da965413b6026345c12ded040460a2bb98c39d76cb2333884e0",
+      "toytree/pcm/src/traits/_threshold_model.py": "1ac4427a742bff29ffca0951838c07742f99bda91278eeb3aed6714df6b7cd5c",
+      "toytree/pcm/src/traits/_threshold_ou_model.py": "d82baa043b14f833f6622d55ba6c5a199bb0dbfe9dfdc11d892094a829cb3d1f",
+      "toytree/pcm/src/traits/_threshold_ou_reuse.py": "e2fe93811f727fd26f4bd6636b7176c7c761cda96ce353bbd18b8c96ae7eecd0",
+      "toytree/pcm/src/traits/_threshold_ou_sampler.py": "4da3fffbd30f7de9fa290005fb2abd0d2b7c57a4e9aeebe6833b02b7a851742b",
+      "toytree/pcm/src/traits/_threshold_probabilities.py": "ab505dc82ce4b5c7fff670d1725b854b36207cd3a3a52fb6316b6bd065125e14",
+      "toytree/pcm/src/traits/_threshold_pyro.py": "7b39e9aa64c618566828efcf0f9b8f74b6f8283f4ff56fd35137b3cb04cb307b",
+      "toytree/pcm/src/traits/_threshold_sampler.py": "cb128bb96a035ca4dec0bbfd71028ff7f8bbf25734b15b30c559962d954573ed",
+      "toytree/pcm/src/traits/aic_table.py": "a0c1de4ef9d6b5d875102e6decb8f3bf434c53f876a08ded2738b8950d0c9c25",
+      "toytree/pcm/src/traits/fit_continuous_ml.py": "62b85e157e1307d3602460b32a754642bf80e27992f8b7c6afbaf476f3652e31",
+      "toytree/pcm/src/traits/fit_continuous_regime_ml.py": "bdc10c3fd085e7b13f5bae1fc7c309efa038f8244484ee46c2be63fc90a68869",
+      "toytree/pcm/src/traits/fit_discrete_correlated_ctmc.py": "d79cbfabc39629c9605cf61f2b2cf0355e2f6717392ff471c6276aee0da22356",
+      "toytree/pcm/src/traits/fit_discrete_ctmc.py": "cc59dcccd20c1a609aacba879430ff05c61eee450b1a8a0e43c303c09e075f1c",
+      "toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py": "09f240071dd80f0b1919fa06ca9ed48bddc29673dfabdbcf9deea72944fb3a7f",
+      "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py": "27f444784526995b5825d1eb036a5a2156bb8567c05dc758a256ae2523a86a51",
+      "toytree/pcm/src/traits/fit_multivariate_continuous_ml.py": "b66496f056ba2477d678193cf8304558b3f31beeed1e6f0f38ceaf6ee70e5cfe",
+      "toytree/pcm/src/traits/parsimony.py": "d7fbd9560ea042029d05c2430fcdbe806875317b44b871aa5527476fd02ea8ef",
+      "toytree/pcm/src/traits/pgls_matrix.py": "f2fd08f26ebe5a014a7fef2da9c9c440e21c1278a5499fc42df9fa5849d28e76",
+      "toytree/pcm/src/traits/phylo_anova.py": "6694b20b5875f8d5eee6af02f6b0d226156901b05819aeea7e00910879fa7a8d",
+      "toytree/pcm/src/traits/phylosignal_k.py": "b0551272e01345d83d3bf4b0129f9f1c0c2bd00e39a710697c914525d3690d51",
+      "toytree/pcm/src/traits/phylosignal_lambda.py": "53e9f4e0fadfdf7d39fffb994eec9f50c852738a62f7a1a90e0343e62f9a140c",
+      "toytree/pcm/src/traits/pic.py": "127f97bfc15d92bdbe0aff513938ba12eec2ad3b39774b404554ec0e481e8f8f",
+      "toytree/pcm/src/utils.py": "69a2b24b52d3bf260452d1ed111f3564b3fc55c805b975b6a92d28b63287d1e6",
+      "toytree/pcm/src/vcv.py": "90df3f5277803a682cb38bf6fa451e4f63cdcbab044cdab32ac1601e86735069",
+      "validation/pcm_inference/threshold_ou_study.py": "88b2a0d8cdb03a0261d5255f256008c756496f9beca43eff8172d488c9ccaa79"
+    },
+    "sha256": "6efc35984717e8d0236b08da4c8bdfc52bee149fd9dbec64a8be6ed7cf4b9730"
+  },
+  "summaries": [
+    {
+      "case": "alpha",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.00032169925936625937,
+      "mean_error": 6.858912161289421e-05,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.0003296138677012774,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0007296366092122174,
+      "mean_error": -0.00015429840721227495,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.0007343533380994231,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0004084128439318439,
+      "mean_error": 8.570928559954727e-05,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.0004050331923385133,
+      "state": 2
+    },
+    {
+      "case": "alpha",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.003545302366689219,
+      "mean_error": 0.000740356402729278,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.003430072295506813,
+      "state": 0
+    },
+    {
+      "case": "alpha",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.003751660420172531,
+      "mean_error": -0.0011392341404222878,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.0038010634890905414,
+      "state": 1
+    },
+    {
+      "case": "alpha",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.002127326509401281,
+      "mean_error": 0.0003988777376931728,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.00292039521385423,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.00215839239063665,
+      "mean_error": -0.0007036692237518266,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.0024630347203696283,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0011446069914684968,
+      "mean_error": 0.0006994868643724339,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.0012197845420048497,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0012229548095970232,
+      "mean_error": 4.1823593795106695e-06,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.001681310912628741,
+      "state": 2
+    },
+    {
+      "case": "joint",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.003894263576172713,
+      "mean_error": 0.0003052538268105767,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.004620973158481038,
+      "state": 0
+    },
+    {
+      "case": "joint",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0039157730039795354,
+      "mean_error": 0.0003834442671559052,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.003945538330857531,
+      "state": 1
+    },
+    {
+      "case": "joint",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.002136594316516035,
+      "mean_error": -0.000688698093966357,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.0035947877945377484,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0015112414553117637,
+      "mean_error": 0.00023340664212746082,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.0016467905495804061,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.000636373201135862,
+      "mean_error": 7.318444079086606e-05,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.0006599914057207853,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0010442717633847999,
+      "mean_error": -0.0003065910829182679,
+      "method": "conditional",
+      "n": 8,
+      "rms_mcse": 0.0011965247703467233,
+      "state": 2
+    },
+    {
+      "case": "regime",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0037273418948911745,
+      "mean_error": 0.0005643094228650752,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.004124292665829056,
+      "state": 0
+    },
+    {
+      "case": "regime",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0026181095000968415,
+      "mean_error": 0.000523635688043908,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.0038161972483137505,
+      "state": 1
+    },
+    {
+      "case": "regime",
+      "covered_two_mcse": 8,
+      "empirical_sd": 0.0029681956110042974,
+      "mean_error": -0.0010879451109089312,
+      "method": "indicator",
+      "n": 8,
+      "rms_mcse": 0.0032979698865585553,
+      "state": 2
+    }
+  ]
+}

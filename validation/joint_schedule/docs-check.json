@@ -1,0 +1,8 @@
+{
+  "build": "passed",
+  "heading": "experimental-joint-fit-starting-policy",
+  "record_link": "present",
+  "local_optimum_caveat": "present",
+  "outputs": "reused; only prose changed",
+  "inspection": "generated HTML checked; no live desktop/narrow inspection"
+}

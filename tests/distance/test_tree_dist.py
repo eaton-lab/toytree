@@ -139,5 +139,5 @@ class TestTreeDistances(PytestCompat):
     def test_kf_branch_score_requires_identical_tip_sets(self):
         t1 = toytree.tree("((a:1,b:1),(c:1,d:1));")
         t2 = toytree.tree("((a:1,b:1),(c:1,e:1));")
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ToytreeError):
             get_treedist_kf_branch_score(t1, t2)

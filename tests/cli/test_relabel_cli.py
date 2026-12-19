@@ -60,10 +60,10 @@ class TestRelabelCLI(PytestCompat):
         tree = toytree.tree(out_nwk)
         self.assertEqual(tree[0].name, "<b><i>X_aa|x</i></b>")
 
-    def test_binary_output(self):
-        out = self.tmpdir / "out.bin"
+    def test_metadata_output(self):
+        out = self.tmpdir / "out.nwk"
         args = self.parser.parse_args(
-            ["-i", str(self.tree_path), "--prepend", "X_", "-b", "-o", str(out)]
+            ["-i", str(self.tree_path), "--prepend", "X_", "-o", str(out)]
         )
         run_relabel(args)
         obj = read_tree_auto(str(out))
@@ -107,9 +107,9 @@ class TestRelabelCLI(PytestCompat):
             "aa|x\talpha one\nab|y\tbeta two\n",
             encoding="utf-8",
         )
-        out = self.tmpdir / "imap_spaces.bin"
+        out = self.tmpdir / "imap_spaces.nwk"
         args = self.parser.parse_args(
-            ["-i", str(self.tree_path), "--imap", str(imap), "-b", "-o", str(out)]
+            ["-i", str(self.tree_path), "--imap", str(imap), "-o", str(out)]
         )
         run_relabel(args)
         tree = read_tree_auto(str(out))
@@ -123,7 +123,7 @@ class TestRelabelCLI(PytestCompat):
             encoding="utf-8",
         )
         out_nwk, err = self._run_capture(
-            ["-i", str(self.tree_path), "--imap", str(imap)]
+            ["-i", str(self.tree_path), "--imap", str(imap), "--allow-unmatched"]
         )
         tree = toytree.tree(out_nwk)
         self.assertIn(

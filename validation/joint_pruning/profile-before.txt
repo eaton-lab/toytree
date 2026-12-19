@@ -1,0 +1,36 @@
+Sat Oct 10 13:32:28 2026    /tmp/joint-pruning.prof
+
+         10822137 function calls (10767225 primitive calls) in 19.731 seconds
+
+   Ordered by: cumulative time
+   List reduced from 6097 to 47 due to restriction <'sequence_tree|site_rates|_sequence_parameters'>
+   List reduced from 47 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001   18.866   18.866 sequence_tree.py:353(fit_sequence_tree)
+        1    0.021    0.021   18.696   18.696 _sequence_parameters.py:267(joint_fit)
+      193    0.032    0.000   16.144    0.084 sequence_tree.py:525(objective)
+      189    0.001    0.000   16.020    0.085 _sequence_parameters.py:284(evaluate)
+     1144    4.415    0.004   15.978    0.014 sequence_tree.py:201(_evaluate_category)
+      195    0.015    0.000   15.972    0.082 sequence_tree.py:157(evaluate)
+   400520    2.516    0.000    8.623    0.000 sequence_tree.py:66(_normalized)
+     4434    0.004    0.000    5.514    0.001 _sequence_parameters.py:366(probe)
+     2424    0.001    0.000    3.177    0.001 _sequence_parameters.py:382(<lambda>)
+     4334    0.003    0.000    2.388    0.001 sequence_tree.py:578(probe)
+    18488    0.527    0.000    1.936    0.000 sequence_tree.py:108(_transitions)
+        2    0.000    0.000    0.201    0.101 sequence_tree.py:573(verification_probes)
+      356    0.085    0.000    0.112    0.000 sequence_tree.py:128(_transition_derivatives)
+      283    0.002    0.000    0.071    0.000 _sequence_parameters.py:155(decode)
+      171    0.002    0.000    0.067    0.000 _sequence_parameters.py:136(_decode)
+      376    0.015    0.000    0.063    0.000 site_rates.py:74(discrete_gamma)
+      196    0.050    0.000    0.050    0.000 sequence_tree.py:519(expand)
+      376    0.012    0.000    0.041    0.000 site_rates.py:34(__init__)
+        1    0.000    0.000    0.034    0.034 sequence_tree.py:289(sequence_tree_loglikelihood)
+     1144    0.012    0.000    0.028    0.000 site_rates.py:119(_scaled_lengths)
+       89    0.005    0.000    0.015    0.000 _sequence_parameters.py:161(derivatives)
+        2    0.002    0.001    0.008    0.004 sequence_tree.py:76(__init__)
+        3    0.001    0.000    0.003    0.001 sequence_tree.py:25(_validate_tree_model)
+      260    0.002    0.000    0.002    0.000 _sequence_parameters.py:130(_rates_at)
+        1    0.000    0.000    0.002    0.002 _sequence_parameters.py:199(table)
+
+

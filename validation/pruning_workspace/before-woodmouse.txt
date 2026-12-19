@@ -1,0 +1,63 @@
+         5681711 function calls (5627031 primitive calls) in 7.342 seconds
+
+   Ordered by: cumulative time
+   List reduced from 5867 to 55 due to restriction <55>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    7.345    7.345 study.py:22(run)
+        1    0.000    0.000    6.665    6.665 sequence_joint_search.py:27(search_sequence_tree_joint)
+       30    0.014    0.000    4.991    0.166 sequence_tree.py:402(fit_sequence_tree)
+      107    0.003    0.000    4.435    0.041 _minimize.py:53(minimize)
+     3057    0.003    0.000    4.217    0.001 _differentiable_functions.py:292(_update_fun)
+     5714    0.017    0.000    4.217    0.001 _optimize.py:70(_compute_if_needed)
+     2945    0.009    0.000    4.214    0.001 _differentiable_functions.py:15(wrapped)
+     2945    0.003    0.000    4.198    0.001 _optimize.py:77(__call__)
+     2005    0.096    0.000    4.054    0.002 sequence_tree.py:577(objective)
+      104    0.054    0.001    3.882    0.037 _lbfgsb_py.py:250(_minimize_lbfgsb)
+     2658    0.007    0.000    3.719    0.001 _differentiable_functions.py:340(fun_and_grad)
+        2    0.000    0.000    3.597    1.799 sequence_joint_search.py:227(parameter_fit)
+        2    0.005    0.002    3.573    1.787 _sequence_parameters.py:267(joint_fit)
+     2126    1.190    0.001    3.325    0.002 sequence_tree.py:234(_evaluate_category)
+     2094    0.005    0.000    3.312    0.002 sequence_tree.py:172(evaluate)
+     1382    0.002    0.000    3.208    0.002 _sequence_parameters.py:284(evaluate)
+        2    0.002    0.001    3.052    1.526 sequence_search.py:63(search_sequence_tree)
+      184    0.003    0.000    2.796    0.015 __init__.py:1(<module>)
+       72    0.007    0.000    1.477    0.021 _sequence_nni.py:277(fit)
+       28    0.001    0.000    1.400    0.050 sequence_search.py:180(refit)
+     6443    0.014    0.000    1.328    0.000 _sequence_nni.py:281(objective)
+     6443    0.268    0.000    1.314    0.000 _sequence_nni.py:186(evaluate)
+      484    0.035    0.000    1.047    0.002 _sequence_verification.py:6(adaptive_derivative)
+   170498    0.973    0.000    0.990    0.000 sequence_tree.py:69(_normalized)
+     6478    0.202    0.000    0.718    0.000 sequence_tree.py:123(_transitions)
+   1391/9    0.006    0.000    0.649    0.072 <frozen importlib._bootstrap>:1349(_find_and_load)
+   1384/8    0.005    0.000    0.648    0.081 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+  1339/10    0.003    0.000    0.648    0.065 <frozen importlib._bootstrap>:911(_load_unlocked)
+  1214/10    0.002    0.000    0.647    0.065 <frozen importlib._bootstrap_external>:989(exec_module)
+  3119/17    0.002    0.000    0.647    0.038 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+  1311/10    0.011    0.000    0.646    0.065 {built-in method builtins.exec}
+     20/7    0.000    0.000    0.639    0.091 __init__.py:73(import_module)
+     24/7    0.000    0.000    0.639    0.091 <frozen importlib._bootstrap>:1375(_gcd_import)
+     6443    0.200    0.000    0.595    0.000 _sequence_nni_backend.py:28(transitions)
+        3    0.012    0.004    0.534    0.178 _slsqp_py.py:215(_minimize_slsqp)
+    13071    0.027    0.000    0.514    0.000 numeric.py:2170(allclose)
+      408    0.000    0.000    0.513    0.001 _optimize.py:300(eval)
+    14452    0.091    0.000    0.511    0.000 numeric.py:2249(isclose)
+      292    0.001    0.000    0.507    0.002 _differentiable_functions.py:322(fun)
+     4320    0.012    0.000    0.481    0.000 _sequence_edge.py:113(objective)
+     4320    0.043    0.000    0.469    0.000 _sequence_edge.py:80(evaluate)
+  311/125    0.001    0.000    0.469    0.004 {built-in method builtins.__import__}
+     3257    0.012    0.000    0.430    0.000 _sequence_parameters.py:155(decode)
+     1377    0.013    0.000    0.410    0.000 _sequence_parameters.py:136(_decode)
+90853/60049    0.020    0.000    0.366    0.000 {built-in method builtins.getattr}
+        2    0.000    0.000    0.364    0.182 alignment.py:1(<module>)
+   215428    0.172    0.000    0.364    0.000 _ufunc_config.py:33(seterr)
+     2092    0.001    0.000    0.362    0.000 _sequence_parameters.py:366(probe)
+     1378    0.061    0.000    0.354    0.000 nucleotide_model.py:47(__init__)
+        1    0.000    0.000    0.351    0.351 tree.py:272(__getattr__)
+        1    0.000    0.000    0.351    0.351 tree.py:138(__getattr__)
+        1    0.000    0.000    0.351    0.351 tree.py:107(_ensure_toytree_methods_loaded)
+        1    0.000    0.000    0.347    0.347 quartets.py:1(<module>)
+   193709    0.323    0.000    0.323    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+        1    0.000    0.000    0.321    0.321 _logger.py:237(add)
+
+

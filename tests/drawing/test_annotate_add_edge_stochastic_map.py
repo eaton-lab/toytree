@@ -63,7 +63,7 @@ class TestAnnotateAddEdgeStochasticMap(PytestCompat):
         c, a, m = self.tree.draw(layout="r", edge_type="p")
         with self.assertRaises(ToytreeError) as ctx:
             self.tree.annotate.add_edge_stochastic_map(a, self.maps, map_id=999)
-        self.assertIn("Valid range is 0..", str(ctx.exception))
+        self.assertIn("Available map IDs: [0, 1]", str(ctx.exception))
 
     def test_add_edge_stochastic_map_rejects_bezier_edges(self):
         """Reject bezier edge geometry, which is unsupported for this method."""

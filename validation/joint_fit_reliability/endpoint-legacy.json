@@ -1,0 +1,88 @@
+{
+  "config": {
+    "task": "endpoint",
+    "implementation": "legacy",
+    "n": 30
+  },
+  "stop": "numerical_failure",
+  "errors": [
+    "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+  ],
+  "failure_diagnostics": [
+    {
+      "cycle": 8,
+      "stage": "parameters",
+      "error": "Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed",
+      "diagnostics": {
+        "legacy_failures": [
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003074359875393619,
+            "derivative_error": 2.9360641247566575e-05,
+            "analytic": -1.1068191210217294e-07,
+            "numeric": -2.947132315966875e-05,
+            "projected_gradient": 2.8620419208724714e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.003074359875393619,
+            "derivative_error": 2.9360641247566575e-05,
+            "analytic": -1.1068191210217294e-07,
+            "numeric": -2.947132315966875e-05,
+            "projected_gradient": 2.8620419208724714e-06,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.0030743672006173094,
+            "derivative_error": 2.9360456688590922e-05,
+            "analytic": 6.590421102550259e-07,
+            "numeric": -2.8701414578335896e-05,
+            "projected_gradient": 9.37076461300812e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          },
+          {
+            "reasons": [
+              "derivative_disagreement"
+            ],
+            "coordinate": 30,
+            "value": 0.0030743672006173094,
+            "derivative_error": 2.9360456688590922e-05,
+            "analytic": 6.590421102550259e-07,
+            "numeric": -2.8701414578335896e-05,
+            "projected_gradient": 9.37076461300812e-07,
+            "improvement": 0.0,
+            "tolerance": 1e-05
+          }
+        ]
+      }
+    }
+  ],
+  "tree": "(((r22:0.21971875583708525,r29:0.21894770246341927):0.08551260487743266,(r20:0.12168323505976118,r18:0.13572751362260713):0.12305750748007019):0.014158206585353663,((r15:0.24574690267008673,(r19:0.21643397811608064,(r1:0.43692808687601803,(r21:0.19090128216356972,(r13:0.48246584716361002,r16:0.26288779862970302):0):0):0):0):0.057322291841797803,((r0:0.24420582179725361,(r10:0.15452042003424776,r8:0.18390134145892154):0.13307846746115687):0,(r2:0.27125873461048133,((r7:0.27933624356858222,r6:0.29790538890512119):0,(r9:0.315177183784488,r3:0.31162009250227418):0):0.0030380025859354505):0):0.14341730521190679):0.0053237574848814971,(((r17:0.36744042963380613,(r11:0.1119242983145142,r12:0.1001361514691977):0.36914021431916388):0,(r5:0.40084858948042229,(r27:0.23389640193359121,(r23:0.15784088807834504,(r24:0.07547762284838852,r25:0.081186083262375086):0.066976524703976345):0.082472917977452737):0.10114122409850557):0):0,(r4:0.4088222022509217,(r14:0.42745429335374852,(r28:0.13265508877015739,r26:0.17815670163029726):0.17089919906833434):0):0):0.0074286401529305131);",
+  "frequencies": [
+    0.3052303724297912,
+    0.1967258638259304,
+    0.20779108807062485,
+    0.2902526756736535
+  ],
+  "kappa": 2.9991334514469035,
+  "log_likelihood": -12680.459952789868,
+  "seconds": 40.223794716992415,
+  "peak_mib": 136.734375,
+  "warnings": [
+    "Sequence topology search stopped: max_rounds; returning best verified tree.; Alternating sequence search stopped: numerical_failure; returning best verified tree and model.; Joint sequence fitting did not converge or failed verification: independent derivative, optimality or flatness check failed; independent derivative, optimality or flatness check failed"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-13",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.15.1",
+    "pandas": "2.2.3"
+  },
+  "targeted_tests": {
+    "command": "python -m pytest tests/pcm/test_pgls_threshold.py tests/pcm/test_pgls_multivariate.py -q",
+    "result": "...................................................                      [100%]\n51 passed in 24.65s",
+    "distinct_tests": 51
+  },
+  "whole_search_study": {
+    "datasets": 800,
+    "bootstrap_replicates_per_dataset": 99,
+    "incomplete_datasets": 0,
+    "retained_records": "results.json"
+  },
+  "final_source_replay": {
+    "matched_scenarios": [
+      "no_association",
+      "strong_linear",
+      "phylogenetic_linear",
+      "one_clade_linear",
+      "estimated_lambda_null",
+      "estimated_lambda_linear",
+      "step_recovery",
+      "asymmetric_step",
+      "noisy_predictor",
+      "sigmoid"
+    ],
+    "absolute_tolerance": 1e-10
+  },
+  "documentation": {
+    "notebook": "docs/src/cookbook-pgls-threshold-switches.ipynb",
+    "workflow": "docs/nb_to_md.py",
+    "executed_code_cells": 21,
+    "errors": 0,
+    "visual_review": "Tree tiles and fitted response plots inspected in browser at 821 x 1166; final validation prose added with existing executed outputs.",
+    "build": "success; two pre-existing quick_guide links to node.md and multitree.md remain unresolved",
+    "final_render": "Verified the served page includes all 800 datasets and the completed validation results; left Cookbook open at introduction."
+  },
+  "sha256": {
+    "toytree/pcm/src/phylolinalg/pgls_threshold.py": "717dbf64e156f41c2a4ca07b43016a7a4ac2df4807d587b3b1e16056311c4f1c",
+    "toytree/pcm/src/phylolinalg/pgls_multivariate.py": "aa50026e65b700abce6e018c32e5dcb6bfa3637d36a95ed00ec00da50b5f2359",
+    "toytree/pcm/src/phylolinalg/_pgls_gaussian.py": "7a91c2762e0f95bb85947d68fa7d8b54c8d176ade81cfc2e2710ee58c4cb81b3",
+    "tests/pcm/test_pgls_threshold.py": "f63d1e9d0cf77106c86fd35cfd0d07ce26124db46c1188bd886f686157f6f265",
+    "validation/pcm_inference/pgls_threshold/manifest.json": "49984fadacd3f86c91ae55ccf61bf5eaeeb1e084b852f30524d7721653b95a82",
+    "validation/pcm_inference/pgls_threshold/study.py": "fadc2a1207fd84c3f6c7ce571593fe348f0d228c475f6fe0700fcf17bc77ee2d",
+    "validation/pcm_inference/pgls_threshold/replay.py": "c99345b1ecdcf0463ede2b81d42c6a515e715efe7a664e7390a8959c90746833"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "workspace_changes_since_freeze": [
+    {
+      "file": "toytree/external/__init__.py",
+      "workspace_sha256": "87c1ed0f986ac69762d7054a83b8f97691c760ea877d116ba072136e724c3432"
+    }
+  ],
+  "measured_runtime": "/tmp/toytree-final-parity-2wqg851a",
+  "note": "Concurrent workspace changes are preserved and are not imported by the isolated benchmark workers."
+}
