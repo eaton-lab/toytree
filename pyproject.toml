@@ -48,7 +48,8 @@ toytree = "toytree.cli.main:main"
 
 [project.optional-dependencies]
 acceleration = ["numba>=0.61"]
-bayesian = ["pyro-ppl>=1.9", "torch>=2"]
+# Pyro 1.9.2 calls torch.jit.script at import time, unavailable in PyTorch 2.16.
+bayesian = ["pyro-ppl>=1.9", "torch>=2,<2.16"]
 dev = [
     "ruff",
     "pytest",

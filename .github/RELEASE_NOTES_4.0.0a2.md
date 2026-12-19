@@ -43,6 +43,12 @@ custom Fontconfig configurations and leaves the user's cache in place.
   an import error with installation instructions. Once conversion starts,
   rendering and file errors propagate to the caller.
 
+## Optional Bayesian backend
+
+The `bayesian` extra requests `torch>=2,<2.16` because Pyro 1.9.2 calls
+`torch.jit.script` during import. PyTorch 2.16 no longer provides it.
+The base and `export` installations remain independent of PyTorch and Pyro.
+
 ## Package license
 
 The 4.0.0a1 Python package metadata incorrectly identified the license as

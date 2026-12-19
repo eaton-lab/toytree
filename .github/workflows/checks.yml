@@ -120,8 +120,9 @@ jobs:
           python-version: "3.12"
       - name: Install CPU Bayesian backend
         run: |
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'torch>=2,<2.16' --index-url https://download.pytorch.org/whl/cpu
           python -m pip install '.[test,bayesian]'
+          python -c "import torch, pyro; print(torch.__version__, pyro.__version__)"
       - name: Exercise optional runtime and checkpoint contracts
         run: >-
           python -m pytest tests/pcm/test_bayesian_nuts.py
