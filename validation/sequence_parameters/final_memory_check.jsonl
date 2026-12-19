@@ -1,0 +1,5 @@
+{"version": "reference", "seconds": 67.73995858401759, "peak_rss_kib": 198128, "log_likelihood": -224579.72351978841, "taxa": 100, "sites": 5000, "retained_extra_context": false, "repetition": 0}
+{"version": "current", "seconds": 51.07862782396842, "peak_rss_kib": 202288, "log_likelihood": -224579.72351978841, "taxa": 100, "sites": 5000, "retained_extra_context": false, "repetition": -1}
+{"version": "current", "seconds": 50.00776268099435, "peak_rss_kib": 202176, "log_likelihood": -224579.72351978841, "taxa": 100, "sites": 5000, "retained_extra_context": false, "repetition": 0}
+{"version": "current", "seconds": 50.771635645010974, "peak_rss_kib": 202852, "log_likelihood": -224579.72351978841, "taxa": 100, "sites": 5000, "retained_extra_context": false, "repetition": 1}
+{"version": "current", "seconds": 50.30165020097047, "peak_rss_kib": 202312, "log_likelihood": -224579.72351978841, "taxa": 100, "sites": 5000, "retained_extra_context": false, "repetition": 2}

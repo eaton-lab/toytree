@@ -1,0 +1,66 @@
+{
+  "score": -1878.6830093524081,
+  "topology": "6bf49e409d2a4043f014594b6d4b5426",
+  "tree": "((r0:0.024135662696668836,(r5:0.10818989545136727,r4:0.0073688316090273296):0.021107196695173774):0,((r7:0.02822424166363768,(r8:0.0056193502956670199,(r6:0.60451091375451649,r2:0.34584607734886158):0.037763623215365957):0.0013067553445093659):0.014236360418048054,(r9:0.19155593223274156,(r11:0.020236745135222937,r10:0.25694537212139107):0.012702823416044591):0.011019573541575602):0.025554219864684206,(r3:0.070863142181418565,r1:0.15167960893343702):0.0087322497002681153);",
+  "rf": 0.6666666666666666,
+  "proposals": 180,
+  "full_refits": 12,
+  "proposal_limit": 180,
+  "refit_limit": 80,
+  "chunks": [
+    {
+      "attempt": 0,
+      "start": 0,
+      "kind": "initial",
+      "initial_topology": "7052e3a8415cfa21eb0e55fff8244923",
+      "duplicate": false,
+      "walk": [],
+      "proposal_limit": 60,
+      "refit_limit": 26,
+      "proposals": 60,
+      "full_refits": 4,
+      "accepted": true,
+      "search_complete": false,
+      "log_likelihood": -1884.9250196753308,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "budget_scope": "attempt",
+      "best_log_likelihood": -1884.9250196753308,
+      "continue_eligible": true
+    },
+    {
+      "attempt": 1,
+      "start": 0,
+      "kind": "continuation",
+      "initial_topology": "b37718aebc2def8efd6aa017460876a8",
+      "duplicate": false,
+      "walk": [],
+      "proposal_limit": 120,
+      "refit_limit": 52,
+      "proposals": 120,
+      "full_refits": 8,
+      "accepted": true,
+      "search_complete": false,
+      "log_likelihood": -1878.6830093524081,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "budget_scope": "total",
+      "best_log_likelihood": -1878.6830093524081,
+      "continue_eligible": true
+    }
+  ],
+  "stop": "max_evaluations",
+  "best_stop": "max_evaluations",
+  "neighborhood_verified": false,
+  "config": {
+    "n": 12,
+    "scenario": "unequal_gamma",
+    "seed": 53,
+    "start": "bionj",
+    "strategy": "adaptive"
+  },
+  "seconds": 11.844406405987684,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6"
+  ]
+}

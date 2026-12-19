@@ -1,0 +1,34 @@
+{
+  "compiled_inference_core_distance_rooting": {
+    "passed": 2630,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 75.56
+  },
+  "default_focused_backend_and_buffers": {
+    "passed": 34,
+    "warnings": 1,
+    "seconds": 3.23
+  },
+  "kernel_checks": {
+    "scalar_cases": 360,
+    "curvature": "finite differences at 0.1, 1, 10",
+    "passed": true
+  },
+  "random_cache_changes": {
+    "updates": 180,
+    "passed": true
+  },
+  "fixed_fit_endpoints": {
+    "count": 18,
+    "maximum_score_difference": 0.0,
+    "independent_rescore_passed": true
+  },
+  "search_endpoints": {
+    "count": 12,
+    "independent_rescore_passed": true,
+    "topology_work_and_stop_unchanged": true
+  },
+  "ruff": "passed",
+  "notes": "One intentional alien-tree skip; two deprecated-parsimony warnings and an expected upper-bound warning. A missing GTR parameter in the new test fixture was corrected before the final full run."
+}

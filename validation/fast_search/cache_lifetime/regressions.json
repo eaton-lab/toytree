@@ -1,0 +1,11 @@
+{
+  "passed": 3523,
+  "skipped": 1,
+  "deselected": 1,
+  "warnings": 4,
+  "seconds": 157.61,
+  "selection": "tests/infer tests/core tests/distance tests/io tests/rtree tests/mod",
+  "excluded": "test_public_docs_have_scoped_statuses_without_selector_claims",
+  "skip": "Existing alien-tree redesign skip",
+  "ruff": "passed"
+}

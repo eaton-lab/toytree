@@ -11,7 +11,7 @@ import toytree
 ```
 
 ## Generating ToyTrees
-A `ToyTree` is loaded in one of three ways: (1) by parsing tree data using `toytree.tree()` ([see tree/io](/parse_trees)); (2) by generating a fixed or random tree with `toytree.rtree` ([see rtree](/rtree/)); or (3) by wrapping one or more `toytree.Node` objects in a `ToyTree` ([see Building-trees-from-nodes](/node/#building-trees-from-nodes)). Follow the links for more details on each. We will use the random birth 8-tip unit tree generated below for this tutorial. 
+A `ToyTree` is loaded in one of three ways: (1) by parsing tree data using `toytree.tree()` ([see tree/io](/parse_trees)); (2) by generating a fixed or random tree with `toytree.rtree` ([see rtree](random-trees.md)); or (3) by wrapping one or more `toytree.Node` objects in a `ToyTree` ([see Building-trees-from-nodes](/node/#building-trees-from-nodes)). Follow the links for more details on each. We will use the random birth 8-tip unit tree generated below for this tutorial.
 
 
 ```python
@@ -20,7 +20,7 @@ tree = toytree.rtree.unittree(8, seed=123)
 ```
 
 ## Trees are indexable and iterable
-`Node` objects can be selected from `ToyTrees` in a variety of ways. See [Node Query/selection](/query/) for details.
+`Node` objects can be selected from `ToyTrees` in a variety of ways. See [Node Query/selection](core-query.md) for details.
 
 
 ```python
@@ -70,7 +70,7 @@ for node in tree:
 
 
 ## Cached Traversal
-A `ToyTree` stores a cached traversal of all Nodes in the tree in idxorder (see [Traversal order/methods](/traversal/)). Briefly, a traversal involves visiting each node in a tree exactly once. This is used to assign a unique integer label to every node. The idx labels `0-ntips` are the tips, and from `ntips-nnodes-1` are the internal nodes. The `nnodes-1` idx label corresponds to the root.
+A `ToyTree` stores a cached traversal of all Nodes in the tree in idxorder (see [Traversal order/methods](core-traversal.md)). Briefly, a traversal involves visiting each node in a tree exactly once. This is used to assign a unique integer label to every node. The idx labels `0-ntips` are the tips, and from `ntips-nnodes-1` are the internal nodes. The `nnodes-1` idx label corresponds to the root.
 
 
 ```python
@@ -249,7 +249,7 @@ var modules={};
 
 
 ## Attributes
-`ToyTree` attributes store information about the size of the tree, and are automatically updated by the `mod` functions when a tree structure is modified. The `features` and `edge_features` describe data stored to nodes of a tree and are further described in [Data/Features](/data/). 
+`ToyTree` attributes store information about the size of the tree, and are automatically updated by the `mod` functions when a tree structure is modified. The `features` and `edge_features` describe data stored to nodes of a tree and are further described in [Data/Features](core-data.md).
 
 
 ```python
@@ -1211,4 +1211,3 @@ tre.draw(tree_style=None);
 {
 var modules={};
 })();</script></div></div>
-

@@ -26,6 +26,7 @@ import toytree
 from toytree.core.apis import TreeModAPI, add_subpackage_method
 from toytree.core.node import Node
 from toytree.core.tree import ToyTree
+from toytree.mod._src._validation import atomic_edit, valid_lengths
 from toytree.utils import ToytreeError
 
 Query: TypeAlias = int | str | Node
@@ -40,7 +41,6 @@ __all__ = [
 ]
 
 
-# FIXME: needs further work.
 def move_spr_iter(tree: ToyTree) -> Iterator[ToyTree]:
     """Yield all trees within 1 SPR move of input tree.
 
@@ -50,78 +50,74 @@ def move_spr_iter(tree: ToyTree) -> Iterator[ToyTree]:
     heuristically search tree space, and can find relatively large
     changes from the current tree compared to NNI.
 
-    TODO
-    ----
-    Return only unique topologies, e.g., subtree X inserted to edge
-    Y may not be unique from subtree Y inserted to edge X.
+    Alternatives are unique by unrooted topology. Both internal and
+    terminal subtrees are considered; branch lengths follow the cut and
+    regraft operation rather than being refitted.
     """
-    tree = tree.unroot()
+    _validate_move_tree(tree)
+    base = tree.unroot()
+    adjacency = {n.idx: {} for n in base}
+    for node in base[:-1]:
+        adjacency[node.idx][node.up.idx] = node.dist
+        adjacency[node.up.idx][node.idx] = node.dist
+    original = base.get_topology_id()
+    seen = {original}
 
-    # iterate over internal edges, skip tips, root, and one root child
-    # to select each subtree that could be extacted.
-    for nidx in range(tree.ntips, tree.nnodes - 1):
-        # get list of Nodes (edges) where subtree can be inserted. This
-        # cannot be root, or a desc on the subtree Node, or the subtree itself.
-        subtree = tree[nidx]
-        edges = (
-            set(range(tree.nnodes))
-            - set((i._idx for i in subtree.iter_descendants()))
-            - set((i._idx for i in subtree.iter_sisters()))
-            - set((subtree._up._idx,))
-            - set((subtree._idx,))
-        )
+    # Each oriented cut retains u's component and suppresses v on the
+    # remaining tree. Both cut directions and terminal subtrees are needed.
+    for u in adjacency:
+        for v in adjacency[u]:
+            if len(adjacency[v]) != 3:
+                continue
+            kept = set()
+            pending = [u]
+            while pending:
+                current = pending.pop()
+                if current in kept:
+                    continue
+                kept.add(current)
+                pending.extend(n for n in adjacency[current] if n != v)
+            remainder = set(adjacency) - kept - {v}
+            graph = {i: dict(neighbors) for i, neighbors in adjacency.items()}
+            cut_dist = graph[u].pop(v)
+            graph[v].pop(u)
+            a, b = graph[v]
+            joined = graph[a].pop(v) + graph[b].pop(v)
+            graph[a][b] = graph[b][a] = joined
+            del graph[v]
+            destinations = [
+                (i, j) for i in sorted(remainder) for j in sorted(graph[i]) if i < j
+            ]
+            for x, y in destinations:
+                trial = {i: dict(neighbors) for i, neighbors in graph.items()}
+                length = trial[x].pop(y)
+                trial[y].pop(x)
+                trial[v] = {u: cut_dist, x: length / 2, y: length / 2}
+                trial[u][v] = cut_dist
+                trial[x][v] = trial[y][v] = length / 2
 
-        # iterate over each possible insertion point of this edge
-        for iedge in edges:
-            # create copy of unrooted starting tree
-            ntree = tree.copy()
-            new_sister = ntree[iedge]
-            subtree = ntree[nidx]
-
-            # connect subtree to new sister by inserting a new Node
-            new_node = toytree.Node("new")
-            new_node_parent = new_sister._up
-            old_node = subtree._up
-            old_node_parent = old_node._up
-            new_node._up = new_node_parent
-            new_node._children = (subtree, new_sister)
-
-            # disconnect 7 from 5
-            old_node._remove_child(subtree)
-
-            # connect 2 nodes on either side of 7
-            if old_node_parent:
-                old_node_parent._remove_child(old_node)
-                for child in old_node._children:
-                    old_node_parent._add_child(child)
-                    child._dist += old_node._dist
-            else:
-                children = sorted(old_node._children, key=lambda x: x.idx)[::-1]
-                for child in children[1:]:
-                    old_node._remove_child(child)
-                    children[0]._add_child(child)
-            del old_node
-
-            # connect subtree to tree
-            subtree._up = new_node
-            new_sister._up = new_node
-            if new_node_parent:
-                new_node_parent._remove_child(new_sister)
-                new_node_parent._add_child(new_node)
-
-            # if old root is now a singleton b/c new_sister is one of its children
-            if len(ntree.treenode.children) == 1:
-                ntree.treenode = ntree.treenode.children[0]
-                oldroot = ntree.treenode._up
-                ntree.treenode._up = None
-                del oldroot
-
-            # if new_sister is now the root.
-            elif new_sister == ntree.treenode:
-                ntree.treenode = new_node
-            ntree._update()
-
-            yield ntree
+                result = base.copy()
+                nodes = dict(enumerate(result))
+                for node in nodes.values():
+                    node._children = ()
+                    node._up = None
+                root_idx = next(i for i in sorted(trial) if len(trial[i]) == 3)
+                pending = [(root_idx, None)]
+                while pending:
+                    idx, parent = pending.pop()
+                    for child, dist in trial[idx].items():
+                        if child != parent:
+                            nodes[idx]._add_child(nodes[child])
+                            nodes[child]._dist = dist
+                            pending.append((child, idx))
+                nodes[root_idx]._dist = 0.0
+                nodes[v].support = np.nan
+                result.treenode = nodes[root_idx]
+                result._update()
+                topology = result.get_topology_id()
+                if topology not in seen:
+                    seen.add(topology)
+                    yield result
 
 
 def move_nni_iter(tree: ToyTree, node: Query):
@@ -168,87 +164,92 @@ def move_nni_iter(tree: ToyTree, node: Query):
     yield ntree
 
 
-def move_nni_iter_old(tree: ToyTree) -> Iterator[ToyTree]:
-    """Yield all trees within one NNI of input tree.
+def _apply_nni(tree, node, pick, *, name=""):
+    """Rewire one validated binary NNI, retaining historical child ordering.
 
-    Returns a generator function to iterate through each of the
-    `2 * (ntips - 3)` unrooted trees that are within one nearest-
-    neighbor interchange (NNI) move of the input tree. This tree
-    move operation is used to heuristically search tree space, and
-    is best for finding small changes from the current tree.
-
-    Example
-    -------
-    >>> tree = toytree.rtree.unittree(ntips=5, seed=123)
-    >>> nni_gen = toytree.mod.move_nni_iter(tree)
-    >>> for ntre in nni_gen:
-    >>>     ntre.draw(layout='unrooted', use_edge_lengths=False)
+    The changed internal node is replaced, clearing its metadata. All other
+    nodes and their data survive. Run the global update exactly once per move.
     """
-    tree = tree.unroot()
-
-    # iterate over internal edges, skip tips, root, and one root child.
-    for nidx in range(tree.ntips, tree.nnodes - 1):
-        node = tree[nidx]
-
-        # swap each child with one sister of selected Node
-        children = node.children
-        sister = node.get_sisters()[0]
-        for pick in children:
-            # make COPY of the tree
-            ntree = tree.copy()
-
-            # select Nodes from the COPIED tree.
-            nnode = ntree[node._idx]
-            nparent = ntree[node._up._idx]
-            npick = ntree[pick._idx]
-            nsister = ntree[sister._idx]
-            nchildren = nnode.children
-
-            # collapse node (connect children to parent, remove self from parent)
-            for child in nchildren:
-                nparent._add_child(child)
-            nparent._remove_child(nnode)
-
-            # re-insert node
-            new_node = toytree.Node()
-            new_node.label = "new"
-            nparent._add_child(new_node)
-            nparent._remove_child(npick)
-            new_node._add_child(npick)
-            nparent._remove_child(nsister)
-            new_node._add_child(nsister)
-
-            # update Node idxs and coordinates
-            # logger.info(f"NNI: {nnode} | {npick} <--> {nsister}")
-            ntree._update()
-
-            yield ntree
+    parent = node.up
+    sister = next(child for child in parent.children if child is not node)
+    other = next(child for child in node.children if child is not pick)
+    replacement = Node(name=name, dist=node.dist, support=np.nan)
+    parent._children = tuple(
+        child for child in parent.children if child is not node and child is not sister
+    ) + (other, replacement)
+    other._up = replacement._up = parent
+    replacement._children = (pick, sister)
+    pick._up = sister._up = replacement
+    node._up = None
+    tree._update()
+    return tree
 
 
+def move_nni_iter_old(tree: ToyTree) -> Iterator[ToyTree]:
+    """Yield independent one-NNI neighbors in historical edge/child order."""
+    _validate_move_tree(tree)
+    # Every yielded tree is copied below; an unrooted source needs no work copy.
+    base = tree.unroot() if tree.is_rooted() else tree
+    for nidx in range(base.ntips, base.nnodes - 1):
+        for position in range(2):
+            result = base.copy()
+            node = result[nidx]
+            yield _apply_nni(result, node, node.children[position])
+
+
+@atomic_edit
 def move_nni(
     tree: ToyTree,
-    edge: Optional[int] = None,
+    edge: Query | list[Query] | tuple[Query, ...] | None = None,
     seed: Optional[int] = None,
     inplace: bool = False,
+    *,
+    name: str = "",
 ) -> ToyTree:
     """Return a tree one nearest-neighbor-interchange from current tree.
 
     An edge is selected and a subtree from either side is randomly
-    selected and swapped.
+    selected and swapped. The internal node below that edge is replaced
+    by a new node; the move does not add a node to the unrooted topology.
+    Rooted inputs are unrooted first, which removes the binary root.
 
     Parameters
     ----------
     tree: ToyTree
         A tree on which to perform a single NNI move.
-    edge: int or None
-        The int idx label of an edge in the tree to perform NNI on,
-        selected by the Node idx below the edge. If None then an
-        internal edge will be randomly selected.
+    edge: int, str, Node, list, tuple, or None
+        Select the incoming edge of an internal node. A name or Node
+        selects on the input tree; a list or tuple of node queries selects
+        their MRCA on that tree. Regular-expression queries are supported.
+        The selected split is retained through unrooting, even when its
+        orientation changes. The root and terminal splits are unsupported.
+        For backward compatibility, a bare integer remains a node index
+        on the unrooted tree. None selects a random internal edge.
     seed: int or None
         Seed for the numpy random number generator.
     inplace: bool
         If True the tree is modified inplace rather than copied.
+    name: str
+        Optional name for the replacement internal node. By default it
+        is unnamed. Its incoming edge retains the exchanged edge length,
+        but its support is reset because the split has changed.
     """
+    _validate_move_tree(tree)
+    selected_split = None
+    if edge is not None and not isinstance(edge, (int, np.integer)):
+        query = edge if isinstance(edge, (list, tuple)) else (edge,)
+        if not query or any(
+            isinstance(q, (bool, np.bool_))
+            or not isinstance(q, (str, Node, int, np.integer))
+            for q in query
+        ):
+            raise ToytreeError("edge must select an internal edge using node queries.")
+        selected = tree.get_mrca_node(*query)
+        tips = frozenset(tree.get_tip_labels())
+        below = frozenset(selected.get_leaf_names())
+        if selected.is_root() or min(len(below), len(tips - below)) < 2:
+            raise ToytreeError("NNI requires an internal edge, not the root or a terminal split.")
+        selected_split = frozenset((below, tips - below))
     # work with unrooted tree, optionally as a copy (much slower).
     # TODO: can this be done without requiring unrooting?
     tree = tree.unroot(inplace=True) if inplace else tree.unroot()
@@ -256,64 +257,46 @@ def move_nni(
     # create the random generator
     rng = np.random.default_rng(seed)
 
-    # select an internal edge, or tip, which selects parent internal
+    # Recover a queried split after unrooting, regardless of its orientation.
     internal_edges = range(tree.ntips, tree.nnodes - 1)
+    if selected_split is not None:
+        for idx in internal_edges:
+            below = frozenset(tree[idx].get_leaf_names())
+            if frozenset((below, tips - below)) == selected_split:
+                edge = idx
+                break
+        else:
+            raise ToytreeError("Selected internal edge was not retained after unrooting.")
     if edge is None:
         edge = rng.choice(internal_edges)
     else:
-        if edge not in internal_edges:
+        if (
+            isinstance(edge, (bool, np.bool_))
+            or not isinstance(edge, (int, np.integer))
+            or edge not in internal_edges
+        ):
             raise ToytreeError(f"idx must be an internal edge: {internal_edges}")
     node = tree[edge]
 
-    # get references to neighbor nodes
-    parent = node.up
-    children = node.children
+    pick = rng.choice(node.children)
+    return _apply_nni(tree, node, pick, name=name)
 
-    # select a child to swap with
-    pick = rng.choice(children)
-    sisters = node.get_sisters()
-    sister = sisters[0]
-    # add labels when debugging
-    # sister.label = "sister"
-    # node.label = "node"
-    # parent.label = "parent"
-    # for idx, child in enumerate(children):
-    #     child.label = f"child-{idx}"
-
-    # collapse node (connect children to parent, remove self from parent)
-    for child in children:
-        parent._add_child(child)
-    parent._remove_child(node)
-
-    # re-insert node
-    # TODO: can this be done re-using node? is it better for data?
-    new_node = toytree.Node()
-    new_node.label = "new"
-    parent._add_child(new_node)
-    parent._remove_child(pick)
-    new_node._add_child(pick)
-    parent._remove_child(sister)
-    new_node._add_child(sister)
-
-    # update Node idxs and coordinates
-    tree._update()
-
-    return tree
 
 
 # TODO: try to simplify more like in NNI
+@atomic_edit
 def move_spr(
     tree: ToyTree,
     seed: Optional[int] = None,
     inplace: bool = False,
 ) -> ToyTree:
-    """Return a rooted ToyTree one SPR move from the current tree.
+    """Return an unrooted ToyTree one SPR move from the current tree.
 
-    The returned tree will have a different topology from the starting
-    tree, at an SPR distance of 1. It randomly samples a subtree to
-    extract from the tree, and then reinserts the subtree at an edge
-    that is not (1) one of its descendants; (2) its sister; (3) its
-    parent; or (4) itself.
+    The returned tree has a different unrooted topology at SPR distance
+    one. Sampling is uniform over the unique one-move neighborhood,
+    including terminal subtrees and both orientations of internal cuts.
+    The neighborhood is enumerated in memory, so this is intended for
+    modest trees rather than large-scale search.
 
     Parameters
     ----------
@@ -331,69 +314,33 @@ def move_spr(
     >>> tree.draw();
     >>> new_tree.draw();
     """
-    tree = tree if inplace else tree.copy()
-    rng = np.random.default_rng(seed)
+    _validate_move_tree(tree)
+    neighbors = list(move_spr_iter(tree))
+    result = _sample_tree_from_iter(neighbors, seed=seed)
+    if inplace:
+        tree.treenode = result.treenode
+        tree._feature_metadata = result.feature_metadata
+        tree._update()
+        return tree
+    return result
 
-    # randomly select a subtree (any non-root Node)
-    sidx = rng.choice(tree.nnodes - 1)
-    subtree = tree[sidx]
 
-    # get list of Nodes (edges) where subtree can be inserted. This
-    # cannot be root, or a desc on the subtree Node, or the subtree itself.
-    edges = (
-        set(range(tree.nnodes))
-        - set((i._idx for i in subtree._iter_descendants()))
-        - set((i._idx for i in subtree._iter_sisters()))
-        - set((subtree._up._idx,))
-        - set((subtree._idx,))
-    )
-
-    # sample an edge by its descendant Node
-    new_sister = tree[rng.choice(list(edges))]
-    # logger.info(f"SPR: {sidx} -> {new_sister.idx}; options={edges}")
-
-    # connect subtree to new sister by inserting a new Node
-    new_node = toytree.Node("new")
-    new_node_parent = new_sister._up
-    old_node = subtree._up
-    old_node_parent = old_node._up
-    new_node._up = new_node_parent
-    new_node._children = (subtree, new_sister)
-
-    # remove 12 and connect 11 to 14
-    old_node._remove_child(subtree)
-    if old_node_parent:
-        old_node_parent._remove_child(old_node)
-        for child in old_node._children:
-            old_node_parent._add_child(child)
-            child._dist += old_node._dist
-    del old_node
-
-    # connect subtree to tree
-    subtree._up = new_node
-    new_sister._up = new_node
-    if new_node_parent:
-        new_node_parent._remove_child(new_sister)
-        new_node_parent._add_child(new_node)
-
-    # if old root is now a singleton b/c new_sister is one of its children
-    if len(tree.treenode.children) == 1:
-        tree.treenode = tree.treenode.children[0]
-        oldroot = tree.treenode._up
-        tree.treenode._up = None
-        del oldroot
-
-    # if new_sister is now the root.
-    elif new_sister == tree.treenode:
-        tree.treenode = new_node
-    tree._update()
-
-    return tree
+def _validate_move_tree(tree):
+    """Require the binary topology used by unrooted NNI/SPR neighborhoods."""
+    valid_lengths(tree)
+    if tree.ntips < 4:
+        raise ToytreeError("Tree rearrangements require at least four tips.")
+    if any(len(n.children) != 2 for n in tree if not n.is_leaf() and not n.is_root()):
+        raise ToytreeError("Tree rearrangements require a binary tree.")
+    if len(tree.treenode.children) not in (2, 3):
+        raise ToytreeError("Tree rearrangements require a binary tree.")
+    if len(set(tree.get_tip_labels())) != tree.ntips:
+        raise ToytreeError("Tree rearrangements require unique tip names.")
 
 
 def _validate_n_moves(n: int) -> None:
     """Validate N-step move depth."""
-    if not isinstance(n, int):
+    if isinstance(n, (bool, np.bool_)) or not isinstance(n, (int, np.integer)):
         raise ToytreeError("'n' must be an int.")
     if n < 0:
         raise ToytreeError("'n' must be >= 0.")
@@ -408,6 +355,8 @@ def _iter_move_neighborhood_exact_n(
 ) -> Iterator[ToyTree]:
     """Yield unique trees exactly n moves from input in unrooted space."""
     _validate_n_moves(n)
+    if n > 0:
+        _validate_move_tree(tree)
     if order not in {"random", "sorted"}:
         raise ToytreeError("order must be one of {'random', 'sorted'}.")
 
@@ -501,6 +450,7 @@ def _sample_tree_from_iter(trees: list[ToyTree], seed: int | None = None) -> Toy
 
 
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def move_nni_n(
     tree: ToyTree,
     n: int = 1,
@@ -509,26 +459,25 @@ def move_nni_n(
     mode: Literal["walk", "sample"] = "walk",
     inplace: bool = False,
 ) -> ToyTree:
-    """Return one tree exactly ``n`` NNI moves from input."""
+    """Return an NNI walk endpoint or an exact-distance neighborhood sample."""
     _validate_n_moves(n)
+    if n > 0:
+        _validate_move_tree(tree)
     if mode not in {"walk", "sample"}:
         raise ToytreeError("mode must be one of {'walk', 'sample'}.")
     if n == 0:
-        return tree if inplace else tree.unroot()
+        return tree.unroot(inplace=inplace)
 
     # Random-walk mode scales better by avoiding full neighborhood enumeration.
     if mode == "walk":
         rng = np.random.default_rng(seed)
         current = tree.unroot(inplace=True) if inplace else tree.unroot()
         for _ in range(n):
-            neighbors = list(move_nni_iter_old(current))
-            if not neighbors:
-                raise ToytreeError("No valid NNI neighbors were generated.")
-            current = neighbors[int(rng.integers(len(neighbors)))]
-        if inplace:
-            tree.treenode = current.treenode
-            tree._update()
-            return tree
+            # The old iterator listed both children of each internal edge in
+            # index order. Draw that same integer without constructing the list.
+            choice = int(rng.integers(2 * (current.ntips - 3)))
+            node = current[current.ntips + choice // 2]
+            _apply_nni(current, node, node.children[choice % 2])
         return current
 
     # Sampling mode enumerates exact-depth neighborhood then samples one.
@@ -542,6 +491,7 @@ def move_nni_n(
 
 
 @add_subpackage_method(TreeModAPI)
+@atomic_edit
 def move_spr_n(
     tree: ToyTree,
     n: int = 1,
@@ -550,12 +500,14 @@ def move_spr_n(
     mode: Literal["walk", "sample"] = "walk",
     inplace: bool = False,
 ) -> ToyTree:
-    """Return one tree exactly ``n`` SPR moves from input."""
+    """Return an SPR walk endpoint or an exact-distance neighborhood sample."""
     _validate_n_moves(n)
+    if n > 0:
+        _validate_move_tree(tree)
     if mode not in {"walk", "sample"}:
         raise ToytreeError("mode must be one of {'walk', 'sample'}.")
     if n == 0:
-        return tree if inplace else tree.unroot()
+        return tree.unroot(inplace=inplace)
 
     # Random-walk mode scales better by avoiding full neighborhood enumeration.
     if mode == "walk":
@@ -618,6 +570,7 @@ def move_spr_n(
 #     #     yield proposal
 
 
+# @atomic_edit
 # def move_nni(
 #     tree: ToyTree,
 #     idx1: Optional[int]=None,
@@ -626,7 +579,7 @@ def move_spr_n(
 #     inplace: bool=False,
 #     highlight: bool=False,
 #     ) -> ToyTree:
-#     """Return a rooted ToyTree one SPR move from the current tree.
+#     """Return an unrooted ToyTree one SPR move from the current tree.
 
 #     The returned tree will have a different topology from the starting
 #     tree, at an SPR distance of 1. It randomly samples a subtree to
@@ -660,7 +613,8 @@ def move_spr_n(
 #     >>> tree.draw();
 #     >>> new_tree.draw();
 #     """
-#     # work with unrooted tree, optionally as a copy (much slower).
+#     _validate_move_tree(tree)
+# work with unrooted tree, optionally as a copy (much slower).
 #     if inplace:
 #         tree.unroot(inplace=True)
 #     else:

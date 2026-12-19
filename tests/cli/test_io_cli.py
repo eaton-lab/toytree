@@ -7,10 +7,10 @@ import tempfile
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from conftest import PytestCompat
+from conftest import PytestCompat, metadata_bytes
 
 import toytree
-from toytree.cli._tree_transport import read_tree_auto, serialize_tree_binary
+from toytree.cli._tree_transport import read_tree_auto
 from toytree.cli.cli_io import run_io
 from toytree.cli.subparsers import get_parser_io
 from toytree.utils import ToytreeError
@@ -29,6 +29,36 @@ class TestIOCLI(PytestCompat):
             encoding="utf-8",
         )
 
+    def test_help_uses_short_export_options(self):
+        """Keep common export controls short and show accurate pipeline examples."""
+        help_text = self.parser.format_help()
+        self.assertIn("-m, --no-metadata", help_text)
+        self.assertNotIn("--include-metadata", help_text)
+        self.assertNotIn("--no-include-metadata", help_text)
+        self.assertIn("toytree io -i TRE.nwk -m -o EXTENDED.nhx", help_text)
+        self.assertIn("| toytree io -x -o PLAIN.nwk", help_text)
+
+    def test_short_export_modes_and_compatibility_aliases(self):
+        """NHX retains comments; plain Newick keeps native support and lengths."""
+        def export(*flags):
+            return self._run_capture_stdout(["-i", str(self.tree_path), *flags])
+
+        metadata = export()
+        self.assertIn("metadata_v2=", metadata)
+        self.assertEqual(export("--include-metadata"), metadata)
+        extended = export("-m")
+        self.assertEqual(export("--no-metadata"), extended)
+        self.assertEqual(export("--no-include-metadata"), extended)
+        self.assertNotIn("metadata_v2=", extended)
+        self.assertIn("[&X=1]", extended)
+        self.assertIn(")90:", extended)
+        plain = export("-x")
+        self.assertNotIn("[", plain)
+        self.assertIn(")90", plain)
+        self.assertIn(")100", plain)
+        self.assertEqual(plain, "((a:1,b:1)90:1,c:1)100;")
+        self.assertEqual(export("-m", "-x"), plain)
+
     def _run_capture_stdout(self, argv):
         args = self.parser.parse_args(argv)
         stream = io.StringIO()
@@ -44,6 +74,19 @@ class TestIOCLI(PytestCompat):
             run_io(args)
         return out.getvalue().strip(), err.getvalue()
 
+    def test_skip_missing_tags_exports_partial_feature(self):
+        """Omit only missing tags while retaining native support and lengths."""
+        out = self._run_capture_stdout([
+            "-i", str(self.tree_path), "-x", "--write-single-feature", "X",
+        ])
+        self.assertEqual(out, "((a{1}:1,b{2}:1)90:1,c:1)100;")
+
+    def test_removed_skip_missing_tags_flag(self):
+        """The redundant option is absent from help and rejected by argparse."""
+        self.assertNotIn("--skip-missing-tags", self.parser.format_help())
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.parser.parse_args(["--skip-missing-tags"])
+
     def test_default_newick_roundtrip_keeps_support_and_features(self):
         """Default text mode should keep support labels and metadata features."""
         out = self._run_capture_stdout(["-i", str(self.tree_path)])
@@ -52,35 +95,33 @@ class TestIOCLI(PytestCompat):
         support = tree.get_node_data("support")
         self.assertIn(90.0, set(float(i) for i in support.dropna()))
 
-    def test_binary_out_writes_transport_tree_payload(self):
-        """Binary mode should serialize a transport payload with features intact."""
-        outpath = self.tmpdir / "tree.bin"
-        args = self.parser.parse_args(
-            ["-i", str(self.tree_path), "-b", "-o", str(outpath)]
-        )
+    def test_metadata_out_writes_transport_tree_payload(self):
+        """Metadata mode should serialize a transport payload with features intact."""
+        outpath = self.tmpdir / "tree.nwk"
+        args = self.parser.parse_args(["-i", str(self.tree_path), "-o", str(outpath)])
         run_io(args)
         tree = read_tree_auto(str(outpath))
         self.assertEqual(tree.ntips, 3)
         self.assertIn("X", tree.features)
 
-    def test_binary_in_binary_out_pass_through_preserves_payload(self):
-        """Binary to binary should pass through identical bytes in io mode."""
+    def test_metadata_in_metadata_out_pass_through_preserves_payload(self):
+        """Metadata to metadata should pass through identical bytes in io mode."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
-        inpath = self.tmpdir / "in.bin"
-        outpath = self.tmpdir / "out.bin"
-        payload = serialize_tree_binary(tree)
+        inpath = self.tmpdir / "in.nwk"
+        outpath = self.tmpdir / "out.nwk"
+        payload = metadata_bytes(tree)
         inpath.write_bytes(payload)
-        args = self.parser.parse_args(["-i", str(inpath), "-b", "-o", str(outpath)])
+        args = self.parser.parse_args(["-i", str(inpath), "-o", str(outpath)])
         run_io(args)
         self.assertEqual(outpath.read_bytes(), payload)
 
-    def test_binary_in_to_newick_roundtrip(self):
-        """Binary input should be converted back to parseable Newick text."""
+    def test_metadata_in_to_newick_roundtrip(self):
+        """Metadata input should be converted back to parseable Newick text."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
         tree = tree.set_node_data("grp", {"a": "A", "b": "B"}, default="C")
-        binpath = self.tmpdir / "input.bin"
-        binpath.write_bytes(serialize_tree_binary(tree))
-        out = self._run_capture_stdout(["-i", str(binpath)])
+        tree_path = self.tmpdir / "input.nwk"
+        tree_path.write_bytes(metadata_bytes(tree))
+        out = self._run_capture_stdout(["-i", str(tree_path)])
         roundtrip = toytree.tree(out)
         self.assertIn("grp", roundtrip.features)
         self.assertEqual(roundtrip.get_node_data("grp").iloc[0], "A")
@@ -105,24 +146,24 @@ class TestIOCLI(PytestCompat):
             "name",
             {0: "alpha beta", 1: "x,y", 2: "q'r"},
         )
-        binpath = self.tmpdir / "quoted.bin"
-        binpath.write_bytes(serialize_tree_binary(tree))
+        tree_path = self.tmpdir / "quoted.nwk"
+        tree_path.write_bytes(metadata_bytes(tree))
 
-        out = self._run_capture_stdout(["-i", str(binpath), "--nexus"])
-        self.assertIn("0 'alpha beta',", out)
-        self.assertIn("1 'x,y',", out)
-        self.assertIn("2 'q''r',", out)
+        out = self._run_capture_stdout(["-i", str(tree_path), "--nexus"])
+        self.assertIn("'alpha beta'", out)
+        self.assertIn("'x,y'", out)
+        self.assertIn("'q''r'", out)
         parsed = toytree.tree(out)
-        self.assertEqual(parsed.get_tip_labels(), ["alpha beta", "x_y", "q'r"])
+        self.assertEqual(parsed.get_tip_labels(), ["alpha beta", "x,y", "q'r"])
 
-    def test_exclude_features_suppresses_support_and_metadata(self):
-        """-x should suppress support labels and metadata comments in text mode."""
+    def test_exclude_features_retains_support_without_comments(self):
+        """-x suppresses metadata comments while retaining native support labels."""
         out = self._run_capture_stdout(["-i", str(self.tree_path), "-x"])
         self.assertNotIn("[&", out)
         tree = toytree.tree(out)
         self.assertNotIn("X", tree.features)
         support = tree.get_node_data("support")
-        self.assertTrue(support.dropna().empty)
+        self.assertEqual(set(support.dropna()), {90.0, 100.0})
 
     def test_custom_input_feature_parse_args(self):
         """Input parse options should ingest non-default NHX formatting."""
@@ -171,11 +212,17 @@ class TestIOCLI(PytestCompat):
         """--write-single-feature should emit name{value} labels on all nodes."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
         tree = tree.set_node_data("state", default=5)
-        binpath = self.tmpdir / "state.bin"
-        binpath.write_bytes(serialize_tree_binary(tree))
+        tree_path = self.tmpdir / "state.nwk"
+        tree_path.write_bytes(metadata_bytes(tree))
 
         out = self._run_capture_stdout(
-            ["-i", str(binpath), "--write-single-feature", "state"]
+            [
+                "-i",
+                str(tree_path),
+                "--no-include-metadata",
+                "--write-single-feature",
+                "state",
+            ]
         )
         self.assertIn("{5}", out)
         roundtrip = toytree.tree(out)
@@ -187,11 +234,11 @@ class TestIOCLI(PytestCompat):
         """-x should suppress comments, while --write-single-feature remains active."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
         tree = tree.set_node_data("state", default=5)
-        binpath = self.tmpdir / "state_x.bin"
-        binpath.write_bytes(serialize_tree_binary(tree))
+        tree_path = self.tmpdir / "state_x.nwk"
+        tree_path.write_bytes(metadata_bytes(tree))
 
         out = self._run_capture_stdout(
-            ["-i", str(binpath), "-x", "--write-single-feature", "state"]
+            ["-i", str(tree_path), "-x", "--write-single-feature", "state"]
         )
         self.assertNotIn("[&", out)
         self.assertIn("{5}", out)
@@ -200,24 +247,15 @@ class TestIOCLI(PytestCompat):
         """--features-pack should customize packed list-like metadata output."""
         tree = toytree.tree("((a:1,b:1):1,c:1);")
         tree = tree.set_node_data("posterior", default=[0.25, 0.75])
-        binpath = self.tmpdir / "packed.bin"
-        binpath.write_bytes(serialize_tree_binary(tree))
+        tree_path = self.tmpdir / "packed.nwk"
+        tree_path.write_bytes(metadata_bytes(tree))
 
-        out = self._run_capture_stdout(["-i", str(binpath), "--features-pack", ";"])
+        out = self._run_capture_stdout(
+            ["-i", str(tree_path), "--no-include-metadata", "--features-pack", ";"]
+        )
         self.assertIn("[&posterior=0.25;0.75]", out)
         parsed = toytree.tree(out, feature_unpack=";")
         self.assertEqual(parsed.get_node_data("posterior").iloc[0], [0.25, 0.75])
-
-    def test_write_single_feature_rejected_with_binary_out(self):
-        """--write-single-feature should error when -b binary output is requested."""
-        args = self.parser.parse_args(
-            ["-i", str(self.tree_path), "-b", "--write-single-feature", "X"]
-        )
-        with self.assertRaisesRegex(
-            ToytreeError,
-            "--write-single-feature is only valid for text output",
-        ):
-            run_io(args)
 
     def test_write_single_feature_rejected_with_nexus_flag(self):
         """--write-single-feature should error when --nexus output is requested."""

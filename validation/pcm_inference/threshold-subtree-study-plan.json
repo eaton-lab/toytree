@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "panel": [
+    169,
+    167,
+    221,
+    189,
+    253,
+    161,
+    128,
+    225,
+    0,
+    31,
+    199,
+    207
+  ],
+  "panel_selection": "Eight difficult 64-tip cases plus four smaller/star controls from the completed study; not a random cohort.",
+  "schedules": [
+    "single",
+    "uniform4",
+    "size_balanced"
+  ],
+  "pilot": "Four chains, 500 sweeps each, independent pilot seeds; CPU time, no posterior-based tuning.",
+  "budget": "Development CPU budget approximates 4000 reference sweeps; confirmation 8000. Candidate sweep count from paired pilot ratio, rounded to 20, bounded 1000..32000. Burnin 20%, thin=1. Report realized CPU and wall time ratios.",
+  "selection": "Largest geometric mean minimum-coordinate bulk ESS per CPU second versus single. All fits must complete with defined positive minima. Promote only if ratio >=1.2, no fewer coordinate passes, and ancestral ESS/CPU geometric mean >=1 with no increase in undefined probability MCSE count. Otherwise retain single.",
+  "confirmation": "32 fresh datasets at 64/128 tips, four shapes, 2..5 categories, fixed/free roots, prior/missing-zero/rare/absent observations. Deterministic design and independent streams; retain all outcomes."
+}

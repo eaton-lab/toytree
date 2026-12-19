@@ -1,0 +1,38 @@
+[
+  {
+    "dataset": "gtr-100-17",
+    "median_seconds": {
+      "original": 12.226949284086004,
+      "candidate": 12.236467945040204
+    },
+    "saving": -0.000778498440865194,
+    "score_spread": 0.0
+  },
+  {
+    "dataset": "hky85-100-29",
+    "median_seconds": {
+      "original": 3.337215634994209,
+      "candidate": 3.36042741604615
+    },
+    "saving": -0.0069554333884036534,
+    "score_spread": 0.0
+  },
+  {
+    "dataset": "hky85-300-29",
+    "median_seconds": {
+      "original": 9.255260291974992,
+      "candidate": 9.201410327921622
+    },
+    "saving": 0.005818308978307374,
+    "score_spread": 0.0
+  },
+  {
+    "dataset": "hky85-500-17",
+    "median_seconds": {
+      "original": 15.741585334995762,
+      "candidate": 15.859125126036815
+    },
+    "saving": -0.007466833139083251,
+    "score_spread": 0.0
+  }
+]

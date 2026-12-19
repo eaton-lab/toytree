@@ -1,0 +1,62 @@
+[
+  {
+    "family": "JC69",
+    "mixture": false,
+    "max_error": 1.7763568394002505e-15
+  },
+  {
+    "family": "JC69",
+    "mixture": true,
+    "max_error": 1.3322676295501878e-15
+  },
+  {
+    "family": "K80",
+    "mixture": false,
+    "max_error": 3.552713678800501e-15
+  },
+  {
+    "family": "K80",
+    "mixture": true,
+    "max_error": 1.3322676295501878e-15
+  },
+  {
+    "family": "F81",
+    "mixture": false,
+    "max_error": 2.6645352591003757e-15
+  },
+  {
+    "family": "F81",
+    "mixture": true,
+    "max_error": 8.881784197001252e-16
+  },
+  {
+    "family": "HKY85",
+    "mixture": false,
+    "max_error": 4.884981308350689e-15
+  },
+  {
+    "family": "HKY85",
+    "mixture": true,
+    "max_error": 1.3322676295501878e-15
+  },
+  {
+    "family": "TN93",
+    "mixture": false,
+    "max_error": 4.884981308350689e-15
+  },
+  {
+    "family": "TN93",
+    "mixture": true,
+    "max_error": 1.3322676295501878e-15
+  },
+  {
+    "family": "GTR",
+    "mixture": false,
+    "max_error": 7.993605777301127e-15
+  },
+  {
+    "family": "GTR",
+    "mixture": true,
+    "max_error": 2.220446049250313e-15
+  }
+]

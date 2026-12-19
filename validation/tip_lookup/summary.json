@@ -1,0 +1,30 @@
+[
+  {
+    "experiment": "production.json",
+    "dataset": "woodmouse",
+    "reference": 0.16624063201015815,
+    "compiled": 0.16880652395775542,
+    "ratio": 1.0154348062598828
+  },
+  {
+    "experiment": "production.json",
+    "dataset": "laurasiatherian",
+    "reference": 0.9749916340224445,
+    "compiled": 0.9734178850194439,
+    "ratio": 0.9983858846085603
+  },
+  {
+    "experiment": "combined.json",
+    "dataset": "woodmouse",
+    "reference": 0.16742962901480496,
+    "compiled": 0.16818179498659447,
+    "ratio": 1.0044924304988037
+  },
+  {
+    "experiment": "combined.json",
+    "dataset": "laurasiatherian",
+    "reference": 0.9858329679700546,
+    "compiled": 0.9925153439980932,
+    "ratio": 1.0067784059218454
+  }
+]

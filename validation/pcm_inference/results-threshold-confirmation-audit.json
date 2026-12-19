@@ -1,0 +1,25 @@
+{
+  "fit_commit": "d4e69f615205a2a289b30e63c9509ac842e5ecad",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "3241ee75fe2509e6f0adf683f1110a253c2cce59f7c4ef7da01730179c95d1b0",
+    "toytree": "3.1.0.dev1"
+  },
+  "mode": "confirmation",
+  "n_tasks": 384,
+  "archive_errors": [],
+  "summary": {
+    "n_posterior_fits": 448,
+    "n_ancestral_nodes": 21280,
+    "n_scalar_liability_draws": 398592000,
+    "max_mean_difference": 2.6645352591003757e-15,
+    "max_interval_difference": 0,
+    "max_probability_difference": 0,
+    "incomplete_fits": 0
+  },
+  "audit_source_sha256": "f759b8e03bdb9a1c13763088184eaf802b29ff23acd81d8e440de59a1480b93d",
+  "interpretation": "Archive integrity, exact support and independent saved-draw summaries; no refitting or claim of posterior mixing."
+}

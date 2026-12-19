@@ -1,0 +1,11 @@
+{
+  "original_path": "toytree/pcm/src/traits/_threshold_pyro.py",
+  "archived_path": "validation/pcm_inference/research/threshold/_threshold_pyro.py",
+  "original_sha256": "588232dc007d599562d2cde859f4258898187a31a3cce3e8190f78e958bd00be",
+  "archived_sha256": "cec9b12ca24cbe69c3df7964ae0fc44e9d9f489514c5e4a095cfd8da7b1c2323",
+  "changes": [
+    "Relocation outside the installed package",
+    "Reject OU subclasses before importing optional dependencies"
+  ],
+  "supported_bm_density_and_sampling_unchanged": true
+}

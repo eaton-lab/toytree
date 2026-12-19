@@ -1,0 +1,8 @@
+{
+  "fits": 24,
+  "checked_category_summaries": 144,
+  "checked_observations": 345600,
+  "max_mean_error": 2.1094237467877974e-15,
+  "max_mcse_error": 3.469446951953614e-18,
+  "study_ast_sha256": "80c6dc6351a7cbc010864616abbaf5e8454224694040305047fe778afba887df"
+}

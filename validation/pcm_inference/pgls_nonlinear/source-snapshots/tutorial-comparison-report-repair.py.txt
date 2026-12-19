@@ -1,0 +1,16 @@
+import json,pickle,hashlib
+from pathlib import Path
+from validation.pcm_inference.pgls_nonlinear.study import write
+root=Path('validation/pcm_inference/pgls_nonlinear/tutorial-comparisons-recovery')
+for p in root.glob('*.pkl'):
+ record=json.loads(p.with_suffix('.json').read_text())
+ if not record['finished']:continue
+ r=pickle.load(p.open('rb'))
+ if record.get('error'):
+  record.setdefault('reporting_failures',[]).append(record['error']);record['error']=None
+ r.partitions.loc[r.partitions.success.eq(False)].to_csv(p.with_suffix('.failed-profiles.csv'),index=False)
+ record.update(complete=r.complete,pvalue=r.pvalue,statistic=r.statistic,
+  failed_replicates=int(r.replicates.success.eq(False).sum()),attempted_bootstrap=len(r.replicates),
+  result_sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+ write(p.with_suffix('.json'),record)
+ print(p.stem,r.complete,r.pvalue,record['failed_replicates'])

@@ -1,0 +1,1576 @@
+{
+  "analysis_source_sha256": "a8815a68ba2ee7b6f237eaddd5984b48fa13026816068667a684e14e32e04a2b",
+  "cases": [
+    {
+      "bounds_rates": [
+        1e-05,
+        10
+      ],
+      "case": "balanced_2_ER_uniform",
+      "nobs": 4,
+      "nparams": 3,
+      "r_converged": null,
+      "r_convergence_note": "corHMM 2.8 discards per-restart nloptr status",
+      "r_enumeration_error": -2.4424906541753444e-14,
+      "r_log_likelihood": -2.77260101070222,
+      "r_qmatrix": [
+        [
+          -20.0,
+          10.0,
+          10.0,
+          0.0
+        ],
+        [
+          10.0,
+          -20.0,
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          0.0,
+          -20.0,
+          10.0
+        ],
+        [
+          0.0,
+          10.0,
+          10.0,
+          -20.0
+        ]
+      ],
+      "r_seconds": 2.798,
+      "seed": 9501,
+      "toytree_boundary": true,
+      "toytree_converged": true,
+      "toytree_enumeration_error": -1.3322676295501878e-15,
+      "toytree_log_likelihood": -2.7726010107022327,
+      "toytree_minus_r": -1.2878587085651816e-14,
+      "toytree_qmatrix": [
+        [
+          -20.000000000000004,
+          10.000000000000002,
+          10.000000000000002,
+          0.0
+        ],
+        [
+          10.000000000000002,
+          -19.999999999999993,
+          0.0,
+          9.999999999999993
+        ],
+        [
+          10.000000000000002,
+          0.0,
+          -20.000000000000004,
+          10.000000000000002
+        ],
+        [
+          0.0,
+          9.999999999999993,
+          10.000000000000002,
+          -19.999999999999993
+        ]
+      ],
+      "toytree_seconds": 0.6244228989817202,
+      "toytree_starts": [
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.6513877113,
+            0.0986122887,
+            0.8486122887
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -0.6062853704,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 0
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.3486122887,
+            2.0986122887,
+            2.302585093
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            1.3936982957,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 12,
+          "nit": 2,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 1
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -2.6513877113,
+            -1.9013877113,
+            -1.1513877113
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -3.0173038385,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 24,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 2
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.7789830579,
+            -1.1098202019,
+            0.0252608447
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -0.6347156959,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 36,
+          "nit": 5,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 3
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.8346703048,
+            1.931337015,
+            -1.1723643494
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -0.2523472977,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 24,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 4
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.302585093,
+            1.0210097149,
+            0.6975379102
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 5
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            0.5553647288,
+            0.9193577223,
+            -4.5696678421
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 44,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 6
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.109078091,
+            -2.1384653371,
+            0.4932415267
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            2.3025788024,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 7
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.302585093,
+            0.9113040005,
+            -1.0406976894
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 5,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 8
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -3.7128854271,
+            -1.2130784215,
+            0.3076002778
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -3.7982147369,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 16,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 9
+        }
+      ]
+    },
+    {
+      "bounds_rates": [
+        1e-05,
+        10
+      ],
+      "case": "balanced_2_ER_nonuniform",
+      "nobs": 4,
+      "nparams": 3,
+      "r_converged": null,
+      "r_convergence_note": "corHMM 2.8 discards per-restart nloptr status",
+      "r_enumeration_error": -1.7319479184152442e-14,
+      "r_log_likelihood": -2.77260101070222,
+      "r_qmatrix": [
+        [
+          -20.0,
+          10.0,
+          10.0,
+          0.0
+        ],
+        [
+          10.0,
+          -20.0,
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          0.0,
+          -20.0,
+          10.0
+        ],
+        [
+          0.0,
+          10.0,
+          10.0,
+          -20.0
+        ]
+      ],
+      "r_seconds": 3.685,
+      "seed": 9502,
+      "toytree_boundary": true,
+      "toytree_converged": true,
+      "toytree_enumeration_error": 1.3322676295501878e-15,
+      "toytree_log_likelihood": -2.7726010107022376,
+      "toytree_minus_r": -1.7763568394002505e-14,
+      "toytree_qmatrix": [
+        [
+          -20.000000000000004,
+          10.000000000000002,
+          10.000000000000002,
+          0.0
+        ],
+        [
+          10.000000000000002,
+          -20.000000000000004,
+          0.0,
+          10.000000000000002
+        ],
+        [
+          10.000000000000002,
+          0.0,
+          -20.000000000000004,
+          10.000000000000002
+        ],
+        [
+          0.0,
+          10.000000000000002,
+          10.000000000000002,
+          -20.000000000000004
+        ]
+      ],
+      "toytree_seconds": 0.49228423507884145,
+      "toytree_starts": [
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.6513877113,
+            0.0986122887,
+            0.8486122887
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -0.6658793385,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 0
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.3486122887,
+            2.0986122887,
+            2.302585093
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            1.3550293942,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 12,
+          "nit": 2,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 1
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -2.6513877113,
+            -1.9013877113,
+            -1.1513877113
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -4.2870252045,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 72,
+          "nit": 14,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 2
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.8146104724,
+            -0.6072601242,
+            -2.0831065722
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 3
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -2.8423691834,
+            -2.6197008881,
+            -0.6509298194
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -5.6982914981,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 36,
+          "nit": 8,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 4
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.7004946481,
+            -1.2693013613,
+            0.6228605742
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 5,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 5
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -6.1599630279,
+            1.8247452736,
+            0.4868062467
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -6.1598607754,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 6
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.1005454049,
+            -1.113672729,
+            -0.358290802
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 28,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 7
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.0476400052,
+            2.302585093,
+            1.0916159415
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            2.1330949905,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 36,
+          "nit": 8,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 8
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -2.8853177689,
+            2.302585093,
+            -0.1018204946
+          ],
+          "log_likelihood": -2.7726010107,
+          "log_rates": [
+            -2.903088436,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 6,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 9
+        }
+      ]
+    },
+    {
+      "bounds_rates": [
+        1e-05,
+        10
+      ],
+      "case": "asymmetric_2_ER_uniform",
+      "nobs": 4,
+      "nparams": 3,
+      "r_converged": null,
+      "r_convergence_note": "corHMM 2.8 discards per-restart nloptr status",
+      "r_enumeration_error": -1.9095836023552692e-14,
+      "r_log_likelihood": -2.77259570002338,
+      "r_qmatrix": [
+        [
+          -10.00036711353873,
+          0.0003671135387301,
+          10.0,
+          0.0
+        ],
+        [
+          0.0003671135387301,
+          -10.00036711353873,
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          0.0,
+          -10.00036711353873,
+          0.0003671135387301
+        ],
+        [
+          0.0,
+          10.0,
+          0.0003671135387301,
+          -10.00036711353873
+        ]
+      ],
+      "r_seconds": 2.653,
+      "seed": 9503,
+      "toytree_boundary": true,
+      "toytree_converged": true,
+      "toytree_enumeration_error": -4.440892098500626e-16,
+      "toytree_log_likelihood": -2.772595700023395,
+      "toytree_minus_r": -1.509903313490213e-14,
+      "toytree_qmatrix": [
+        [
+          -13.841824784635426,
+          3.8418247846354245,
+          10.000000000000002,
+          0.0
+        ],
+        [
+          3.8418247846354245,
+          -13.841824784635426,
+          0.0,
+          10.000000000000002
+        ],
+        [
+          10.000000000000002,
+          0.0,
+          -13.841824784635426,
+          3.8418247846354245
+        ],
+        [
+          0.0,
+          10.000000000000002,
+          3.8418247846354245,
+          -13.841824784635426
+        ]
+      ],
+      "toytree_seconds": 0.745465265121311,
+      "toytree_starts": [
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.6513877113,
+            0.0986122887,
+            0.8486122887
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            -0.6130650576,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 52,
+          "nit": 12,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 0
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.3486122887,
+            2.0986122887,
+            2.302585093
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            1.3459474581,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 1
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -2.6513877113,
+            -1.9013877113,
+            -1.1513877113
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            -2.9698557136,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 24,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 2
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.7685921475,
+            -0.4830903301,
+            -2.733647551
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            -1.5223513203,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 44,
+          "nit": 7,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 3
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            0.6927414723,
+            0.7873121304,
+            1.5526159963
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            0.6639524542,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 4
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -2.4753511752,
+            -2.8581587288,
+            -2.070501422
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            -8.8881733051,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 5
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.302585093,
+            -2.1497913572,
+            0.5580494475
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 36,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 6
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            0.8409876239,
+            0.7169001005,
+            1.2223483397
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            0.8441222958,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 7
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.302585093,
+            -1.5262812836,
+            -1.7875695792
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            2.3019177996,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 44,
+          "nit": 9,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 8
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.115233929,
+            0.9586730167,
+            -0.875206289
+          ],
+          "log_likelihood": -2.7725957,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 40,
+          "nit": 8,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 9
+        }
+      ]
+    },
+    {
+      "bounds_rates": [
+        1e-05,
+        10
+      ],
+      "case": "asymmetric_2_ER_nonuniform",
+      "nobs": 4,
+      "nparams": 3,
+      "r_converged": null,
+      "r_convergence_note": "corHMM 2.8 discards per-restart nloptr status",
+      "r_enumeration_error": -8.43769498715119e-15,
+      "r_log_likelihood": -2.77309138793711,
+      "r_qmatrix": [
+        [
+          -17.11138038061894,
+          7.11138038061894,
+          10.0,
+          0.0
+        ],
+        [
+          7.11138038061894,
+          -17.11138038061894,
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          0.0,
+          -17.11138038061894,
+          7.11138038061894
+        ],
+        [
+          0.0,
+          10.0,
+          7.11138038061894,
+          -17.11138038061894
+        ]
+      ],
+      "r_seconds": 9.94,
+      "seed": 9504,
+      "toytree_boundary": true,
+      "toytree_converged": true,
+      "toytree_enumeration_error": 4.440892098500626e-16,
+      "toytree_log_likelihood": -2.773091387937117,
+      "toytree_minus_r": -7.105427357601002e-15,
+      "toytree_qmatrix": [
+        [
+          -20.000000000000004,
+          10.000000000000002,
+          10.000000000000002,
+          0.0
+        ],
+        [
+          10.000000000000002,
+          -20.000000000000004,
+          0.0,
+          10.000000000000002
+        ],
+        [
+          10.000000000000002,
+          0.0,
+          -20.000000000000004,
+          10.000000000000002
+        ],
+        [
+          0.0,
+          10.000000000000002,
+          10.000000000000002,
+          -20.000000000000004
+        ]
+      ],
+      "toytree_seconds": 0.5621239640749991,
+      "toytree_starts": [
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.6513877113,
+            0.0986122887,
+            0.8486122887
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            -0.6463255659,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 7,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 0
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.3486122887,
+            2.0986122887,
+            2.302585093
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            1.3499083687,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 12,
+          "nit": 2,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 1
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -2.6513877113,
+            -1.9013877113,
+            -1.1513877113
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            -3.7054783434,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 36,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 2
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.5977897849,
+            1.510875624,
+            2.302585093
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            1.5824437315,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 20,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 3
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            0.4111801325,
+            -0.2050443063,
+            -2.046031697
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 5,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 4
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.5110618904,
+            0.4842431309,
+            0.0628491615
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            -0.5407064685,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 36,
+          "nit": 8,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 5
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.302585093,
+            -1.7305242217,
+            -0.2282945162
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 6
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.3099298095,
+            -0.8574105266,
+            0.6631705084
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 28,
+          "nit": 6,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 7
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.4821619439,
+            1.892834748,
+            2.302585093
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            -0.4834420086,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 16,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 8
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -1.6554323972,
+            -0.2905377716,
+            1.9684684888
+          ],
+          "log_likelihood": -2.7730913879,
+          "log_rates": [
+            -1.6365024868,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 28,
+          "nit": 5,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 9
+        }
+      ]
+    },
+    {
+      "bounds_rates": [
+        1e-05,
+        10
+      ],
+      "case": "polytomy_2_ER_uniform",
+      "nobs": 4,
+      "nparams": 3,
+      "r_converged": null,
+      "r_convergence_note": "corHMM 2.8 discards per-restart nloptr status",
+      "r_enumeration_error": -1.554312234475219e-14,
+      "r_log_likelihood": -2.77259486620219,
+      "r_qmatrix": [
+        [
+          -16.52674713457123,
+          6.52674713457123,
+          10.0,
+          0.0
+        ],
+        [
+          6.52674713457123,
+          -16.52674713457123,
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          0.0,
+          -16.52674713457123,
+          6.52674713457123
+        ],
+        [
+          0.0,
+          10.0,
+          6.52674713457123,
+          -16.52674713457123
+        ]
+      ],
+      "r_seconds": 2.797,
+      "seed": 9505,
+      "toytree_boundary": true,
+      "toytree_converged": true,
+      "toytree_enumeration_error": -4.440892098500626e-16,
+      "toytree_log_likelihood": -2.772594866202195,
+      "toytree_minus_r": -4.884981308350689e-15,
+      "toytree_qmatrix": [
+        [
+          -10.05174356829666,
+          0.05174356829665846,
+          10.000000000000002,
+          0.0
+        ],
+        [
+          0.05174356829665846,
+          -10.05174356829666,
+          0.0,
+          10.000000000000002
+        ],
+        [
+          10.000000000000002,
+          0.0,
+          -10.05174356829666,
+          0.05174356829665846
+        ],
+        [
+          0.0,
+          10.000000000000002,
+          0.05174356829665846,
+          -10.05174356829666
+        ]
+      ],
+      "toytree_seconds": 0.5771841818932444,
+      "toytree_starts": [
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -1.0160308249,
+            -0.2660308249,
+            0.4839691751
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            -0.9947253195,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 52,
+          "nit": 12,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 0
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            0.9839691751,
+            1.7339691751,
+            2.302585093
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            0.9845382411,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 28,
+          "nit": 6,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 1
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -3.0160308249,
+            -2.2660308249,
+            -1.5160308249
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            -2.9614551387,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 24,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 2
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.302585093,
+            -2.8003481246,
+            -0.2839831097
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 44,
+          "nit": 6,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 3
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -1.7950823513,
+            -1.6953078923,
+            -0.4914554188
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            -1.6621562822,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 4
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -1.4413117385,
+            -1.9672152906,
+            2.302585093
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            0.4192906705,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 40,
+          "nit": 6,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 5
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.5173230693,
+            0.3070592597,
+            0.8049998631
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            -0.5345416943,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 48,
+          "nit": 11,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 6
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.8446101236,
+            -1.2512290632,
+            -3.7028047226
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 40,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 7
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            0.0092853611,
+            -3.3679585873,
+            1.5207920678
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 44,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 8
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -1.9084297771,
+            -3.5338959494,
+            1.0005715034
+          ],
+          "log_likelihood": -2.7725948662,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 52,
+          "nit": 9,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 9
+        }
+      ]
+    },
+    {
+      "bounds_rates": [
+        1e-05,
+        10
+      ],
+      "case": "polytomy_2_ER_nonuniform",
+      "nobs": 4,
+      "nparams": 3,
+      "r_converged": null,
+      "r_convergence_note": "corHMM 2.8 discards per-restart nloptr status",
+      "r_enumeration_error": -1.0658141036401503e-14,
+      "r_log_likelihood": -2.77619740790643,
+      "r_qmatrix": [
+        [
+          -11.07800297683227,
+          1.07800297683227,
+          10.0,
+          0.0
+        ],
+        [
+          1.07800297683227,
+          -11.07800297683227,
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          0.0,
+          -11.07800297683227,
+          1.07800297683227
+        ],
+        [
+          0.0,
+          10.0,
+          1.07800297683227,
+          -11.07800297683227
+        ]
+      ],
+      "r_seconds": 4.068,
+      "seed": 9506,
+      "toytree_boundary": true,
+      "toytree_converged": true,
+      "toytree_enumeration_error": 0.0,
+      "toytree_log_likelihood": -2.7761974079064338,
+      "toytree_minus_r": -3.552713678800501e-15,
+      "toytree_qmatrix": [
+        [
+          -20.000000000000004,
+          10.000000000000002,
+          10.000000000000002,
+          0.0
+        ],
+        [
+          10.000000000000002,
+          -19.999999999999993,
+          0.0,
+          9.999999999999993
+        ],
+        [
+          10.000000000000002,
+          0.0,
+          -20.000000000000004,
+          10.000000000000002
+        ],
+        [
+          0.0,
+          9.999999999999993,
+          10.000000000000002,
+          -19.999999999999993
+        ]
+      ],
+      "toytree_seconds": 0.4165617141406983,
+      "toytree_starts": [
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -1.0160308249,
+            -0.2660308249,
+            0.4839691751
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            -0.9720666145,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 24,
+          "nit": 5,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 0
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            0.9839691751,
+            1.7339691751,
+            2.302585093
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            0.9681980111,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 12,
+          "nit": 2,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 1
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -3.0160308249,
+            -2.2660308249,
+            -1.5160308249
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            -3.0085900358,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 5,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 2
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            2.237046563,
+            -1.4517910278,
+            -1.8252054435
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 28,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 3
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -0.5007259883,
+            1.5620467561,
+            -0.0538483994
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            -0.6276332458,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 24,
+          "nit": 5,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 4
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -3.1642014118,
+            -0.6677353694,
+            2.302585093
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            -3.2136042408,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 20,
+          "nit": 3,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 5
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -2.1152469016,
+            -1.2096614015,
+            -5.7302415105
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 60,
+          "nit": 7,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 6
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -1.3583050953,
+            -2.788946626,
+            -0.1912949867
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            -0.2243846735,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 36,
+          "nit": 7,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 7
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            1.6856966166,
+            2.302585093,
+            -0.529450362
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            2.302585093,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 24,
+          "nit": 4,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 8
+        },
+        {
+          "converged": true,
+          "initial_log_rates": [
+            -1.6238653067,
+            -2.1062546295,
+            1.206528821
+          ],
+          "log_likelihood": -2.7761974079,
+          "log_rates": [
+            -1.2777099335,
+            2.302585093,
+            2.302585093
+          ],
+          "nfev": 32,
+          "nit": 6,
+          "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+          "start": 9
+        }
+      ]
+    }
+  ],
+  "fixture_sha256": {
+    "r_hidden_cases.csv": "758902005e2d383b29fa01c1c8b69072fa0b22180af6a4b9c9405165338b63f6",
+    "r_hidden_optimized_cases.csv": "d497fc1929748ac63fbc84b47d0bdb9c1eafecb2c4f898008a8ffdb704524a31",
+    "r_hidden_optimized_versions.csv": "46676cc2b6e0f309250f9cc4c42e798bfc2cca8c052d3336c0885fcb07d84af5",
+    "r_hidden_rates.csv": "e665b830250d4e0ff51b16ef448cf434cba3aae79944e34e937747fff46d0e48",
+    "r_hidden_traits.csv": "4984ecbda2eca269a6ec0f869436f7f4e0d8643efaced2dc056355ce02ee8767"
+  },
+  "kind": "small matched optimized-objective diagnostic; not a statistical or runtime benchmark",
+  "limitations": [
+    "Six four-tip datasets; weak identification and bound solutions expected.",
+    "Algorithms, start distributions and stopping rules differ.",
+    "Objective agreement is not unique-rate or global-optimum proof.",
+    "No recovery accuracy or fair runtime advantage is established."
+  ],
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "cd4ab5dc46661bfd37f33a405c03073e04db8573488d5ac15a61755e51276d78",
+    "toytree": "3.1.0.dev1"
+  },
+  "r_generator_sha256": "9a391979da60dc306524da9ab4f4595c7ce2644859c25c05343eae2ba4479812",
+  "r_versions": [
+    {
+      "package": "R",
+      "version": "4.3.3"
+    },
+    {
+      "package": "corHMM",
+      "version": "2.8"
+    },
+    {
+      "package": "ape",
+      "version": "5.8.1"
+    },
+    {
+      "package": "nloptr",
+      "version": "2.0.3"
+    }
+  ]
+}

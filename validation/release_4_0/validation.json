@@ -1,0 +1,148 @@
+{
+  "baseline_revision": "0b9d77de4bb7d5e7ee7f4682ff28c1cfe71f0939",
+  "compatibility": {
+    "baseline_tag_blob_verification": "passed",
+    "baseline_unresolved": {},
+    "candidate_unresolved": {},
+    "counts": {
+      "added": 767,
+      "baseline_objects": 385,
+      "candidate_objects": 1084,
+      "removed": 68,
+      "signature_changes": 56
+    },
+    "reviewed_removed_names": 68,
+    "source_hashes": {
+      "baseline": "7a93fcd3eb99f01d1a367e4a139ab50e7fc8179460edd388e97ecdb9a2c267d9",
+      "candidate": "37ba9c97128a0f8bef20c9111ee2066648fda8f4feafcf58d7a725e7f21f70a4"
+    }
+  },
+  "default_collection": {
+    "collection_errors": 0,
+    "command": "python -m pytest tests --collect-only -q",
+    "deselected": 212,
+    "elapsed_seconds": 4.59,
+    "module_skips": {
+      "cairosvg_unavailable": 1,
+      "experimental_alien_tree": 1,
+      "numba_unavailable": 4,
+      "pyro_unavailable": 1
+    },
+    "note": "Collection only. The configured archived-research exclusion is unchanged; this is not a fresh full-suite pass.",
+    "selected": 11020
+  },
+  "distributions": {
+    "artifacts": [
+      {
+        "bytes": 1282803,
+        "name": "toytree-4.0.0.dev1-py3-none-any.whl",
+        "sha256": "92250f9d0efcfd6dcedfb8824570a2f59f6d57f8605b9ae2dc56d1c3ce61d1dd"
+      },
+      {
+        "bytes": 1045904,
+        "name": "toytree-4.0.0.dev1.tar.gz",
+        "sha256": "3a30f1d83a15de2866ac3320a1aaf047cf08d11ec778537bbe00e69286f89709"
+      }
+    ],
+    "build_command": "python -m build --no-isolation (isolated source export)",
+    "installed_smoke": "passed for wheel and sdist, using python -I and blocking Numba/PyTorch/Pyro; I/O, metadata, inference, consensus, drawing",
+    "metadata_and_exclusion_check": "passed scripts/release_tools.py distributions",
+    "package_python_files_match_current_checkout": 421,
+    "sdist_package_sources_and_pyproject_match_checkout": true,
+    "status": "wheel and sdist built and separately installed in a temporary venv",
+    "twine_check_local": "not run; twine unavailable locally; configured in hosted CI"
+  },
+  "documentation": {
+    "cli_check_command": "python docs/cli_docs.py --check --links /tmp/toytree-release-prep/site",
+    "cli_links_assets_and_incoming_links_checked": 425,
+    "command": "python docs/build_docs.py --site-dir /tmp/toytree-release-prep/site",
+    "existing_preview_untouched": true,
+    "source_updates": 0,
+    "status": "passed"
+  },
+  "environment": {
+    "packages": {
+      "cairosvg": null,
+      "griffe": null,
+      "griffelib": "2.4.1",
+      "mkdocstrings-python": "2.0.10",
+      "numba": null,
+      "numpy": "2.4.6",
+      "packaging": "26.3",
+      "pandas": "2.2.3",
+      "pyro-ppl": null,
+      "pytest": "9.0.2",
+      "scipy": "1.15.1",
+      "toyplot": "2.1.0",
+      "twine": null,
+      "zensical": "0.0.57"
+    },
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+    "python": "3.11.9"
+  },
+  "focused_tests": {
+    "command": "python -m pytest tests/release tests/docs tests/infer/test_inference_public_api.py tests/cli/test_cli_lazy_imports.py tests/cli/test_cli_documentation.py -q",
+    "failed": 0,
+    "initial_failure": "Saved ancestral SVG differed only in signed zeros and exact-semicircle large-arc flags; test-only exact-equivalence canonicalization and six positive/negative cases added. Same-run replay remains exact. Scientific results and renderer were unchanged.",
+    "junit_suites": [
+      {
+        "errors": "0",
+        "failures": "0",
+        "hostname": "rex",
+        "name": "pytest",
+        "skipped": "0",
+        "tests": "99",
+        "time": "49.797",
+        "timestamp": "2026-11-16T17:14:34.737115-05:00"
+      }
+    ],
+    "passed": 99,
+    "pytest_elapsed_seconds": 49.8
+  },
+  "follow_up": {
+    "note": "Fresh full-suite validation and fixes supersede the earlier collection-only status. Distribution/source-match statements below describe the earlier build; those artifacts predate the distance-input ownership fix and must be rebuilt before release.",
+    "record": "full-suite.json"
+  },
+  "git": {
+    "head_unchanged": true,
+    "index_unchanged_and_empty": true,
+    "staged_committed_pushed_or_tagged": false
+  },
+  "head": "f339b46cbfbff89e54e682037c9eeeeaf642d557",
+  "no_external_mutations": [
+    "No workflow dispatch",
+    "No repository or PyPI settings changed",
+    "No publishing",
+    "No Pages deployment",
+    "No issue closure",
+    "Prior scheduled push/closure remains paused"
+  ],
+  "pending": [
+    "Hosted full Linux suite, Python 3.10/3.14, macOS and Windows portability jobs.",
+    "Hosted optional Numba, CPU PyTorch/Pyro and Cairo/Poppler rendering checks.",
+    "Clean hosted dependency resolution, build isolation, and twine check.",
+    "Maintainer configuration/review of PyPI Trusted Publishing, pypi/github-pages environment protection and repository enablement variable; no remote settings changed.",
+    "Alpha/beta/RC release-readiness decisions, downstream migration review, and explicit authorization before any publication."
+  ],
+  "protected_files": {
+    "added": [],
+    "before_manifest_sha256": "cbc0295e479782bbe9f358067b8447c2e82e920b22c0e147c92cf22f7be3dc39",
+    "changed": [],
+    "files_checked": 344
+  },
+  "python_lint": {
+    "checks": "ruff E,F,I and ruff format",
+    "scope": "new release scripts, release tests, compatibility audit, changed CLI documentation test",
+    "status": "passed"
+  },
+  "record_date": "2026-11-16",
+  "resource_policy": "One job at a time; numerical thread limits set to one; no local full-suite execution.",
+  "status": "local release preparation; not published or tagged",
+  "version": "4.0.0.dev1",
+  "workflow_lint": {
+    "binary_archive_sha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+    "command": "actionlint -shellcheck= -pyflakes= .github/workflows/ci.yml .github/workflows/checks.yml .github/workflows/release.yml",
+    "status": "passed",
+    "tool": "actionlint 1.7.12"
+  }
+}

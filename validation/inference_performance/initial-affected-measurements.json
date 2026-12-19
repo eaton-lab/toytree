@@ -1,0 +1,479 @@
+[
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 30,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 0.0010986379929818213,
+    "peak_bytes": 97333248,
+    "metrics": {
+      "rmse": 0.0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 30,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 0.0010332799865864217,
+    "peak_bytes": 97173504,
+    "metrics": {
+      "rmse": 0.0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 30,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 0.0010353580000810325,
+    "peak_bytes": 97554432,
+    "metrics": {
+      "rmse": 0.0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 30,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 0.001071260019671172,
+    "peak_bytes": 97411072,
+    "metrics": {
+      "rmse": 2.994250481841749e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 30,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 0.00101697095669806,
+    "peak_bytes": 97406976,
+    "metrics": {
+      "rmse": 2.994250481841749e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 30,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 0.0009772650082595646,
+    "peak_bytes": 96944128,
+    "metrics": {
+      "rmse": 2.994250481841749e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 100,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 0.0025124300154857337,
+    "peak_bytes": 98037760,
+    "metrics": {
+      "rmse": 0.0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 100,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 0.0023028500145301223,
+    "peak_bytes": 98676736,
+    "metrics": {
+      "rmse": 0.0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 100,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 0.002644933992996812,
+    "peak_bytes": 98205696,
+    "metrics": {
+      "rmse": 0.0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 100,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 0.0023265479831025004,
+    "peak_bytes": 98717696,
+    "metrics": {
+      "rmse": 2.7725990698055414e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 100,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 0.0022765210014767945,
+    "peak_bytes": 98332672,
+    "metrics": {
+      "rmse": 2.7725990698055414e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 100,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 0.0025241270195692778,
+    "peak_bytes": 98488320,
+    "metrics": {
+      "rmse": 2.7725990698055414e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 300,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 0.008908141986466944,
+    "peak_bytes": 105836544,
+    "metrics": {
+      "rmse": 1.52559291239644e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 300,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 0.009491066040936857,
+    "peak_bytes": 105791488,
+    "metrics": {
+      "rmse": 1.52559291239644e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 300,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 0.009160931047517806,
+    "peak_bytes": 106078208,
+    "metrics": {
+      "rmse": 1.52559291239644e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 300,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 0.013749374018516392,
+    "peak_bytes": 105701376,
+    "metrics": {
+      "rmse": 3.0392306520656345e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 300,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 0.01126227603526786,
+    "peak_bytes": 105500672,
+    "metrics": {
+      "rmse": 3.0392306520656345e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 300,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 0.00921053602360189,
+    "peak_bytes": 105992192,
+    "metrics": {
+      "rmse": 3.0392306520656345e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 500,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 0.0462973199901171,
+    "peak_bytes": 121245696,
+    "metrics": {
+      "rmse": 1.3061140603774803e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 500,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 0.05246069101849571,
+    "peak_bytes": 120614912,
+    "metrics": {
+      "rmse": 1.3061140603774803e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 500,
+      "shape": "balanced"
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 0.022311237989924848,
+    "peak_bytes": 120586240,
+    "metrics": {
+      "rmse": 1.3061140603774803e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 500,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 0.01922277599805966,
+    "peak_bytes": 122642432,
+    "metrics": {
+      "rmse": 2.9890087281765132e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 500,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 0.019207177974749357,
+    "peak_bytes": 122540032,
+    "metrics": {
+      "rmse": 2.9890087281765132e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "diagnostics",
+      "n": 500,
+      "shape": "unbalanced"
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 0.01862444297876209,
+    "peak_bytes": 122785792,
+    "metrics": {
+      "rmse": 2.9890087281765132e-18
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "workflow",
+      "n": 100,
+      "sites": 2000
+    },
+    "implementation": "optimized",
+    "repeat": 0,
+    "seconds": 9.5490427990444,
+    "peak_bytes": 172834816,
+    "metrics": {
+      "topology_id": "530fa668ae326d438a976edfed4107c3",
+      "length_sum": 4.86248020456501,
+      "rmse": 0.0022822007864700105,
+      "topologies_sha256": "ca80969f60a366f7b3b29257a36a7a46e5b8a670e73ef50c26ddd8d44c12929f",
+      "negative_edge_count": 0,
+      "n_successful": 100,
+      "n_failed": 0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "workflow",
+      "n": 100,
+      "sites": 2000
+    },
+    "implementation": "optimized",
+    "repeat": 1,
+    "seconds": 9.318951357970946,
+    "peak_bytes": 172326912,
+    "metrics": {
+      "topology_id": "530fa668ae326d438a976edfed4107c3",
+      "length_sum": 4.86248020456501,
+      "rmse": 0.0022822007864700105,
+      "topologies_sha256": "ca80969f60a366f7b3b29257a36a7a46e5b8a670e73ef50c26ddd8d44c12929f",
+      "negative_edge_count": 0,
+      "n_successful": 100,
+      "n_failed": 0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  },
+  {
+    "case": {
+      "stage": "workflow",
+      "n": 100,
+      "sites": 2000
+    },
+    "implementation": "optimized",
+    "repeat": 2,
+    "seconds": 9.416347661986947,
+    "peak_bytes": 172216320,
+    "metrics": {
+      "topology_id": "530fa668ae326d438a976edfed4107c3",
+      "length_sum": 4.86248020456501,
+      "rmse": 0.0022822007864700105,
+      "topologies_sha256": "ca80969f60a366f7b3b29257a36a7a46e5b8a670e73ef50c26ddd8d44c12929f",
+      "negative_edge_count": 0,
+      "n_successful": 100,
+      "n_failed": 0
+    },
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "python": "3.12.4"
+  }
+]

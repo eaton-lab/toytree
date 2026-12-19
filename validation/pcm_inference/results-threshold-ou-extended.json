@@ -1,0 +1,376 @@
+{
+  "complete": 8,
+  "converged": 3,
+  "failures": [],
+  "groups": [
+    {
+      "bias": 0.67296668377853,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 5.213322001931674,
+      "model": "regime",
+      "n": 4,
+      "quantity": "alpha",
+      "rank_counts": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rmse": 0.9949187478281799,
+      "variant": "extended"
+    },
+    {
+      "bias": 0.18064482074368052,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 2.6880331570464016,
+      "model": "regime",
+      "n": 2,
+      "quantity": "log_gap[0]",
+      "rank_counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "rmse": 0.6620422742013835,
+      "variant": "extended"
+    },
+    {
+      "bias": 0.5665141955283718,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 2.41094669184714,
+      "model": "regime",
+      "n": 1,
+      "quantity": "log_gap[1]",
+      "rank_counts": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rmse": 0.5665141955283718,
+      "variant": "extended"
+    },
+    {
+      "bias": -0.5713748632207761,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 4.753767771966498,
+      "model": "regime",
+      "n": 4,
+      "quantity": "optimum['A']",
+      "rank_counts": [
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "rmse": 1.2292062327381255,
+      "variant": "extended"
+    },
+    {
+      "bias": -0.8176888628907979,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 5.369969295416602,
+      "model": "regime",
+      "n": 4,
+      "quantity": "optimum['B']",
+      "rank_counts": [
+        0,
+        0,
+        1,
+        2,
+        1
+      ],
+      "rmse": 0.9547398284509756,
+      "variant": "extended"
+    },
+    {
+      "bias": 0.43493572840068734,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 4.769019825858928,
+      "model": "regime",
+      "n": 4,
+      "quantity": "root_liability",
+      "rank_counts": [
+        1,
+        0,
+        0,
+        3,
+        0
+      ],
+      "rmse": 0.9017033501746418,
+      "variant": "extended"
+    },
+    {
+      "bias": 0.8597522246973703,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 5.865182608369233,
+      "model": "single",
+      "n": 4,
+      "quantity": "alpha",
+      "rank_counts": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "rmse": 1.1680810834240283,
+      "variant": "extended"
+    },
+    {
+      "bias": -0.24104386786541168,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 2.6816924964988886,
+      "model": "single",
+      "n": 4,
+      "quantity": "log_gap[0]",
+      "rank_counts": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "rmse": 0.6268681268282353,
+      "variant": "extended"
+    },
+    {
+      "bias": 0.10219353415879967,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 3.2967660415125497,
+      "model": "single",
+      "n": 2,
+      "quantity": "log_gap[1]",
+      "rank_counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "rmse": 0.8593280678916588,
+      "variant": "extended"
+    },
+    {
+      "bias": 0.3577964749605198,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 4.095653575604023,
+      "model": "single",
+      "n": 4,
+      "quantity": "optimum['global']",
+      "rank_counts": [
+        1,
+        2,
+        0,
+        1,
+        0
+      ],
+      "rmse": 0.7251943668827953,
+      "variant": "extended"
+    },
+    {
+      "bias": 0.2751271845401268,
+      "calibration_eligible": false,
+      "category": "sbc",
+      "coverage90": 1.0,
+      "mean_width": 5.248252891415551,
+      "model": "single",
+      "n": 4,
+      "quantity": "root_liability",
+      "rank_counts": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rmse": 0.8711057564151714,
+      "variant": "extended"
+    }
+  ],
+  "metric_units": {
+    "alpha": "alpha * tree_duration",
+    "log_gap": "log_gap - log(tree_duration)/2",
+    "root_liability/optimum": "liability / sqrt(tree_duration)"
+  },
+  "missing": [],
+  "runs": [
+    {
+      "complete": true,
+      "converged": true,
+      "id": "single-002-extended",
+      "seconds": 1626.46828820277,
+      "worker_peak_rss_mib": 316.7734375
+    },
+    {
+      "complete": true,
+      "converged": false,
+      "id": "single-003-extended",
+      "seconds": 1951.8036639150232,
+      "worker_peak_rss_mib": 486.875
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "id": "single-004-extended",
+      "seconds": 1767.7061365158297,
+      "worker_peak_rss_mib": 448.08203125
+    },
+    {
+      "complete": true,
+      "converged": false,
+      "id": "single-005-extended",
+      "seconds": 2080.208203472197,
+      "worker_peak_rss_mib": 552.046875
+    },
+    {
+      "complete": true,
+      "converged": true,
+      "id": "regime-000-extended",
+      "seconds": 1499.8996273120865,
+      "worker_peak_rss_mib": 448.08203125
+    },
+    {
+      "complete": true,
+      "converged": false,
+      "id": "regime-001-extended",
+      "seconds": 1742.1050663739443,
+      "worker_peak_rss_mib": 552.046875
+    },
+    {
+      "complete": true,
+      "converged": false,
+      "id": "regime-003-extended",
+      "seconds": 2047.95031489525,
+      "worker_peak_rss_mib": 486.0234375
+    },
+    {
+      "complete": true,
+      "converged": false,
+      "id": "regime-005-extended",
+      "seconds": 2511.208314397838,
+      "worker_peak_rss_mib": 552.046875
+    }
+  ],
+  "scoring_source_sha256": "ea9d0e32408b76c258d1558d43048cb77ec42b18b3d5a915eb33dec2ff79dd08",
+  "source": {
+    "files": {
+      "toytree/pcm/__init__.py": "9640e71895b67a33d5e1f6ef964db11f6bcc1c94b255326de2ac02945f138b8c",
+      "toytree/pcm/src/__init__.py": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6",
+      "toytree/pcm/src/_bayesian_nuts.py": "6632152201e207c4797de1dd6a22bccf11ad4530e7f3339f07664e5e79d5f1e4",
+      "toytree/pcm/src/_inference_utils.py": "13ec72eaf278ea7a7a0cbcdf73074f0136fb9ee4dd4c487e00590ef00ce79371",
+      "toytree/pcm/src/_mcmc_diagnostics.py": "d4f3067a58dc1c5dcac0454d052dae404bf8f4b56c90b24d33bf431d74d6e063",
+      "toytree/pcm/src/diversification/__init__.py": "a1c4bef2fbf486885132e2c14336b58c5db5c382c213b8ef0b27ead277115720",
+      "toytree/pcm/src/diversification/blomberg.py": "5e28889f6f415fcd9f6a391cb44581915bd07ab472147b9d0c036f168065a77c",
+      "toytree/pcm/src/diversification/diversification.py": "537906524d379c2705a7cb7f6a239ec9330adfc1783b2cf94051bbce1ef10042",
+      "toytree/pcm/src/diversification/red.py": "9f7812431f18561b1c7330d9f33be09530f8a37325d75b6fe39ea1007f545ec7",
+      "toytree/pcm/src/phylocom/__init__.py": "677ec87fe42f7cfd4c64fd3364279d6116cb9c98ac7b365e3bf137ace4cccfea",
+      "toytree/pcm/src/phylocom/metrics.py": "176bad22f2796748d6efc220d5537aab12eea474b8895f3a7f18432851092716",
+      "toytree/pcm/src/phylocom/phylocom.py": "893cf85956f70c8de5ba472f61132e92d0bec3453ca1f488f9ee05f4f30c4b8b",
+      "toytree/pcm/src/phylolinalg/__init__.py": "b2d4135b00345fd7214063e06a267c5a0fde4dcd91e6cadb80bd5b1e62c472a8",
+      "toytree/pcm/src/phylolinalg/_glm_families.py": "4b619a41c5c75ad3eca9fd308ec6ee91dc206b22333dff673811f9f9781ceb33",
+      "toytree/pcm/src/phylolinalg/pglm.py": "b76e89e6b7c5ad50a45278dae8f4d3008546ff33ecd7c146dff39857ac3d066a",
+      "toytree/pcm/src/phylolinalg/pgls.py": "f82872629517b25fd45aa95233af19823103c3b96a777f7dbda8d7fda36a1c1a",
+      "toytree/pcm/src/phylolinalg/pgls_anova.py": "e37f0ac05ae5999387998cfdbe791cc3795d21e3caa8d82422724c17a1d9e81c",
+      "toytree/pcm/src/phylolinalg/pgls_infer.py": "517930ded81fb1baf8529cca6a7207290a3081545ea2ec1256d94f46db8b0c35",
+      "toytree/pcm/src/sim/__init__.py": "92be5269acd28e79a33ad762c7d1a85c0110706f4c92c48bfbea838b6eda2bd1",
+      "toytree/pcm/src/sim/_continuous_sim_shared.py": "224bca1c13bb69896d64415875653b30c759a4fdffeb75da03ce741691d54d55",
+      "toytree/pcm/src/sim/_regression_sim_shared.py": "1f09d5a5db17741ff93126d35d983ff9b6dccbcfd40efff120fca050bb83bdc6",
+      "toytree/pcm/src/sim/_utils.py": "4b9292cc234142c73d8bd7e61660d19775c02cbc1a6110aca6327b988ceb8a4f",
+      "toytree/pcm/src/sim/sim_continuous.py": "ed85b7e1272224b712655986fd19e379e373141ab2a40ec336a55e713cdc984e",
+      "toytree/pcm/src/sim/sim_continuous_mvn.py": "fe14f9776a377d2a177ff4f48192d79eacb59d27536d5302e0ab7b37c9ae9758",
+      "toytree/pcm/src/sim/sim_discrete.py": "d52db813e24e6e3d4caf46a685b854e9aa955a651590c28b6bc5f99114f21e2a",
+      "toytree/pcm/src/sim/sim_discrete_correlated.py": "588384880cc9e03a1ebcdf5d2514b5b31153218286d938152d69d5dfdcde9cf6",
+      "toytree/pcm/src/sim/sim_discrete_hidden.py": "eba5e5a5e225bd41fc8e55d5ef5b32457ec797b10e892a196255f072fe29d2f6",
+      "toytree/pcm/src/sim/sim_discrete_threshold.py": "76e3abf35c9537fe996bafd01b52e07efa3a658a820837b4edd605822096f298",
+      "toytree/pcm/src/sim/sim_pglm.py": "806eae72b828f2aae18fb0c32a2c4027595a4b8d05bee8e14d9e46e214573b6c",
+      "toytree/pcm/src/sim/sim_pgls.py": "f598f37f3b5d53f8a811c9ef7e0c255155d1b4c86891b61d234970769f7da2dd",
+      "toytree/pcm/src/sim/sim_stochastic_mapping.py": "fc09930ff5c471a4d171daece9b6fc6f5bc084cb2722a0bec1b52cde2c6100cc",
+      "toytree/pcm/src/traits/__init__.py": "adea6a3e7998995b403b8f1a99370bebc646328f8864597330b2366604bfee6d",
+      "toytree/pcm/src/traits/_ctmc_fit.py": "cc53a512cbc759ea1d4d3c4c00b0e09df57d0a2adb5c4a85f6a04f08df8f58de",
+      "toytree/pcm/src/traits/_ctmc_pruning.py": "36078ddba20a86cf7ff7e945ecc6cb27f3095802f4f73591c540f025e6d2528b",
+      "toytree/pcm/src/traits/_ctmc_state_labels.py": "2434d108f5a658515b3e398e1897835e30fe3789553161c5203376baa556c96b",
+      "toytree/pcm/src/traits/_gaussian_tree.py": "d62f8d3fc510708b60765a655e1ed9125d28d1e0270789b62088fa66de7e99eb",
+      "toytree/pcm/src/traits/_multivariate_gaussian.py": "00a589b2cae7b586cf8fd766a1c64b294d61e2f4ccc1caf4ff5667704084894a",
+      "toytree/pcm/src/traits/_threshold_diagnostics.py": "916db5517e9ca0529a25b95f12b71c8f02c3a61f8590d92fe978822516e960fc",
+      "toytree/pcm/src/traits/_threshold_execution.py": "3129294d8f3a1da965413b6026345c12ded040460a2bb98c39d76cb2333884e0",
+      "toytree/pcm/src/traits/_threshold_model.py": "1ac4427a742bff29ffca0951838c07742f99bda91278eeb3aed6714df6b7cd5c",
+      "toytree/pcm/src/traits/_threshold_ou_model.py": "d82baa043b14f833f6622d55ba6c5a199bb0dbfe9dfdc11d892094a829cb3d1f",
+      "toytree/pcm/src/traits/_threshold_ou_reuse.py": "e2fe93811f727fd26f4bd6636b7176c7c761cda96ce353bbd18b8c96ae7eecd0",
+      "toytree/pcm/src/traits/_threshold_ou_sampler.py": "4da3fffbd30f7de9fa290005fb2abd0d2b7c57a4e9aeebe6833b02b7a851742b",
+      "toytree/pcm/src/traits/_threshold_probabilities.py": "ab505dc82ce4b5c7fff670d1725b854b36207cd3a3a52fb6316b6bd065125e14",
+      "toytree/pcm/src/traits/_threshold_pyro.py": "7b39e9aa64c618566828efcf0f9b8f74b6f8283f4ff56fd35137b3cb04cb307b",
+      "toytree/pcm/src/traits/_threshold_sampler.py": "cb128bb96a035ca4dec0bbfd71028ff7f8bbf25734b15b30c559962d954573ed",
+      "toytree/pcm/src/traits/aic_table.py": "a0c1de4ef9d6b5d875102e6decb8f3bf434c53f876a08ded2738b8950d0c9c25",
+      "toytree/pcm/src/traits/fit_continuous_ml.py": "62b85e157e1307d3602460b32a754642bf80e27992f8b7c6afbaf476f3652e31",
+      "toytree/pcm/src/traits/fit_continuous_regime_ml.py": "bdc10c3fd085e7b13f5bae1fc7c309efa038f8244484ee46c2be63fc90a68869",
+      "toytree/pcm/src/traits/fit_discrete_correlated_ctmc.py": "d79cbfabc39629c9605cf61f2b2cf0355e2f6717392ff471c6276aee0da22356",
+      "toytree/pcm/src/traits/fit_discrete_ctmc.py": "cc59dcccd20c1a609aacba879430ff05c61eee450b1a8a0e43c303c09e075f1c",
+      "toytree/pcm/src/traits/fit_discrete_hidden_ctmc.py": "09f240071dd80f0b1919fa06ca9ed48bddc29673dfabdbcf9deea72944fb3a7f",
+      "toytree/pcm/src/traits/fit_discrete_threshold_mcmc.py": "27f444784526995b5825d1eb036a5a2156bb8567c05dc758a256ae2523a86a51",
+      "toytree/pcm/src/traits/fit_multivariate_continuous_ml.py": "b66496f056ba2477d678193cf8304558b3f31beeed1e6f0f38ceaf6ee70e5cfe",
+      "toytree/pcm/src/traits/parsimony.py": "d7fbd9560ea042029d05c2430fcdbe806875317b44b871aa5527476fd02ea8ef",
+      "toytree/pcm/src/traits/pgls_matrix.py": "f2fd08f26ebe5a014a7fef2da9c9c440e21c1278a5499fc42df9fa5849d28e76",
+      "toytree/pcm/src/traits/phylo_anova.py": "6694b20b5875f8d5eee6af02f6b0d226156901b05819aeea7e00910879fa7a8d",
+      "toytree/pcm/src/traits/phylosignal_k.py": "b0551272e01345d83d3bf4b0129f9f1c0c2bd00e39a710697c914525d3690d51",
+      "toytree/pcm/src/traits/phylosignal_lambda.py": "53e9f4e0fadfdf7d39fffb994eec9f50c852738a62f7a1a90e0343e62f9a140c",
+      "toytree/pcm/src/traits/pic.py": "127f97bfc15d92bdbe0aff513938ba12eec2ad3b39774b404554ec0e481e8f8f",
+      "toytree/pcm/src/utils.py": "69a2b24b52d3bf260452d1ed111f3564b3fc55c805b975b6a92d28b63287d1e6",
+      "toytree/pcm/src/vcv.py": "90df3f5277803a682cb38bf6fa451e4f63cdcbab044cdab32ac1601e86735069",
+      "validation/pcm_inference/threshold_ou_study.py": "88b2a0d8cdb03a0261d5255f256008c756496f9beca43eff8172d488c9ccaa79"
+    },
+    "sha256": "6efc35984717e8d0236b08da4c8bdfc52bee149fd9dbec64a8be6ed7cf4b9730"
+  },
+  "spec": {
+    "chains": 4,
+    "confirmation": {
+      "burnin": 5000,
+      "datasets_per_model": 128,
+      "nsteps": 20000
+    },
+    "coverage": "Equal-tailed 90% intervals, all completed fits retained even if diagnostics fail.",
+    "extension": "First four nonconverged datasets per model in task order, 80000 sweeps; initial fits retained.",
+    "groups": {
+      "recovery": 32,
+      "sbc": 64,
+      "stress": 32
+    },
+    "quick": {
+      "burnin": 750,
+      "datasets_per_model": 16,
+      "nsteps": 3000
+    },
+    "sbc_ranks": "One independently selected retained draw per chain (four posterior draws); report mixing separately.",
+    "scaling": "Two shapes (balanced, star) at 256 and 1024 tips, 1000 sweeps / 250 burnin.",
+    "seed": 20261002,
+    "sensitivity": "First 32 datasets per model, wider alpha and narrower optimum priors.",
+    "thin": 1,
+    "version": "ou-study-v1"
+  },
+  "tasks_expected": 8
+}

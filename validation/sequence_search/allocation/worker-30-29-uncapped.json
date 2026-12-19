@@ -1,0 +1,52 @@
+{
+  "taxa": 30,
+  "seed": 29,
+  "shape": "ladder",
+  "sites": 200,
+  "strategy": "uncapped",
+  "proposal_budget": 324,
+  "refit_budget": 9,
+  "proposals_per_attempt": 108,
+  "refits_per_attempt": 3,
+  "max_rounds": 20,
+  "max_iter": 500,
+  "verify_neighbors": false,
+  "attempts": [
+    {
+      "attempt": 0,
+      "initial_topology": "c2861c187bcca1e7636d8c822b8cdf52",
+      "duplicate": false,
+      "walk": [],
+      "log_likelihood": -4812.686509640207,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 324,
+      "full_refits": 7,
+      "proposal_limit": 324,
+      "refit_limit": 9,
+      "budget_scope": "total",
+      "best_log_likelihood": -4812.686509640207
+    }
+  ],
+  "full_refits": 7,
+  "proposals": 324,
+  "complete": false,
+  "stop_reason": "max_evaluations",
+  "initial_score": -4877.601559929998,
+  "score": -4812.686509640207,
+  "gain": 64.915050289791,
+  "tree": "((r9:0.172812611805,r25:0.531425844978):0,(r22:0.588260519514,(r4:0.16761402426,r14:0.145053111384):0):0.00461082427164,((r29:0.606427545351,(r11:0.133002981516,((r15:0.194467286132,r18:0.254368765313):0.0758700488522,(r5:0.0785612799286,r7:0.102437143207):0.0354792047325):0):0.00380062196888):0,((r16:0.25470031678,((((r10:0.106573539161,(r3:0.129595092173,(r13:0.178371004642,r27:0.600844221544):0.0284246453427):0):0,(r6:0.117746995091,(r24:0.35970219748,r26:0.353841880004):0.183867232398):0.00619624123492):0,(r17:0.19302121658,r28:0.553331323483):0.0911545858146):0,((r21:0.452441515827,r12:0.137921182046):0.0178631965809,((r19:0.341343683424,r23:0.352156021782):0.123178833895,(r8:0.0667067622463,(r2:0.0338228568191,r1:0.0397458868279):0.0850654336193):0.0345909688944):0):0):0):0,(r20:0.531580163334,r0:0.141889978142):0):0):0);",
+  "rf": 1.0,
+  "attempts_run": 1,
+  "gain_per_proposal": 0.20035509348700925,
+  "gain_per_full_refit": 9.273578612827285,
+  "warnings": [
+    "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+  ],
+  "seconds": 7.598268701985944,
+  "peak_rss_kib": 132416,
+  "gain_per_second": 8.543400192312793,
+  "process_seconds": 8.253539881960023
+}

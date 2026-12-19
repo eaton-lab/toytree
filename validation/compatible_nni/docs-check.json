@@ -1,0 +1,9 @@
+{
+  "published": true,
+  "built": true,
+  "heading": true,
+  "option_text": true,
+  "validation_link": true,
+  "outputs": "prose-only edit; existing verified notebook outputs reused",
+  "browser_inspection": false
+}

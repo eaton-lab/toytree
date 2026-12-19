@@ -1,0 +1,28 @@
+{
+  "score": -2455.0584178058175,
+  "tree": "((r3:0.2335169525839397,(r1:0.10778761111322564,r5:0.17602054201034883):0.0084105996195590234):0.0033781944003549919,(r4:0.14428573559837482,(r0:0.17027941503679003,r2:0.10115607539290254):0.010385161868798254):0.010708900493098764,(r10:0.14026202999318652,(r11:0.1168101869327437,(r6:0.20387413979509442,(r7:0.10205428774686223,(r9:0.20917739659892653,r8:0.046120941781263358):0.022114086263543355):0.0040243244417983073):0.014264452748693987):0):0.026495231155527602);",
+  "topology": "773af365eb93532df44afbda60a112c1",
+  "rf": 0.8888888888888888,
+  "proposals": 180,
+  "full_refits": 11,
+  "proposal_limit": 180,
+  "refit_limit": 80,
+  "stop": "max_evaluations",
+  "run_stops": [
+    "max_evaluations"
+  ],
+  "errors": [],
+  "neighborhood_verified": false,
+  "config": {
+    "n": 12,
+    "scenario": "short_internal",
+    "seed": 19,
+    "start": "random",
+    "strategy": "audit"
+  },
+  "seconds": 3.3355525280348957,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6",
+    "Sequence topology search stopped: max_evaluations; returning best verified tree."
+  ]
+}

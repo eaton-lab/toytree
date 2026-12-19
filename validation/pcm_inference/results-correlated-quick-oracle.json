@@ -1,0 +1,113 @@
+{
+  "meaning": "Known-generating-parameter oracle; not an empirical estimator, R comparison, or a refit.",
+  "limitations": "Finite simulation averages can favor another predictor. All saved ancestral outputs are retained, including nonconverged fits. Oracle contrasts describe parameter-estimation and model-misspecification costs together; they do not establish a causal decomposition.",
+  "config": {
+    "mode": "quick",
+    "ntips": 24,
+    "repetitions": 8,
+    "seed": 20260912,
+    "suites": [
+      "correlated"
+    ]
+  },
+  "fit_provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "f7c8331af9a44f4c46e9322dbb83662a6d4b9a5dfe3c40ac1ee0ef03bca27c5e",
+    "toytree": "3.1.0.dev1"
+  },
+  "oracle_runtime_provenance": {
+    "source_hash": "f7c8331af9a44f4c46e9322dbb83662a6d4b9a5dfe3c40ac1ee0ef03bca27c5e",
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "pandas": "2.2.2",
+    "toytree": "3.1.0.dev1"
+  },
+  "postprocessing_sha256": "de860f8ecb82f9ac3892a475e93c67e664d0a86711e9f88e708e4ce4033be322",
+  "regeneration_sha256": "9188c2e9afe1e778b0e5f1da9dff4fa7427369cfeb41c63a48bb398f252ca1af",
+  "summaries": {
+    "independent": {
+      "datasets": 8,
+      "task_errors": 0,
+      "converged_pairs": 8,
+      "maximum_fitted_loglik_difference": 1.4210854715202004e-14,
+      "maximum_fitted_posterior_difference": 0.0,
+      "ancestral_nodes": 140,
+      "oracle": {
+        "node_weighted_joint_brier": 0.33015123632431226,
+        "dataset_weighted_joint_brier": 0.25217758268680285
+      },
+      "independent": {
+        "node_weighted_joint_brier": 0.4746824185618507,
+        "dataset_weighted_joint_brier": 0.5405191351915282
+      },
+      "dependent": {
+        "node_weighted_joint_brier": 0.4609557632591212,
+        "dataset_weighted_joint_brier": 0.5300750204609196
+      }
+    },
+    "dependent": {
+      "datasets": 8,
+      "task_errors": 0,
+      "converged_pairs": 8,
+      "maximum_fitted_loglik_difference": 3.552713678800501e-15,
+      "maximum_fitted_posterior_difference": 0.0,
+      "ancestral_nodes": 140,
+      "oracle": {
+        "node_weighted_joint_brier": 0.09003189665399414,
+        "dataset_weighted_joint_brier": 0.24580724221285616
+      },
+      "independent": {
+        "node_weighted_joint_brier": 0.19516966077131048,
+        "dataset_weighted_joint_brier": 0.32784645417726854
+      },
+      "dependent": {
+        "node_weighted_joint_brier": 0.19596029646224353,
+        "dataset_weighted_joint_brier": 0.32844802006417384
+      }
+    },
+    "independent_rare": {
+      "datasets": 8,
+      "task_errors": 0,
+      "converged_pairs": 8,
+      "maximum_fitted_loglik_difference": 8.881784197001252e-15,
+      "maximum_fitted_posterior_difference": 0.0,
+      "ancestral_nodes": 140,
+      "oracle": {
+        "node_weighted_joint_brier": 0.16394256886400563,
+        "dataset_weighted_joint_brier": 0.13242762711270278
+      },
+      "independent": {
+        "node_weighted_joint_brier": 0.21962172157007145,
+        "dataset_weighted_joint_brier": 0.28726653287983994
+      },
+      "dependent": {
+        "node_weighted_joint_brier": 0.281052248665835,
+        "dataset_weighted_joint_brier": 0.3340071235719454
+      }
+    },
+    "dependent_rare": {
+      "datasets": 8,
+      "task_errors": 0,
+      "converged_pairs": 8,
+      "maximum_fitted_loglik_difference": 7.105427357601002e-15,
+      "maximum_fitted_posterior_difference": 0.0,
+      "ancestral_nodes": 140,
+      "oracle": {
+        "node_weighted_joint_brier": 0.12396186920650858,
+        "dataset_weighted_joint_brier": 0.09432457922064832
+      },
+      "independent": {
+        "node_weighted_joint_brier": 0.33435375906857673,
+        "dataset_weighted_joint_brier": 0.3745626426988967
+      },
+      "dependent": {
+        "node_weighted_joint_brier": 0.3912104630829525,
+        "dataset_weighted_joint_brier": 0.4178231783710805
+      }
+    }
+  }
+}

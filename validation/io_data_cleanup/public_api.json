@@ -1,0 +1,42 @@
+{
+  "before": {
+    "toytree.data.expand_node_mapping": "(tree: toytree.core.tree.ToyTree, mapping: Mapping[~Query, Any], allow_unmatched: bool = False) -> Mapping[toytree.core.node.Node, Any]",
+    "toytree.data.get_color_mapped_feature": "(tree: 'ToyTreeType', feature: 'str', cmap: 'str | Any' = None, domain_min: 'Optional[float]' = None, domain_max: 'Optional[float]' = None, nan_value: 'Optional[float]' = None, tips_only: 'bool' = False, reverse: 'bool' = False) -> 'np.ndarray'",
+    "toytree.data.get_color_mapped_values": "(data: 'pd.Series | Sequence[Any]', cmap: 'str | Any' = None, domain_min: 'Optional[float]' = None, domain_max: 'Optional[float]' = None, nan_value: 'Optional[float]' = None, reverse: 'bool' = False) -> 'np.ndarray'",
+    "toytree.data.get_node_data": "(tree: toytree.core.tree.ToyTree, feature: Union[str, Sequence[str], NoneType] = None, missing: Union[Any, Sequence[Any], NoneType] = None) -> Union[pandas.core.frame.DataFrame, pandas.core.series.Series]",
+    "toytree.data.get_range_mapped_feature": "(tree: 'ToyTreeType', feature: 'str', min_value: 'float' = 5, max_value: 'float' = 15, nan_value: 'Optional[float]' = 0.0, tips_only: 'bool' = False) -> 'np.ndarray'",
+    "toytree.data.get_range_mapped_values": "(data: 'pd.Series | Sequence[Any]', min_value: 'float' = 5, max_value: 'float' = 15, nan_value: 'Optional[float]' = 0.0) -> 'np.ndarray'",
+    "toytree.data.get_tip_data": "(tree: toytree.core.tree.ToyTree, feature: Union[str, Sequence[str], NoneType] = None, missing: Optional[Any] = None, names: bool = False) -> pandas.core.frame.DataFrame",
+    "toytree.data.relabel": "(tree: 'ToyTree', queries: 'Union[Query, Sequence[Query], None]' = None, fn: 'Callable[[str], str] | None' = None, imap: 'Mapping[str, Any] | str | Path | None' = None, delim: 'str | None' = None, delim_idxs: 'int | Sequence[int] | None' = None, delim_join: 'str' = '_', italic: 'bool' = False, bold: 'bool' = False, tips_only: 'bool' = True, inplace: 'bool' = False) -> 'ToyTree'",
+    "toytree.data.set_node_data": "(tree: 'ToyTree', feature: 'str', data: 'Mapping[Query, Any] | pd.Series | Sequence[Any]' = None, default: 'Any' = None, inherit: 'bool' = False, allow_unmatched_queries: 'bool' = False, inplace: 'bool' = False, edge: 'bool' = False, *, metadata: 'Mapping[str, Any] | None' = None) -> 'ToyTree'",
+    "toytree.io.mtree": "(data: 'str | bytes | PathLike[str] | Iterable[ToyTree | str | bytes | PathLike[str]]', **kwargs) -> 'MultiTree'",
+    "toytree.io.parse_newick_string": "(newick: 'str', feature_prefix: 'str' = '&', feature_delim: 'str' = ',', feature_assignment: 'str' = '=', feature_unpack: 'str' = '|', internal_labels: 'Optional[str]' = None) -> 'ToyTree'",
+    "toytree.io.parse_newick_string_custom": "(newick: 'str', dist_formatter: 'Callable[[str], float]' = None, feat_formatter: 'Callable[[str], Dict[str, Any]]' = None, aggregator: 'Callable[[str, List[Node], float, Any], Node]' = None, internal_labels: 'Optional[str]' = None) -> 'ToyTree'",
+    "toytree.io.read_alignment": "(source, *, format=None)",
+    "toytree.io.tree": "(data: 'Node | str | Path', feature_prefix: 'str' = '&', feature_delim: 'str' = ',', feature_assignment: 'str' = '=', feature_unpack: 'str' = '|', internal_labels: 'Optional[str]' = None) -> 'ToyTree'",
+    "toytree.io.write": "(tree: 'ToyTree', path: 'str | PathLike[str] | None' = None, dist_formatter: 'str | None' = '%.12g', internal_labels: 'str | None' = 'support', internal_labels_formatter: 'str | None' = '%.12g', features: 'str | Sequence[str] | None' = None, features_prefix: 'str' = '&', features_delim: 'str' = ',', features_assignment: 'str' = '=', features_pack: 'str | None' = '|', features_formatter: 'str | None' = '%.12g', nexus: 'bool' = False, write_single_feature: 'str | None' = None, **kwargs) -> 'str | None'"
+  },
+  "after": {
+    "toytree.data.expand_node_mapping": "(tree: toytree.core.tree.ToyTree, mapping: Mapping[~Query, Any], allow_unmatched: bool = False) -> Mapping[toytree.core.node.Node, Any]",
+    "toytree.data.get_color_mapped_feature": "(tree: 'ToyTreeType', feature: 'str', cmap: 'str | Any' = None, domain_min: 'Optional[float]' = None, domain_max: 'Optional[float]' = None, nan_value: 'Optional[float]' = None, tips_only: 'bool' = False, reverse: 'bool' = False) -> 'np.ndarray'",
+    "toytree.data.get_color_mapped_values": "(data: 'pd.Series | Sequence[Any]', cmap: 'str | Any' = None, domain_min: 'Optional[float]' = None, domain_max: 'Optional[float]' = None, nan_value: 'Optional[float]' = None, reverse: 'bool' = False) -> 'np.ndarray'",
+    "toytree.data.get_node_data": "(tree: toytree.core.tree.ToyTree, feature: Union[str, Sequence[str], NoneType] = None, missing: Union[Any, Sequence[Any], NoneType] = None) -> Union[pandas.core.frame.DataFrame, pandas.core.series.Series]",
+    "toytree.data.get_range_mapped_feature": "(tree: 'ToyTreeType', feature: 'str', min_value: 'float' = 5, max_value: 'float' = 15, nan_value: 'Optional[float]' = 0.0, tips_only: 'bool' = False) -> 'np.ndarray'",
+    "toytree.data.get_range_mapped_values": "(data: 'pd.Series | Sequence[Any]', min_value: 'float' = 5, max_value: 'float' = 15, nan_value: 'Optional[float]' = 0.0) -> 'np.ndarray'",
+    "toytree.data.get_tip_data": "(tree: toytree.core.tree.ToyTree, feature: Union[str, Sequence[str], NoneType] = None, missing: Optional[Any] = None, names: bool = False) -> pandas.core.frame.DataFrame",
+    "toytree.data.relabel": "(tree: 'ToyTree', queries: 'Union[Query, Sequence[Query], None]' = None, fn: 'Callable[[str], str] | None' = None, imap: 'Mapping[str, Any] | str | Path | None' = None, delim: 'str | None' = None, delim_idxs: 'int | Sequence[int] | None' = None, delim_join: 'str' = '_', italic: 'bool' = False, bold: 'bool' = False, tips_only: 'bool' = True, inplace: 'bool' = False) -> 'ToyTree'",
+    "toytree.data.set_node_data": "(tree: 'ToyTree', feature: 'str', data: 'Mapping[Query, Any] | pd.Series | Sequence[Any]' = None, default: 'Any' = None, inherit: 'bool' = False, allow_unmatched_queries: 'bool' = False, inplace: 'bool' = False, edge: 'bool' = False, *, metadata: 'Mapping[str, Any] | None' = None) -> 'ToyTree'",
+    "toytree.io.mtree": "(data: 'str | bytes | PathLike[str] | Iterable[ToyTree | str | bytes | PathLike[str]]', **kwargs) -> 'MultiTree'",
+    "toytree.io.parse_newick_string": "(newick: 'str', feature_prefix: 'str' = '&', feature_delim: 'str' = ',', feature_assignment: 'str' = '=', feature_unpack: 'str' = '|', internal_labels: 'Optional[str]' = None) -> 'ToyTree'",
+    "toytree.io.parse_newick_string_custom": "(newick: 'str', dist_formatter: 'Callable[[str], float]' = None, feat_formatter: 'Callable[[str], Dict[str, Any]]' = None, aggregator: 'Callable[[str, List[Node], float, Any], Node]' = None, internal_labels: 'Optional[str]' = None) -> 'ToyTree'",
+    "toytree.io.read_alignment": "(source, *, format=None)",
+    "toytree.io.tree": "(data: 'Node | str | Path', feature_prefix: 'str' = '&', feature_delim: 'str' = ',', feature_assignment: 'str' = '=', feature_unpack: 'str' = '|', internal_labels: 'Optional[str]' = None) -> 'ToyTree'",
+    "toytree.io.write": "(tree: 'ToyTree', path: 'str | PathLike[str] | None' = None, dist_formatter: 'str | None' = '%.12g', internal_labels: 'str | None' = 'support', internal_labels_formatter: 'str | None' = '%.12g', features: 'str | Sequence[str] | None' = None, features_prefix: 'str' = '&', features_delim: 'str' = ',', features_assignment: 'str' = '=', features_pack: 'str | None' = '|', features_formatter: 'str | None' = '%.12g', nexus: 'bool' = False, write_single_feature: 'str | None' = None, include_metadata: 'bool' = False, **kwargs) -> 'str | None'"
+  },
+  "notes": [
+    "Public callable names retained. ToyTree/io.write adds include_metadata=False.",
+    "MultiTree.write adds include_metadata=False and nexus=False.",
+    "EdgeFeatureView is set-like, not an instance of set.",
+    "Old private I/O module paths are removed; see moves.json."
+  ]
+}

@@ -26,9 +26,10 @@ from __future__ import annotations
 
 import importlib
 
-__all__ = ["ToyTree", "Node", "TreeStyle", "SubStyle", "get_base_tree_style_by_name"]
+__all__ = ["Alignment", "ToyTree", "Node", "TreeStyle", "SubStyle", "get_base_tree_style_by_name"]
 
 _LAZY_ATTRS = {
+    "Alignment": ("toytree.core.alignment", "Alignment"),
     "ToyTree": ("toytree.core.tree", "ToyTree"),
     "Node": ("toytree.core.node", "Node"),
     "TreeStyle": ("toytree.core.style_base", "TreeStyle"),

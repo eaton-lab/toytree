@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 
 import toytree
-from toytree.pcm.src.phylolinalg.pgls import PCMPGLSResult
+from toytree.pcm.src.regression.pgls import PCMPGLSResult
 from toytree.utils import ToytreeError
 
 

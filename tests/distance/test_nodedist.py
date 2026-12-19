@@ -33,10 +33,7 @@ class TestRoot(PytestCompat):
                     self.assertAlmostEqual(dist, f1.loc[name1, name2])
 
             # check distances among tips and/or internals by idx
-            print(f1)
-            tree._draw_browser(ts="p")
             for idx1 in range(tree.nnodes):
                 for idx2 in range(tree.nnodes):
                     dist = tree.distance.get_node_distance(idx1, idx2)
-                    print(idx1, idx2, dist, arr[idx1, idx2])
                     self.assertAlmostEqual(dist, arr[idx1, idx2])

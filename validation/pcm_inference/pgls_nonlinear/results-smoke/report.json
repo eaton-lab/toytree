@@ -1,0 +1,17 @@
+{
+  "attempted": 2,
+  "finished": 2,
+  "success": 0,
+  "frequentist": {},
+  "SBC": {
+    "step_shared": {
+      "attempted": 2,
+      "eligible": 0,
+      "simultaneous_bound": null,
+      "flagged": [],
+      "gate": false,
+      "note": "Any incomplete/nonconverged dataset withholds the gate; eligible-subset ranks alone are insufficient."
+    }
+  },
+  "calibration_claim": false
+}

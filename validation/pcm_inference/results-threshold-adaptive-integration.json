@@ -1,0 +1,148 @@
+{
+  "baseline_failure": {
+    "by_hash_seed": {
+      "clean_HEAD": {
+        "0": 0.49,
+        "1": 0.49,
+        "2": 0.49,
+        "3": 0.49,
+        "4": 0.49,
+        "5": 0.51,
+        "6": 0.51,
+        "7": 0.49,
+        "8": 0.51,
+        "9": 0.49
+      },
+      "working_tree": {
+        "0": 0.49,
+        "1": 0.49,
+        "2": 0.49,
+        "3": 0.49,
+        "4": 0.49,
+        "5": 0.51,
+        "6": 0.51,
+        "7": 0.49,
+        "8": 0.51,
+        "9": 0.49
+      }
+    },
+    "cause": "Hybrid pairs are sorted only by tied label lengths after an unordered node query. Identical hash-seed dependence occurs on clean HEAD and current source.",
+    "clean_HEAD_pytest": {
+      "exit_code": 1,
+      "failed": 1,
+      "hash_seed": 0,
+      "test": "tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge"
+    },
+    "git_head": "25995a405017916ec2c4eec6380b11e3ee75d55a",
+    "scope": "Network parser and its test were not changed in this threshold milestone.",
+    "test": "tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge"
+  },
+  "browser_review": {
+    "assessment": true,
+    "errors": 0,
+    "figures": 2,
+    "hasReferences": true,
+    "tables": 4,
+    "title": "threshold-pruning",
+    "viewport": 1280,
+    "width": 1280
+  },
+  "docs_build": {
+    "command": "python -m zensical build -f /tmp/toytree-threshold-adaptive-site/mkdocs.yml",
+    "isolated_snapshot": true,
+    "passed": true
+  },
+  "focused_final": {
+    "command": "python -m pytest tests/pcm/test_threshold_adaptive.py tests/pcm/test_threshold_adaptive_study.py tests/pcm/test_threshold_pruning.py tests/pcm/test_threshold_pruning_study.py -q",
+    "passed": 88,
+    "seconds": 2.32
+  },
+  "full_suite": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q",
+    "failed": 1,
+    "note": "Only failure is the pre-existing hash-order-sensitive network parser test, reproduced on clean HEAD. Two expected parsimony deprecation warnings; four opt-in live tests, one opt-in performance test and one disabled module skipped. The full run used final numerical source; later additions to the focused tests and independent audit were separately verified in the final 88-test run.",
+    "passed": 3155,
+    "seconds": 2537.67,
+    "skipped": 6,
+    "warnings": 2
+  },
+  "independent_audit": {
+    "report": "results-threshold-adaptive-audit.json",
+    "summary": {
+      "cases": 13,
+      "passed": 13
+    }
+  },
+  "limitations": [
+    "The 1024-tip asymmetric case remains unresolved at 300 seconds.",
+    "Tail proxies and successive-grid agreement are not certified total-error bounds.",
+    "Memory budget reserves array work, not process RSS; deadline checks are cooperative.",
+    "Threshold estimation and a public pruning interface are deferred."
+  ],
+  "lint": "Ruff format/check passed for the six added or modified Python files.",
+  "notebook": {
+    "executed_code_cells": 9,
+    "output_errors": 0,
+    "path": "threshold-pruning.ipynb",
+    "sha256": "03d9876cab97e407a94a938b0fa0dcefab38a00e4a3eaeccd60b2faa7afbafa9"
+  },
+  "provenance": {
+    "environment": {
+      "dtype": "float64",
+      "machine": "x86_64",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "python": "3.12.4",
+      "sampler": "threshold-gibbs-v1",
+      "scipy": "1.14.0",
+      "system": "Linux",
+      "toytree": "3.1.0.dev1"
+    },
+    "hash_kind": "python_ast_without_docstrings",
+    "source_sha256": "d138e75053e2094bc9fcf764f24576a8a16b867e343a092911cc035aa814e53e"
+  },
+  "recorded_utc": "2026-10-01T22:24:54.300886+00:00",
+  "scope": "Private adaptive fixed-cut Brownian likelihood and ancestral integration; public fitter unchanged.",
+  "status": "complete_private_adaptive_milestone_with_preexisting_network_failure",
+  "studies": {
+    "report": "results-threshold-adaptive-confirmation.json",
+    "summary": {
+      "development": {
+        "accepted": 12,
+        "cases": 12,
+        "exceptions": 0,
+        "exhausted": 0,
+        "max_peak_rss_mib": 151.1875,
+        "missing": 0,
+        "seconds": 9.486898140981793
+      },
+      "heldout": {
+        "accepted": 12,
+        "cases": 12,
+        "exceptions": 0,
+        "exhausted": 0,
+        "max_peak_rss_mib": 226.515625,
+        "missing": 0,
+        "seconds": 105.66975325532258
+      },
+      "references": {
+        "accepted": 6,
+        "cases": 6,
+        "exceptions": 0,
+        "exhausted": 0,
+        "max_peak_rss_mib": 151.1875,
+        "missing": 0,
+        "seconds": 0.20678781205788255
+      },
+      "scaling": {
+        "accepted": 19,
+        "cases": 20,
+        "exceptions": 0,
+        "exhausted": 1,
+        "max_peak_rss_mib": 996.2265625,
+        "missing": 0,
+        "seconds": 901.205824105069
+      }
+    }
+  }
+}

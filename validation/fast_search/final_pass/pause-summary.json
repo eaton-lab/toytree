@@ -1,0 +1,28 @@
+{
+  "status": "paused at user request",
+  "timestamp_utc": "2026-10-12T16:44:46.372868+00:00",
+  "benchmark_session_exit_code": 130,
+  "intentional_interruption": true,
+  "primary_panel_complete": false,
+  "complete_cases": 10,
+  "independently_checked_outputs": 101,
+  "completed_cases_quality_not_worse": true,
+  "all_checked_outputs_rf_to_truth_zero": true,
+  "maximum_independent_score_disagreement": 8.149072527885437e-10,
+  "hky_complete_cases": 6,
+  "hky_geomean_ratio": 1.267950318803099,
+  "hky_ratio_range": [
+    1.0298837603745992,
+    1.3824502392813112
+  ],
+  "pending_primary_cases": [
+    "gtr-500-17",
+    "gtr-500-29"
+  ],
+  "pending_output_count": 19,
+  "inference_failures": 0,
+  "goal_met": false,
+  "public_docs_changed": false,
+  "audit_sha256": "90dcdfb6335d104fd7e74fc5445ec70fe834482862d9be94d3f082a8a1849b68",
+  "resume_note": "Resume the remaining primary repetitions only after the user resumes work. The missing outputs reflect an intentional pause, not numerical failures. Additional empirical, long-alignment and difficult-recovery controls remain pending."
+}

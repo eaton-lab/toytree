@@ -1,0 +1,708 @@
+{
+  "rows": [
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "phangorn",
+      "rep": 0,
+      "seconds": 0.079,
+      "score": -1758.48055196017,
+      "independent_score": -1758.480551960172,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "standard",
+      "rep": 0,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "fast",
+      "rep": 0,
+      "seconds": 0.14676533796591684,
+      "score": -1758.4805100422307,
+      "independent_score": -1758.4805100422307,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "phangorn",
+      "rep": 1,
+      "seconds": 0.091,
+      "score": -1758.48055196017,
+      "independent_score": -1758.480551960172,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "standard",
+      "rep": 1,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "fast",
+      "rep": 1,
+      "seconds": 0.1384317050105892,
+      "score": -1758.4805100422307,
+      "independent_score": -1758.4805100422307,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "phangorn",
+      "rep": 2,
+      "seconds": 0.073,
+      "score": -1758.48055196017,
+      "independent_score": -1758.480551960172,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "standard",
+      "rep": 2,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "fast",
+      "rep": 2,
+      "seconds": 0.15836025995668024,
+      "score": -1758.4805100422307,
+      "independent_score": -1758.4805100422307,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "phangorn",
+      "rep": 3,
+      "seconds": 0.0739999999999998,
+      "score": -1758.48055196017,
+      "independent_score": -1758.480551960172,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "standard",
+      "rep": 3,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "fast",
+      "rep": 3,
+      "seconds": 0.1412678579799831,
+      "score": -1758.4805100422307,
+      "independent_score": -1758.4805100422307,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "phangorn",
+      "rep": 4,
+      "seconds": 0.0710000000000002,
+      "score": -1758.48055196017,
+      "independent_score": -1758.480551960172,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "standard",
+      "rep": 4,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-woodmouse",
+      "mode": "fast",
+      "rep": 4,
+      "seconds": 0.14060379099100828,
+      "score": -1758.4805100422307,
+      "independent_score": -1758.4805100422307,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "phangorn",
+      "rep": 0,
+      "seconds": 0.339,
+      "score": -26738.7265781829,
+      "independent_score": -26738.726578182883,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "standard",
+      "rep": 0,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "fast",
+      "rep": 0,
+      "seconds": 0.44736660103080794,
+      "score": -26738.72649408947,
+      "independent_score": -26738.72649408947,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "phangorn",
+      "rep": 1,
+      "seconds": 0.353,
+      "score": -26738.7265781829,
+      "independent_score": -26738.726578182883,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "standard",
+      "rep": 1,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "fast",
+      "rep": 1,
+      "seconds": 0.4543678089976311,
+      "score": -26738.72649408947,
+      "independent_score": -26738.72649408947,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "phangorn",
+      "rep": 2,
+      "seconds": 0.353,
+      "score": -26738.7265781829,
+      "independent_score": -26738.726578182883,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "standard",
+      "rep": 2,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "fast",
+      "rep": 2,
+      "seconds": 0.4404329659882933,
+      "score": -26738.72649408947,
+      "independent_score": -26738.72649408947,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "phangorn",
+      "rep": 3,
+      "seconds": 0.352,
+      "score": -26738.7265781829,
+      "independent_score": -26738.726578182883,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "standard",
+      "rep": 3,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "fast",
+      "rep": 3,
+      "seconds": 0.46331110899336636,
+      "score": -26738.72649408947,
+      "independent_score": -26738.72649408947,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "phangorn",
+      "rep": 4,
+      "seconds": 0.33,
+      "score": -26738.7265781829,
+      "independent_score": -26738.726578182883,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "standard",
+      "rep": 4,
+      "missing": true
+    },
+    {
+      "dataset": "empirical-laurasiatherian",
+      "mode": "fast",
+      "rep": 4,
+      "seconds": 0.47044638701481745,
+      "score": -26738.72649408947,
+      "independent_score": -26738.72649408947,
+      "success": true,
+      "rf": null
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 0,
+      "seconds": 8.674,
+      "score": -348209.813334635,
+      "independent_score": -348209.813334635,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 0,
+      "missing": true
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 0,
+      "seconds": 9.51991456199903,
+      "score": -348209.8130573739,
+      "independent_score": -348209.8130573739,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 1,
+      "seconds": 8.479,
+      "score": -348209.813334635,
+      "independent_score": -348209.813334635,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 1,
+      "missing": true
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 1,
+      "seconds": 9.634027349005919,
+      "score": -348209.8130573739,
+      "independent_score": -348209.8130573739,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 2,
+      "seconds": 8.638,
+      "score": -348209.813334635,
+      "independent_score": -348209.813334635,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 2,
+      "missing": true
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 2,
+      "seconds": 12.469134734012187,
+      "score": -348209.8130573739,
+      "independent_score": -348209.8130573739,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 3,
+      "seconds": 8.774,
+      "score": -348209.813334635,
+      "independent_score": -348209.813334635,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 3,
+      "missing": true
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 3,
+      "seconds": 10.28662735002581,
+      "score": -348209.8130573739,
+      "independent_score": -348209.8130573739,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 4,
+      "seconds": 8.925,
+      "score": -348209.813334635,
+      "independent_score": -348209.813334635,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 4,
+      "missing": true
+    },
+    {
+      "dataset": "hky85-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 4,
+      "seconds": 9.627606516995002,
+      "score": -348209.8130573739,
+      "independent_score": -348209.8130573739,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 0,
+      "seconds": 39.449,
+      "score": -308458.024584204,
+      "independent_score": -308458.0245842043,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 0,
+      "missing": true
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 0,
+      "seconds": 34.83229701098753,
+      "score": -308458.0194463937,
+      "independent_score": -308458.0194463937,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 1,
+      "seconds": 39.249,
+      "score": -308458.024584204,
+      "independent_score": -308458.0245842043,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 1,
+      "missing": true
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 1,
+      "seconds": 35.49709021404851,
+      "score": -308458.0194463937,
+      "independent_score": -308458.0194463937,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 2,
+      "seconds": 39.745,
+      "score": -308458.024584204,
+      "independent_score": -308458.0245842043,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 2,
+      "missing": true
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 2,
+      "seconds": 35.13531823299127,
+      "score": -308458.0194463937,
+      "independent_score": -308458.0194463937,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 3,
+      "seconds": 39.321,
+      "score": -308458.024584204,
+      "independent_score": -308458.0245842043,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 3,
+      "missing": true
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 3,
+      "seconds": 34.99919038603548,
+      "score": -308458.0194463937,
+      "independent_score": -308458.0194463937,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "phangorn",
+      "rep": 4,
+      "seconds": 39.205,
+      "score": -308458.024584204,
+      "independent_score": -308458.0245842043,
+      "success": true,
+      "rf": 0
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "standard",
+      "rep": 4,
+      "missing": true
+    },
+    {
+      "dataset": "gtr-100-17-10000-sites",
+      "mode": "fast",
+      "rep": 4,
+      "seconds": 35.52604255999904,
+      "score": -308458.0194463937,
+      "independent_score": -308458.0194463937,
+      "success": true,
+      "rf": 0
+    }
+  ],
+  "summary": {
+    "empirical-laurasiatherian": {
+      "standard": {
+        "valid_repetitions": 0,
+        "median_seconds": null,
+        "scores": [],
+        "rf": []
+      },
+      "fast": {
+        "valid_repetitions": 5,
+        "median_seconds": 0.4543678089976311,
+        "scores": [
+          -26738.72649408947,
+          -26738.72649408947,
+          -26738.72649408947,
+          -26738.72649408947,
+          -26738.72649408947
+        ],
+        "rf": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "phangorn": {
+        "valid_repetitions": 5,
+        "median_seconds": 0.352,
+        "scores": [
+          -26738.7265781829,
+          -26738.7265781829,
+          -26738.7265781829,
+          -26738.7265781829,
+          -26738.7265781829
+        ],
+        "rf": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "fast_to_phangorn": 1.2908176391978157
+    },
+    "empirical-woodmouse": {
+      "standard": {
+        "valid_repetitions": 0,
+        "median_seconds": null,
+        "scores": [],
+        "rf": []
+      },
+      "fast": {
+        "valid_repetitions": 5,
+        "median_seconds": 0.1412678579799831,
+        "scores": [
+          -1758.4805100422307,
+          -1758.4805100422307,
+          -1758.4805100422307,
+          -1758.4805100422307,
+          -1758.4805100422307
+        ],
+        "rf": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "phangorn": {
+        "valid_repetitions": 5,
+        "median_seconds": 0.0739999999999998,
+        "scores": [
+          -1758.48055196017,
+          -1758.48055196017,
+          -1758.48055196017,
+          -1758.48055196017,
+          -1758.48055196017
+        ],
+        "rf": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "fast_to_phangorn": 1.9090251078376144
+    },
+    "gtr-100-17-10000-sites": {
+      "standard": {
+        "valid_repetitions": 0,
+        "median_seconds": null,
+        "scores": [],
+        "rf": []
+      },
+      "fast": {
+        "valid_repetitions": 5,
+        "median_seconds": 35.13531823299127,
+        "scores": [
+          -308458.0194463937,
+          -308458.0194463937,
+          -308458.0194463937,
+          -308458.0194463937,
+          -308458.0194463937
+        ],
+        "rf": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "phangorn": {
+        "valid_repetitions": 5,
+        "median_seconds": 39.321,
+        "scores": [
+          -308458.024584204,
+          -308458.024584204,
+          -308458.024584204,
+          -308458.024584204,
+          -308458.024584204
+        ],
+        "rf": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fast_to_phangorn": 0.8935509837743514
+    },
+    "hky85-100-17-10000-sites": {
+      "standard": {
+        "valid_repetitions": 0,
+        "median_seconds": null,
+        "scores": [],
+        "rf": []
+      },
+      "fast": {
+        "valid_repetitions": 5,
+        "median_seconds": 9.634027349005919,
+        "scores": [
+          -348209.8130573739,
+          -348209.8130573739,
+          -348209.8130573739,
+          -348209.8130573739,
+          -348209.8130573739
+        ],
+        "rf": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "phangorn": {
+        "valid_repetitions": 5,
+        "median_seconds": 8.674,
+        "scores": [
+          -348209.813334635,
+          -348209.813334635,
+          -348209.813334635,
+          -348209.813334635,
+          -348209.813334635
+        ],
+        "rf": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fast_to_phangorn": 1.1106787351862946
+    }
+  },
+  "primary_panel_complete": false,
+  "parity_established": false
+}

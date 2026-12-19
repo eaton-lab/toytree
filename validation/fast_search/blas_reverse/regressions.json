@@ -1,0 +1,17 @@
+{
+  "passed": 3562,
+  "skipped": 1,
+  "deselected": 1,
+  "warnings": 4,
+  "seconds": 217.33,
+  "scope": [
+    "infer",
+    "core",
+    "distance",
+    "io",
+    "rtree",
+    "mod"
+  ],
+  "excluded": "test_public_docs_have_scoped_statuses_without_selector_claims",
+  "cache": "fresh /tmp/toytree-blas-integrated-tests"
+}

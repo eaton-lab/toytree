@@ -1,0 +1,30 @@
+{
+  "candidate": "both",
+  "schedule": [
+    "scale",
+    "shift"
+  ],
+  "spec_sha256": "af03dc2ce8ee9db4ef5ae23c86671bd16cdd60e668d798b12fe606e98bc9cf56",
+  "development_report_sha256": "4990092b1fba58e7a7412f27230cfd94176a6de1678a257a4d65d9c961321c71",
+  "criterion": "Largest geometric mean of per-dataset minimum active-coordinate bulk ESS/fit-second ratios to Gibbs. Equal dataset weights; every complete fit included even when mixing fails. Incomplete candidate fits disqualify a schedule. Ties prefer fewer added moves. Ancestor-indicator efficiency and mixing failures reported separately.",
+  "development_efficiency": {
+    "scale": {
+      "geometric_mean": 1.3980676941049235,
+      "median": 1.1198383571892943,
+      "minimum": 0.317649261144648,
+      "maximum": 8.15373330899492
+    },
+    "shift": {
+      "geometric_mean": 1.8931489933262973,
+      "median": 1.561091034338485,
+      "minimum": 0.27480801849690056,
+      "maximum": 51.06292008162686
+    },
+    "both": {
+      "geometric_mean": 2.041058681195933,
+      "median": 1.568467511429983,
+      "minimum": 0.33043147437589365,
+      "maximum": 64.73090185411812
+    }
+  }
+}

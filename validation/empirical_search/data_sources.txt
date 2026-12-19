@@ -1,0 +1,36 @@
+yeast 
+Yeast alignment (Rokas et al.)
+
+Description:
+
+     Alignment of 106 genes of 8 different species of yeast.
+
+References:
+
+     Rokas, A., Williams, B. L., King, N., and Carroll, S. B. (2003)
+     Genome-scale approaches to resolving incongruence in molecular
+     phylogenies. _Nature_, *425*(6960): 798-804
+
+Examples:
+
+     data(yeast)
+     str(yeast)
+     
+Laurasiatherian 
+Laurasiatherian data (AWCMEE)
+
+Description:
+
+     Laurasiatherian RNA sequence data
+
+Source:
+
+     Data have been taken from the former repository of the Allan
+     Wilson Centre and were converted to R format by
+     <mailto:klaus.schliep@gmail.com>.
+
+Examples:
+
+     data(Laurasiatherian)
+     str(Laurasiatherian)
+     

@@ -1,0 +1,185 @@
+{
+  "priors": {
+    "beta_loc": [
+      0.0,
+      0.0
+    ],
+    "beta_scale": [
+      2.0,
+      2.0
+    ],
+    "sigma_scale": 1.0,
+    "lambda_bounds": [
+      0.0,
+      1.0
+    ],
+    "lambda_prior": [
+      1.0,
+      1.0
+    ],
+    "fixed_lambda": null,
+    "fixed_sigma": null
+  },
+  "summary": {
+    "mean": {
+      "Intercept": 0.35045186765177777,
+      "log_mass": 0.7131948907615192,
+      "sigma": 0.4801159011675617,
+      "lambda": 0.6702367391461835
+    },
+    "sd": {
+      "Intercept": 0.23978915871947273,
+      "log_mass": 0.060019980917031465,
+      "sigma": 0.10204962303220783,
+      "lambda": 0.17269951909137304
+    },
+    "median": {
+      "Intercept": 0.3545846716952047,
+      "log_mass": 0.7131830033451331,
+      "sigma": 0.4616912076047799,
+      "lambda": 0.6959038019393271
+    },
+    "lower": {
+      "Intercept": -0.14090658628922864,
+      "log_mass": 0.5973305786190197,
+      "sigma": 0.3334154439782003,
+      "lambda": 0.2763318228495327
+    },
+    "upper": {
+      "Intercept": 0.8298492347040253,
+      "log_mass": 0.831220069900012,
+      "sigma": 0.7282860978428923,
+      "lambda": 0.9245406273869768
+    }
+  },
+  "diagnostics": [
+    {
+      "block": "beta",
+      "index": [
+        0
+      ],
+      "rhat": 1.0018796905132128,
+      "ess_bulk": 2455.3352568537493,
+      "ess_tail": 2173.9858345225357,
+      "ess_mean": 2300.6172733010767,
+      "mcse_mean": 0.004999278785307121
+    },
+    {
+      "block": "beta",
+      "index": [
+        1
+      ],
+      "rhat": 1.001950460230455,
+      "ess_bulk": 3380.215136058524,
+      "ess_tail": 2596.0314623517306,
+      "ess_mean": 3368.8928507039545,
+      "mcse_mean": 0.0010340755124399286
+    },
+    {
+      "block": "sigma",
+      "index": [],
+      "rhat": 1.0005897287221799,
+      "ess_bulk": 1737.5161571925794,
+      "ess_tail": 2394.7336423381876,
+      "ess_mean": 1746.6752545578026,
+      "mcse_mean": 0.002441773190065347
+    },
+    {
+      "block": "lambda",
+      "index": [],
+      "rhat": 1.0011788209462886,
+      "ess_bulk": 1735.9327880185804,
+      "ess_tail": 2106.869091084794,
+      "ess_mean": 1718.4096531085856,
+      "mcse_mean": 0.004166081640919035
+    }
+  ],
+  "complete": true,
+  "converged": true,
+  "settings": {
+    "version": "private-pyro-nuts-v1",
+    "pyro": "1.9.2",
+    "torch": "2.14.1+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "num_chains": 4,
+    "num_samples": 1200,
+    "warmup_steps": 600,
+    "target_accept_prob": 0.9,
+    "max_tree_depth": 8,
+    "full_mass": false,
+    "max_seconds": null,
+    "retained_array_bytes": 153600,
+    "max_draw_memory_mb": 256.0,
+    "target": {
+      "model": "PGLS",
+      "likelihood": "dense Gaussian"
+    }
+  },
+  "chains": [
+    {
+      "chain": 0,
+      "seed": 9711617816970851296,
+      "completed_steps": 1800,
+      "retained": 1200,
+      "evaluations": 22928,
+      "divergences": [],
+      "max_depth_observed": 5,
+      "transitions_reaching_max_depth": 0,
+      "acceptance_rate": 0.9975,
+      "complete": true,
+      "stopping_reason": "completed",
+      "error": null,
+      "failure": null,
+      "seconds": 27.857754698008648
+    },
+    {
+      "chain": 1,
+      "seed": 7639853391698225886,
+      "completed_steps": 1800,
+      "retained": 1200,
+      "evaluations": 23007,
+      "divergences": [],
+      "max_depth_observed": 5,
+      "transitions_reaching_max_depth": 0,
+      "acceptance_rate": 0.9991666666666666,
+      "complete": true,
+      "stopping_reason": "completed",
+      "error": null,
+      "failure": null,
+      "seconds": 26.897585288999835
+    },
+    {
+      "chain": 2,
+      "seed": 4383419118990218421,
+      "completed_steps": 1800,
+      "retained": 1200,
+      "evaluations": 25505,
+      "divergences": [],
+      "max_depth_observed": 6,
+      "transitions_reaching_max_depth": 0,
+      "acceptance_rate": 1.0,
+      "complete": true,
+      "stopping_reason": "completed",
+      "error": null,
+      "failure": null,
+      "seconds": 57.21596395599772
+    },
+    {
+      "chain": 3,
+      "seed": 8471197368119537684,
+      "completed_steps": 1800,
+      "retained": 1200,
+      "evaluations": 22030,
+      "divergences": [],
+      "max_depth_observed": 5,
+      "transitions_reaching_max_depth": 0,
+      "acceptance_rate": 0.9966666666666667,
+      "complete": true,
+      "stopping_reason": "completed",
+      "error": null,
+      "failure": null,
+      "seconds": 56.37488771599601
+    }
+  ]
+}

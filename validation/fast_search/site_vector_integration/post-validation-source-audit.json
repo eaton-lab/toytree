@@ -1,0 +1,15 @@
+{
+  "all_measured_implementation_files_unchanged_except": [
+    {
+      "path": "toytree/infer/src/sequence_bootstrap.py",
+      "current_sha256": "b3c24079858aa20f262b70db1f55650e31f4a87a6663e8d9299e90c705371f7e",
+      "difference": "concurrent docstring-only edit; executable AST unchanged"
+    },
+    {
+      "path": "toytree/infer/src/sequence_ml_workflow.py",
+      "current_sha256": "b66ae33b1fa7f12180b3bbaaefd2caaef48fe56ad628f9439768f76f0f2dd76b",
+      "difference": "concurrent docstring-only edit; executable AST unchanged"
+    }
+  ],
+  "concurrent_edits_preserved": true
+}

@@ -97,7 +97,7 @@ def _run_replicate(task: tuple[int, int, int]) -> dict[str, Any]:
         relative_rates=1.0,
         rate_scalar=0.8,
         root_prior=[0.5, 0.5],
-        state_names=labels,
+        state_labels=labels,
         tips_only=True,
         seed=rng,
     )
@@ -108,7 +108,7 @@ def _run_replicate(task: tuple[int, int, int]) -> dict[str, Any]:
         root_prior=[0.5, 0.5],
     )
     result["er"] = {
-        "rate": float(er_fit.relative_rates[0, 1]),
+        "rate": float(er_fit.qmatrix.iloc[0, 1]),
         "state_order": list(er_fit.state_labels),
     }
 
@@ -119,7 +119,7 @@ def _run_replicate(task: tuple[int, int, int]) -> dict[str, Any]:
         model="ARD",
         relative_rates=ard_rates,
         root_prior=ard_prior,
-        state_names=labels,
+        state_labels=labels,
         tips_only=True,
         seed=rng,
     )
@@ -130,8 +130,8 @@ def _run_replicate(task: tuple[int, int, int]) -> dict[str, Any]:
         root_prior=ard_prior,
     )
     result["ard"] = {
-        "rate_01": float(ard_fit.relative_rates[0, 1]),
-        "rate_10": float(ard_fit.relative_rates[1, 0]),
+        "rate_01": float(ard_fit.qmatrix.iloc[0, 1]),
+        "rate_10": float(ard_fit.qmatrix.iloc[1, 0]),
         "state_order": list(ard_fit.state_labels),
     }
 

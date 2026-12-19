@@ -1,86 +1,86 @@
 #!/usr/bin/env python
+"""Inspect node values and scientific metadata or export lossless records."""
 
-"""Runtime implementation for the `get-node-data` CLI command."""
-
-from __future__ import annotations
-
-import math
-import sys
+import json
 
 
-def _jsonify_value(value):
-    """Return value converted to JSON-serializable Python types."""
-    if value is None:
-        return None
-    if hasattr(value, "item"):
-        try:
-            value = value.item()
-        except Exception:
-            pass
-    if isinstance(value, float) and math.isnan(value):
-        return None
-    if isinstance(value, (list, tuple)):
-        return [_jsonify_value(i) for i in value]
-    if isinstance(value, dict):
-        return {str(k): _jsonify_value(v) for k, v in value.items()}
-    return value
+def _metadata_rows(tree, nodes, features):
+    """Compatibility wrapper for the shared structured inspector."""
+    from toytree.data._src.inspection import metadata_rows
+
+    return metadata_rows(tree, nodes, features)
 
 
 def run_get_node_data(args):
-    """Run the `get-node-data` CLI command."""
+    """Return stable indexed values, feature summaries, or typed JSON.
+
+    Metadata counts distinguish existing attributes (present), missing values
+    within those attributes (missing), and nonexistent attributes (absent).
+    JSON always preserves original values; presentation flags cannot round them.
+    """
+    from ._node_data_validation import prepare_get
+
+    prepare_get(args)
+
     import pandas as pd
 
+    from toytree.cli._node_data import (
+        export_record,
+        publish,
+        selected_features,
+        selected_nodes,
+    )
     from toytree.cli._tree_transport import read_tree_auto, resolve_input_arg
 
-    tre = read_tree_auto(
+    tree = read_tree_auto(
         resolve_input_arg(args.input), internal_labels=args.internal_labels
     )
-
-    if args.tips_only:
-        data = tre.get_tip_data(args.features, missing=args.missing)
-    else:
-        data = tre.get_node_data(args.features, missing=args.missing)
-
-    # Normalize single-feature output to DataFrame with a stable feature column.
-    if isinstance(data, pd.Series):
-        if args.features and len(args.features) == 1:
-            colname = str(args.features[0])
-        elif data.name is not None:
-            colname = str(data.name)
-        else:
-            colname = "value"
-        data = data.to_frame(name=colname)
-
-    if args.nodes:
-        nodes = tre.get_nodes(*args.nodes)
-        data = data.loc[[node.idx for node in nodes]]
-
-    if args.index_by_name:
-        labels = []
-        for idx in data.index:
-            node = tre[int(idx)]
-            name = str(node.name) if node.name is not None else ""
-            labels.append(name if name.strip() else idx)
-        data = data.copy()
-        data.index = labels
-
+    nodes = selected_nodes(tree, args.nodes, args.tips_only)
+    features = selected_features(tree, args.features)
     if args.json:
-        out = data.to_json(
-            orient="index",
-            force_ascii=False,
-            indent=2,
-            default_handler=_jsonify_value,
+        record = export_record(tree, nodes, features, args.metadata)
+        publish(
+            json.dumps(record, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
+            args.output,
         )
-        if args.output:
-            args.output.write_text(f"{out}\n", encoding="utf-8")
-        else:
-            sys.stdout.write(f"{out}\n")
-    elif args.human_readable:
-        datastr = data.to_string(float_format=args.float_format)
-        if args.output:
-            args.output.write_text(f"{datastr}\n", encoding="utf-8")
-        else:
-            sys.stdout.write(f"{datastr}\n")
+        return
+    if args.metadata:
+        data = tree.get_node_data(features, view="metadata", nodes=nodes)
+        for column in ("state_labels", "notes"):
+            data[column] = data[column].map(repr)
+    elif args.long:
+        data = tree.get_node_data(features, view="long", nodes=nodes)
     else:
-        out = sys.stdout if args.output is None else args.output
-        data.to_csv(out, sep=args.separator, float_format=args.float_format)
+        # Object dtype prevents large integers with sparse entries becoming floats.
+        data = pd.DataFrame(
+            {f: [getattr(n, f, None) for n in nodes] for f in features},
+            index=[n.idx for n in nodes],
+            dtype=object,
+        )
+        if args.index_by_name:
+            data.index = [n.name if n.name.strip() else n.idx for n in nodes]
+    if args.missing is not None or args.float_format is not None:
+        import numpy as np
+
+        from toytree.data._src.metadata import is_missing_scalar
+
+        def display(value):
+            if args.missing is not None and is_missing_scalar(value):
+                return args.missing
+            if args.float_format is not None and isinstance(
+                value, (float, np.floating)
+            ):
+                return args.float_format % value
+            return value
+
+        # Rebuild with object dtype: Series.map can coerce sparse large integers.
+        data = pd.DataFrame(
+            {column: [display(v) for v in data[column]] for column in data.columns},
+            index=data.index,
+            dtype=object,
+        )
+    if args.human_readable or args.metadata:
+        text = data.to_string(index=not args.long) + "\n"
+    else:
+        text = data.to_csv(sep=args.separator, index=not args.long)
+    publish(text, args.output)

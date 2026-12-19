@@ -1,0 +1,134 @@
+[
+  {
+    "case": [
+      "laurasiatherian",
+      "71",
+      "large"
+    ],
+    "kind": "fixed_tree",
+    "difference": -2.9103830456733704e-11
+  },
+  {
+    "case": [
+      "laurasiatherian",
+      "distance",
+      "large"
+    ],
+    "kind": "fixed_tree",
+    "difference": 2.546585164964199e-11
+  },
+  {
+    "case": [
+      "woodmouse",
+      "71",
+      "large"
+    ],
+    "kind": "fixed_tree",
+    "difference": -3.637978807091713e-12
+  },
+  {
+    "case": [
+      "woodmouse",
+      "73",
+      "large"
+    ],
+    "kind": "fixed_tree",
+    "difference": 1.5916157281026244e-12
+  },
+  {
+    "case": [
+      "woodmouse",
+      "distance",
+      "large"
+    ],
+    "kind": "fixed_tree",
+    "difference": -3.637978807091713e-12
+  },
+  {
+    "case": [
+      "woodmouse",
+      "distance",
+      "medium"
+    ],
+    "kind": "fixed_tree",
+    "difference": -3.637978807091713e-12
+  },
+  {
+    "case": [
+      "woodmouse",
+      "distance",
+      "small"
+    ],
+    "kind": "fixed_tree",
+    "difference": -3.637978807091713e-12
+  },
+  {
+    "case": [
+      "yeast",
+      "71",
+      "large"
+    ],
+    "kind": "fixed_tree",
+    "difference": -9.094947017729282e-12
+  },
+  {
+    "case": [
+      "yeast",
+      "73",
+      "large"
+    ],
+    "kind": "fixed_tree",
+    "difference": 1.2732925824820995e-11
+  },
+  {
+    "case": [
+      "yeast",
+      "distance",
+      "large"
+    ],
+    "kind": "fixed_tree",
+    "difference": -1.0913936421275139e-11
+  },
+  {
+    "dataset": "laurasiatherian",
+    "kind": "external_search",
+    "external_score": -26784.3263198955,
+    "rescored": -26784.326319895532,
+    "best_toytree_score": -26715.08914858013,
+    "toytree_minus_external": 69.23717131536978,
+    "best_case": [
+      "laurasiatherian",
+      "71",
+      "large"
+    ],
+    "normalized_rf": 0.35294117647058826
+  },
+  {
+    "dataset": "woodmouse",
+    "kind": "external_search",
+    "external_score": -1758.75664361866,
+    "rescored": -1758.7566436186573,
+    "best_toytree_score": -1758.4805100422336,
+    "toytree_minus_external": 0.27613357642644587,
+    "best_case": [
+      "woodmouse",
+      "distance",
+      "large"
+    ],
+    "normalized_rf": 0.0
+  },
+  {
+    "dataset": "yeast",
+    "kind": "external_search",
+    "external_score": -11394.0346185436,
+    "rescored": -11394.034618543616,
+    "best_toytree_score": -11391.658921354887,
+    "toytree_minus_external": 2.3756971887123655,
+    "best_case": [
+      "yeast",
+      "73",
+      "large"
+    ],
+    "normalized_rf": 0.0
+  }
+]

@@ -13,7 +13,7 @@ from conftest import PytestCompat
 
 import toytree
 from toytree.core import TreeStyle
-from toytree.drawing.src.validate_style import validate_style
+from toytree.drawing.src.validation.validate_style import validate_style
 from toytree.utils import ToytreeError
 
 

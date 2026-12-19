@@ -1,0 +1,25 @@
+{
+  "score": -2377.2465381092434,
+  "topology": "281c744acba7728a031ab85e09baf37c",
+  "tree": "((r6:0.21881362175018909,(r7:0.084473388461972859,r8:0.15250903536490812):0.012703000741688283):0.036547814150124321,((r5:0.12245966311012697,r4:0.10273559345078027):0.0085551401664486441,(r3:0.2113346081440256,(r0:0.18369083920737475,(r2:0.072661978912861094,r1:0.062756053710003826):0.017615994433812315):0.005538058725375378):0.0073289347993549456):0.016936590371291301,(r9:0.21031763450834018,(r11:0.10251931781348878,r10:0.082285124187736938):0.010133400045030211):0.010972772760412645);",
+  "rf": 0.1111111111111111,
+  "proposals": 72,
+  "full_refits": 22,
+  "proposal_limit": 180,
+  "refit_limit": 80,
+  "chunks": [],
+  "stop": "no_improving_refitted_nni",
+  "best_stop": "no_improving_refitted_nni",
+  "neighborhood_verified": true,
+  "config": {
+    "n": 12,
+    "scenario": "short_internal",
+    "seed": 41,
+    "start": "bionj",
+    "strategy": "single"
+  },
+  "seconds": 2.753489142982289,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6"
+  ]
+}

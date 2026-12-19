@@ -1,0 +1,12 @@
+[
+  {
+    "dataset": "woodmouse",
+    "reference": 1.4437620720127597,
+    "scaled": 0.44296980602666736
+  },
+  {
+    "dataset": "laurasiatherian",
+    "reference": 4.51708849100396,
+    "scaled": 3.387311596015934
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "ntips": 30,
+    "method": "random_nni",
+    "score": 305,
+    "seconds": 0.3096970989718102,
+    "evaluations": 2734,
+    "completed": 3,
+    "stop": "nni_local_optima"
+  },
+  {
+    "ntips": 30,
+    "method": "guided_nni",
+    "score": 253,
+    "seconds": 0.28197852399898693,
+    "evaluations": 2810,
+    "completed": 3,
+    "stop": "nni_local_optima"
+  },
+  {
+    "ntips": 30,
+    "method": "ratchet_spr",
+    "score": 253,
+    "seconds": 0.7160941829788499,
+    "evaluations": 3169,
+    "completed": 3,
+    "stop": "nni_local_optima"
+  },
+  {
+    "ntips": 60,
+    "method": "random_nni",
+    "score": 894,
+    "seconds": 1.42059292801423,
+    "evaluations": 11372,
+    "completed": 3,
+    "stop": "nni_local_optima"
+  },
+  {
+    "ntips": 60,
+    "method": "guided_nni",
+    "score": 694,
+    "seconds": 1.6197884440189227,
+    "evaluations": 11428,
+    "completed": 3,
+    "stop": "nni_local_optima"
+  },
+  {
+    "ntips": 60,
+    "method": "ratchet_spr",
+    "score": 693,
+    "seconds": 3.8728510279906914,
+    "evaluations": 14643,
+    "completed": 3,
+    "stop": "nni_local_optima"
+  },
+  {
+    "ntips": 100,
+    "method": "random_nni",
+    "score": 1850,
+    "seconds": 5.050275774963666,
+    "evaluations": 29604,
+    "completed": 2,
+    "stop": "time_budget"
+  },
+  {
+    "ntips": 100,
+    "method": "guided_nni",
+    "score": 1378,
+    "seconds": 5.009299417026341,
+    "evaluations": 19581,
+    "completed": 1,
+    "stop": "time_budget"
+  },
+  {
+    "ntips": 100,
+    "method": "ratchet_spr",
+    "score": 1377,
+    "seconds": 5.075229880050756,
+    "evaluations": 17830,
+    "completed": 1,
+    "stop": "time_budget"
+  },
+  {
+    "ntips": 200,
+    "method": "random_nni",
+    "score": 4982,
+    "seconds": 5.0415732560213655,
+    "evaluations": 17605,
+    "completed": 0,
+    "stop": "time_budget"
+  },
+  {
+    "ntips": 200,
+    "method": "guided_nni",
+    "score": 4540,
+    "seconds": 5.086912021972239,
+    "evaluations": 15775,
+    "completed": 0,
+    "stop": "time_budget"
+  },
+  {
+    "ntips": 200,
+    "method": "ratchet_spr",
+    "score": 4507,
+    "seconds": 5.092485813016538,
+    "evaluations": 16057,
+    "completed": 0,
+    "stop": "time_budget"
+  }
+]

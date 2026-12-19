@@ -1,0 +1,58 @@
+[
+  {
+    "burnin": 25,
+    "complete": true,
+    "converged": false,
+    "cpu_seconds": 21.070186215000003,
+    "max_rss_mb": 131.28515625,
+    "nchains": 2,
+    "nsteps": 100,
+    "ntips": 1024,
+    "root_probabilities": [
+      0.03926307387805767,
+      0.9607369260942256,
+      2.7716770777653e-11
+    ],
+    "seconds": 24.29805184993893,
+    "shape": "balanced",
+    "warnings": [
+      "Threshold chains need further mixing checks; inspect model_fit.diagnostics."
+    ],
+    "tree_seed": 942,
+    "fitting_seed": 912,
+    "model": "OU",
+    "sampler": "blocked",
+    "data": "integer tip index modulo 3",
+    "sigma2": 1.0,
+    "root_state": null,
+    "root_model": "optimum"
+  },
+  {
+    "burnin": 25,
+    "complete": true,
+    "converged": false,
+    "cpu_seconds": 4.046085014999999,
+    "max_rss_mb": 132.66015625,
+    "nchains": 2,
+    "nsteps": 100,
+    "ntips": 1024,
+    "root_probabilities": [
+      0.0,
+      0.9655462155292639,
+      0.034453784470736
+    ],
+    "seconds": 4.608365340158343,
+    "shape": "star",
+    "warnings": [
+      "Threshold chains need further mixing checks; inspect model_fit.diagnostics."
+    ],
+    "tree_seed": null,
+    "fitting_seed": 912,
+    "model": "OU",
+    "sampler": "blocked",
+    "data": "integer tip index modulo 3",
+    "sigma2": 1.0,
+    "root_state": 0.3,
+    "root_model": "fixed"
+  }
+]

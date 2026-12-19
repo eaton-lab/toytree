@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "declared_before_runs": true,
+  "baseline": {
+    "ntips": 40,
+    "replicates": 3,
+    "lambda": 0.7,
+    "response_correlation": 0.4,
+    "jump_ratio": 1,
+    "pooling": 0.35,
+    "missing_fraction": 0,
+    "predictor_sampling": "Gaussian",
+    "expression_sd": 0.7,
+    "widths": [
+      1.8,
+      2.2
+    ]
+  },
+  "scenarios": {
+    "baseline": {},
+    "ntips_20": {
+      "ntips": 20
+    },
+    "ntips_80": {
+      "ntips": 80
+    },
+    "replicates_2": {
+      "replicates": 2
+    },
+    "replicates_6": {
+      "replicates": 6
+    },
+    "lambda_0": {
+      "lambda": 0
+    },
+    "lambda_1": {
+      "lambda": 1
+    },
+    "response_correlation_0": {
+      "response_correlation": 0
+    },
+    "response_correlation_0.6": {
+      "response_correlation": 0.6
+    },
+    "response_correlation_0.95": {
+      "response_correlation": 0.95
+    },
+    "jump_ratio_0.2": {
+      "jump_ratio": 0.2
+    },
+    "jump_ratio_3": {
+      "jump_ratio": 3
+    },
+    "pooling_0": {
+      "pooling": 0
+    },
+    "pooling_0.7": {
+      "pooling": 0.7
+    },
+    "missing_fraction_0.2": {
+      "missing_fraction": 0.2
+    },
+    "missing_fraction_0.5": {
+      "missing_fraction": 0.5
+    },
+    "predictor_sampling_near_cutoff": {
+      "predictor_sampling": "near_cutoff"
+    },
+    "predictor_sampling_one_clade": {
+      "predictor_sampling": "one_clade"
+    },
+    "predictor_sampling_shifted_process": {
+      "predictor_sampling": "shifted_process"
+    },
+    "expression_sd_0.2": {
+      "expression_sd": 0.2
+    },
+    "expression_sd_1.2": {
+      "expression_sd": 1.2
+    },
+    "widths_[0.08,0.12]": {
+      "widths": [
+        0.08,
+        0.12
+      ]
+    }
+  },
+  "datasets_per_scenario": 100,
+  "width_prior_medians": [
+    0.5,
+    1,
+    2
+  ],
+  "extension_samples": [
+    4000,
+    8000
+  ],
+  "ascertainment": "Unselected only; outcome-enriched sampling requires a separate study.",
+  "policy": "All attempted datasets remain in denominators. Unconverged summaries are diagnostics. Fixed-truth recovery is separate from SBC and nominal frequentist calibration."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "gamma": false,
+    "original": 0.12913653900614008,
+    "vector": 0.11488681501941755,
+    "reduction_percent": 11.03461816182405
+  },
+  {
+    "gamma": true,
+    "original": 0.5404127539950423,
+    "vector": 0.5400642699678428,
+    "reduction_percent": 0.06448478956561088
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "numba": "0.61.0",
+  "threads": 1,
+  "sha256": {
+    "toytree/infer/src/_sequence_transition_numba.py": "1922575adb8a2b11e044c07b769f4aa4b33a475201e383909d8fdf6ad59eaf38",
+    "toytree/infer/src/_sequence_nni_backend.py": "77d0d60c99b897dab1b522db3d8614f865ea02a573795b8c838e42c8b3a7aa87",
+    "toytree/infer/src/nucleotide_model.py": "cafbb2992b6a579209a2070559b48e8b1e0dd410cecd0ac99b8b72eae6248319",
+    "toytree/infer/src/sequence_tree.py": "91e2853815c7e6e89b772cca60fdca166c76e078f5bb429aa527884dd84a5a31",
+    "tests/infer/test_short_transitions.py": "093072a2ae60cc99b0d773b62669c61cb3f01844d5b0947c1340a6a2b45a9336"
+  }
+}

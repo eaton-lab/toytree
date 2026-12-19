@@ -1,0 +1,38 @@
+[
+  {
+    "tree": "((a:.1,b:.2):.3,c:.1,d:.2);",
+    "mixture": false,
+    "max_error": 8.881784197001252e-16,
+    "retained_messages": 6
+  },
+  {
+    "tree": "((a:.1,b:.2):.3,c:.1,d:.2);",
+    "mixture": true,
+    "max_error": 8.881784197001252e-16,
+    "retained_messages": 7
+  },
+  {
+    "tree": "(((a:.1,b:.2):.3):.1,(c:.1,d:.2):.2):1;",
+    "mixture": false,
+    "max_error": 8.881784197001252e-16,
+    "retained_messages": 8
+  },
+  {
+    "tree": "(((a:.1,b:.2):.3):.1,(c:.1,d:.2):.2):1;",
+    "mixture": true,
+    "max_error": 4.440892098500626e-16,
+    "retained_messages": 10
+  },
+  {
+    "tree": "(a:.1,b:.2,c:.3,d:.4);",
+    "mixture": false,
+    "max_error": 1.3322676295501878e-15,
+    "retained_messages": 5
+  },
+  {
+    "tree": "(a:.1,b:.2,c:.3,d:.4);",
+    "mixture": true,
+    "max_error": 8.881784197001252e-16,
+    "retained_messages": 5
+  }
+]

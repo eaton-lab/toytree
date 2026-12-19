@@ -1,0 +1,44 @@
+[
+  {
+    "taxa": 30,
+    "categories": 1,
+    "likelihood_seconds": 0.003389106795657426,
+    "gradient_seconds": 0.012112237105611712,
+    "peak_mib": 97.24609375
+  },
+  {
+    "taxa": 30,
+    "categories": 2,
+    "likelihood_seconds": 0.0068097274983301755,
+    "gradient_seconds": 0.03066099769785069,
+    "peak_mib": 97.30078125
+  },
+  {
+    "taxa": 30,
+    "categories": 4,
+    "likelihood_seconds": 0.013647151400800795,
+    "gradient_seconds": 0.0612960443017073,
+    "peak_mib": 97.22265625
+  },
+  {
+    "taxa": 100,
+    "categories": 1,
+    "likelihood_seconds": 0.011568507505580783,
+    "gradient_seconds": 0.04174367919913493,
+    "peak_mib": 108.453125
+  },
+  {
+    "taxa": 100,
+    "categories": 2,
+    "likelihood_seconds": 0.023184380400925873,
+    "gradient_seconds": 0.10686957070138306,
+    "peak_mib": 108.19921875
+  },
+  {
+    "taxa": 100,
+    "categories": 4,
+    "likelihood_seconds": 0.046810531994560735,
+    "gradient_seconds": 0.2509048944048118,
+    "peak_mib": 108.22265625
+  }
+]

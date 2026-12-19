@@ -1,0 +1,105 @@
+{
+  "example": "gradual",
+  "started": true,
+  "finished": true,
+  "hashes": {
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_data.py": "762126a77eba68208bebaa1fc6a5be1ce8fc5b7c161e533da9d146ca2beeea45",
+    "toytree/pcm/src/phylolinalg/pgls_nonlinear_prediction.py": "33a77317c49f00ca28692c625ca12eb27504824a9c6f0bdc8419794e82353eb9",
+    "toytree/pcm/src/phylolinalg/pgls_infer.py": "38a773987ea2788eef809ab4e1b4ed39e8987e454d94ebb7cad91b2ab39e9b54",
+    "toytree/pcm/src/phylolinalg/pgls_threshold.py": "e08a111d3a41572c5493ebe6a8067a25c09b92c0e744e8914dc92165e7c82e5b",
+    "toytree/pcm/src/phylolinalg/pgls_bayesian.py": "c18bf59e04d3dca9a3936370f8e4343ba3f603c06576438be918e6a40b4b18e8",
+    "toytree/pcm/src/phylolinalg/pgls_multivariate.py": "aa50026e65b700abce6e018c32e5dcb6bfa3637d36a95ed00ec00da50b5f2359",
+    "toytree/pcm/src/phylolinalg/_pgls_gaussian.py": "7a91c2762e0f95bb85947d68fa7d8b54c8d176ade81cfc2e2710ee58c4cb81b3",
+    "toytree/pcm/src/phylolinalg/_pgls_nonlinear_sampler.py": "bc4fcd87f05f2ed9b0871ba92006ca458cecc98d4453bd3147dc18d33912c5b4",
+    "toytree/pcm/src/phylolinalg/pgls_nonlinear_hierarchical.py": "ae47029851fdbc0dd2404cc592ccebc2b760cf2149fce8920ef4a8c0bc42b228",
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_model.py": "ece83d216cabd544a23b6bb6029650504acec868c17e73cc957da6bf65c2f9ac",
+    "toytree/pcm/src/phylolinalg/pgls.py": "dcf38e1d6d8d24e37365a0b5fb57d2ea5fc4ccca3496b4dd32590b336fcc8f53",
+    "toytree/pcm/src/phylolinalg/pgls_curve.py": "956e8f3061c651bfb36823dd4366892cf3c146d4c8ba273f4490204296b77b3b",
+    "toytree/pcm/src/phylolinalg/pgls_anova.py": "c51713e6dcf69a62e4e1f0aded7ac01b5caa2cccd6d37e45343162914667f971",
+    "toytree/pcm/src/phylolinalg/pgls_hierarchical.py": "7f604360b7b3bcb3debfca1b7564ce4a9da042bb21ab5e26afb57732131ba68e",
+    "validation/pcm_inference/pgls_nonlinear/study.py": "7863b0ad21e7bdf2b58670d58463c53535990db5477ac22778a67f8b72ea07ea",
+    "validation/pcm_inference/pgls_nonlinear/manifest.json": "f6f4bb0d48fe3a7f53f5c67dec6abd97650b3cbcc663bdb360c8bb3e32d1df5b"
+  },
+  "seed": 91033,
+  "error": null,
+  "complete": true,
+  "converged": false,
+  "seconds": 1324.5639296720037,
+  "failures": [],
+  "chains": 4,
+  "warmup": 1000,
+  "retained": 2000,
+  "cache": "/tmp/toytree-nonlinear-teaching/gradual.pkl",
+  "summary": {
+    "beta": {
+      "mean": [
+        [
+          0.6219487049479718,
+          0.43329130087366213
+        ],
+        [
+          1.3468643953790658,
+          -1.1388397236528973
+        ]
+      ],
+      "lower": [
+        [
+          0.23409251911331747,
+          0.01240280073788012
+        ],
+        [
+          0.8201555919173982,
+          -1.8273339763319185
+        ]
+      ],
+      "upper": [
+        [
+          0.9346993277345642,
+          1.006275020392313
+        ],
+        [
+          2.4335256684689446,
+          -0.7410948969111332
+        ]
+      ]
+    },
+    "lambda_": {
+      "mean": 0.6901441086874633,
+      "lower": 0.2670368028849967,
+      "upper": 0.9809658788162081
+    },
+    "cutoff": {
+      "mean": [
+        0.7099065828745899,
+        -0.6177491103490982
+      ],
+      "lower": [
+        0.1693591428220768,
+        -1.1992335373909622
+      ],
+      "upper": [
+        1.45971870570169,
+        -0.22512992491972814
+      ]
+    },
+    "cutoff_difference": {
+      "mean": -1.3276556932236903,
+      "lower": -2.3125419739175728,
+      "upper": -0.6235317523360452
+    },
+    "width": {
+      "mean": [
+        1.74304656022483,
+        0.9922046247619892
+      ],
+      "lower": [
+        0.43125547426449434,
+        0.13125711176099128
+      ],
+      "upper": [
+        4.389617193915147,
+        3.4711894364191767
+      ]
+    }
+  }
+}

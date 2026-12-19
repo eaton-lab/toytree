@@ -1,0 +1,314 @@
+{
+  "config": {
+    "mode": "confirmation",
+    "ntips": 64,
+    "repetitions": 64,
+    "seed": 20260912,
+    "suites": [
+      "regime"
+    ]
+  },
+  "failed_tasks": [],
+  "git_commit": "4a8303f6736e1ce8da1677e701767d9f734c795c",
+  "kind": "empirical diagnostics; not exact correctness gates",
+  "provenance": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.4",
+    "scipy": "1.14.0",
+    "source_hash": "c43efdcb16d01aa35eb874ddc1571b799036848513c14686d115751b8abd6262",
+    "toytree": "3.1.0.dev1"
+  },
+  "summaries": {
+    "regime/BM": {
+      "ancestral_intervals": {
+        "datasets_with_ancestral_output": 64,
+        "nonroot": {
+          "n_nodes": 2976,
+          "oracle_prediction": {
+            "bias": -0.002428273356538153,
+            "conditional_95_coverage": 0.9603494623655914,
+            "mean_variance": 0.021210939886399018,
+            "rmse": 0.14109880867964997
+          },
+          "prediction": {
+            "bias": 0.0004830292461737377,
+            "conditional_95_coverage": 0.927755376344086,
+            "mean_variance": 0.020584431201141735,
+            "rmse": 0.14785840531249572
+          }
+        },
+        "root": {
+          "n_nodes": 64,
+          "oracle_prediction": {
+            "bias": 0.0,
+            "mean_variance": 0.0,
+            "rmse": 0.0
+          },
+          "prediction": {
+            "bias": 0.01476650464195591,
+            "mean_variance": 0.0,
+            "rmse": 0.18412465715981102
+          }
+        }
+      },
+      "boundary_fraction": 0.0,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "root": {
+          "bias": 0.01476650464195591,
+          "median": -0.3721303451647269,
+          "n_finite": 64,
+          "rmse": 0.18412465715981102
+        },
+        "sigma2_A": {
+          "bias": 0.0009329051660095888,
+          "median": 0.14999308012516654,
+          "n_finite": 64,
+          "rmse": 0.03835389237500382
+        },
+        "sigma2_B": {
+          "bias": -0.0366132365999066,
+          "median": 1.1466140392085253,
+          "n_finite": 64,
+          "rmse": 0.30468250276193504
+        }
+      },
+      "seconds_total": 417.29742591967806
+    },
+    "regime/OU": {
+      "ancestral_intervals": {
+        "datasets_with_ancestral_output": 64,
+        "nonroot": {
+          "n_nodes": 2976,
+          "oracle_prediction": {
+            "bias": -0.026549085080924954,
+            "conditional_95_coverage": 0.9351478494623656,
+            "mean_variance": 0.04428039269204539,
+            "rmse": 0.22179003557143223
+          },
+          "prediction": {
+            "bias": -0.030605291230379687,
+            "conditional_95_coverage": 0.907258064516129,
+            "mean_variance": 0.05358011750597951,
+            "rmse": 0.24037163995468716
+          }
+        },
+        "root": {
+          "n_nodes": 64,
+          "oracle_prediction": {
+            "bias": 0.0,
+            "mean_variance": 0.0,
+            "rmse": 0.0
+          },
+          "prediction": {
+            "bias": 0.0018713602726577287,
+            "mean_variance": 0.0,
+            "rmse": 0.12065986243876732
+          }
+        }
+      },
+      "boundary_fraction": 0.296875,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "alpha": {
+          "bias": 5.023385993349009,
+          "median": 1.674674308892139,
+          "n_finite": 64,
+          "rmse": 9.50304055455764
+        },
+        "optimum_A": {
+          "bias": 0.0018713602726577287,
+          "median": -0.3907211490365817,
+          "n_finite": 64,
+          "rmse": 0.12065986243876732
+        },
+        "optimum_B": {
+          "bias": 11507668.439540856,
+          "median": 0.6693816390048741,
+          "n_finite": 64,
+          "rmse": 53461164.15439575
+        },
+        "root": {
+          "bias": 0.0018713602726577287,
+          "median": -0.3907211490365817,
+          "n_finite": 64,
+          "rmse": 0.12065986243876732
+        },
+        "sigma2_A": {
+          "bias": 1.8023733943470677,
+          "median": 0.6634927026659779,
+          "n_finite": 64,
+          "rmse": 3.4813154421802697
+        },
+        "sigma2_B": {
+          "bias": 1.8023733943470677,
+          "median": 0.6634927026659779,
+          "n_finite": 64,
+          "rmse": 3.4813154421802697
+        }
+      },
+      "seconds_total": 216.42195912986062
+    },
+    "regime/OU_error": {
+      "ancestral_intervals": {
+        "datasets_with_ancestral_output": 64,
+        "nonroot": {
+          "n_nodes": 2976,
+          "oracle_prediction": {
+            "bias": -0.0027700214008609544,
+            "conditional_95_coverage": 0.9408602150537635,
+            "mean_variance": 0.05116569808336869,
+            "rmse": 0.23225879181777495
+          },
+          "prediction": {
+            "bias": 0.008813176016052889,
+            "conditional_95_coverage": 0.9455645161290323,
+            "mean_variance": 0.06531475687413867,
+            "rmse": 0.23864600376675202
+          }
+        },
+        "root": {
+          "n_nodes": 64,
+          "oracle_prediction": {
+            "bias": 0.0,
+            "mean_variance": 0.0,
+            "rmse": 0.0
+          },
+          "prediction": {
+            "bias": 0.007114965121369978,
+            "mean_variance": 0.0,
+            "rmse": 0.11956449399219886
+          }
+        }
+      },
+      "boundary_fraction": 0.265625,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "alpha": {
+          "bias": 5.422366901476556,
+          "median": 2.120385565767691,
+          "n_finite": 64,
+          "rmse": 9.738705863865574
+        },
+        "optimum_A": {
+          "bias": 0.007114965121369978,
+          "median": -0.3951422053300326,
+          "n_finite": 64,
+          "rmse": 0.11956449399219886
+        },
+        "optimum_B": {
+          "bias": -0.04354185605562683,
+          "median": 0.5999938477578459,
+          "n_finite": 64,
+          "rmse": 0.8796723068932999
+        },
+        "root": {
+          "bias": 0.007114965121369978,
+          "median": -0.3951422053300326,
+          "n_finite": 64,
+          "rmse": 0.11956449399219886
+        },
+        "sigma2_A": {
+          "bias": 1.815355195096997,
+          "median": 0.6607093453159838,
+          "n_finite": 64,
+          "rmse": 3.451097291534818
+        },
+        "sigma2_B": {
+          "bias": 1.815355195096997,
+          "median": 0.6607093453159838,
+          "n_finite": 64,
+          "rmse": 3.451097291534818
+        }
+      },
+      "seconds_total": 4924.991073413752
+    },
+    "regime/OU_rare": {
+      "ancestral_intervals": {
+        "datasets_with_ancestral_output": 64,
+        "nonroot": {
+          "n_nodes": 2976,
+          "oracle_prediction": {
+            "bias": 0.008678763969445846,
+            "conditional_95_coverage": 0.9425403225806451,
+            "mean_variance": 0.038077633772256855,
+            "rmse": 0.2006636625665767
+          },
+          "prediction": {
+            "bias": 0.0018584714172511878,
+            "conditional_95_coverage": 0.9465725806451613,
+            "mean_variance": 0.051824399333646146,
+            "rmse": 0.20863120283615033
+          }
+        },
+        "root": {
+          "n_nodes": 64,
+          "oracle_prediction": {
+            "bias": 0.0,
+            "mean_variance": 0.0,
+            "rmse": 0.0
+          },
+          "prediction": {
+            "bias": -0.022574164155204343,
+            "mean_variance": 0.0,
+            "rmse": 0.23552710084985437
+          }
+        }
+      },
+      "boundary_fraction": 0.4375,
+      "convergence_fraction": 1.0,
+      "errors": [],
+      "failures": 0,
+      "n": 64,
+      "parameters": {
+        "alpha": {
+          "bias": 5.30172684845109,
+          "median": 0.7032990962012962,
+          "n_finite": 64,
+          "rmse": 9.948987124306338
+        },
+        "optimum_A": {
+          "bias": -0.022574164155204343,
+          "median": -0.414981468167575,
+          "n_finite": 64,
+          "rmse": 0.23552710084985437
+        },
+        "optimum_B": {
+          "bias": 44459879417728.33,
+          "median": -0.0015544576833687908,
+          "n_finite": 64,
+          "rmse": 261936536931475.44
+        },
+        "root": {
+          "bias": -0.022574164155204343,
+          "median": -0.414981468167575,
+          "n_finite": 64,
+          "rmse": 0.23552710084985437
+        },
+        "sigma2_A": {
+          "bias": 3.8487572956390483,
+          "median": 0.6665282403948801,
+          "n_finite": 64,
+          "rmse": 7.633198412773035
+        },
+        "sigma2_B": {
+          "bias": 3.8487572956390483,
+          "median": 0.6665282403948801,
+          "n_finite": 64,
+          "rmse": 7.633198412773035
+        }
+      },
+      "seconds_total": 307.81028641574085
+    }
+  }
+}

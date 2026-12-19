@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "declared_before_runs": "2026-10-13",
+  "seed": 913600,
+  "bootstrap_replicates": 99,
+  "alpha": 0.05,
+  "responses": 2,
+  "min_group_size": 5,
+  "scenarios": {
+    "no_association": {"trials": 100, "ntips": 30, "lambda_fit": 0.7, "generating": "null", "role": "matched_null"},
+    "strong_linear": {"trials": 100, "ntips": 30, "lambda_fit": 0.7, "generating": "linear", "role": "matched_null"},
+    "phylogenetic_linear": {"trials": 100, "ntips": 30, "lambda_fit": 0.7, "generating": "phylo_linear", "role": "matched_null"},
+    "one_clade_linear": {"trials": 100, "ntips": 30, "lambda_fit": 0.7, "generating": "clade_linear", "role": "matched_null"},
+    "estimated_lambda_null": {"trials": 100, "ntips": 24, "lambda_fit": null, "generating": "null", "role": "matched_null"},
+    "estimated_lambda_linear": {"trials": 100, "ntips": 24, "lambda_fit": null, "generating": "phylo_linear", "role": "matched_null"},
+    "step_recovery": {"trials": 50, "ntips": 30, "lambda_fit": 0.7, "generating": "step", "role": "power_and_recovery"},
+    "asymmetric_step": {"trials": 50, "ntips": 30, "lambda_fit": 0.7, "generating": "asymmetric_step", "role": "power_and_recovery"},
+    "noisy_predictor": {"trials": 50, "ntips": 30, "lambda_fit": 0.7, "generating": "noisy_linear", "role": "misspecification_sensitivity"},
+    "sigmoid": {"trials": 50, "ntips": 30, "lambda_fit": 0.7, "generating": "sigmoid", "role": "misspecification_sensitivity"}
+  },
+  "generation": "Independent branch-incidence Gaussian generator; root-depth normalization; residual lambda 0.7; Sigma [[0.3,0.08],[0.08,0.25]]. Fresh tree and predictor per trial. No response-based sampling. IID normal predictor except phylogenetic and one-clade scenarios. Covariance, predictors, bootstrap draws have independent seeded streams.",
+  "evaluation": "Report every failed trial and incomplete bootstrap. Exact binomial 95% intervals for completed-trial rejection and a separate all-trial failure denominator. Matched-null rejection excess tested against Binomial(n,0.05) with Holm correction over six scenarios; no 'pass proves calibration' interpretation. Power/recovery and misspecification scenarios never enter null-size gate. No cutoff confidence-interval coverage claimed.",
+  "scope": "Development calibration at low dimension; 100 trials have limited precision. Ascertainment, multiple TF search, uncertain latent predictors, and general sigmoid discrimination remain outside this release."
+}

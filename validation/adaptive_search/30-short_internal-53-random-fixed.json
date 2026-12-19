@@ -1,0 +1,11 @@
+{
+  "config": {
+    "n": 30,
+    "scenario": "short_internal",
+    "seed": 53,
+    "start": "random",
+    "strategy": "fixed"
+  },
+  "error": "Command '['/home/deren/miniconda3/envs/toytree-dev/bin/python', '/home/deren/Documents/tools/toytree/validation/adaptive_search/study.py', 'worker', '{\"n\": 30, \"scenario\": \"short_internal\", \"seed\": 53, \"start\": \"random\", \"strategy\": \"fixed\"}']' returned non-zero exit status 1.",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/deren/Documents/tools/toytree/validation/adaptive_search/study.py\", line 121, in <module>\n    print(json.dumps(worker(json.loads(sys.argv[2]))))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/deren/Documents/tools/toytree/validation/adaptive_search/study.py\", line 61, in worker\n    result = toytree.infer.search_sequence_tree_perturb(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_perturb.py\", line 245, in search_sequence_tree_perturb\n    result = search_sequence_tree(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_search.py\", line 202, in search_sequence_tree\n    initial = best = refit(current)\n                     ^^^^^^^^^^^^^^\n  File \"/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_search.py\", line 186, in refit\n    return fit_sequence_tree(candidate, prepared, **options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/deren/Documents/tools/toytree/toytree/infer/src/sequence_tree.py\", line 775, in fit_sequence_tree\n    raise ToytreeError(\ntoytree.utils.src.exceptions.ToytreeError: Sequence fitting failed the independent optimality check.\n"
+}

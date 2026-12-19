@@ -1,0 +1,8 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "threads": 1,
+  "repetitions": 3,
+  "scope": "initial fits, no topology search"
+}

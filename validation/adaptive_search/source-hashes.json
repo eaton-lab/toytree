@@ -1,0 +1,18 @@
+{
+  "tests/infer/test_sequence_adaptive_allocation.py": "3151486eda3d605149fa6178ad123fe26104a693abe66fa873f31492e2a16006",
+  "toytree/infer/src/_sequence_adaptive.py": "ead869bb4253fe299ef97137d24ba4820c4ffee93f3de8d47c103bf6184fee52",
+  "toytree/infer/src/_sequence_nni.py": "5b1fdb83d896c720313139351c946d13188c97d9e3ccf732cbe2b84192b86dce",
+  "toytree/infer/src/sequence_perturb.py": "7a7f13ec849c28e4de9aed15f3bd9a485ff87ade34c7b9d9eab75d5bee2eca5d",
+  "toytree/infer/src/sequence_search.py": "5d40c9382940575f4c19de783aa241af7e1db248d2773f224a2b1414f6dfa813",
+  "toytree/infer/src/sequence_tree.py": "e756ee993ba9150f0e05b0027deec6eb7ddde1cbbebf5af626daf538ef3ef44c",
+  "toytree/pcm/src/sim/sim_sequence.py": "253325c31bd339291a16268c4bdfed06938ac1b7c4d6567742735d0b361f2214",
+  "toytree/rtree/_src/shapes.py": "5cadf20ed214da88c2ab1e7876ffd30a5b546318ffed9886eb92b7ad4ee7ff65",
+  "toytree/rtree/_src/topology.py": "966d785209f6ad3320638d9df674619bbad854cdc9f9ec5741db2e07dd20c54b",
+  "validation/adaptive_search/policy.py": "93d01db1d30775626008fa32a4ec29b5fc610d826ad4d44d8e2dfa94323589db",
+  "validation/adaptive_search/reference_sequence_perturb.py": "a4ae804af9dbfcdfab4f6dbe563015bf529bc7a554f73591eb7a572bb32e96ef",
+  "validation/adaptive_search/study.py": "de7c4a3f417f080b23f1d3f3fd12d62073eb0734872714f9d1c8bed0142885f6",
+  "validation/adaptive_search/summarize.py": "0899de405a328743fba4bd7a01d3b4b43594a91ac0b48ec9a45b2f9f2ff0e396",
+  "validation/adaptive_search/validate_public.py": "81dbfc7db470dbd1d27b449d7d196da8a6a50c683810e61ceef5d5da6e5ebd80",
+  "validation/search_recovery/study.py": "95c7d56679c8ab45b0d3d17a4d0876e5462622415342dfe8056b2ef98e51b32c",
+  "validation/sequence_search/reliability.py": "7396961351b4d783a06e6f347120972eefb8b8ce57f28968a180d0f9a9278f8b"
+}

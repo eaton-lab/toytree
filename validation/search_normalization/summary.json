@@ -1,0 +1,18 @@
+[
+  {
+    "dataset": "woodmouse",
+    "reference": 0.13755937101086602,
+    "compiled": 0.1336842969758436,
+    "phangorn": 0.0429999999999999,
+    "speedup": 1.0289867555328702,
+    "remaining_ratio": 3.1089371389731144
+  },
+  {
+    "dataset": "laurasiatherian",
+    "reference": 0.7380321989767253,
+    "compiled": 0.7298756900127046,
+    "phangorn": 0.251,
+    "speedup": 1.0111752029498047,
+    "remaining_ratio": 2.907871274951014
+  }
+]

@@ -5,7 +5,7 @@
 import numpy as np
 import pytest
 
-from toytree.pcm.src.traits import phylosignal_k as psk
+from toytree.pcm.src.signal import phylosignal_k as psk
 
 
 @pytest.fixture

@@ -1,0 +1,6 @@
+{
+  "validation/fast_search/fisher/check_and_time.py": "126c81860a3c01534c4028d2fd1fcd88167e442123db4961f6da611744fb4107",
+  "validation/fast_search/fisher/coordinate.py": "02a8f4a0802addd0806a9073c53cbaeb1767837d47e313892b03cbba37098587",
+  "validation/fast_search/fisher/quartet.py": "768b0ef7ccf645c63bc90ae8120778e02d121bbcad6edd2751f8ede6b255613f",
+  "validation/fast_search/fisher/refine.py": "100c16a8a7ce3976b68d7be2220fb742a2fc4fc7ac8cdc1ba68719617f8afaf0"
+}

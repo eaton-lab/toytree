@@ -1,0 +1,30 @@
+[
+  {
+    "ntips": 30,
+    "seed": 11,
+    "gamma": false,
+    "reference": 0.4334759160410613,
+    "compiled": 0.4038333279895596
+  },
+  {
+    "ntips": 30,
+    "seed": 19,
+    "gamma": true,
+    "reference": 1.6376464929780923,
+    "compiled": 1.5607381839654408
+  },
+  {
+    "ntips": 100,
+    "seed": 11,
+    "gamma": false,
+    "reference": 0.9941895119845867,
+    "compiled": 0.9115494060097262
+  },
+  {
+    "ntips": 100,
+    "seed": 23,
+    "gamma": false,
+    "reference": 0.9958111510495655,
+    "compiled": 0.9496157889952883
+  }
+]

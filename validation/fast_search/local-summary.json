@@ -1,0 +1,26 @@
+[
+  {
+    "taxa": 30,
+    "gamma": false,
+    "standard": 0.09444433799944818,
+    "fast": 0.06953812699066475,
+    "missed_improving_proposals": 0,
+    "reduction": 0.2637131196676814
+  },
+  {
+    "taxa": 30,
+    "gamma": true,
+    "standard": 0.35236144898226485,
+    "fast": 0.2529238540446386,
+    "missed_improving_proposals": 0,
+    "reduction": 0.28220338866477757
+  },
+  {
+    "taxa": 100,
+    "gamma": false,
+    "standard": 0.3255052500171587,
+    "fast": 0.23807931900955737,
+    "missed_improving_proposals": 0,
+    "reduction": 0.26858531775752537
+  }
+]

@@ -1,0 +1,195 @@
+{
+  "priors": {
+    "beta_loc": [
+      0.0,
+      0.0
+    ],
+    "beta_scale": [
+      2.0,
+      2.0
+    ],
+    "sigma_scale": 1.0,
+    "lambda_bounds": [
+      0.0,
+      1.0
+    ],
+    "lambda_prior": [
+      1.0,
+      1.0
+    ],
+    "fixed_lambda": null,
+    "fixed_sigma": null
+  },
+  "summary": {
+    "mean": {
+      "Intercept": 0.4517102625596768,
+      "log_mass": 0.7662012356629363,
+      "sigma": 0.5916657771195107,
+      "lambda": 0.1672225984198434
+    },
+    "sd": {
+      "Intercept": 0.10529885372291593,
+      "log_mass": 0.07939708758497718,
+      "sigma": 0.058872320767338907,
+      "lambda": 0.14922969525792237
+    },
+    "median": {
+      "Intercept": 0.45130469393801226,
+      "log_mass": 0.7657099399098998,
+      "sigma": 0.5856764611277631,
+      "lambda": 0.12289514051058853
+    },
+    "lower": {
+      "Intercept": 0.24565453437834855,
+      "log_mass": 0.609569447509138,
+      "sigma": 0.49393570375961443,
+      "lambda": 0.0053576030567455205
+    },
+    "upper": {
+      "Intercept": 0.6656423824310989,
+      "log_mass": 0.9240985595616888,
+      "sigma": 0.7227469650970645,
+      "lambda": 0.5597068754813925
+    }
+  },
+  "diagnostics": [
+    {
+      "block": "beta",
+      "index": [
+        0
+      ],
+      "rhat": 1.0016669489693686,
+      "ess_bulk": 3630.398452558723,
+      "ess_tail": 2857.942429453539,
+      "ess_mean": 3494.446326613019,
+      "mcse_mean": 0.0017812892886073677
+    },
+    {
+      "block": "beta",
+      "index": [
+        1
+      ],
+      "rhat": 1.0008704525933618,
+      "ess_bulk": 4847.773978431846,
+      "ess_tail": 3310.1992527505654,
+      "ess_mean": 4841.766952276732,
+      "mcse_mean": 0.0011410446293469948
+    },
+    {
+      "block": "sigma",
+      "index": [],
+      "rhat": 0.9996058518028998,
+      "ess_bulk": 4001.1851809034665,
+      "ess_tail": 3173.360663739571,
+      "ess_mean": 3779.883383054914,
+      "mcse_mean": 0.0009575731400375677
+    },
+    {
+      "block": "lambda",
+      "index": [],
+      "rhat": 1.000269958828006,
+      "ess_bulk": 3383.8246695911503,
+      "ess_tail": 2619.752062452859,
+      "ess_mean": 3859.182997000725,
+      "mcse_mean": 0.0024021911673249756
+    }
+  ],
+  "complete": true,
+  "converged": true,
+  "settings": {
+    "version": "private-pyro-nuts-v1",
+    "pyro": "1.9.2",
+    "torch": "2.14.1+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "num_chains": 4,
+    "num_samples": 1200,
+    "warmup_steps": 600,
+    "target_accept_prob": 0.9,
+    "max_tree_depth": 8,
+    "full_mass": false,
+    "max_seconds": null,
+    "retained_array_bytes": 153600,
+    "max_draw_memory_mb": 256.0,
+    "target": {
+      "model": "PGLS",
+      "likelihood": "dense Gaussian"
+    }
+  },
+  "chains": [
+    {
+      "chain": 0,
+      "seed": 9711617816970851296,
+      "completed_steps": 1800,
+      "retained": 1200,
+      "evaluations": 13777,
+      "divergences": [],
+      "max_depth_observed": 5,
+      "transitions_reaching_max_depth": 0,
+      "acceptance_rate": 0.9983333333333333,
+      "complete": true,
+      "stopping_reason": "completed",
+      "error": null,
+      "failure": null,
+      "seconds": 32.20337552099954
+    },
+    {
+      "chain": 1,
+      "seed": 7639853391698225886,
+      "completed_steps": 1800,
+      "retained": 1200,
+      "evaluations": 14417,
+      "divergences": [],
+      "max_depth_observed": 5,
+      "transitions_reaching_max_depth": 0,
+      "acceptance_rate": 0.9991666666666666,
+      "complete": true,
+      "stopping_reason": "completed",
+      "error": null,
+      "failure": null,
+      "seconds": 19.646396437005023
+    },
+    {
+      "chain": 2,
+      "seed": 4383419118990218421,
+      "completed_steps": 1800,
+      "retained": 1200,
+      "evaluations": 14431,
+      "divergences": [],
+      "max_depth_observed": 6,
+      "transitions_reaching_max_depth": 0,
+      "acceptance_rate": 1.0,
+      "complete": true,
+      "stopping_reason": "completed",
+      "error": null,
+      "failure": null,
+      "seconds": 18.908924627990928
+    },
+    {
+      "chain": 3,
+      "seed": 8471197368119537684,
+      "completed_steps": 1800,
+      "retained": 1200,
+      "evaluations": 14913,
+      "divergences": [],
+      "max_depth_observed": 5,
+      "transitions_reaching_max_depth": 0,
+      "acceptance_rate": 0.9991666666666666,
+      "complete": true,
+      "stopping_reason": "completed",
+      "error": null,
+      "failure": null,
+      "seconds": 19.402694135002093
+    }
+  ],
+  "design": {
+    "tree": "unittree",
+    "ntips": 64,
+    "treeheight": 10,
+    "tree_seed": 7107,
+    "predictor_seed": 7108,
+    "response_seed": 7109,
+    "residual_lambda": 0.6,
+    "note": "Initial weak-identification example; not the final tutorial dataset."
+  }
+}

@@ -8,7 +8,7 @@ from conftest import PytestCompat
 from scipy.special import expit
 
 import toytree
-from toytree.pcm.src.phylolinalg.pglm import PCMPGLMResult
+from toytree.pcm.src.regression.pglm import PCMPGLMResult
 from toytree.utils.src.exceptions import ToytreeError
 
 

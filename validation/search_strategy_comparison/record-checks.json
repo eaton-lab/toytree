@@ -1,0 +1,30 @@
+{
+  "records": 194,
+  "source_hashes": 47,
+  "identical_input_groups": 16,
+  "stops": {
+    "elapsed": {
+      "elapsed_limit": 137,
+      "no_improving_refitted_nni": 6,
+      "attempts_finished": 1
+    },
+    "work": {
+      "max_evaluations": 34,
+      "attempts_finished": 8,
+      "max_refits": 2,
+      "no_improving_refitted_nni": 4
+    }
+  },
+  "no_incumbent_initial_fit_deadlines": 72,
+  "numerical_failures": 0,
+  "returned_work_start_coverage": {
+    "adaptive": {
+      "3": 4,
+      "1": 12
+    },
+    "fixed": {
+      "3": 16
+    }
+  },
+  "max_deadline_overshoot_seconds": 0.015636755037121475
+}

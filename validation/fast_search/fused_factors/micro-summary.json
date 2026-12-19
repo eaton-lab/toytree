@@ -1,0 +1,14 @@
+[
+  {
+    "gamma": false,
+    "original": 0.19032889598747715,
+    "fused": 0.1603452960262075,
+    "reduction_percent": 15.753572155035478
+  },
+  {
+    "gamma": true,
+    "original": 0.7264758290257305,
+    "fused": 0.6574228790123016,
+    "reduction_percent": 9.505195803422007
+  }
+]

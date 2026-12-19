@@ -1,0 +1,422 @@
+[
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.0013793254998745396
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.001366127998335287
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.0013846510497387498
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.0013694314984604716
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.0013632793998112902
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.001366201098426245
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.0013698213995667174
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.0013671387016074732
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.0013614633498946205
+  },
+  {
+    "taxa": 30,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.0013841995503753423
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.0036203669500537218
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.0036043644999153913
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.0035960228007752447
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.0036004185501951726
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.003658805601298809
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.00396446144732181
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.0037575330003164708
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.0036869257513899357
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.0039446534006856385
+  },
+  {
+    "taxa": 30,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.0038964721985394134
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.0050694459496298805
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.005043574099545367
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.0051530484488466755
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.00540527930133976
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.005121541599510238
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.0050421717489371074
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.005025301250861957
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.005050976650090888
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.005058115799329244
+  },
+  {
+    "taxa": 100,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.0050576270994497465
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.012705517999711447
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.012665480098803528
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.013715847901767119
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.012708545048371888
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.012742856799741275
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.01263766729971394
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.012785856751725078
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.01573348789825104
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.01280016215168871
+  },
+  {
+    "taxa": 100,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.012635802951990627
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.015224519549519755
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.015162391800549813
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.016764329999568874
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.01526187800045591
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.015199584650690667
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.015510573599021882
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.015169571700971574
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.015175089298281819
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.015174037401448005
+  },
+  {
+    "taxa": 300,
+    "gradient": false,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.015195380899240264
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 0,
+    "seconds": 0.03797495790058747
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 0,
+    "seconds": 0.037734013251611034
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 1,
+    "seconds": 0.04474803314951714
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 1,
+    "seconds": 0.05022291189816315
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 2,
+    "seconds": 0.05154997830104548
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 2,
+    "seconds": 0.05159993455163203
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 3,
+    "seconds": 0.050235770651488564
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 3,
+    "seconds": 0.05046804595040157
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "candidate",
+    "rep": 4,
+    "seconds": 0.05099505665129982
+  },
+  {
+    "taxa": 300,
+    "gradient": true,
+    "mode": "reference",
+    "rep": 4,
+    "seconds": 0.048839522249181755
+  }
+]

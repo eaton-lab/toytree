@@ -1,0 +1,44 @@
+[
+  {
+    "seed": 0,
+    "delta_log_likelihood": 6.639311322942376e-11,
+    "rf_off": 8,
+    "rf_batched": 8,
+    "batched_moves": 3
+  },
+  {
+    "seed": 1,
+    "delta_log_likelihood": -1.000444171950221e-11,
+    "rf_off": 10,
+    "rf_batched": 10,
+    "batched_moves": 2
+  },
+  {
+    "seed": 2,
+    "delta_log_likelihood": 0.0,
+    "rf_off": 2,
+    "rf_batched": 2,
+    "batched_moves": 0
+  },
+  {
+    "seed": 3,
+    "delta_log_likelihood": 1.6370904631912708e-11,
+    "rf_off": 6,
+    "rf_batched": 6,
+    "batched_moves": 2
+  },
+  {
+    "seed": 4,
+    "delta_log_likelihood": 1.5734258340671659e-10,
+    "rf_off": 12,
+    "rf_batched": 12,
+    "batched_moves": 2
+  },
+  {
+    "seed": 5,
+    "delta_log_likelihood": 9.094947017729282e-13,
+    "rf_off": 8,
+    "rf_batched": 8,
+    "batched_moves": 3
+  }
+]

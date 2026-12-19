@@ -1,0 +1,24 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "threads": 1,
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/cached_quartet.py": "3284800b6710358dd9c700929a3b2f01ea89d3f0e22a92f9c9ba920e649580e8",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/coordinate_allocating.py": "cd53022ba4c7b647fee827706bf71d57644471132882c01d0d1de8cc71e2ffc9",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/benchmark.py": "cd1a96c3922ec737a32e7024a9c2e48aee9ee9f15c5fe40f949d4a2e90ccecf0",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/coordinate_cached.py": "347c2ee290f36801b3187adab22f0345b2bc3668a5f97f06cb39554b7ac39091",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/profile_search.py": "a454afd5835fff155435bc38569dd1a93991dc1813dc3c9a307805318383ce90",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/derivative_benchmark.py": "ef7fdf46a3375aa7219dec578b0f2eb998db9f40e0dc154d81d7f409dfd4327c",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/reference_quartet.py": "f035e9a94785bceeb9711bf1530d08e2256c23fc0e4d40533da0d3625c9fafe0",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/check_kernels.py": "db75c4ca53fb5c809c18708c73da6a5f4f7c2250330d5023fdbe299b36293daf",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/check.py": "b57618090812ef08ea4ccca7bc8c5e8b58e9b1381a3053410e8a23650c2cbf49",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/derivative_quartet.py": "aaaa2ef9fd7b50bdc0245dea8a77a4a7ee54f6a601eb45f047a3f799d35a0105",
+    "/home/deren/Documents/tools/toytree/validation/first_fit_profile/reference_coordinate.py": "9aac5702e1779e4effb0b7988937cee15e8586e326e309191c4f8817e92d71e0"
+  }
+}

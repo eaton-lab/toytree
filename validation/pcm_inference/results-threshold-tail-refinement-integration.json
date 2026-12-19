@@ -1,0 +1,758 @@
+{
+  "adaptive_version": "threshold-adaptive-composite-v3",
+  "artifact_sha256": {
+    "results-threshold-tail-refinement-benchmark.json": "de687b63dc59ec6855c2ce43f187fb80d2704f8433947f77453baf1d7b4422b3",
+    "results-threshold-tail-refinement-cutpoints.json": "d921a9d16a162005c3c7429b00f3575bd17ff7671a689f583a7de2cb0c50e41e",
+    "results-threshold-tail-refinement-fixed.json": "cd16083f5303b103d524baabcbf7977756780a9db74e46cd19795cdf44806d7c",
+    "results-threshold-tail-refinement-initial.json": "e17fc95f425978096fba8ce7d6945ac83ff2672af8f82c67c825ced7c5acbe0d",
+    "results-threshold-tail-refinement-multi.json": "ca82ec63fdee0c54bd85fd922fdada550f3472c54c899f9830eb64e223a2c213",
+    "results-threshold-tail-refinement-one.json": "0887c219e91dfcee32c8ed36bb29bc2b1d511f92803b6e9c06a7107863b63044",
+    "results-threshold-tail-refinement-proposals.json": "fe3b0349bada6a1489870a99bfd6ced94d2241b3ea5f2ef6b3bc5a7684be3330",
+    "results-threshold-tail-refinement-star-audit.json": "9b8f01b0cb81b50385533a37f05540e31fc54e39272d553521e8c5fec1a63270"
+  },
+  "before_fix_regressions": {
+    "failed": 2,
+    "reason": "Both recorded proposals exhausted max_order on the previous controller."
+  },
+  "benchmark_chain_diagnostics": {
+    "chains": {
+      "posterior_benchmark/16/0/blocked": [
+        {
+          "chain": 0,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 53211,
+          "conditional_rejections": 680,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "scale_accepts": 915,
+          "scale_proposals": 1500,
+          "seed": 9321183383469456641,
+          "shift_accepts": 1412,
+          "shift_proposals": 1500
+        },
+        {
+          "chain": 1,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 53227,
+          "conditional_rejections": 696,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "scale_accepts": 908,
+          "scale_proposals": 1500,
+          "seed": 12435724020441296525,
+          "shift_accepts": 1408,
+          "shift_proposals": 1500
+        },
+        {
+          "chain": 2,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 53216,
+          "conditional_rejections": 685,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "scale_accepts": 920,
+          "scale_proposals": 1500,
+          "seed": 7427500832417361009,
+          "shift_accepts": 1413,
+          "shift_proposals": 1500
+        },
+        {
+          "chain": 3,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 53204,
+          "conditional_rejections": 673,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "scale_accepts": 891,
+          "scale_proposals": 1500,
+          "seed": 7500136163026275758,
+          "shift_accepts": 1425,
+          "shift_proposals": 1500
+        }
+      ],
+      "posterior_benchmark/16/0/gibbs": [
+        {
+          "chain": 0,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 51721,
+          "conditional_rejections": 690,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "seed": 9321183383469456641
+        },
+        {
+          "chain": 1,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 51695,
+          "conditional_rejections": 664,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "seed": 12435724020441296525
+        },
+        {
+          "chain": 2,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 51665,
+          "conditional_rejections": 634,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "seed": 7427500832417361009
+        },
+        {
+          "chain": 3,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 51687,
+          "conditional_rejections": 656,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "seed": 7500136163026275758
+        }
+      ],
+      "posterior_benchmark/16/0/pruning": [
+        {
+          "accepted": 155,
+          "chain": 0,
+          "completed_steps": 501,
+          "error": "Inner integration unresolved: max_seconds exhausted",
+          "final_proposal_scale": 2.6195779415680818,
+          "inner_evaluations": 2807,
+          "largest_grid": 3262,
+          "likelihood_bound_rejections": 9,
+          "postburnin_accepted": 48,
+          "postburnin_proposals": 201,
+          "proposals": 501,
+          "retained": 201,
+          "seconds": 180.00110010197386,
+          "stopping_reason": "numerical_or_budget_failure",
+          "support_rejections": 0
+        },
+        {
+          "accepted": 57,
+          "chain": 1,
+          "completed_steps": 146,
+          "error": "Inner integration unresolved: max_tail_sd exhausted",
+          "final_proposal_scale": 2.7066015746616645,
+          "inner_evaluations": 798,
+          "largest_grid": 1456,
+          "likelihood_bound_rejections": 4,
+          "postburnin_accepted": 0,
+          "postburnin_proposals": 0,
+          "proposals": 146,
+          "retained": 0,
+          "seconds": 49.288124909158796,
+          "stopping_reason": "numerical_or_budget_failure",
+          "support_rejections": 0
+        },
+        {
+          "accepted": 84,
+          "chain": 2,
+          "completed_steps": 238,
+          "error": "Inner integration unresolved: max_seconds exhausted",
+          "final_proposal_scale": 2.439906538982364,
+          "inner_evaluations": 1300,
+          "largest_grid": 1932,
+          "likelihood_bound_rejections": 5,
+          "postburnin_accepted": 0,
+          "postburnin_proposals": 0,
+          "proposals": 238,
+          "retained": 0,
+          "seconds": 82.36081956420094,
+          "stopping_reason": "numerical_or_budget_failure",
+          "support_rejections": 0
+        },
+        {
+          "accepted": 158,
+          "chain": 3,
+          "completed_steps": 483,
+          "error": "Per-chain max_seconds exhausted.",
+          "final_proposal_scale": 2.3079158592214117,
+          "inner_evaluations": 2730,
+          "largest_grid": 3262,
+          "likelihood_bound_rejections": 3,
+          "postburnin_accepted": 54,
+          "postburnin_proposals": 183,
+          "proposals": 483,
+          "retained": 183,
+          "seconds": 180.00117763318121,
+          "stopping_reason": "numerical_or_budget_failure",
+          "support_rejections": 0
+        }
+      ],
+      "posterior_benchmark/16/1/blocked": [
+        {
+          "chain": 0,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 52741,
+          "conditional_rejections": 210,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "scale_accepts": 900,
+          "scale_proposals": 1500,
+          "seed": 9441873492150665981,
+          "shift_accepts": 791,
+          "shift_proposals": 1500
+        },
+        {
+          "chain": 1,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 52758,
+          "conditional_rejections": 227,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "scale_accepts": 946,
+          "scale_proposals": 1500,
+          "seed": 13420563483649771524,
+          "shift_accepts": 817,
+          "shift_proposals": 1500
+        },
+        {
+          "chain": 2,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 52740,
+          "conditional_rejections": 209,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "scale_accepts": 906,
+          "scale_proposals": 1500,
+          "seed": 15537722675644938214,
+          "shift_accepts": 842,
+          "shift_proposals": 1500
+        },
+        {
+          "chain": 3,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 52794,
+          "conditional_rejections": 263,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "scale_accepts": 934,
+          "scale_proposals": 1500,
+          "seed": 9714955257105979378,
+          "shift_accepts": 800,
+          "shift_proposals": 1500
+        }
+      ],
+      "posterior_benchmark/16/1/gibbs": [
+        {
+          "chain": 0,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 51053,
+          "conditional_rejections": 22,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "seed": 9441873492150665981
+        },
+        {
+          "chain": 1,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 51053,
+          "conditional_rejections": 22,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "seed": 13420563483649771524
+        },
+        {
+          "chain": 2,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 51047,
+          "conditional_rejections": 16,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "seed": 15537722675644938214
+        },
+        {
+          "chain": 3,
+          "completed_sweeps": 1500,
+          "conditional_proposals": 51053,
+          "conditional_rejections": 22,
+          "error": null,
+          "retained_draws": 1200,
+          "roundoff_corrections": 0,
+          "seed": 9714955257105979378
+        }
+      ],
+      "posterior_benchmark/16/1/pruning": [
+        {
+          "accepted": 467,
+          "chain": 0,
+          "completed_steps": 1500,
+          "error": null,
+          "final_proposal_scale": 3.437141762397877,
+          "inner_evaluations": 2756,
+          "largest_grid": 693,
+          "likelihood_bound_rejections": 812,
+          "postburnin_accepted": 361,
+          "postburnin_proposals": 1200,
+          "proposals": 1500,
+          "retained": 1200,
+          "seconds": 147.12651922693476,
+          "stopping_reason": "completed",
+          "support_rejections": 0
+        },
+        {
+          "accepted": 410,
+          "chain": 1,
+          "completed_steps": 1500,
+          "error": null,
+          "final_proposal_scale": 4.999999999999999,
+          "inner_evaluations": 2336,
+          "largest_grid": 693,
+          "likelihood_bound_rejections": 917,
+          "postburnin_accepted": 297,
+          "postburnin_proposals": 1200,
+          "proposals": 1500,
+          "retained": 1200,
+          "seconds": 119.09195079794154,
+          "stopping_reason": "completed",
+          "support_rejections": 0
+        },
+        {
+          "accepted": 487,
+          "chain": 2,
+          "completed_steps": 1500,
+          "error": null,
+          "final_proposal_scale": 3.8949051228410854,
+          "inner_evaluations": 2764,
+          "largest_grid": 693,
+          "likelihood_bound_rejections": 810,
+          "postburnin_accepted": 382,
+          "postburnin_proposals": 1200,
+          "proposals": 1500,
+          "retained": 1200,
+          "seconds": 142.64939341275021,
+          "stopping_reason": "completed",
+          "support_rejections": 0
+        },
+        {
+          "accepted": 487,
+          "chain": 3,
+          "completed_steps": 1500,
+          "error": null,
+          "final_proposal_scale": 3.607641302072826,
+          "inner_evaluations": 2872,
+          "largest_grid": 693,
+          "likelihood_bound_rejections": 783,
+          "postburnin_accepted": 378,
+          "postburnin_proposals": 1200,
+          "proposals": 1500,
+          "retained": 1200,
+          "seconds": 127.1234386479482,
+          "stopping_reason": "completed",
+          "support_rejections": 0
+        }
+      ]
+    },
+    "failed_chains": [
+      {
+        "case": "posterior_benchmark/16/0",
+        "chain": 0,
+        "error": "Inner integration unresolved: max_seconds exhausted",
+        "steps": 501
+      },
+      {
+        "case": "posterior_benchmark/16/0",
+        "chain": 1,
+        "error": "Inner integration unresolved: max_tail_sd exhausted",
+        "steps": 146
+      },
+      {
+        "case": "posterior_benchmark/16/0",
+        "chain": 2,
+        "error": "Inner integration unresolved: max_seconds exhausted",
+        "steps": 238
+      },
+      {
+        "case": "posterior_benchmark/16/0",
+        "chain": 3,
+        "error": "Per-chain max_seconds exhausted.",
+        "steps": 483
+      }
+    ]
+  },
+  "browser_review": {
+    "fixed": {
+      "assessment": true,
+      "errors": 0,
+      "figures": 4,
+      "hasReferences": true,
+      "tables": 4,
+      "title": "Fixed-threshold liability pruning (development)",
+      "viewport": 1280,
+      "width": 1280
+    },
+    "posterior": {
+      "assessment": true,
+      "errors": 0,
+      "figures": 5,
+      "hasReferences": true,
+      "tables": 6,
+      "title": "Sampling thresholds with integrated liabilities (development)",
+      "viewport": 1280,
+      "width": 1280
+    }
+  },
+  "byte_identical_score_only": {
+    "benchmark": true,
+    "cutpoints": true,
+    "fixed": true,
+    "multi": true,
+    "one": true
+  },
+  "committed_or_pushed": false,
+  "docs_build": {
+    "command": "python -m zensical build -f /tmp/toytree-tail-refinement-docs/mkdocs.yml",
+    "isolated_snapshot": true,
+    "passed": true,
+    "scope": "Existing public documentation; research notebooks separately executed and reviewed as HTML.",
+    "seconds": 7.79
+  },
+  "focused_tests": {
+    "main_suite": {
+      "files": [
+        "tests/pcm/test_threshold_tail_refinement.py",
+        "tests/pcm/test_threshold_adaptive.py",
+        "tests/pcm/test_threshold_adaptive_study.py",
+        "tests/pcm/test_threshold_pruning.py",
+        "tests/pcm/test_threshold_pruning_study.py",
+        "tests/pcm/test_threshold_cutpoint_study.py",
+        "tests/pcm/test_threshold_pruning_sampler.py",
+        "tests/pcm/test_threshold_pruning_posterior_study.py"
+      ],
+      "passed": 123,
+      "seconds": 34.76
+    },
+    "note": "The final numerical source passed the 123-test suite; the subsequently added ordinary-domain regression passed separately. Nine tests now specifically cover the new fallback.",
+    "passed_total": 124,
+    "subsequent_regression": {
+      "passed": 1,
+      "seconds": 0.2,
+      "test": "tests/pcm/test_threshold_tail_refinement.py::test_resolvable_narrow_domain_is_retained_for_comparison"
+    }
+  },
+  "full_suite": {
+    "previous_failed": 1,
+    "previous_failure": "Pre-existing hash-order-sensitive tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge, reproduced on clean HEAD in the previous milestone.",
+    "previous_passed": 3155,
+    "previous_record": "results-threshold-adaptive-integration.json",
+    "previous_skipped": 6,
+    "rerun": false
+  },
+  "limitations": [
+    "Balanced 16-tip sampling remains incomplete: later proposals reach per-integral/per-chain time limits or max_tail_sd; failed chains retain prefixes and combined summaries remain withheld.",
+    "The 1024-tip asymmetric fixed-threshold case still reaches its 300-second budget.",
+    "Successive-grid and tail checks are numerical diagnostics, not certified total-error bounds.",
+    "Fixed small posterior references do not establish population-level calibration or large-tree readiness.",
+    "Pruning provides conditional ancestral moments, not joint liability draws or their native convergence diagnostics."
+  ],
+  "lint": {
+    "files": [
+      "toytree/pcm/src/traits/_threshold_adaptive.py",
+      "tests/pcm/test_threshold_tail_refinement.py",
+      "validation/pcm_inference/audit_threshold_pruning_posterior.py"
+    ],
+    "ruff_check": true,
+    "ruff_format_check": true,
+    "whitespace_check": true
+  },
+  "notebooks": [
+    {
+      "executed_code_cells": 11,
+      "output_errors": 0,
+      "path": "threshold-pruning.ipynb",
+      "sha256": "25601177456417b2186b32610b2ccbb8e8d89889ca043b22a987230685f6379e"
+    },
+    {
+      "executed_code_cells": 12,
+      "output_errors": 0,
+      "path": "threshold-pruning-posterior.ipynb",
+      "sha256": "e00fca6427bb0676fd8d6a03fb1dd92c345dad0b6e37d09a780294cee56b8681"
+    }
+  ],
+  "posterior_reference_summary": {
+    "fits": 20,
+    "max_tolerance_difference": 1.98973559850657e-10,
+    "median_gap_ess_per_second": {
+      "blocked": 319.9556238128146,
+      "gibbs": 384.4824976496599,
+      "pruning": 9.89556430056988
+    },
+    "passed_fits": 20,
+    "passed_statistics": 320,
+    "passed_tolerance_pairs": 5,
+    "probability_efficiency": {
+      "comparisons": 16,
+      "improved": 1,
+      "max": 1.260625805562439,
+      "min": 0.009039620832360809
+    },
+    "statistics": 320,
+    "tolerance_pairs": 5
+  },
+  "preserved_ordinary_paths": {
+    "byte_identical_rescoring": {
+      "cutpoints": true,
+      "fixed": true,
+      "multi": true,
+      "one": true
+    },
+    "unchanged_fields": [
+      "accepted",
+      "attempts",
+      "log_likelihood",
+      "order",
+      "tail_sd",
+      "grid_points",
+      "kernel_pairs"
+    ],
+    "unchanged_fixed_cases": 50
+  },
+  "provenance": {
+    "environment": {
+      "dtype": "float64",
+      "machine": "x86_64",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "python": "3.12.4",
+      "sampler": "threshold-gibbs-v1",
+      "scipy": "1.14.0",
+      "system": "Linux",
+      "toytree": "3.1.0.dev1"
+    },
+    "hash_kind": "python_ast_without_docstrings",
+    "source_sha256": "3fcf0c69e7a05c6c54628d0c346b059f3e6e01aebc943f68337f3e5e1f001a1c"
+  },
+  "public_default_changed": false,
+  "recorded_utc": "2026-10-02T02:29:34.156894+00:00",
+  "rejected_initial_policy": {
+    "interrupted_tasks_retained_as_missing": true,
+    "partial_report": "results-threshold-tail-refinement-initial.json",
+    "policy": "Expand immediately whenever preliminary tail proxy fails.",
+    "reason": "Discarded cheaply resolved narrow domains, requiring two expensive wide domains; a previously accepted 512-tip asymmetric case reached its 300-second limit.",
+    "source_snapshot": "cache-v1-threshold-adaptive/tail-early-source.py",
+    "summary": {
+      "development": {
+        "accepted": 12,
+        "cases": 12,
+        "exceptions": 0,
+        "exhausted": 0,
+        "max_peak_rss_mib": 151.87890625,
+        "missing": 0,
+        "seconds": 8.890053167473525
+      },
+      "heldout": {
+        "accepted": 7,
+        "cases": 12,
+        "exceptions": 0,
+        "exhausted": 0,
+        "max_peak_rss_mib": 151.87890625,
+        "missing": 5,
+        "seconds": 10.882308901287615
+      },
+      "references": {
+        "accepted": 6,
+        "cases": 6,
+        "exceptions": 0,
+        "exhausted": 0,
+        "max_peak_rss_mib": 151.87890625,
+        "missing": 0,
+        "seconds": 0.1643358333967626
+      },
+      "scaling": {
+        "accepted": 17,
+        "cases": 20,
+        "exceptions": 0,
+        "exhausted": 2,
+        "max_peak_rss_mib": 458.33203125,
+        "missing": 1,
+        "seconds": 1157.6166210384108
+      }
+    }
+  },
+  "remote_execution": false,
+  "saved_proposals": {
+    "all_passed": true,
+    "configurations": 8,
+    "proposals": 2,
+    "report": "results-threshold-tail-refinement-proposals.json"
+  },
+  "scope": "Bounded domain/transition-band fallback after quadrature-order exhaustion with a failed tail check. No public sampler or dependency change.",
+  "status": "complete_private_refinement_milestone_with_remaining_resource_limits",
+  "studies": {
+    "benchmark": {
+      "report": "results-threshold-tail-refinement-benchmark.json",
+      "summary": {
+        "blocked": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 1,
+          "reference_passed": 0,
+          "seconds": 20.29945586528629
+        },
+        "gibbs": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 0,
+          "seconds": 11.488906807266176
+        },
+        "pruning": {
+          "cases": 2,
+          "complete": 1,
+          "converged": 1,
+          "reference_passed": 0,
+          "seconds": 1027.6841873829253
+        }
+      }
+    },
+    "cutpoints": {
+      "report": "results-threshold-tail-refinement-cutpoints.json",
+      "summary": {
+        "exhausted": 0,
+        "grid_changes": 78,
+        "max_acceptance_error": 1.8058288198119499e-10,
+        "max_log_ratio_error": 2.0606449879778665e-10,
+        "max_loglik_error": 2.8393998263709364e-10,
+        "missing": 0,
+        "pairs": 352,
+        "passed_pairs": 352,
+        "passed_points": 363,
+        "points": 363,
+        "seconds": 32.14556106971577
+      }
+    },
+    "fixed": {
+      "report": "results-threshold-tail-refinement-fixed.json",
+      "summary": {
+        "development": {
+          "accepted": 12,
+          "cases": 12,
+          "exceptions": 0,
+          "exhausted": 0,
+          "max_peak_rss_mib": 151.515625,
+          "missing": 0,
+          "seconds": 8.783608322497457
+        },
+        "heldout": {
+          "accepted": 12,
+          "cases": 12,
+          "exceptions": 0,
+          "exhausted": 0,
+          "max_peak_rss_mib": 227.23828125,
+          "missing": 0,
+          "seconds": 135.5000569098629
+        },
+        "references": {
+          "accepted": 6,
+          "cases": 6,
+          "exceptions": 0,
+          "exhausted": 0,
+          "max_peak_rss_mib": 151.515625,
+          "missing": 0,
+          "seconds": 0.12254238175228238
+        },
+        "scaling": {
+          "accepted": 19,
+          "cases": 20,
+          "exceptions": 0,
+          "exhausted": 1,
+          "max_peak_rss_mib": 1074.80859375,
+          "missing": 0,
+          "seconds": 970.3568591559306
+        }
+      }
+    },
+    "multi": {
+      "report": "results-threshold-tail-refinement-multi.json",
+      "summary": {
+        "blocked": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 2,
+          "seconds": 38.57052230415866
+        },
+        "gibbs": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 2,
+          "seconds": 24.387253215536475
+        },
+        "pruning": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 2,
+          "seconds": 312.101665886119
+        },
+        "pruning_tight": {
+          "cases": 2,
+          "complete": 2,
+          "converged": 2,
+          "reference_passed": 2,
+          "seconds": 399.668901653029
+        }
+      }
+    },
+    "one": {
+      "report": "results-threshold-tail-refinement-one.json",
+      "summary": {
+        "blocked": {
+          "cases": 3,
+          "complete": 3,
+          "converged": 3,
+          "reference_passed": 3,
+          "seconds": 56.19163402961567
+        },
+        "gibbs": {
+          "cases": 3,
+          "complete": 3,
+          "converged": 3,
+          "reference_passed": 3,
+          "seconds": 26.443470283877105
+        },
+        "pruning": {
+          "cases": 3,
+          "complete": 3,
+          "converged": 3,
+          "reference_passed": 3,
+          "seconds": 454.61229058075696
+        },
+        "pruning_tight": {
+          "cases": 3,
+          "complete": 3,
+          "converged": 3,
+          "reference_passed": 3,
+          "seconds": 558.4045551302843
+        }
+      }
+    },
+    "star-audit": {
+      "report": "results-threshold-tail-refinement-star-audit.json",
+      "summary": {
+        "cases": 13,
+        "passed": 13
+      }
+    }
+  },
+  "visual_inspection": [
+    "Observed 16-tip tree with ordered-state colors and legend",
+    "Ancestral category pie and filled-state legend",
+    "Observed star for moving-cutpoint example"
+  ]
+}

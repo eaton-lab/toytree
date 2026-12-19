@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "woodmouse",
+    "audit": false,
+    "median": 1.430999520001933,
+    "score": -1758.4805100422302,
+    "proposals": 72,
+    "refits": 6,
+    "stop": "coordinate_stall"
+  },
+  {
+    "dataset": "woodmouse",
+    "audit": true,
+    "median": 1.4752059410093352,
+    "score": -1758.4805100422302,
+    "proposals": 72,
+    "refits": 30,
+    "stop": "max_refits"
+  },
+  {
+    "dataset": "woodmouse",
+    "tool": "phangorn",
+    "median": 0.0410000000000001,
+    "score": -1758.48054417472
+  },
+  {
+    "dataset": "laurasiatherian",
+    "audit": false,
+    "median": 5.933308309002314,
+    "score": -26738.72649408948,
+    "proposals": 272,
+    "refits": 11,
+    "stop": "coordinate_stall"
+  },
+  {
+    "dataset": "laurasiatherian",
+    "audit": true,
+    "median": 9.848629788961262,
+    "score": -26738.72649408948,
+    "proposals": 272,
+    "refits": 79,
+    "stop": "coordinate_stall"
+  },
+  {
+    "dataset": "laurasiatherian",
+    "tool": "phangorn",
+    "median": 0.249,
+    "score": -26738.7266238642
+  }
+]

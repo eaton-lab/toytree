@@ -1,0 +1,46 @@
+{
+  "changes": [
+    "Hidden CTMC compound-state descriptions use notes.compound_states as ordered JSON-compatible lists.",
+    "Threshold MCSE component labels use notes.component_labels as an ordered JSON-compatible list.",
+    "Removed CLI-only metadata conversions; public Python and CLI use the same producer metadata.",
+    "Added 16 exact repeated Newick/NEXUS round-trip cases using public tree/mtree parsers.",
+    "Frozen threshold tests retain exact equality and report reference/current dependency versions on failure."
+  ],
+  "reference_environment": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0"
+  },
+  "base_environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.15.1"
+  },
+  "reference_suite": {
+    "passed": 1238,
+    "skipped": 1,
+    "failed": 0,
+    "seconds": 105.08,
+    "scope": "CLI, I/O, feature metadata, and affected PCM reconstruction suites",
+    "skip": "opt-in binary transport performance test"
+  },
+  "base_metadata_io_cli_suite": {
+    "passed": 419,
+    "skipped": 1,
+    "failed": 0,
+    "seconds": 12.48,
+    "skip": "cairosvg not installed"
+  },
+  "base_checkpoint_resume_suite": {
+    "passed": 37,
+    "deselected": 2,
+    "failed": 0,
+    "seconds": 14.13,
+    "deselection": "Frozen reference-environment draws; both pass exactly in the reference suite."
+  },
+  "fixture_sha256_before_and_after": "e6241ca283bd7a7d594713c92e34bb3ac15063d365dbd940a78194a59a5f073e",
+  "sampler_math_changed": false,
+  "fixture_values_changed": false,
+  "exact_assertions_relaxed": false,
+  "documentation_build": "No issues found"
+}

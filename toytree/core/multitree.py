@@ -4,10 +4,13 @@
 
 from __future__ import annotations
 
+import re
 import sys
-from collections.abc import Iterator, Sequence
+from collections import Counter
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from copy import deepcopy
-from numbers import Integral
+from math import isfinite
+from numbers import Integral, Real
 from typing import TYPE_CHECKING, TypeVar
 
 from toytree.utils import ToytreeError
@@ -32,11 +35,54 @@ def _warn_deprecated_kwargs(name: str, kwargs: dict) -> None:
         )
 
 
+def _validate_members(treelist):
+    """Catch malformed members, including edits through the public list."""
+    from toytree.core.tree import ToyTree
+
+    for idx, tree in enumerate(treelist):
+        if not isinstance(tree, ToyTree):
+            raise ToytreeError(f"MultiTree member at index {idx} must be a ToyTree.")
+
+
+def _boolean(value, name):
+    """Validate scientific switches without truthiness coercion."""
+    from numpy import bool_
+
+    if not isinstance(value, (bool, bool_)):
+        raise ToytreeError(f"{name} must be a Boolean.")
+
+
+def _tolerance(value, name):
+    """Require finite nonnegative scalar tolerances."""
+    from numpy import bool_
+
+    if isinstance(value, (bool, bool_)) or not isinstance(value, Real):
+        raise ToytreeError(f"{name} must be a finite nonnegative number.")
+    try:
+        valid = isfinite(value) and value >= 0
+    except OverflowError:
+        valid = False
+    if not valid:
+        raise ToytreeError(f"{name} must be a finite nonnegative number.")
+
+
+def _validate_topology_labels(treelist):
+    """Topology identifiers require unambiguous taxon identities."""
+    _validate_members(treelist)
+    for idx, tree in enumerate(treelist):
+        labels = tree.get_tip_labels()
+        if any(not isinstance(i, str) or not i.strip() for i in labels):
+            raise ToytreeError(f"Tree {idx} topology requires nonempty tip names.")
+        if len(set(labels)) != len(labels):
+            raise ToytreeError(f"Tree {idx} topology requires unique tip names.")
+
+
 def _require_non_empty_treelist(
     treelist: Sequence[ToyTree],
     action: str,
 ) -> None:
     """Raise a clear error if a method requires at least one tree."""
+    _validate_members(treelist)
     if not treelist:
         raise ToytreeError(f"Cannot {action} on an empty MultiTree.")
 
@@ -46,6 +92,7 @@ def _normalize_tree_indices(
     ntrees: int,
     *,
     caller: str,
+    allow_empty: bool = False,
 ) -> list[int]:
     """Return validated tree indices for selection-based methods."""
     if idxs is None:
@@ -63,7 +110,7 @@ def _normalize_tree_indices(
                 f"{caller} idxs must be an int or an iterable of ints."
             ) from exc
 
-    if not raw_indices:
+    if not raw_indices and not allow_empty:
         raise ToytreeError(f"{caller} requires at least one selected tree.")
 
     indices = []
@@ -83,14 +130,18 @@ def _normalize_tree_indices(
 class MultiTree:
     """Represent an ordered collection of trees.
 
-    MultiTree objects store one or more ToyTree instances and expose
+    MultiTree objects store zero or more ToyTree instances and expose
     convenience methods for collection-level drawing, rooting, writing,
     and consensus inference.
 
     Notes
     -----
-    Use :func:`toytree.mtree` to parse supported multitree inputs into a
-    MultiTree instance.
+    The constructor copies the outer iterable but shares its ToyTree members.
+    Use :func:`toytree.mtree` to parse input or independently copy supplied trees.
+    Indexing, iteration, slices, and topology representatives share stored trees.
+    ``copy()`` deeply copies members and metadata, preserving repeated references
+    within the copy. The public ``treelist`` remains editable; processing methods
+    reject invalid members inserted later.
 
     Examples
     --------
@@ -99,9 +150,22 @@ class MultiTree:
     >>> mtree.draw()
     """
 
-    def __init__(self, treelist: list[ToyTree]):
-        self.treelist: list[ToyTree] = treelist
-        """Trees stored in the order they were provided."""
+    def __init__(self, treelist: Iterable[ToyTree]):
+        from toytree.core.tree import ToyTree
+
+        if isinstance(treelist, (str, bytes, Mapping, set, frozenset, ToyTree)):
+            raise ToytreeError(
+                "MultiTree requires an ordered iterable of ToyTree objects."
+            )
+        try:
+            members = list(treelist)
+        except TypeError as exc:
+            raise ToytreeError(
+                "MultiTree requires an ordered iterable of ToyTree objects."
+            ) from exc
+        _validate_members(members)
+        self.treelist: list[ToyTree] = members
+        """Owned list of shared trees, stored in the order provided."""
         self._draw_fixed_order_cache: dict[tuple, list[str]] = {}
         """Cached inferred tip orders used by repeated ``draw()`` calls."""
 
@@ -139,13 +203,13 @@ class MultiTree:
         return len(self.treelist)
 
     def all_tree_tip_labels_same(self) -> bool:
-        """Return True if every tree shares the same tip-label set.
+        """Return True if every tree shares the same tip-label multiset.
 
         Returns
         -------
         bool
             True if all trees contain the same tip labels, regardless of
-            order.
+            order, but including the number of occurrences of each label.
 
         Raises
         ------
@@ -153,11 +217,16 @@ class MultiTree:
             If the MultiTree is empty.
         """
         _require_non_empty_treelist(self.treelist, "compare tip labels")
-        first = set(self.treelist[0].get_tip_labels())
-        return all(set(tree.get_tip_labels()) == first for tree in self.treelist[1:])
+        first = Counter(self.treelist[0].get_tip_labels())
+        return all(
+            Counter(tree.get_tip_labels()) == first for tree in self.treelist[1:]
+        )
 
     def all_tree_topologies_same(self, include_root: bool = False) -> bool:
         """Return True if every tree has the same topology.
+
+        Each tree must have unique, nonempty tip names. Different valid tip
+        sets compare as different topologies; tips are not intersected.
 
         Parameters
         ----------
@@ -174,9 +243,12 @@ class MultiTree:
         Raises
         ------
         ToytreeError
-            If the MultiTree is empty.
+            If the MultiTree is empty, labels are ambiguous, or include_root
+            is not a Boolean.
         """
+        _boolean(include_root, "include_root")
         _require_non_empty_treelist(self.treelist, "compare topologies")
+        _validate_topology_labels(self.treelist)
         first = self.treelist[0].get_topology_id(include_root=include_root)
         return all(
             tree.get_topology_id(include_root=include_root) == first
@@ -189,9 +261,10 @@ class MultiTree:
         Parameters
         ----------
         rtol : float, default=1e-5
-            Relative tolerance forwarded to :func:`numpy.allclose`.
+            Finite nonnegative relative tolerance. It has no effect against
+            the zero reference; use atol to control alignment tolerance.
         atol : float, default=1e-5
-            Absolute tolerance forwarded to :func:`numpy.allclose`.
+            Finite nonnegative absolute tolerance in branch-length units.
 
         Returns
         -------
@@ -206,8 +279,10 @@ class MultiTree:
         """
         import numpy as np
 
+        _tolerance(rtol, "rtol")
+        _tolerance(atol, "atol")
         _require_non_empty_treelist(self.treelist, "check tip alignment")
-        heights = [node.height for tree in self.treelist for node in tree]
+        heights = [node.height for tree in self.treelist for node in tree[: tree.ntips]]
         return bool(np.allclose(heights, 0.0, rtol=rtol, atol=atol))
 
     def get_unique_topologies(
@@ -225,9 +300,12 @@ class MultiTree:
         Returns
         -------
         list[tuple[ToyTree, int]]
-            Representative tree and occurrence count for each unique
-            topology, sorted from most to least frequent. An empty
-            MultiTree returns an empty list.
+            Reference to the first representative tree and occurrence count,
+            sorted from most to least frequent. Ties retain first-occurrence
+            order. Editing a representative edits the collection member; use
+            its copy() method for independence. An empty collection returns [].
+            Tip names must be unique and nonempty; differing tip sets form
+            distinct groups.
 
         Examples
         --------
@@ -236,6 +314,8 @@ class MultiTree:
         ... )
         >>> mtree.get_unique_topologies()
         """
+        _boolean(include_root, "include_root")
+        _validate_topology_labels(self.treelist)
         trees_dict: dict[object, tuple[ToyTree, int]] = {}
         for tree in self.treelist:
             hashed = tree.get_topology_id(include_root=include_root)
@@ -247,19 +327,27 @@ class MultiTree:
         return sorted(trees_dict.values(), key=lambda item: item[1], reverse=True)
 
     def copy(self) -> MultiTree:
-        """Return a deep copy of the MultiTree."""
+        """Return a deep copy, retaining repeated-member aliases within the copy.
+
+        Members and mutable metadata are independent of the source collection.
+        """
+        _validate_members(self.treelist)
         return deepcopy(self)
 
     def write(
         self,
         path: str | None = None,
-        dist_formatter: str | None = "%.12g",
+        dist_formatter: str | None = "auto",
         internal_labels: str | None = "support",
-        internal_labels_formatter: str | None = "%.12g",
+        internal_labels_formatter: str | None = "auto",
         features: Sequence[str] | None = None,
         features_prefix: str = "&",
         features_delim: str = ",",
         features_assignment: str = "=",
+        features_pack: str | None = "|",
+        features_formatter: str | None = "auto",
+        include_metadata: bool = False,
+        nexus: bool = False,
         **kwargs,
     ) -> str | None:
         """Return serialized tree text or write it to a file.
@@ -269,13 +357,13 @@ class MultiTree:
         path : str or None, default=None
             Filepath to write the combined tree text. If None, the text is
             returned instead of written.
-        dist_formatter : str or None, default="%.12g"
+        dist_formatter : str or None, default="auto"
             Format string for edge lengths. Set to None to suppress edge
             lengths in the serialized output.
         internal_labels : str or None, default="support"
             Node feature to write as internal labels. Set to None to
             suppress internal node labels.
-        internal_labels_formatter : str or None, default="%.12g"
+        internal_labels_formatter : str or None, default="auto"
             Format string applied to internal label values before writing.
         features : Sequence[str] or None, default=None
             Additional node features to write inside comment blocks.
@@ -285,6 +373,15 @@ class MultiTree:
             Delimiter used between serialized feature assignments.
         features_assignment : str, default="="
             Separator used between serialized feature keys and values.
+        features_pack : str or None, default="|"
+            Separator for ordinary packed feature values.
+        features_formatter : str or None, default="auto"
+            Numeric feature formatting. Auto preserves floats exactly.
+        include_metadata : bool, default=False
+            Preserve each tree's serialized feature schema in a versioned
+            root comment. Notes must contain JSON-compatible values.
+        nexus : bool, default=False
+            Wrap all records in one NEXUS trees block.
         **kwargs : dict
             Deprecated extra arguments accepted for backward compatibility.
             Any provided values are ignored with a warning to ``stderr``.
@@ -295,6 +392,7 @@ class MultiTree:
             Newline-joined serialized tree text if ``path`` is None.
             Otherwise writes to ``path`` and returns None.
         """
+        _validate_members(self.treelist)
         _warn_deprecated_kwargs("write", kwargs)
         newicks = [
             tree.write(
@@ -306,10 +404,22 @@ class MultiTree:
                 features_prefix=features_prefix,
                 features_delim=features_delim,
                 features_assignment=features_assignment,
+                features_pack=features_pack,
+                features_formatter=features_formatter,
+                include_metadata=include_metadata,
             )
             for tree in self.treelist
         ]
         text = "\n".join(newicks)
+        if nexus:
+            text = (
+                "#NEXUS\nbegin trees;\n"
+                + "\n".join(
+                    f"tree t{idx} = {newick}" for idx, newick in enumerate(newicks)
+                )
+                + "\nend;"
+            )
+
         if path is None:
             return text
         with open(path, "w", encoding="utf-8") as out:
@@ -350,31 +460,35 @@ class MultiTree:
     def get_consensus_features(
         self,
         tree: ToyTree,
-        features: list[str] | None = None,
-        edge_features: list[str] | None = None,
+        features: list[str] | str | None = None,
+        edge_features: list[str] | str | None = None,
         ultrametric: bool = False,
-        conditional: bool = True,
+        conditional: bool = False,
     ) -> ToyTree:
         """Map summary feature data from the collection onto one tree.
 
         The supplied tree is typically a consensus tree, but any tree
-        sharing relevant bipartitions can be used.
+        sharing the same unique tip labels can be used. Without requested
+        features, map support alone. See ``toytree.infer.consensus_features``
+        for metadata validation and reserved summary output names.
 
         Parameters
         ----------
         tree : ToyTree
             Tree that will receive the summarized feature annotations.
-        features : list[str] or None, default=None
-            Node features to summarize across matching bipartitions.
-        edge_features : list[str] or None, default=None
+        features : list[str] or str or None, default=None
+            Node features to summarize; declared edge ownership is routed
+            automatically, as in the module-level function.
+        edge_features : list[str] or str or None, default=None
             Edge features to summarize across matching bipartitions.
         ultrametric : bool, default=False
-            If True, treat the input trees as rooted ultrametric trees
-            when summarizing edge-related values.
-        conditional : bool, default=True
-            If True, summarize values only over trees containing the
-            matching bipartition. If False, include all trees where the
-            feature is defined.
+            Require a rooted target and rooted ultrametric sources; add height
+            summaries by rooted clade without replacing target ages.
+        conditional : bool, default=False
+            In unrooted mapping, require matching local tip attachment for
+            terminal edge-feature samples. Internal edges always require a
+            matching split. Has no extra effect in rooted mapping. Both this
+            wrapper and the module-level function default to False.
 
         Returns
         -------
@@ -413,8 +527,9 @@ class MultiTree:
         Parameters
         ----------
         *query : str, int, or Node
-            One or more node selectors forwarded to
-            :meth:`toytree.ToyTree.root`.
+            Names, regex queries, and indices resolve independently on each
+            original tree. Indices do not imply biological correspondence.
+            A Node must belong to every distinct member; otherwise use names.
         root_dist : float or None, default=None
             Distance above the selected edge at which to place the new
             root. If None, each tree roots at the midpoint.
@@ -423,7 +538,9 @@ class MultiTree:
             during rerooting.
         inplace : bool, default=False
             If True, modify this MultiTree in place and return it.
-            Otherwise return a rooted deep copy.
+            Otherwise return a rooted deep copy. All members are prepared before
+            any original changes. Successful edits preserve ToyTree identities
+            but replace Nodes; refresh previously held Node references.
 
         Returns
         -------
@@ -436,15 +553,13 @@ class MultiTree:
             Propagated if any tree cannot be rooted on the requested
             selection.
         """
-        mtree = self if inplace else self.copy()
-        for tree in mtree:
-            tree.root(
-                *query,
-                root_dist=root_dist,
-                edge_features=edge_features,
-                inplace=True,
-            )
-        return mtree
+        return self._edit_collection(
+            "root",
+            query,
+            inplace=inplace,
+            root_dist=root_dist,
+            edge_features=edge_features,
+        )
 
     def unroot(self, inplace: bool = False) -> MultiTree:
         """Return a collection with every tree unrooted.
@@ -453,17 +568,91 @@ class MultiTree:
         ----------
         inplace : bool, default=False
             If True, modify this MultiTree in place and return it.
-            Otherwise return an unrooted deep copy.
+            Otherwise return an unrooted deep copy. Failure leaves every member
+            unchanged. Successful edits retain ToyTree identities, replace Nodes,
+            and invalidate inferred drawing-order caches. Repeated tree references
+            are edited once. Empty collections return unchanged after validation.
 
         Returns
         -------
         MultiTree
             Unrooted collection.
         """
-        mtree = self if inplace else self.copy()
-        for tree in mtree:
-            tree.unroot(inplace=True)
-        return mtree
+        return self._edit_collection("unroot", (), inplace=inplace)
+
+    def _edit_collection(self, method, query, *, inplace, **kwargs):
+        """Prepare every distinct member and all commit state before publication."""
+        from toytree.core.node import Node
+        from toytree.data._src.metadata import restore_metadata
+        from toytree.mod._src._rooting_validation import edge_features
+        from toytree.mod._src._validation import finite_nonnegative, prepare_tree_state
+
+        _boolean(inplace, "inplace")
+        _validate_members(self.treelist)
+        originals = list({id(tree): tree for tree in self.treelist}.values())
+        if method == "root":
+            if kwargs["root_dist"] is not None:
+                kwargs["root_dist"] = finite_nonnegative(
+                    kwargs["root_dist"], "root_dist"
+                )
+            entered = kwargs["edge_features"]
+            if entered is not None:
+                # Materialize once so every member receives the same features.
+                try:
+                    entered = [entered] if isinstance(entered, str) else list(entered)
+                except TypeError as exc:
+                    raise ToytreeError(
+                        "edge_features must contain feature names."
+                    ) from exc
+                kwargs["edge_features"] = entered
+                if not originals:
+                    edge_features(None, entered)
+            for item in query:
+                if not isinstance(item, (str, Integral, Node)) or isinstance(
+                    item, bool
+                ):
+                    raise ToytreeError(
+                        "Root selectors must be names, integer indices, or owned Nodes."
+                    )
+                if isinstance(item, str) and item.startswith("~"):
+                    try:
+                        re.compile(item[1:])
+                    except re.error as exc:
+                        raise ToytreeError(
+                            f"Invalid root selector {item!r}: {exc}"
+                        ) from exc
+                if isinstance(item, Node) and (
+                    not originals
+                    or any(not any(item is n for n in tree) for tree in originals)
+                ):
+                    raise ToytreeError(
+                        "Node selectors must belong to every distinct member; "
+                        "use names to select corresponding nodes across trees."
+                    )
+            for tree in originals:
+                edge_features(tree, entered)
+                if query:
+                    tree.get_nodes(*query)
+        work = self.copy()
+        pairs = {
+            id(original): (original, result)
+            for original, result in zip(self.treelist, work.treelist)
+        }.values()
+        states = []
+        for original, result in pairs:
+            selected = tuple(result[i.idx] if isinstance(i, Node) else i for i in query)
+            getattr(result, method)(*selected, inplace=True, **kwargs)
+            # Public rooting methods have already refreshed and checked geometry.
+            restore_metadata(result, result.feature_metadata)
+            states.append((original, prepare_tree_state(result)))
+        work._draw_fixed_order_cache.clear()
+        if not inplace:
+            return work
+        # All fallible work is complete. Keep member identities and list aliases.
+        for original, state in states:
+            original.__dict__.update(state)
+        self._draw_fixed_order_cache.clear()
+        return self
 
     def draw(
         self,
@@ -487,8 +676,9 @@ class MultiTree:
             If True, linear layouts share the same rendered tree-depth span.
             Visible scale bars remain controlled by ``scale_bar``.
         idxs : int or Sequence[int] or None
-            Optional tree indices to draw. If more indices are supplied than
-            grid cells, extra indices are ignored. ``idxs=[]`` returns a
+            Optional integer tree indices; negative and repeated indices retain
+            their requested order. All indices are validated before truncation
+            to available grid cells. ``idxs=[]`` returns a
             blank grid with no rendered marks.
         width : float or int or None
             Canvas width in px. Must be > 0 when provided. If omitted,
@@ -530,7 +720,10 @@ class MultiTree:
             Raised if drawing inputs are invalid or if ``shared_axes=True``
             is requested on a non-linear layout.
         """
-        from toytree.drawing.src.draw_multitree import draw_multitree
+        from toytree.drawing.src.draw.draw_multitree import draw_multitree
+
+        _validate_members(self.treelist)
+        _boolean(shared_axes, "shared_axes")
 
         return draw_multitree(
             mtree=self,
@@ -569,7 +762,8 @@ class MultiTree:
         jitter : float, default=0.0
             Random baseline jitter forwarded to the cloud-tree renderer.
         idxs : int, Sequence[int], or None, default=None
-            Optional tree indices to render. Negative indices are allowed.
+            Integer tree indices to render, in requested order; negative and
+            repeated indices are allowed.
             Unlike ``MultiTree.draw()``, an empty selection is invalid.
         interior_algorithm : int, default=1
             Interior-node positioning algorithm forwarded to each tree draw.
@@ -592,8 +786,8 @@ class MultiTree:
         ToytreeError
             If the MultiTree is empty or if ``idxs`` is invalid.
         """
-        from toytree.drawing.src.draw_cloudtree import draw_cloudtree
-        from toytree.drawing.src.setup_canvas import get_canvas_and_axes
+        from toytree.drawing.src.axes.setup_canvas import get_canvas_and_axes
+        from toytree.drawing.src.draw.draw_cloudtree import draw_cloudtree
 
         _require_non_empty_treelist(self.treelist, "draw a cloud tree")
         indices = _normalize_tree_indices(
@@ -622,10 +816,8 @@ class MultiTree:
             axes.add_mark(mark)
 
         if draw_kwargs.get("scale_bar", False):
-            from toytree.annotate.src.add_scale_bar import (
-                _add_axes_scale_bar_impl,
-                _normalize_draw_scale_factor,
-            )
+            from toytree.annotate.src.add_scale_bar import _add_axes_scale_bar_impl
+            from toytree.drawing.src.axes.scale_bar import _normalize_draw_scale_factor
 
             tallest_idx = max(
                 range(len(selected)),
@@ -661,7 +853,7 @@ class MultiTree:
         ------
         ToytreeError
             If the MultiTree is empty or the trees do not share the same
-            set of tip labels.
+            multiset of tip labels.
         """
         _require_non_empty_treelist(self.treelist, "get tip labels")
         if not self.all_tree_tip_labels_same():

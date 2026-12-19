@@ -1,0 +1,571 @@
+{
+  "documentation": {
+    "browser": [
+      {
+        "details": [],
+        "documentWidth": 1350,
+        "figures": 5,
+        "headings": [
+          "Attraction acts on liability",
+          "Simulate and visualize an ordered trait",
+          "Choose the root and the identified scale",
+          "Fit attraction, optimum, and cutpoints",
+          "Reconstruct ancestors from the same fit",
+          "A smaller example: fix a known attraction strength",
+          "Can the fitted OU model reproduce the observed categories?",
+          "A smaller example: move optima and liabilities together",
+          "A smaller example: examine the alpha prior",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 6,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold-ou",
+        "tables": 8,
+        "width": 1365
+      },
+      {
+        "details": [],
+        "documentWidth": 685,
+        "figures": 5,
+        "headings": [
+          "Attraction acts on liability",
+          "Simulate and visualize an ordered trait",
+          "Choose the root and the identified scale",
+          "Fit attraction, optimum, and cutpoints",
+          "Reconstruct ancestors from the same fit",
+          "A smaller example: fix a known attraction strength",
+          "Can the fitted OU model reproduce the observed categories?",
+          "A smaller example: move optima and liabilities together",
+          "A smaller example: examine the alpha prior",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 6,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold-ou",
+        "tables": 8,
+        "width": 700
+      },
+      {
+        "details": [],
+        "documentWidth": 375,
+        "figures": 5,
+        "headings": [
+          "Attraction acts on liability",
+          "Simulate and visualize an ordered trait",
+          "Choose the root and the identified scale",
+          "Fit attraction, optimum, and cutpoints",
+          "Reconstruct ancestors from the same fit",
+          "A smaller example: fix a known attraction strength",
+          "Can the fitted OU model reproduce the observed categories?",
+          "A smaller example: move optima and liabilities together",
+          "A smaller example: examine the alpha prior",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 6,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold-ou",
+        "tables": 8,
+        "width": 390
+      },
+      {
+        "details": [],
+        "documentWidth": 1350,
+        "figures": 4,
+        "headings": [
+          "A regime belongs to an incoming edge",
+          "Fit separate optima with shared attraction",
+          "Reuse the fit for ancestral reconstruction",
+          "A smaller example: fix one optimum",
+          "Posterior prediction with a fixed regime history",
+          "Compare with an environment confined to one clade",
+          "When does the regime design provide information?",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 0,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold-regime",
+        "tables": 3,
+        "width": 1365
+      },
+      {
+        "details": [],
+        "documentWidth": 685,
+        "figures": 4,
+        "headings": [
+          "A regime belongs to an incoming edge",
+          "Fit separate optima with shared attraction",
+          "Reuse the fit for ancestral reconstruction",
+          "A smaller example: fix one optimum",
+          "Posterior prediction with a fixed regime history",
+          "Compare with an environment confined to one clade",
+          "When does the regime design provide information?",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 0,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold-regime",
+        "tables": 3,
+        "width": 700
+      },
+      {
+        "details": [],
+        "documentWidth": 375,
+        "figures": 4,
+        "headings": [
+          "A regime belongs to an incoming edge",
+          "Fit separate optima with shared attraction",
+          "Reuse the fit for ancestral reconstruction",
+          "A smaller example: fix one optimum",
+          "Posterior prediction with a fixed regime history",
+          "Compare with an environment confined to one clade",
+          "When does the regime design provide information?",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 0,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold-regime",
+        "tables": 3,
+        "width": 390
+      },
+      {
+        "details": [
+          {
+            "code": 0,
+            "figures": 0,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "Technical detail: probability-mean checks"
+          }
+        ],
+        "documentWidth": 1350,
+        "figures": 7,
+        "headings": [
+          "Why fit a threshold model?",
+          "Example: Simulate a discrete trait and liability",
+          "The model",
+          "Fit a threshold model",
+          "Interpreting Results",
+          "Ancestral State Reconstruction",
+          "Fixed cut thresholds",
+          "Examine prior sensitivity",
+          "Simulate new data from posterior draws",
+          "Try joint moves when liabilities and cuts mix slowly",
+          "Longer runs, parallel chains, and persistent storage",
+          "Continue until checks pass or a sampling budget is reached",
+          "Validation and practical scope",
+          "References"
+        ],
+        "mathCount": 28,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold",
+        "tables": 13,
+        "width": 1365
+      },
+      {
+        "details": [
+          {
+            "code": 0,
+            "figures": 0,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "Technical detail: probability-mean checks"
+          }
+        ],
+        "documentWidth": 685,
+        "figures": 7,
+        "headings": [
+          "Why fit a threshold model?",
+          "Example: Simulate a discrete trait and liability",
+          "The model",
+          "Fit a threshold model",
+          "Interpreting Results",
+          "Ancestral State Reconstruction",
+          "Fixed cut thresholds",
+          "Examine prior sensitivity",
+          "Simulate new data from posterior draws",
+          "Try joint moves when liabilities and cuts mix slowly",
+          "Longer runs, parallel chains, and persistent storage",
+          "Continue until checks pass or a sampling budget is reached",
+          "Validation and practical scope",
+          "References"
+        ],
+        "mathCount": 28,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold",
+        "tables": 13,
+        "width": 700
+      },
+      {
+        "details": [
+          {
+            "code": 0,
+            "figures": 0,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "Technical detail: probability-mean checks"
+          }
+        ],
+        "documentWidth": 375,
+        "figures": 7,
+        "headings": [
+          "Why fit a threshold model?",
+          "Example: Simulate a discrete trait and liability",
+          "The model",
+          "Fit a threshold model",
+          "Interpreting Results",
+          "Ancestral State Reconstruction",
+          "Fixed cut thresholds",
+          "Examine prior sensitivity",
+          "Simulate new data from posterior draws",
+          "Try joint moves when liabilities and cuts mix slowly",
+          "Longer runs, parallel chains, and persistent storage",
+          "Continue until checks pass or a sampling budget is reached",
+          "Validation and practical scope",
+          "References"
+        ],
+        "mathCount": 28,
+        "mathErrors": 0,
+        "page": "pcm-fit-discrete-threshold",
+        "tables": 13,
+        "width": 390
+      },
+      {
+        "details": [
+          {
+            "code": 2,
+            "figures": 1,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "Set up the fitted example used on this page"
+          },
+          {
+            "code": 0,
+            "figures": 0,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "API and numerical reference details"
+          }
+        ],
+        "documentWidth": 1350,
+        "figures": 3,
+        "headings": [
+          "Example: reconstruct expression in ancestors",
+          "Ask about a particular ancestor",
+          "Interpret the underlying liability",
+          "How precisely is a category probability estimated?",
+          "Apply the reconstruction to your evolutionary question",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 0,
+        "mathErrors": 0,
+        "page": "pcm-asr-discrete-threshold",
+        "tables": 2,
+        "width": 1365
+      },
+      {
+        "details": [
+          {
+            "code": 2,
+            "figures": 1,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "Set up the fitted example used on this page"
+          },
+          {
+            "code": 0,
+            "figures": 0,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "API and numerical reference details"
+          }
+        ],
+        "documentWidth": 685,
+        "figures": 3,
+        "headings": [
+          "Example: reconstruct expression in ancestors",
+          "Ask about a particular ancestor",
+          "Interpret the underlying liability",
+          "How precisely is a category probability estimated?",
+          "Apply the reconstruction to your evolutionary question",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 0,
+        "mathErrors": 0,
+        "page": "pcm-asr-discrete-threshold",
+        "tables": 2,
+        "width": 700
+      },
+      {
+        "details": [
+          {
+            "code": 2,
+            "figures": 1,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "Set up the fitted example used on this page"
+          },
+          {
+            "code": 0,
+            "figures": 0,
+            "open": false,
+            "paragraphs": 1,
+            "rawFence": false,
+            "summary": "API and numerical reference details"
+          }
+        ],
+        "documentWidth": 375,
+        "figures": 3,
+        "headings": [
+          "Example: reconstruct expression in ancestors",
+          "Ask about a particular ancestor",
+          "Interpret the underlying liability",
+          "How precisely is a category probability estimated?",
+          "Apply the reconstruction to your evolutionary question",
+          "Validation",
+          "References"
+        ],
+        "mathCount": 0,
+        "mathErrors": 0,
+        "page": "pcm-asr-discrete-threshold",
+        "tables": 2,
+        "width": 390
+      }
+    ],
+    "build": "Zensical isolated build succeeded",
+    "links": {
+      "checked": 864,
+      "errors": []
+    },
+    "new_predictive_figure": "Visually inspected: observed clustering outside the displayed predictive interval is retained and explained",
+    "notebooks": {
+      "pcm-asr-discrete-threshold": {
+        "executed_cells": 0,
+        "execution_seconds": null,
+        "remaining_outputs": "Unchanged verified outputs reused",
+        "sha256": "b3637cbb4ac964056505e348f2e4af24fad4dfceaa3d6cf29e1cb88c1235cfaa"
+      },
+      "pcm-fit-discrete-threshold": {
+        "executed_cells": 28,
+        "execution_seconds": 830.1,
+        "remaining_outputs": "Unchanged verified outputs reused",
+        "sha256": "8e6f533f1ab4412dbe30cdc6028f1fffd8bc79eb49d16f3ecaacfeb4ff3488fa"
+      },
+      "pcm-fit-discrete-threshold-ou": {
+        "executed_cells": 13,
+        "execution_seconds": 449.4,
+        "remaining_outputs": "Unchanged verified outputs reused",
+        "sha256": "bd93fd8f7be4c168c7e96de0ea5a6358b10489144b2b2ed7c962b547233367d3"
+      },
+      "pcm-fit-discrete-threshold-regime": {
+        "executed_cells": 10,
+        "execution_seconds": 626.3,
+        "remaining_outputs": "Unchanged verified outputs reused",
+        "sha256": "73cdb77db750017035dfec37b247ddea79705d8c5783e892ddd6cf57275aff31"
+      }
+    }
+  },
+  "earlier_paired_draw_identity": [
+    {
+      "current_flags": 0,
+      "dataset": "single-008",
+      "draws_identical": true,
+      "previous_flags": 2,
+      "regime_summary_order": [
+        "optimum['global']"
+      ]
+    },
+    {
+      "current_flags": 0,
+      "dataset": "single-009",
+      "draws_identical": true,
+      "previous_flags": 1,
+      "regime_summary_order": [
+        "optimum['global']"
+      ]
+    },
+    {
+      "current_flags": 0,
+      "dataset": "single-010",
+      "draws_identical": true,
+      "previous_flags": 4,
+      "regime_summary_order": [
+        "optimum['global']"
+      ]
+    },
+    {
+      "current_flags": 0,
+      "dataset": "single-011",
+      "draws_identical": true,
+      "previous_flags": 4,
+      "regime_summary_order": [
+        "optimum['global']"
+      ]
+    },
+    {
+      "current_flags": 0,
+      "dataset": "regime-010",
+      "draws_identical": true,
+      "previous_flags": 4,
+      "regime_summary_order": [
+        "optimum['B']",
+        "optimum['A']"
+      ]
+    },
+    {
+      "current_flags": 0,
+      "dataset": "regime-011",
+      "draws_identical": true,
+      "previous_flags": 4,
+      "regime_summary_order": [
+        "optimum['A']",
+        "optimum['B']"
+      ]
+    }
+  ],
+  "execution_notes": "Completed raw logs retained locally. The full-suite wrapper and initial calibration launcher returned 143 after all child outputs completed; calibration cached retry returned zero. Final focused, study reanalysis, notebook, and documentation checks completed successfully.",
+  "final_postprocessing_source": "54aba41e92654854aa2e1b7f1a196ce0afcc579736ae8828c4e5ef59462887ac",
+  "fit_source": "1b6f609350121cdf4431bb908dca27004c5423d42c2e925f98a968fb98b12804",
+  "frozen_source_patch": "fixtures/threshold_root_frozen_source.patch",
+  "prefix_identity": [
+    "regime-016-extended",
+    "regime-017-extended",
+    "regime-021-extended",
+    "regime-035-extended"
+  ],
+  "production_change": "Root conditional averaging and analytic fixed-probability diagnostic flag; sampler, priors, likelihood, and fixed-budget draws unchanged",
+  "scope": "Conditional root probabilities, independent calibration, blocked OU confirmation, and posterior predictive documentation",
+  "scorer_correction": "Use archived fitted optimum labels in process-column order; reject inconsistent summaries",
+  "studies": {
+    "calibration": {
+      "complete": 56,
+      "conditional_rmse_reduction_percent": [
+        35,
+        75
+      ],
+      "coordinate_passes": 56,
+      "diagnostic_status_changes": 0,
+      "errors": 0,
+      "independent_reference_comparisons": 352,
+      "probability_passes": 56,
+      "tasks": 56
+    },
+    "confirmation": {
+      "complete": 48,
+      "coordinate_passes": 43,
+      "diagnostic_status_changes": 0,
+      "errors": 0,
+      "probability_passes": 35,
+      "tasks": 48
+    },
+    "extensions": {
+      "complete": 4,
+      "coordinate_passes": 4,
+      "diagnostic_status_changes": 0,
+      "errors": 0,
+      "probability_passes": 1,
+      "tasks": 4
+    },
+    "hard": {
+      "complete": 2,
+      "coordinate_passes": 2,
+      "diagnostic_status_changes": 0,
+      "errors": 0,
+      "probability_passes": 2,
+      "tasks": 2
+    },
+    "previous": {
+      "complete": 6,
+      "coordinate_passes": 6,
+      "diagnostic_status_changes": 0,
+      "errors": 0,
+      "probability_passes": 6,
+      "tasks": 6
+    }
+  },
+  "tests": {
+    "distinct_focused_cases": 111,
+    "final_study_regressions": {
+      "one_case_also_in_focused": true,
+      "passed": 2,
+      "seconds": 0.99
+    },
+    "focused": {
+      "passed": 110,
+      "seconds": 48.85
+    },
+    "full_suite": {
+      "failed": 1,
+      "partitions": [
+        {
+          "failed": 0,
+          "passed": 1944,
+          "seconds": 5545.12,
+          "skipped": 6
+        },
+        {
+          "failed": 1,
+          "passed": 1489,
+          "seconds": 4758.11,
+          "skipped": 7
+        }
+      ],
+      "passed": 3433,
+      "skipped": 13
+    },
+    "known_failure": {
+      "description": "Hash-order-dependent gamma 0.49 versus expected 0.51; network source and tests unchanged",
+      "nodeid": "tests/network/test_major_tree_parser.py::TestMajorTreeParser::test_single_admixture_edge",
+      "repetitions": [
+        {
+          "hash_seed": 0,
+          "returncode": 1
+        },
+        {
+          "hash_seed": 1,
+          "returncode": 1
+        },
+        {
+          "hash_seed": 2,
+          "returncode": 1
+        },
+        {
+          "hash_seed": 3,
+          "returncode": 1
+        },
+        {
+          "hash_seed": 4,
+          "returncode": 1
+        },
+        {
+          "hash_seed": 5,
+          "returncode": 0
+        },
+        {
+          "hash_seed": 6,
+          "returncode": 0
+        },
+        {
+          "hash_seed": 7,
+          "returncode": 1
+        }
+      ]
+    },
+    "lint": "Changed numerical code/tests/helpers pass; frozen study import order excluded with I001"
+  }
+}

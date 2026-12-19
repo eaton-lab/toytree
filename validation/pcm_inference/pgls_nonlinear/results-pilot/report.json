@@ -1,0 +1,21 @@
+{
+  "attempted": 100,
+  "finished": 100,
+  "success": 100,
+  "frequentist": {
+    "linear_vs_shared_step": {
+      "attempted": 100,
+      "valid": 100,
+      "rejections": 0,
+      "binomial_interval": [
+        0.0,
+        0.03621669264519054
+      ],
+      "gate": false,
+      "source_versions": 4,
+      "matches_current_sources": false
+    }
+  },
+  "SBC": {},
+  "calibration_claim": false
+}

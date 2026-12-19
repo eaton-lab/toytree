@@ -11,11 +11,6 @@ Methods
 toytree_sequence(Union[tree_sequence, str])
     Return a ToyTreeSequence object for extracting and drawing trees
     from a tree sequence object produced by msprime or SliM3.
-parse_network(str)
-    Return a ToyTree and admixture dictionary representing the major
-    topology (highest gamma branches) and admixture edges (src, dest
-    tuples representing lower gamma branches) from a network file
-    produced by SNaQ.
 normalize_values(np.ndarray)
     Return an array of values that have been binned into fewer
     discrete integer values. This is useful for plotting edge widths
@@ -39,9 +34,6 @@ utils/src/exceptions/
     Raising and catching exceptions. Users can access the main
     exception class from the top level module: `toytree.ToyTreeError`
     and so do not need to access it here.
-utils/src/networks/
-    Network parsing functions. Currently `parse_network` is the only
-    function, and is accessible at `toytree.utils.parse_network`.
 utils/src/logging/
     The logger setup. Users can set the log level from the top level
     module with `toytree.set_log_level`, or turn it on/off with

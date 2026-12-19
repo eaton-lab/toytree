@@ -1,0 +1,35 @@
+{
+  "status": "returned",
+  "time_limit": 1,
+  "proposal_limit": 120,
+  "refit_limit": 60,
+  "baseline_peak_rss_mib": 125.19921875,
+  "stop": "no_improving_refitted_nni",
+  "complete": true,
+  "errors": [],
+  "search_seconds": 0.4264500730205327,
+  "peak_process_rss_mib": 126.1328125,
+  "proposals": 18,
+  "full_refits": 9,
+  "local_seconds": 0.221534073993098,
+  "refit_seconds": 0.18153515103040263,
+  "failures": [],
+  "chunks": [],
+  "score": -1524.4473879818825,
+  "tree": "(r0:0.26164628863046629,(r1:0.13113889146687199,r2:0.13935332495519348):0.0016992032240331833,(r3:0.28703898934417016,(r4:0.12529258944877239,r5:0.1173076986647924):0.026151204707991628):0.013779958221283549);",
+  "topology": "36974188cbc1dc8505730ef8d622419e",
+  "rf": 0.0,
+  "input_hash": "3f8a1f95ec925b5c2417264a07dfc693aa4d2023d4dc0eb712355c06225c9d12",
+  "config": {
+    "n": 6,
+    "scenario": "short_internal",
+    "seed": 73,
+    "start": "random",
+    "strategy": "single",
+    "budget": "elapsed",
+    "repetition": 1
+  },
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6"
+  ]
+}

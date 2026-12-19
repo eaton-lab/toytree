@@ -1,0 +1,30 @@
+{
+  "focused_existing": {
+    "passed": 429,
+    "seconds": 8.95
+  },
+  "new_extreme_cases": {
+    "passed": 13,
+    "seconds": 3.84
+  },
+  "initial_broad": {
+    "passed": 2766,
+    "failed": 1,
+    "reason": "Legacy test required identical internal scaling; replaced with represented-log-probability comparison at unchanged tolerance."
+  },
+  "final_broad": {
+    "passed": 2767,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 71.88,
+    "scope": "tests/infer tests/core tests/distance tests/mod/test_root_unroot.py tests/mod/test_rooting_hardening.py",
+    "settings": "compiled pruning and NNI, coordinate branch fitting, default all-starts policy",
+    "skip": "Alien-tree redesign"
+  },
+  "focused_default": {
+    "passed": 43,
+    "seconds": 1.49,
+    "scope": "test_compiled_likelihood_prototypes.py and test_adaptive_pruning_scale.py"
+  },
+  "ruff": "passed"
+}

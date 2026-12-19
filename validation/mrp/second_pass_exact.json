@@ -1,0 +1,282 @@
+[
+  {
+    "seed": 0,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 0,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 1,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 1,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 2,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 2,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 3,
+    "nstarts": 1,
+    "optimum": 8,
+    "score": 8,
+    "gap": 0
+  },
+  {
+    "seed": 3,
+    "nstarts": 10,
+    "optimum": 8,
+    "score": 8,
+    "gap": 0
+  },
+  {
+    "seed": 4,
+    "nstarts": 1,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 4,
+    "nstarts": 10,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 5,
+    "nstarts": 1,
+    "optimum": 11,
+    "score": 11,
+    "gap": 0
+  },
+  {
+    "seed": 5,
+    "nstarts": 10,
+    "optimum": 11,
+    "score": 11,
+    "gap": 0
+  },
+  {
+    "seed": 6,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 6,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 7,
+    "nstarts": 1,
+    "optimum": 11,
+    "score": 11,
+    "gap": 0
+  },
+  {
+    "seed": 7,
+    "nstarts": 10,
+    "optimum": 11,
+    "score": 11,
+    "gap": 0
+  },
+  {
+    "seed": 8,
+    "nstarts": 1,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 8,
+    "nstarts": 10,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 9,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 9,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 10,
+    "nstarts": 1,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 10,
+    "nstarts": 10,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 11,
+    "nstarts": 1,
+    "optimum": 8,
+    "score": 9,
+    "gap": 1
+  },
+  {
+    "seed": 11,
+    "nstarts": 10,
+    "optimum": 8,
+    "score": 8,
+    "gap": 0
+  },
+  {
+    "seed": 12,
+    "nstarts": 1,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 12,
+    "nstarts": 10,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 13,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 13,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 14,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 14,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 15,
+    "nstarts": 1,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 15,
+    "nstarts": 10,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 16,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 16,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 17,
+    "nstarts": 1,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 17,
+    "nstarts": 10,
+    "optimum": 10,
+    "score": 10,
+    "gap": 0
+  },
+  {
+    "seed": 18,
+    "nstarts": 1,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 18,
+    "nstarts": 10,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 19,
+    "nstarts": 1,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  },
+  {
+    "seed": 19,
+    "nstarts": 10,
+    "optimum": 9,
+    "score": 9,
+    "gap": 0
+  }
+]

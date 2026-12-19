@@ -1,0 +1,86 @@
+{
+  "score": -1882.5166171815476,
+  "topology": "e658865f6c6ef91127f25cc405582536",
+  "tree": "((r9:0.19739278726260232,(r11:0.043708544186882366,((r10:0.2878215321966654,(r6:0.60847886521326366,r2:0.3492573029074541):0.040132578236146209):0,(r8:0.0072025791966223241,r7:0.02820873379784275):0):0.014426735637285089):0.0037136939044732442):0.022295384177441639,(r0:0.024127049229899316,(r5:0.10907434765830351,r4:0.0073759305769033586):0.021491876457612066):0,(r3:0.071452970426306495,r1:0.15253583694887285):0.0087478099406576911);",
+  "rf": 0.7777777777777778,
+  "proposals": 180,
+  "full_refits": 13,
+  "proposal_limit": 180,
+  "refit_limit": 80,
+  "chunks": [
+    {
+      "attempt": 0,
+      "initial_topology": "7052e3a8415cfa21eb0e55fff8244923",
+      "duplicate": false,
+      "walk": [],
+      "log_likelihood": -1884.9250196753308,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 4,
+      "proposal_limit": 60,
+      "refit_limit": 26,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -1884.9250196753308
+    },
+    {
+      "attempt": 1,
+      "initial_topology": "4a3b54131777760dd8cd2d80f83492d3",
+      "duplicate": false,
+      "walk": [
+        "2b9d180a5bc6b78bd73b8db534db8b29",
+        "bb3f4bfdc9ce2b81dd97046cbaad1227",
+        "4a3b54131777760dd8cd2d80f83492d3"
+      ],
+      "log_likelihood": -1885.6910507513905,
+      "accepted": false,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 4,
+      "proposal_limit": 60,
+      "refit_limit": 26,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -1884.9250196753308
+    },
+    {
+      "attempt": 2,
+      "initial_topology": "71ddc13463ad410409e7c4bb24903b9f",
+      "duplicate": false,
+      "walk": [
+        "05a059117ac0790c47e2d0d4317a42df",
+        "003304bb893c9b7ee81859556ba4d87c",
+        "71ddc13463ad410409e7c4bb24903b9f"
+      ],
+      "log_likelihood": -1882.5166171815476,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_evaluations",
+      "error": "",
+      "proposals": 60,
+      "full_refits": 5,
+      "proposal_limit": 60,
+      "refit_limit": 26,
+      "budget_scope": "total",
+      "best_log_likelihood": -1882.5166171815476
+    }
+  ],
+  "stop": "max_evaluations",
+  "best_stop": "max_evaluations",
+  "neighborhood_verified": false,
+  "config": {
+    "n": 12,
+    "scenario": "unequal_gamma",
+    "seed": 53,
+    "start": "bionj",
+    "strategy": "fixed"
+  },
+  "seconds": 12.714700590004213,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6",
+    "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "python": "3.12.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "pandas": "2.2.2"
+  },
+  "threads": 1,
+  "sources": {
+    "/home/deren/Documents/tools/toytree/validation/search_normalization/cache_counts.py": "33713336741f6d998b70c281d0a2904e004154b5b3a22bab27ce6df8feb914b4",
+    "/home/deren/Documents/tools/toytree/validation/search_normalization/benchmark.py": "06f847bd9deed994c33ea5e1d73c7e33d3d436f89bd69d34495abc904aa25d0d",
+    "/home/deren/Documents/tools/toytree/validation/search_normalization/reference_search.py": "ce2cd251daf76683c61f8b9501c3a5deba1d319952bc1dc6024d4878bea3d471",
+    "/home/deren/Documents/tools/toytree/validation/search_normalization/check.py": "d5d11ef0f3ac187c235ae764e9c579c7107d4ef647da17c1dcaed50bc682b95b",
+    "/home/deren/Documents/tools/toytree/validation/search_normalization/memory.py": "8ad9bc5f5d47d8230e0166785cb538913becc5fedc004b79f73d769bc57ee900",
+    "/home/deren/Documents/tools/toytree/validation/search_normalization/reference_joint.py": "e64de1a29b7178ec1b1c9e19611a6bfd7187d02e2c94e23d4d405a36653dc4c7",
+    "/home/deren/Documents/tools/toytree/validation/search_normalization/default_benchmark.py": "60bfdbe6dd418c069ad911ee2a6430e5b32a56da12e535fee6dd3d7aef03d170",
+    "toytree/infer/src/sequence_search.py": "c247ed7c67e5d41be21a0bd2a3fe5e3d5ce15089879a3ce960326d0da5a11f8a",
+    "toytree/infer/src/sequence_joint_search.py": "fb797088913a61131bbecb7984037fa2334c244a0e164a593251c18dd503f177",
+    "tests/infer/test_search_normalization.py": "65299abde7217c7c93c180485a75bea45bf40801f1032ff6904bc074c66a10f5",
+    "tests/infer/test_sequence_perturb.py": "7115c7e5438b7c5e50de5d32b722a8eaa388159cdcb6802d6b66692185cbfca1"
+  }
+}

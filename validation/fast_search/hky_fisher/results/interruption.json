@@ -1,0 +1,6 @@
+{
+  "exit_code": 143,
+  "reason": "Benchmark parent terminated; no cause inferred. Resume missing results using identical snapshot.",
+  "last_completed": "hky85-300-29-candidate-2",
+  "excluded_partial_timing": true
+}

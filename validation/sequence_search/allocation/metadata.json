@@ -1,0 +1,22 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "timeout_seconds": 180,
+  "timing_repetitions": 1,
+  "model": "JC69",
+  "seeds": [
+    17,
+    29
+  ],
+  "taxa": [
+    30,
+    60,
+    100
+  ]
+}

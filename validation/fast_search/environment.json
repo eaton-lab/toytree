@@ -1,0 +1,19 @@
+{
+  "python": "3.12.4",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0"
+  },
+  "threads": 1,
+  "affinity": [
+    2
+  ],
+  "sha256": {
+    "validation/fast_search/prepare.py": "3651cd500258f8eb7b97c57955d6d17b1dd7d708f31aecfc45b1bddb9d8d55c7",
+    "validation/fast_search/local_benchmark.py": "85bd9431611a91c4756fda53751ee73f72cf9e8e5e74e66c788aae54a15907e4",
+    "toytree/infer/src/_sequence_fast_local.py": "514fc82226845a0264b863b4f20c82a582e5bd694bac56afc0c73d8716573a31",
+    "toytree/infer/src/_sequence_fast_local_numba.py": "daffbe198bea597e71671610cc1936c2baaff83c8f39e5dae73cf249756c61bb",
+    "tests/infer/test_fast_local.py": "05f5486ee2b182e0bd98a8ffccba4edb66c16858d703383f5b25faaa4b21884e"
+  }
+}

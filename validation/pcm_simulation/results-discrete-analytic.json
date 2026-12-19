@@ -1,0 +1,1013 @@
+{
+  "study": "Independent analytic validation of public discrete trait simulation",
+  "base_seed": 20260914,
+  "family_error_probability_bound": 1e-06,
+  "reference": "Closed-form transition laws and enumerated full-tree joint distributions; no production CTMC probability kernel",
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "toytree": "3.1.0.dev1"
+  },
+  "source_sha256": {
+    "validation/pcm_simulation/run_discrete_analytic.py": "d30d9a9107f7faca6cee3ef41d5d4e29adc4cc4b39b794c979c12efb406e0be8",
+    "toytree/pcm/src/sim/sim_discrete.py": "4fb1342e9dfa647c56cbffba9a894d2a5700777842af6a2ab0ca51a804fb9b73",
+    "toytree/pcm/src/sim/_utils.py": "e3e9924c0b5224b4aeaa3ac6984520d2cfaf166c507b8a5ac58968be3e06a683"
+  },
+  "results": [
+    {
+      "case": "er_tree",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7):0.35,c:1.1);",
+        "model": "ER",
+        "law": "er3",
+        "relative_rates": 0.5,
+        "rate_scalar": 0.8,
+        "root_prior": [
+          0.5,
+          0.3,
+          0.2
+        ]
+      },
+      "state_names": [
+        "zebra",
+        "ant",
+        "moose"
+      ],
+      "nreplicates": 20000,
+      "seed": 261206391,
+      "total_checked_cells": 348,
+      "per_cell_tail_probability": 2.8735632183908045e-10,
+      "root_counts": [
+        10064,
+        5957,
+        3979
+      ],
+      "checks": [
+        {
+          "nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cells": 243,
+          "max_absolute_probability_error": 0.0019754420978941034,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.005169822067773389,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0034372035333027906,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0008058836609751707,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0026182273271683765,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            4
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0031999999999994255,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            1
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0034252432910891334,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            2
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0018512574834765733,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.005672880734858304,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.002749555169433482,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            2
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.002366151560234772,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0018873192476181327,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0032590044166284082,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.00206322256403825,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0020364698034149586,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.002491136635842814,
+          "failed_cells": [],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "seconds": 11.3446037650574
+    },
+    {
+      "case": "er_polytomy",
+      "configuration": {
+        "newick": "(zero:0,short:0.001,medium:0.7,long:12);",
+        "model": "ER",
+        "law": "er3",
+        "relative_rates": 0.5,
+        "rate_scalar": 0.8,
+        "root_prior": [
+          0.2,
+          0.5,
+          0.3
+        ]
+      },
+      "state_names": [
+        "zebra",
+        "ant",
+        "moose"
+      ],
+      "nreplicates": 20000,
+      "seed": 1153361587,
+      "total_checked_cells": 348,
+      "per_cell_tail_probability": 2.8735632183908045e-10,
+      "root_counts": [
+        3934,
+        10060,
+        6006
+      ],
+      "checks": [
+        {
+          "nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cells": 243,
+          "max_absolute_probability_error": 0.00417622591739078,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.003300000000000164,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0032099040383885835,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.009121930209456064,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0036166852463456745,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            4
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.003300000000000164,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            1
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.003190095961611572,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            2
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.007978069790543968,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0033334262317282204,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.003300000000000164,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            2
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.007839328128525322,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.003350052810406262,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.003190095961611572,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.004023978292126196,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.007978069790543968,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0033334262317282204,
+          "failed_cells": [],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "seconds": 10.92129325401038
+    },
+    {
+      "case": "sym_tree",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7):0.35,c:1.1);",
+        "model": "SYM",
+        "law": "sym3",
+        "relative_rates": [
+          [
+            0,
+            0.5,
+            0
+          ],
+          [
+            0.5,
+            0,
+            0.5
+          ],
+          [
+            0,
+            0.5,
+            0
+          ]
+        ],
+        "rate_scalar": 1.2,
+        "root_prior": [
+          0.6,
+          0.25,
+          0.15
+        ]
+      },
+      "state_names": [
+        "zebra",
+        "ant",
+        "moose"
+      ],
+      "nreplicates": 20000,
+      "seed": 2373407891,
+      "total_checked_cells": 348,
+      "per_cell_tail_probability": 2.8735632183908045e-10,
+      "root_counts": [
+        12042,
+        4943,
+        3015
+      ],
+      "checks": [
+        {
+          "nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cells": 243,
+          "max_absolute_probability_error": 0.005181029645632301,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0007421445629315626,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.004155984069697749,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0004222315180806846,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0024506832494251007,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            4
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.002849999999999908,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            1
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0019182392737442933,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            2
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.004976493802956422,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.003312928486590483,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.004662781837007579,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            2
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.004837871617908385,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.003596219495288641,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0031143617672742263,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.005926166586817466,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.005413847462178684,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0033486335011494728,
+          "failed_cells": [],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "seconds": 12.428187994053587
+    },
+    {
+      "case": "ard_tree",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7):0.35,c:1.1);",
+        "model": "ARD",
+        "law": "ard2",
+        "relative_rates": [
+          [
+            0,
+            2
+          ],
+          [
+            0.5,
+            0
+          ]
+        ],
+        "rate_scalar": 0.7,
+        "root_prior": [
+          0.7,
+          0.3
+        ]
+      },
+      "state_names": [
+        "zebra",
+        "ant"
+      ],
+      "nreplicates": 20000,
+      "seed": 1159981256,
+      "total_checked_cells": 82,
+      "per_cell_tail_probability": 1.2195121951219513e-09,
+      "root_counts": [
+        13969,
+        6031
+      ],
+      "checks": [
+        {
+          "nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cells": 32,
+          "max_absolute_probability_error": 0.008811463852546025,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0
+          ],
+          "cells": 2,
+          "max_absolute_probability_error": 0.002081575348025555,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1
+          ],
+          "cells": 2,
+          "max_absolute_probability_error": 0.0001425168047549663,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2
+          ],
+          "cells": 2,
+          "max_absolute_probability_error": 0.0003378784281137248,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3
+          ],
+          "cells": 2,
+          "max_absolute_probability_error": 0.0038029057704064284,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            4
+          ],
+          "cells": 2,
+          "max_absolute_probability_error": 0.0015499999999999958,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            1
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.00331954930731182,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            2
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.004491886367251563,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            3
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.003608734040924433,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            4
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.00521536438978859,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            2
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.0015353668429503031,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            3
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.003832060029041351,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            4
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.0032896188213254463,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            3
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.005909254030401712,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            4
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.0019474545886263295,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3,
+            4
+          ],
+          "cells": 4,
+          "max_absolute_probability_error": 0.005533254462855186,
+          "failed_cells": [],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "seconds": 13.403673280030489
+    },
+    {
+      "case": "irreversible_tree",
+      "configuration": {
+        "newick": "((a:0,b:0.7):0.35,c:2.1);",
+        "model": "ARD",
+        "law": "irreversible3",
+        "relative_rates": [
+          [
+            0,
+            0.8,
+            0
+          ],
+          [
+            0,
+            0,
+            0.3
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "rate_scalar": 1.7,
+        "root_prior": [
+          0.6,
+          0.3,
+          0.1
+        ]
+      },
+      "state_names": [
+        "zebra",
+        "ant",
+        "moose"
+      ],
+      "nreplicates": 20000,
+      "seed": 2772035323,
+      "total_checked_cells": 348,
+      "per_cell_tail_probability": 2.8735632183908045e-10,
+      "root_counts": [
+        12032,
+        5978,
+        1990
+      ],
+      "checks": [
+        {
+          "nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cells": 243,
+          "max_absolute_probability_error": 0.0033366448312507763,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.004107368707951142,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.002650739308073413,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.004009371374462889,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.004107368707951142,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            4
+          ],
+          "cells": 3,
+          "max_absolute_probability_error": 0.0016000000000001569,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            1
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0033210513825260857,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            2
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.006382239313638016,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.004107368707951142,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            0,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.004207217063217722,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            2
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.003600212579841694,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.0033210513825260857,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            1,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.003712958608854816,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            3
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.006382239313638016,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            2,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.004409667269945072,
+          "failed_cells": [],
+          "passed": true
+        },
+        {
+          "nodes": [
+            3,
+            4
+          ],
+          "cells": 9,
+          "max_absolute_probability_error": 0.004207217063217722,
+          "failed_cells": [],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "seconds": 13.01609061495401
+    }
+  ],
+  "passed": true
+}

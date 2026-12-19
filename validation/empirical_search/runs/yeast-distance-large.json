@@ -1,0 +1,114 @@
+{
+  "status": "returned",
+  "score": -11391.65892135491,
+  "rescored": -11391.65892135491,
+  "tree": "(Skud:0.061058373210967069,(Smik:0.078755757679599386,(Spar:0.033591458441519693,Scer:0.054703030122171335):0.032248351974283933):0.038698342027267657,(Sbay:0.076620048892502943,(Scas:0.18834738805572024,(Calb:0.42826105863602065,Sklu:0.19865406166488142):0.073702698003171238):0.11781552917031798):0.036713135152333036);",
+  "topology_id": "eb2857ce684da4612640960df9645b51",
+  "frequencies": [
+    0.2612334600475046,
+    0.20818155896424373,
+    0.19396761631758616,
+    0.33661736467066544
+  ],
+  "exchangeabilities": [
+    1.0,
+    3.6385170529435786,
+    1.0,
+    1.0,
+    3.6385170529435786,
+    1.0
+  ],
+  "complete": true,
+  "stop": "coordinate_stall",
+  "neighborhood_verified": true,
+  "joint_neighborhood_verified": false,
+  "proposals": 30,
+  "full_refits": 26,
+  "errors": [],
+  "history": [
+    {
+      "cycle": 0,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -11405.124849140771,
+      "best_log_likelihood": -11405.124849140771,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "topology",
+      "accepted": true,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -11391.75754630533,
+      "best_log_likelihood": -11391.75754630533,
+      "proposals": 20,
+      "full_refits": 12,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 1,
+      "stage": "parameters",
+      "accepted": true,
+      "status": "fitted",
+      "log_likelihood": -11391.65892135491,
+      "best_log_likelihood": -11391.65892135491,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "topology",
+      "accepted": false,
+      "status": "no_improving_refitted_nni",
+      "log_likelihood": -11391.658921354896,
+      "best_log_likelihood": -11391.65892135491,
+      "proposals": 10,
+      "full_refits": 11,
+      "search_complete": true,
+      "error": ""
+    },
+    {
+      "cycle": 2,
+      "stage": "parameters",
+      "accepted": false,
+      "status": "fitted",
+      "log_likelihood": -11391.658921354894,
+      "best_log_likelihood": -11391.65892135491,
+      "proposals": 0,
+      "full_refits": 1,
+      "search_complete": false,
+      "error": ""
+    }
+  ],
+  "case": [
+    "yeast",
+    "distance",
+    "large"
+  ],
+  "seconds": 28.020821515994612,
+  "options": {
+    "max_evaluations": 1000,
+    "max_refits": 300,
+    "max_cycles": 10,
+    "max_rounds": 30,
+    "verify_neighbors": true,
+    "fit_parameters": [
+      "kappa",
+      "base_frequencies"
+    ],
+    "full": true
+  },
+  "start_tree": "((Smik:0.075395378198434532,(Spar:0.042456429179197737,Scer:0.04550594128185155):0.02710637156895836):0.010733290037564947,(Sbay:0.090302280297852866,Skud:0.077055383187804485):0.013319631807037437,((Calb:0.35396582451620534,Sklu:0.20383840049079879):0.024402629301257986,Scas:0.17209112200395085):0.081263090245667011);",
+  "start_topology_id": "a098a37a0b965438a3dec34260895e7c",
+  "warnings": [],
+  "nseqs": 8,
+  "nsites": 2000,
+  "non_acgt_fraction": 0.0
+}

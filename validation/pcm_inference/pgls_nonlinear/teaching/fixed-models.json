@@ -1,0 +1,172 @@
+{
+  "rows": [
+    {
+      "example": "shared_step",
+      "shape": "step",
+      "complete": true,
+      "cutoff": {
+        "A": -0.192633024141855,
+        "C": -0.192633024141855
+      },
+      "width": {
+        "A": null,
+        "C": null
+      },
+      "log_likelihood": -55.02927084311426,
+      "error": null
+    },
+    {
+      "example": "shared_step",
+      "shape": "sigmoid",
+      "complete": true,
+      "cutoff": {
+        "A": 0.08307972865432557,
+        "C": 0.33876063289222197
+      },
+      "width": {
+        "A": 1.3868438787912876,
+        "C": 1.2733639075868273
+      },
+      "log_likelihood": -51.83267997330316,
+      "error": null
+    },
+    {
+      "example": "separate_step",
+      "shape": "step",
+      "complete": true,
+      "cutoff": {
+        "A": -0.7112344520007253,
+        "C": 1.0194170480859852
+      },
+      "width": {
+        "A": null,
+        "C": null
+      },
+      "log_likelihood": -34.03397560517648,
+      "error": null
+    },
+    {
+      "example": "separate_step",
+      "shape": "sigmoid",
+      "complete": true,
+      "cutoff": {
+        "A": -0.8510247158201303,
+        "C": 0.9443748512646963
+      },
+      "width": {
+        "A": 0.5456319196334279,
+        "C": 0.05000000000000001
+      },
+      "log_likelihood": -32.72825616303329,
+      "error": null
+    },
+    {
+      "example": "gradual",
+      "shape": "step",
+      "complete": true,
+      "cutoff": {
+        "A": 0.33077519334232386,
+        "C": -0.42979884080547237
+      },
+      "width": {
+        "A": null,
+        "C": null
+      },
+      "log_likelihood": -27.737986230026024,
+      "error": null
+    },
+    {
+      "example": "gradual",
+      "shape": "sigmoid",
+      "complete": true,
+      "cutoff": {
+        "A": 0.705963142376017,
+        "C": -0.3964991125926102
+      },
+      "width": {
+        "A": 1.7462638965510802,
+        "C": 0.05000000000000001
+      },
+      "log_likelihood": -24.514019196669764,
+      "error": null
+    },
+    {
+      "example": "steep",
+      "shape": "step",
+      "complete": true,
+      "cutoff": {
+        "A": 0.48812883697993714,
+        "C": 0.48812883697993714
+      },
+      "width": {
+        "A": null,
+        "C": null
+      },
+      "log_likelihood": -64.69949452726263,
+      "error": null
+    },
+    {
+      "example": "steep",
+      "shape": "sigmoid",
+      "complete": true,
+      "cutoff": {
+        "A": -1.0825959427086456,
+        "C": -0.9747661918483171
+      },
+      "width": {
+        "A": 4.0,
+        "C": 0.05000000000000001
+      },
+      "log_likelihood": -62.78493211502304,
+      "error": null
+    },
+    {
+      "example": "linear",
+      "shape": "step",
+      "complete": true,
+      "cutoff": {
+        "A": -0.5288263132222044,
+        "C": -0.5288263132222044
+      },
+      "width": {
+        "A": null,
+        "C": null
+      },
+      "log_likelihood": -67.48143944484949,
+      "error": null
+    },
+    {
+      "example": "linear",
+      "shape": "sigmoid",
+      "complete": true,
+      "cutoff": {
+        "A": 0.8140987261535713,
+        "C": -0.0853291521023217
+      },
+      "width": {
+        "A": 4.0,
+        "C": 4.0
+      },
+      "log_likelihood": -54.697898626000864,
+      "error": null
+    }
+  ],
+  "hashes": {
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_data.py": "762126a77eba68208bebaa1fc6a5be1ce8fc5b7c161e533da9d146ca2beeea45",
+    "toytree/pcm/src/phylolinalg/pgls_nonlinear_prediction.py": "aea744a587defe0b95714eb4b034e2fa56e3c8c8ceed6ef3f22271cae5035156",
+    "toytree/pcm/src/phylolinalg/pgls_infer.py": "38a773987ea2788eef809ab4e1b4ed39e8987e454d94ebb7cad91b2ab39e9b54",
+    "toytree/pcm/src/phylolinalg/pgls_threshold.py": "06bfbf53dc87fd6560df06eca949668501650634425fa0927feb6d36cc0805d0",
+    "toytree/pcm/src/phylolinalg/pgls_bayesian.py": "c18bf59e04d3dca9a3936370f8e4343ba3f603c06576438be918e6a40b4b18e8",
+    "toytree/pcm/src/phylolinalg/pgls_multivariate.py": "aa50026e65b700abce6e018c32e5dcb6bfa3637d36a95ed00ec00da50b5f2359",
+    "toytree/pcm/src/phylolinalg/_pgls_gaussian.py": "7a91c2762e0f95bb85947d68fa7d8b54c8d176ade81cfc2e2710ee58c4cb81b3",
+    "toytree/pcm/src/phylolinalg/_pgls_nonlinear_sampler.py": "55a61c2674aecfa695d86e0f67b997889eca3515d3d2c4f42ca9c44d30988a9b",
+    "toytree/pcm/src/phylolinalg/pgls_nonlinear_hierarchical.py": "775253d7a3f7639afe85e201aff62109665e20a20fe6aa614bb8b1c649c3a374",
+    "toytree/pcm/src/phylolinalg/_pgls_hierarchical_model.py": "ece83d216cabd544a23b6bb6029650504acec868c17e73cc957da6bf65c2f9ac",
+    "toytree/pcm/src/phylolinalg/pgls.py": "dcf38e1d6d8d24e37365a0b5fb57d2ea5fc4ccca3496b4dd32590b336fcc8f53",
+    "toytree/pcm/src/phylolinalg/pgls_curve.py": "9169e49734abaf8727d4551ba789daeee91b79bc7cfdb9fd4ea5c76c7e03010f",
+    "toytree/pcm/src/phylolinalg/pgls_anova.py": "c51713e6dcf69a62e4e1f0aded7ac01b5caa2cccd6d37e45343162914667f971",
+    "toytree/pcm/src/phylolinalg/pgls_hierarchical.py": "64f0e9d57d1d73a7921d3c5e7f81bec33a07339ff430540b8759ef19163f248f",
+    "validation/pcm_inference/pgls_nonlinear/study.py": "5cf975b0df2c9be51fef80a4790e1ec1ce1acd856940f44bfddbc001eb123251",
+    "validation/pcm_inference/pgls_nonlinear/manifest.json": "f6f4bb0d48fe3a7f53f5c67dec6abd97650b3cbcc663bdb360c8bb3e32d1df5b"
+  }
+}

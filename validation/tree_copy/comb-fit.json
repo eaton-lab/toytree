@@ -1,0 +1,18 @@
+{
+  "seconds": 75.30812578601763,
+  "rmse": 2.334636370251716e-11,
+  "max_abs_error": 9.224297714549579e-10,
+  "solver": {
+    "success": true,
+    "solver": "lsmr",
+    "status": 1,
+    "iterations": 1863,
+    "optimality_violation": 4.0589107848535183e-13,
+    "optimality_tolerance": 1e-09,
+    "design_shape": [
+      124750,
+      997
+    ],
+    "design_nnz": 21081752
+  }
+}

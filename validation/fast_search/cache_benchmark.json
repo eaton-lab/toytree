@@ -1,0 +1,258 @@
+{
+  "rows": [
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 0,
+      "mode": "retain",
+      "seconds": 0.007941461983136833,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 0,
+      "mode": "rebuild",
+      "seconds": 0.017305138986557722,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 1,
+      "mode": "rebuild",
+      "seconds": 0.01737069897353649,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 1,
+      "mode": "retain",
+      "seconds": 0.008205790014471859,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 2,
+      "mode": "retain",
+      "seconds": 0.008099253987893462,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 2,
+      "mode": "rebuild",
+      "seconds": 0.017278195009566844,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 3,
+      "mode": "rebuild",
+      "seconds": 0.01745205803308636,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 3,
+      "mode": "retain",
+      "seconds": 0.008164638944435865,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 4,
+      "mode": "retain",
+      "seconds": 0.008236335997935385,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": false,
+      "rep": 4,
+      "mode": "rebuild",
+      "seconds": 0.017503677983768284,
+      "score": -46355.77427307139
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 0,
+      "mode": "retain",
+      "seconds": 0.021290859032887965,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 0,
+      "mode": "rebuild",
+      "seconds": 0.04543751198798418,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 1,
+      "mode": "rebuild",
+      "seconds": 0.038719470030628145,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 1,
+      "mode": "retain",
+      "seconds": 0.021061917999759316,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 2,
+      "mode": "retain",
+      "seconds": 0.021116579009685665,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 2,
+      "mode": "rebuild",
+      "seconds": 0.0397447690484114,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 3,
+      "mode": "rebuild",
+      "seconds": 0.03896903502754867,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 3,
+      "mode": "retain",
+      "seconds": 0.021195787005126476,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 4,
+      "mode": "retain",
+      "seconds": 0.021444935991894454,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 100,
+      "gamma": true,
+      "rep": 4,
+      "mode": "rebuild",
+      "seconds": 0.03908512700581923,
+      "score": -40390.880760499844
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 0,
+      "mode": "retain",
+      "seconds": 0.024560377991292626,
+      "score": -128388.36483030624
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 0,
+      "mode": "rebuild",
+      "seconds": 0.04916610597865656,
+      "score": -128388.36483030622
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 1,
+      "mode": "rebuild",
+      "seconds": 0.0488749869982712,
+      "score": -128388.36483030622
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 1,
+      "mode": "retain",
+      "seconds": 0.024391452025156468,
+      "score": -128388.36483030624
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 2,
+      "mode": "retain",
+      "seconds": 0.024533698975574225,
+      "score": -128388.36483030624
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 2,
+      "mode": "rebuild",
+      "seconds": 0.04942706204019487,
+      "score": -128388.36483030622
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 3,
+      "mode": "rebuild",
+      "seconds": 0.048852408945094794,
+      "score": -128388.36483030622
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 3,
+      "mode": "retain",
+      "seconds": 0.02439348102780059,
+      "score": -128388.36483030624
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 4,
+      "mode": "retain",
+      "seconds": 0.02420302596874535,
+      "score": -128388.36483030624
+    },
+    {
+      "ntips": 300,
+      "gamma": false,
+      "rep": 4,
+      "mode": "rebuild",
+      "seconds": 0.04939272499177605,
+      "score": -128388.36483030622
+    }
+  ],
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "affinity": [
+    2
+  ],
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "toytree/infer/src/_sequence_nni.py": "d13385e855f2502436f6ed7d907eacc7ef98dcb144477f2b50b693e43d32a944",
+    "/home/deren/Documents/tools/toytree/validation/fast_search/cache_benchmark.py": "7b7dfd1e9c6b7a747716d587a2d015c17d7927e4442da3a2fe29667c3095ac27"
+  }
+}

@@ -1,0 +1,1 @@
+Zensical isolated build passed. Changelog heading and validation link present in generated HTML. No notebook/figure content changed. Viewport screenshots were not required for this text-only changelog entry.

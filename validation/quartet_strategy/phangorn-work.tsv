@@ -1,0 +1,15 @@
+dataset	routine	calls
+woodmouse	pml.fit	293
+woodmouse	pml.fit4	28
+woodmouse	pml.quartet	235
+woodmouse	optimQuartet	72
+woodmouse	optimEdge	10
+woodmouse	optimQ	4
+woodmouse	optimBf	4
+laurasiatherian	pml.fit	263
+laurasiatherian	pml.fit4	49
+laurasiatherian	pml.quartet	577
+laurasiatherian	optimQuartet	170
+laurasiatherian	optimEdge	12
+laurasiatherian	optimQ	4
+laurasiatherian	optimBf	4

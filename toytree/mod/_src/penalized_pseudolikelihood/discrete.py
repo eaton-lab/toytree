@@ -606,8 +606,8 @@ def edges_make_ultrametric_discrete(
     calibrations: Calibrations | None = None,
     full: bool = False,
     inplace: bool = False,
-    max_iter: int = 1e5,
-    max_fun: int = 1e5,
+    max_iter: int = 100_000,
+    max_fun: int = 100_000,
     max_refine: int = 20,
     nstarts: int = 8,
     ncores: int = 1,
@@ -693,7 +693,25 @@ def edges_make_ultrametric_discrete(
     >>> tree.mod.edges_make_ultrametric_discrete(tree, 2, full=True)
     >>> # {'model': 'discrete', 'pseudologlik': -82.42541, ...}
 
+
+    The supplied root position and root stem are retained. The stem is
+    excluded from fitting and its preserved value is not an estimated duration.
+    Tips are contemporaneous; at least two tips are required. Optimization
+    counts must be integers (positive, except max_refine may be zero).
     """
+    from .utils import _validate_fit_controls
+
+    _validate_fit_controls(
+        tree,
+        full=full,
+        inplace=inplace,
+        max_iter=max_iter,
+        max_fun=max_fun,
+        max_refine=max_refine,
+        nstarts=nstarts,
+        ncores=ncores,
+        seed=seed,
+    )
     ncategories = _validate_ncategories(ncategories, tree.nedges)
     if calibrations is None:
         calibrations = {}

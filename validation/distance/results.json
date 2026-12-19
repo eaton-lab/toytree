@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-09",
+  "focused_regressions": {
+    "passed": 177,
+    "failed": 0,
+    "includes": [
+      "distance",
+      "distance CLI",
+      "rooting hardening",
+      "root/unroot",
+      "quartet enumeration",
+      "neighbor joining",
+      "UPGMA"
+    ]
+  },
+  "broader_regressions": {
+    "passed": 648,
+    "failed": 1,
+    "unrelated_failure": "tests/mod/test_pl_release_status.py::test_public_docs_have_scoped_statuses_without_selector_claims",
+    "reason": "Pre-existing make-ultrametric docs lack exact Compatibility only substring; no dating files changed by this task."
+  },
+  "external_reference": {
+    "package": "ape",
+    "version": "5.8.1",
+    "tip_distances": "passed",
+    "unrooted_RF": "passed",
+    "branch_score_equal_terminal_lengths": "passed",
+    "TreeDist": "not run",
+    "Quartet": "not run"
+  },
+  "documentation": {
+    "executed_notebooks": 11,
+    "exported_method_headings": 18,
+    "internal_links_checked": 249,
+    "broken_links": 0,
+    "build": "passed",
+    "visual_review_widths": [
+      600,
+      1200
+    ],
+    "visual_review": [
+      "highlighted node path",
+      "tip matrix heatmap",
+      "branch-score comparison",
+      "resolved versus star quartet figure",
+      "generalized result table",
+      "legacy tree-distance anchors"
+    ]
+  }
+}

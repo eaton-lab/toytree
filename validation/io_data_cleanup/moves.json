@@ -1,0 +1,26 @@
+{
+  "modules": {
+    "toytree.io.src.parse": "toytree.io.src.trees.parse",
+    "toytree.io.src.newick": "toytree.io.src.trees.newick",
+    "toytree.io.src.nexus": "toytree.io.src.trees.nexus",
+    "toytree.io.src.writer": "toytree.io.src.trees.writer",
+    "toytree.io.src.treeio": "toytree.io.src.trees.treeio",
+    "toytree.io.src.mtreeio": "toytree.io.src.trees.mtreeio"
+  },
+  "updated_imports": [
+    "toytree/__init__.py",
+    "toytree/network/src/parse_network.py",
+    "toytree/core/tree.py",
+    "toytree/io/__init__.py",
+    "toytree/io/src/trees/treeio.py",
+    "toytree/io/src/trees/parse.py",
+    "toytree/io/src/trees/nexus.py",
+    "toytree/io/src/trees/mtreeio.py",
+    "toytree/cli/cli_distance.py",
+    "toytree/cli/_tree_transport.py",
+    "toytree/cli/cli_consensus.py",
+    "tests/io/test_treeio_parse.py",
+    "tests/io/test_newick_parser.py",
+    "tests/cli/test_cli_lazy_imports.py"
+  ]
+}

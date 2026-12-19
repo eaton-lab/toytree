@@ -1,0 +1,53 @@
+{
+  "timings": {
+    "simulation_8": {
+      "median_seconds": 0.0001399629982188344,
+      "peak_python_bytes": 6044
+    },
+    "discrete_simulation_8": {
+      "median_seconds": 0.0013329889625310898,
+      "peak_python_bytes": 7460
+    },
+    "continuous_8": {
+      "median_seconds": 0.0006028419593349099,
+      "peak_python_bytes": 9219
+    },
+    "ctmc_8": {
+      "median_seconds": 0.048335792031139135,
+      "peak_python_bytes": 65569
+    },
+    "regression_8": {
+      "median_seconds": 0.0038587769959121943,
+      "peak_python_bytes": 50604
+    },
+    "threshold_8": {
+      "median_seconds": 0.033162388019263744,
+      "peak_python_bytes": 169409
+    },
+    "simulation_64": {
+      "median_seconds": 0.0003885100595653057,
+      "peak_python_bytes": 13355
+    },
+    "discrete_simulation_64": {
+      "median_seconds": 0.008165178005583584,
+      "peak_python_bytes": 7348
+    },
+    "continuous_64": {
+      "median_seconds": 0.026193702942691743,
+      "peak_python_bytes": 142155
+    },
+    "ctmc_64": {
+      "median_seconds": 0.1681981059955433,
+      "peak_python_bytes": 73536
+    },
+    "regression_64": {
+      "median_seconds": 0.005448629963211715,
+      "peak_python_bytes": 89728
+    },
+    "threshold_64": {
+      "median_seconds": 0.0555271579651162,
+      "peak_python_bytes": 1288809
+    }
+  },
+  "peak_process_rss_kib": 152152
+}

@@ -1,0 +1,7 @@
+{
+  "build": "passed",
+  "record_link": "present",
+  "fallback_explanation": "present",
+  "outputs": "unchanged; prose-only notebook republished",
+  "inspection": "generated HTML verified; no live desktop or narrow browser inspection"
+}

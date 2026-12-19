@@ -137,6 +137,48 @@ def _logit(p: np.ndarray) -> np.ndarray:
     return np.log(p / (1.0 - p))
 
 
+def _validate_fit_controls(
+    tree,
+    *,
+    full,
+    inplace,
+    max_iter,
+    max_fun,
+    max_refine,
+    nstarts,
+    ncores,
+    seed,
+):
+    """Validate public controls before initialization, coercion, or mutation."""
+    if tree.ntips < 2:
+        raise ToytreeError("Clock-model fitting requires at least two tips.")
+    for name, value in (("full", full), ("inplace", inplace)):
+        if not isinstance(value, (bool, np.bool_)):
+            raise ToytreeError(f"{name} must be a boolean.")
+    for name, value, minimum in (
+        ("max_iter", max_iter, 1),
+        ("max_fun", max_fun, 1),
+        ("max_refine", max_refine, 0),
+        ("nstarts", nstarts, 1),
+        ("ncores", ncores, 1),
+        ("seed", seed, 0),
+    ):
+        if value is None and name == "seed":
+            continue
+        if (
+            isinstance(value, (bool, np.bool_))
+            or not isinstance(value, (int, np.integer))
+            or value < minimum
+        ):
+            qualifier = "positive" if minimum else "non-negative"
+            raise ToytreeError(f"{name} must be a {qualifier} integer.")
+    values = np.array([n.dist for n in tree], dtype=float)
+    if not np.isfinite(values).all() or (values < 0).any():
+        raise ToytreeError("Tree branch lengths must be finite and non-negative.")
+    if not all(np.isfinite(n.height) for n in tree):
+        raise ToytreeError("Tree path lengths must be finite; branch sums overflow.")
+
+
 def _validate_branch_lengths(tree: ToyTree) -> np.ndarray:
     """Return edge lengths after validating the PL working likelihood input."""
     dists = tree.get_node_data("dist").to_numpy(dtype=float)[:-1]
@@ -151,7 +193,7 @@ def _validate_branch_lengths(tree: ToyTree) -> np.ndarray:
 
 def _validate_lambda(lam: Any) -> float:
     """Return a finite, strictly positive smoothing parameter."""
-    if isinstance(lam, bool) or not isinstance(lam, Real):
+    if isinstance(lam, (bool, np.bool_)) or not isinstance(lam, Real):
         raise ToytreeError("lam must be a finite positive real number.")
     value = float(lam)
     if not np.isfinite(value) or value <= 0.0:
@@ -161,7 +203,9 @@ def _validate_lambda(lam: Any) -> float:
 
 def _validate_ncategories(ncategories: Any, nedges: int) -> int:
     """Return a validated scalar discrete-category count."""
-    if isinstance(ncategories, bool) or not isinstance(ncategories, (int, np.integer)):
+    if isinstance(ncategories, (bool, np.bool_)) or not isinstance(
+        ncategories, (int, np.integer)
+    ):
         raise ToytreeError("ncategories must be a positive integer.")
     value = int(ncategories)
     if value < 1:
@@ -245,7 +289,7 @@ def _finalize_fit_result(
 
 def _coerce_calibration_interval(calib: Any) -> tuple[float, float]:
     """Return one calibration coerced to a finite closed interval."""
-    if isinstance(calib, bool):
+    if isinstance(calib, (bool, np.bool_)):
         raise ToytreeError("calibration ages must be numeric, not boolean.")
     if isinstance(calib, Real):
         lo = hi = float(calib)
@@ -256,6 +300,12 @@ def _coerce_calibration_interval(calib: Any) -> tuple[float, float]:
             raise ToytreeError(
                 "calibrations must be numeric ages or (min_age, max_age) pairs."
             ) from exc
+        if any(
+            isinstance(v, (bool, np.bool_)) or not isinstance(v, Real) for v in (lo, hi)
+        ):
+            raise ToytreeError(
+                "calibration bounds must be numeric, not boolean or text."
+            )
         lo = float(lo)
         hi = float(hi)
     if not (np.isfinite(lo) and np.isfinite(hi)):
@@ -275,8 +325,12 @@ def _normalize_calibrations(
     dist_floor: float = 1e-12,
 ) -> dict[int, tuple[float, float]]:
     """Return calibrations normalized to node idx keys after validation."""
-    if not calibrations:
+    if calibrations is None:
         return {}
+    from collections.abc import Mapping
+
+    if not isinstance(calibrations, Mapping):
+        raise ToytreeError("calibrations must be a mapping of node selectors to ages.")
 
     normalized: dict[int, tuple[float, float]] = {}
     for selector, calib in calibrations.items():

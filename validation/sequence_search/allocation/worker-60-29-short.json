@@ -1,0 +1,90 @@
+{
+  "taxa": 60,
+  "seed": 29,
+  "shape": "ladder",
+  "sites": 200,
+  "strategy": "short",
+  "proposal_budget": 684,
+  "refit_budget": 9,
+  "proposals_per_attempt": 228,
+  "refits_per_attempt": 3,
+  "max_rounds": 20,
+  "max_iter": 500,
+  "verify_neighbors": false,
+  "attempts": [
+    {
+      "attempt": 0,
+      "initial_topology": "f76e0cdf39654d78ed31fbebb75b2fab",
+      "duplicate": false,
+      "walk": [],
+      "log_likelihood": -9120.632954342083,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 228,
+      "full_refits": 3,
+      "proposal_limit": 228,
+      "refit_limit": 3,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -9120.632954342083
+    },
+    {
+      "attempt": 1,
+      "initial_topology": "e0d6303f1ac155cbdecf028b50117a01",
+      "duplicate": false,
+      "walk": [
+        "e0d6303f1ac155cbdecf028b50117a01"
+      ],
+      "log_likelihood": -9085.503195862253,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 228,
+      "full_refits": 3,
+      "proposal_limit": 228,
+      "refit_limit": 3,
+      "budget_scope": "attempt",
+      "best_log_likelihood": -9085.503195862253
+    },
+    {
+      "attempt": 2,
+      "initial_topology": "1310fc5130be794d5c06b700e74247fe",
+      "duplicate": false,
+      "walk": [
+        "1310fc5130be794d5c06b700e74247fe"
+      ],
+      "log_likelihood": -9056.038616456164,
+      "accepted": true,
+      "search_complete": false,
+      "stop_reason": "max_refits",
+      "error": "",
+      "proposals": 228,
+      "full_refits": 3,
+      "proposal_limit": 228,
+      "refit_limit": 3,
+      "budget_scope": "total",
+      "best_log_likelihood": -9056.038616456164
+    }
+  ],
+  "full_refits": 9,
+  "proposals": 684,
+  "complete": false,
+  "stop_reason": "max_refits",
+  "initial_score": -9171.674287301643,
+  "score": -9056.038616456164,
+  "gain": 115.63567084547867,
+  "tree": "((r19:0.192796559295,r22:0.15494864494):0,((r15:0.0857878920762,r3:0.0685923268901):0.0271172081953,(r16:0.113128467437,(r12:0.0902257136908,r28:0.192771112943):0):0):0,(((r49:0.509907215044,((r26:0.258853101218,(r53:0.444807637005,(r39:0.24544331845,r40:0.22605974741):0):0.142454375056):0.00153036032329,(r11:0.118965295146,r27:0.311636558023):0):0):0,(r42:0.370869646825,(r7:0.112699824175,r35:0.347878693926):0.0153305104088):0.00332894849733):0,((r21:0.154948724301,(((r50:0.632565896242,r30:0.112762542483):0.125661035865,(((((r9:0.0484318610894,r13:0.128605896645):0,(r24:0.0999514324015,(r54:0.446526556547,(r38:0.233518256561,(r47:0.355868446225,r48:0.282431926529):0.0360924718795):0):0.13293045666):0.0720421079499):0,(r4:0.0483497468648,r23:0.15365675061):0):0,(r0:0.0483494567718,(r37:0.47009740248,(r25:0.293931710337,r8:0.0590922257304):0):0):0):0,(r14:0.0659566621579,r5:0.0273148022442):0):0.0551655642679):0,((r46:0.302330387393,((r56:0.299466123967,r52:0.358562180745):0.144113709897,(r32:0.251989167525,r59:0.397405448063):0):0.00379951058216):0.152853260301,(((r17:0.13675297437,(r36:0.296621480392,(r20:0.118965284882,(r41:0.383102863646,r1:0.107336978178):0):0):0):0,((r51:0.332088048572,r43:0.202577502487):0.0095591473948,(r45:0.26694713453,r58:0.521708170884):0):0.194355020894):0,((r57:0.605719190402,r31:0.12092342907):0.175910418719,(r18:0.113128595357,(r6:0.0822458156205,r55:0.685234512501):0.00239574328803):0):0):0):0):0):0,(r34:0.391482620963,((r33:0.265310783748,r29:0.192763788687):0.0475036136502,(r44:0.387265647172,(r2:0.0509402709183,r10:0.061952599265):0.0414125956422):0.00397932445992):0):0):0):0);",
+  "rf": 1.0,
+  "attempts_run": 3,
+  "gain_per_proposal": 0.16905799831210333,
+  "gain_per_full_refit": 12.848407871719852,
+  "warnings": [
+    "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+  ],
+  "seconds": 24.783396878978238,
+  "peak_rss_kib": 146640,
+  "gain_per_second": 4.665852361165354,
+  "process_seconds": 25.502018679049797
+}

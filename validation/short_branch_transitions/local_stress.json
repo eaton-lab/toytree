@@ -1,0 +1,65 @@
+[
+  {
+    "family": "F81",
+    "rare": 0.0001,
+    "max_error": 5.622169396701793e-13,
+    "legacy_numpy_error": 1.7763568394002505e-15,
+    "status": "passed"
+  },
+  {
+    "family": "F81",
+    "rare": 1e-06,
+    "max_error": 1.2881251620910916e-11,
+    "legacy_numpy_error": 2.6645352591003757e-15,
+    "status": "passed"
+  },
+  {
+    "family": "F81",
+    "rare": 1e-09,
+    "max_error": 2.1515234038815834e-11,
+    "legacy_numpy_error": 1.7763568394002505e-15,
+    "status": "passed"
+  },
+  {
+    "family": "HKY85",
+    "rare": 0.0001,
+    "max_error": 1.744417943427834e-10,
+    "legacy_numpy_error": 4.440892098500626e-14,
+    "status": "passed"
+  },
+  {
+    "family": "HKY85",
+    "rare": 1e-06,
+    "max_error": 8.819611707622244e-12,
+    "legacy_numpy_error": 7.105427357601002e-14,
+    "status": "passed"
+  },
+  {
+    "family": "HKY85",
+    "rare": 1e-09,
+    "max_error": 2.8048674494129955e-12,
+    "legacy_numpy_error": 6.750155989720952e-14,
+    "status": "passed"
+  },
+  {
+    "family": "GTR",
+    "rare": 0.0001,
+    "max_error": 3.552713678800501e-15,
+    "legacy_numpy_error": 2.6645352591003757e-15,
+    "status": "passed"
+  },
+  {
+    "family": "GTR",
+    "rare": 1e-06,
+    "max_error": 5.329070518200751e-15,
+    "legacy_numpy_error": 3.552713678800501e-15,
+    "status": "passed"
+  },
+  {
+    "family": "GTR",
+    "rare": 1e-09,
+    "max_error": 3.552713678800501e-15,
+    "legacy_numpy_error": 3.552713678800501e-15,
+    "status": "passed"
+  }
+]

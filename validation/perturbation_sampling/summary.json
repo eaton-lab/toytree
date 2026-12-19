@@ -1,0 +1,15 @@
+{
+  "old": {
+    "search_seconds": 58.87324639694998,
+    "sampling_seconds": 38.06350094493246,
+    "peak_process_rss_mib": 163.5234375,
+    "completed": 3
+  },
+  "new": {
+    "search_seconds": 24.382503686996643,
+    "sampling_seconds": 0.9707590820617042,
+    "peak_process_rss_mib": 146.0859375,
+    "completed": 3
+  },
+  "runtime_reduction": 0.5858474743757325
+}

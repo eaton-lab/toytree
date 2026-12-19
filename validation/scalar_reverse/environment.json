@@ -1,0 +1,30 @@
+{
+  "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:23:07) [GCC 12.3.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "numba": "0.61.0",
+    "llvmlite": "0.44.0",
+    "toytree": "3.1.0.dev1"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "validation/scalar_reverse/site_major.py": "2427d850d9cac8c8d707e09c59604ea7dca2aacc4a8759ab5c6b6913b7e54218",
+    "validation/scalar_reverse/benchmark.py": "fabb0e550c9a095f7ae3b42b07200ed2cdc8bf96ccf36527f15a8ba4de69304f",
+    "validation/scalar_reverse/unrolled.py": "985f38067b999d72780154880e2562d05dc76f71bf0188bdf04e4825462f0b85",
+    "validation/scalar_reverse/search.py": "537e5ca4db63542eb48cb01996ba92aab066f6c212abbdbc8ba189056998efb3",
+    "validation/scalar_reverse/reorder.py": "78911228d702bafdfd46ac717df45241f3a294941216e7fa379b8b48356455ac",
+    "validation/scalar_reverse/test_candidate.py": "775b3c13da0b807dc99d7a9858d8c1caa56cc54375ed45c21cbf01d6a68a080a",
+    "validation/scalar_reverse/check.py": "195289c775e6b5f5ee107ae9ef77676485199e1d106da1d55a117c28b64e18bb",
+    "validation/scalar_reverse/reference.py": "4a68217e4f351b380d788620ec10fa87d62d6d35945dea36515e2b55e5221e6d",
+    "validation/scalar_reverse/generate.py": "8a78f03860250bd8e339685d7997e8982e35e474cb96ab38e165e4e01e159dd2",
+    "validation/scalar_reverse/candidate.py": "611ae57278f5e8adf6986a80215f24ac3b49e72f60313bb557160e43d2e85ae7",
+    "toytree/infer/src/_sequence_pruning_numba.py": "a1ca1d850ddfd600bf48f94aa37462a846e595d96be202c7e6fb048658c55e43",
+    "tests/infer/test_reverse_normalization.py": "fc05d1b37610f269466be00c29496e6b2811f7ff0ea59eecf951918662012de2"
+  }
+}

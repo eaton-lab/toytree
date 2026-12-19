@@ -1,0 +1,9 @@
+{
+  "build": "passed",
+  "page": "infer-sequence-search",
+  "batching_heading": true,
+  "probe_record_link": true,
+  "performance_caveat": true,
+  "outputs": "unchanged; prose-only update published from canonical notebook",
+  "inspection": "generated HTML checked; no live desktop or narrow browser inspection"
+}

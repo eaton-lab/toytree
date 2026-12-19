@@ -1,0 +1,178 @@
+[
+  {
+    "model": "JC69",
+    "seconds": 0.6482487610192038,
+    "reference_seconds": 0.021104128973092884,
+    "success": false,
+    "evaluations": 5685,
+    "iterations": 200,
+    "score": -6992.20067453922,
+    "checked": -6992.20067453923,
+    "reference_score": -6992.20067453923
+  },
+  {
+    "model": "JC69",
+    "seconds": 0.6575862290337682,
+    "reference_seconds": 0.004397734999656677,
+    "success": false,
+    "evaluations": 5856,
+    "iterations": 200,
+    "score": -6992.200674539215,
+    "checked": -6992.200674539231,
+    "reference_score": -6992.20067453923
+  },
+  {
+    "model": "JC69",
+    "seconds": 0.6569887039950117,
+    "reference_seconds": 0.0039840860408730805,
+    "success": false,
+    "evaluations": 5848,
+    "iterations": 200,
+    "score": -6926.405394223178,
+    "checked": -6926.405394223195,
+    "reference_score": -6926.405394223192
+  },
+  {
+    "model": "JC69",
+    "seconds": 0.6723640720010735,
+    "reference_seconds": 0.003942615992855281,
+    "success": false,
+    "evaluations": 6008,
+    "iterations": 200,
+    "score": -6926.405394223179,
+    "checked": -6926.405394223191,
+    "reference_score": -6926.405394223194
+  },
+  {
+    "model": "JC69",
+    "seconds": 0.716436069982592,
+    "reference_seconds": 0.004709155997261405,
+    "success": false,
+    "evaluations": 6426,
+    "iterations": 200,
+    "score": -6927.098980103206,
+    "checked": -6927.098980103219,
+    "reference_score": -6927.098980103219
+  },
+  {
+    "model": "JC69",
+    "seconds": 0.6694109379895963,
+    "reference_seconds": 0.004145847982726991,
+    "success": false,
+    "evaluations": 5960,
+    "iterations": 200,
+    "score": -6927.0989801032065,
+    "checked": -6927.098980103223,
+    "reference_score": -6927.098980103219
+  },
+  {
+    "model": "JC69",
+    "seconds": 0.6408005579723977,
+    "reference_seconds": 0.003837553027551621,
+    "success": false,
+    "evaluations": 5658,
+    "iterations": 200,
+    "score": -6941.994897951533,
+    "checked": -6941.9948979515475,
+    "reference_score": -6941.994897951547
+  },
+  {
+    "model": "JC69",
+    "seconds": 0.6815614479710348,
+    "reference_seconds": 0.003957500972319394,
+    "success": false,
+    "evaluations": 6123,
+    "iterations": 200,
+    "score": -6941.994897951538,
+    "checked": -6941.994897951554,
+    "reference_score": -6941.9948979515475
+  },
+  {
+    "model": "HKY85",
+    "seconds": 0.5960547239519656,
+    "reference_seconds": 0.0039002439589239657,
+    "success": false,
+    "evaluations": 5602,
+    "iterations": 200,
+    "score": -6793.190707172506,
+    "checked": -6793.190707172515,
+    "reference_score": -6793.190707172519
+  },
+  {
+    "model": "HKY85",
+    "seconds": 0.5823257500305772,
+    "reference_seconds": 0.003887111961375922,
+    "success": false,
+    "evaluations": 5406,
+    "iterations": 200,
+    "score": -6793.190707172511,
+    "checked": -6793.190707172517,
+    "reference_score": -6793.190707172516
+  },
+  {
+    "model": "HKY85",
+    "seconds": 0.5732361790142022,
+    "reference_seconds": 0.0037965079536661506,
+    "success": false,
+    "evaluations": 5306,
+    "iterations": 200,
+    "score": -6735.075116971941,
+    "checked": -6735.0751169719515,
+    "reference_score": -6735.075116971951
+  },
+  {
+    "model": "HKY85",
+    "seconds": 0.0017631480004638433,
+    "reference_seconds": 0.005701810994651169,
+    "success": true,
+    "evaluations": 16,
+    "iterations": 13,
+    "score": -6735.018098774667,
+    "checked": -6735.018098774664,
+    "reference_score": -6735.018098774665
+  },
+  {
+    "model": "HKY85",
+    "seconds": 0.6694830940105021,
+    "reference_seconds": 0.004318118968512863,
+    "success": false,
+    "evaluations": 6212,
+    "iterations": 200,
+    "score": -6735.646482874614,
+    "checked": -6735.646482874621,
+    "reference_score": -6735.646482874621
+  },
+  {
+    "model": "HKY85",
+    "seconds": 0.6525183439953253,
+    "reference_seconds": 0.004230552003718913,
+    "success": false,
+    "evaluations": 6100,
+    "iterations": 200,
+    "score": -6735.646482874611,
+    "checked": -6735.646482874621,
+    "reference_score": -6735.646482874618
+  },
+  {
+    "model": "HKY85",
+    "seconds": 0.6391117449966259,
+    "reference_seconds": 0.0036863129935227334,
+    "success": false,
+    "evaluations": 6001,
+    "iterations": 200,
+    "score": -6757.057508562575,
+    "checked": -6757.057508562585,
+    "reference_score": -6757.057508562585
+  },
+  {
+    "model": "HKY85",
+    "seconds": 0.6774363350123167,
+    "reference_seconds": 0.003925184020772576,
+    "success": false,
+    "evaluations": 6284,
+    "iterations": 200,
+    "score": -6757.05750856258,
+    "checked": -6757.057508562589,
+    "reference_score": -6757.057508562583
+  }
+]

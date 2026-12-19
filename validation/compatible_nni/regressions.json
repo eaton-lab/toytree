@@ -1,0 +1,25 @@
+{
+  "accelerated_regressions": {
+    "passed": 2741,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 74.66
+  },
+  "default_inference": {
+    "passed": 2254,
+    "skipped": 1,
+    "warnings": 3,
+    "seconds": 134.06
+  },
+  "initial_focused": {
+    "passed": 167,
+    "seconds": 11.33
+  },
+  "expanded_policy_tests": {
+    "passed": 13,
+    "seconds": 14.8
+  },
+  "independent_endpoints": 62,
+  "ruff": "passed",
+  "docs": "published, built, generated HTML checked; no live browser inspection"
+}

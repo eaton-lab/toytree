@@ -1,0 +1,30 @@
+{
+  "score": -2445.4359276805317,
+  "tree": "(r5:0.18397179374229933,(r3:0.2380675419433512,(r4:0.14717428041910982,(r2:0.10824032583771911,(r1:0.10474879721658761,r0:0.16105727476290216):0.010495165554196653):0.0077388423954076373):0.0034594651818834021):0,(r10:0.13868628701243624,((r6:0.20331744552053602,(r8:0.057217307873591201,r7:0.090298779101779109):0.01452518108483495):0.01574540452412973,(r11:0.11822255168722566,r9:0.2157144756103539):0.00023196854524138003):0.0028365604823854763):0.024945684584119297);",
+  "topology": "d8c87c775ffa29bc79ff97ea0fef1917",
+  "rf": 0.5555555555555556,
+  "proposals": 174,
+  "full_refits": 29,
+  "proposal_limit": 180,
+  "refit_limit": 80,
+  "stop": "max_evaluations",
+  "run_stops": [
+    "max_evaluations",
+    "max_evaluations",
+    "no_improving_refitted_nni"
+  ],
+  "errors": [],
+  "neighborhood_verified": false,
+  "config": {
+    "n": 12,
+    "scenario": "short_internal",
+    "seed": 19,
+    "start": "bionj",
+    "strategy": "perturb"
+  },
+  "seconds": 4.792793470027391,
+  "warnings": [
+    "Jupyter is migrating its paths to use standard platformdirs\ngiven by the platformdirs library.  To remove this warning and\nsee the appropriate new directories, set the environment variable\n`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.\nThe use of platformdirs will be the default in `jupyter_core` v6",
+    "Sequence perturbation search has warnings or incomplete attempts; returning the best verified tree. Inspect full=True reports."
+  ]
+}

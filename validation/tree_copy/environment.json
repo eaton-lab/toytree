@@ -1,0 +1,10 @@
+{
+  "python": "3.11.9",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "benchmark_threads": {
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "clock": "perf_counter",
+  "recursion_limit": 1000
+}

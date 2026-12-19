@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 import pytest
 
 import toytree
@@ -47,12 +48,13 @@ def test_write_single_feature_missing_feature_raises() -> None:
         tree.write(write_single_feature="state")
 
 
-def test_write_single_feature_nan_values_raise() -> None:
-    """Selected feature cannot contain NaN values."""
+def test_write_single_feature_nan_values_omit_tags() -> None:
+    """Numeric NaN values omit tags by default."""
     tree = toytree.rtree.unittree(4, seed=123)
     tree = tree.set_node_data("state", {0: np.nan}, default=1)
-    with pytest.raises(ToytreeError, match="cannot include NaN values"):
-        tree.write(write_single_feature="state")
+    text = tree.write(write_single_feature="state")
+    assert text.count("{1}") == tree.nnodes - 1
+    assert "{nan}" not in text
 
 
 def test_write_single_feature_is_not_supported_for_nexus() -> None:
@@ -230,4 +232,71 @@ def test_write_nexus_quotes_and_roundtrips_special_tip_names() -> None:
     assert "1 'x,y'," in nexus
     assert "2 'q''r'," in nexus
     parsed = toytree.tree(nexus)
-    assert parsed.get_tip_labels() == ["alpha beta", "x_y", "q'r"]
+    assert parsed.get_tip_labels() == ["alpha beta", "x,y", "q'r"]
+
+
+@pytest.mark.parametrize("missing", [None, np.nan, pd.NA, pd.NaT, ""])
+def test_skip_missing_tags_omits_whole_suffix(missing):
+    """Missing tags leave names, internal supports, and lengths untouched."""
+    tree = toytree.tree("((a:1,b:2)90:3,c:4)100;")
+    for node in tree:
+        node.state = missing
+    tree[0].state = "forest"
+    tree[1].state = 0
+    del tree[2].state
+    assert tree.write(write_single_feature="state") == (
+        "((a{forest}:1,b{0}:2)90:3,c:4)100;"
+    )
+
+
+def test_skip_missing_tags_retains_explicit_groups():
+    """Keep explicit markers and missing-looking text as ordinary groups."""
+    tree = toytree.tree("(a:1,b:2);")
+    tree[0].state = "Unassigned"
+    tree[1].state = "NA"
+    assert tree.write(write_single_feature="state") == (
+        "(a{Unassigned}:1,b{NA}:2);"
+    )
+
+
+def test_skip_all_missing_tags():
+    """Allow a present but entirely missing feature to produce no tags."""
+    tree = toytree.tree("(a:1,b:2);")
+    tree[0].state = None
+    text = tree.write(write_single_feature="state")
+    assert text == tree.write()
+
+
+def test_skip_missing_tags_metadata_roundtrip():
+    """Omitting curly tags must not omit typed metadata or sparse presence."""
+    tree = toytree.tree("((a:1,b:2):3,c:4);")
+    tree[0].state = "forest"
+    tree[1].state = None
+    tree[3].state = ""
+    tree[4].state = np.nan
+    text = tree.write(
+        write_single_feature="state", include_metadata=True,
+    )
+    restored = toytree.tree(text)
+    assert restored[0].state == "forest"
+    assert restored[1].state is None
+    assert not hasattr(restored[2], "state")
+    assert restored[3].state == ""
+    assert np.isnan(restored[4].state)
+
+
+def test_single_feature_absent_feature_preserves_destination(tmp_path):
+    """Reject misspelled features before modifying an existing destination."""
+    tree = toytree.tree("(a:1,b:2);")
+    destination = tmp_path / "tree.nwk"
+    destination.write_text("unchanged")
+    with pytest.raises(ToytreeError, match="not present"):
+        tree.write(destination, write_single_feature="absent")
+    assert destination.read_text() == "unchanged"
+
+
+def test_single_feature_api_has_no_missing_tag_switch():
+    """Missing-tag omission is unconditional in the public API."""
+    from inspect import signature
+
+    assert "skip_missing_tags" not in signature(toytree.ToyTree.write).parameters

@@ -1,0 +1,6561 @@
+{
+  "study": "Independent validation of public scalar continuous simulation",
+  "base_seed": 20260915,
+  "family_error_probability_bound": 1e-06,
+  "reference": "Gaussian affine tree law; independent diffusion integrals; no production simulator/fitter probability kernels",
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "toytree": "3.1.0.dev1"
+  },
+  "source_sha256": {
+    "validation/pcm_simulation/run_continuous_analytic.py": "cc1851d12e6c02030c31949fae7902c2ae844906fafbbbdbb21393dd4d1957b9",
+    "toytree/pcm/src/sim/sim_continuous.py": "b4f2da841cc9d5f36ef33dca057eee95a9dae3de4cf4dddda5364ac0578237cd",
+    "toytree/pcm/src/sim/_continuous_sim_shared.py": "7013f446fec1565aeee2da473cce0084376c4f616ef0900eb43bae7668c9993b",
+    "toytree/pcm/src/sim/_utils.py": "e3e9924c0b5224b4aeaa3ac6984520d2cfaf166c507b8a5ac58968be3e06a683"
+  },
+  "results": [
+    {
+      "total_statistical_checks": 132,
+      "per_check_tail_probability": 3.7878787878787875e-10,
+      "expected_mean": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "empirical_mean": [
+        1.9988166564976377,
+        1.989937785306634,
+        2.004009711888962,
+        1.9989755612655689,
+        1.9951319525105589,
+        2.000901632279959,
+        2.0
+      ],
+      "expected_covariance": [
+        [
+          0.6999999999999998,
+          0.41999999999999993,
+          0.0,
+          0.0,
+          0.41999999999999993,
+          0.0,
+          0.0
+        ],
+        [
+          0.41999999999999993,
+          0.6999999999999998,
+          0.0,
+          0.0,
+          0.41999999999999993,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.7,
+          0.21,
+          0.0,
+          0.21,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.21,
+          0.7,
+          0.0,
+          0.21,
+          0.0
+        ],
+        [
+          0.41999999999999993,
+          0.41999999999999993,
+          0.0,
+          0.0,
+          0.41999999999999993,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.21,
+          0.21,
+          0.0,
+          0.21,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.6955066517552192,
+          0.4159298526263013,
+          0.005158737444051473,
+          0.014822602823121202,
+          0.41750136415493916,
+          0.006448394669201437,
+          0.0
+        ],
+        [
+          0.4159298526263013,
+          0.7022856216956945,
+          0.005754486407561158,
+          0.005744880526551295,
+          0.41869915529465407,
+          0.00172792936434263,
+          0.0
+        ],
+        [
+          0.005158737444051473,
+          0.005754486407561158,
+          0.6883736235624439,
+          0.20446314079484348,
+          0.004145241597479971,
+          0.21010557528750964,
+          0.0
+        ],
+        [
+          0.014822602823121202,
+          0.005744880526551295,
+          0.20446314079484348,
+          0.6925949458335239,
+          0.007986576133630604,
+          0.20806539014144165,
+          0.0
+        ],
+        [
+          0.41750136415493916,
+          0.41869915529465407,
+          0.004145241597479971,
+          0.007986576133630604,
+          0.4177788831015373,
+          0.0027518283254383876,
+          0.0
+        ],
+        [
+          0.006448394669201437,
+          0.00172792936434263,
+          0.21010557528750964,
+          0.20806539014144165,
+          0.0027518283254383876,
+          0.2109269882848213,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.021175146890173146,
+      "checks": [
+        {
+          "check": "node:0:mean",
+          "kind": "mean",
+          "observed": -0.0014143660086959034,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "node:0:second_moment",
+          "kind": "second_moment",
+          "observed": 19871.6186215777,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": -0.012026646874771797,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20065.303477019843,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "node:2:mean",
+          "kind": "mean",
+          "observed": 0.004792522364873005,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "node:2:second_moment",
+          "kind": "second_moment",
+          "observed": 19667.817816069837,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": -0.0012244384839051072,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 19788.42702381496,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "node:4:mean",
+          "kind": "mean",
+          "observed": -0.007511560353931824,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "node:4:second_moment",
+          "kind": "second_moment",
+          "observed": 19894.232528644636,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "node:5:mean",
+          "kind": "mean",
+          "observed": 0.001967522939030654,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "node:5:second_moment",
+          "kind": "second_moment",
+          "observed": 20088.284598554405,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.01186489070643302,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20211.87743565397,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.007513754623471059,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19907.60695270997,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.004388932859018516,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19622.325720422283,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0023887172673612697,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19917.110717225234,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.00013429904071354776,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19406.51988489287,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.001865916550943701,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20253.525760499793,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,4:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.006963436003326109,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,4:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19877.343324777055,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,4:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.0043224221369940734,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,4:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19880.492481292185,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,5:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.002185648497550431,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,5:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19638.172542893135,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,5:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.0002953136027736051,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,5:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20205.064381943812,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.011892948623277028,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19702.14674918595,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.005115298496897243,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20030.974543903736,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.007638314804972056,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19762.72580680165,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.009369932315202213,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20091.004694033152,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,4:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.009816053349785962,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,4:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20190.442443423104,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,4:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.010664472987707015,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,4:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19974.110361087136,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,5:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.01149323453428084,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,5:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19994.6538736666,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,5:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.00960289963950401,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,5:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20146.559751850575,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.0050852600618797265,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19837.597710332262,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0022128316858394293,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19669.17418665555,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,4:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.008388694112387005,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,4:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19604.678990518234,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,4:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.0008110509072393866,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,4:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19900.76767605253,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,5:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.0044401137271325814,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,5:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19554.6718886631,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,5:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.004258675492640578,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,5:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19842.28214168851,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:3,4:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.003631868893837307,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:3,4:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19542.869226210714,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:3,4:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.005567876125789085,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:3,4:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20113.33895004147,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:3,5:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.0027515300205719784,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:3,5:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19893.51648308007,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:3,5:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.00010648670098972133,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:3,5:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19844.40172031922,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:4,5:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.007269113244903706,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:4,5:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19784.1972931899,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "nodes:4,5:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.004997213447931484,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "nodes:4,5:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20133.635810705884,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "edge:6->4:mean",
+          "kind": "mean",
+          "observed": -0.007511560353931824,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "edge:6->4:second_moment",
+          "kind": "second_moment",
+          "observed": 19894.232528644636,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "edge:6->4:cdf:-2",
+          "kind": "count",
+          "observed": 464,
+          "lower": 331.0,
+          "upper": 590.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->4:cdf:-1",
+          "kind": "count",
+          "observed": 3195,
+          "lower": 2859.0,
+          "upper": 3495.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->4:cdf:0",
+          "kind": "count",
+          "observed": 10053,
+          "lower": 9565.0,
+          "upper": 10435.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->4:cdf:1",
+          "kind": "count",
+          "observed": 16875,
+          "lower": 16505.0,
+          "upper": 17141.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->4:cdf:2",
+          "kind": "count",
+          "observed": 19557,
+          "lower": 19410.0,
+          "upper": 19669.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0:mean",
+          "kind": "mean",
+          "observed": 0.0069634360033261075,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0:second_moment",
+          "kind": "second_moment",
+          "observed": 19877.343324777048,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0:cdf:-2",
+          "kind": "count",
+          "observed": 439,
+          "lower": 331.0,
+          "upper": 590.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0:cdf:-1",
+          "kind": "count",
+          "observed": 3145,
+          "lower": 2859.0,
+          "upper": 3495.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0:cdf:0",
+          "kind": "count",
+          "observed": 9978,
+          "lower": 9565.0,
+          "upper": 10435.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0:cdf:1",
+          "kind": "count",
+          "observed": 16819,
+          "lower": 16505.0,
+          "upper": 17141.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0:cdf:2",
+          "kind": "count",
+          "observed": 19522,
+          "lower": 19410.0,
+          "upper": 19669.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:mean",
+          "kind": "mean",
+          "observed": -0.009816053349785959,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20190.442443423097,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:-2",
+          "kind": "count",
+          "observed": 457,
+          "lower": 331.0,
+          "upper": 590.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:-1",
+          "kind": "count",
+          "observed": 3269,
+          "lower": 2859.0,
+          "upper": 3495.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:0",
+          "kind": "count",
+          "observed": 10090,
+          "lower": 9565.0,
+          "upper": 10435.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:1",
+          "kind": "count",
+          "observed": 16866,
+          "lower": 16505.0,
+          "upper": 17141.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:2",
+          "kind": "count",
+          "observed": 19519,
+          "lower": 19410.0,
+          "upper": 19669.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->5:mean",
+          "kind": "mean",
+          "observed": 0.001967522939030654,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "edge:6->5:second_moment",
+          "kind": "second_moment",
+          "observed": 20088.284598554405,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "edge:6->5:cdf:-2",
+          "kind": "count",
+          "observed": 452,
+          "lower": 331.0,
+          "upper": 590.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->5:cdf:-1",
+          "kind": "count",
+          "observed": 3219,
+          "lower": 2859.0,
+          "upper": 3495.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->5:cdf:0",
+          "kind": "count",
+          "observed": 9963,
+          "lower": 9565.0,
+          "upper": 10435.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->5:cdf:1",
+          "kind": "count",
+          "observed": 16788,
+          "lower": 16505.0,
+          "upper": 17141.0,
+          "passed": true
+        },
+        {
+          "check": "edge:6->5:cdf:2",
+          "kind": "count",
+          "observed": 19524,
+          "lower": 19410.0,
+          "upper": 19669.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->2:mean",
+          "kind": "mean",
+          "observed": 0.004440113727132579,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "edge:5->2:second_moment",
+          "kind": "second_moment",
+          "observed": 19554.6718886631,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "edge:5->2:cdf:-2",
+          "kind": "count",
+          "observed": 447,
+          "lower": 331.0,
+          "upper": 590.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->2:cdf:-1",
+          "kind": "count",
+          "observed": 3052,
+          "lower": 2859.0,
+          "upper": 3495.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->2:cdf:0",
+          "kind": "count",
+          "observed": 9933,
+          "lower": 9565.0,
+          "upper": 10435.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->2:cdf:1",
+          "kind": "count",
+          "observed": 16907,
+          "lower": 16505.0,
+          "upper": 17141.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->2:cdf:2",
+          "kind": "count",
+          "observed": 19565,
+          "lower": 19410.0,
+          "upper": 19669.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->3:mean",
+          "kind": "mean",
+          "observed": -0.002751530020571979,
+          "lower": -0.043512315783392735,
+          "upper": 0.043512315783392735,
+          "passed": true
+        },
+        {
+          "check": "edge:5->3:second_moment",
+          "kind": "second_moment",
+          "observed": 19893.51648308007,
+          "lower": 18793.75682729085,
+          "upper": 21255.396168848893,
+          "passed": true
+        },
+        {
+          "check": "edge:5->3:cdf:-2",
+          "kind": "count",
+          "observed": 436,
+          "lower": 331.0,
+          "upper": 590.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->3:cdf:-1",
+          "kind": "count",
+          "observed": 3196,
+          "lower": 2859.0,
+          "upper": 3495.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->3:cdf:0",
+          "kind": "count",
+          "observed": 10007,
+          "lower": 9565.0,
+          "upper": 10435.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->3:cdf:1",
+          "kind": "count",
+          "observed": 16853,
+          "lower": 16505.0,
+          "upper": 17141.0,
+          "passed": true
+        },
+        {
+          "check": "edge:5->3:cdf:2",
+          "kind": "count",
+          "observed": 19554,
+          "lower": 19410.0,
+          "upper": 19669.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 5050,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 5077,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,3",
+          "kind": "count",
+          "observed": 5075,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,4",
+          "kind": "count",
+          "observed": 5016,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,5",
+          "kind": "count",
+          "observed": 5076,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 4974,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,3",
+          "kind": "count",
+          "observed": 4986,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,4",
+          "kind": "count",
+          "observed": 4960,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,5",
+          "kind": "count",
+          "observed": 5021,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:2,3",
+          "kind": "count",
+          "observed": 5011,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:2,4",
+          "kind": "count",
+          "observed": 5050,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:2,5",
+          "kind": "count",
+          "observed": 5070,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:3,4",
+          "kind": "count",
+          "observed": 4915,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:3,5",
+          "kind": "count",
+          "observed": 4976,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:4,5",
+          "kind": "count",
+          "observed": 4923,
+          "lower": 4626.0,
+          "upper": 5380.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 2054,
+          "lower": 1744.0,
+          "upper": 2266.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 10073,
+          "lower": 9565.0,
+          "upper": 10435.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 18011,
+          "lower": 17734.0,
+          "upper": 18256.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:6",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.3865430191476098e-11,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "bm_balanced",
+      "configuration": {
+        "newick": "((a:0.4,b:0.4)left:0.6,(c:0.7,d:0.7)right:0.3)root;",
+        "model": "BM",
+        "params": 0.7,
+        "root_state": 2.0
+      },
+      "node_names": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "left",
+        "right",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 2652612548,
+      "seconds": 1.962581790983677
+    },
+    {
+      "total_statistical_checks": 69,
+      "per_check_tail_probability": 7.246376811594203e-10,
+      "expected_mean": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "empirical_mean": [
+        1.9900804804298442,
+        1.99964532395504,
+        2.0071090999173697,
+        1.996709148224095,
+        2.0
+      ],
+      "expected_covariance": [
+        [
+          0.38499999999999995,
+          0.24499999999999997,
+          0.0,
+          0.24499999999999997,
+          0.0
+        ],
+        [
+          0.24499999999999997,
+          0.7349999999999999,
+          0.0,
+          0.24499999999999997,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.77,
+          0.0,
+          0.0
+        ],
+        [
+          0.24499999999999997,
+          0.24499999999999997,
+          0.0,
+          0.24499999999999997,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.3864271913137418,
+          0.2471486293563711,
+          0.003192551445988856,
+          0.24594945663529424,
+          0.0
+        ],
+        [
+          0.2471486293563711,
+          0.7377149832176805,
+          6.544034447317326e-05,
+          0.2465811341678248,
+          0.0
+        ],
+        [
+          0.003192551445988856,
+          6.544034447317326e-05,
+          0.7740309675922402,
+          0.0006927404935717672,
+          0.0
+        ],
+        [
+          0.24594945663529424,
+          0.2465811341678248,
+          0.0006927404935717672,
+          0.24718361417475598,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.008912710917371494,
+      "checks": [
+        {
+          "check": "node:0:mean",
+          "kind": "mean",
+          "observed": -0.0159867533234806,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:0:second_moment",
+          "kind": "second_moment",
+          "observed": 20074.139808506075,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": -0.0004137025400630078,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20073.877094358657,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:2:mean",
+          "kind": "mean",
+          "observed": 0.008101571246916593,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:2:second_moment",
+          "kind": "second_moment",
+          "observed": 20104.700456941297,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": -0.006648524590333469,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 20178.25421834743,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.012050570141406997,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19995.076692656512,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.00809720048001567,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20104.83768005174,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.01584486155802944,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19983.949021887514,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.0026150511115298988,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20205.078126371587,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.017715859869216196,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20244.556031129883,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.012482627610179054,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20098.38783498368,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.0060840159634055905,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20087.907908584388,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0055057953066633995,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20091.386465101226,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.004194536758486474,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20070.870573746404,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.003006780669583243,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20109.671642559,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.010322818724831165,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20095.154695169505,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0037899294701827344,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20149.754931116055,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": -0.006648524590333469,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 20178.25421834743,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 476,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3185,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 10073,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16878,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19546,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:mean",
+          "kind": "mean",
+          "observed": -0.017715859869216196,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:second_moment",
+          "kind": "second_moment",
+          "observed": 20244.55603112988,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-2",
+          "kind": "count",
+          "observed": 488,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-1",
+          "kind": "count",
+          "observed": 3290,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:0",
+          "kind": "count",
+          "observed": 10136,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:1",
+          "kind": "count",
+          "observed": 16838,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:2",
+          "kind": "count",
+          "observed": 19555,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:mean",
+          "kind": "mean",
+          "observed": 0.004194536758486473,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20070.870573746404,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-2",
+          "kind": "count",
+          "observed": 466,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-1",
+          "kind": "count",
+          "observed": 3139,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:0",
+          "kind": "count",
+          "observed": 10008,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:1",
+          "kind": "count",
+          "observed": 16787,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:2",
+          "kind": "count",
+          "observed": 19528,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:mean",
+          "kind": "mean",
+          "observed": 0.008101571246916593,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:second_moment",
+          "kind": "second_moment",
+          "observed": 20104.700456941297,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-2",
+          "kind": "count",
+          "observed": 438,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-1",
+          "kind": "count",
+          "observed": 3121,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:0",
+          "kind": "count",
+          "observed": 9966,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:1",
+          "kind": "count",
+          "observed": 16736,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:2",
+          "kind": "count",
+          "observed": 19525,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 5112,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 5006,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,3",
+          "kind": "count",
+          "observed": 5063,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 5109,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,3",
+          "kind": "count",
+          "observed": 5094,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:2,3",
+          "kind": "count",
+          "observed": 5006,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 1972,
+          "lower": 1748.0,
+          "upper": 2261.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 9929,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 17999,
+          "lower": 17739.0,
+          "upper": 18252.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.329065367348993e-11,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "bm_nonultrametric",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7)ancestor:0.35,c:1.1)root;",
+        "model": "BM",
+        "params": 0.7,
+        "root_state": 2.0
+      },
+      "node_names": [
+        "a",
+        "b",
+        "c",
+        "ancestor",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 566869839,
+      "seconds": 1.5960050818976015
+    },
+    {
+      "total_statistical_checks": 45,
+      "per_check_tail_probability": 1.111111111111111e-09,
+      "expected_mean": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "empirical_mean": [
+        2.0,
+        2.0000645168502222,
+        2.005779309056386,
+        1.9967946622367791,
+        2.0
+      ],
+      "expected_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.999999999999998e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.48999999999999994,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          2.0999999999999996,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.993546788968853e-05,
+          1.0508782960789939e-05,
+          -1.8493348334533917e-05,
+          0.0
+        ],
+        [
+          0.0,
+          1.0508782960789939e-05,
+          0.4905830756534354,
+          -0.0016037625224557415,
+          0.0
+        ],
+        [
+          0.0,
+          -1.8493348334533917e-05,
+          -0.0016037625224557415,
+          2.06052419498918,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.018798002386104625,
+      "checks": [
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": 0.007711238519097158,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19981.56225419673,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:2:mean",
+          "kind": "mean",
+          "observed": 0.008256155794848823,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:2:second_moment",
+          "kind": "second_moment",
+          "observed": 20023.79900626267,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": -0.002211893196458483,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 19624.039952277904,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.008163405786344776,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20022.935236003163,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.008347726478879722,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20024.65071060243,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.0022563764468456087,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19624.404111803302,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.002167336218141335,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19623.69962677815,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.005582787891907901,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19724.43857673766,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0015993879401326318,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19674.90151040697,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:mean",
+          "kind": "mean",
+          "observed": 0.007711238519097158,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:second_moment",
+          "kind": "second_moment",
+          "observed": 19981.56225419673,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:-2",
+          "kind": "count",
+          "observed": 451,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:-1",
+          "kind": "count",
+          "observed": 3077,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:0",
+          "kind": "count",
+          "observed": 9988,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:1",
+          "kind": "count",
+          "observed": 16801,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:2",
+          "kind": "count",
+          "observed": 19513,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:mean",
+          "kind": "mean",
+          "observed": 0.008256155794848823,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:second_moment",
+          "kind": "second_moment",
+          "observed": 20023.79900626267,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-2",
+          "kind": "count",
+          "observed": 460,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-1",
+          "kind": "count",
+          "observed": 3071,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:0",
+          "kind": "count",
+          "observed": 10000,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:1",
+          "kind": "count",
+          "observed": 16765,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:2",
+          "kind": "count",
+          "observed": 19542,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": -0.002211893196458483,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 19624.039952277904,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 443,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3149,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 10055,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16900,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19575,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 4966,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 5051,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 5047,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 2047,
+          "lower": 1751.0,
+          "upper": 2258.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 10024,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 18055,
+          "lower": 17742.0,
+          "upper": 18249.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:0",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.8187391312930863e-11,
+          "passed": true
+        },
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.8187391312930863e-11,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.8187391312930863e-11,
+          "passed": true
+        },
+        {
+          "check": "zero_edge:0",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "bm_polytomy",
+      "configuration": {
+        "newick": "(zero:0,short:0.0001,medium:0.7,long:3)root;",
+        "model": "BM",
+        "params": 0.7,
+        "root_state": 2.0
+      },
+      "node_names": [
+        "zero",
+        "short",
+        "medium",
+        "long",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 3343082046,
+      "seconds": 1.5625453828833997
+    },
+    {
+      "total_statistical_checks": 69,
+      "per_check_tail_probability": 7.246376811594203e-10,
+      "expected_mean": [
+        3.5505540034750975,
+        2.850962079499311,
+        2.8014059058975507,
+        3.9711404594451705,
+        5.0
+      ],
+      "empirical_mean": [
+        3.548980111990874,
+        2.8527449170415524,
+        2.8035280932529543,
+        3.96884965697715,
+        5.0
+      ],
+      "expected_covariance": [
+        [
+          0.21375220359329364,
+          0.05628833102508846,
+          0.0,
+          0.1303844311646375,
+          0.0
+        ],
+        [
+          0.05628833102508846,
+          0.26819928136471965,
+          0.0,
+          0.07155649298865367,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.270852963046054,
+          0.0,
+          0.0
+        ],
+        [
+          0.1303844311646375,
+          0.07155649298865367,
+          0.0,
+          0.16575109733318508,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.21457802186415753,
+          0.05728822029083568,
+          0.00046104202851726244,
+          0.13260503470717958,
+          0.0
+        ],
+        [
+          0.05728822029083568,
+          0.2707620110969206,
+          0.0006146625925821022,
+          0.07280859929559724,
+          0.0
+        ],
+        [
+          0.00046104202851726244,
+          0.0006146625925821022,
+          0.26759916036753745,
+          0.001838436794764297,
+          0.0
+        ],
+        [
+          0.13260503470717958,
+          0.07280859929559724,
+          0.001838436794764297,
+          0.1677048945362583,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.012013169957322174,
+      "checks": [
+        {
+          "check": "node:0:mean",
+          "kind": "mean",
+          "observed": -0.0034042346295683266,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:0:second_moment",
+          "kind": "second_moment",
+          "observed": 20077.2687492322,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": 0.003442571474151066,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20191.10638322076,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:2:mean",
+          "kind": "mean",
+          "observed": 0.004077715547432709,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:2:second_moment",
+          "kind": "second_moment",
+          "observed": 19759.736600853554,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": -0.005626773535869524,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 20235.750741263055,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.0055230965980416795,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20075.195675798237,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0002709866972726289,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20181.263967456358,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.0053094215275381286,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19861.740291053047,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0007876276530570433,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19937.85042115579,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.002080543893991338,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19720.11631489936,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.004829840592310066,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20225.554786648965,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.00046220238819136625,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19928.749090597747,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.005318735309355676,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20019.97031806952,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.007553661624839404,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20138.380715255567,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.0006686856050159662,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20243.326469117048,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.006678655479035788,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19772.0186541257,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.00025518351292991303,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20108.879798874084,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": -0.005626773535869524,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 20235.750741263055,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 491,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3231,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 10054,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16809,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19575,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:mean",
+          "kind": "mean",
+          "observed": 0.0006841154750468677,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:second_moment",
+          "kind": "second_moment",
+          "observed": 19737.60129304118,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-2",
+          "kind": "count",
+          "observed": 453,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-1",
+          "kind": "count",
+          "observed": 3134,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:0",
+          "kind": "count",
+          "observed": 9968,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:1",
+          "kind": "count",
+          "observed": 16889,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:2",
+          "kind": "count",
+          "observed": 19518,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:mean",
+          "kind": "mean",
+          "observed": 0.005689921098432465,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20155.55943613015,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-2",
+          "kind": "count",
+          "observed": 424,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-1",
+          "kind": "count",
+          "observed": 3201,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:0",
+          "kind": "count",
+          "observed": 10018,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:1",
+          "kind": "count",
+          "observed": 16763,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:2",
+          "kind": "count",
+          "observed": 19535,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:mean",
+          "kind": "mean",
+          "observed": 0.0040777155474322835,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:second_moment",
+          "kind": "second_moment",
+          "observed": 19759.736600853554,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-2",
+          "kind": "count",
+          "observed": 429,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-1",
+          "kind": "count",
+          "observed": 3134,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:0",
+          "kind": "count",
+          "observed": 9956,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:1",
+          "kind": "count",
+          "observed": 16783,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:2",
+          "kind": "count",
+          "observed": 19545,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 5003,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 5044,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,3",
+          "kind": "count",
+          "observed": 5050,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 4928,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,3",
+          "kind": "count",
+          "observed": 4972,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:2,3",
+          "kind": "count",
+          "observed": 5002,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 1980,
+          "lower": 1748.0,
+          "upper": 2261.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 9889,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 18055,
+          "lower": 17739.0,
+          "upper": 18252.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.3167808207563618e-11,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "ou_shifted",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7)ancestor:0.35,c:1.1)root;",
+        "model": "OU",
+        "params": [
+          0.7,
+          1.2
+        ],
+        "root_state": 5.0,
+        "optimum": 2.0
+      },
+      "node_names": [
+        "a",
+        "b",
+        "c",
+        "ancestor",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 2176831355,
+      "seconds": 1.8765700301155448
+    },
+    {
+      "total_statistical_checks": 45,
+      "per_check_tail_probability": 1.111111111111111e-09,
+      "expected_mean": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "empirical_mean": [
+        2.0,
+        1.9999028676885595,
+        2.0006407089063227,
+        1.9986212366257308,
+        2.0
+      ],
+      "expected_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.997200746517358e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.08717643692480774,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.08749999999669676,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.088915314336551e-05,
+          -1.0326334023209956e-05,
+          2.8677649543588722e-06,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0326334023209956e-05,
+          0.08663333033696377,
+          -0.0009385313081612112,
+          0.0
+        ],
+        [
+          0.0,
+          2.8677649543588722e-06,
+          -0.0009385313081612112,
+          0.08751633284708811,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.013107322648251984,
+      "checks": [
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": -0.011611853737561151,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20262.146452965044,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:2:mean",
+          "kind": "mean",
+          "observed": 0.00217000734462854,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:2:second_moment",
+          "kind": "second_moment",
+          "observed": 19875.40059974866,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": -0.004661070928181043,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 20003.733222946732,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.0024979810084420112,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19880.445102439873,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.001840292976203461,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19870.97644084146,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.004330972432853539,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20002.629775001027,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.004987444291947206,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20005.24963647977,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.004831931113461812,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20154.604582354354,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.0017659209196972177,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19724.766958138123,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:mean",
+          "kind": "mean",
+          "observed": -0.011611853737561151,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20262.146452965044,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:-2",
+          "kind": "count",
+          "observed": 482,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:-1",
+          "kind": "count",
+          "observed": 3255,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:0",
+          "kind": "count",
+          "observed": 10098,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:1",
+          "kind": "count",
+          "observed": 16820,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:2",
+          "kind": "count",
+          "observed": 19539,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:mean",
+          "kind": "mean",
+          "observed": 0.0021700073446285387,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:second_moment",
+          "kind": "second_moment",
+          "observed": 19875.40059974866,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-2",
+          "kind": "count",
+          "observed": 478,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-1",
+          "kind": "count",
+          "observed": 3149,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:0",
+          "kind": "count",
+          "observed": 9916,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:1",
+          "kind": "count",
+          "observed": 16845,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:2",
+          "kind": "count",
+          "observed": 19551,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": -0.004661070928181043,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 20003.733222946732,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 461,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3242,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 10041,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16827,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19541,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 5008,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 5077,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 4991,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 2002,
+          "lower": 1751.0,
+          "upper": 2258.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 9940,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 17990,
+          "lower": 17742.0,
+          "upper": 18249.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:0",
+          "max_absolute_error": 0.0,
+          "tolerance": 8.41714661384812e-12,
+          "passed": true
+        },
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 8.41714661384812e-12,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0",
+          "max_absolute_error": 0.0,
+          "tolerance": 8.41714661384812e-12,
+          "passed": true
+        },
+        {
+          "check": "zero_edge:0",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "ou_polytomy",
+      "configuration": {
+        "newick": "(zero:0,short:0.0001,medium:0.7,long:3)root;",
+        "model": "OU",
+        "params": [
+          0.7,
+          4.0
+        ],
+        "root_state": 2.0
+      },
+      "node_names": [
+        "zero",
+        "short",
+        "medium",
+        "long",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 129991556,
+      "seconds": 1.7634162451140583
+    },
+    {
+      "total_statistical_checks": 69,
+      "per_check_tail_probability": 7.246376811594203e-10,
+      "expected_mean": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "empirical_mean": [
+        1.9941711951645495,
+        1.9921315979413778,
+        1.9991539177019992,
+        1.9970110267202505,
+        2.0
+      ],
+      "expected_covariance": [
+        [
+          0.3114681315522514,
+          0.21368922622624026,
+          0.0,
+          0.21368922622624026,
+          0.0
+        ],
+        [
+          0.21368922622624026,
+          0.4972532919995552,
+          0.0,
+          0.21368922622624026,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5120649522786163,
+          0.0,
+          0.0
+        ],
+        [
+          0.21368922622624026,
+          0.21368922622624026,
+          0.0,
+          0.21368922622624026,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.30757475575425586,
+          0.21420892328121144,
+          0.0004295826892298875,
+          0.21091144490088237,
+          0.0
+        ],
+        [
+          0.21420892328121144,
+          0.5022629652187377,
+          -0.002760456567714165,
+          0.214091343051974,
+          0.0
+        ],
+        [
+          0.0004295826892298875,
+          -0.002760456567714165,
+          0.515478795577682,
+          0.0015672236191485419,
+          0.0
+        ],
+        [
+          0.21091144490088237,
+          0.214091343051974,
+          0.0015672236191485419,
+          0.21210418819530877,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.012500077547556061,
+      "checks": [
+        {
+          "check": "node:0:mean",
+          "kind": "mean",
+          "observed": -0.010444140495866516,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:0:second_moment",
+          "kind": "second_moment",
+          "observed": 19749.99844904888,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": -0.011158291681888003,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20201.493818131923,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:2:mean",
+          "kind": "mean",
+          "observed": -0.001182360963341194,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:2:second_moment",
+          "kind": "second_moment",
+          "observed": 20133.336338832596,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": -0.0064659258425336175,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 19851.650168899636,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.003302832421323489,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20004.033288513114,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.012319844729527926,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20034.878921565745,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.0054906805724384685,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19967.488910799726,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.007355350981628181,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20009.219614536047,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.009081759465927342,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20015.78025884658,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.009034799318478465,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19768.32416459036,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.0069898288086099585,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20276.313833277607,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.008674164077496428,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20057.516118415064,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.009163120250596839,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20184.819012919514,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.010176360492786854,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20074.30011303752,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.0025153898530702883,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19964.019718829524,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.0045017035250331195,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20136.77503081432,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": -0.0064659258425336175,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 19851.650168899636,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 475,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3172,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 10032,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16870,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19555,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:mean",
+          "kind": "mean",
+          "observed": -0.009081759465927342,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:second_moment",
+          "kind": "second_moment",
+          "observed": 20015.78025884657,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-2",
+          "kind": "count",
+          "observed": 458,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-1",
+          "kind": "count",
+          "observed": 3218,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:0",
+          "kind": "count",
+          "observed": 10043,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:1",
+          "kind": "count",
+          "observed": 16908,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:2",
+          "kind": "count",
+          "observed": 19549,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:mean",
+          "kind": "mean",
+          "observed": -0.009163120250596839,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20184.819012919514,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-2",
+          "kind": "count",
+          "observed": 518,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-1",
+          "kind": "count",
+          "observed": 3204,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:0",
+          "kind": "count",
+          "observed": 10091,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:1",
+          "kind": "count",
+          "observed": 16894,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:2",
+          "kind": "count",
+          "observed": 19560,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:mean",
+          "kind": "mean",
+          "observed": -0.001182360963341194,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:second_moment",
+          "kind": "second_moment",
+          "observed": 20133.336338832596,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-2",
+          "kind": "count",
+          "observed": 471,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-1",
+          "kind": "count",
+          "observed": 3193,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:0",
+          "kind": "count",
+          "observed": 10067,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:1",
+          "kind": "count",
+          "observed": 16789,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:2",
+          "kind": "count",
+          "observed": 19531,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 5028,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 5113,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,3",
+          "kind": "count",
+          "observed": 5047,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 5117,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,3",
+          "kind": "count",
+          "observed": 5055,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:2,3",
+          "kind": "count",
+          "observed": 5014,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 2016,
+          "lower": 1748.0,
+          "upper": 2261.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 10058,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 17967,
+          "lower": 17739.0,
+          "upper": 18252.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.1883093531273633e-11,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "eb_decelerating",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7)ancestor:0.35,c:1.1)root;",
+        "model": "EB",
+        "params": [
+          0.7,
+          -0.8
+        ],
+        "root_state": 2.0
+      },
+      "node_names": [
+        "a",
+        "b",
+        "c",
+        "ancestor",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 2668490192,
+      "seconds": 2.2505760591011494
+    },
+    {
+      "total_statistical_checks": 45,
+      "per_check_tail_probability": 1.111111111111111e-09,
+      "expected_mean": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "empirical_mean": [
+        2.0,
+        2.000063105439278,
+        1.9997327041414228,
+        2.0220630775840007,
+        2.0
+      ],
+      "expected_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.000140001866685e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5654771715905146,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          4.060204614788958,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.155635419679142e-05,
+          -7.665573477017414e-05,
+          0.00012280123482712762,
+          0.0
+        ],
+        [
+          0.0,
+          -7.665573477017414e-05,
+          0.5613424366904687,
+          0.00552627075239456,
+          0.0
+        ],
+        [
+          0.0,
+          0.00012280123482712762,
+          0.00552627075239456,
+          4.0140337561470405,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.02221318684640473,
+      "checks": [
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": 0.0075424672174807285,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20444.263736928093,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:2:mean",
+          "kind": "mean",
+          "observed": -0.00035545505221145745,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:2:second_moment",
+          "kind": "second_moment",
+          "observed": 19853.761208841865,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": 0.010949445642861603,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 19772.56880860761,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.00043934665750327466,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19859.256003163,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.0002715194486070409,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19848.4125950894,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.010918033610660384,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19771.37060644947,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.010980668899696493,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19773.790171556466,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.010382647498050934,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19734.70663188539,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.01013408571879297,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19830.28209094383,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:mean",
+          "kind": "mean",
+          "observed": 0.0075424672174807285,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20444.263736928093,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:-2",
+          "kind": "count",
+          "observed": 484,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:-1",
+          "kind": "count",
+          "observed": 3181,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:0",
+          "kind": "count",
+          "observed": 9938,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:1",
+          "kind": "count",
+          "observed": 16793,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->1:cdf:2",
+          "kind": "count",
+          "observed": 19502,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:mean",
+          "kind": "mean",
+          "observed": -0.00035545505221145745,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:second_moment",
+          "kind": "second_moment",
+          "observed": 19853.761208841865,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-2",
+          "kind": "count",
+          "observed": 447,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-1",
+          "kind": "count",
+          "observed": 3157,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:0",
+          "kind": "count",
+          "observed": 9989,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:1",
+          "kind": "count",
+          "observed": 16837,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:2",
+          "kind": "count",
+          "observed": 19542,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": 0.010949445642861603,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 19772.56880860761,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 428,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3085,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 9949,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16814,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19545,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 4914,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 4968,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 4978,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 1972,
+          "lower": 1751.0,
+          "upper": 2258.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 10018,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 17993,
+          "lower": 17742.0,
+          "upper": 18249.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:0",
+          "max_absolute_error": 0.0,
+          "tolerance": 2.2013303286914307e-11,
+          "passed": true
+        },
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 2.2013303286914307e-11,
+          "passed": true
+        },
+        {
+          "check": "edge:4->0",
+          "max_absolute_error": 0.0,
+          "tolerance": 2.2013303286914307e-11,
+          "passed": true
+        },
+        {
+          "check": "zero_edge:0",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "eb_accelerating",
+      "configuration": {
+        "newick": "(zero:0,short:0.0001,medium:0.7,long:3)root;",
+        "model": "EB",
+        "params": [
+          0.7,
+          0.4
+        ],
+        "root_state": 2.0
+      },
+      "node_names": [
+        "zero",
+        "short",
+        "medium",
+        "long",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 764762022,
+      "seconds": 3.2464503559749573
+    },
+    {
+      "total_statistical_checks": 45,
+      "per_check_tail_probability": 1.111111111111111e-09,
+      "expected_mean": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "empirical_mean": [
+        1.9967208852281202,
+        2.000738507350346,
+        2.0,
+        2.0001926937004337,
+        2.0
+      ],
+      "expected_covariance": [
+        [
+          0.3900000000000001,
+          0.06999999999999998,
+          0.0,
+          0.06999999999999998,
+          0.0
+        ],
+        [
+          0.06999999999999998,
+          0.20999999999999996,
+          0.0,
+          0.06999999999999998,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.06999999999999998,
+          0.06999999999999998,
+          0.0,
+          0.06999999999999998,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.3902923570740062,
+          0.07199420286875279,
+          0.0,
+          0.06993258629185017,
+          0.0
+        ],
+        [
+          0.07199420286875279,
+          0.21019412753290662,
+          0.0,
+          0.06903939472946304,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.06993258629185017,
+          0.06903939472946304,
+          0.0,
+          0.06916937407034807,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.01186608470931304,
+      "checks": [
+        {
+          "check": "node:0:mean",
+          "kind": "mean",
+          "observed": -0.005250785945350442,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:0:second_moment",
+          "kind": "second_moment",
+          "observed": 20014.99267046185,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": 0.0016115551591679381,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20018.488336467286,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": 0.0007283137294265437,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 19762.678305813748,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.005923660647915367,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19847.742559539438,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.002953396137272849,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20120.942982281587,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.006137348284401,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19974.784910040864,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.003984552469669,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19977.563457601813,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.001458748339246811,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20183.530306332654,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.00143687441626356,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19878.204336294322,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": 0.0007283137294265437,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 19762.678305813748,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 445,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3135,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 9976,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16873,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19536,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:mean",
+          "kind": "mean",
+          "observed": -0.006137348284401,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:second_moment",
+          "kind": "second_moment",
+          "observed": 19974.784910040864,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-2",
+          "kind": "count",
+          "observed": 451,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-1",
+          "kind": "count",
+          "observed": 3194,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:0",
+          "kind": "count",
+          "observed": 10042,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:1",
+          "kind": "count",
+          "observed": 16863,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:2",
+          "kind": "count",
+          "observed": 19534,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:mean",
+          "kind": "mean",
+          "observed": 0.001458748339246809,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20183.53030633265,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-2",
+          "kind": "count",
+          "observed": 469,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-1",
+          "kind": "count",
+          "observed": 3239,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:0",
+          "kind": "count",
+          "observed": 10008,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:1",
+          "kind": "count",
+          "observed": 16762,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:2",
+          "kind": "count",
+          "observed": 19553,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 5031,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 4996,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 5031,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 1998,
+          "lower": 1751.0,
+          "upper": 2258.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 10025,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 18019,
+          "lower": 17742.0,
+          "upper": 18249.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:2",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.1072975518902173e-11,
+          "passed": true
+        },
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.1072975518902173e-11,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.1072975518902173e-11,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "bm_regimes",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7)ancestor:0.35,c:1.1)root;",
+        "model": "BM",
+        "root_state": 2.0,
+        "params": {
+          "slow": 0.2,
+          "fast": 1.6,
+          "quiet": 0.0
+        },
+        "regimes": {
+          "a": "fast",
+          "b": "slow",
+          "ancestor": "slow",
+          "c": "quiet"
+        }
+      },
+      "node_names": [
+        "a",
+        "b",
+        "c",
+        "ancestor",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 2232429815,
+      "seconds": 2.92723530693911
+    },
+    {
+      "total_statistical_checks": 45,
+      "per_check_tail_probability": 1.111111111111111e-09,
+      "expected_mean": [
+        4.511567482911451,
+        3.863421046858159,
+        2.8014059058975507,
+        4.511567482911451,
+        5.0
+      ],
+      "empirical_mean": [
+        4.513772632693155,
+        3.8630753705104683,
+        2.8014059058982945,
+        4.511178892834922,
+        5.0
+      ],
+      "expected_covariance": [
+        [
+          0.3735988670188983,
+          0.03061615865322193,
+          0.0,
+          0.05359886701889814,
+          0.0
+        ],
+        [
+          0.03061615865322193,
+          0.10170325299507375,
+          0.0,
+          0.03061615865322193,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.05359886701889814,
+          0.03061615865322193,
+          0.0,
+          0.05359886701889814,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.373025592480415,
+          0.03048575138766336,
+          0.0,
+          0.05313497833011356,
+          0.0
+        ],
+        [
+          0.03048575138766336,
+          0.10241316333389479,
+          0.0,
+          0.030510927714744264,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.05313497833011356,
+          0.030510927714744264,
+          0.0,
+          0.05300284457767229,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.011120056717163457,
+      "checks": [
+        {
+          "check": "node:0:mean",
+          "kind": "mean",
+          "observed": 0.003607740721200406,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:0:second_moment",
+          "kind": "second_moment",
+          "observed": 19969.31069180923,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": -0.0010839325112987764,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20139.604254124588,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": -0.0016784712276934216,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 19777.598865656735,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.003964095214227251,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20019.197262338683,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0025385818864991625,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19995.371080693363,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.004585127606004366,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19984.90502486626,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.002484953653775034,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19921.51601267018,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.00013991720988159066,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20068.959382334197,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.001577938896784605,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19991.080035069237,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": -0.001678471227693897,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 19777.598865656735,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 473,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3117,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 9995,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16893,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19573,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:mean",
+          "kind": "mean",
+          "observed": 0.004585127606004366,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:second_moment",
+          "kind": "second_moment",
+          "observed": 19984.90502486626,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-2",
+          "kind": "count",
+          "observed": 423,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-1",
+          "kind": "count",
+          "observed": 3210,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:0",
+          "kind": "count",
+          "observed": 9977,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:1",
+          "kind": "count",
+          "observed": 16774,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:2",
+          "kind": "count",
+          "observed": 19529,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:mean",
+          "kind": "mean",
+          "observed": -0.00042629537856629846,
+          "lower": -0.042289720257415446,
+          "upper": 0.042289720257415446,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20150.960707010527,
+          "lower": 18826.948422939826,
+          "upper": 21219.40744436703,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-2",
+          "kind": "count",
+          "observed": 456,
+          "lower": 335.0,
+          "upper": 587.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-1",
+          "kind": "count",
+          "observed": 3208,
+          "lower": 2868.0,
+          "upper": 3486.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:0",
+          "kind": "count",
+          "observed": 9970,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:1",
+          "kind": "count",
+          "observed": 16766,
+          "lower": 16514.0,
+          "upper": 17132.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:2",
+          "kind": "count",
+          "observed": 19557,
+          "lower": 19413.0,
+          "upper": 19665.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 5005,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 4984,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 5016,
+          "lower": 4637.0,
+          "upper": 5369.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 2008,
+          "lower": 1751.0,
+          "upper": 2258.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 10003,
+          "lower": 9577.0,
+          "upper": 10423.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 18027,
+          "lower": 17742.0,
+          "upper": 18249.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:2",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.573187099257678e-11,
+          "passed": true
+        },
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.573187099257678e-11,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2",
+          "max_absolute_error": 2.220446049250313e-16,
+          "tolerance": 1.573187099257678e-11,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "ou_regimes",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7)ancestor:0.35,c:1.1)root;",
+        "model": "OU",
+        "root_state": 5.0,
+        "params": {
+          "slow": [
+            0.2,
+            0.8
+          ],
+          "fast": [
+            1.6,
+            0.0
+          ],
+          "quiet": [
+            0.0,
+            1.2
+          ]
+        },
+        "optimum": {
+          "slow": 3.0,
+          "fast": -1.0,
+          "quiet": 2.0
+        },
+        "regimes": {
+          "a": "fast",
+          "b": "slow",
+          "ancestor": "slow",
+          "c": "quiet"
+        }
+      },
+      "node_names": [
+        "a",
+        "b",
+        "c",
+        "ancestor",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 571241362,
+      "seconds": 4.865940439980477
+    },
+    {
+      "total_statistical_checks": 69,
+      "per_check_tail_probability": 7.246376811594203e-10,
+      "expected_mean": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "empirical_mean": [
+        1.9932416570985199,
+        2.0030966085603636,
+        1.9911267648289719,
+        2.001266083241939,
+        2.0
+      ],
+      "expected_covariance": [
+        [
+          0.444265791556683,
+          0.06105406463606865,
+          0.0,
+          0.06105406463606865,
+          0.0
+        ],
+        [
+          0.06105406463606865,
+          0.14207236914273008,
+          0.0,
+          0.06105406463606865,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.77,
+          0.0,
+          0.0
+        ],
+        [
+          0.06105406463606865,
+          0.06105406463606865,
+          0.0,
+          0.06105406463606865,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "empirical_centered_second_moment": [
+        [
+          0.4419099968253428,
+          0.06041526489593265,
+          -0.006525344768663753,
+          0.06046446711260681,
+          0.0
+        ],
+        [
+          0.06041526489593265,
+          0.14270947012032653,
+          -0.0026852351596135205,
+          0.0605881480866228,
+          0.0
+        ],
+        [
+          -0.006525344768663753,
+          -0.0026852351596135205,
+          0.7801676009673101,
+          -0.0008272660822311611,
+          0.0
+        ],
+        [
+          0.06046446711260681,
+          0.0605881480866228,
+          -0.0008272660822311611,
+          0.060379887682958155,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_standardized_covariance_error": 0.013204676580922161,
+      "checks": [
+        {
+          "check": "node:0:mean",
+          "kind": "mean",
+          "observed": -0.010139552449918135,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:0:second_moment",
+          "kind": "second_moment",
+          "observed": 19893.94660691361,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:1:mean",
+          "kind": "mean",
+          "observed": 0.008215452683824018,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20089.68682389697,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:2:mean",
+          "kind": "mean",
+          "observed": -0.010111989951512999,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:2:second_moment",
+          "kind": "second_moment",
+          "observed": 20264.093531618433,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "node:3:mean",
+          "kind": "mean",
+          "observed": 0.005123951016700893,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "node:3:second_moment",
+          "kind": "second_moment",
+          "observed": 19779.154112955737,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.014463982033115991,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19980.99673680674,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.004350441848335213,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,1:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19915.412268327753,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.0019192492062197854,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20343.623215252603,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.014185542327468147,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19913.711094592545,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.01296267369434275,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 19903.40709808652,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.006933765000330746,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:0,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19865.8278932759,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.012533542299554614,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20354.69054455266,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.006048666599004876,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,2:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20119.162290395594,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": 0.006431083744346775,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20220.87777048065,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:mean",
+          "kind": "mean",
+          "observed": 0.0076499075665608,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:1,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 19940.417828577833,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:mean",
+          "kind": "mean",
+          "observed": -0.011122287649090642,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:-1:second_moment",
+          "kind": "second_moment",
+          "observed": 20268.28473989941,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:mean",
+          "kind": "mean",
+          "observed": -0.008344637035700238,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "nodes:2,3:sign:1:second_moment",
+          "kind": "second_moment",
+          "observed": 20188.649383555323,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:mean",
+          "kind": "mean",
+          "observed": 0.005123951016700893,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:second_moment",
+          "kind": "second_moment",
+          "observed": 19779.154112955737,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-2",
+          "kind": "count",
+          "observed": 421,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:-1",
+          "kind": "count",
+          "observed": 3118,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:0",
+          "kind": "count",
+          "observed": 10014,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:1",
+          "kind": "count",
+          "observed": 16781,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->3:cdf:2",
+          "kind": "count",
+          "observed": 19557,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:mean",
+          "kind": "mean",
+          "observed": -0.01296267369434275,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:second_moment",
+          "kind": "second_moment",
+          "observed": 19903.40709808652,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-2",
+          "kind": "count",
+          "observed": 485,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:-1",
+          "kind": "count",
+          "observed": 3226,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:0",
+          "kind": "count",
+          "observed": 10043,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:1",
+          "kind": "count",
+          "observed": 16928,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->0:cdf:2",
+          "kind": "count",
+          "observed": 19579,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:mean",
+          "kind": "mean",
+          "observed": 0.006431083744346779,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:second_moment",
+          "kind": "second_moment",
+          "observed": 20220.877770480656,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-2",
+          "kind": "count",
+          "observed": 475,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:-1",
+          "kind": "count",
+          "observed": 3203,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:0",
+          "kind": "count",
+          "observed": 9828,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:1",
+          "kind": "count",
+          "observed": 16767,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:3->1:cdf:2",
+          "kind": "count",
+          "observed": 19546,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:mean",
+          "kind": "mean",
+          "observed": -0.010111989951512999,
+          "lower": -0.042779317883505114,
+          "upper": 0.042779317883505114,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:second_moment",
+          "kind": "second_moment",
+          "observed": 20264.093531618433,
+          "lower": 18813.65188611643,
+          "upper": 21233.814544983514,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-2",
+          "kind": "count",
+          "observed": 507,
+          "lower": 333.0,
+          "upper": 588.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:-1",
+          "kind": "count",
+          "observed": 3283,
+          "lower": 2865.0,
+          "upper": 3490.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:0",
+          "kind": "count",
+          "observed": 10026,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:1",
+          "kind": "count",
+          "observed": 16871,
+          "lower": 16510.0,
+          "upper": 17135.0,
+          "passed": true
+        },
+        {
+          "check": "edge:4->2:cdf:2",
+          "kind": "count",
+          "observed": 19522,
+          "lower": 19412.0,
+          "upper": 19667.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,1",
+          "kind": "count",
+          "observed": 5023,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,2",
+          "kind": "count",
+          "observed": 4937,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:0,3",
+          "kind": "count",
+          "observed": 4994,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,2",
+          "kind": "count",
+          "observed": 4988,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:1,3",
+          "kind": "count",
+          "observed": 4987,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "innovation_quadrant:2,3",
+          "kind": "count",
+          "observed": 4890,
+          "lower": 4633.0,
+          "upper": 5373.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.1",
+          "kind": "count",
+          "observed": 1963,
+          "lower": 1748.0,
+          "upper": 2261.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.5",
+          "kind": "count",
+          "observed": 10007,
+          "lower": 9572.0,
+          "upper": 10428.0,
+          "passed": true
+        },
+        {
+          "check": "joint_radius:0.9",
+          "kind": "count",
+          "observed": 18003,
+          "lower": 17739.0,
+          "upper": 18252.0,
+          "passed": true
+        }
+      ],
+      "deterministic_checks": [
+        {
+          "check": "node:4",
+          "max_absolute_error": 0.0,
+          "tolerance": 1.2843639935064463e-11,
+          "passed": true
+        },
+        {
+          "check": "fixed_root",
+          "max_absolute_error": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "case": "eb_regimes",
+      "configuration": {
+        "newick": "((a:0.2,b:0.7)ancestor:0.35,c:1.1)root;",
+        "model": "EB",
+        "root_state": 2.0,
+        "params": {
+          "slow": [
+            0.2,
+            -0.8
+          ],
+          "fast": [
+            1.6,
+            0.4
+          ],
+          "quiet": [
+            0.7,
+            0.0
+          ]
+        },
+        "regimes": {
+          "a": "fast",
+          "b": "slow",
+          "ancestor": "slow",
+          "c": "quiet"
+        }
+      },
+      "node_names": [
+        "a",
+        "b",
+        "c",
+        "ancestor",
+        "root"
+      ],
+      "nreplicates": 20000,
+      "seed": 2894206968,
+      "seconds": 3.602995994966477
+    }
+  ],
+  "passed": true
+}

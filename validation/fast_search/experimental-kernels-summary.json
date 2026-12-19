@@ -1,0 +1,82 @@
+{
+  "adaptive": {
+    "constant": {
+      "reference_seconds": 0.18192245496902615,
+      "prototype_seconds": 0.18537750403629616,
+      "prototype_to_reference": 1.018991877983717,
+      "reference_evaluations": 4569,
+      "prototype_evaluations": 4573
+    },
+    "gamma": {
+      "reference_seconds": 0.8799904379993677,
+      "prototype_seconds": 0.8863902559969574,
+      "prototype_to_reference": 1.0072725994752165,
+      "reference_evaluations": 5332,
+      "prototype_evaluations": 5335
+    }
+  },
+  "blas": {
+    "constant": {
+      "reference_seconds": 0.2081838259473443,
+      "prototype_seconds": 0.2618419710197486,
+      "prototype_to_reference": 1.2577440626246152,
+      "reference_evaluations": 4569,
+      "prototype_evaluations": 4569
+    },
+    "gamma": {
+      "reference_seconds": 0.8887855020002462,
+      "prototype_seconds": 1.11560953699518,
+      "prototype_to_reference": 1.2552067225269286,
+      "reference_evaluations": 5332,
+      "prototype_evaluations": 5332
+    }
+  },
+  "fisher": {
+    "constant": {
+      "reference_seconds": 0.18301969597814605,
+      "prototype_seconds": 0.21396214695414528,
+      "prototype_to_reference": 1.1690662352520462,
+      "reference_evaluations": 4569,
+      "prototype_evaluations": 4241
+    },
+    "gamma": {
+      "reference_seconds": 0.8744880479644053,
+      "prototype_seconds": 1.0004178120288998,
+      "prototype_to_reference": 1.144003985369072,
+      "reference_evaluations": 5332,
+      "prototype_evaluations": 4763
+    }
+  },
+  "invariants": {
+    "constant": {
+      "reference_seconds": 0.18317637499421835,
+      "prototype_seconds": 0.21942883799783885,
+      "prototype_to_reference": 1.1979101453709013,
+      "reference_evaluations": 4569,
+      "prototype_evaluations": 4569
+    },
+    "gamma": {
+      "reference_seconds": 0.8755527319735847,
+      "prototype_seconds": 0.9906779230223037,
+      "prototype_to_reference": 1.13148858640326,
+      "reference_evaluations": 5332,
+      "prototype_evaluations": 5332
+    }
+  },
+  "native_point": {
+    "constant": {
+      "reference_seconds": 0.18408323300536722,
+      "prototype_seconds": 0.1774655279587023,
+      "prototype_to_reference": 0.9640504735894552,
+      "reference_evaluations": 4569,
+      "prototype_evaluations": 4569
+    },
+    "gamma": {
+      "reference_seconds": 0.8736770040122792,
+      "prototype_seconds": 0.8931197689962573,
+      "prototype_to_reference": 1.0222539507102615,
+      "reference_evaluations": 5332,
+      "prototype_evaluations": 5332
+    }
+  }
+}

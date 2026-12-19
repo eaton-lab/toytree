@@ -1,0 +1,10 @@
+{
+  "case": [
+    "laurasiatherian",
+    "73",
+    "large"
+  ],
+  "status": "timeout",
+  "seconds": 300.188723461004,
+  "limit_seconds": 300
+}

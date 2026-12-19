@@ -1,0 +1,9 @@
+{
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "threads": 1,
+  "repetitions": 1,
+  "case_timeout": 300,
+  "note": "Original eight small cases ran serially in one process; larger cases use fresh subprocesses."
+}

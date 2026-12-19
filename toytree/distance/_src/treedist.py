@@ -50,7 +50,9 @@ References
   https://en.wikipedia.org/wiki/Robinson%E2%80%93Foulds_metric
 """
 
-from typing import Callable, Iterator, Optional, Set, Tuple, Union
+from collections import defaultdict
+from math import fsum
+from typing import Iterator, Optional, Set, Tuple
 
 import numpy as np
 import pandas as pd
@@ -71,6 +73,14 @@ TIPS_IDENTICAL = "Treedist methods require that trees share identical tip names.
 
 
 # put functions here to have then exposed to 'distance' subpackage API
+from ._validation import (
+    internal_splits,
+    split_edges,
+    validate_boolean,
+    validate_lengths,
+    validate_pair,
+)
+
 __all__ = [
     "get_treedist_rf",
     "get_treedist_rfi",
@@ -110,12 +120,14 @@ def _get_rf_distance(
         both trees (the max number of possible differences).
     """
     # get symmetric difference of bipartitions sets
+    validate_boolean(normalize, "normalize")
     sym_diff = set1 ^ set2
     score = len(sym_diff)
 
     # normalize by the total number of internal edges.
     if normalize:
-        return score / sum(len(i) for i in (set1, set2))
+        denominator = len(set1) + len(set2)
+        return score / denominator if denominator else 0.0
     return score
 
 
@@ -128,8 +140,8 @@ def _get_rf_distance_information_corrected(
 
     This distance measure is the sum of of the phylogenetic information
     of edges that are different between two trees, where information
-    is calculated as the probability that a randomly sampled binary
-    tree of the same size contains the split. Splits that contain
+    is minus the base-two logarithm of the probability that a uniformly
+    sampled labeled unrooted binary tree contains the split. Splits that contain
     less information (e.g., a cherry vs a deep split) are more likely
     to arise by chance, and thus contribute less to the metric.
 
@@ -141,47 +153,32 @@ def _get_rf_distance_information_corrected(
     ----------
     - Martin Smith: https://cran.r-project.org/web/packages/TreeDist/vignettes/information.html
     """
-    # get total phylo info from the union of splits
-    total_info = sum(_get_split_phylo_info(s) for s in set1 | set2)
-
-    # get sum of phylo info on the shared splits
-    shared = set1 & set2
-    shared_info = sum(_get_split_phylo_info(s) for s in shared)
-
-    # distance = (total phylo info) - (shared phylo info)
-    # normalization = distance / (... options). The default normalizer
-    # in rfi is sum of phyinfo in both trees independently, following
-    # the default in TreeDist.
+    # Sum only differing splits: subtracting large nearly equal totals can
+    # produce a negative distance even for identical trees.
+    validate_boolean(normalize, "normalize")
+    score = sum(_get_split_phylo_info(split) for split in sorted(set1 ^ set2))
     if normalize:
-        # default normalization (True)
-        norm1 = sum(_get_split_phylo_info(s) for s in set1)
-        norm2 = sum(_get_split_phylo_info(s) for s in set2)
-        if normalize in ["sum", True]:
-            return (total_info - shared_info) / sum((norm1, norm2))
-        # other options (min, max, avg, )
-        # elif normalize == "max":
-        #     norm = max(norm1, norm2)
-        # elif normalize == "avg":
-        #     norm = (norm1 + norm2) / 2.
-        # elif normalize == "min":
-        #     norm = min(norm1, norm2)
-    return total_info - shared_info
+        denominator = sum(_get_split_phylo_info(split) for split in sorted(set1))
+        denominator += sum(_get_split_phylo_info(split) for split in sorted(set2))
+        return score / denominator if denominator else 0.0
+    return score
 
 
 def _get_unrooted_bipartition_length_map(tree: ToyTree) -> dict:
     """Return branch lengths keyed by canonical unrooted bipartitions."""
-    utree = tree if not tree.is_rooted() else tree.unroot()
-    biparts = utree.iter_bipartitions(
-        feature="name",
-        include_singleton_partitions=True,
-        type=tuple,
-        sort=True,
-    )
+    validate_lengths(tree[:-1])
+    lengths = defaultdict(list)
+    for node, split in split_edges(tree):
+        lengths[split].append(float(node.dist))
     data = {}
-    # iter_bipartitions() yields one split per non-root node in idx order.
-    # On an unrooted tree this aligns with utree[:-1], which stores edge lengths.
-    for node, bipart in zip(utree[:-1], biparts):
-        data[bipart] = float(node.dist)
+    for split, values in lengths.items():
+        try:
+            total = fsum(values)
+        except OverflowError as exc:
+            raise ToytreeError("Combined split length exceeds finite range.") from exc
+        if not np.isfinite(total):
+            raise ToytreeError("Combined split length exceeds finite range.")
+        data[split] = total
     return data
 
 
@@ -196,17 +193,17 @@ def _get_unrooted_bipartition_length_map(tree: ToyTree) -> dict:
 def get_treedist_rf(
     tree1: ToyTree,
     tree2: ToyTree,
-    normalize: Union[bool, int, Callable] = False,
-) -> float:
+    normalize: bool = False,
+) -> int | float:
     """Return the Robinson-Foulds (RF) distance between two trees.
 
     The RF distance measures topological disagreement as the symmetric
     difference between the sets of internal bipartitions (splits) induced by
     two trees. Larger values indicate greater topological difference.
 
-    This implementation compares canonical split sets generated with
-    ``iter_bipartitions(type=frozenset, sort=True)`` and requires the two trees
-    to share identical tip labels.
+    This implementation compares canonical tip split sets, deduplicating
+    repeated splits from unary edges, and requires the two trees
+    to share identical, unique, nonempty tip labels.
 
     Parameters
     ----------
@@ -221,21 +218,21 @@ def get_treedist_rf(
 
     Returns
     -------
-    float
+    int or float
         The RF distance. This is an integer-valued count when
         ``normalize=False`` and a normalized score when ``normalize=True``.
 
     Raises
     ------
-    AssertionError
-        If the two trees do not share identical tip labels.
+    ToytreeError
+        If tip labels are empty, duplicated, or differ between trees.
 
     Examples
     --------
     >>> t1 = toytree.tree("((a,b),(c,d));")
     >>> t2 = toytree.tree("((a,c),(b,d));")
     >>> t1.distance.get_treedist_rf(t2, normalize=False)
-    2.0
+    2
     >>> t1.distance.get_treedist_rf(t2, normalize=True)
     1.0
 
@@ -245,9 +242,10 @@ def get_treedist_rf(
     trees. *Mathematical Biosciences*, 53(1-2), 131-147.
     https://doi.org/10.1016/0025-5564(81)90043-2
     """
-    assert set(tree1.get_tip_labels()) == set(tree2.get_tip_labels()), TIPS_IDENTICAL
-    set1 = set(tree1.iter_bipartitions(type=frozenset, sort=True))
-    set2 = set(tree2.iter_bipartitions(type=frozenset, sort=True))
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
+    set1 = set(internal_splits(tree1))
+    set2 = set(internal_splits(tree2))
     return _get_rf_distance(set1, set2, normalize=normalize)
 
 
@@ -265,9 +263,8 @@ def get_treedist_rfi(
     more informative splits.
 
     This implementation computes information-weighted disagreement from the
-    union and intersection of canonical split sets generated with
-    ``iter_bipartitions(type=frozenset, sort=True)`` and requires the two trees
-    to share identical tip labels.
+    symmetric difference of canonical tip split sets and requires the two trees
+    to share identical, unique, nonempty tip labels.
 
     Parameters
     ----------
@@ -288,8 +285,8 @@ def get_treedist_rfi(
 
     Raises
     ------
-    AssertionError
-        If the two trees do not share identical tip labels.
+    ToytreeError
+        If tip labels are empty, duplicated, or differ between trees.
 
     Examples
     --------
@@ -309,9 +306,10 @@ def get_treedist_rfi(
     TreeDist information vignette:
     https://cran.r-project.org/web/packages/TreeDist/vignettes/information.html
     """
-    assert set(tree1.get_tip_labels()) == set(tree2.get_tip_labels()), TIPS_IDENTICAL
-    set1 = set(tree1.iter_bipartitions(type=frozenset, sort=True))
-    set2 = set(tree2.iter_bipartitions(type=frozenset, sort=True))
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
+    set1 = set(internal_splits(tree1))
+    set2 = set(internal_splits(tree2))
     return _get_rf_distance_information_corrected(set1, set2, normalize)
 
 
@@ -347,7 +345,8 @@ def get_treedist_rfg_ms(
     ------
     ToytreeError
         If ``normalize=True`` is requested (currently unsupported by the
-        underlying matching-split implementation).
+        underlying matching-split implementation), or an input has unresolved
+        unrooted topology.
 
     Examples
     --------
@@ -366,6 +365,8 @@ def get_treedist_rfg_ms(
     ----------
     Bogdanowicz, D., & Giaro, K. (2012).
     """
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
     return get_trees_matching_split_dist(tree1, tree2, normalize)
 
 
@@ -373,7 +374,7 @@ def get_treedist_rfg_ms(
 def get_treedist_rfg_msi(
     tree1: ToyTree,
     tree2: ToyTree,
-    normalize: bool = True,
+    normalize: bool = False,
 ) -> float:
     """Return the Matching Split Information distance (MSI).
 
@@ -388,7 +389,7 @@ def get_treedist_rfg_msi(
         First tree to compare.
     tree2 : ToyTree
         Second tree to compare.
-    normalize : bool, default=True
+    normalize : bool, default=False
         If ``True``, return the normalized MSI score from the underlying
         implementation. If ``False``, return the raw information-weighted
         distance.
@@ -416,7 +417,7 @@ def get_treedist_rfg_msi(
     Notes
     -----
     This metric supports normalization (unlike ``get_treedist_rfg_ms``), and
-    ``normalize=True`` is the default.
+    ``normalize=False`` is the default, as in the other RF-family methods.
 
     References
     ----------
@@ -426,6 +427,8 @@ def get_treedist_rfg_msi(
     metrics for comparing phylogenetic trees. *Bioinformatics*, 36(20),
     5007-5013. https://doi.org/10.1093/bioinformatics/btaa614
     """
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
     return get_trees_matching_split_info_dist(tree1, tree2, normalize)
 
 
@@ -459,8 +462,8 @@ def get_treedist_rfg_spi(
 
     Raises
     ------
-    AssertionError
-        If the two trees do not share identical tip labels.
+    ToytreeError
+        If tip labels are empty, duplicated, or differ between trees.
 
     Examples
     --------
@@ -485,7 +488,8 @@ def get_treedist_rfg_spi(
     TreeDist information vignette:
     https://cran.r-project.org/web/packages/TreeDist/vignettes/information.html
     """
-    assert set(tree1.get_tip_labels()) == set(tree2.get_tip_labels()), TIPS_IDENTICAL
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
     return get_trees_shared_phylo_info_dist(tree1, tree2, normalize)
 
 
@@ -522,8 +526,8 @@ def get_treedist_rfg_mci(
 
     Raises
     ------
-    AssertionError
-        If the two trees do not share identical tip labels.
+    ToytreeError
+        If tip labels are empty, duplicated, or differ between trees.
 
     Examples
     --------
@@ -549,7 +553,8 @@ def get_treedist_rfg_mci(
     TreeDist Robinson-Foulds vignette:
     https://cran.r-project.org/web/packages/TreeDist/vignettes/Robinson-Foulds.html
     """
-    assert set(tree1.get_tip_labels()) == set(tree2.get_tip_labels()), TIPS_IDENTICAL
+    validate_boolean(normalize, "normalize")
+    validate_pair(tree1, tree2)
     return get_trees_mutual_clust_info_dist(tree1, tree2, normalize)
 
 
@@ -621,9 +626,12 @@ def get_treedist_kf_branch_score(
     returned value is the square root of the summed squared branch-length
     differences across all splits.
 
-    Trees are unrooted internally before comparison, so root placement
+    Canonical unrooted splits are compared, so root placement
     alone does not affect the result. Terminal branches (singleton splits)
-    are included.
+    are included. Serial unary edges and the two basal branches representing
+    one split are summed; root stems are excluded. Nonroot lengths must be
+    finite and nonnegative. Combined split lengths and the final distance must
+    remain finite; otherwise the calculation raises ToytreeError.
 
     Parameters
     ----------
@@ -639,8 +647,8 @@ def get_treedist_kf_branch_score(
 
     Raises
     ------
-    AssertionError
-        If the trees do not share identical tip labels.
+    ToytreeError
+        If tip labels are empty, duplicated, or differ between trees.
 
     Examples
     --------
@@ -655,17 +663,20 @@ def get_treedist_kf_branch_score(
     phylogeny algorithms under equal and unequal evolutionary rates.
     Molecular Biology and Evolution, 11, 459-468.
     """
-    assert set(tree1.get_tip_labels()) == set(tree2.get_tip_labels()), TIPS_IDENTICAL
+    validate_pair(tree1, tree2)
     dists1 = _get_unrooted_bipartition_length_map(tree1)
     dists2 = _get_unrooted_bipartition_length_map(tree2)
 
     total = 0.0
     # Compare branch lengths across the union of splits, using zero for any
     # split missing from one tree (the standard branch-score definition).
-    for split in set(dists1) | set(dists2):
+    for split in sorted(set(dists1) | set(dists2)):
         diff = dists1.get(split, 0.0) - dists2.get(split, 0.0)
-        total += diff * diff
-    return float(np.sqrt(total))
+        with np.errstate(over="ignore", invalid="ignore"):
+            total = np.hypot(total, diff)
+        if not np.isfinite(total):
+            raise ToytreeError("Branch score exceeds finite range.")
+    return float(total)
 
 
 ##############################################################
@@ -709,6 +720,7 @@ def _expected_variation(
     >>> dist = tree1.distance.get_distance_rfi(tree2)
     >>> print(dist, (dist - expect.mean) / expect.std))
     """
+    validate_boolean(normalize, "normalize")
     nsamples = int(nsamples)
     data = pd.Series(
         index=["estimate", "stdev", "stderr", "nsamples"],

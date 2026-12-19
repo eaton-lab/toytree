@@ -1,0 +1,58 @@
+[
+  {
+    "dataset": "woodmouse",
+    "mixture": false,
+    "model_gradient": false,
+    "before": 0.11300341103924438,
+    "after": 0.012660323001910001
+  },
+  {
+    "dataset": "woodmouse",
+    "mixture": false,
+    "model_gradient": true,
+    "before": 0.14609837101306766,
+    "after": 0.03125538700260222
+  },
+  {
+    "dataset": "woodmouse",
+    "mixture": true,
+    "model_gradient": false,
+    "before": 0.47098816401557997,
+    "after": 0.06578869099030271
+  },
+  {
+    "dataset": "woodmouse",
+    "mixture": true,
+    "model_gradient": true,
+    "before": 0.5853281799936667,
+    "after": 0.14060601801611483
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mixture": false,
+    "model_gradient": false,
+    "before": 0.4062809349852614,
+    "after": 0.14848684397293255
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mixture": false,
+    "model_gradient": true,
+    "before": 0.4903629760374315,
+    "after": 0.21468273003119975
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mixture": true,
+    "model_gradient": false,
+    "before": 1.7197314869845286,
+    "after": 0.7462393290479667
+  },
+  {
+    "dataset": "laurasiatherian",
+    "mixture": true,
+    "model_gradient": true,
+    "before": 2.0427802189951763,
+    "after": 0.9994440389564261
+  }
+]

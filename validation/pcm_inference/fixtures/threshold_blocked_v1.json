@@ -1,0 +1,20 @@
+{
+  "description": "Original optional blocked v1 stream before separating scale and translation for ablation.",
+  "generator": "tests.pcm.test_threshold_execution.fit_case(sampler=\"blocked\")",
+  "newick": "((a:.3,b:.7):.4,c:1.2);",
+  "observations": {
+    "a": 0,
+    "b": 2,
+    "c": null
+  },
+  "nchains": 2,
+  "nsteps": 110,
+  "burnin": 21,
+  "thin": 3,
+  "seed": 17,
+  "sha256": "c41c52182f507ec06e828a57e6d38838dd3224cf0f2b4272afb56aee170bd32a",
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.14.0",
+  "sampler_sha256": "6e4567044feb9e22ab238202cda74f40733897d6aa95a51c009dba746dd24992"
+}

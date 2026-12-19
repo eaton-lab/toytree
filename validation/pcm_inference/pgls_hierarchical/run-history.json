@@ -1,0 +1,46 @@
+{
+  "interrupted_runs": [
+    {
+      "scenario": "known",
+      "exit_code": 143,
+      "completed_records_saved": 0,
+      "reason": "Execution session terminated before old end-of-study write; cause unconfirmed. No statistical outcomes available.",
+      "action": "Added per-fit atomic checkpoints and resume before restarting."
+    },
+    {
+      "scenario": "fixed",
+      "exit_code": 143,
+      "completed_records_saved": 0,
+      "reason": "Execution session terminated before old end-of-study write; cause unconfirmed. No statistical outcomes available.",
+      "action": "Added per-fit atomic checkpoints and resume before restarting."
+    },
+    {
+      "scenario": "replicate",
+      "exit_code": 143,
+      "completed_records_saved": 0,
+      "reason": "Older execution session terminated before end-of-study output. Cause unconfirmed; concurrent-session limits suspected.",
+      "action": "Use the checkpointed runner for the rerun, with fewer simultaneous execution sessions."
+    },
+    {
+      "scenario": "known-checkpointed",
+      "exit_code": 143,
+      "completed_records_saved": 62,
+      "action": "Resumed saved indices with four workers."
+    },
+    {
+      "scenario": "standalone-flower-fit",
+      "exit_code": 143,
+      "completed_records_saved": 0,
+      "action": "Use the surviving notebook kernel computation rather than duplicate this fit."
+    },
+    {
+      "scenario": "notebook-publication",
+      "exit_code": 143,
+      "completed_records_saved": 0,
+      "action": "The task-owned kernel survived; reconnect and preserve its fit, then execute remaining cells and publish through nb_to_md."
+    }
+  ],
+  "note": "An optional-backend combined test session also exited 143 before reporting a final result; it will be rerun.",
+  "completed_recovery": "The surviving original kernel completed the four-chain partial-pooling flower fit and saved it. A separate common-variance notebook completed through nb_to_md; both fits passed diagnostics.",
+  "analysis_correction": "The generic fixed-truth summary initially included a uniform-rank check. Fixed-truth ranks do not constitute SBC; that gate was removed and future rank checks are restricted to prior-predictive SBC scenarios. Original rank values remain labeled truth_rank_not_sbc."
+}

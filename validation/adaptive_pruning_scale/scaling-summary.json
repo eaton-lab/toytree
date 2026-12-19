@@ -1,0 +1,23 @@
+[
+  {
+    "taxa": 30,
+    "model": "HKY85",
+    "categories": 4,
+    "reference": 0.7122604639735073,
+    "compiled": 0.5918375569744967
+  },
+  {
+    "taxa": 30,
+    "model": "GTR",
+    "categories": 1,
+    "reference": 0.3928154890309088,
+    "compiled": 0.32932936295401305
+  },
+  {
+    "taxa": 100,
+    "model": "HKY85",
+    "categories": 1,
+    "reference": 0.8692060739849694,
+    "compiled": 0.729128587001469
+  }
+]
