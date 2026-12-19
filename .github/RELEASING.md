@@ -1,6 +1,7 @@
 # Preparing and publishing 4.x
 
-The current alpha version is `4.0.0a1`. No release is authorized by this file.
+The current alpha candidate is [4.0.0a2](RELEASE_NOTES_4.0.0a2.md).
+No release is authorized by this file.
 The earlier scheduled push/issue closure remains paused. Do not alter
 `TODO.txt` or the paused `validation/fast_search/final_pass` study as part of
 release preparation.
@@ -32,7 +33,9 @@ The distribution job builds an sdist and a wheel from a clean checkout, checks
 metadata and generated-file exclusion, installs the wheel, then builds/installs
 the sdist. Both installations run `scripts/installed_smoke.py` with `python -I`,
 which rejects checkout imports and blocks optional backends. Runtime smoke checks
-cover metadata I/O, inference, consensus and SVG drawing. Test reports, the docs
+cover metadata I/O, inference, consensus and HTML/SVG labels without CairoSVG.
+The distribution checks compare both packaged license files with `LICENSE.txt`
+and verify the BSD-3-Clause declaration. Test reports, the docs
 preview and distributions are retained as run artifacts.
 
 The default suite's archived-research exclusions remain unchanged. Optional
@@ -42,9 +45,10 @@ and current scientific validation records before a final release.
 
 ## Version and tag identity
 
-The only package version source is `toytree/__init__.py`. Use PEP 440 forms:
-`4.0.0a1`, `4.0.0b1`, `4.0.0rc1`, then `4.0.0`. Either `4.0.0b1` or `v4.0.0b1`
-is accepted as a tag; select one convention consistently. Development, local,
+The only package version source is `toytree/__init__.py`. Follow the PEP 440
+sequence `4.0.0a1`, `4.0.0a2`, `4.0.0b1`, `4.0.0rc1`, then `4.0.0`.
+Use the unprefixed tag convention established by `4.0.0a1`. The workflow also
+accepts a leading `v` for compatibility. Development, local,
 post-release and noncanonical spellings are rejected by the publishing workflow.
 
 `scripts/release_tools.py candidate` verifies the source version, existing tag,
@@ -69,7 +73,7 @@ A tag push only validates and builds artifacts. A manual run also defaults to
    `github-pages` environment configured for required review, and Pages switched
    deliberately from the current `gh-pages` branch source to GitHub Actions.
 
-These repository/PyPI settings have **not** been changed by the implementation.
+Confirm the repository and PyPI settings before publication.
 No token fallback is configured. Forks cannot publish through this workflow.
 
 The publish job rechecks that the remote tag still points to the tested commit,
@@ -103,8 +107,9 @@ Install `.[test,docs,export]` plus `build`, `twine` and `packaging` in an isolat
 environment. Run release/doc tests, build into a new output directory, inspect
 the distributions, and install them into a separate environment. Keep BLAS,
 OpenMP, Numba and Rayon at one thread. Run one process at a time.
-PDF/PNG checks also need the Cairo system library; PDF pixel comparisons use
-Poppler's `pdftoppm` executable.
+PNG and PDF checks also need the Cairo system library and an installed text
+font. Install Poppler's `pdftoppm` and `pdftotext` to check the appearance and
+content of PDF labels.
 
 The compatibility report and reproducible baseline-audit instructions are in
 `validation/release_4_0/README.md`. All hosted-platform and publication checks

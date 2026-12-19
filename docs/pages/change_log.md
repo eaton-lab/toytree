@@ -7,9 +7,23 @@ section: Getting Started
 The changelog records user-facing changes. See the Git history and development
 validation records for implementation details and numerical reference evidence.
 
-## Unreleased
+## 4.0.0a2
 
-These changes are in development; this entry is not a release announcement.
+- Edge gradients preserve the alpha values of both endpoint colors when
+  combined with group or per-edge opacity. Color scale fills now respect
+  `fill-opacity` independently of the border.
+- Use `toytree.io.check_export_dependencies()` to check CairoSVG, native
+  Cairo, PNG and PDF conversion, and whether the selected font can render
+  the characters in a tip label.
+- On Linux, toytree prepares a writable conda font cache before the first
+  Cairo export or check to help prevent labels appearing as boxes.
+- If native Cairo cannot load, `toytree.save()` with `backend="auto"` now
+  warns and falls back to ReportLab. Set `backend="cairosvg"` to require
+  CairoSVG. HTML and SVG export remain independent of Cairo.
+- Python distributions now declare `BSD-3-Clause` to match the existing
+  license text. This corrects the GPL declaration in the 4.0.0a1 metadata.
+
+## 4.0.0a1
 
 ### Tree ownership, modification, and distances
 
@@ -122,7 +136,7 @@ These changes are in development; this entry is not a release announcement.
   guides are paired with published pages and downloadable examples. Experimental
   inference-performance work remains in development records.
 
-### 2023/6/5 (v.3.0.0)
+## 2023/6/5 (v.3.0.0)
 - new unittest framework for testing methods on GitHub CI.
 - new subpackage structure to organize growing code base.
 - new functools wrap to keep API and module-level methods synced.

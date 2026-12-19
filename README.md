@@ -27,11 +27,13 @@ infer phylogenetic trees (`infer`); and more. A `ToyTree` represents one tree;
 Development status
 ------------------
 
-This checkout contains **toytree 4.0.0a1**, the first alpha of 4.0. The alpha is
-intended for testing and downstream integration; interfaces may change before
-the final release. See the [alpha release notes](.github/RELEASE_NOTES_4.0.0a1.md)
-and [migration guide from 3.0.11](docs/pages/migration-4.0.md) for additions,
-breaking changes, and known limitations.
+This checkout contains **toytree 4.0.0a2**, the second alpha of 4.0. It fixes
+gradient opacity, adds PNG and PDF export diagnostics, and corrects the
+package license metadata.
+The alpha is intended for testing and downstream integration. Interfaces may
+change before the final release. See the
+[alpha release notes](.github/RELEASE_NOTES_4.0.0a2.md) and
+[migration guide from 3.0.11](docs/pages/migration-4.0.md).
 
 Installing toytree
 -----------------
@@ -53,13 +55,15 @@ python -m pip install toytree
 conda install -c conda-forge toytree
 ```
 
-To select the alpha explicitly, use:
+Once 4.0.0a2 is published on PyPI, select it explicitly with pip.
 
 ```bash
-python -m pip install 'toytree==4.0.0a1'
+python -m pip install 'toytree==4.0.0a2'
 ```
 
-The conda-forge alpha includes CairoSVG and native Cairo for PNG and PDF export:
+Conda-forge packages each alpha separately. The following command installs
+**4.0.0a1** with CairoSVG and native Cairo. The new export diagnostics require
+4.0.0a2 or later.
 
 ```bash
 conda install -c conda-forge/label/toytree_dev -c conda-forge toytree=4.0.0a1
@@ -72,6 +76,8 @@ Optional extras include `acceleration` (Numba), `bayesian` (PyTorch/Pyro),
 `python -m pip install -e '.[export]'` installs CairoSVG for a source
 checkout. With pip, install native Cairo separately for full PNG and PDF
 support. The base package exports HTML and SVG without either dependency.
+In 4.0.0a2, use `toytree.io.check_export_dependencies()` to check PNG and
+PDF conversion and font coverage.
 The `external` extra installs ipcoal; RAxML-NG is a separate
 executable. See the [installation guide](docs/pages/installation.md) for all
 extras, system dependencies, and environment checks.

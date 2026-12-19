@@ -4,7 +4,7 @@ section: Getting Started
 
 # Installation
 
-These instructions describe toytree **4.0.0a1**, which requires **Python 3.10 or
+These instructions describe toytree **4.0.0a2**, which requires **Python 3.10 or
 newer**. This alpha is intended for testing and downstream integration. Use the
 documentation matching your installed version; see the
 [migration guide](migration-4.0.md) when moving from 3.0.11.
@@ -50,14 +50,16 @@ dependencies; the dependencies of an older conda release may differ.
 
 ## Install the alpha
 
-Select the alpha explicitly with pip:
+To test 4.0.0a2 before publication, use the [source checkout](#work-with-the-40-source).
+Once the alpha is available on PyPI, select it explicitly with pip.
 
 ```bash
-python -m pip install 'toytree==4.0.0a1'
+python -m pip install 'toytree==4.0.0a2'
 ```
 
-Alternatively, install the alpha from the conda-forge development label.
-This package includes both CairoSVG and native Cairo for PNG and PDF export.
+Conda-forge builds are released separately. This command installs the
+**previous alpha, 4.0.0a1**, from the development label. It includes CairoSVG
+and native Cairo for PNG and PDF export. The new export checks require 4.0.0a2.
 
 ```bash
 conda install -c conda-forge/label/toytree_dev -c conda-forge toytree=4.0.0a1
@@ -90,10 +92,10 @@ For example, to add PDF/PNG export to the **source checkout**, run:
 python -m pip install -e '.[export]'
 ```
 
-The equivalent alpha package install is:
+Once 4.0.0a2 is available on PyPI, use the following command for the same extra.
 
 ```bash
-python -m pip install 'toytree[export]==4.0.0a1'
+python -m pip install 'toytree[export]==4.0.0a2'
 ```
 
 Extras can be combined, such as `'.[acceleration,bayesian]'` for an editable
@@ -129,9 +131,8 @@ dependencies.
 
 ### Check PNG and PDF export
 
-In the development checkout after 4.0.0a1, you can check whether Cairo
-can render the characters in a tip label. Run this in the same environment
-you use for drawing:
+Starting in 4.0.0a2, you can check whether Cairo can render the characters
+in a tip label. Run the check in the same environment you use for drawing.
 
 ```python
 import toytree
@@ -151,7 +152,7 @@ that covers those characters. The check uses Helvetica by default, as in
 tree drawings. Supply `font_family` to test another font.
 
 On Linux, another environment's Fontconfig cache can cause even ordinary
-letters to appear as boxes. The development checkout uses the conda
+letters to appear as boxes. Starting in 4.0.0a2, toytree uses the conda
 environment's own font lookup before the first Cairo export when the
 environment cache is writable. If boxes persist, or if you use 4.0.0a1,
 activate the affected conda environment and run:
